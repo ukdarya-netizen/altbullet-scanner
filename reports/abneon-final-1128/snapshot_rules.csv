@@ -1,0 +1,429 @@
+analysis_type,event_name,class,snapshot_count,first_price_positive_at,first_oi1h_positive_at,first_spot_buy_positive_at,first_futures_taker_positive_at,first_spot_cvd_positive_at,first_non_grey_vsa_at,first_minus6_at,pre_stop_snapshot_at,pre_stop_price_pct,pre_stop_oi1h_pct,pre_stop_spot_buy_pct,pre_stop_futures_taker_pct,pre_stop_spot_cvd_strength,baseline_current_sim_pnl_pct,path_has_positive_flow,rule,trigger_at,trigger_elapsed_minutes,trigger_price_pct,current_sim_pnl_pct,conditional_exit_pnl_pct,be_rule_pnl_pct,be_rule_exit_at,be_rule_exit_reason,be_rule_status,add_tranche_pnl_pct,add_combined_equal_usd_pnl_pct,trigger_missing_reason
+first_changes,JST-USDT@2026-11-13T05:00:00.000Z#3849,other,0,,,,,,,,,,,,,,-4.160935350756533,false,,,,,,,,,,,,,
+snapshot_rule_test,JST-USDT@2026-11-13T05:00:00.000Z#3849,other,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,-4.160935350756533,-4.160935350756533,,,,,,,нет production snapshots
+snapshot_rule_test,JST-USDT@2026-11-13T05:00:00.000Z#3849,other,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-4.160935350756533,-4.160935350756533,,,,,,,нет production snapshots
+snapshot_rule_test,JST-USDT@2026-11-13T05:00:00.000Z#3849,other,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,-4.160935350756533,-4.160935350756533,,,,,,,нет production snapshots
+first_changes,IMX-USDT@2026-11-13T05:07:22.874Z#3850,bad,0,,,,,,,,,,,,,,-6.000000000000005,false,,,,,,,,,,,,,
+snapshot_rule_test,IMX-USDT@2026-11-13T05:07:22.874Z#3850,bad,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,-6.000000000000005,-6.000000000000005,,,,,,,нет production snapshots
+snapshot_rule_test,IMX-USDT@2026-11-13T05:07:22.874Z#3850,bad,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-6.000000000000005,-6.000000000000005,,,,,,,нет production snapshots
+snapshot_rule_test,IMX-USDT@2026-11-13T05:07:22.874Z#3850,bad,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,-6.000000000000005,-6.000000000000005,,,,,,,нет production snapshots
+first_changes,BILL-USDT@2026-11-13T05:00:00.000Z#3851,champion,0,,,,,,,,,,,,,,0,false,,,,,,,,,,,,,
+snapshot_rule_test,BILL-USDT@2026-11-13T05:00:00.000Z#3851,champion,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,0,0,,,,,,,нет production snapshots
+snapshot_rule_test,BILL-USDT@2026-11-13T05:00:00.000Z#3851,champion,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,0,0,,,,,,,нет production snapshots
+snapshot_rule_test,BILL-USDT@2026-11-13T05:00:00.000Z#3851,champion,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,0,0,,,,,,,нет production snapshots
+first_changes,WAL-USDT@2026-11-13T05:35:19.511Z#3852,other,0,,,,,,,,,,,,,,-2.151363810987328,false,,,,,,,,,,,,,
+snapshot_rule_test,WAL-USDT@2026-11-13T05:35:19.511Z#3852,other,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,-2.151363810987328,-2.151363810987328,,,,,,,нет production snapshots
+snapshot_rule_test,WAL-USDT@2026-11-13T05:35:19.511Z#3852,other,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-2.151363810987328,-2.151363810987328,,,,,,,нет production snapshots
+snapshot_rule_test,WAL-USDT@2026-11-13T05:35:19.511Z#3852,other,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,-2.151363810987328,-2.151363810987328,,,,,,,нет production snapshots
+first_changes,USELESS-USDT@2026-11-13T06:07:18.333Z#3853,bad,0,,,,,,,,,,,,,,-6.000000000000005,false,,,,,,,,,,,,,
+snapshot_rule_test,USELESS-USDT@2026-11-13T06:07:18.333Z#3853,bad,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,-6.000000000000005,-6.000000000000005,,,,,,,нет production snapshots
+snapshot_rule_test,USELESS-USDT@2026-11-13T06:07:18.333Z#3853,bad,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-6.000000000000005,-6.000000000000005,,,,,,,нет production snapshots
+snapshot_rule_test,USELESS-USDT@2026-11-13T06:07:18.333Z#3853,bad,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,-6.000000000000005,-6.000000000000005,,,,,,,нет production snapshots
+first_changes,MAVIA-USDT@2026-11-13T06:07:19.057Z#3854,other,0,,,,,,,,,,,,,,-3.0276816608996615,false,,,,,,,,,,,,,
+snapshot_rule_test,MAVIA-USDT@2026-11-13T06:07:19.057Z#3854,other,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,-3.0276816608996615,-3.0276816608996615,,,,,,,нет production snapshots
+snapshot_rule_test,MAVIA-USDT@2026-11-13T06:07:19.057Z#3854,other,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-3.0276816608996615,-3.0276816608996615,,,,,,,нет production snapshots
+snapshot_rule_test,MAVIA-USDT@2026-11-13T06:07:19.057Z#3854,other,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,-3.0276816608996615,-3.0276816608996615,,,,,,,нет production snapshots
+first_changes,XLM-USDT@2026-11-13T06:00:00.000Z#3855,other,0,,,,,,,,,,,,,,-2.0913748333216464,false,,,,,,,,,,,,,
+snapshot_rule_test,XLM-USDT@2026-11-13T06:00:00.000Z#3855,other,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,-2.0913748333216464,-2.0913748333216464,,,,,,,нет production snapshots
+snapshot_rule_test,XLM-USDT@2026-11-13T06:00:00.000Z#3855,other,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-2.0913748333216464,-2.0913748333216464,,,,,,,нет production snapshots
+snapshot_rule_test,XLM-USDT@2026-11-13T06:00:00.000Z#3855,other,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,-2.0913748333216464,-2.0913748333216464,,,,,,,нет production snapshots
+first_changes,PRL-USDT@2026-11-13T06:00:00.000Z#3856,champion,0,,,,,,,,,,,,,,0,false,,,,,,,,,,,,,
+snapshot_rule_test,PRL-USDT@2026-11-13T06:00:00.000Z#3856,champion,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,0,0,,,,,,,нет production snapshots
+snapshot_rule_test,PRL-USDT@2026-11-13T06:00:00.000Z#3856,champion,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,0,0,,,,,,,нет production snapshots
+snapshot_rule_test,PRL-USDT@2026-11-13T06:00:00.000Z#3856,champion,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,0,0,,,,,,,нет production snapshots
+first_changes,XRP-USDT@2026-11-13T06:07:19.573Z#3857,other,0,,,,,,,,,,,,,,-2.8486646884272937,false,,,,,,,,,,,,,
+snapshot_rule_test,XRP-USDT@2026-11-13T06:07:19.573Z#3857,other,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,-2.8486646884272937,-2.8486646884272937,,,,,,,нет production snapshots
+snapshot_rule_test,XRP-USDT@2026-11-13T06:07:19.573Z#3857,other,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-2.8486646884272937,-2.8486646884272937,,,,,,,нет production snapshots
+snapshot_rule_test,XRP-USDT@2026-11-13T06:07:19.573Z#3857,other,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,-2.8486646884272937,-2.8486646884272937,,,,,,,нет production snapshots
+first_changes,SEI-USDT@2026-11-13T06:00:00.000Z#3858,other,0,,,,,,,,,,,,,,-4.107614700936835,false,,,,,,,,,,,,,
+snapshot_rule_test,SEI-USDT@2026-11-13T06:00:00.000Z#3858,other,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,-4.107614700936835,-4.107614700936835,,,,,,,нет production snapshots
+snapshot_rule_test,SEI-USDT@2026-11-13T06:00:00.000Z#3858,other,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-4.107614700936835,-4.107614700936835,,,,,,,нет production snapshots
+snapshot_rule_test,SEI-USDT@2026-11-13T06:00:00.000Z#3858,other,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,-4.107614700936835,-4.107614700936835,,,,,,,нет production snapshots
+first_changes,KAS-USDT@2026-11-13T06:07:28.801Z#3859,other,0,,,,,,,,,,,,,,-2.3379383634431483,false,,,,,,,,,,,,,
+snapshot_rule_test,KAS-USDT@2026-11-13T06:07:28.801Z#3859,other,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,-2.3379383634431483,-2.3379383634431483,,,,,,,нет production snapshots
+snapshot_rule_test,KAS-USDT@2026-11-13T06:07:28.801Z#3859,other,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-2.3379383634431483,-2.3379383634431483,,,,,,,нет production snapshots
+snapshot_rule_test,KAS-USDT@2026-11-13T06:07:28.801Z#3859,other,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,-2.3379383634431483,-2.3379383634431483,,,,,,,нет production snapshots
+first_changes,ENS-USDT@2026-11-13T06:00:00.000Z#3860,bad,0,,,,,,,,,,,,,,-6.000000000000005,false,,,,,,,,,,,,,
+snapshot_rule_test,ENS-USDT@2026-11-13T06:00:00.000Z#3860,bad,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,-6.000000000000005,-6.000000000000005,,,,,,,нет production snapshots
+snapshot_rule_test,ENS-USDT@2026-11-13T06:00:00.000Z#3860,bad,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-6.000000000000005,-6.000000000000005,,,,,,,нет production snapshots
+snapshot_rule_test,ENS-USDT@2026-11-13T06:00:00.000Z#3860,bad,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,-6.000000000000005,-6.000000000000005,,,,,,,нет production snapshots
+first_changes,HOME-USDT@2026-11-13T06:07:30.471Z#3861,bad,0,,,,,,,,,,,,,,-6.000000000000005,false,,,,,,,,,,,,,
+snapshot_rule_test,HOME-USDT@2026-11-13T06:07:30.471Z#3861,bad,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,-6.000000000000005,-6.000000000000005,,,,,,,нет production snapshots
+snapshot_rule_test,HOME-USDT@2026-11-13T06:07:30.471Z#3861,bad,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-6.000000000000005,-6.000000000000005,,,,,,,нет production snapshots
+snapshot_rule_test,HOME-USDT@2026-11-13T06:07:30.471Z#3861,bad,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,-6.000000000000005,-6.000000000000005,,,,,,,нет production snapshots
+first_changes,SNX-USDT@2026-11-13T06:00:00.000Z#3862,bad,0,,,,,,,,,,,,,,-6.000000000000016,false,,,,,,,,,,,,,
+snapshot_rule_test,SNX-USDT@2026-11-13T06:00:00.000Z#3862,bad,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,-6.000000000000016,-6.000000000000016,,,,,,,нет production snapshots
+snapshot_rule_test,SNX-USDT@2026-11-13T06:00:00.000Z#3862,bad,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-6.000000000000016,-6.000000000000016,,,,,,,нет production snapshots
+snapshot_rule_test,SNX-USDT@2026-11-13T06:00:00.000Z#3862,bad,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,-6.000000000000016,-6.000000000000016,,,,,,,нет production snapshots
+first_changes,TRIA-USDT@2026-11-13T06:00:00.000Z#3863,bad,0,,,,,,,,,,,,,,-6.000000000000016,false,,,,,,,,,,,,,
+snapshot_rule_test,TRIA-USDT@2026-11-13T06:00:00.000Z#3863,bad,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,-6.000000000000016,-6.000000000000016,,,,,,,нет production snapshots
+snapshot_rule_test,TRIA-USDT@2026-11-13T06:00:00.000Z#3863,bad,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-6.000000000000016,-6.000000000000016,,,,,,,нет production snapshots
+snapshot_rule_test,TRIA-USDT@2026-11-13T06:00:00.000Z#3863,bad,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,-6.000000000000016,-6.000000000000016,,,,,,,нет production snapshots
+first_changes,XMR-USDT@2026-11-13T06:00:00.000Z#3864,other,0,,,,,,,,,,,,,,-5.290391310137532,false,,,,,,,,,,,,,
+snapshot_rule_test,XMR-USDT@2026-11-13T06:00:00.000Z#3864,other,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,-5.290391310137532,-5.290391310137532,,,,,,,нет production snapshots
+snapshot_rule_test,XMR-USDT@2026-11-13T06:00:00.000Z#3864,other,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-5.290391310137532,-5.290391310137532,,,,,,,нет production snapshots
+snapshot_rule_test,XMR-USDT@2026-11-13T06:00:00.000Z#3864,other,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,-5.290391310137532,-5.290391310137532,,,,,,,нет production snapshots
+first_changes,LDO-USDT@2026-11-13T06:00:00.000Z#3865,bad,0,,,,,,,,,,,,,,-6.000000000000005,false,,,,,,,,,,,,,
+snapshot_rule_test,LDO-USDT@2026-11-13T06:00:00.000Z#3865,bad,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,-6.000000000000005,-6.000000000000005,,,,,,,нет production snapshots
+snapshot_rule_test,LDO-USDT@2026-11-13T06:00:00.000Z#3865,bad,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-6.000000000000005,-6.000000000000005,,,,,,,нет production snapshots
+snapshot_rule_test,LDO-USDT@2026-11-13T06:00:00.000Z#3865,bad,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,-6.000000000000005,-6.000000000000005,,,,,,,нет production snapshots
+first_changes,1000BONK-USDT@2026-11-13T06:00:00.000Z#3866,other,0,,,,,,,,,,,,,,-3.1543372136687897,false,,,,,,,,,,,,,
+snapshot_rule_test,1000BONK-USDT@2026-11-13T06:00:00.000Z#3866,other,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,-3.1543372136687897,-3.1543372136687897,,,,,,,нет production snapshots
+snapshot_rule_test,1000BONK-USDT@2026-11-13T06:00:00.000Z#3866,other,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-3.1543372136687897,-3.1543372136687897,,,,,,,нет production snapshots
+snapshot_rule_test,1000BONK-USDT@2026-11-13T06:00:00.000Z#3866,other,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,-3.1543372136687897,-3.1543372136687897,,,,,,,нет production snapshots
+first_changes,SPX-USDT@2026-11-13T06:38:20.666Z#3867,other,0,,,,,,,,,,,,,,-4.01069518716578,false,,,,,,,,,,,,,
+snapshot_rule_test,SPX-USDT@2026-11-13T06:38:20.666Z#3867,other,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,-4.01069518716578,-4.01069518716578,,,,,,,нет production snapshots
+snapshot_rule_test,SPX-USDT@2026-11-13T06:38:20.666Z#3867,other,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-4.01069518716578,-4.01069518716578,,,,,,,нет production snapshots
+snapshot_rule_test,SPX-USDT@2026-11-13T06:38:20.666Z#3867,other,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,-4.01069518716578,-4.01069518716578,,,,,,,нет production snapshots
+first_changes,LPT-USDT@2026-11-13T06:00:00.000Z#3868,bad,0,,,,,,,,,,,,,,-5.999999999999995,false,,,,,,,,,,,,,
+snapshot_rule_test,LPT-USDT@2026-11-13T06:00:00.000Z#3868,bad,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,-5.999999999999995,-5.999999999999995,,,,,,,нет production snapshots
+snapshot_rule_test,LPT-USDT@2026-11-13T06:00:00.000Z#3868,bad,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-5.999999999999995,-5.999999999999995,,,,,,,нет production snapshots
+snapshot_rule_test,LPT-USDT@2026-11-13T06:00:00.000Z#3868,bad,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,-5.999999999999995,-5.999999999999995,,,,,,,нет production snapshots
+first_changes,ZORA-USDT@2026-11-13T06:00:00.000Z#3869,bad,0,,,,,,,,,,,,,,-6.000000000000005,false,,,,,,,,,,,,,
+snapshot_rule_test,ZORA-USDT@2026-11-13T06:00:00.000Z#3869,bad,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,-6.000000000000005,-6.000000000000005,,,,,,,нет production snapshots
+snapshot_rule_test,ZORA-USDT@2026-11-13T06:00:00.000Z#3869,bad,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-6.000000000000005,-6.000000000000005,,,,,,,нет production snapshots
+snapshot_rule_test,ZORA-USDT@2026-11-13T06:00:00.000Z#3869,bad,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,-6.000000000000005,-6.000000000000005,,,,,,,нет production snapshots
+first_changes,GRT-USDT@2026-11-13T06:00:00.000Z#3870,bad,0,,,,,,,,,,,,,,-6.000000000000005,false,,,,,,,,,,,,,
+snapshot_rule_test,GRT-USDT@2026-11-13T06:00:00.000Z#3870,bad,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,-6.000000000000005,-6.000000000000005,,,,,,,нет production snapshots
+snapshot_rule_test,GRT-USDT@2026-11-13T06:00:00.000Z#3870,bad,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-6.000000000000005,-6.000000000000005,,,,,,,нет production snapshots
+snapshot_rule_test,GRT-USDT@2026-11-13T06:00:00.000Z#3870,bad,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,-6.000000000000005,-6.000000000000005,,,,,,,нет production snapshots
+first_changes,ONDO-USDT@2026-11-13T07:07:52.643Z#3871,other,0,,,,,,,,,,,,,,-4.395924308588062,false,,,,,,,,,,,,,
+snapshot_rule_test,ONDO-USDT@2026-11-13T07:07:52.643Z#3871,other,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,-4.395924308588062,-4.395924308588062,,,,,,,нет production snapshots
+snapshot_rule_test,ONDO-USDT@2026-11-13T07:07:52.643Z#3871,other,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-4.395924308588062,-4.395924308588062,,,,,,,нет production snapshots
+snapshot_rule_test,ONDO-USDT@2026-11-13T07:07:52.643Z#3871,other,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,-4.395924308588062,-4.395924308588062,,,,,,,нет production snapshots
+first_changes,EIGEN-USDT@2026-11-13T07:07:52.898Z#3872,bad,0,,,,,,,,,,,,,,-6.000000000000005,false,,,,,,,,,,,,,
+snapshot_rule_test,EIGEN-USDT@2026-11-13T07:07:52.898Z#3872,bad,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,-6.000000000000005,-6.000000000000005,,,,,,,нет production snapshots
+snapshot_rule_test,EIGEN-USDT@2026-11-13T07:07:52.898Z#3872,bad,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-6.000000000000005,-6.000000000000005,,,,,,,нет production snapshots
+snapshot_rule_test,EIGEN-USDT@2026-11-13T07:07:52.898Z#3872,bad,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,-6.000000000000005,-6.000000000000005,,,,,,,нет production snapshots
+first_changes,VVV-USDT@2026-11-13T07:07:53.384Z#3873,bad,0,,,,,,,,,,,,,,-5.999999999999995,false,,,,,,,,,,,,,
+snapshot_rule_test,VVV-USDT@2026-11-13T07:07:53.384Z#3873,bad,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,-5.999999999999995,-5.999999999999995,,,,,,,нет production snapshots
+snapshot_rule_test,VVV-USDT@2026-11-13T07:07:53.384Z#3873,bad,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-5.999999999999995,-5.999999999999995,,,,,,,нет production snapshots
+snapshot_rule_test,VVV-USDT@2026-11-13T07:07:53.384Z#3873,bad,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,-5.999999999999995,-5.999999999999995,,,,,,,нет production snapshots
+first_changes,MEGA-USDT@2026-11-13T07:00:00.000Z#3874,champion,0,,,,,,,,,,,,,,11.120996441281129,false,,,,,,,,,,,,,
+snapshot_rule_test,MEGA-USDT@2026-11-13T07:00:00.000Z#3874,champion,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,11.120996441281129,11.120996441281129,,,,,,,нет production snapshots
+snapshot_rule_test,MEGA-USDT@2026-11-13T07:00:00.000Z#3874,champion,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,11.120996441281129,11.120996441281129,,,,,,,нет production snapshots
+snapshot_rule_test,MEGA-USDT@2026-11-13T07:00:00.000Z#3874,champion,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,11.120996441281129,11.120996441281129,,,,,,,нет production snapshots
+first_changes,CC-USDT@2026-11-13T07:07:55.643Z#3875,other,0,,,,,,,,,,,,,,-3.251756174937692,false,,,,,,,,,,,,,
+snapshot_rule_test,CC-USDT@2026-11-13T07:07:55.643Z#3875,other,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,-3.251756174937692,-3.251756174937692,,,,,,,нет production snapshots
+snapshot_rule_test,CC-USDT@2026-11-13T07:07:55.643Z#3875,other,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-3.251756174937692,-3.251756174937692,,,,,,,нет production snapshots
+snapshot_rule_test,CC-USDT@2026-11-13T07:07:55.643Z#3875,other,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,-3.251756174937692,-3.251756174937692,,,,,,,нет production snapshots
+first_changes,SUSHI-USDT@2026-11-13T07:07:55.883Z#3876,other,0,,,,,,,,,,,,,,-1.574344023323615,false,,,,,,,,,,,,,
+snapshot_rule_test,SUSHI-USDT@2026-11-13T07:07:55.883Z#3876,other,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,-1.574344023323615,-1.574344023323615,,,,,,,нет production snapshots
+snapshot_rule_test,SUSHI-USDT@2026-11-13T07:07:55.883Z#3876,other,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-1.574344023323615,-1.574344023323615,,,,,,,нет production snapshots
+snapshot_rule_test,SUSHI-USDT@2026-11-13T07:07:55.883Z#3876,other,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,-1.574344023323615,-1.574344023323615,,,,,,,нет production snapshots
+first_changes,XVG-USDT@2026-11-13T07:00:00.000Z#3877,bad,0,,,,,,,,,,,,,,-6.000000000000005,false,,,,,,,,,,,,,
+snapshot_rule_test,XVG-USDT@2026-11-13T07:00:00.000Z#3877,bad,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,-6.000000000000005,-6.000000000000005,,,,,,,нет production snapshots
+snapshot_rule_test,XVG-USDT@2026-11-13T07:00:00.000Z#3877,bad,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-6.000000000000005,-6.000000000000005,,,,,,,нет production snapshots
+snapshot_rule_test,XVG-USDT@2026-11-13T07:00:00.000Z#3877,bad,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,-6.000000000000005,-6.000000000000005,,,,,,,нет production snapshots
+first_changes,FIL-USDT@2026-11-13T07:37:22.810Z#3878,other,0,,,,,,,,,,,,,,-3.7579704246370804,false,,,,,,,,,,,,,
+snapshot_rule_test,FIL-USDT@2026-11-13T07:37:22.810Z#3878,other,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,-3.7579704246370804,-3.7579704246370804,,,,,,,нет production snapshots
+snapshot_rule_test,FIL-USDT@2026-11-13T07:37:22.810Z#3878,other,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-3.7579704246370804,-3.7579704246370804,,,,,,,нет production snapshots
+snapshot_rule_test,FIL-USDT@2026-11-13T07:37:22.810Z#3878,other,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,-3.7579704246370804,-3.7579704246370804,,,,,,,нет production snapshots
+first_changes,OP-USDT@2026-11-13T07:37:22.307Z#3879,other,0,,,,,,,,,,,,,,-2.28088701161564,false,,,,,,,,,,,,,
+snapshot_rule_test,OP-USDT@2026-11-13T07:37:22.307Z#3879,other,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,-2.28088701161564,-2.28088701161564,,,,,,,нет production snapshots
+snapshot_rule_test,OP-USDT@2026-11-13T07:37:22.307Z#3879,other,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-2.28088701161564,-2.28088701161564,,,,,,,нет production snapshots
+snapshot_rule_test,OP-USDT@2026-11-13T07:37:22.307Z#3879,other,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,-2.28088701161564,-2.28088701161564,,,,,,,нет production snapshots
+first_changes,ZBT-USDT@2026-11-13T08:35:56.704Z#3880,other,0,,,,,,,,,,,,,,-3.0596096360119507,false,,,,,,,,,,,,,
+snapshot_rule_test,ZBT-USDT@2026-11-13T08:35:56.704Z#3880,other,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,-3.0596096360119507,-3.0596096360119507,,,,,,,нет production snapshots
+snapshot_rule_test,ZBT-USDT@2026-11-13T08:35:56.704Z#3880,other,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-3.0596096360119507,-3.0596096360119507,,,,,,,нет production snapshots
+snapshot_rule_test,ZBT-USDT@2026-11-13T08:35:56.704Z#3880,other,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,-3.0596096360119507,-3.0596096360119507,,,,,,,нет production snapshots
+first_changes,NEAR-USDT@2026-11-13T09:06:07.555Z#3881,other,0,,,,,,,,,,,,,,-5.218377765172988,false,,,,,,,,,,,,,
+snapshot_rule_test,NEAR-USDT@2026-11-13T09:06:07.555Z#3881,other,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,-5.218377765172988,-5.218377765172988,,,,,,,нет production snapshots
+snapshot_rule_test,NEAR-USDT@2026-11-13T09:06:07.555Z#3881,other,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-5.218377765172988,-5.218377765172988,,,,,,,нет production snapshots
+snapshot_rule_test,NEAR-USDT@2026-11-13T09:06:07.555Z#3881,other,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,-5.218377765172988,-5.218377765172988,,,,,,,нет production snapshots
+first_changes,SUI-USDT@2026-11-13T10:06:23.577Z#3882,other,0,,,,,,,,,,,,,,-0.7731637361266919,false,,,,,,,,,,,,,
+snapshot_rule_test,SUI-USDT@2026-11-13T10:06:23.577Z#3882,other,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,-0.7731637361266919,-0.7731637361266919,,,,,,,нет production snapshots
+snapshot_rule_test,SUI-USDT@2026-11-13T10:06:23.577Z#3882,other,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-0.7731637361266919,-0.7731637361266919,,,,,,,нет production snapshots
+snapshot_rule_test,SUI-USDT@2026-11-13T10:06:23.577Z#3882,other,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,-0.7731637361266919,-0.7731637361266919,,,,,,,нет production snapshots
+first_changes,APT-USDT@2026-11-13T10:06:23.824Z#3883,other,0,,,,,,,,,,,,,,-4.298892988929892,false,,,,,,,,,,,,,
+snapshot_rule_test,APT-USDT@2026-11-13T10:06:23.824Z#3883,other,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,-4.298892988929892,-4.298892988929892,,,,,,,нет production snapshots
+snapshot_rule_test,APT-USDT@2026-11-13T10:06:23.824Z#3883,other,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-4.298892988929892,-4.298892988929892,,,,,,,нет production snapshots
+snapshot_rule_test,APT-USDT@2026-11-13T10:06:23.824Z#3883,other,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,-4.298892988929892,-4.298892988929892,,,,,,,нет production snapshots
+first_changes,TIA-USDT@2026-11-13T10:06:24.079Z#3884,bad,0,,,,,,,,,,,,,,-6.000000000000005,false,,,,,,,,,,,,,
+snapshot_rule_test,TIA-USDT@2026-11-13T10:06:24.079Z#3884,bad,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,-6.000000000000005,-6.000000000000005,,,,,,,нет production snapshots
+snapshot_rule_test,TIA-USDT@2026-11-13T10:06:24.079Z#3884,bad,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-6.000000000000005,-6.000000000000005,,,,,,,нет production snapshots
+snapshot_rule_test,TIA-USDT@2026-11-13T10:06:24.079Z#3884,bad,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,-6.000000000000005,-6.000000000000005,,,,,,,нет production snapshots
+first_changes,PAXG-USDT@2026-11-13T10:06:24.577Z#3885,other,0,,,,,,,,,,,,,,-0.2783777051302061,false,,,,,,,,,,,,,
+snapshot_rule_test,PAXG-USDT@2026-11-13T10:06:24.577Z#3885,other,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,-0.2783777051302061,-0.2783777051302061,,,,,,,нет production snapshots
+snapshot_rule_test,PAXG-USDT@2026-11-13T10:06:24.577Z#3885,other,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-0.2783777051302061,-0.2783777051302061,,,,,,,нет production snapshots
+snapshot_rule_test,PAXG-USDT@2026-11-13T10:06:24.577Z#3885,other,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,-0.2783777051302061,-0.2783777051302061,,,,,,,нет production snapshots
+first_changes,PIEVERSE-USDT@2026-11-13T10:36:01.688Z#3886,champion,0,,,,,,,,,,,,,,0,false,,,,,,,,,,,,,
+snapshot_rule_test,PIEVERSE-USDT@2026-11-13T10:36:01.688Z#3886,champion,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,0,0,,,,,,,нет production snapshots
+snapshot_rule_test,PIEVERSE-USDT@2026-11-13T10:36:01.688Z#3886,champion,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,0,0,,,,,,,нет production snapshots
+snapshot_rule_test,PIEVERSE-USDT@2026-11-13T10:36:01.688Z#3886,champion,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,0,0,,,,,,,нет production snapshots
+first_changes,LAB-USDT@2026-11-13T11:00:00.000Z#3887,bad,0,,,,,,,,,,,,,,-6.000000000000005,false,,,,,,,,,,,,,
+snapshot_rule_test,LAB-USDT@2026-11-13T11:00:00.000Z#3887,bad,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,-6.000000000000005,-6.000000000000005,,,,,,,нет production snapshots
+snapshot_rule_test,LAB-USDT@2026-11-13T11:00:00.000Z#3887,bad,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-6.000000000000005,-6.000000000000005,,,,,,,нет production snapshots
+snapshot_rule_test,LAB-USDT@2026-11-13T11:00:00.000Z#3887,bad,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,-6.000000000000005,-6.000000000000005,,,,,,,нет production snapshots
+first_changes,ARX-USDT@2026-11-13T11:00:00.000Z#3888,champion,0,,,,,,,,,,,,,,0,false,,,,,,,,,,,,,
+snapshot_rule_test,ARX-USDT@2026-11-13T11:00:00.000Z#3888,champion,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,0,0,,,,,,,нет production snapshots
+snapshot_rule_test,ARX-USDT@2026-11-13T11:00:00.000Z#3888,champion,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,0,0,,,,,,,нет production snapshots
+snapshot_rule_test,ARX-USDT@2026-11-13T11:00:00.000Z#3888,champion,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,0,0,,,,,,,нет production snapshots
+first_changes,RIVER-USDT@2026-11-13T11:00:00.000Z#3889,other,0,,,,,,,,,,,,,,-2.6474622770919054,false,,,,,,,,,,,,,
+snapshot_rule_test,RIVER-USDT@2026-11-13T11:00:00.000Z#3889,other,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,-2.6474622770919054,-2.6474622770919054,,,,,,,нет production snapshots
+snapshot_rule_test,RIVER-USDT@2026-11-13T11:00:00.000Z#3889,other,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-2.6474622770919054,-2.6474622770919054,,,,,,,нет production snapshots
+snapshot_rule_test,RIVER-USDT@2026-11-13T11:00:00.000Z#3889,other,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,-2.6474622770919054,-2.6474622770919054,,,,,,,нет production snapshots
+first_changes,HYPE-USDT@2026-11-13T11:00:00.000Z#3890,other,0,,,,,,,,,,,,,,-2.3866250970034475,false,,,,,,,,,,,,,
+snapshot_rule_test,HYPE-USDT@2026-11-13T11:00:00.000Z#3890,other,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,-2.3866250970034475,-2.3866250970034475,,,,,,,нет production snapshots
+snapshot_rule_test,HYPE-USDT@2026-11-13T11:00:00.000Z#3890,other,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-2.3866250970034475,-2.3866250970034475,,,,,,,нет production snapshots
+snapshot_rule_test,HYPE-USDT@2026-11-13T11:00:00.000Z#3890,other,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,-2.3866250970034475,-2.3866250970034475,,,,,,,нет production snapshots
+first_changes,VIRTUAL-USDT@2026-11-13T11:35:43.430Z#3891,other,0,,,,,,,,,,,,,,-0.8123791102514488,false,,,,,,,,,,,,,
+snapshot_rule_test,VIRTUAL-USDT@2026-11-13T11:35:43.430Z#3891,other,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,-0.8123791102514488,-0.8123791102514488,,,,,,,нет production snapshots
+snapshot_rule_test,VIRTUAL-USDT@2026-11-13T11:35:43.430Z#3891,other,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-0.8123791102514488,-0.8123791102514488,,,,,,,нет production snapshots
+snapshot_rule_test,VIRTUAL-USDT@2026-11-13T11:35:43.430Z#3891,other,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,-0.8123791102514488,-0.8123791102514488,,,,,,,нет production snapshots
+first_changes,XAUT-USDT@2026-11-13T17:06:56.212Z#3896,other,0,,,,,,,,,,,,,,-0.15180735955883096,false,,,,,,,,,,,,,
+snapshot_rule_test,XAUT-USDT@2026-11-13T17:06:56.212Z#3896,other,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,-0.15180735955883096,-0.15180735955883096,,,,,,,нет production snapshots
+snapshot_rule_test,XAUT-USDT@2026-11-13T17:06:56.212Z#3896,other,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-0.15180735955883096,-0.15180735955883096,,,,,,,нет production snapshots
+snapshot_rule_test,XAUT-USDT@2026-11-13T17:06:56.212Z#3896,other,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,-0.15180735955883096,-0.15180735955883096,,,,,,,нет production snapshots
+first_changes,FET-USDT@2026-11-13T17:00:00.000Z#3897,bad,0,,,,,,,,,,,,,,-6.000000000000005,false,,,,,,,,,,,,,
+snapshot_rule_test,FET-USDT@2026-11-13T17:00:00.000Z#3897,bad,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,-6.000000000000005,-6.000000000000005,,,,,,,нет production snapshots
+snapshot_rule_test,FET-USDT@2026-11-13T17:00:00.000Z#3897,bad,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-6.000000000000005,-6.000000000000005,,,,,,,нет production snapshots
+snapshot_rule_test,FET-USDT@2026-11-13T17:00:00.000Z#3897,bad,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,-6.000000000000005,-6.000000000000005,,,,,,,нет production snapshots
+first_changes,STO-USDT@2026-11-13T18:06:12.727Z#3898,ambiguous,0,,,,,,,,,,,,,,,false,,,,,,,,,,,,,
+snapshot_rule_test,STO-USDT@2026-11-13T18:06:12.727Z#3898,ambiguous,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,,,,,,,,,нет production snapshots
+snapshot_rule_test,STO-USDT@2026-11-13T18:06:12.727Z#3898,ambiguous,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,,,,,,,,,нет production snapshots
+snapshot_rule_test,STO-USDT@2026-11-13T18:06:12.727Z#3898,ambiguous,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,,,,,,,,,нет production snapshots
+first_changes,ZK-USDT@2026-11-13T18:00:00.000Z#3899,bad,0,,,,,,,,,,,,,,-6.000000000000005,false,,,,,,,,,,,,,
+snapshot_rule_test,ZK-USDT@2026-11-13T18:00:00.000Z#3899,bad,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,-6.000000000000005,-6.000000000000005,,,,,,,нет production snapshots
+snapshot_rule_test,ZK-USDT@2026-11-13T18:00:00.000Z#3899,bad,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-6.000000000000005,-6.000000000000005,,,,,,,нет production snapshots
+snapshot_rule_test,ZK-USDT@2026-11-13T18:00:00.000Z#3899,bad,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,-6.000000000000005,-6.000000000000005,,,,,,,нет production snapshots
+first_changes,UB-USDT@2026-11-13T18:00:00.000Z#3900,bad,0,,,,,,,,,,,,,,-6.000000000000005,false,,,,,,,,,,,,,
+snapshot_rule_test,UB-USDT@2026-11-13T18:00:00.000Z#3900,bad,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,-6.000000000000005,-6.000000000000005,,,,,,,нет production snapshots
+snapshot_rule_test,UB-USDT@2026-11-13T18:00:00.000Z#3900,bad,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-6.000000000000005,-6.000000000000005,,,,,,,нет production snapshots
+snapshot_rule_test,UB-USDT@2026-11-13T18:00:00.000Z#3900,bad,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,-6.000000000000005,-6.000000000000005,,,,,,,нет production snapshots
+first_changes,ARKM-USDT@2026-11-13T18:00:00.000Z#3901,bad,0,,,,,,,,,,,,,,-6.000000000000016,false,,,,,,,,,,,,,
+snapshot_rule_test,ARKM-USDT@2026-11-13T18:00:00.000Z#3901,bad,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,-6.000000000000016,-6.000000000000016,,,,,,,нет production snapshots
+snapshot_rule_test,ARKM-USDT@2026-11-13T18:00:00.000Z#3901,bad,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-6.000000000000016,-6.000000000000016,,,,,,,нет production snapshots
+snapshot_rule_test,ARKM-USDT@2026-11-13T18:00:00.000Z#3901,bad,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,-6.000000000000016,-6.000000000000016,,,,,,,нет production snapshots
+first_changes,ORCA-USDT@2026-11-13T18:00:00.000Z#3902,bad,0,,,,,,,,,,,,,,-6.000000000000005,false,,,,,,,,,,,,,
+snapshot_rule_test,ORCA-USDT@2026-11-13T18:00:00.000Z#3902,bad,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,-6.000000000000005,-6.000000000000005,,,,,,,нет production snapshots
+snapshot_rule_test,ORCA-USDT@2026-11-13T18:00:00.000Z#3902,bad,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-6.000000000000005,-6.000000000000005,,,,,,,нет production snapshots
+snapshot_rule_test,ORCA-USDT@2026-11-13T18:00:00.000Z#3902,bad,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,-6.000000000000005,-6.000000000000005,,,,,,,нет production snapshots
+first_changes,STX-USDT@2026-11-13T19:00:00.000Z#3903,other,0,,,,,,,,,,,,,,-5.142269454919446,false,,,,,,,,,,,,,
+snapshot_rule_test,STX-USDT@2026-11-13T19:00:00.000Z#3903,other,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,-5.142269454919446,-5.142269454919446,,,,,,,нет production snapshots
+snapshot_rule_test,STX-USDT@2026-11-13T19:00:00.000Z#3903,other,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-5.142269454919446,-5.142269454919446,,,,,,,нет production snapshots
+snapshot_rule_test,STX-USDT@2026-11-13T19:00:00.000Z#3903,other,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,-5.142269454919446,-5.142269454919446,,,,,,,нет production snapshots
+first_changes,CNPY-USDT@2026-11-13T19:00:00.000Z#3904,bad,0,,,,,,,,,,,,,,-6.000000000000005,false,,,,,,,,,,,,,
+snapshot_rule_test,CNPY-USDT@2026-11-13T19:00:00.000Z#3904,bad,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,-6.000000000000005,-6.000000000000005,,,,,,,нет production snapshots
+snapshot_rule_test,CNPY-USDT@2026-11-13T19:00:00.000Z#3904,bad,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-6.000000000000005,-6.000000000000005,,,,,,,нет production snapshots
+snapshot_rule_test,CNPY-USDT@2026-11-13T19:00:00.000Z#3904,bad,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,-6.000000000000005,-6.000000000000005,,,,,,,нет production snapshots
+first_changes,FOLKS-USDT@2026-11-14T01:00:00.000Z#3909,other,0,,,,,,,,,,,,,,-5.178571428571432,false,,,,,,,,,,,,,
+snapshot_rule_test,FOLKS-USDT@2026-11-14T01:00:00.000Z#3909,other,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,-5.178571428571432,-5.178571428571432,,,,,,,нет production snapshots
+snapshot_rule_test,FOLKS-USDT@2026-11-14T01:00:00.000Z#3909,other,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-5.178571428571432,-5.178571428571432,,,,,,,нет production snapshots
+snapshot_rule_test,FOLKS-USDT@2026-11-14T01:00:00.000Z#3909,other,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,-5.178571428571432,-5.178571428571432,,,,,,,нет production snapshots
+first_changes,GUN-USDT@2026-11-14T12:00:00.000Z#3912,bad,0,,,,,,,,,,,,,,-6.000000000000016,false,,,,,,,,,,,,,
+snapshot_rule_test,GUN-USDT@2026-11-14T12:00:00.000Z#3912,bad,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,-6.000000000000016,-6.000000000000016,,,,,,,нет production snapshots
+snapshot_rule_test,GUN-USDT@2026-11-14T12:00:00.000Z#3912,bad,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-6.000000000000016,-6.000000000000016,,,,,,,нет production snapshots
+snapshot_rule_test,GUN-USDT@2026-11-14T12:00:00.000Z#3912,bad,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,-6.000000000000016,-6.000000000000016,,,,,,,нет production snapshots
+first_changes,IMX-USDT@2026-11-15T00:00:00.000Z#3918,other,0,,,,,,,,,,,,,,-1.4403292181069949,false,,,,,,,,,,,,,
+snapshot_rule_test,IMX-USDT@2026-11-15T00:00:00.000Z#3918,other,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,-1.4403292181069949,-1.4403292181069949,,,,,,,нет production snapshots
+snapshot_rule_test,IMX-USDT@2026-11-15T00:00:00.000Z#3918,other,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-1.4403292181069949,-1.4403292181069949,,,,,,,нет production snapshots
+snapshot_rule_test,IMX-USDT@2026-11-15T00:00:00.000Z#3918,other,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,-1.4403292181069949,-1.4403292181069949,,,,,,,нет production snapshots
+first_changes,QNT-USDT@2026-11-15T02:00:00.000Z#3919,champion,0,,,,,,,,,,,,,,4.7668900055834795,false,,,,,,,,,,,,,
+snapshot_rule_test,QNT-USDT@2026-11-15T02:00:00.000Z#3919,champion,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,4.7668900055834795,4.7668900055834795,,,,,,,нет production snapshots
+snapshot_rule_test,QNT-USDT@2026-11-15T02:00:00.000Z#3919,champion,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,4.7668900055834795,4.7668900055834795,,,,,,,нет production snapshots
+snapshot_rule_test,QNT-USDT@2026-11-15T02:00:00.000Z#3919,champion,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,4.7668900055834795,4.7668900055834795,,,,,,,нет production snapshots
+first_changes,VELVET-USDT@2026-11-15T02:00:00.000Z#3920,ambiguous,0,,,,,,,,,,,,,,,false,,,,,,,,,,,,,
+snapshot_rule_test,VELVET-USDT@2026-11-15T02:00:00.000Z#3920,ambiguous,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,,,,,,,,,нет production snapshots
+snapshot_rule_test,VELVET-USDT@2026-11-15T02:00:00.000Z#3920,ambiguous,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,,,,,,,,,нет production snapshots
+snapshot_rule_test,VELVET-USDT@2026-11-15T02:00:00.000Z#3920,ambiguous,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,,,,,,,,,нет production snapshots
+first_changes,SUI-USDT@2026-11-15T03:00:00.000Z#3921,other,0,,,,,,,,,,,,,,-0.6933851060879181,false,,,,,,,,,,,,,
+snapshot_rule_test,SUI-USDT@2026-11-15T03:00:00.000Z#3921,other,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,-0.6933851060879181,-0.6933851060879181,,,,,,,нет production snapshots
+snapshot_rule_test,SUI-USDT@2026-11-15T03:00:00.000Z#3921,other,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-0.6933851060879181,-0.6933851060879181,,,,,,,нет production snapshots
+snapshot_rule_test,SUI-USDT@2026-11-15T03:00:00.000Z#3921,other,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,-0.6933851060879181,-0.6933851060879181,,,,,,,нет production snapshots
+first_changes,ATOM-USDT@2026-11-15T03:00:00.000Z#3922,other,0,,,,,,,,,,,,,,0.46403712296982924,false,,,,,,,,,,,,,
+snapshot_rule_test,ATOM-USDT@2026-11-15T03:00:00.000Z#3922,other,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,0.46403712296982924,0.46403712296982924,,,,,,,нет production snapshots
+snapshot_rule_test,ATOM-USDT@2026-11-15T03:00:00.000Z#3922,other,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,0.46403712296982924,0.46403712296982924,,,,,,,нет production snapshots
+snapshot_rule_test,ATOM-USDT@2026-11-15T03:00:00.000Z#3922,other,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,0.46403712296982924,0.46403712296982924,,,,,,,нет production snapshots
+first_changes,JTO-USDT@2026-11-15T03:00:00.000Z#3923,bad,0,,,,,,,,,,,,,,-6.000000000000005,false,,,,,,,,,,,,,
+snapshot_rule_test,JTO-USDT@2026-11-15T03:00:00.000Z#3923,bad,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,-6.000000000000005,-6.000000000000005,,,,,,,нет production snapshots
+snapshot_rule_test,JTO-USDT@2026-11-15T03:00:00.000Z#3923,bad,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-6.000000000000005,-6.000000000000005,,,,,,,нет production snapshots
+snapshot_rule_test,JTO-USDT@2026-11-15T03:00:00.000Z#3923,bad,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,-6.000000000000005,-6.000000000000005,,,,,,,нет production snapshots
+first_changes,TAO-USDT@2026-11-15T03:00:00.000Z#3924,other,0,,,,,,,,,,,,,,-0.13088319983246555,false,,,,,,,,,,,,,
+snapshot_rule_test,TAO-USDT@2026-11-15T03:00:00.000Z#3924,other,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,-0.13088319983246555,-0.13088319983246555,,,,,,,нет production snapshots
+snapshot_rule_test,TAO-USDT@2026-11-15T03:00:00.000Z#3924,other,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-0.13088319983246555,-0.13088319983246555,,,,,,,нет production snapshots
+snapshot_rule_test,TAO-USDT@2026-11-15T03:00:00.000Z#3924,other,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,-0.13088319983246555,-0.13088319983246555,,,,,,,нет production snapshots
+first_changes,GRASS-USDT@2026-11-15T03:00:00.000Z#3925,bad,0,,,,,,,,,,,,,,-6.000000000000005,false,,,,,,,,,,,,,
+snapshot_rule_test,GRASS-USDT@2026-11-15T03:00:00.000Z#3925,bad,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,-6.000000000000005,-6.000000000000005,,,,,,,нет production snapshots
+snapshot_rule_test,GRASS-USDT@2026-11-15T03:00:00.000Z#3925,bad,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-6.000000000000005,-6.000000000000005,,,,,,,нет production snapshots
+snapshot_rule_test,GRASS-USDT@2026-11-15T03:00:00.000Z#3925,bad,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,-6.000000000000005,-6.000000000000005,,,,,,,нет production snapshots
+first_changes,VET-USDT@2026-11-15T03:00:00.000Z#3926,other,0,,,,,,,,,,,,,,2.1416454622561476,false,,,,,,,,,,,,,
+snapshot_rule_test,VET-USDT@2026-11-15T03:00:00.000Z#3926,other,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,2.1416454622561476,2.1416454622561476,,,,,,,нет production snapshots
+snapshot_rule_test,VET-USDT@2026-11-15T03:00:00.000Z#3926,other,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,2.1416454622561476,2.1416454622561476,,,,,,,нет production snapshots
+snapshot_rule_test,VET-USDT@2026-11-15T03:00:00.000Z#3926,other,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,2.1416454622561476,2.1416454622561476,,,,,,,нет production snapshots
+first_changes,IO-USDT@2026-11-15T03:00:00.000Z#3927,other,0,,,,,,,,,,,,,,2.86885245901638,false,,,,,,,,,,,,,
+snapshot_rule_test,IO-USDT@2026-11-15T03:00:00.000Z#3927,other,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,2.86885245901638,2.86885245901638,,,,,,,нет production snapshots
+snapshot_rule_test,IO-USDT@2026-11-15T03:00:00.000Z#3927,other,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,2.86885245901638,2.86885245901638,,,,,,,нет production snapshots
+snapshot_rule_test,IO-USDT@2026-11-15T03:00:00.000Z#3927,other,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,2.86885245901638,2.86885245901638,,,,,,,нет production snapshots
+first_changes,EGLD-USDT@2026-11-15T03:00:00.000Z#3928,other,0,,,,,,,,,,,,,,-2.570990023023778,false,,,,,,,,,,,,,
+snapshot_rule_test,EGLD-USDT@2026-11-15T03:00:00.000Z#3928,other,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,-2.570990023023778,-2.570990023023778,,,,,,,нет production snapshots
+snapshot_rule_test,EGLD-USDT@2026-11-15T03:00:00.000Z#3928,other,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-2.570990023023778,-2.570990023023778,,,,,,,нет production snapshots
+snapshot_rule_test,EGLD-USDT@2026-11-15T03:00:00.000Z#3928,other,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,-2.570990023023778,-2.570990023023778,,,,,,,нет production snapshots
+first_changes,KERNEL-USDT@2026-11-15T03:00:00.000Z#3929,other,0,,,,,,,,,,,,,,-0.7458847736625529,false,,,,,,,,,,,,,
+snapshot_rule_test,KERNEL-USDT@2026-11-15T03:00:00.000Z#3929,other,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,-0.7458847736625529,-0.7458847736625529,,,,,,,нет production snapshots
+snapshot_rule_test,KERNEL-USDT@2026-11-15T03:00:00.000Z#3929,other,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-0.7458847736625529,-0.7458847736625529,,,,,,,нет production snapshots
+snapshot_rule_test,KERNEL-USDT@2026-11-15T03:00:00.000Z#3929,other,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,-0.7458847736625529,-0.7458847736625529,,,,,,,нет production snapshots
+first_changes,MELANIA-USDT@2026-11-15T03:00:00.000Z#3930,champion,0,,,,,,,,,,,,,,3.6355859709153115,false,,,,,,,,,,,,,
+snapshot_rule_test,MELANIA-USDT@2026-11-15T03:00:00.000Z#3930,champion,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,3.6355859709153115,3.6355859709153115,,,,,,,нет production snapshots
+snapshot_rule_test,MELANIA-USDT@2026-11-15T03:00:00.000Z#3930,champion,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,3.6355859709153115,3.6355859709153115,,,,,,,нет production snapshots
+snapshot_rule_test,MELANIA-USDT@2026-11-15T03:00:00.000Z#3930,champion,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,3.6355859709153115,3.6355859709153115,,,,,,,нет production snapshots
+first_changes,XNY-USDT@2026-11-15T03:00:00.000Z#3931,champion,0,,,,,,,,,,,,,,4.42637759710931,false,,,,,,,,,,,,,
+snapshot_rule_test,XNY-USDT@2026-11-15T03:00:00.000Z#3931,champion,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,4.42637759710931,4.42637759710931,,,,,,,нет production snapshots
+snapshot_rule_test,XNY-USDT@2026-11-15T03:00:00.000Z#3931,champion,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,4.42637759710931,4.42637759710931,,,,,,,нет production snapshots
+snapshot_rule_test,XNY-USDT@2026-11-15T03:00:00.000Z#3931,champion,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,4.42637759710931,4.42637759710931,,,,,,,нет production snapshots
+first_changes,SPK-USDT@2026-11-15T03:00:00.000Z#3932,other,0,,,,,,,,,,,,,,5.3084648493543884,false,,,,,,,,,,,,,
+snapshot_rule_test,SPK-USDT@2026-11-15T03:00:00.000Z#3932,other,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,5.3084648493543884,5.3084648493543884,,,,,,,нет production snapshots
+snapshot_rule_test,SPK-USDT@2026-11-15T03:00:00.000Z#3932,other,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,5.3084648493543884,5.3084648493543884,,,,,,,нет production snapshots
+snapshot_rule_test,SPK-USDT@2026-11-15T03:00:00.000Z#3932,other,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,5.3084648493543884,5.3084648493543884,,,,,,,нет production snapshots
+first_changes,GWEI-USDT@2026-11-15T03:00:00.000Z#3933,bad,0,,,,,,,,,,,,,,-6.000000000000005,false,,,,,,,,,,,,,
+snapshot_rule_test,GWEI-USDT@2026-11-15T03:00:00.000Z#3933,bad,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,-6.000000000000005,-6.000000000000005,,,,,,,нет production snapshots
+snapshot_rule_test,GWEI-USDT@2026-11-15T03:00:00.000Z#3933,bad,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-6.000000000000005,-6.000000000000005,,,,,,,нет production snapshots
+snapshot_rule_test,GWEI-USDT@2026-11-15T03:00:00.000Z#3933,bad,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,-6.000000000000005,-6.000000000000005,,,,,,,нет production snapshots
+first_changes,ZRX-USDT@2026-11-15T03:00:00.000Z#3934,other,0,,,,,,,,,,,,,,0.7528230865746499,false,,,,,,,,,,,,,
+snapshot_rule_test,ZRX-USDT@2026-11-15T03:00:00.000Z#3934,other,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,0.7528230865746499,0.7528230865746499,,,,,,,нет production snapshots
+snapshot_rule_test,ZRX-USDT@2026-11-15T03:00:00.000Z#3934,other,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,0.7528230865746499,0.7528230865746499,,,,,,,нет production snapshots
+snapshot_rule_test,ZRX-USDT@2026-11-15T03:00:00.000Z#3934,other,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,0.7528230865746499,0.7528230865746499,,,,,,,нет production snapshots
+first_changes,ARPA-USDT@2026-11-15T03:00:00.000Z#3935,other,0,,,,,,,,,,,,,,1.1914998157474432,false,,,,,,,,,,,,,
+snapshot_rule_test,ARPA-USDT@2026-11-15T03:00:00.000Z#3935,other,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,1.1914998157474432,1.1914998157474432,,,,,,,нет production snapshots
+snapshot_rule_test,ARPA-USDT@2026-11-15T03:00:00.000Z#3935,other,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,1.1914998157474432,1.1914998157474432,,,,,,,нет production snapshots
+snapshot_rule_test,ARPA-USDT@2026-11-15T03:00:00.000Z#3935,other,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,1.1914998157474432,1.1914998157474432,,,,,,,нет production snapshots
+first_changes,ZEREBRO-USDT@2026-11-15T03:00:00.000Z#3936,other,0,,,,,,,,,,,,,,2.9981701309060194,false,,,,,,,,,,,,,
+snapshot_rule_test,ZEREBRO-USDT@2026-11-15T03:00:00.000Z#3936,other,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,2.9981701309060194,2.9981701309060194,,,,,,,нет production snapshots
+snapshot_rule_test,ZEREBRO-USDT@2026-11-15T03:00:00.000Z#3936,other,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,2.9981701309060194,2.9981701309060194,,,,,,,нет production snapshots
+snapshot_rule_test,ZEREBRO-USDT@2026-11-15T03:00:00.000Z#3936,other,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,2.9981701309060194,2.9981701309060194,,,,,,,нет production snapshots
+first_changes,ALICE-USDT@2026-11-15T03:00:00.000Z#3937,other,0,,,,,,,,,,,,,,-0.37771482530689626,false,,,,,,,,,,,,,
+snapshot_rule_test,ALICE-USDT@2026-11-15T03:00:00.000Z#3937,other,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,-0.37771482530689626,-0.37771482530689626,,,,,,,нет production snapshots
+snapshot_rule_test,ALICE-USDT@2026-11-15T03:00:00.000Z#3937,other,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-0.37771482530689626,-0.37771482530689626,,,,,,,нет production snapshots
+snapshot_rule_test,ALICE-USDT@2026-11-15T03:00:00.000Z#3937,other,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,-0.37771482530689626,-0.37771482530689626,,,,,,,нет production snapshots
+first_changes,HEI-USDT@2026-11-16T17:00:00.000Z#3949,bad,0,,,,,,,,,,,,,,-6.000000000000005,false,,,,,,,,,,,,,
+snapshot_rule_test,HEI-USDT@2026-11-16T17:00:00.000Z#3949,bad,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,-6.000000000000005,-6.000000000000005,,,,,,,нет production snapshots
+snapshot_rule_test,HEI-USDT@2026-11-16T17:00:00.000Z#3949,bad,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-6.000000000000005,-6.000000000000005,,,,,,,нет production snapshots
+snapshot_rule_test,HEI-USDT@2026-11-16T17:00:00.000Z#3949,bad,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,-6.000000000000005,-6.000000000000005,,,,,,,нет production snapshots
+first_changes,MMT-USDT@2026-11-17T14:00:00.000Z#3953,ambiguous,0,,,,,,,,,,,,,,,false,,,,,,,,,,,,,
+snapshot_rule_test,MMT-USDT@2026-11-17T14:00:00.000Z#3953,ambiguous,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,,,,,,,,,нет production snapshots
+snapshot_rule_test,MMT-USDT@2026-11-17T14:00:00.000Z#3953,ambiguous,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,,,,,,,,,нет production snapshots
+snapshot_rule_test,MMT-USDT@2026-11-17T14:00:00.000Z#3953,ambiguous,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,,,,,,,,,нет production snapshots
+first_changes,GALA-USDT@2026-11-17T21:00:00.000Z#3956,bad,181,2026-11-19T14:45:13.928142,2026-11-19T09:08:24.253074,2026-11-19T12:05:11.640984,2026-11-19T09:08:24.253074,2026-11-19T09:25:10.063177,2026-11-19T12:35:30.794435,,,,,,,,-6.000000000000005,true,,,,,,,,,,,,,
+snapshot_rule_test,GALA-USDT@2026-11-17T21:00:00.000Z#3956,bad,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,2026-11-19T16:56:31.422004,2631.4151166666666,-2.0497804,-6.000000000000005,-2.0497804,,,,,,,condition not reached
+snapshot_rule_test,GALA-USDT@2026-11-17T21:00:00.000Z#3956,bad,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-6.000000000000005,-6.000000000000005,,,,,,,condition not reached
+snapshot_rule_test,GALA-USDT@2026-11-17T21:00:00.000Z#3956,bad,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,2026-11-20T00:26:10.037702,3081.0633333333335,-2.1229868,-6.000000000000005,-6.000000000000005,,,,,-5.999999999999995,-6,condition not reached
+first_changes,PIEVERSE-USDT@2026-11-18T00:00:00.000Z#3958,ambiguous,0,,,,,,,,,,,,,,,false,,,,,,,,,,,,,
+snapshot_rule_test,PIEVERSE-USDT@2026-11-18T00:00:00.000Z#3958,ambiguous,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,,,,,,,,,нет production snapshots
+snapshot_rule_test,PIEVERSE-USDT@2026-11-18T00:00:00.000Z#3958,ambiguous,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,,,,,,,,,нет production snapshots
+snapshot_rule_test,PIEVERSE-USDT@2026-11-18T00:00:00.000Z#3958,ambiguous,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,,,,,,,,,нет production snapshots
+first_changes,EVAA-USDT@2026-11-18T17:00:00.000Z#3963,ambiguous,0,,,,,,,,,,,,,,,false,,,,,,,,,,,,,
+snapshot_rule_test,EVAA-USDT@2026-11-18T17:00:00.000Z#3963,ambiguous,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,,,,,,,,,нет production snapshots
+snapshot_rule_test,EVAA-USDT@2026-11-18T17:00:00.000Z#3963,ambiguous,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,,,,,,,,,нет production snapshots
+snapshot_rule_test,EVAA-USDT@2026-11-18T17:00:00.000Z#3963,ambiguous,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,,,,,,,,,нет production snapshots
+first_changes,NIGHT-USDT@2026-11-19T11:00:00.000Z#3971,bad,169,2026-11-19T11:06:27.434104,2026-11-19T11:06:27.434104,2026-11-19T11:06:27.434104,2026-11-19T11:06:27.434104,2026-11-19T11:06:27.434104,2026-11-19T15:05:26.583999,,,,,,,,-6.000000000000005,true,,,,,,,,,,,,,
+snapshot_rule_test,NIGHT-USDT@2026-11-19T11:00:00.000Z#3971,bad,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,2026-11-19T15:35:54.671684,271.2972,-2.4417562,-6.000000000000005,-2.4417562,,,,,,,condition not reached
+snapshot_rule_test,NIGHT-USDT@2026-11-19T11:00:00.000Z#3971,bad,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-6.000000000000005,-6.000000000000005,,,,,,,condition not reached
+snapshot_rule_test,NIGHT-USDT@2026-11-19T11:00:00.000Z#3971,bad,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,2026-11-20T06:26:22.724912,1161.7785833333332,-2.016129,-6.000000000000005,-6.000000000000005,,,,,-5.999999999999995,-6,condition not reached
+first_changes,GRVT-USDT@2026-11-19T14:00:00.000Z#3972,bad,224,2026-11-19T14:45:13.131192,2026-11-19T14:35:00.105198,2026-11-19T14:35:00.105198,2026-11-19T14:45:13.131192,2026-11-19T15:15:34.559008,2026-11-19T14:35:00.105198,,,,,,,,-6.000000000000005,true,,,,,,,,,,,,,
+snapshot_rule_test,GRVT-USDT@2026-11-19T14:00:00.000Z#3972,bad,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,2026-11-20T04:15:12.875669,820.5594333333333,-2.008521,-6.000000000000005,-2.008521,,,,,,,condition not reached
+snapshot_rule_test,GRVT-USDT@2026-11-19T14:00:00.000Z#3972,bad,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,2026-11-19T15:25:40.61104,51.060766666666666,6.7559342,-6.000000000000005,-6.000000000000005,0,2026-11-19T21:15:00.000Z,breakeven_stop,closed,,,condition not reached
+snapshot_rule_test,GRVT-USDT@2026-11-19T14:00:00.000Z#3972,bad,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,2026-11-20T05:25:39.127351,891.0220833333333,-2.4345708,-6.000000000000005,-6.000000000000005,,,,,-6.000000000000005,-6.000000000000005,condition not reached
+first_changes,OPG-USDT@2026-11-19T15:00:00.000Z#3973,other,433,2026-11-19T15:25:43.860649,2026-11-19T15:05:27.513228,2026-11-19T15:05:27.513228,2026-11-19T15:05:27.513228,2026-11-19T15:15:35.012574,2026-11-19T15:46:08.451887,,,,,,,,2.9389600602863553,true,,,,,,,,,,,,,
+snapshot_rule_test,OPG-USDT@2026-11-19T15:00:00.000Z#3973,other,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,2026-11-20T15:47:03.825539,1481.9512,-2.712886,2.9389600602863553,-2.712886,,,,,,,condition not reached
+snapshot_rule_test,OPG-USDT@2026-11-19T15:00:00.000Z#3973,other,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,2.9389600602863553,2.9389600602863553,,,,,,,condition not reached
+snapshot_rule_test,OPG-USDT@2026-11-19T15:00:00.000Z#3973,other,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,2.9389600602863553,2.9389600602863553,,,,,,,condition not reached
+first_changes,IRYS-USDT@2026-11-20T01:04:18.568Z#3975,bad,7,2026-11-20T01:14:48.262318,2026-11-20T01:14:48.262318,2026-11-20T02:05:26.300127,2026-11-20T01:14:48.262318,2026-11-20T01:35:02.765988,2026-11-20T01:04:37.428162,,,,,,,,-6.000000000000016,true,,,,,,,,,,,,,
+snapshot_rule_test,IRYS-USDT@2026-11-20T01:04:18.568Z#3975,bad,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,-6.000000000000016,-6.000000000000016,,,,,,,condition not reached
+snapshot_rule_test,IRYS-USDT@2026-11-20T01:04:18.568Z#3975,bad,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-6.000000000000016,-6.000000000000016,,,,,,,condition not reached
+snapshot_rule_test,IRYS-USDT@2026-11-20T01:04:18.568Z#3975,bad,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,-6.000000000000016,-6.000000000000016,,,,,,,condition not reached
+first_changes,DASH-USDT@2026-11-21T09:00:00.000Z#3982,champion,324,2026-11-21T09:08:05.476462,2026-11-21T09:08:05.476462,2026-11-21T09:08:05.476462,2026-11-21T09:08:05.476462,2026-11-21T09:18:19.047876,2026-11-21T09:18:19.047876,,,,,,,,6.527170518425973,true,,,,,,,,,,,,,
+snapshot_rule_test,DASH-USDT@2026-11-21T09:00:00.000Z#3982,champion,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,6.527170518425973,6.527170518425973,,,,,,,condition not reached
+snapshot_rule_test,DASH-USDT@2026-11-21T09:00:00.000Z#3982,champion,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,2026-11-21T13:48:28.476421,280.6417833333333,5.2154903,6.527170518425973,6.527170518425973,6.527170518425973,2026-11-25T09:00:00.000Z,4d_timeout,closed,,,condition not reached
+snapshot_rule_test,DASH-USDT@2026-11-21T09:00:00.000Z#3982,champion,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,6.527170518425973,6.527170518425973,,,,,,,condition not reached
+first_changes,1000XEC-USDT@2026-11-21T09:00:00.000Z#3983,other,324,2026-11-21T09:08:07.865181,2026-11-21T09:08:07.865181,2026-11-21T09:08:07.865181,2026-11-21T09:08:07.865181,2026-11-21T09:18:17.022808,2026-11-21T11:48:30.616514,,,,,,,,0.8894279361228996,true,,,,,,,,,,,,,
+snapshot_rule_test,1000XEC-USDT@2026-11-21T09:00:00.000Z#3983,other,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,0.8894279361228996,0.8894279361228996,,,,,,,condition not reached
+snapshot_rule_test,1000XEC-USDT@2026-11-21T09:00:00.000Z#3983,other,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,0.8894279361228996,0.8894279361228996,,,,,,,condition not reached
+snapshot_rule_test,1000XEC-USDT@2026-11-21T09:00:00.000Z#3983,other,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,0.8894279361228996,0.8894279361228996,,,,,,,condition not reached
+first_changes,AVAX-USDT@2026-11-21T09:00:00.000Z#3984,champion,324,2026-11-21T09:08:08.408069,2026-11-21T09:08:08.408069,2026-11-21T09:08:08.408069,2026-11-21T09:08:08.408069,2026-11-21T09:18:17.535213,2026-11-21T11:48:31.387201,,,,,,,,2.6228472112498125,true,,,,,,,,,,,,,
+snapshot_rule_test,AVAX-USDT@2026-11-21T09:00:00.000Z#3984,champion,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,2.6228472112498125,2.6228472112498125,,,,,,,condition not reached
+snapshot_rule_test,AVAX-USDT@2026-11-21T09:00:00.000Z#3984,champion,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,2026-11-21T13:38:10.247577,270.3471166666667,5.056091,2.6228472112498125,2.6228472112498125,2.6228472112498125,2026-11-25T09:00:00.000Z,4d_timeout,closed,,,condition not reached
+snapshot_rule_test,AVAX-USDT@2026-11-21T09:00:00.000Z#3984,champion,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,2.6228472112498125,2.6228472112498125,,,,,,,condition not reached
+first_changes,COMP-USDT@2026-11-21T09:00:00.000Z#3985,other,324,2026-11-21T09:08:08.944824,2026-11-21T09:08:08.944824,2026-11-21T09:18:18.334319,2026-11-21T09:08:08.944824,2026-11-21T09:08:08.944824,2026-11-21T09:18:18.334319,,,,,,,,3.5308198683423164,true,,,,,,,,,,,,,
+snapshot_rule_test,COMP-USDT@2026-11-21T09:00:00.000Z#3985,other,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,3.5308198683423164,3.5308198683423164,,,,,,,condition not reached
+snapshot_rule_test,COMP-USDT@2026-11-21T09:00:00.000Z#3985,other,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,2026-11-24T07:37:12.287924,4229.29435,5.445841,3.5308198683423164,3.5308198683423164,3.5308198683423164,2026-11-25T09:00:00.000Z,4d_timeout,closed,,,condition not reached
+snapshot_rule_test,COMP-USDT@2026-11-21T09:00:00.000Z#3985,other,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,3.5308198683423164,3.5308198683423164,,,,,,,condition not reached
+first_changes,VET-USDT@2026-11-21T10:00:00.000Z#3986,champion,324,2026-11-21T10:27:20.667191,2026-11-21T10:09:08.065516,2026-11-21T10:09:08.065516,2026-11-21T10:09:08.065516,2026-11-21T10:09:08.065516,2026-11-21T10:09:08.065516,,,,,,,,5.01342882721576,true,,,,,,,,,,,,,
+snapshot_rule_test,VET-USDT@2026-11-21T10:00:00.000Z#3986,champion,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,5.01342882721576,5.01342882721576,,,,,,,condition not reached
+snapshot_rule_test,VET-USDT@2026-11-21T10:00:00.000Z#3986,champion,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,2026-11-23T08:08:39.675939,2761.323983333333,5.2372427,5.01342882721576,5.01342882721576,5.01342882721576,2026-11-25T10:00:00.000Z,4d_timeout,closed,,,condition not reached
+snapshot_rule_test,VET-USDT@2026-11-21T10:00:00.000Z#3986,champion,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,5.01342882721576,5.01342882721576,,,,,,,condition not reached
+first_changes,ORCA-USDT@2026-11-21T12:00:00.000Z#3989,champion,323,2026-11-21T12:47:14.512469,2026-11-21T12:37:08.895436,2026-11-21T12:37:08.895436,2026-11-21T12:37:08.895436,2026-11-21T12:37:08.895436,2026-11-21T12:47:14.512469,,,,,,,,0,true,,,,,,,,,,,,,
+snapshot_rule_test,ORCA-USDT@2026-11-21T12:00:00.000Z#3989,champion,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,0,0,,,,,,,condition not reached
+snapshot_rule_test,ORCA-USDT@2026-11-21T12:00:00.000Z#3989,champion,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,2026-11-21T13:58:38.719384,81.70501666666667,8.722467,0,0,0,2026-11-25T09:30:00.000Z,breakeven_stop,closed,,,condition not reached
+snapshot_rule_test,ORCA-USDT@2026-11-21T12:00:00.000Z#3989,champion,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,0,0,,,,,,,condition not reached
+first_changes,BEAT-USDT@2026-11-23T08:00:00.000Z#3999,bad,46,2026-11-23T08:06:35.462327,2026-11-23T08:06:35.462327,2026-11-24T09:35:10.228695,2026-11-23T08:06:35.462327,2026-11-23T12:45:14.353186,2026-11-23T08:45:08.700257,,,,,,,,-6.000000000000005,true,,,,,,,,,,,,,
+snapshot_rule_test,BEAT-USDT@2026-11-23T08:00:00.000Z#3999,bad,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,2026-11-23T09:36:03.748015,91.11871666666667,-2.0103939,-6.000000000000005,-2.0103939,,,,,,,condition not reached
+snapshot_rule_test,BEAT-USDT@2026-11-23T08:00:00.000Z#3999,bad,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-6.000000000000005,-6.000000000000005,,,,,,,condition not reached
+snapshot_rule_test,BEAT-USDT@2026-11-23T08:00:00.000Z#3999,bad,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,2026-11-24T09:45:18.157129,1540.412,-4.964442,-6.000000000000005,-6.000000000000005,,,,,-6.000000000000005,-6.000000000000005,condition not reached
+first_changes,SAHARA-USDT@2026-11-24T08:00:00.000Z#4002,bad,99,2026-11-24T08:17:56.310496,2026-11-24T08:07:40.339138,2026-11-24T17:17:26.06482,2026-11-24T08:36:16.777218,2026-11-24T08:07:40.339138,2026-11-24T08:17:56.310496,,,,,,,,-5.999999999999995,true,,,,,,,,,,,,,
+snapshot_rule_test,SAHARA-USDT@2026-11-24T08:00:00.000Z#4002,bad,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,2026-11-24T12:07:15.755768,241.37258333333332,-4.013557,-5.999999999999995,-4.013557,,,,,,,condition not reached
+snapshot_rule_test,SAHARA-USDT@2026-11-24T08:00:00.000Z#4002,bad,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-5.999999999999995,-5.999999999999995,,,,,,,condition not reached
+snapshot_rule_test,SAHARA-USDT@2026-11-24T08:00:00.000Z#4002,bad,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,2026-11-24T12:17:28.742408,251.54971666666665,-3.6924725,-5.999999999999995,-5.999999999999995,,,,,-5.999999999999995,-5.999999999999995,condition not reached
+first_changes,DNA-USDT@2026-11-24T08:00:00.000Z#4003,bad,47,2026-11-24T08:36:16.395179,2026-11-24T08:07:43.088082,2026-11-24T08:07:43.088082,2026-11-24T08:07:43.088082,2026-11-24T08:07:43.088082,2026-11-24T08:17:55.902569,2026-11-24T15:45:59.428942,2026-11-24T15:37:51.67276,-5.516841,-0.2271585905594638,-49.39733987199663,36.18686112248104,-0.4137697956516442,-6.000000000000005,true,,,,,,,,,,,,,
+snapshot_rule_test,DNA-USDT@2026-11-24T08:00:00.000Z#4003,bad,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,2026-11-24T10:56:17.750747,170.395,-2.2067363,-6.000000000000005,-2.2067363,,,,,,,condition not reached
+snapshot_rule_test,DNA-USDT@2026-11-24T08:00:00.000Z#4003,bad,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-6.000000000000005,-6.000000000000005,,,,,,,condition not reached
+snapshot_rule_test,DNA-USDT@2026-11-24T08:00:00.000Z#4003,bad,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,-6.000000000000005,-6.000000000000005,,,,,,,condition not reached
+first_changes,PHA-USDT@2026-11-24T15:00:00.000Z#4004,bad,138,2026-11-24T15:37:51.920933,2026-11-24T16:06:24.677549,2026-11-24T16:36:51.464633,2026-11-24T15:46:03.472493,2026-11-24T16:16:31.525093,2026-11-24T15:37:51.920933,,,,,,,,-6.000000000000005,true,,,,,,,,,,,,,
+snapshot_rule_test,PHA-USDT@2026-11-24T15:00:00.000Z#4004,bad,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,2026-11-25T02:16:39.73157,640.63755,-2.056203,-6.000000000000005,-2.056203,,,,,,,condition not reached
+snapshot_rule_test,PHA-USDT@2026-11-24T15:00:00.000Z#4004,bad,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-6.000000000000005,-6.000000000000005,,,,,,,condition not reached
+snapshot_rule_test,PHA-USDT@2026-11-24T15:00:00.000Z#4004,bad,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,2026-11-25T03:07:18.783107,691.2352833333333,-2.0219328,-6.000000000000005,-6.000000000000005,,,,,,,condition not reached
+first_changes,BILL-USDT@2026-11-24T15:00:00.000Z#4005,bad,130,2026-11-24T15:37:52.181732,2026-11-24T16:16:32.200076,2026-11-24T15:37:52.181732,2026-11-24T15:46:03.681509,2026-11-24T16:36:50.978229,2026-11-24T16:06:24.796669,,,,,,,,-6.000000000000005,true,,,,,,,,,,,,,
+snapshot_rule_test,BILL-USDT@2026-11-24T15:00:00.000Z#4005,bad,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,2026-11-24T20:16:13.90714,280.18805,-2.0261605,-6.000000000000005,-2.0261605,,,,,,,condition not reached
+snapshot_rule_test,BILL-USDT@2026-11-24T15:00:00.000Z#4005,bad,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-6.000000000000005,-6.000000000000005,,,,,,,condition not reached
+snapshot_rule_test,BILL-USDT@2026-11-24T15:00:00.000Z#4005,bad,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,2026-11-24T22:07:34.85586,391.5264666666667,-2.3339317,-6.000000000000005,-6.000000000000005,,,,,-6.000000000000005,-6.000000000000005,condition not reached
+first_changes,SUPER-USDT@2026-11-25T17:00:00.000Z#4013,open,369,2026-11-25T17:37:13.903897,2026-11-25T17:37:13.903897,2026-11-25T17:37:13.903897,2026-11-25T17:47:20.476379,2026-11-25T17:37:13.903897,2026-11-25T17:37:13.903897,,,,,,,,,true,,,,,,,,,,,,,
+snapshot_rule_test,SUPER-USDT@2026-11-25T17:00:00.000Z#4013,open,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,,,,,,,,,condition not reached
+snapshot_rule_test,SUPER-USDT@2026-11-25T17:00:00.000Z#4013,open,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,2026-11-25T21:47:29.42999,251.93023333333332,5.290631,,,,,,open,,,condition not reached
+snapshot_rule_test,SUPER-USDT@2026-11-25T17:00:00.000Z#4013,open,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,,,,,,,,,condition not reached
+first_changes,SAGA-USDT@2026-11-25T18:00:00.000Z#4014,champion,366,2026-11-25T18:07:38.639675,2026-11-25T18:07:38.639675,2026-11-25T18:07:38.639675,2026-11-25T18:07:38.639675,2026-11-25T18:38:08.105772,2026-11-25T18:38:08.105772,,,,,,,,,true,,,,,,,,,,,,,
+snapshot_rule_test,SAGA-USDT@2026-11-25T18:00:00.000Z#4014,champion,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,,,,,,,,,condition not reached
+snapshot_rule_test,SAGA-USDT@2026-11-25T18:00:00.000Z#4014,champion,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,2026-11-26T13:37:47.269348,1171.6106333333332,5.235988,,,,,,open,,,condition not reached
+snapshot_rule_test,SAGA-USDT@2026-11-25T18:00:00.000Z#4014,champion,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,,,,,,,,,condition not reached
+first_changes,ZEC-USDT@2026-11-25T20:05:46.705Z#4018,bad,112,2026-11-25T20:07:40.952504,2026-11-25T20:26:01.808237,2026-11-25T21:16:57.004569,2026-11-25T20:07:40.952504,2026-11-25T20:07:40.952504,2026-11-25T21:06:58.918668,,,,,,,,-6.000000000000016,true,,,,,,,,,,,,,
+snapshot_rule_test,ZEC-USDT@2026-11-25T20:05:46.705Z#4018,bad,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,2026-11-26T10:47:03.610691,881.1792333333333,-2.665905,-6.000000000000016,-2.665905,,,,,,,condition not reached
+snapshot_rule_test,ZEC-USDT@2026-11-25T20:05:46.705Z#4018,bad,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-6.000000000000016,-6.000000000000016,,,,,,,condition not reached
+snapshot_rule_test,ZEC-USDT@2026-11-25T20:05:46.705Z#4018,bad,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,2026-11-26T12:06:18.078204,960.4195,-2.8678071,-6.000000000000016,-6.000000000000016,,,,,-6.000000000000005,-6.000000000000011,condition not reached
+first_changes,MEGA-USDT@2026-11-25T20:00:00.000Z#4022,bad,252,2026-11-25T20:46:31.612303,2026-11-25T21:27:04.986912,2026-11-25T22:56:21.073816,2026-11-25T20:36:23.581822,2026-11-25T21:16:56.481064,2026-11-26T00:15:22.868553,,,,,,,,-5.999999999999995,true,,,,,,,,,,,,,
+snapshot_rule_test,MEGA-USDT@2026-11-25T20:00:00.000Z#4022,bad,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,2026-11-26T06:26:50.54174,591.5663833333333,-2.0090888,-5.999999999999995,-2.0090888,,,,,,,condition not reached
+snapshot_rule_test,MEGA-USDT@2026-11-25T20:00:00.000Z#4022,bad,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-5.999999999999995,-5.999999999999995,,,,,,,condition not reached
+snapshot_rule_test,MEGA-USDT@2026-11-25T20:00:00.000Z#4022,bad,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,2026-11-26T06:26:50.54174,591.5663833333333,-2.0090888,-5.999999999999995,-5.999999999999995,,,,,-6.000000000000005,-6,condition not reached
+first_changes,AERO-USDT@2026-11-25T21:00:00.000Z#4023,open,348,2026-11-26T00:15:23.512887,2026-11-25T22:46:17.199251,2026-11-25T21:06:58.633939,2026-11-25T21:06:58.633939,2026-11-25T21:06:58.633939,2026-11-26T00:15:23.512887,,,,,,,,,true,,,,,,,,,,,,,
+snapshot_rule_test,AERO-USDT@2026-11-25T21:00:00.000Z#4023,open,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,2026-11-26T15:07:00.720082,1081.92225,-2.4311585,,-2.4311585,,,,,,,condition not reached
+snapshot_rule_test,AERO-USDT@2026-11-25T21:00:00.000Z#4023,open,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,,,,,,,,,condition not reached
+snapshot_rule_test,AERO-USDT@2026-11-25T21:00:00.000Z#4023,open,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,2026-11-27T15:45:50.565839,2560.7898333333333,-3.225006,,,,,,,,,condition not reached
+first_changes,AKT-USDT@2026-11-26T01:00:00.000Z#4026,open,324,2026-11-26T01:26:47.756418,2026-11-26T01:55:50.295981,2026-11-26T01:06:19.960301,2026-11-26T01:06:19.960301,2026-11-26T02:05:56.617397,2026-11-26T01:16:29.456479,,,,,,,,,true,,,,,,,,,,,,,
+snapshot_rule_test,AKT-USDT@2026-11-26T01:00:00.000Z#4026,open,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,,,,,,,,,condition not reached
+snapshot_rule_test,AKT-USDT@2026-11-26T01:00:00.000Z#4026,open,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,2026-11-27T07:15:56.283114,1810.1105333333333,5.1558995,,,0,2026-11-27T15:00:00.000Z,breakeven_stop,closed,,,condition not reached
+snapshot_rule_test,AKT-USDT@2026-11-26T01:00:00.000Z#4026,open,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,,,,,,,,,condition not reached
+first_changes,PUNDIX-USDT@2026-11-26T09:00:00.000Z#4030,open,276,2026-11-26T09:15:46.964026,2026-11-26T09:15:46.964026,2026-11-26T09:15:46.964026,2026-11-26T09:15:46.964026,2026-11-26T09:15:46.964026,2026-11-26T09:15:46.964026,,,,,,,,,true,,,,,,,,,,,,,
+snapshot_rule_test,PUNDIX-USDT@2026-11-26T09:00:00.000Z#4030,open,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,2026-11-28T05:44:53.521356,2671.105466666667,-2.0617204,,-2.0617204,,,,,,,condition not reached
+snapshot_rule_test,PUNDIX-USDT@2026-11-26T09:00:00.000Z#4030,open,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,,,,,,,,,condition not reached
+snapshot_rule_test,PUNDIX-USDT@2026-11-26T09:00:00.000Z#4030,open,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,,,,,,,,,condition not reached
+first_changes,ZEC-USDT@2026-11-26T16:00:00.000Z#4034,open,234,2026-11-26T16:06:14.602795,2026-11-26T16:06:14.602795,2026-11-26T16:26:04.573085,2026-11-26T16:06:14.602795,2026-11-26T16:06:14.602795,2026-11-27T16:46:50.760939,,,,,,,,,true,,,,,,,,,,,,,
+snapshot_rule_test,ZEC-USDT@2026-11-26T16:00:00.000Z#4034,open,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,2026-11-26T23:07:00.241811,420.9014833333333,-2.0304136,,-2.0304136,,,,,,,condition not reached
+snapshot_rule_test,ZEC-USDT@2026-11-26T16:00:00.000Z#4034,open,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,2026-11-27T02:26:21.382628,620.3058666666667,5.050548,,,,,,open,,,condition not reached
+snapshot_rule_test,ZEC-USDT@2026-11-26T16:00:00.000Z#4034,open,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,,,,,,,,,condition not reached
+first_changes,PENDLE-USDT@2026-11-27T06:13:57.479Z#4038,bad,142,2026-11-27T06:24:02.580986,2026-11-27T06:14:53.011107,2026-11-27T06:14:53.011107,2026-11-27T07:04:13.244048,2026-11-27T06:14:53.011107,2026-11-27T17:45:30.658239,,,,,,,,-6.000000000000016,true,,,,,,,,,,,,,
+snapshot_rule_test,PENDLE-USDT@2026-11-27T06:13:57.479Z#4038,bad,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,2026-11-27T14:34:20.481391,500.31533333333334,-2.0195491,-6.000000000000016,-2.0195491,,,,,,,condition not reached
+snapshot_rule_test,PENDLE-USDT@2026-11-27T06:13:57.479Z#4038,bad,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-6.000000000000016,-6.000000000000016,,,,,,,condition not reached
+snapshot_rule_test,PENDLE-USDT@2026-11-27T06:13:57.479Z#4038,bad,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,2026-11-27T15:45:48.721729,571.79165,-3.5220938,-6.000000000000016,-6.000000000000016,,,,,,,condition not reached
+first_changes,XPIN-USDT@2026-11-27T11:35:11.960Z#4041,bad,72,2026-11-27T12:06:56.873153,2026-11-27T11:35:28.404326,2026-11-27T11:35:28.404326,2026-11-27T11:35:28.404326,2026-11-27T11:35:28.404326,2026-11-27T11:35:28.404326,,,,,,,,-5.999999999999995,true,,,,,,,,,,,,,
+snapshot_rule_test,XPIN-USDT@2026-11-27T11:35:11.960Z#4041,bad,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,2026-11-27T17:35:27.220517,360.109,-2.1075768,-5.999999999999995,-2.1075768,,,,,,,condition not reached
+snapshot_rule_test,XPIN-USDT@2026-11-27T11:35:11.960Z#4041,bad,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-5.999999999999995,-5.999999999999995,,,,,,,condition not reached
+snapshot_rule_test,XPIN-USDT@2026-11-27T11:35:11.960Z#4041,bad,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,-5.999999999999995,-5.999999999999995,,,,,,,condition not reached
+first_changes,AVA-USDT@2026-11-27T12:04:59.726Z#4044,open,114,2026-11-27T12:06:57.016381,2026-11-27T12:25:08.085769,2026-11-27T12:06:57.016381,2026-11-27T12:06:57.016381,2026-11-27T12:06:57.016381,2026-11-27T12:06:57.016381,,,,,,,,,true,,,,,,,,,,,,,
+snapshot_rule_test,AVA-USDT@2026-11-27T12:04:59.726Z#4044,open,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,2026-11-27T14:26:15.55696,141.17333333333335,-2.2101939,,-2.2101939,,,,,,,condition not reached
+snapshot_rule_test,AVA-USDT@2026-11-27T12:04:59.726Z#4044,open,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,2026-11-28T00:36:49.604413,751.7082166666667,5.367614,,,0,2026-11-28T05:15:00.000Z,breakeven_stop,closed,,,condition not reached
+snapshot_rule_test,AVA-USDT@2026-11-27T12:04:59.726Z#4044,open,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,2026-11-27T15:25:37.288857,200.51511666666667,-3.337844,,,,,,,,,condition not reached
+first_changes,HEI-USDT@2026-11-27T16:06:11.840Z#4046,bad,1,,2026-11-27T16:08:09.855822,2026-11-27T16:08:09.855822,,2026-11-27T16:08:09.855822,,,,,,,,,-6.000000000000005,true,,,,,,,,,,,,,
+snapshot_rule_test,HEI-USDT@2026-11-27T16:06:11.840Z#4046,bad,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,,,,-6.000000000000005,-6.000000000000005,,,,,,,condition not reached
+snapshot_rule_test,HEI-USDT@2026-11-27T16:06:11.840Z#4046,bad,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,,,,-6.000000000000005,-6.000000000000005,,,,,,,condition not reached
+snapshot_rule_test,HEI-USDT@2026-11-27T16:06:11.840Z#4046,bad,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,,,,-6.000000000000005,-6.000000000000005,,,,,,,condition not reached
+first_changes,TLM-USDT@2026-11-27T20:05:10.355Z#4048,open,66,2026-11-27T21:36:30.564412,2026-11-27T20:15:28.763924,2026-11-27T20:55:58.909414,2026-11-27T20:05:22.548155,2026-11-27T20:05:22.548155,2026-11-27T20:05:22.548155,,,,,,,,,true,,,,,,,,,,,,,
+snapshot_rule_test,TLM-USDT@2026-11-27T20:05:10.355Z#4048,open,,,,,,,,,,,,,,,,,early_exit_price_le_minus_2_and_two_flows_nonpositive,2026-11-28T02:56:34.982827,411.35863333333333,-2.1956089,,-2.1956089,,,,,,,condition not reached
+snapshot_rule_test,TLM-USDT@2026-11-27T20:05:10.355Z#4048,open,,,,,,,,,,,,,,,,,move_be_after_plus_5_and_two_flows_positive,2026-11-28T06:46:15.668178,641.0613,9.481038,,,,,,open,,,condition not reached
+snapshot_rule_test,TLM-USDT@2026-11-27T20:05:10.355Z#4048,open,,,,,,,,,,,,,,,,,add_after_minus_2_two_flows_positive_non_grey,2026-11-28T05:46:57.949333,581.7364,-2.7944112,,,,,,,,,condition not reached
