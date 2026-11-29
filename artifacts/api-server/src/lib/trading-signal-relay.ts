@@ -380,7 +380,12 @@ export function hasCompleteTradePlan(
     stop < entry &&
     rules.noFixedTakeProfit === true &&
     rules.rMultipleTargets === false &&
-    rules.firstTargetAction === "milestone_not_full_close" &&
+    // Owner 2026-11-26: altcoin IB closes its 80% core at the first target (rules built above); since that
+    // change every IB failed this check and was quarantined as incomplete_trade_plan (fixed 2026-11-29).
+    rules.firstTargetAction ===
+      (payload.patternId === "impulse_buy" && !isBitcoin
+        ? "close_core_fraction"
+        : "milestone_not_full_close") &&
     rules.priceMoveBasis === "unleveraged_percent_from_actual_entry_fill" &&
     rules.trailingGapBasis === "percentage_points_of_entry_pnl" &&
     rules.trailingExitAction === "close_remaining_position" &&
