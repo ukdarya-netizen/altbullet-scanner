@@ -101,6 +101,68 @@ function beCountLines(rows: readonly TrackedSignal[]): string[] {
   );
 }
 
+// ── Closed-trade details (owner 2026-11-29: reports list only closed positions, each with all details) ──
+
+const CLOSED_SECTIONS: ReadonlyArray<{ statuses: readonly string[]; title: string }> = [
+  { statuses: ["profit"], title: "✅ Профит" },
+  { statuses: ["bu_stop", "breakeven"], title: "🛡 Б/У" },
+  { statuses: ["stop_loss"], title: "❌ Стоп-лосс" },
+  { statuses: ["expired"], title: "⏳ Expired" },
+  { statuses: ["cancelled"], title: "🚫 Отменено" },
+];
+
+function fmtHeld(s: TrackedSignal): string {
+  const from = s.detectedAt ? new Date(s.detectedAt).getTime() : NaN;
+  const to = s.closedAt ? new Date(s.closedAt).getTime() : NaN;
+  if (!Number.isFinite(from) || !Number.isFinite(to) || to < from) return "";
+  const hours = Math.round((to - from) / 3_600_000);
+  if (hours < 1) return "< 1 ч";
+  const d = Math.floor(hours / 24);
+  const h = hours % 24;
+  return d > 0 ? `${d} д ${h} ч` : `${h} ч`;
+}
+
+/** One closed position: coin, pattern, entry → exit, PnL, peak, B.U. milestone, time in trade. */
+export function formatClosedTradeLine(s: TrackedSignal): string {
+  const parts: string[] = [`• <b>${s.symbol.replace("-USDT", "")}</b>${patLabel(s.sentimentKey)}`];
+  if (s.entryPrice) {
+    parts.push(
+      s.exitPrice != null
+        ? `${fmtP(s.entryPrice)} → ${fmtP(s.exitPrice)}`
+        : `вход ${fmtP(s.entryPrice)}`,
+    );
+  }
+  const pnl = normalizeClosedPnlPercent(s.status, s.pnlPercent, s.sentimentKey);
+  if (pnl != null) parts.push(`PnL ${fmtPct(pnl)}`);
+  if (s.peakPrice != null && s.entryPrice) {
+    parts.push(`пик ${fmtPct(((s.peakPrice - s.entryPrice) / s.entryPrice) * 100)}`);
+  }
+  const take = getBuStopTakePct(s.status, s.lastMilestone);
+  if (take != null) parts.push(`Б/У после +${take}%`);
+  const held = fmtHeld(s);
+  if (held) parts.push(held);
+  return parts.join(" · ");
+}
+
+/** Every closed position, grouped by outcome, each group with its count and PnL. No open positions. */
+export function formatClosedTradeSections(rows: readonly TrackedSignal[]): string[] {
+  const lines: string[] = [];
+  for (const sec of CLOSED_SECTIONS) {
+    const group = rows
+      .filter((s) => sec.statuses.includes(s.status))
+      .sort(
+        (a, b) =>
+          (normalizeClosedPnlPercent(b.status, b.pnlPercent, b.sentimentKey) ?? 0) -
+          (normalizeClosedPnlPercent(a.status, a.pnlPercent, a.sentimentKey) ?? 0),
+      );
+    if (group.length === 0) continue;
+    lines.push(`<b>${sec.title} — ${group.length}</b> | PnL: ${aggregatePnl(group)}`);
+    for (const s of group) lines.push(formatClosedTradeLine(s));
+    lines.push(``);
+  }
+  return lines;
+}
+
 function reportSummaryBlock(
   profits: TrackedSignal[],
   stops: TrackedSignal[],
@@ -166,116 +228,49 @@ function reportSummaryBlock(
 
 export async function buildDailyReport(): Promise<string> {
   const since = new Date(Date.now() - 24 * 60 * 60 * 1000);
-
-  const [openRows, closedRows] = await Promise.all([
-    db
-      .select()
-      .from(trackedSignalsTable)
-      .where(inArray(trackedSignalsTable.status, ["active", "in_run"])),
-    db
-      .select()
-      .from(trackedSignalsTable)
-      .where(
-        and(
-          gte(trackedSignalsTable.closedAt, since),
-          inArray(trackedSignalsTable.status, [
-            "profit",
-            "bu_stop",
-            "breakeven",
-            "expired",
-            "stop_loss",
-            "cancelled",
-          ]),
-        ),
+  // Owner 2026-11-29: only closed positions, each with all details; open positions are not listed.
+  const closedRows = await db
+    .select()
+    .from(trackedSignalsTable)
+    .where(
+      and(
+        gte(trackedSignalsTable.closedAt, since),
+        inArray(trackedSignalsTable.status, [
+          "profit",
+          "bu_stop",
+          "breakeven",
+          "expired",
+          "stop_loss",
+          "cancelled",
+        ]),
       ),
-  ]);
+    );
 
   const profits = closedRows.filter((s) => s.status === "profit");
-  const beRows = closedRows.filter((s) =>
-    ["bu_stop", "breakeven"].includes(s.status),
-  );
-  const expired = closedRows.filter((s) => s.status === "expired");
   const stops = closedRows.filter((s) => s.status === "stop_loss");
-  const cancels = closedRows.filter((s) => s.status === "cancelled");
 
   const lines: string[] = [
     `📊 <b>Дневной отчёт</b> — <i>${fmtDateTime()} МСК</i>`,
     ``,
   ];
-
-  // Open positions
-  if (openRows.length > 0) {
-    lines.push(`📌 <b>Открытые — ${openRows.length}:</b>`);
-    for (const s of openRows) {
-      const pnl =
-        s.pnlPercent != null
-          ? ` (текущий: ${s.pnlPercent >= 0 ? "+" : ""}${s.pnlPercent.toFixed(1)}%)`
-          : "";
-      lines.push(
-        `  • <b>${s.symbol.replace("-USDT", "")}</b>${patLabel(s.sentimentKey)}${pnl}`,
-      );
-    }
-    lines.push(``);
+  if (closedRows.length === 0) {
+    lines.push(`Закрытых сделок за последние 24ч нет.`, ``);
   } else {
-    lines.push(`📌 Открытых позиций нет`);
-    lines.push(``);
-  }
-
-  // Profit
-  if (profits.length > 0) {
-    lines.push(`✅ <b>Закрыты в профит — ${profits.length}:</b>`);
-    for (const s of profits)
-      lines.push(
-        `  • <b>${s.symbol.replace("-USDT", "")}</b>${patLabel(s.sentimentKey)}${pnlStr(s.pnlPercent, s.status, s.sentimentKey)}`,
-      );
-    lines.push(``);
-  }
-
-  if (beRows.length > 0) {
-    lines.push(
-      `🛡 BE — ${beRows.length} | PnL: ${aggregatePnl(beRows)}`,
-      ...beCountLines(beRows),
-      ``,
-    );
-  }
-
-  if (stops.length > 0) {
-    lines.push(
-      `🛑 Стоп-лосс — ${stops.length} | PnL: ${aggregatePnl(stops)}`,
-      ``,
-    );
-  }
-
-  if (expired.length > 0) {
-    lines.push(`⏳ <b>Expired — ${expired.length}:</b>`);
-    for (const s of expired)
-      lines.push(
-        `  • <b>${s.symbol.replace("-USDT", "")}</b>${patLabel(s.sentimentKey)}${pnlStr(s.pnlPercent, s.status, s.sentimentKey)}`,
-      );
-    lines.push(``);
-  }
-
-  if (cancels.length > 0) {
-    lines.push(
-      `🚫 Отменено — ${cancels.length} | PnL: ${aggregatePnl(cancels)}`,
-      ``,
-    );
-  }
-
-  if (
-    profits.length === 0 &&
-    stops.length === 0 &&
-    expired.length === 0 &&
-    cancels.length === 0
-  ) {
-    lines.push(`Закрытых сделок за последние 24ч нет.`);
-    lines.push(``);
+    lines.push(...formatClosedTradeSections(closedRows));
   }
 
   lines.push(...reportSummaryBlock(profits, stops));
   lines.push(formatDailyPnlLine(closedRows));
 
   return telegramReportPlainText(lines.join("\n"));
+}
+
+/** Watcher daily report body (scheduled 22:00 Samara): closed positions of the Samara day only. */
+export function formatDailyClosedReport(closedRows: readonly TrackedSignal[], dateLabel: string): string[] {
+  const lines: string[] = [`📊 <b>DAILY REPORT — AltBullet Watcher</b>`, `<i>${dateLabel}</i>`, ``];
+  if (closedRows.length === 0) lines.push(`Сегодня закрытых сделок нет.`, ``);
+  else lines.push(...formatClosedTradeSections(closedRows));
+  return lines;
 }
 
 const PERIOD_CLOSED_STATUSES = [
@@ -294,8 +289,8 @@ function beGroup(row: TrackedSignal): 5 | 8 | 10 | null {
 }
 
 /**
- * Compact period report shared by weekly and monthly digests: top-3 winners,
- * then counts with PnL per outcome and the total. Only closed trades count.
+ * Period report shared by weekly and monthly digests: every closed position with its details
+ * (grouped by outcome), then counts with PnL per outcome and the total. Only closed trades count.
  */
 export function formatPeriodReport(
   rows: readonly TrackedSignal[],
@@ -318,25 +313,11 @@ export function formatPeriodReport(
     return telegramReportPlainText(lines.join("\n"));
   }
 
-  const pnlOf = (s: TrackedSignal) =>
-    normalizeClosedPnlPercent(s.status, s.pnlPercent, s.sentimentKey) ?? 0;
   const net = (group: readonly TrackedSignal[]) =>
     fmtPct(summarizeRawPnlPercent(group).netPercent);
 
-  const top = closed
-    .filter((s) => pnlOf(s) > 0)
-    .sort((a, b) => pnlOf(b) - pnlOf(a))
-    .slice(0, 3);
-  if (top.length > 0) {
-    const medals = ["🥇", "🥈", "🥉"];
-    lines.push(`🏆 <b>Топ-3 по профиту:</b>`);
-    top.forEach((s, i) =>
-      lines.push(
-        `${medals[i]} <b>${s.symbol.replace("-USDT", "")}</b>${patLabel(s.sentimentKey)}${pnlStr(s.pnlPercent, s.status, s.sentimentKey)}`,
-      ),
-    );
-    lines.push(``);
-  }
+  // Owner 2026-11-29: every closed position with all details (no top-3 only, no open positions).
+  lines.push(...formatClosedTradeSections(closed));
 
   const profits = closed.filter((s) => s.status === "profit");
   const be = closed.filter(

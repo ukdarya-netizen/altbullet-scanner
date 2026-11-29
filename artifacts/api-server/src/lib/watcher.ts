@@ -241,6 +241,7 @@ import {
   type PositionHealthState,
 } from "./health-alert-policy.js";
 import {
+  formatDailyClosedReport,
   formatMonthlyDigest,
   formatOpenPositionLines,
   formatWeeklyDigest,
@@ -6159,105 +6160,20 @@ export async function sendDailyReport(
     4 * 3_600_000;
   const since = new Date(samaraMidnightMs);
 
-  const allOpen = await db
-    .select()
-    .from(trackedSignalsTable)
-    .where(inArray(trackedSignalsTable.status, ["active", "in_run"]));
-
-  const closedToday = await db
-    .select()
-    .from(trackedSignalsTable)
-    .where(sql`${trackedSignalsTable.closedAt} >= ${since}`);
-
-  const profitsToday = closedToday.filter((s) => s.status === "profit");
-  const buStopsToday = closedToday.filter((s) =>
-    ["bu_stop", "breakeven"].includes(s.status),
+  // Owner 2026-11-29: the daily report lists only closed positions, each with all details; open ones are not written.
+  const closedToday = (
+    await db
+      .select()
+      .from(trackedSignalsTable)
+      .where(sql`${trackedSignalsTable.closedAt} >= ${since}`)
+  ).filter((s) =>
+    ["profit", "bu_stop", "breakeven", "stop_loss", "expired", "cancelled"].includes(s.status),
   );
-  const stopsToday = closedToday.filter((s) => s.status === "stop_loss");
-  const cancelledToday = closedToday.filter((s) => s.status === "cancelled");
-  // Fetch live prices for open positions
-  const priceMap = new Map<string, number>();
-  if (allOpen.length > 0) {
-    try {
-      const tickers = (await getFutureTickers()) as any[];
-      for (const t of tickers)
-        priceMap.set(t.symbol, parseFloat(t.lastPrice) || 0);
-    } catch {
-      /* non-critical — show without live price */
-    }
-  }
 
-  const lines: string[] = [
-    `📊 <b>DAILY REPORT — AltBullet Watcher</b>`,
-    `<i>${new Date().toLocaleString("ru-RU", { timeZone: "Europe/Samara", day: "2-digit", month: "long", year: "numeric" })}</i>`,
-    ``,
-  ];
-
-  const symBase = (symbol: string) => symbol.replace("-USDT", "");
-  const _priceRow = (s: TrackedSignal, curPrice: number | undefined) => {
-    if (!s.entryPrice) return "";
-    if (!curPrice) return ` | Вход: ${fmtP(s.entryPrice)}`;
-    const pnl = ((curPrice - s.entryPrice) / s.entryPrice) * 100;
-    const sign = pnl >= 0 ? "+" : "";
-    return ` | ${fmtP(s.entryPrice)} → ${fmtP(curPrice)} (${sign}${pnl.toFixed(1)}%)`;
-  };
-  const priceRowClosed = (s: TrackedSignal) => {
-    if (!s.entryPrice) return "";
-    const exit = s.exitPrice ?? s.peakPrice;
-    if (!exit) return ` | Вход: ${fmtP(s.entryPrice)}`;
-    const peak = computePeakPnl(s);
-    const peakStr = peak > 0 ? ` | Пик: +${peak.toFixed(1)}%` : "";
-    const pnl =
-      normalizeClosedPnlPercent(s.status, s.pnlPercent, s.sentimentKey) ?? 0;
-    return ` | ${fmtP(s.entryPrice)} → ${fmtP(exit)} (${fmtPct(pnl)})${peakStr}`;
-  };
-
-  const patTag = (s: TrackedSignal) =>
-    s.sentimentKey ? ` [${getPatternTgLabel(s.sentimentKey)}]` : "";
-
-  // Единый форматтер — тот же что в рестарт-уведомлении, /status кнопке и 4ч апдейте
-  lines.push(...formatOpenPositionLines(allOpen, priceMap, false));
-
-  if (profitsToday.length > 0) {
-    lines.push(`✅ <b>Закрыто в профит (${profitsToday.length}):</b>`);
-    for (const s of profitsToday) {
-      lines.push(`  • ${symBase(s.symbol)}${patTag(s)}${priceRowClosed(s)}`);
-    }
-    lines.push(``);
-  }
-
-  if (buStopsToday.length > 0) {
-    const bePnl = summarizeRawPnlPercent(buStopsToday).netPercent;
-    lines.push(`🛡 BE: ${buStopsToday.length} | PnL: ${fmtPct(bePnl)}`);
-    for (const milestone of [5, 8, 10]) {
-      const count = buStopsToday.filter((s) => {
-        const take = getBuStopTakePct(s.status, s.lastMilestone);
-        return milestone === 10
-          ? take != null && take >= 10
-          : take === milestone;
-      }).length;
-      lines.push(`  • после +${milestone}%: ${count}`);
-    }
-    lines.push(``);
-  }
-
-  if (stopsToday.length > 0) {
-    lines.push(
-      `❌ Стоп-лосс: ${stopsToday.length} | PnL: ${fmtPct(summarizeRawPnlPercent(stopsToday).netPercent)}`,
-      ``,
-    );
-  }
-
-  if (cancelledToday.length > 0) {
-    lines.push(
-      `🚫 Отменено: ${cancelledToday.length} | PnL: ${fmtPct(summarizeRawPnlPercent(cancelledToday).netPercent)}`,
-      ``,
-    );
-  }
-
-  if (allOpen.length === 0 && closedToday.length === 0) {
-    lines.push(`Сегодня активных сигналов нет.`);
-  }
+  const lines: string[] = formatDailyClosedReport(
+    closedToday,
+    new Date().toLocaleString("ru-RU", { timeZone: "Europe/Samara", day: "2-digit", month: "long", year: "numeric" }),
+  );
 
   const dailyEstimate = summarizePnlWithEstimatedBuStop(closedToday);
   lines.push(``, formatDailyPnlLine(closedToday));
