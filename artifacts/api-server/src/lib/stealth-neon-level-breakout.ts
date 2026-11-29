@@ -235,6 +235,11 @@ export function neonLevelRiseFrom24hLowPct(
  * on 4H at the breakout candle ≥ 100% of Wilder ATR50 (a breakout on a fading market rarely follows through). */
 export const NEON_LEVEL_MIN_ATR_EXPANSION_PCT = 100;
 
+/** Owner 2026-11-29 (own review of the Stealth entry metrics, reports/entry-metrics-lc-stealth-1128): real
+ * breakouts come with new money — CoinGlass aggregated OI Δ1h at the entry ≥ 4%. On the 31 closed November
+ * signals under the 12% + ATR rules: cut 9 bad, 2 B.U. and PHAROS (+24.6%); sum +66.9% → +102.0%. */
+export const NEON_LEVEL_MIN_OI1H_PCT = 4;
+
 function wilderAtr(tr: readonly number[], n: number): number | null {
   if (tr.length < n) return null;
   let atr = tr.slice(0, n).reduce((a, b) => a + b, 0) / n;

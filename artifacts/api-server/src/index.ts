@@ -75,6 +75,7 @@ import { neutralizeIbPrice24hRejects } from "./lib/ib-p24h-neutral-close.js";
 import { neutralizeIbCrowdRejects } from "./lib/ib-crowd-neutral-close.js";
 import { neutralizeStealthRise12Rejects } from "./lib/stealth-rise12-neutral-close.js";
 import { neutralizeStealthAtrRejects } from "./lib/stealth-atr-neutral-close.js";
+import { neutralizeStealthOi1hRejects } from "./lib/stealth-oi1h-neutral-close.js";
 import { retireOldStealthSignals } from "./lib/stealth-retirement-neutral-close.js";
 import { closeOpenStealthLevelV1 } from "./lib/stealth-level-v1-neutral-close.js";
 import { restoreWrongStealthVsaClose } from "./lib/stealth-vsa-wrong-close-restore.js";
@@ -5985,6 +5986,13 @@ app.listen(port, async (err) => {
     void neutralizeStealthAtrRejects()
       .then((r) => logger.info(r, "Stealth ATR-expansion filter rejects removed from statistics neutrally"))
       .catch((err) => logger.error({ err }, "Stealth ATR-expansion neutral close failed"));
+    try {
+      // Owner 2026-11-29: November Stealth with entry OI Δ1h below 4% leave the statistics.
+      const stealthOi1h = await neutralizeStealthOi1hRejects();
+      logger.info(stealthOi1h, "Stealth OI-1h filter rejects removed from statistics neutrally");
+    } catch (err) {
+      logger.error({ err }, "Stealth OI-1h neutral close failed");
+    }
     // Runs after the November Stealth neutralization (which keeps its own snapshot).
     // Owner 2026-11-11: new Stealth (4H zone breakout on M/W volume) → open Stealth closed neutrally and
     // November Stealth outcomes out of the statistics, once.

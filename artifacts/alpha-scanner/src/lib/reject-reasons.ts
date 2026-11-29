@@ -59,6 +59,8 @@ export const REJECT_LABELS: Record<string, string> = {
   stealth_neon_level_weak_move_24h: "Слабый пробой: закрытие меньше чем на 12% выше минимума за 24 ч",
   ib_crowd_long_ge_70pct: "Толпа уже в лонге: ≥70% счетов Binance в лонгах",
   stealth_neon_level_atr_contracting: "Пробой на затухающей волатильности: ATR14 на 4H ниже ATR50",
+  stealth_neon_level_oi1h_below_4pct: "Пробой без новых денег: OI за 1 час вырос меньше чем на 4%",
+  stealth_neon_level_oi1h_unavailable: "Нет данных OI за 1 час — пробой ждёт в очереди",
   rule_arm_window_over: "14-дневный срок от арма истёк",
   rule_closed_4h_under_zone: "4H-свеча закрылась под зоной",
   awaiting_later_1h_reaction: "Ждёт 1H-реакции у поддержки",

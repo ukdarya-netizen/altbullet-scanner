@@ -358,6 +358,7 @@ import {
   neonLevelRiseFrom24hLowPct,
   neonLevelAtrExpansionPct,
   NEON_LEVEL_MIN_ATR_EXPANSION_PCT,
+  NEON_LEVEL_MIN_OI1H_PCT,
   NEON_LEVEL_MIN_RISE_FROM_24H_LOW_PCT,
   neonLevelTfLabel,
   NEON_LEVEL_1D_METHOD,
@@ -15852,10 +15853,33 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
         );
         continue;
       }
+      // Owner 2026-11-29: a real breakout brings new money — CoinGlass OI Δ1h at the entry ≥ 4%.
+      // Same reading order as the tracker's entry_oi_1h: prescan → cycle OI map → live CoinGlass (8 s).
+      // No reading → the event stays queued and is retried next cycle (until its 24 h TTL).
+      const _nlOi = coinglassOIMap.get(ev.symbol) ?? null;
+      let _nlOi1h: number | null = prescanTracker.get(ev.symbol)?.lastOi1h ?? _nlOi?.oiChange1h ?? null;
+      if (_nlOi1h == null || !Number.isFinite(_nlOi1h)) {
+        const _live = await Promise.race([
+          getCoinglassOI(ev.symbol, ev.close).catch(() => null),
+          new Promise<null>((res) => setTimeout(() => res(null), 8000)),
+        ]);
+        _nlOi1h = _live?.available && _live.oiChange1h != null && Number.isFinite(_live.oiChange1h) ? _live.oiChange1h : null;
+      }
+      if (_nlOi1h == null) {
+        _symRej(ev.symbol, "stealth_breakout", "stealth_neon_level_oi1h_unavailable", null, null, null, null, "deferred");
+        continue;
+      }
+      if (_nlOi1h < NEON_LEVEL_MIN_OI1H_PCT) {
+        const reason = "stealth_neon_level_oi1h_below_4pct";
+        await finishStealthNeonLevelCandidate({ id: queued.id, status: "blocked", reason }).catch((error) =>
+          logger.error({ err: error, symbol: ev.symbol, candidateId: queued.id }, "Stealth ABNeon OI-1h reject could not be stored"),
+        );
+        _symRej(ev.symbol, "stealth_breakout", reason, null, null, null, null, "blocked");
+        continue;
+      }
       neonLevelSymbolsQueuedThisCycle.add(ev.symbol);
       const tfLabel = neonLevelTfLabel(ev.tf);
       const p = (v: number | null | undefined) => (v == null || !Number.isFinite(v) ? "—" : v.toPrecision(6));
-      const _nlOi = coinglassOIMap.get(ev.symbol) ?? null;
       candidates.push({
         symbol: ev.symbol,
         price: ev.close,
@@ -15868,7 +15892,7 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
         avgVolume: 0,
         volumeMultiplier: 0,
         oiChangePercent: _nlOi?.oiChange30m ?? 0,
-        oiChange1h: _nlOi?.oiChange1h ?? null,
+        oiChange1h: _nlOi1h,
         oiChange4h: _nlOi?.oiChange4h ?? null,
         oiChange24h: _nlOi?.oiChange24h ?? null,
         openInterest: _nlOi?.oiUsd ?? 0,
