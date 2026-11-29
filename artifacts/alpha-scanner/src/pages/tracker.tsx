@@ -263,19 +263,28 @@ function BuStopOutcome({
 }
 
 function ImpulseRunnerOutcome({ signal }: { signal: any }) {
-  if (signal.policyVersion !== "impulse_runner_v1") return null;
+  if (
+    signal.policyVersion !== "impulse_runner_v1" ||
+    signal.coreClosedAt == null
+  ) {
+    return null;
+  }
+  // Owner 2026-11-29: core share is 50% (was 80% before 29.11) — no fixed share in the label.
+  const runnerStateLabel =
+    signal.runnerState === "closed"
+      ? "Runner закрыт"
+      : "Runner: статус не записан";
   return (
     <div
       className="mt-1 text-[9px] leading-snug text-cyan-300/80"
-      title="Canonical final PnL is the runner return from the immutable original entry; core and runner values are component telemetry."
+      title="Core and Runner are separate components. Runner starts after Core closes."
     >
-      🧊 runner policy ·{" "}
-      {signal.runnerState === "open" ? "runner открыт" : "runner закрыт"}
+      🧊 Core закрыт · {runnerStateLabel}
       {signal.corePnlPercent != null
-        ? ` · core ${Number(signal.corePnlPercent).toFixed(1)}%`
+        ? ` · Core ${Number(signal.corePnlPercent).toFixed(1)}%`
         : ""}
       {signal.runnerPnlPercent != null
-        ? ` · runner ${Number(signal.runnerPnlPercent).toFixed(1)}%`
+        ? ` · Runner ${Number(signal.runnerPnlPercent).toFixed(1)}%`
         : ""}
     </div>
   );
@@ -530,20 +539,24 @@ const STATUS_CFG: Record<
 
 function StatusBadge({
   status,
+  policyVersion,
   runnerState,
   coreClosedAt,
 }: {
   status: string | null;
+  policyVersion?: string | null;
   runnerState?: string | null;
   coreClosedAt?: string | null;
 }) {
-  if (status === "in_run" && runnerState === "open" && coreClosedAt != null) {
+  const isImpulseSplitPosition = policyVersion === "impulse_runner_v1";
+  const isRunner = isImpulseSplitPosition && coreClosedAt != null;
+  if (status === "in_run" && runnerState === "open" && isRunner) {
     return (
       <Badge
         variant="outline"
         className="font-mono rounded-none text-[10px] font-bold border-cyan-700/60 text-cyan-300"
       >
-        🧊 RUNNER COMPONENT
+        🧊 IN RUN · RUNNER
       </Badge>
     );
   }
@@ -564,6 +577,7 @@ function StatusBadge({
       className={`font-mono rounded-none text-[10px] font-bold border-zinc-700/50 ${cfg.textCls}`}
     >
       {cfg.icon} {cfg.label}
+      {isImpulseSplitPosition ? ` · ${isRunner ? "RUNNER" : "CORE"}` : ""}
     </Badge>
   );
 }
@@ -1265,6 +1279,7 @@ function OpenPositions({
                 </div>
                 <StatusBadge
                   status={s.status}
+                  policyVersion={s.policyVersion}
                   runnerState={s.runnerState}
                   coreClosedAt={s.coreClosedAt}
                 />
@@ -1601,6 +1616,7 @@ function OpenPositions({
                 <td className="px-3 py-3 text-center">
                   <StatusBadge
                     status={s.status}
+                    policyVersion={s.policyVersion}
                     runnerState={s.runnerState}
                     coreClosedAt={s.coreClosedAt}
                   />
@@ -2201,6 +2217,7 @@ function SignalLog({
                         <td className="px-2 py-2 text-center">
                           <StatusBadge
                             status={s.status}
+                            policyVersion={s.policyVersion}
                             runnerState={s.runnerState}
                             coreClosedAt={s.coreClosedAt}
                           />
@@ -3069,6 +3086,7 @@ export default function Tracker() {
                         <td className="px-3 py-2 text-center">
                           <StatusBadge
                             status={s.status}
+                            policyVersion={s.policyVersion}
                             runnerState={s.runnerState}
                             coreClosedAt={s.coreClosedAt}
                           />
@@ -3514,6 +3532,7 @@ export default function Tracker() {
                           <td className="px-3 py-2 text-center">
                             <StatusBadge
                               status={s.status}
+                              policyVersion={s.policyVersion}
                               runnerState={s.runnerState}
                               coreClosedAt={s.coreClosedAt}
                             />
