@@ -7,6 +7,7 @@ import {
   stealth1hVolumeRatioPasses,
 } from "./stealth-oi-breakout-filter.js";
 import { impulseWyckoffCheck } from "./entry-readings.js";
+import { getGlobalAccountRatio } from "./coinglass_global_ratio.js";
 import { ibSignalCandleVsa } from "./ib-signal-candle-vsa.js";
 import { welkinEmptyBeforeBreakout } from "./entry-volume-colors.js";
 import { calcStealthScore } from "./stealth-score.js";
@@ -312,6 +313,7 @@ import { isPreservedDecommissionedPattern } from "./dead-patterns.js";
 import {
   shouldBlockConfirmedFireForMissingSpotVolume,
   IMPULSE_BUY_MIN_PRICE_24H_PCT,
+  IMPULSE_BUY_MAX_CROWD_LONG_PCT,
   IMPULSE_EXHAUSTED_PUMP_MAX_VOLMULT_30M,
   IMPULSE_EXHAUSTED_PUMP_MAX_VOLMULT_4H,
   DARK_FLOW_MIN_VOLMULT,
@@ -9141,6 +9143,7 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
                         wyckoffReason: res.impulseDecision.wyckoffReason ?? null,
                         lucy30mColour: res.impulseDecision.lucy30mColour ?? null,
                         lucy30mVolAvg120: res.impulseDecision.lucy30mVolAvg120 ?? null,
+                        crowdLongPct: res.impulseDecision.crowdLongPct ?? null,
                         candleClosedAt:
                           res.impulseCandleClosedAt?.toISOString() ?? null,
                         score: res.impulseDecision.score,
@@ -10605,6 +10608,23 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
                 };
               }
             }
+            // Owner 2026-11-29: no IB when ≥ 70% of Binance accounts are already long (crowd has bought).
+            // No reading → no block (the metric exists only for Binance-listed coins).
+            if (_impulseDecision.passes) {
+              const _crowd = await Promise.race([
+                getGlobalAccountRatio(symbol).catch(() => null),
+                new Promise<null>((res) => setTimeout(() => res(null), 8000)),
+              ]);
+              const _crowdLong = _crowd != null && Number.isFinite(_crowd.longPct) ? _crowd.longPct : null;
+              _impulseDecision = { ..._impulseDecision, crowdLongPct: _crowdLong };
+              if (_crowdLong !== null && _crowdLong >= IMPULSE_BUY_MAX_CROWD_LONG_PCT) {
+                _impulseDecision = {
+                  ..._impulseDecision,
+                  passes: false,
+                  rejectReasons: [..._impulseDecision.rejectReasons, "ib_crowd_long_ge_70pct"],
+                };
+              }
+            }
             // Owner 2026-11-10: the 30m candle volume (aggregated, vs 20 bars) was never measured for small
             // candles. Measured for every IB that passes all the other conditions — fired, or stopped only by
             // the 24h growth or the Wyckoff gate — record only, it never blocks.
@@ -10913,6 +10933,7 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
                 lucy30mColour: _impulseDecision.lucy30mColour ?? null,
                 lucy30mVolAvg120: _impulseDecision.lucy30mVolAvg120 ?? null,
                 lucy30mReason: _impulseDecision.lucy30mReason ?? null,
+                crowdLongPct: _impulseDecision.crowdLongPct ?? null,
                 price24hMinimumPct: IMPULSE_BUY_MIN_PRICE_24H_PCT,
                 candleOpen: parseFloat(_closed30m?.open ?? "") || null,
                 candleHigh: parseFloat(_closed30m?.high ?? "") || null,

@@ -490,6 +490,8 @@ export interface ImpulseBuyDecision {
   /** Owner 2026-11-19 (K1): signal-candle aggregated USD volume / mean of 120 closed 30m bars, including itself. */
   lucy30mVolAvg120?: number | null;
   lucy30mReason?: string | null;
+  /** Owner 2026-11-29: % of Binance accounts long (global account ratio) at the decision; ≥ 70 → no IB. */
+  crowdLongPct?: number | null;
 }
 
 /**
@@ -498,6 +500,10 @@ export interface ImpulseBuyDecision {
  * 36 averaged +1.83% closed (all +0.02%), 39% peaked ≥ +10% (all 24%), 4 cancels; Nov 5–9: 8 of 144 pass,
  * 3 profit / 3 B.U. / 0 cancels / 0 stops (the other 136: 63+ cancels, 13 stops).
  */
+/** Owner 2026-11-29 (own review of the November IB, reports/ib-raw-1129): no Impulse Buy when ≥ 70% of Binance
+ * accounts are already long — the crowd has bought, no fuel left. Cut HANA, GUN, UAI, LAB and no winner; held for
+ * thresholds 67–75% in both halves of November. No reading → no block (NES ×3 winners had none). */
+export const IMPULSE_BUY_MAX_CROWD_LONG_PCT = 70;
 export const IMPULSE_BUY_MIN_PRICE_24H_PCT = 15;
 
 export const IMPULSE_BUY_LIQ_RATIO_SHADOW_THRESHOLD = 0.15;

@@ -72,6 +72,7 @@ import { neutralizeReviewedBalancedGrindDashboardSignals } from "./lib/balanced-
 import { neutralizeReviewedImpulseBuySignals } from "./lib/impulse-buy-filter-neutral-close.js";
 import { neutralizeIbWyckoffSignals } from "./lib/ib-wyckoff-neutral-close.js";
 import { neutralizeIbPrice24hRejects } from "./lib/ib-p24h-neutral-close.js";
+import { neutralizeIbCrowdRejects } from "./lib/ib-crowd-neutral-close.js";
 import { neutralizeStealthRise12Rejects } from "./lib/stealth-rise12-neutral-close.js";
 import { neutralizeStealthAtrRejects } from "./lib/stealth-atr-neutral-close.js";
 import { retireOldStealthSignals } from "./lib/stealth-retirement-neutral-close.js";
@@ -5805,6 +5806,13 @@ app.listen(port, async (err) => {
       logger.info(ibP24, "IB price-24h filter rejects closed / removed from statistics neutrally");
     } catch (err) {
       logger.error({ err }, "IB price-24h neutral close failed");
+    }
+    try {
+      // Owner 2026-11-29: November IB with ≥ 70% of Binance accounts long at the entry leave the statistics.
+      const ibCrowd = await neutralizeIbCrowdRejects();
+      logger.info(ibCrowd, "IB crowd-long filter rejects closed / removed from statistics neutrally");
+    } catch (err) {
+      logger.error({ err }, "IB crowd-long neutral close failed");
     }
     try {
       // Owner 2026-11-06: old Stealth retired — open positions closed neutrally, November out of stats.
