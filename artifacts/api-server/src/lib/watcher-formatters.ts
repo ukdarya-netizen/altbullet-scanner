@@ -16,7 +16,9 @@ import {
 import { getPatternTgLabel } from "./pattern-labels.js";
 import { isBingxExclusive, isBinanceSpotListed } from "./coinglass_listings.js";
 import {
+  IMPULSE_RUNNER_CORE_WEIGHT,
   IMPULSE_RUNNER_POLICY_VERSION,
+  IMPULSE_RUNNER_RUNNER_WEIGHT,
   IMPULSE_RUNNER_TRAILING_ACTIVATION_PCT,
   IMPULSE_RUNNER_TRAILING_GAP_PCT,
   isImpulseRunnerPolicy,
@@ -30,7 +32,7 @@ export function fmtImpulseRunnerPolicyLine(signal: {
   if (!isImpulseRunnerPolicy(signal.policyVersion)) return "";
   return [
     `🧊 <b>Exit policy ${IMPULSE_RUNNER_POLICY_VERSION}</b>`,
-    `Core (80%) фиксируется на +10%, runner (20%) продолжает движение.`,
+    `Core (${Math.round(IMPULSE_RUNNER_CORE_WEIGHT * 100)}%) фиксируется на +10%, runner (${Math.round(IMPULSE_RUNNER_RUNNER_WEIGHT * 100)}%) продолжает движение.`,
     `После закрытия core: аварийный стоп runner в Б/У от исходного входа.`,
   ].join("\n");
 }
@@ -661,9 +663,9 @@ function nextStepAfterBu(t: TrackedSignal): string {
     return `⏳ Дальше стоп идёт за ценой на 1R ниже пика`;
   }
   const exitProfile = getExitProfile(t.sentimentKey, t.symbol);
-  // Owner 2026-11-26: IB core (80%) is taken at +10%.
+  // Owner 2026-11-26 / 2026-11-29: IB core (50%) is taken at +10%.
   if (t.sentimentKey === "impulse_buy") {
-    return `⏳ На +10% фиксация 80% позиции, остаток 20% — стоп в Б/У`;
+    return `⏳ На +10% фиксация ${Math.round(IMPULSE_RUNNER_CORE_WEIGHT * 100)}% позиции, остаток ${Math.round(IMPULSE_RUNNER_RUNNER_WEIGHT * 100)}% — стоп в Б/У`;
   }
   return hasNoProfitStopPromotion(t.sentimentKey)
     ? `⏳ Дальше: трейлинг с +${exitProfile.trailingActivation}%`
@@ -702,10 +704,10 @@ export function msgFirstTarget(
         ]
       : [
           ...(t.sentimentKey === "impulse_buy"
-            ? // Owner 2026-11-26: IB core (80%) is taken at +10%; the 20% runner stays.
+            ? // Owner 2026-11-26 / 2026-11-29: IB core (50%) is taken at +10%; the runner (50%) stays.
               [
-                `✂️ Фиксируй 80% позиции`,
-                `⏳ Остаток 20%: стоп в Б/У, трейлинг с +${IMPULSE_RUNNER_TRAILING_ACTIVATION_PCT}% на ${IMPULSE_RUNNER_TRAILING_GAP_PCT} п.п. ниже пика, максимум 5 дней`,
+                `✂️ Фиксируй ${Math.round(IMPULSE_RUNNER_CORE_WEIGHT * 100)}% позиции`,
+                `⏳ Остаток ${Math.round(IMPULSE_RUNNER_RUNNER_WEIGHT * 100)}%: стоп в Б/У, трейлинг с +${IMPULSE_RUNNER_TRAILING_ACTIVATION_PCT}% на ${IMPULSE_RUNNER_TRAILING_GAP_PCT} п.п. ниже пика, максимум 5 дней`,
               ]
             : [
                 ...(t.sentimentKey === "neon_support_bounce" ? [] : [`✂️ Фиксируй 20-25%`]),
@@ -817,9 +819,9 @@ export function msgImpulseRunnerCoreClose(
   const dur = hoursAndDays(t.detectedAt);
   return buildPositionUpdate(t, {
     showRunnerPolicy: true,
-    // Owner 2026-11-26: the IB core (80%) is taken at +10%.
+    // Owner 2026-11-26 / 2026-11-29: the IB core (50%) is taken at +10%.
     event: coreTake
-      ? "🟢 CORE CLOSED — 80% зафиксировано на +10%"
+      ? `🟢 CORE CLOSED — ${Math.round(IMPULSE_RUNNER_CORE_WEIGHT * 100)}% зафиксировано на +10%`
       : "🟡 CORE CLOSED — standard trailing exit",
     price: `${fmtP(t.entryPrice)} → ${fmtP(corePrice)} (${fmtPct(corePnl)}) | ${dur.str}`,
     context: [
@@ -995,7 +997,7 @@ export function msgPartialTakeProfit(
       : [
           // Owner 2026-10-29: the B.U. level is not a take-profit; fixing is optional.
           fmtPositionProtectionLine(t, { milestone }),
-          // Owner 2026-11-26: IB fixes 80% at +10%, no optional take at +5%.
+          // Owner 2026-11-26: IB fixes its core (50% since 2026-11-29) at +10%, no optional take at +5%.
           ...(t.sentimentKey === "impulse_buy"
             ? []
             : [`✂️ По желанию: можно зафиксировать 20-25%`]),

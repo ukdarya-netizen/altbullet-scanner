@@ -126,8 +126,14 @@ BEGIN
         ELSE 'profit'
       END;
       -- After a partial core exit only the runner remainder is left.
+      -- The remainder is 1 − the core fraction actually sent for this position (80% cores before 2026-11-29
+      -- leave 20%, 50% cores leave 50%); the current runner weight only when no core command is found.
       IF OLD.core_closed_at IS NOT NULL THEN
-        v_fraction := ${IMPULSE_RUNNER_RUNNER_WEIGHT};
+        v_fraction := COALESCE(
+          (SELECT 1 - o.close_fraction_of_initial FROM trading_command_outbox o
+            WHERE o.tracked_signal_id = NEW.id AND o.type = 'close' AND o.is_partial
+            ORDER BY o.event_seq DESC LIMIT 1),
+          ${IMPULSE_RUNNER_RUNNER_WEIGHT});
       END IF;
       v_extra := jsonb_build_object(
         'closeFractionOfInitial', v_fraction,

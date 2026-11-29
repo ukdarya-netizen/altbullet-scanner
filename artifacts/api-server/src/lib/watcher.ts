@@ -8867,8 +8867,8 @@ async function runInRunFastCycle(
       // managed by its exit profile (+5% notice, partial take +8%, B.U. +10%, trailing from +20% at 20 p.p.).
 
       // ── IMPULSE BUY: CORE TAKE AT +10% ──────────────────────────────────────
-      // Owner 2026-11-26: the IB core (80%) is fixed at +10% (a resting take at
-      // the first target), not by the trailing from +15%. The runner (20%) then
+      // Owner 2026-11-26: the IB core (50% since 2026-11-29, was 80%) is fixed at +10% (a resting take at
+      // the first target), not by the trailing from +15%. The runner (50%) then
       // lives by its own rules: stop at the original entry, trailing from +30%
       // at 30 p.p. Waits for the +10% milestone delivery (pendingMilestone) so
       // the messages arrive in order; settles at exactly +10%.

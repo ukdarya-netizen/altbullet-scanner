@@ -48,7 +48,7 @@ export const RELAY_PATTERN_RULES = Object.fromEntries(
           execution: "advice_only_not_automated",
         },
         firstTargetPct: exit.firstTarget,
-        // Owner 2026-11-26: IB closes its 80% core at the first target (+10%).
+        // Owner 2026-11-26: IB closes its core at the first target (+10%); core 50% since 2026-11-29 (was 80%).
         firstTargetAction:
           key === "impulse_buy"
             ? "close_core_fraction"
@@ -380,7 +380,7 @@ export function hasCompleteTradePlan(
     stop < entry &&
     rules.noFixedTakeProfit === true &&
     rules.rMultipleTargets === false &&
-    // Owner 2026-11-26: altcoin IB closes its 80% core at the first target (rules built above); since that
+    // Owner 2026-11-26: altcoin IB closes its core at the first target (rules built above); since that
     // change every IB failed this check and was quarantined as incomplete_trade_plan (fixed 2026-11-29).
     rules.firstTargetAction ===
       (payload.patternId === "impulse_buy" && !isBitcoin

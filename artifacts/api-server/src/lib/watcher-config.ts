@@ -116,10 +116,12 @@ const NEON_SUPPORT_EXIT_PROFILE: ExitProfile = {
 // Owner 2026-11-27 (reports/stealth-final-1127): Stealth gets the ABNeon exit — B.U. at +10%, trailing from +20%
 // at 20 p.p. under the peak. On M/W breakouts: −44% vs −125% for B.U. +8 / trailing +15 / 10; all four live B.U.
 // closes at +8 ran on (AGT +50%, EVAA +134%, LISTA +62%, BIGTIME +24%).
+// Owner 2026-11-29 (own exit study, 15m BingX candles): trailing gap 10 p.p. (was 20) — current-rule Stealth (20):
+// +94% vs +18%, both halves better (+41 / +54 vs +2 / +16); 52 breakouts ≥ 12%: +92% vs −34%.
 const STEALTH_EXIT_PROFILE: ExitProfile = {
   firstTarget: 10,
   trailingActivation: 20,
-  trailingGap: 20,
+  trailingGap: 10,
 };
 
 const BITCOIN_EXIT_PROFILE: ExitProfile = {

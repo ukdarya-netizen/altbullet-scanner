@@ -309,8 +309,8 @@ function ProtectionNote({ signal: s }: { signal: any }) {
     const emerg = s.runnerEmergencyStopPrice != null ? Number(s.runnerEmergencyStopPrice) : entry;
     text =
       trail != null && trail > 0
-        ? `🧊 Runner 20%: трейлинг, стоп ${fmtStopPx(trail)} (${vsEntry(trail)})${toStop(trail)}`
-        : `🧊 Runner 20%: стоп в Б/У ${fmtStopPx(emerg)} (${vsEntry(emerg)})${toStop(emerg)} · трейлинг с +30%`;
+        ? `🧊 Runner: трейлинг, стоп ${fmtStopPx(trail)} (${vsEntry(trail)})${toStop(trail)}`
+        : `🧊 Runner: стоп в Б/У ${fmtStopPx(emerg)} (${vsEntry(emerg)})${toStop(emerg)} · трейлинг с +30%`;
   } else if (s.protectedStopMode === "trailing" && s.trailingStopLevel != null) {
     tone = "text-emerald-300/80";
     const p = Number(s.trailingStopLevel);

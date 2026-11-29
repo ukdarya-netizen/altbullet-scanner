@@ -1,4 +1,5 @@
 import type { BingXKline } from "./bingx.js";
+import { IMPULSE_RUNNER_CORE_WEIGHT, IMPULSE_RUNNER_RUNNER_WEIGHT } from "./impulse-runner-policy.js";
 
 export const TRAILING_ANALYSIS_SINCE = "2026-08-23T00:00:00.000Z";
 export const TRAILING_ANALYSIS_GAPS = [5, 8, 10, 12, 15] as const;
@@ -6,8 +7,8 @@ const TRAILING_CANDLE_MS = 15 * 60_000;
 export const TRAILING_ANALYSIS_HORIZON_DAYS = 4;
 export const IMPULSE_RUNNER_V1 = {
   key: "impulse_runner_v1" as const,
-  coreWeight: 0.8,
-  runnerWeight: 0.2,
+  coreWeight: IMPULSE_RUNNER_CORE_WEIGHT,
+  runnerWeight: IMPULSE_RUNNER_RUNNER_WEIGHT,
   emergencyStopPct: 10,
   trailingActivationPct: 30,
   trailingGapPct: 30,
@@ -872,7 +873,7 @@ export function buildTrailingAnalysis(input: {
       boundaryPolicy: `The entry-overlap candle cannot arm or raise trailing. The close-overlap candle is excluded from replay because its high/low order is ambiguous; later candles are replayed through ${TRAILING_ANALYSIS_HORIZON_DAYS} days from detection.`,
       liveRuleChanged: true,
       runnerCandidate:
-        "impulse_runner_v1 is live for newly policy-stamped positions. Replay/candidate comparison is observational; since 2026-11-26 the 80% core is taken at +10%; 20% remains open with an entry-anchored breakeven emergency stop, +30% trailing activation, and a 30-point gap.",
+        "impulse_runner_v1 is live for newly policy-stamped positions. Replay/candidate comparison is observational; since 2026-11-26 the core is taken at +10% (50% since 2026-11-29, was 80%); the rest remains open with an entry-anchored breakeven emergency stop, +30% trailing activation, and a 30-point gap.",
       runnerCoverage:
         "Runner candidates with zero candles or a horizon ending before four days are excluded from PnL unless an unambiguous emergency/trailing stop was hit before coverage ended; close-overlap and same-candle activation/raise hits remain ambiguous.",
     },

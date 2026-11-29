@@ -37,7 +37,9 @@ import {
   patternTag,
 } from "./watcher-formatters.js";
 import {
+  IMPULSE_RUNNER_CORE_WEIGHT,
   IMPULSE_RUNNER_POLICY_VERSION,
+  IMPULSE_RUNNER_RUNNER_WEIGHT,
   IMPULSE_RUNNER_TRAILING_ACTIVATION_PCT,
   IMPULSE_RUNNER_TRAILING_GAP_PCT,
 } from "./impulse-runner-policy.js";
@@ -164,9 +166,9 @@ export function buildSignalManagementLine(
   if (sentimentKey === "neon_support_bounce") {
     return `🛡 <b>Сопровождение:</b> частичная фиксация +8% · БУ с +${beActivation}% · трейлинг с +${exitProfile.trailingActivation}% на ${exitProfile.trailingGap} п.п. ниже пика · отмена, если 4H закроется под уровнем`;
   }
-  // Owner 2026-11-26: IB core (80%) is taken at +10%; the 20% runner keeps B.U., trailing +30% / 30 p.p.
+  // Owner 2026-11-26 / 2026-11-29: IB core (50%) is taken at +10%; the runner (50%) keeps B.U., trailing +30% / 30 p.p.
   if (sentimentKey === "impulse_buy") {
-    return `🛡 <b>Сопровождение:</b> БУ с +${beActivation}% · на +10% фиксация 80% позиции · остаток 20%: стоп в Б/У, трейлинг с +${IMPULSE_RUNNER_TRAILING_ACTIVATION_PCT}% на ${IMPULSE_RUNNER_TRAILING_GAP_PCT} п.п. ниже пика, максимум 5 дней`;
+    return `🛡 <b>Сопровождение:</b> БУ с +${beActivation}% · на +10% фиксация ${Math.round(IMPULSE_RUNNER_CORE_WEIGHT * 100)}% позиции · остаток ${Math.round(IMPULSE_RUNNER_RUNNER_WEIGHT * 100)}%: стоп в Б/У, трейлинг с +${IMPULSE_RUNNER_TRAILING_ACTIVATION_PCT}% на ${IMPULSE_RUNNER_TRAILING_GAP_PCT} п.п. ниже пика, максимум 5 дней`;
   }
   const protectionPlan = hasNoProfitStopPromotion(sentimentKey)
     ? `БУ с +${beActivation}%`
