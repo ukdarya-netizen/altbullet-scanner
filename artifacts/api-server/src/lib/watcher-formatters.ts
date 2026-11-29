@@ -794,15 +794,12 @@ export function msgTrailingStopHit(
   health?: SpotHealth | null,
 ): string {
   const dur = hoursAndDays(t.detectedAt);
-  const alphaScoreLine = t.alphaScore
-    ? `🎯 Bullet Score был: ${t.alphaScore}/10  <code>${scoreBar(t.alphaScore)}</code>`
-    : "";
   return buildPositionClosed(t, {
     event: isBitcoinSignal(t)
       ? "🟢 BTC: стоп по трейлингу"
       : "🟢 PROFIT (трейлинг)",
     price: `${fmtP(t.entryPrice)} → ${fmtP(currentPrice)} (${fmtPct(finalPnl)}) | ${dur.str}`,
-    context: [`📈 Пик позиции: ${fmtPct(peakPnl)}`, alphaScoreLine],
+    context: [`📈 Пик позиции: ${fmtPct(peakPnl)}`],
     health,
     tags: lifecycleTags(t, "#profit"),
   });

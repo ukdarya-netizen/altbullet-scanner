@@ -127,7 +127,6 @@
   "BingX perpetual bids после стопа · только наблюдения": "BingX perpetual bids after stop · observations only",
   "BingX-exclusive: нет данных Binance spot / CoinGlass futures": "BingX-exclusive: no Binance spot / CoinGlass futures data",
   "BingX-exclusive: нет на Binance spot и нет в CoinGlass futures": "BingX-exclusive: not on Binance spot and not in CoinGlass futures",
-  "Bullet Score при детекте": "Bullet Score at detection",
   "CG timeout + Coinalyze OI 30m ≥1.5% → принудительный инжект в батч": "CG timeout + Coinalyze OI 30m ≥1.5% → forced inject into batch",
   "CG таймауты (скан)": "CG timeouts (scan)",
   "CVD 1h положительный (spot CVD 1h в плюсе)": "CVD 1h positive (spot CVD 1h in the green)",

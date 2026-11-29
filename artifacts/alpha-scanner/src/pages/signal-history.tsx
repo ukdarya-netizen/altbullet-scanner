@@ -1,4 +1,3 @@
-import { ScoreCell } from "@/components/score-cell";
 import React, { useEffect, useState } from "react";
 import { Link, useLocation, useSearch } from "wouter";
 import { TokenChartLink } from "@/components/token-chart-link";
@@ -1512,9 +1511,6 @@ function SignalHistoryRow({
         <td className="px-3 py-2 align-top text-right font-mono text-[11px] text-muted-foreground">
           {s.prescanCycles ?? "—"}
         </td>
-        <td className="px-3 py-2 align-top text-right font-mono text-[10px]">
-          <ScoreCell s={s} />
-        </td>
         <td className="px-3 py-2 align-top text-right font-mono">
           <span
             title={
@@ -2716,12 +2712,6 @@ export default function SignalHistory({
                   title="Количество скан-циклов токена на момент входа"
                 >
                   Циклы
-                </th>
-                <th
-                  className="px-3 py-2.5 font-medium text-muted-foreground text-right"
-                  title="Bullet Score при детекте"
-                >
-                  Скор
                 </th>
                 <th className="px-3 py-2.5 font-medium text-muted-foreground text-right">
                   PnL%

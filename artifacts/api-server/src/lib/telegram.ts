@@ -1232,13 +1232,10 @@ function telegramScoreBreakdown(
     .trim();
 }
 
-/** Bullet Score is hidden where the old score is random (AUC ~0.5) until a new one exists. */
-function isBulletScoreHidden(sentimentKey: string): boolean {
-  return (
-    sentimentKey === "price_led_momentum" ||
-    sentimentKey === "impulse_buy" ||
-    sentimentKey === "neon_support_bounce"
-  );
+/** Owner 2026-11-29: Bullet Score is removed — it did not reflect reality (Nov IB: score 2 → 8 of 13 good,
+ * score 5–6 → 2 of 11). No score and no score breakdown in any signal text. */
+function isBulletScoreHidden(_sentimentKey: string): boolean {
+  return true;
 }
 
 function telegramNeonConfluence(s: AlphaResult): string {

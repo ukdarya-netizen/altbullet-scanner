@@ -30,7 +30,6 @@ import {
 } from "lucide-react";
 import { SymbolHistorySheet } from "@/components/symbol-history-sheet";
 import { ACTIVE_PATTERN_KEYS, getPatternTgLabel } from "@/lib/pattern-labels";
-import { ScoreCell } from "@/components/score-cell";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
@@ -1350,12 +1349,6 @@ function OpenPositions({
             >
               ЦИКЛЫ
             </th>
-            <th
-              className="px-2 py-2 font-medium text-right"
-              title="Bullet Score при детекте"
-            >
-              СКОР
-            </th>
             <th className="px-3 py-2 font-medium text-right">ВХОД</th>
             <th className="px-3 py-2 font-medium text-right">ЦЕНА</th>
             <th className="px-3 py-2 font-medium text-right">P&L</th>
@@ -1591,9 +1584,6 @@ function OpenPositions({
                 </td>
                 <td className="px-2 py-3 text-right font-mono text-[11px] text-muted-foreground">
                   {s.prescanCycles ?? "—"}
-                </td>
-                <td className="px-2 py-2 text-right font-mono text-[10px]">
-                  <ScoreCell s={s} />
                 </td>
                 <td className="px-3 py-3 text-right font-mono text-xs text-foreground font-semibold">
                   {fmtPrice(entryPrice)}
@@ -1936,12 +1926,6 @@ function SignalLog({
                   >
                     ЦИКЛЫ
                   </th>
-                  <th
-                    className="px-2 py-2 font-medium text-right"
-                    title="Bullet Score при детекте"
-                  >
-                    СКОР
-                  </th>
                   <th className="px-2 py-2 font-medium text-right">P&amp;L</th>
                   <th
                     className="px-2 py-2 font-medium text-right"
@@ -2236,9 +2220,6 @@ function SignalLog({
                         </td>
                         <td className="px-2 py-2 text-right font-mono text-[10px] text-muted-foreground">
                           {s.prescanCycles ?? "—"}
-                        </td>
-                        <td className="px-2 py-2 text-right font-mono text-[10px]">
-                          <ScoreCell s={s} />
                         </td>
                         <td className="px-2 py-2 text-right">
                           <PnlCell value={s.pnlPercent} bold />
@@ -2868,12 +2849,6 @@ export default function Tracker() {
                     >
                       ЦИКЛЫ
                     </th>
-                    <th
-                      className="px-2 py-2 text-right"
-                      title="Bullet Score при детекте"
-                    >
-                      СКОР
-                    </th>
                     <th className="px-3 py-2 text-right">ВХОД</th>
                     <th className="px-3 py-2 text-right">ВЫХОД</th>
                     <th className="px-3 py-2 text-right">P&L</th>
@@ -3043,9 +3018,6 @@ export default function Tracker() {
                         </td>
                         <td className="px-2 py-2 text-right font-mono text-[11px] text-muted-foreground">
                           {s.prescanCycles ?? "—"}
-                        </td>
-                        <td className="px-2 py-2 text-right font-mono text-[10px]">
-                          <ScoreCell s={s} />
                         </td>
                         <td className="px-3 py-2 text-right font-mono text-xs">
                           {fmtPrice(s.entryPrice)}
@@ -3221,12 +3193,6 @@ export default function Tracker() {
                         title="Количество скан-циклов токена на момент входа"
                       >
                         ЦИКЛЫ
-                      </th>
-                      <th
-                        className="px-2 py-2 text-right"
-                        title="Bullet Score при детекте"
-                      >
-                        СКОР
                       </th>
                       <th className="px-3 py-2 text-right">ВХОД</th>
                       <th className="px-3 py-2 text-right">ВЫХОД</th>
@@ -3419,9 +3385,6 @@ export default function Tracker() {
                           </td>
                           <td className="px-2 py-2 text-right font-mono text-[11px] text-muted-foreground">
                             {s.prescanCycles ?? "—"}
-                          </td>
-                          <td className="px-2 py-2 text-right font-mono text-[10px]">
-                            <ScoreCell s={s} />
                           </td>
                           <td className="px-3 py-2 text-right font-mono text-xs text-zinc-400">
                             {fmtPrice(entryPrice)}

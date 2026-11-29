@@ -307,16 +307,14 @@ export type AlphaGradeReason =
   | "oi30m_positive_15";
 
 export function classifyAlphaGrade(
-  score: number,
-  oiTfCount: number,
+  _score: number,
+  _oiTfCount: number,
   oiChangePercent: number,
 ): { grade: "alpha" | "super_alpha"; reason: AlphaGradeReason } {
   if (oiChangePercent >= 15) {
     return { grade: "super_alpha", reason: "oi30m_positive_15" };
   }
-  if (score >= 8 && oiTfCount >= 2) {
-    return { grade: "super_alpha", reason: "score_8_plus_oi_2tf" };
-  }
+  // Owner 2026-11-29: Bullet Score removed — it no longer decides the grade.
   return { grade: "alpha", reason: "alpha" };
 }
 
