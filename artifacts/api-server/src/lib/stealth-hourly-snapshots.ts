@@ -13,6 +13,13 @@ import {
 } from "./coinglass_taker.js";
 import { getSpotCvdMtf } from "./coinglass_spot_cvd.js";
 import { getSpotVolume } from "./coinglass_spot_volume.js";
+import { getFundingRate, getOrderBookAnalysis } from "./bingx.js";
+import { getTokenWhaleIndex } from "./whale_index.js";
+import { getGlobalAccountRatio } from "./coinglass_global_ratio.js";
+import { getCoinglassCurrentFunding } from "./coinglass_funding.js";
+import { getCachedLiqDataEx } from "./coinglass_liquidation.js";
+import { getSpotTakerFlow } from "./coinglass_spot_taker.js";
+import { getSpotNetflowEntry } from "./spot-netflow-cache.js";
 import { computeVsa, loadVsaInputs } from "./vsa-metrics.js";
 import { recordEntryReadings } from "./entry-readings.js";
 
@@ -104,6 +111,45 @@ export async function maybeRecordStealthHourlySnapshot(
         withTimeout(getAggFuturesVolumeByInterval(tracked.symbol, "4h", 4)),
         withTimeout(getAggFuturesTakerHistory(tracked.symbol, 8)),
       ]);
+    // Owner 2026-11-29: snapshots carry every metric the signal shows at entry (WI, OB, crowd, funding,
+    // liquidations, SNF 1h/4h/24h) so in-trade changes can be compared with the entry readings.
+    const [wi, ob, crowd, fundingBingx, fundingCg, spotFlow] = await Promise.all([
+      withTimeout(getTokenWhaleIndex(tracked.symbol, { priority: "low" })),
+      withTimeout(getOrderBookAnalysis(tracked.symbol, 20)),
+      withTimeout(getGlobalAccountRatio(tracked.symbol)),
+      withTimeout(getFundingRate(tracked.symbol)),
+      withTimeout(getCoinglassCurrentFunding(tracked.symbol)),
+      withTimeout(getSpotTakerFlow(tracked.symbol, 96)),
+    ]);
+    const liq = getCachedLiqDataEx(tracked.symbol);
+    const snfCache = getSpotNetflowEntry(tracked.symbol);
+    const num = (v: unknown): number | null =>
+      typeof v === "number" && Number.isFinite(v) ? v : null;
+    const fundingBingxRate = (() => {
+      const raw = (fundingBingx as { lastFundingRate?: string | number } | null)?.lastFundingRate;
+      const v = raw == null ? NaN : Number(raw);
+      return Number.isFinite(v) ? v : null;
+    })();
+    const spotFlowOk = spotFlow?.available === true;
+    const signalMetrics = {
+      whaleIndex: num(wi),
+      orderBookBidsUsd: num(ob?.bidVolumeUsd),
+      orderBookAsksUsd: num(ob?.askVolumeUsd),
+      orderBookRatio: num(ob?.bidAskRatio),
+      crowdLongPct: num(crowd?.longPct),
+      crowdSource: crowd ? "Binance" : null,
+      fundingRateBingx: fundingBingxRate,
+      fundingRateCoinglass: num(fundingCg),
+      liqLong1hUsd: liq ? num(liq.longLiq1h) : null,
+      liqLong24hUsd: liq ? num(liq.longLiq24h) : null,
+      liqShort1hUsd: liq ? num(liq.shortLiq1h) : null,
+      liqShort24hUsd: liq ? num(liq.shortLiq24h) : null,
+      spotTakerNetBuyPct: spotFlowOk ? num(spotFlow.netBuyPct) : null,
+      snf1hPct: spotFlowOk ? num(spotFlow.takerNetBuy1h) : num(snfCache?.netPct1h),
+      snf4hPct: spotFlowOk ? num(spotFlow.takerNetBuy4h) : num(snfCache?.netPct4h),
+      snf24hPct: spotFlowOk ? num(spotFlow.takerNetBuy24h) : num(snfCache?.netPct24h),
+      snfSource: spotFlowOk ? "spot_taker_96x15m" : snfCache ? "spot_netflow_cache" : null,
+    };
     const nowCandle = Math.floor(Date.now() / HOUR_MS) * HOUR_MS;
     const vsaInputs = await loadVsaInputs(tracked.symbol, nowCandle).catch(
       () => null,
@@ -138,6 +184,7 @@ export async function maybeRecordStealthHourlySnapshot(
       spotCvdStrength1h: cvd?.available ? cvd.cvdStrength1h : null,
       spotVolumeUsd1h: spot?.available ? spot.volumeUsd1h : null,
       spotNetBuyPct1h: spot?.available ? spot.netBuyPct1h : null,
+      ...signalMetrics,
       // Aggregated (CoinGlass, all exchanges) candle volumes in USD, keyed by
       // candle start; the newest key may be the still-open candle.
       futuresVolumeUsd15m: volObj(vol15m),
