@@ -383,7 +383,7 @@ import {
   type StealthNeonLevelQueueEvent,
 } from "./stealth-neon-level-queue.js";
 
-// Owner 2026-10-28: Stealth fires only from the experimental fresh-24H-high
+// Owner 2026-10-28: Stealth fires from the fresh-24H-high
 // detection (live, no shadow). The quiet-zone / Range arm detection no longer
 // fires; its arms keep their bookkeeping and expire on their own.
 // Owner 2026-10-29: ABNeon confirms only on the closed 1H candle (see the
@@ -15723,7 +15723,7 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
     }
     await new Promise((r) => setTimeout(r, 10));
   };
-  // ── Stealth fresh-24H-high (🧪 experimental, owner 2026-10-28) ──────────
+  // ── Stealth fresh-24H-high (owner 2026-10-28) ────────────────────────────
   // Events from the hourly scan of all BingX USDT perpetuals fire in the first
   // batch of the next cycle. Entry = live price; stop = broken 24H high - 1%.
   if (STEALTH_FH_LIVE && stealthFreshHighQueue.size > 0) {
@@ -15788,7 +15788,7 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
         sentiment: {
           key: "stealth_breakout",
           label: "Stealth Breakout",
-          traderAction: `LONG (🧪 ЭКСПЕРИМЕНТ — свежий пробой 24ч-хая на закрытой 1H свече; уровень ${ev.prevHigh24?.toPrecision(6) ?? "—"}; база 72ч ${fmt(ev.baseHeightPct, 1)}%; рост 24ч +${fmt(ev.ret24hPct, 1)}%; стоп ${ev.stopPrice?.toPrecision(6) ?? "—"} (уровень −1%); при +1R стоп в Б/У, дальше трейлинг 1R от пика; максимум 72ч)`,
+          traderAction: `LONG (свежий пробой 24ч-хая на закрытой 1H-свече; уровень ${ev.prevHigh24?.toPrecision(6) ?? "—"}; база 72ч ${fmt(ev.baseHeightPct, 1)}%; рост 24ч +${fmt(ev.ret24hPct, 1)}%; стоп ${ev.stopPrice?.toPrecision(6) ?? "—"} (уровень −1%); при +1R стоп в Б/У, дальше трейлинг 1R от пика; максимум 72ч)`,
           oiFalling: false,
         },
         coinglassOI: _fhOi ?? {
@@ -15838,7 +15838,7 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
           base72: ev.baseHeightPct,
           ret24h: ev.ret24hPct,
         },
-        "🧪 STEALTH fresh-24H-high candidate queued for confirmed fire",
+        "STEALTH fresh-24H-high candidate queued for confirmed fire",
       );
     }
   }
@@ -16081,7 +16081,7 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
       );
     }
   }
-  // ── Stealth 4H Range breakout (🧪 experimental, owner 2026-10-29) ────────
+  // ── Stealth 4H Range breakout (owner 2026-10-29) ──────────────────────────
   // Events from the 4H scan fire in the first batch of the next cycle.
   // Entry = live price; stop = range top - 1%; R exit in the watcher.
   if (STEALTH_R4H_LIVE && stealthRange4hQueue.size > 0) {
@@ -16148,8 +16148,8 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
           label: "Stealth Breakout",
           traderAction:
             STEALTH_RANGE_TF === "1h"
-              ? `LONG (🧪 ЭКСПЕРИМЕНТ — пробой узкого ренджа на закрытой 1H свече; верх ${ev.rangeTop?.toPrecision(6) ?? "—"}; без фильтров (теневой режим, только дашборд); стоп ${ev.stopPrice?.toPrecision(6) ?? "—"} (−8% от закрытия); при +1R стоп в Б/У, дальше трейлинг 1R от пика; максимум 72ч)`
-              : `LONG (🧪 ЭКСПЕРИМЕНТ — пробой 4H-ренджа на закрытой 4H свече; верх ренджа ${ev.rangeTop?.toPrecision(6) ?? "—"}; объём ×${fmt(ev.volRatio, 1)} (все биржи); тейкеры и спот в покупке; стоп ${ev.stopPrice?.toPrecision(6) ?? "—"} (верх −1%); при +1R стоп в Б/У, дальше трейлинг 1R от пика; максимум 72ч)`,
+              ? `LONG (пробой узкого ренджа на закрытой 1H-свече; верх ${ev.rangeTop?.toPrecision(6) ?? "—"}; стоп ${ev.stopPrice?.toPrecision(6) ?? "—"} (−8% от закрытия); при +1R стоп в Б/У, дальше трейлинг 1R от пика; максимум 72ч)`
+              : `LONG (пробой 4H-ренджа на закрытой 4H-свече; верх ренджа ${ev.rangeTop?.toPrecision(6) ?? "—"}; объём ×${fmt(ev.volRatio, 1)} (все биржи); тейкеры и спот в покупке; стоп ${ev.stopPrice?.toPrecision(6) ?? "—"} (верх −1%); при +1R стоп в Б/У, дальше трейлинг 1R от пика; максимум 72ч)`,
           oiFalling: false,
         },
         coinglassOI: _r4Oi ?? {
@@ -16204,7 +16204,7 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
           stop: ev.stopPrice,
           volRatio: ev.volRatio,
         },
-        "🧪 STEALTH 4H Range breakout candidate queued for confirmed fire",
+        "STEALTH 4H Range breakout candidate queued for confirmed fire",
       );
     }
   }
