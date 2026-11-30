@@ -20,6 +20,7 @@ import {
   resolveFreshHighProtectionLevel,
 } from "./stealth-fresh-high.js";
 import { maybeRecordStealthHourlySnapshot } from "./stealth-hourly-snapshots.js";
+import { attachLcDefenseSignal, scheduleLcDefenseMetrics } from "./lc-defense-metrics.js";
 import {
   evaluateLcDetectionCandleGate,
   lcCascadeWindowClosesAt,
@@ -17303,6 +17304,21 @@ async function _runLiqCascadeFireCycle(): Promise<void> {
             detectedAt,
             Date.now(),
           );
+      // Owner 2026-11-30: level-defence metrics (observation only) once the candle verdict is final.
+      if (
+        lcCandleGate &&
+        (lcCandleGate.pass ||
+          (lcCandleGate.reason !== "detection_candle_pending" &&
+            lcCandleGate.reason !== "detection_candle_unavailable"))
+      ) {
+        scheduleLcDefenseMetrics({
+          watchId,
+          symbol,
+          detectedAt,
+          cascadeCandleTime: lcCandleGate.cascadeCandleTime ?? null,
+          priceAtDecision: priceMap.get(symbol) ?? null,
+        });
+      }
       if (lcCandleGate && !lcCandleGate.pass) {
         _pdbReject("liquidation_cascade_bg", lcCandleGate.reason);
         observeLiqCandidate("rejected", lcCandleGate.reason, {
@@ -18141,6 +18157,7 @@ async function _runLiqCascadeFireCycle(): Promise<void> {
         netBuyPct: futTakerData?.netBuyPct ?? null,
       });
       firedCount++;
+      attachLcDefenseSignal(watchId, inserted.id);
       observeLiqCandidate(
         "fired",
         "signal_tracked",

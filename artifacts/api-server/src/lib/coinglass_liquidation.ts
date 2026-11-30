@@ -561,3 +561,42 @@ export function getLiqOrderLongLeaders(): {
   }
   return [...agg.values()].sort((a, b) => b.longUsd - a.longUsd);
 }
+
+
+/**
+ * Owner 2026-11-30 (LC defense metrics): aggregated long / short liquidations per candle (oldest → newest),
+ * all futures exchanges. Observation only — null on any failure, never blocks.
+ */
+export async function getAggLiqHistory(
+  bingxSymbol: string,
+  interval: "15m" | "30m" | "1h",
+  limit: number,
+): Promise<{ time: number; longUsd: number; shortUsd: number }[] | null> {
+  const apiKey = getNextCgKey();
+  if (!apiKey) return null;
+  const url = new URL("https://open-api-v4.coinglass.com/api/futures/liquidation/aggregated-history");
+  url.searchParams.set("symbol", toBase(bingxSymbol).toUpperCase());
+  url.searchParams.set("interval", interval);
+  url.searchParams.set("limit", String(limit));
+  url.searchParams.set("exchange_list", getAllFuturesExchanges());
+  try {
+    const res = await cgTimedFetch(url.toString(), {
+      headers: { "CG-API-KEY": apiKey, Accept: "application/json" },
+      signal: AbortSignal.timeout(8000),
+    });
+    if (res.status === 429) {
+      logCg429(apiKey, { symbol: toBase(bingxSymbol), endpoint: "liquidation/aggregated-history" });
+      return null;
+    }
+    if (!res.ok) return null;
+    const json = (await res.json()) as { code: string; data?: LiqHistItem[] };
+    if (json.code !== "0" || !Array.isArray(json.data)) return null;
+    return json.data.map((c) => ({
+      time: c.time < 1e12 ? c.time * 1000 : c.time,
+      longUsd: Number(c.aggregated_long_liquidation_usd) || 0,
+      shortUsd: Number(c.aggregated_short_liquidation_usd) || 0,
+    }));
+  } catch {
+    return null;
+  }
+}
