@@ -142,7 +142,15 @@ export async function maybeRecordStealthHourlySnapshot(
       return Number.isFinite(v) ? v : null;
     })();
     const spotFlowOk = spotFlow?.available === true;
+    // Owner 2026-11-30: Stealth retest — where the price is relative to the broken zone top.
+    const _lvlTop = (() => {
+      const dm = tracked.decisionMetrics as Record<string, unknown> | null;
+      const lvl = dm?.stealthNeonLevel as Record<string, unknown> | undefined;
+      return typeof lvl?.levelTop === "number" && lvl.levelTop > 0 ? lvl.levelTop : null;
+    })();
     const signalMetrics = {
+      distanceToBrokenZoneTopPct:
+        _lvlTop != null && currentPrice > 0 ? Math.round(((currentPrice - _lvlTop) / _lvlTop) * 10000) / 100 : null,
       whaleIndex: num(wi),
       orderBookBidsUsd: num(ob?.bidVolumeUsd),
       orderBookAsksUsd: num(ob?.askVolumeUsd),

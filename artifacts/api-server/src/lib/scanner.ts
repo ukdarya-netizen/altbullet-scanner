@@ -9,6 +9,7 @@ import {
 import { impulseWyckoffCheck } from "./entry-readings.js";
 import { getGlobalAccountRatio } from "./coinglass_global_ratio.js";
 import { ibSignalCandleVsa } from "./ib-signal-candle-vsa.js";
+import { scheduleCandleFlowLog } from "./candle-flow-metrics.js";
 import { welkinEmptyBeforeBreakout } from "./entry-volume-colors.js";
 import { calcStealthScore } from "./stealth-score.js";
 import { registerProcessHealthSource } from "./process-health.js";
@@ -1128,6 +1129,58 @@ async function runStealthNeonLevel(now = Date.now()): Promise<void> {
             const atrExpansion = risePass ? neonLevelAtrExpansionPct(candles, h4Start) : null;
             if (risePass && (atrExpansion == null || atrExpansion < NEON_LEVEL_MIN_ATR_EXPANSION_PCT)) {
               await recordNeonLevelReject(symbol, "stealth_neon_level_atr_contracting");
+            }
+            // Owner 2026-11-30: who broke the level — every zone crossing (passed or not), record only.
+            {
+              const _crossAny = cross ?? (prevDayClose != null ? neonLevelCrossing4h(candles, h4Start, dayZones) : null);
+              if (_crossAny) {
+                const _h4 = 4 * 60 * 60_000;
+                const _h1 = 60 * 60_000;
+                const _verdict = !cross
+                  ? "stealth_neon_level_zone_was_support"
+                  : !risePass
+                    ? "stealth_neon_level_weak_move_24h"
+                    : atrExpansion == null || atrExpansion < NEON_LEVEL_MIN_ATR_EXPANSION_PCT
+                      ? "stealth_neon_level_atr_contracting"
+                      : "passed_detection_filters";
+                const _lvl = (_crossAny as { level?: { top?: number; bottom?: number } }).level;
+                scheduleCandleFlowLog({
+                  pattern: "stealth_breakout",
+                  key: `${symbol}:4h:${new Date(h4Start).toISOString()}:${_lvl?.top ?? "?"}`,
+                  symbol,
+                  verdict: _verdict,
+                  readAt: h4Start + _h4 + 6 * 60_000,
+                  context: {
+                    breakoutCandle4hAt: new Date(h4Start).toISOString(),
+                    levelTop: _lvl?.top ?? null,
+                    levelBottom: _lvl?.bottom ?? null,
+                    closeAboveLevelTopPct:
+                      _lvl?.top && lastBar.close > 0 ? Math.round(((lastBar.close - _lvl.top) / _lvl.top) * 10000) / 100 : null,
+                    riseFrom24hLowPct: riseFrom24hLow,
+                    atrExpansionPct: atrExpansion,
+                  },
+                  windows: [
+                    {
+                      name: "h4",
+                      interval: "4h",
+                      candles: [
+                        { label: "minus3", time: h4Start - 3 * _h4 },
+                        { label: "minus2", time: h4Start - 2 * _h4 },
+                        { label: "minus1", time: h4Start - _h4 },
+                        { label: "breakout", time: h4Start },
+                      ],
+                    },
+                    {
+                      name: "h1",
+                      interval: "1h",
+                      candles: Array.from({ length: 12 }, (_, i) => ({
+                        label: i < 8 ? `before_${8 - i}h` : `inside_${i - 7}`,
+                        time: h4Start - 8 * _h1 + i * _h1,
+                      })),
+                    },
+                  ],
+                });
+              }
             }
             if (cross && risePass && atrExpansion != null && atrExpansion >= NEON_LEVEL_MIN_ATR_EXPANSION_PCT) {
               const event: StealthNeonLevelQueueEvent = {
@@ -10625,6 +10678,42 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
                   rejectReasons: [..._impulseDecision.rejectReasons, "ib_crowd_long_ge_70pct"],
                 };
               }
+            }
+            // Owner 2026-11-30: who was buying in the IB signal candle (signals come on red candles too) — record
+            // only, never blocks: 15m halves of the closed 30m signal candle and the 4 candles before it.
+            if (
+              _closed30m &&
+              (_impulseDecision.passes ||
+                (_impulseDecision.missingReasons.length === 0 &&
+                  _impulseDecision.rejectReasons.length > 0 &&
+                  _impulseDecision.rejectReasons.every(
+                    (r) => r === "price24h_below_15" || r.startsWith("wyckoff_") || r.startsWith("ib_vsa30m_") || r === "ib_crowd_long_ge_70pct",
+                  )))
+            ) {
+              const _t0 = _closed30m.time;
+              const _q = 15 * 60_000;
+              scheduleCandleFlowLog({
+                pattern: "impulse_buy",
+                key: `${symbol}:${new Date(_t0).toISOString()}`,
+                symbol,
+                verdict: _impulseDecision.passes ? "passed_filters" : _impulseDecision.rejectReasons.join(","),
+                readAt: _t0 + 30 * 60_000 + 6 * 60_000,
+                context: { signalCandle30mAt: new Date(_t0).toISOString(), lucy30mColour: _impulseDecision.lucy30mColour ?? null },
+                windows: [
+                  {
+                    name: "m15",
+                    interval: "15m",
+                    candles: [
+                      { label: "minus4", time: _t0 - 4 * _q },
+                      { label: "minus3", time: _t0 - 3 * _q },
+                      { label: "minus2", time: _t0 - 2 * _q },
+                      { label: "minus1", time: _t0 - _q },
+                      { label: "signal_first_half", time: _t0 },
+                      { label: "signal_second_half", time: _t0 + _q },
+                    ],
+                  },
+                ],
+              });
             }
             // Owner 2026-11-10: the 30m candle volume (aggregated, vs 20 bars) was never measured for small
             // candles. Measured for every IB that passes all the other conditions — fired, or stopped only by

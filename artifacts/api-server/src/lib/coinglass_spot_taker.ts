@@ -222,10 +222,11 @@ export async function getSpotTakerFlow(
 export async function getAggSpotTakerHistory(
   bingxSymbol: string,
   limit: number,
+  interval: "15m" | "1h" | "4h" = "15m",
 ): Promise<{ time: number; buy: number; sell: number }[] | null> {
   const apiKey = getNextCgKey();
   if (!apiKey) return null;
-  const rows = await fetchAggSpotTaker(bingxSymbol, apiKey, limit);
+  const rows = await fetchAggSpotTaker(bingxSymbol, apiKey, limit, interval, interval === "15m" ? 6000 : 15_000);
   return (
     rows?.map((r) => ({
       time: r.time,

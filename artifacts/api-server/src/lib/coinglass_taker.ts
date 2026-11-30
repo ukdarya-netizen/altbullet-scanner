@@ -527,7 +527,7 @@ async function fetchNetBuyPct15m(
 export async function getAggFuturesTakerHistory(
   bingxSymbol: string,
   limit: number,
-  options: { priority?: CoinglassPriority; timeoutMs?: number } = {},
+  options: { priority?: CoinglassPriority; timeoutMs?: number; interval?: "15m" | "1h" | "4h" } = {},
 ): Promise<{ time: number; buy: number; sell: number }[] | null> {
   const apiKey = getNextCgKey();
   if (!apiKey) return null;
@@ -537,6 +537,7 @@ export async function getAggFuturesTakerHistory(
     limit,
     options.timeoutMs ?? 15_000,
     options.priority,
+    options.interval ?? "15m",
   );
   return (
     rows?.map((r) => ({

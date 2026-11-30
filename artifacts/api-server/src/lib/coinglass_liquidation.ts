@@ -569,7 +569,7 @@ export function getLiqOrderLongLeaders(): {
  */
 export async function getAggLiqHistory(
   bingxSymbol: string,
-  interval: "15m" | "30m" | "1h",
+  interval: "15m" | "30m" | "1h" | "4h",
   limit: number,
 ): Promise<{ time: number; longUsd: number; shortUsd: number }[] | null> {
   const apiKey = getNextCgKey();
