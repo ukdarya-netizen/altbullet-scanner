@@ -358,12 +358,20 @@ export async function enqueueProtectionStop(p: {
   const client = await pool.connect();
   try {
     await client.query("BEGIN");
-    const row = await client.query<{ signal_id: number; symbol: string; status: string }>(
-      "SELECT signal_id, symbol, status FROM tracked_signals WHERE id = $1 FOR UPDATE",
+    const row = await client.query<{
+      signal_id: number;
+      symbol: string;
+      status: string;
+      core_closed_at: Date | null;
+    }>(
+      "SELECT signal_id, symbol, status, core_closed_at FROM tracked_signals WHERE id = $1 FOR UPDATE",
       [p.trackedId],
     );
     const t = row.rows[0];
-    if (!t || !["active", "in_run"].includes(t.status)) {
+    // Owner 2026-11-30 (CASHCAT): after the IB core take the remaining position is the runner — its stop is
+    // B.U. from the entry and its trailing (runner_trailing_stop_level, relayed by the trigger). The core take
+    // price left in trailing_stop_level must never be relayed as a profit stop: it closed the runner at once.
+    if (!t || !["active", "in_run"].includes(t.status) || t.core_closed_at != null) {
       await client.query("ROLLBACK");
       return false;
     }
