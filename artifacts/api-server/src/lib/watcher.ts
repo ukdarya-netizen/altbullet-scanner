@@ -7358,7 +7358,7 @@ async function closeRealtimeBitcoinBreakeven(input: {
 }
 
 /**
- * Stealth fresh-24H-high (🧪 experimental) protection in R: the initial stop
+ * Stealth fresh-24H-high protection in R: the initial stop
  * (stop_loss_price) is handled by the ordinary stop path; once the peak reaches
  * +1R the stop is max(entry, peak - 1R). Closes at that level: B.U. at entry,
  * profit above it. Same claim/broadcast/close-snapshot path as trailing.
@@ -7471,7 +7471,7 @@ export async function runStealthFreshHighProtection(
         );
         logger.info(
           { signalId: tracked.id, symbol: tracked.symbol, status, pnl },
-          "🧪 Stealth fresh-high 72h lifetime close",
+          "Stealth fresh-high 72h lifetime close",
         );
       }
       continue;
@@ -7547,7 +7547,7 @@ export async function runStealthFreshHighProtection(
         peakPnl,
         queued: delivery.queued,
       },
-      "🧪 Stealth fresh-high R protection hit — position closed",
+      "Stealth fresh-high R protection hit — position closed",
     );
   }
   return closed;
@@ -15469,7 +15469,7 @@ export function startWatcher(): void {
   // Owner 2026-11-06: no Stealth re-entry after a Range return (Range is not tracked any more).
   void runStealthReentry;
 
-  // Stealth fresh-24H-high (🧪 experimental): +1R → B.U., then 1R trailing.
+  // Stealth fresh-24H-high: +1R → B.U., then 1R trailing.
   const runStealthFreshHighProtectionTick = async () => {
     if (!stealthFreshHighProtectionTimer) return;
     try {
