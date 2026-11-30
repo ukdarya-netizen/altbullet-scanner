@@ -176,8 +176,21 @@ const SEND_METHODS = new Set([
   "editMessageReplyMarkup",
 ]);
 
+/**
+ * Owner 2026-11-30: the daily / weekly / monthly reports go out even while the channel is muted — they
+ * were suppressed by the global mute (no event key) and never reached Telegram although logged as sent.
+ */
+export function isScheduledReportEvent(eventKey?: string | null): boolean {
+  const key = eventKey ?? "";
+  return (
+    key.startsWith("report:daily:") ||
+    key.startsWith("report:weekly:") ||
+    key.startsWith("report:monthly:")
+  );
+}
+
 export function isTelegramMuted(eventKey?: string | null): boolean {
-  return TELEGRAM_MUTED && !isSystemRestartEvent(eventKey);
+  return TELEGRAM_MUTED && !isSystemRestartEvent(eventKey) && !isScheduledReportEvent(eventKey);
 }
 
 export function isMutedTelegramMethod(

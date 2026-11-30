@@ -952,6 +952,7 @@ async function sendPhotoTo(
   photoPath: string,
   text: string,
   targetChatId?: number | string,
+  eventKey?: string,
 ): Promise<void> {
   const reportText = withoutTradingViewLinks(text);
   if (targetChatId !== undefined) {
@@ -973,8 +974,16 @@ async function sendPhotoTo(
     }
   } else {
     // broadcast: broadcastPhotoWithText уже корректно обрабатывает caption overflow
-    await broadcastPhotoWithText(photoPath, reportText);
+    await broadcastPhotoWithText(photoPath, reportText, eventKey);
   }
+}
+
+/** Report event key (owner 2026-11-30): exempt from the global Telegram mute; one per period, a manual resend gets its own. */
+function reportEventKey(kind: "daily" | "weekly" | "monthly", period: string, manual: boolean): string {
+  return manual ? `report:${kind}:${period}:manual:${Date.now()}` : `report:${kind}:${period}`;
+}
+function samaraDateLabel(d = new Date()): string {
+  return new Date(d.getTime() + 4 * 3_600_000).toISOString().slice(0, 10);
 }
 
 import {
@@ -6186,7 +6195,7 @@ export async function sendDailyReport(
   lines.push(``, `#ежедневный_отчет #daily_report`);
 
   const fullText = telegramReportPlainText(lines.join("\n"));
-  await sendPhotoTo(DAILY_REPORT_IMG, fullText, targetChatId);
+  await sendPhotoTo(DAILY_REPORT_IMG, fullText, targetChatId, reportEventKey("daily", samaraDateLabel(), bypassDedupe));
   logger.info("Daily report sent");
 }
 
@@ -6211,6 +6220,7 @@ export async function sendWeeklyDigest(
     WEEKLY_REPORT_IMG,
     formatWeeklyDigest(closed, oneWeekAgo, now),
     targetChatId,
+    reportEventKey("weekly", samaraDateLabel(now), bypassDedupe),
   );
   logger.info({ total: closed.length }, "Weekly digest sent");
 }
@@ -6237,6 +6247,7 @@ export async function sendMonthlyDigest(
     MONTHLY_REPORT_IMG,
     formatMonthlyDigest(closed, start),
     targetChatId,
+    reportEventKey("monthly", samaraDateLabel(start).slice(0, 7), bypassDedupe),
   );
   logger.info({ total: closed.length }, "Monthly digest sent");
 }
