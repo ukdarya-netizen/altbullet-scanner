@@ -4,6 +4,7 @@ import pinoHttp from "pino-http";
 import router from "./routes";
 import { logger } from "./lib/logger";
 import { requireDashboardAccess } from "./middleware/dashboardAccess.js";
+import { bruteForceGuard, securityAuditMiddleware } from "./lib/security-monitor.js";
 import tradingPositionSyncRouter from "./routes/trading-position-sync.js";
 import tradingStrategyReportRouter from "./routes/trading-strategy-report.js";
 import { tradingCommandAcksRouter } from "./routes/trading-commands.js";
@@ -32,6 +33,8 @@ app.use(
     },
   }),
 );
+// Owner 2026-11-30: every rejected request (401/403) is recorded for the Bot Health security block.
+app.use(securityAuditMiddleware);
 // The receiver has no dashboard session. Keep this narrowly authenticated
 // machine route ahead of the browser CORS and dashboard middleware.
 app.use("/api/trading/position-sync", tradingPositionSyncRouter);
@@ -40,6 +43,9 @@ app.use("/api/trading/command-acks", tradingCommandAcksRouter);
 app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+// Owner 2026-11-30: brute-force protection — 5 wrong tries / 15 min per IP (10 per account, 10 PIN tries globally).
+app.use("/api/auth/login", bruteForceGuard("login"));
+app.use("/api/admin/verify-pin", bruteForceGuard("pin"));
 
 // Force no-cache on all API responses so the dashboard always gets fresh data
 app.use("/api", (_, res, next) => {

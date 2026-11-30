@@ -4,10 +4,19 @@ import {
   getGetBotHealthQueryKey,
 } from "@workspace/api-client-react";
 import type { BotHealthStatus } from "@workspace/api-client-react";
+import {
+  type StatusLevel,
+  cgTimeoutLevel,
+  cgP95Level,
+  elLagLevel,
+  dbPingLevel,
+  jobLevel,
+  deliveryLevel,
+  computeBotHealthOverall,
+} from "@/lib/bot-health-level";
 
 // ─── helpers ──────────────────────────────────────────────────────────────────
 
-type StatusLevel = "ok" | "warn" | "crit" | "unknown";
 
 function fmtMs(ms: number | null | undefined): string {
   if (ms == null) return "—";
@@ -65,45 +74,11 @@ function statusLabel(level: StatusLevel): string {
   return "—";
 }
 
-function cgTimeoutLevel(pct: number): StatusLevel {
-  if (pct < 10) return "ok";
-  if (pct < 30) return "warn";
-  return "crit";
-}
 
-function cgP95Level(ms: number): StatusLevel {
-  if (ms < 3000) return "ok";
-  if (ms < 8000) return "warn";
-  return "crit";
-}
 
-function elLagLevel(ms: number): StatusLevel {
-  if (ms < 100) return "ok";
-  if (ms < 500) return "warn";
-  return "crit";
-}
 
-// Owner 2026-11-30: Neon from Replit pings 200–300 ms in normal operation — that is not critical.
-function dbPingLevel(ms: number | null | undefined): StatusLevel {
-  if (ms == null) return "unknown";
-  if (ms < 300) return "ok";
-  if (ms < 1000) return "warn";
-  return "crit";
-}
 
-function jobLevel(intervalMs: number, overdueMs: number | null): StatusLevel {
-  if (overdueMs === null) return "unknown"; // never ran
-  if (overdueMs === 0) return "ok";
-  if (overdueMs < intervalMs * 0.5) return "warn";
-  return "crit";
-}
 
-function deliveryLevel(status: string, queueClass: string): StatusLevel {
-  if (queueClass === "historical") return "warn";
-  if (status === "ambiguous" || status === "abandoned") return "crit";
-  if (status === "retry" || status === "processing") return "warn";
-  return "ok";
-}
 
 function deliveryStatusLabel(status: string): string {
   const labels: Record<string, string> = {
@@ -549,6 +524,9 @@ export default function BotHealth() {
           )}
         </div>
 
+        {/* ── Security (owner 2026-11-30) ── */}
+        <SecurityBlock security={(d as any)?.security ?? null} now={now} />
+
         {/* ── Connections ── */}
         <div className="bg-card border border-border p-4">
           <SectionTitle>API Connections</SectionTitle>
@@ -655,33 +633,7 @@ function OverallBadge({ data }: { data: BotHealthStatus | undefined }) {
     );
   }
 
-  const levels: StatusLevel[] = [];
-
-  const sc = data.scanner;
-  const cg = data.cgLatency;
-  const jobs = data.jobs ?? {};
-
-  levels.push(sc.running ? "ok" : "crit");
-  if (cg) {
-    levels.push(cgTimeoutLevel(cg.timeoutPct));
-    levels.push(cgP95Level(cg.p95Ms));
-    levels.push(elLagLevel(cg.elLagP95Ms));
-  }
-  levels.push(data.db.ok ? dbPingLevel(data.db.pingMs) : "crit");
-  // Owner 2026-11-30: archived deliveries are history, not a current problem — they do not colour the status.
-  data.telegramDeliveries.forEach((delivery) => {
-    if (delivery.queueClass === "historical") return;
-    levels.push(deliveryLevel(delivery.status, delivery.queueClass));
-  });
-  Object.values(jobs).forEach((j) => {
-    if (j.lastRunAt !== null) levels.push(jobLevel(j.intervalMs, j.overdueMs));
-  });
-
-  const overall: StatusLevel = levels.includes("crit")
-    ? "crit"
-    : levels.includes("warn")
-      ? "warn"
-      : "ok";
+  const overall = computeBotHealthOverall(data);
 
   const bg =
     overall === "ok"
@@ -700,5 +652,79 @@ function OverallBadge({ data }: { data: BotHealthStatus | undefined }) {
           ? "◐ DEGRADED"
           : "● CRITICAL"}
     </span>
+  );
+}
+
+// ─── security block (owner 2026-11-30) ───────────────────────────────────────
+
+function SecurityBlock({ security, now }: { security: any; now: number }) {
+  if (!security) {
+    return (
+      <div className="bg-card border border-border p-4">
+        <SectionTitle>Безопасность</SectionTitle>
+        <div className="text-xs text-zinc-500 font-mono py-4 text-center">нет данных</div>
+      </div>
+    );
+  }
+  const level = security.level as StatusLevel;
+  const ago = (iso: string) => {
+    const m = Math.max(0, Math.round((now - new Date(iso).getTime()) / 60_000));
+    return m < 60 ? `${m} мин назад` : `${Math.round(m / 60)} ч назад`;
+  };
+  return (
+    <div className="bg-card border border-border p-4">
+      <SectionTitle>Безопасность</SectionTitle>
+      <Row
+        label="Статус"
+        level={level}
+        value={level === "ok" ? "OK" : level === "warn" ? "ВНИМАНИЕ" : "ТРЕВОГА"}
+      />
+      {(security.reasons ?? []).map((r: string, i: number) => (
+        <div key={i} className={`text-[10px] font-mono py-0.5 ${statusColor(level)}`}>
+          • {r}
+        </div>
+      ))}
+      <Row
+        label="Секрет входа (SESSION_SECRET)"
+        level={security.sessionSecretSet ? "ok" : "crit"}
+        value={security.sessionSecretSet ? "задан" : "НЕ ЗАДАН"}
+      />
+      <Row label="Отклонено за 1 ч" value={security.counts1h ?? 0} />
+      <div className="text-[10px] text-zinc-600 font-mono mt-2 mb-1">за 24 ч</div>
+      {(security.counts24h ?? []).length === 0 ? (
+        <div className="text-xs text-green-400 font-mono py-1">отклонённых запросов нет</div>
+      ) : (
+        (security.counts24h ?? []).map((c: any) => (
+          <Row key={c.kind} label={c.label} value={c.count} />
+        ))
+      )}
+      {(security.topIps24h ?? []).length > 0 && (
+        <>
+          <div className="text-[10px] text-zinc-600 font-mono mt-2 mb-1">IP за 24 ч (больше всего отказов)</div>
+          {(security.topIps24h ?? []).map((ip: any) => (
+            <div key={ip.ip} className="flex items-center justify-between py-1 border-b border-border/40 last:border-0 text-[10px] font-mono">
+              <span className="text-foreground">{ip.ip}</span>
+              <span className="text-zinc-500">
+                {ip.count} · {ago(ip.lastAt)}
+              </span>
+            </div>
+          ))}
+        </>
+      )}
+      {(security.lastEvents ?? []).length > 0 && (
+        <>
+          <div className="text-[10px] text-zinc-600 font-mono mt-2 mb-1">последние события</div>
+          {(security.lastEvents ?? []).slice(0, 5).map((e: any, i: number) => (
+            <div key={i} className="text-[10px] font-mono text-zinc-500 py-0.5">
+              {new Date(e.at).toLocaleTimeString("ru-RU")} · {e.label} · {e.ip}
+              {e.email ? ` · ${e.email}` : ""}
+            </div>
+          ))}
+        </>
+      )}
+      <div className="text-[10px] text-zinc-600 font-mono mt-2">
+        с запуска сервера {new Date(security.sinceStart).toLocaleString("ru-RU")} · счётчики обнуляются при деплое
+      </div>
+    </div>
   );
 }

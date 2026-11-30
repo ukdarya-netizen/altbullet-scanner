@@ -65,6 +65,7 @@ const ALL_NAV = [
 
 export function MobileBottomNav({
   pendingUsersCount = 0,
+  botHealthCritical = false,
   btcAlertsUnreadCount = 0,
   btcAlertsError = null,
   btcAlerts = null,
@@ -74,6 +75,7 @@ export function MobileBottomNav({
   onMarkBtcAlertRead = () => {},
 }: {
   pendingUsersCount?: number;
+  botHealthCritical?: boolean;
   btcAlertsUnreadCount?: number;
   btcAlertsError?: string | null;
   btcAlerts?: BtcCrossAlertsResponse | null;
@@ -159,6 +161,11 @@ export function MobileBottomNav({
                                 </span>
                               )}
                             </span>
+                            {href === "/bot-health" && botHealthCritical && (
+                              <span className="rounded-full bg-red-500 px-1.5 py-0.5 text-[10px] font-bold leading-none text-white">
+                                !
+                              </span>
+                            )}
                             {href === "/members" && pendingUsersCount > 0 && (
                               <span className="rounded-full bg-red-500 px-1.5 py-0.5 text-[10px] font-bold leading-none text-white">
                                 +{pendingUsersCount}
@@ -242,6 +249,12 @@ export function MobileBottomNav({
                 )}
               />
               <span>Ещё</span>
+              {botHealthCritical &&
+                pendingUsersCount + (user?.role === "owner" ? btcAlertsUnreadCount : 0) === 0 && (
+                  <span className="absolute right-[calc(50%-18px)] top-1.5 rounded-full bg-red-500 px-1.5 py-0.5 text-[9px] font-bold leading-none text-white">
+                    !
+                  </span>
+                )}
               {pendingUsersCount +
                 (user?.role === "owner" ? btcAlertsUnreadCount : 0) >
                 0 && (

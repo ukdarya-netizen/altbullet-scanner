@@ -90,6 +90,7 @@ import {
 import { ANALYSIS_BLOCKED_SYMBOLS } from "../lib/excluded-signal-symbols.js";
 import { buildMemberSymbolStatusHistory } from "../lib/scanner-member-symbol-history.js";
 import { createScannerBotHealthHandler } from "../lib/scanner-health.js";
+import { getSecurityHealth } from "../lib/security-monitor.js";
 import { getPatternTrajectoryBacklogStatus } from "../lib/pattern-decision-history.js";
 import {
   analyzeStealthWindowCalibration,
@@ -203,6 +204,7 @@ router.get(
     },
     getDbPoolSnapshot,
     getSchedulerPoolSnapshot,
+    getSecurityHealth,
   }),
 );
 

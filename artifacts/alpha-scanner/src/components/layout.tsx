@@ -17,8 +17,11 @@ import { cn } from "@/lib/utils";
 import {
   useGetScannerStatus,
   getGetScannerStatusQueryKey,
+  useGetBotHealth,
+  getGetBotHealthQueryKey,
 } from "@workspace/api-client-react";
 import { useAuth } from "@/hooks/useAuth";
+import { computeBotHealthOverall } from "@/lib/bot-health-level";
 import { MobileBottomNav } from "@/components/mobile-bottom-nav";
 import { useHorizontalWheelScroll } from "@/hooks/use-horizontal-wheel-scroll";
 import { BrandLockup, BrandMark } from "@/components/brand";
@@ -53,6 +56,17 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const { data: apiStatus } = useGetScannerStatus({
     query: { queryKey: getGetScannerStatusQueryKey(), refetchInterval: 30_000 },
   });
+  // Owner 2026-11-30: a «!» on the Bot Health tab whenever the health page turns critical (owner only).
+  const isOwner = user?.role === "owner";
+  const { data: botHealth } = useGetBotHealth({
+    query: {
+      queryKey: getGetBotHealthQueryKey(),
+      refetchInterval: 60_000,
+      enabled: isOwner,
+      retry: false,
+    },
+  });
+  const botHealthCritical = isOwner && computeBotHealthOverall(botHealth) === "crit";
 
   useEffect(() => {
     if (!user) return;
@@ -336,6 +350,14 @@ export function Layout({ children }: { children: React.ReactNode }) {
                         <div className="flex min-w-0 flex-1 flex-col">
                           <span className="flex items-center justify-between gap-2">
                             <span>{item.label}</span>
+                            {item.href === "/bot-health" && botHealthCritical && (
+                              <span
+                                className="rounded-full bg-red-500 px-1.5 py-0.5 text-[10px] font-bold leading-none text-white"
+                                title="На странице Bot Health есть критичный пункт"
+                              >
+                                !
+                              </span>
+                            )}
                             {item.href === "/members" &&
                               pendingUsersCount > 0 && (
                                 <span className="rounded-full bg-red-500 px-1.5 py-0.5 text-[10px] font-bold leading-none text-white">
@@ -495,6 +517,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       </div>
       <MobileBottomNav
         pendingUsersCount={pendingUsersCount}
+        botHealthCritical={botHealthCritical}
         btcAlertsUnreadCount={btcAlerts?.unreadCount ?? 0}
         btcAlertsError={btcAlertsError}
         btcAlerts={btcAlerts}

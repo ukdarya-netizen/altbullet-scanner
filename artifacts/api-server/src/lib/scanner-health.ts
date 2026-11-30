@@ -60,6 +60,8 @@ export type ScannerHealthDependencies = {
   pingDatabase: () => Promise<void>;
   getDbPoolSnapshot: () => unknown;
   getSchedulerPoolSnapshot: () => unknown;
+  /** Owner 2026-11-30: security block (rejected requests, brute-force locks). */
+  getSecurityHealth?: () => unknown;
 };
 
 /**
@@ -179,6 +181,7 @@ export function createScannerBotHealthHandler(
           cgTimeoutsLastScan: state.cgTimeoutsLastScan,
         },
         telegramDeliveries: serializeTelegramDeliveryHealth(deliveryHealth),
+        security: dependencies.getSecurityHealth ? dependencies.getSecurityHealth() : null,
       });
     } catch (err) {
       req.log.error({ err }, "Failed to get bot health");
