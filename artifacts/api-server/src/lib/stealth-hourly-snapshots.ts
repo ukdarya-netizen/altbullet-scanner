@@ -1,3 +1,4 @@
+import { lastSettledCandleFlow } from "./candle-flow-metrics.js";
 import {
   db,
   neonSnapshotsTable,
@@ -148,7 +149,15 @@ export async function maybeRecordStealthHourlySnapshot(
       const lvl = dm?.stealthNeonLevel as Record<string, unknown> | undefined;
       return typeof lvl?.levelTop === "number" && lvl.levelTop > 0 ? lvl.levelTop : null;
     })();
+    // Owner 2026-11-30: who traded in the last settled 15m and 1h candle (Lucy's VSA volume and colour, taker
+    // buy share fut/spot, spot share, absorption, liquidations) — cached per candle.
+    const [flow15m, flow1h] = await Promise.all([
+      withTimeout(lastSettledCandleFlow(tracked.symbol, "15m")),
+      withTimeout(lastSettledCandleFlow(tracked.symbol, "1h")),
+    ]);
     const signalMetrics = {
+      lastCandleFlow15m: flow15m ?? null,
+      lastCandleFlow1h: flow1h ?? null,
       distanceToBrokenZoneTopPct:
         _lvlTop != null && currentPrice > 0 ? Math.round(((currentPrice - _lvlTop) / _lvlTop) * 10000) / 100 : null,
       whaleIndex: num(wi),

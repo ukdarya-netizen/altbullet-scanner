@@ -28,6 +28,8 @@ export async function computeCandleFlow(input: {
   symbol: string;
   interval: FlowInterval;
   candles: { label: string; time: number }[];
+  /** Only the last N candles are kept in the output (the summary still covers all). */
+  keepLast?: number;
 }): Promise<Record<string, unknown>> {
   const bar = BAR_MS[input.interval];
   const times = input.candles.map((c) => c.time);
@@ -112,10 +114,39 @@ export async function computeCandleFlow(input: {
       liqShortToVolumePct: l && tot ? r2((l.shortUsd / tot) * 100) : null,
     };
   });
+  // Summary over all requested candles (e.g. 72 hours before a breakout): non-grey Lucy bars, colour counts,
+  // overall taker buy share and spot share.
+  const colours: Record<string, number> = {};
+  let nonGrey = 0;
+  let buyAll = 0;
+  let sellAll = 0;
+  let spotAll = 0;
+  let volAll = 0;
+  for (const c of out) {
+    if (c.lucyColour) {
+      colours[c.lucyColour] = (colours[c.lucyColour] ?? 0) + 1;
+      if (c.lucyColour !== "N") nonGrey++;
+    }
+  }
+  for (const { time: t } of input.candles) {
+    const f = futMap.get(t);
+    const sp = spotMap.get(t);
+    buyAll += (f?.buy ?? 0) + (sp?.buy ?? 0);
+    sellAll += (f?.sell ?? 0) + (sp?.sell ?? 0);
+    spotAll += (sp?.buy ?? 0) + (sp?.sell ?? 0);
+    volAll += total(t) ?? 0;
+  }
   return {
     interval: input.interval,
     dataMissing: [!fut && "futures_taker", !spot && "spot_taker", !liq && "liquidations", !kl && "candles"].filter(Boolean),
-    candles: out,
+    summary: {
+      bars: out.length,
+      nonGreyBars: nonGrey,
+      colourCounts: colours,
+      takerBuySharePct: buyAll + sellAll > 0 ? r2((buyAll / (buyAll + sellAll)) * 100) : null,
+      spotSharePct: volAll > 0 ? r2((spotAll / volAll) * 100) : null,
+    },
+    candles: input.keepLast != null ? out.slice(-input.keepLast) : out,
   };
 }
 
@@ -126,12 +157,12 @@ const done = new Set<string>();
  * CoinGlass), computes the windows and writes one log row.
  */
 export function scheduleCandleFlowLog(input: {
-  pattern: "stealth_breakout" | "impulse_buy";
+  pattern: "stealth_breakout" | "impulse_buy" | "neon_support_bounce";
   key: string;
   symbol: string;
   verdict: string;
   readAt: number;
-  windows: { name: string; interval: FlowInterval; candles: { label: string; time: number }[] }[];
+  windows: { name: string; interval: FlowInterval; candles: { label: string; time: number }[]; keepLast?: number }[];
   context?: Record<string, unknown>;
 }): void {
   const dedup = `${input.pattern}:${input.key}`;
@@ -143,7 +174,7 @@ export function scheduleCandleFlowLog(input: {
     if (wait > 0) await new Promise((r) => setTimeout(r, wait));
     const windows: Record<string, unknown> = {};
     for (const w of input.windows) {
-      windows[w.name] = await computeCandleFlow({ symbol: input.symbol, interval: w.interval, candles: w.candles });
+      windows[w.name] = await computeCandleFlow({ symbol: input.symbol, interval: w.interval, candles: w.candles, keepLast: w.keepLast });
     }
     const metrics = { v: 1, computedAt: new Date().toISOString(), verdict: input.verdict, ...(input.context ?? {}), windows };
     await db.execute(sql`
@@ -152,4 +183,29 @@ export function scheduleCandleFlowLog(input: {
       VALUES (${input.symbol}, ${`${input.pattern}_flow`}, ${input.key}, now(), 'observed', ${input.verdict.slice(0, 500)},
         ${JSON.stringify(metrics)}::jsonb)`);
   })().catch((err) => logger.warn({ err, pattern: input.pattern, symbol: input.symbol }, "Candle flow log failed"));
+}
+
+const lastCandleCache = new Map<string, Record<string, unknown>>();
+
+/**
+ * Owner 2026-11-30: snapshots carry «who traded» in the last settled candle of each interval (closed ≥ 6 min
+ * ago, CoinGlass settles a bar for a few minutes). Cached per symbol / interval / candle: computed once.
+ */
+export async function lastSettledCandleFlow(
+  symbol: string,
+  interval: "15m" | "1h",
+  nowMs = Date.now(),
+): Promise<Record<string, unknown> | null> {
+  const bar = BAR_MS[interval];
+  const t = Math.floor((nowMs - 6 * 60_000) / bar) * bar - bar;
+  const key = `${symbol}|${interval}|${t}`;
+  const hit = lastCandleCache.get(key);
+  if (hit) return hit;
+  const flow = await computeCandleFlow({ symbol, interval, candles: [{ label: "last_settled", time: t }] }).catch(() => null);
+  if (!flow) return null;
+  const candle = (flow.candles as Record<string, unknown>[])[0] ?? null;
+  const value = { ...(candle ?? {}), dataMissing: flow.dataMissing };
+  if (lastCandleCache.size > 5_000) lastCandleCache.clear();
+  lastCandleCache.set(key, value);
+  return value;
 }

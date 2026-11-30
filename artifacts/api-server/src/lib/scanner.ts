@@ -1171,11 +1171,14 @@ async function runStealthNeonLevel(now = Date.now()): Promise<void> {
                       ],
                     },
                     {
+                      // 72 hours before the breakout + the 4 hours inside it; the summary covers all 76
+                      // (non-grey Lucy bars, buy share), the last 28 hours are kept candle by candle.
                       name: "h1",
                       interval: "1h",
-                      candles: Array.from({ length: 12 }, (_, i) => ({
-                        label: i < 8 ? `before_${8 - i}h` : `inside_${i - 7}`,
-                        time: h4Start - 8 * _h1 + i * _h1,
+                      keepLast: 28,
+                      candles: Array.from({ length: 76 }, (_, i) => ({
+                        label: i < 72 ? `before_${72 - i}h` : `inside_${i - 71}`,
+                        time: h4Start - 72 * _h1 + i * _h1,
                       })),
                     },
                   ],
@@ -7288,6 +7291,41 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
             : null;
       if (r8Arm) {
         const r8Zone = resolveFrozenZone(zoneDays, r8Arm.armedAt, r8Arm.level, ABNEON_D1_MS);
+        // Owner 2026-11-30: who was buying at the support touch — every armed zone, record only, never blocks.
+        {
+          const _h1 = 60 * 60_000;
+          const _h4 = 4 * _h1;
+          const _a = Math.floor(r8Arm.armedAt / _h1) * _h1;
+          const _a4 = Math.floor(r8Arm.armedAt / _h4) * _h4;
+          scheduleCandleFlowLog({
+            pattern: "neon_support_bounce",
+            key: `${symbol}:${new Date(_a).toISOString()}:${r8Zone.top}`,
+            symbol,
+            verdict: "zone_touch_armed",
+            readAt: _a4 + 2 * _h4 + 6 * 60_000,
+            context: { armedAt: new Date(r8Arm.armedAt).toISOString(), zoneTop: r8Zone.top, zoneBottom: r8Zone.bottom },
+            windows: [
+              {
+                name: "h1",
+                interval: "1h",
+                candles: Array.from({ length: 13 }, (_, i) => ({
+                  label: i < 8 ? `before_${8 - i}h` : i === 8 ? "touch" : `after_${i - 8}h`,
+                  time: _a - 8 * _h1 + i * _h1,
+                })),
+              },
+              {
+                name: "h4",
+                interval: "4h",
+                candles: [
+                  { label: "minus2", time: _a4 - 2 * _h4 },
+                  { label: "minus1", time: _a4 - _h4 },
+                  { label: "touch", time: _a4 },
+                  { label: "plus1", time: _a4 + _h4 },
+                ],
+              },
+            ],
+          });
+        }
         let r8Candles1h = closed1h;
         const r8Deadline = r8Arm.armedAt + ABNEON_ARM_WINDOW_H * 3_600_000;
         if (
