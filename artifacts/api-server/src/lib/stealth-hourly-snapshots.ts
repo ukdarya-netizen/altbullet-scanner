@@ -26,14 +26,25 @@ import { recordEntryReadings } from "./entry-readings.js";
 const HOUR_MS = 3_600_000;
 // Owner 2026-11-02: Neon snapshots every 10 minutes (own table neon_snapshots, slot_index is the
 // 10-minute slot number, stored in its own neon_snapshots table).
+// Owner 2026-11-30: every 10 minutes for all 4 patterns (IB, ABNeon, and now LC and Stealth too).
+// Signals detected before the cutover keep their hourly slots, so one signal never mixes hourly and
+// 10-minute hour_index values (unique per signal); metrics.slotMinutes records the slot length.
+const TEN_MIN_MS = 600_000;
+const TEN_MIN_CUTOVER_MS = Date.parse("2026-11-30T04:30:00Z");
+const TEN_MIN_FROM_CUTOVER = new Set(["stealth_breakout", "liquidation_cascade"]);
 const SLOT_MS_BY_KEY: Record<string, number> = {
-  stealth_breakout: HOUR_MS,
-  neon_support_bounce: 600_000,
-  // Owner 2026-11-26: snapshots for every pattern. IB trades are short (1.5–8.5 h), so every 10 minutes;
-  // every other pattern (LC, retired patterns still open, BTC) hourly. Rows go to stealth_hourly_snapshots
+  neon_support_bounce: TEN_MIN_MS,
+  // Owner 2026-11-26: IB trades are short (1.5–8.5 h). Rows go to stealth_hourly_snapshots
   // (no schema change); the pattern comes from tracked_signal_id, the slot length from metrics.slotMinutes.
-  impulse_buy: 600_000,
+  impulse_buy: TEN_MIN_MS,
 };
+function slotMsFor(tracked: typeof trackedSignalsTable.$inferSelect): number {
+  const key = tracked.sentimentKey ?? "";
+  if (TEN_MIN_FROM_CUTOVER.has(key)) {
+    return tracked.detectedAt.getTime() >= TEN_MIN_CUTOVER_MS ? TEN_MIN_MS : HOUR_MS;
+  }
+  return SLOT_MS_BY_KEY[key] ?? DEFAULT_SLOT_MS;
+}
 const DEFAULT_SLOT_MS = HOUR_MS;
 // Stealth/ABNeon keep their 72 h; the rest cover the whole position life (IB runner up to 5 days).
 const MAX_HOURS_BY_KEY: Record<string, number> = {
@@ -70,7 +81,7 @@ function withTimeout<T>(p: Promise<T>): Promise<T | null> {
 
 /**
  * Metric snapshot of an open position of any pattern (observation only):
- * ABNeon and IB every 10 minutes, the rest hourly. Called from FastCycle; never throws, never blocks trading paths.
+ * IB, ABNeon, LC and Stealth every 10 minutes (LC/Stealth from 2026-11-30), the rest hourly. Called from FastCycle; never throws, never blocks trading paths.
  */
 export async function maybeRecordStealthHourlySnapshot(
   tracked: typeof trackedSignalsTable.$inferSelect,
@@ -79,7 +90,7 @@ export async function maybeRecordStealthHourlySnapshot(
   peakPct: number,
 ): Promise<void> {
   void recordVsaEntry(tracked).catch(() => null);
-  const slotMs = SLOT_MS_BY_KEY[tracked.sentimentKey ?? ""] ?? DEFAULT_SLOT_MS;
+  const slotMs = slotMsFor(tracked);
   const maxHours = MAX_HOURS_BY_KEY[tracked.sentimentKey ?? ""] ?? DEFAULT_MAX_HOURS;
   const elapsedMs = Date.now() - tracked.detectedAt.getTime();
   const hourIndex = Math.floor(elapsedMs / slotMs);
