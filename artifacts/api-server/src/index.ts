@@ -1,5 +1,3 @@
-import { setSecurityAlertSender } from "./lib/security-monitor.js";
-import { sendAdminAlert as sendSecurityAdminAlert } from "./lib/apiHealth.js";
 import {
   ensureStealthVerdictJournalSchema,
   runStealthCutoffOutcomeCycle,
@@ -5473,9 +5471,6 @@ const port = Number(rawPort);
 if (Number.isNaN(port) || port <= 0) {
   throw new Error(`Invalid PORT value: "${rawPort}"`);
 }
-
-// Owner 2026-11-30: security spikes (brute force etc.) go to the owner chat, at most once an hour per source.
-setSecurityAlertSender(sendSecurityAdminAlert);
 
 app.listen(port, async (err) => {
   if (err) {
