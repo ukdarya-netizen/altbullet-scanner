@@ -704,9 +704,12 @@ function describeFailure(result: TelegramApiCallResult): string {
     .slice(0, 1_000);
 }
 
-export async function getTelegramDeliveryHealth(): Promise<
-  TelegramDeliveryHealthRow[]
-> {
+export async function getTelegramDeliveryHealth(
+  opts: { hideHistoricalOlderThanDays?: number } = {},
+): Promise<TelegramDeliveryHealthRow[]> {
+  // Owner 2026-11-30: the health page hides archived (ambiguous/abandoned) rows older than N days — nothing is
+  // deleted, the rows stay in telegram_photo_deliveries; only the page stops listing them.
+  const hideDays = opts.hideHistoricalOlderThanDays;
   const result = await db.execute(sql`
     SELECT
       CASE
@@ -735,6 +738,9 @@ export async function getTelegramDeliveryHealth(): Promise<
       min(created_at) AS "oldestAt"
     FROM telegram_photo_deliveries
     WHERE status IN ('ready', 'retry', 'processing', 'ambiguous', 'abandoned')
+      AND (
+        ${hideDays == null ? sql`TRUE` : sql`NOT (status IN ('ambiguous', 'abandoned') AND created_at < now() - make_interval(days => ${hideDays}))`}
+      )
     GROUP BY 1, status, 3, 4
     ORDER BY 4, 1, status, 3
   `);

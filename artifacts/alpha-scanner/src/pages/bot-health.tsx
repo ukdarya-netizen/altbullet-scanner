@@ -83,10 +83,11 @@ function elLagLevel(ms: number): StatusLevel {
   return "crit";
 }
 
+// Owner 2026-11-30: Neon from Replit pings 200–300 ms in normal operation — that is not critical.
 function dbPingLevel(ms: number | null | undefined): StatusLevel {
   if (ms == null) return "unknown";
-  if (ms < 50) return "ok";
-  if (ms < 200) return "warn";
+  if (ms < 300) return "ok";
+  if (ms < 1000) return "warn";
   return "crit";
 }
 
@@ -667,7 +668,9 @@ function OverallBadge({ data }: { data: BotHealthStatus | undefined }) {
     levels.push(elLagLevel(cg.elLagP95Ms));
   }
   levels.push(data.db.ok ? dbPingLevel(data.db.pingMs) : "crit");
+  // Owner 2026-11-30: archived deliveries are history, not a current problem — they do not colour the status.
   data.telegramDeliveries.forEach((delivery) => {
+    if (delivery.queueClass === "historical") return;
     levels.push(deliveryLevel(delivery.status, delivery.queueClass));
   });
   Object.values(jobs).forEach((j) => {

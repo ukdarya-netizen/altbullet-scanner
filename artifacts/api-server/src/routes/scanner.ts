@@ -194,7 +194,7 @@ router.get(
   requireAdminToken,
   createScannerBotHealthHandler({
     getScannerState,
-    getTelegramDeliveryHealth,
+    getTelegramDeliveryHealth: () => getTelegramDeliveryHealth({ hideHistoricalOlderThanDays: 7 }),
     getDiscoveryScannerLeaseStatus,
     getWatcherJobTimings,
     getApiConnected,
