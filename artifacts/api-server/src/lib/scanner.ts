@@ -10719,13 +10719,16 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
             }
             // Owner 2026-11-30: who was buying in the IB signal candle (signals come on red candles too) — record
             // only, never blocks: 15m halves of the closed 30m signal candle and the 4 candles before it.
+            // Only coins up ≥ 15% in 24 h (fired, or stopped by Wyckoff / 30m VSA / crowd): below that almost every
+            // coin passes the other IB conditions (~500 per 30m candle), which is load without a candidate.
             if (
               _closed30m &&
               (_impulseDecision.passes ||
                 (_impulseDecision.missingReasons.length === 0 &&
                   _impulseDecision.rejectReasons.length > 0 &&
+                  !_impulseDecision.rejectReasons.includes("price24h_below_15") &&
                   _impulseDecision.rejectReasons.every(
-                    (r) => r === "price24h_below_15" || r.startsWith("wyckoff_") || r.startsWith("ib_vsa30m_") || r === "ib_crowd_long_ge_70pct",
+                    (r) => r.startsWith("wyckoff_") || r.startsWith("ib_vsa30m_") || r === "ib_crowd_long_ge_70pct",
                   )))
             ) {
               const _t0 = _closed30m.time;
