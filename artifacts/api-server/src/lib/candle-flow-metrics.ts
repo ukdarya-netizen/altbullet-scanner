@@ -138,7 +138,14 @@ export async function computeCandleFlow(input: {
   }
   return {
     interval: input.interval,
-    dataMissing: [!fut && "futures_taker", !spot && "spot_taker", !liq && "liquidations", !kl && "candles"].filter(Boolean),
+    // A failed / rate-limited request can come back as an empty list, not null: a requested candle that is absent
+    // from a source counts as missing too.
+    dataMissing: [
+      (!fut || input.candles.some((c) => !futMap.has(c.time))) && "futures_taker",
+      !spot && "spot_taker",
+      !liq && "liquidations",
+      (!kl || input.candles.some((c) => !kMap.has(c.time))) && "candles",
+    ].filter(Boolean),
     summary: {
       bars: out.length,
       nonGreyBars: nonGrey,
@@ -205,7 +212,10 @@ export async function lastSettledCandleFlow(
   if (!flow) return null;
   const candle = (flow.candles as Record<string, unknown>[])[0] ?? null;
   const value = { ...(candle ?? {}), dataMissing: flow.dataMissing };
-  if (lastCandleCache.size > 5_000) lastCandleCache.clear();
-  lastCandleCache.set(key, value);
+  // Incomplete results are not cached: the next snapshot (10 min later) computes the same candle again.
+  if ((flow.dataMissing as unknown[]).length === 0) {
+    if (lastCandleCache.size > 5_000) lastCandleCache.clear();
+    lastCandleCache.set(key, value);
+  }
   return value;
 }
