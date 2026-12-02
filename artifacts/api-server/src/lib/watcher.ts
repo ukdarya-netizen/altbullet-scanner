@@ -2397,7 +2397,27 @@ export function takeTrackSignalError(symbol: string): string {
   return m;
 }
 
-export async function trackSignal(params: {
+/**
+ * Owner 2026-12-02 (MEME: ABNeon + Stealth opened in the same minute): one symbol = one position. The open-position
+ * check and the insert are seconds apart (BTC context, dominance), so two patterns firing in the same scan both
+ * passed the check. Calls for one symbol now run one after another; the second sees the first's row and skips.
+ */
+const trackSignalSymbolQueue = new Map<string, Promise<unknown>>();
+
+export async function trackSignal(
+  params: Parameters<typeof trackSignalUnserialized>[0],
+): ReturnType<typeof trackSignalUnserialized> {
+  const prev = trackSignalSymbolQueue.get(params.symbol) ?? Promise.resolve();
+  const run = prev.catch(() => undefined).then(() => trackSignalUnserialized(params));
+  trackSignalSymbolQueue.set(params.symbol, run);
+  try {
+    return await run;
+  } finally {
+    if (trackSignalSymbolQueue.get(params.symbol) === run) trackSignalSymbolQueue.delete(params.symbol);
+  }
+}
+
+async function trackSignalUnserialized(params: {
   symbol: string;
   signalId: number | null;
   signalType: string;

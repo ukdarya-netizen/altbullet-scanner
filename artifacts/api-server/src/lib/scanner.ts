@@ -7375,7 +7375,28 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
           detectorReason: detectorSupport.reason,
         };
         const lastClosed1h = r8Candles1h[r8Candles1h.length - 1]?.time ?? null;
-        if (rule.status === "entry" && rule.candleTime === lastClosed1h) {
+        // Owner 2026-12-02 (MEME): a bounce needs a zone that was SUPPORT — its top is below the close of the
+        // last UTC day that closed before the test. Mirror of the Stealth rule «the zone was resistance»: a pump
+        // through the zone from below and a pullback into it is a breakout, not a support bounce.
+        const r8PrevDay =
+          rule.status === "entry"
+            ? [...zoneDays].reverse().find((d) => d.time + ABNEON_D1_MS <= rule.testTime)
+            : undefined;
+        const r8ZoneWasResistance = r8PrevDay != null && !(r8Zone.top < r8PrevDay.close);
+        if (rule.status === "entry" && r8ZoneWasResistance) {
+          support = {
+            ...support,
+            status: "terminal",
+            reason: "abneon_zone_was_resistance",
+            frozenLevel: r8Arm.level,
+            armCandleTime: r8Arm.armedAt,
+            triggerCandleTime: null,
+            evidence: {
+              ...(support.evidence ?? {}),
+              ruleEntry: { ...ruleBase, void: "zone_was_resistance", prevDayClose: r8PrevDay?.close ?? null, testTime: rule.testTime },
+            },
+          };
+        } else if (rule.status === "entry" && rule.candleTime === lastClosed1h) {
           // Readings for sorting later by takers, delta and open interest (owner): recorded only.
           const [futTk, spotTk, oiHist] = await Promise.all([
             getAggFuturesTakerHistory(symbol, 320).catch(() => null),
