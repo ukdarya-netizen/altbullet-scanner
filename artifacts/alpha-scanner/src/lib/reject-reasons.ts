@@ -63,6 +63,8 @@ export const REJECT_LABELS: Record<string, string> = {
   stealth_neon_level_oi1h_unavailable: "Нет данных OI за 1 час — пробой ждёт в очереди",
   rule_arm_window_over: "48 часов от арма истекли без входа",
   rule_no_buyer_on_touch: "Покупателя на касании не было (свеча касания и две следующие 4H)",
+  liq_not_decayed: "Ликвидации не стихли: на свече отскока больше 25% пиковой свечи каскада или за час больше 50% часа всплеска",
+  liq_decay_unavailable: "Нет данных ликвидаций CoinGlass для проверки затухания",
   rule_waiting_reaction_window_over: "Прошло 8 часов после минимума теста; ждёт нового теста",
   rule_closed_4h_under_zone: "4H-свеча закрылась под зоной",
   awaiting_later_1h_reaction: "Ждёт 1H-реакции у поддержки",

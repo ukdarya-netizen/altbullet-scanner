@@ -22,6 +22,13 @@ import {
 import { maybeRecordStealthHourlySnapshot } from "./stealth-hourly-snapshots.js";
 import { attachLcDefenseSignal, scheduleLcDefenseMetrics } from "./lc-defense-metrics.js";
 import {
+  evaluateLcLiqDecay,
+  loadLcLongLiq15m,
+  LC_DECAY_MAX_LAST_HOUR_TO_SPIKE_HOUR,
+  LC_DECAY_MAX_REBOUND_TO_PEAK_BAR,
+  type LcLiqDecayDecision,
+} from "./lc-liq-decay-gate.js";
+import {
   evaluateLcDetectionCandleGate,
   lcCascadeWindowClosesAt,
   LC_MIN_REBOUND_BODY_PCT,
@@ -17353,6 +17360,25 @@ async function _runLiqCascadeFireCycle(): Promise<void> {
         });
         continue;
       }
+      // Owner 2026-12-03: liquidation decay filter (lc-liq-decay-gate.ts, the Bitcoin Margin Master LC rule): on the
+      // rebound candle long liquidations ≤ 25% of the cascade's largest 15m bar and the last hour ≤ 50% of the
+      // cascade's largest hour. No data → wait (the candle gate's entry window still bounds the entry).
+      let lcLiqDecay: LcLiqDecayDecision | null = null;
+      if (lcCandleGate?.pass) {
+        const liq15 = await loadLcLongLiq15m(symbol, lcCandleGate.cascadeCandleTime);
+        lcLiqDecay = evaluateLcLiqDecay(liq15 ?? new Map(), lcCandleGate.cascadeCandleTime);
+        if (!lcLiqDecay.pass) {
+          _pdbReject("liquidation_cascade_bg", lcLiqDecay.reason);
+          observeLiqCandidate("rejected", lcLiqDecay.reason, {
+            price24hPct,
+            cascadeCandleTime: lcCandleGate.cascadeCandleTime,
+            ...lcLiqDecay,
+            maxReboundToPeakBarPct: LC_DECAY_MAX_REBOUND_TO_PEAK_BAR * 100,
+            maxLastHourToSpikeHourPct: LC_DECAY_MAX_LAST_HOUR_TO_SPIKE_HOUR * 100,
+          });
+          continue;
+        }
+      }
       // Owner 2026-10-27: a capitulation detection candle (see
       // lc-detection-candle-gate.ts) is the entry itself: enter right after its
       // close. The later filters (recovery hold, WI+CVD4h, spot taker, OB wait)
@@ -18091,6 +18117,9 @@ async function _runLiqCascadeFireCycle(): Promise<void> {
             futuresRatio: lcVolume.status === "ok" ? lcVolume.ratio : null,
             spotRatio: lcVolume.status === "ok" ? lcVolume.spotRatio : null,
           },
+          lcLiqDecay: lcLiqDecay
+            ? { version: "lc_liq_decay:v1", cascadeCandleTime: lcCandleGate?.pass ? lcCandleGate.cascadeCandleTime : null, ...lcLiqDecay }
+            : null,
         },
       });
 

@@ -99,6 +99,7 @@ import { runAbneonLowBounceNeutralClose } from "./lib/abneon-low-bounce-neutral-
 import { runStealthVsaPublishNeutralClose } from "./lib/stealth-vsa-publish-neutral-close.js";
 import { runBtcCrowdNeutralClose } from "./lib/btc-crowd-neutral-close.js";
 import { runLcMonthNeutralClose } from "./lib/lc-month-neutral-close.js";
+import { runLcLiqDecayNeutralClose } from "./lib/lc-liq-decay-neutral-close.js";
 import { restoreGrvtZestAfterMonthVolumeClose } from "./lib/abneon-month-volume-restore.js";
 import { restoreAfterAbneonR8Close } from "./lib/abneon-r8-restore.js";
 import { runLevelTakeTracking } from "./lib/level-takes-tracking.js";
@@ -6026,6 +6027,14 @@ app.listen(port, async (err) => {
     } catch (err) {
       logger.error({ err }, "LC November neutral close failed");
     }
+    // Owner 2026-12-03: LC liquidation decay filter → LC (except BTC) since Dubai 1 November that it would have stopped
+    // leave the statistics, open ones closed neutrally; once (marker). In the background, after the CoinGlass keys and
+    // caches are up (it fetches candles and liquidations per signal).
+    setTimeout(() => {
+      void runLcLiqDecayNeutralClose()
+        .then((r) => logger.info(r, "LC liquidation decay neutral close reviewed"))
+        .catch((err) => logger.error({ err }, "LC liquidation decay neutral close failed"));
+    }, 3 * 60_000);
     // Owner 2026-11-12: the month-volume filter is withdrawn (Lucy's VSA rule instead); its one-time close is not run
     // again (it would retry rows without data). GRVT and ZEST, closed by it by mistake, are restored once.
     void restoreGrvtZestAfterMonthVolumeClose()
