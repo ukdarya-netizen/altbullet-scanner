@@ -282,6 +282,7 @@ import {
 } from "./stealth-abneon-detectors.js";
 import {
   getFrozenStealthAbneonLevel,
+  supersedeAbneonArm,
   listQualifiedAbneonSupportBounces,
   persistStealthAbneonShadow,
   persistNeonEvaluationSnapshot,
@@ -7190,7 +7191,7 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
         neonKlines1hPrefetch.get(symbol) ?? klines1hPrefetch.get(symbol) ?? [];
       const fourHour =
         neonKlines4hPrefetch.get(symbol) ?? klines4hPrefetch.get(symbol) ?? [];
-      const arm = await getFrozenStealthAbneonLevel({
+      let arm = await getFrozenStealthAbneonLevel({
         symbol,
         method: "abneon_support_bounce",
       });
@@ -7204,6 +7205,39 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
       let closed15m: typeof closed1h | undefined;
       // Owner 2026-11-14: the zones come from the daily candles (the touch / arming / reaction stay on 4H / 1H / 15m).
       const zoneDays = await abneonZoneDays(symbol);
+      // Owner 2026-12-03 (BILL): a frozen zone must not blind the bot to a nearer zone above it. The detector also
+      // runs without the frozen zone; if the price has just armed a HIGHER zone (touch from above, after the old
+      // arm), the old merely-armed zone is closed and the new one is used.
+      if (arm != null) {
+        const unfrozen = evaluateAbneonSupportBounce({
+          candles4h: closed4h,
+          zoneCandles1d: zoneDays,
+          candles1h: closed1h,
+          candles1d: neonCandles1d,
+          marketCapUsd: neonMarketCap,
+          observedAt: Date.now(),
+          sweepReclaimBars: NEON_SWEEP_RECLAIM_BARS,
+        });
+        if (
+          (unfrozen.status === "armed" || unfrozen.status === "qualified") &&
+          unfrozen.frozenLevel != null &&
+          unfrozen.armCandleTime != null &&
+          unfrozen.frozenLevel > arm.level * (1 + 1e-9) &&
+          unfrozen.armCandleTime > arm.armedAt &&
+          (await supersedeAbneonArm({
+            symbol,
+            frozenLevel: arm.level,
+            armedAt: arm.armedAt,
+            newLevel: unfrozen.frozenLevel,
+          }).catch(() => false))
+        ) {
+          logger.info(
+            { symbol, oldLevel: arm.level, newLevel: unfrozen.frozenLevel },
+            "ABNeon: frozen zone superseded by a higher armed zone",
+          );
+          arm = null;
+        }
+      }
       const runSupport = (candles1h: typeof closed1h) =>
         evaluateAbneonSupportBounce({
           candles4h: closed4h,

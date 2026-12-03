@@ -289,6 +289,37 @@ export async function getFrozenStealthAbneonLevel(input: {
 }
 
 /**
+ * Owner 2026-12-03 (BILL): one frozen ABNeon zone per symbol blinded the bot to a nearer zone above it for up to
+ * 14 days. When price arms a higher zone, the old zone is closed — only while it is still merely 'armed' (a
+ * qualified / firing / fired event is never touched). Returns true when the old arm was closed.
+ */
+export async function supersedeAbneonArm(input: {
+  symbol: string;
+  frozenLevel: number;
+  armedAt: number;
+  newLevel: number;
+}): Promise<boolean> {
+  const result = await db.execute(sql`
+    UPDATE stealth_abneon_shadow_candidates
+    SET status = 'terminal',
+        terminal_reason = ${`superseded_by_higher_zone:${input.newLevel.toPrecision(12)}`},
+        updated_at = now()
+    WHERE symbol = ${input.symbol}
+      AND detection_method = 'abneon_support_bounce'
+      AND status = 'armed'
+      AND armed_at = to_timestamp(${input.armedAt / 1000.0})
+      AND abs(frozen_level - ${input.frozenLevel}) <= abs(${input.frozenLevel}) * 1e-9
+    RETURNING id
+  `);
+  const closed = (result.rows?.length ?? 0) > 0;
+  if (closed) {
+    const values = await loadActiveCache();
+    values.delete(cacheKey(input.symbol, "abneon_support_bounce"));
+  }
+  return closed;
+}
+
+/**
  * Atomically consumes one qualified support-bounce event for live delivery.
  *
  * The claim is deliberately made against the immutable detector identity
