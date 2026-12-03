@@ -1,0 +1,21 @@
+{
+  "symbols": 154,
+  "signals": 196,
+  "jobs_planned": 462,
+  "max_concurrency": 4,
+  "attempts_total": 487,
+  "successful_jobs": 462,
+  "empty_jobs": 0,
+  "errors": 0,
+  "errors_file": "bingx_errors.csv",
+  "source": "public BingX swap v3 klines",
+  "endpoint": "https://open-api.bingx.com/openApi/swap/v3/quote/klines",
+  "retry_attempts": 25,
+  "retry_successes": 24,
+  "candle_rows": {
+    "1d": 81339,
+    "4h": 10600,
+    "1h": 41970
+  },
+  "database_cutoff_utc": "2026-12-03T11:04:33.407346Z"
+}
