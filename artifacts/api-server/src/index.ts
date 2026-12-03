@@ -76,6 +76,7 @@ import { neutralizeIbCrowdRejects } from "./lib/ib-crowd-neutral-close.js";
 import { neutralizeStealthRise12Rejects } from "./lib/stealth-rise12-neutral-close.js";
 import { neutralizeStealthAtrRejects } from "./lib/stealth-atr-neutral-close.js";
 import { neutralizeStealthOi1hRejects } from "./lib/stealth-oi1h-neutral-close.js";
+import { neutralizeAbneonV1TimingRejects } from "./lib/abneon-v1-timing-neutral-close.js";
 import { retireOldStealthSignals } from "./lib/stealth-retirement-neutral-close.js";
 import { closeOpenStealthLevelV1 } from "./lib/stealth-level-v1-neutral-close.js";
 import { restoreWrongStealthVsaClose } from "./lib/stealth-vsa-wrong-close-restore.js";
@@ -5992,6 +5993,13 @@ app.listen(port, async (err) => {
       logger.info(stealthOi1h, "Stealth OI-1h filter rejects removed from statistics neutrally");
     } catch (err) {
       logger.error({ err }, "Stealth OI-1h neutral close failed");
+    }
+    try {
+      // Owner 2026-12-03: November ABNeon signals the v1 timing would not have given leave the statistics.
+      const abneonV1 = await neutralizeAbneonV1TimingRejects();
+      logger.info(abneonV1, "ABNeon v1-timing rejects removed from statistics neutrally");
+    } catch (err) {
+      logger.error({ err }, "ABNeon v1-timing neutral close failed");
     }
     // Runs after the November Stealth neutralization (which keeps its own snapshot).
     // Owner 2026-11-11: new Stealth (4H zone breakout on M/W volume) → open Stealth closed neutrally and

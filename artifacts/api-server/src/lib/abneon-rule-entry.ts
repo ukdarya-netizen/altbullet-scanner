@@ -22,8 +22,17 @@ import type { TouchVolume } from "./abneon-volume-gate.js";
 
 const H1 = 3_600_000;
 const H4 = 4 * H1;
-export const ABNEON_RULE_VERSION = "abneon-r8-v2";
-export const ABNEON_ARM_WINDOW_H = 14 * 24;
+/**
+ * Owner 2026-12-03: back to the v1 timing. Live 21.11–03.12 under v2 (buyer any time within 14 days, no limit after
+ * the test low): 43 signals, 1 profit, 28 stops, −119.3% — entries > 8 h after the test low: 23 signals, 18 stops,
+ * −66%; v1 12–19.11: 41 signals, +137.6%. The buyer colour rule (Lucy VSA not grey, close above the middle) stays.
+ */
+export const ABNEON_RULE_VERSION = "abneon-r8-v3";
+export const ABNEON_ARM_WINDOW_H = 48;
+/** The buyer must be the touch 4H candle or one of the next two. */
+export const ABNEON_BUYER_4H_CANDLES = 3;
+/** The entry: no later than 8 h after the lowest low of the test (a later lower low is a new test). */
+export const ABNEON_REACTION_WINDOW_H = 8;
 export const ABNEON_TOUCH_ABOVE_TOP = 1.02;
 /** Owner 2026-11-12: the bounce from a fresh low is off with R8. */
 export const ABNEON_LOW_BOUNCE_LIVE = false;
@@ -35,7 +44,8 @@ type RuleWaitingReason =
   | "awaiting_buyer_data"
   | "no_reaction_yet"
   | "awaiting_touch_4h_close"
-  | "entry_not_fresh";
+  | "entry_not_fresh"
+  | "reaction_window_over";
 
 export type RuleEntryResult =
   | { status: "entry"; candleTime: number; closeAt: number; entry: number; testTime: number; testLow: number; testLowAt: number; buyerCandleTime: number; buyerCloseAt: number; touch: TouchVolume & { ok: true } }
@@ -62,6 +72,7 @@ export async function ruleEntryOnArm(input: {
   const deadline = input.armTime + ABNEON_ARM_WINDOW_H * H1;
   let touched = false, testTime = 0, touchCloseAt = 0, low = Infinity, lowAt = 0;
   let nextBuyerIndex = 0;
+  let touch4hIndex = -1;
   let buyer: { candleTime: number; closeAt: number; touch: TouchVolume & { ok: true } } | null = null;
   let waiting: RuleWaitingReason = "no_test_yet";
   for (const c of candles1h) {
@@ -79,11 +90,12 @@ export async function ruleEntryOnArm(input: {
       touchCloseAt = closeAt;
       nextBuyerIndex = candles4h.findIndex((c4) => c4.time + H4 >= touchCloseAt);
       if (nextBuyerIndex < 0) nextBuyerIndex = candles4h.length;
+      touch4hIndex = nextBuyerIndex;
       waiting = "awaiting_touch_4h_close";
     }
     if (!touched) continue;
     if (c.low < low) { low = c.low; lowAt = closeAt; }
-    while (buyer === null && nextBuyerIndex < candles4h.length) {
+    while (buyer === null && nextBuyerIndex < candles4h.length && nextBuyerIndex < touch4hIndex + ABNEON_BUYER_4H_CANDLES) {
       const candidate = candles4h[nextBuyerIndex]!;
       const candidateCloseAt = candidate.time + H4;
       if (candidateCloseAt < touchCloseAt) { nextBuyerIndex++; continue; }
@@ -106,7 +118,16 @@ export async function ruleEntryOnArm(input: {
           ? "awaiting_touch_4h_close"
           : "waiting_for_buyer";
     }
+    if (
+      buyer === null &&
+      touch4hIndex >= 0 &&
+      nextBuyerIndex >= touch4hIndex + ABNEON_BUYER_4H_CANDLES
+    ) {
+      // The touch 4H candle and the next two have closed without a buyer.
+      return { status: "void", reason: "no_buyer_on_touch" };
+    }
     if (!buyer || closeAt < buyer.closeAt) continue;
+    if (closeAt - lowAt > ABNEON_REACTION_WINDOW_H * H1) { waiting = "reaction_window_over"; continue; }
     if (!(c.close > c.open && c.close >= bottom)) continue;
     // Never fire on an old H1 candle after a scan gap; wait for a new eligible close instead.
     if (c.time !== latestClosed1hTime) { waiting = "entry_not_fresh"; continue; }
