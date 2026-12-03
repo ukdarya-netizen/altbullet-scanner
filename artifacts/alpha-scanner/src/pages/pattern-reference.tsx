@@ -25,7 +25,7 @@ interface PatternDef {
   icon: LucideIcon;
   accent: string;
   tint: string;
-  label: string;
+  label?: string;
   summary: string;
   durationRange: string;
   durationSample: number;
@@ -58,7 +58,6 @@ const GROUPS: GroupDef[] = [
         icon: CandlestickChart,
         accent: "text-blue-300",
         tint: "from-blue-500/15 via-blue-500/5 to-transparent",
-        label: "🧪 Тестовый режим",
         summary:
           "Цена закрылась выше сильного уровня сопротивления на всплеске объёма. Ловим начало движения после пробоя.",
         durationRange: "до 4 д",
@@ -229,12 +228,14 @@ function PatternCard({ pattern }: { pattern: PatternDef }) {
                 <h3 className="text-base font-semibold tracking-tight">
                   {pattern.name}
                 </h3>
-                <Badge
-                  variant="outline"
-                  className="rounded-full border-border/70 bg-background/40 px-2 py-0 text-[10px] font-medium text-muted-foreground"
-                >
-                  {pattern.label}
-                </Badge>
+                {pattern.label ? (
+                  <Badge
+                    variant="outline"
+                    className="rounded-full border-border/70 bg-background/40 px-2 py-0 text-[10px] font-medium text-muted-foreground"
+                  >
+                    {pattern.label}
+                  </Badge>
+                ) : null}
               </div>
               <p className="text-xs font-medium text-muted-foreground/70">
                 {pattern.englishName}

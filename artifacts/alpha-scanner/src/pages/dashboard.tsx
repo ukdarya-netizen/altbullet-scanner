@@ -1416,7 +1416,7 @@ export default function Dashboard() {
                                         }`}
                                       >
                                         {isOpenRunner
-                                          ? "🧊 RUNNER COMPONENT"
+                                          ? "🧊 IN RUN · RUNNER 20%"
                                           : `${getStatusIcon(s.trackedStatus)} ${getStatusLabel(s.trackedStatus)}`}
                                       </span>
                                     );

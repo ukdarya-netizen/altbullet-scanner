@@ -149,7 +149,7 @@ export function buildSignalManagementLine(
         : freshHigh.stealthDetectionMethod === "range_1h_breakout"
           ? "под пробитым верхом ренджа −1%"
           : "под пробитым 24ч-хаем −1%";
-    return `🛡 <b>Сопровождение (🧪 тестовый режим, 1R = ${r}%):</b> стоп ${level} · при +1R (+${r}%) стоп в Б/У · дальше трейлинг на 1R (${r} п.п.) ниже пика · максимум 72ч`;
+    return `🛡 <b>Сопровождение (1R = ${r}%):</b> стоп ${level} · при +1R (+${r}%) стоп в Б/У · дальше трейлинг на 1R (${r} п.п.) ниже пика · максимум 72ч`;
   }
   const beActivation =
     sentimentKey === "impulse_buy"
@@ -1268,11 +1268,11 @@ function telegramStealthSourceLabel(
   if (detectionMethod === "neon_level_1d_breakout")
     return "🔵 Пробой Auto Range на уровне ABNeon · 1д";
   if (detectionMethod === "fresh_24h_high_breakout")
-    return "🧪 ЭКСПЕРИМЕНТ · пробой 24ч-хая (1H)";
+    return "Пробой 24ч-хая (1H)";
   if (detectionMethod === "range_4h_breakout")
-    return "🧪 ЭКСПЕРИМЕНТ · пробой 4H-ренджа с объёмом";
+    return "Пробой 4H-ренджа с объёмом";
   if (detectionMethod === "range_1h_breakout")
-    return "🧪 ЭКСПЕРИМЕНТ · пробой узкого ренджа (1H)";
+    return "Пробой узкого ренджа (1H)";
   if (levelSource === "auto_range_1h") return "🔵 Range Breakout 1H";
   if (levelSource === "auto_range_4h") return "🔵 Range Breakout 4H";
   if (levelSource === "stealth_legacy" || levelSource === "continuation_shelf")

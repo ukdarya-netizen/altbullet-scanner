@@ -206,30 +206,30 @@ function StealthLevelSourceBadge({
   if (source === "range_1h") {
     return (
       <span
-        className="mt-1 inline-flex rounded border border-amber-400/40 bg-amber-400/10 px-1 py-0.5 text-[9px] font-medium leading-none text-amber-300"
-        title="Теневой паттерн: пробой ренджа на закрытой 1H свече без фильтров; в Telegram не отправляется; стоп −8% от закрытия, Б/У на +1R, трейлинг 1R"
+        className="mt-1 inline-flex rounded border border-blue-400/30 bg-blue-400/10 px-1 py-0.5 text-[9px] font-medium leading-none text-blue-300"
+        title="Пробой узкого ренджа на закрытой 1H-свече; стоп −8% от закрытия, Б/У на +1R, трейлинг 1R"
       >
-        🧪 Тестовый режим · пробой узкого ренджа 1H
+        Пробой узкого ренджа · 1ч
       </span>
     );
   }
   if (source === "range_4h") {
     return (
       <span
-        className="mt-1 inline-flex rounded border border-amber-400/40 bg-amber-400/10 px-1 py-0.5 text-[9px] font-medium leading-none text-amber-300"
-        title="Паттерн в тестовом режиме: пробой 4H-ренджа на закрытой 4H свече, объём ×2 по всем биржам, тейкеры и спот в покупке; стоп под верхом ренджа −1%, Б/У на +1R, трейлинг 1R"
+        className="mt-1 inline-flex rounded border border-blue-400/30 bg-blue-400/10 px-1 py-0.5 text-[9px] font-medium leading-none text-blue-300"
+        title="Пробой 4H-ренджа на закрытой 4H-свече, объём ×2 по всем биржам, тейкеры и спот в покупке; стоп под верхом ренджа −1%, Б/У на +1R, трейлинг 1R"
       >
-        🧪 Тестовый режим · пробой 4H-ренджа
+        Пробой 4H-ренджа
       </span>
     );
   }
   if (source === "fresh_24h_high") {
     return (
       <span
-        className="mt-1 inline-flex rounded border border-amber-400/40 bg-amber-400/10 px-1 py-0.5 text-[9px] font-medium leading-none text-amber-300"
-        title="Паттерн в тестовом режиме: свежий пробой 24ч-хая на закрытой 1H свече; стоп под уровнем, Б/У на +1R, трейлинг 1R"
+        className="mt-1 inline-flex rounded border border-blue-400/30 bg-blue-400/10 px-1 py-0.5 text-[9px] font-medium leading-none text-blue-300"
+        title="Свежий пробой 24ч-хая на закрытой 1H-свече; стоп под уровнем, Б/У на +1R, трейлинг 1R"
       >
-        🧪 Тестовый режим · пробой 24ч-хая 1H
+        Пробой 24ч-хая · 1ч
       </span>
     );
   }
