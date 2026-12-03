@@ -18,6 +18,8 @@ import { logger } from "./logger.js";
  * rebound candle, 15m; plus the 30m candles containing the cascade and the rebound. Volume = Lucy's VSA total
  * (aggregated futures + aggregated spot USD, CoinGlass). Read ≥ 6 min after the rebound candle closed
  * (CoinGlass settles a bar for a few minutes). Order book is taken at the decision moment.
+ * v2 (owner 2026-12-03): + Lucy's VSA on the last closed 1h / 4h bar at the decision and the Bitcoin Margin Master
+ * LC readings (btcRule: liquidation decay vs the cascade peak, rebound wick and close location).
  * Stored without a schema change: merged into liq_cascade_candidate_observations.metrics.defense of the watch
  * and, for a fired signal, into tracked_signals.decision_metrics.lcDefense.
  */
@@ -62,11 +64,16 @@ export async function computeLcDefenseMetrics(input: {
   const cascadeT = input.cascadeCandleTime ?? detStart;
   const reboundT = cascadeT + M15;
   const bars = 120 + 2 * LUCY_LONG_BARS + 16; // 15m bars for the 120-bar 15m and 30m baselines
-  const [fut, spot, liq, kl] = await Promise.all([
+  const htfBars = LUCY_LONG_BARS + 8;
+  const [fut, spot, liq, kl, fut1h, spot1h, fut4h, spot4h] = await Promise.all([
     getAggFuturesTakerHistory(input.symbol, bars, { priority: "low", timeoutMs: 20_000 }).catch(() => null),
     getAggSpotTakerHistory(input.symbol, bars).catch(() => null),
     getAggLiqHistory(input.symbol, "15m", 24).catch(() => null),
     getKlinesRange(input.symbol, "15m", cascadeT - LUCY_LONG_BARS * M15, reboundT + M15).catch(() => null),
+    getAggFuturesTakerHistory(input.symbol, htfBars, { priority: "low", timeoutMs: 20_000, interval: "1h" }).catch(() => null),
+    getAggSpotTakerHistory(input.symbol, htfBars, "1h").catch(() => null),
+    getAggFuturesTakerHistory(input.symbol, htfBars, { priority: "low", timeoutMs: 20_000, interval: "4h" }).catch(() => null),
+    getAggSpotTakerHistory(input.symbol, htfBars, "4h").catch(() => null),
   ]);
   const ms = (t: number) => (t < 1e12 ? t * 1000 : t);
   const futMap = new Map((fut ?? []).map((r) => [ms(r.time), r]));
@@ -138,11 +145,77 @@ export async function computeLcDefenseMetrics(input: {
     return { time: new Date(start).toISOString(), lucyColour30m: v?.colour ?? null, volVsAvg120: r2(v?.volAvg120 ?? null) };
   };
 
+  // Owner 2026-12-03: Lucy's VSA on 1h and 4h — the last bar of each that closed by the rebound candle close
+  // (the decision moment), same rule as the 15m / 30m colours (aggregated futures + spot USD, 120-bar grey floor).
+  const decisionAt = reboundT + M15;
+  const lucyHtf = (
+    tf: "1h" | "4h",
+    f: { time: number; buy: number; sell: number }[] | null,
+    s: { time: number; buy: number; sell: number }[] | null,
+  ) => {
+    const size = tf === "1h" ? 60 * 60_000 : 4 * 60 * 60_000;
+    const barOpen = Math.floor(decisionAt / size) * size - size;
+    const fMap = new Map((f ?? []).map((r) => [ms(r.time), r.buy + r.sell]));
+    const sMap = new Map((s ?? []).map((r) => [ms(r.time), r.buy + r.sell]));
+    const series: number[] = [];
+    for (let k = LUCY_LONG_BARS - 1; k >= 0; k--) {
+      const fv = fMap.get(barOpen - k * size);
+      if (!(fv != null && fv > 0)) return { time: new Date(barOpen).toISOString(), lucyColour: null, volVsAvg120: null };
+      series.push(fv + (sMap.get(barOpen - k * size) ?? 0));
+    }
+    const mean = series.reduce((a, b) => a + b, 0) / series.length;
+    return {
+      time: new Date(barOpen).toISOString(),
+      lucyColour: lucyColour(series, series.length - 1),
+      volVsAvg120: mean > 0 ? r2(series[series.length - 1]! / mean) : null,
+    };
+  };
+
+  // Owner 2026-12-03: the Bitcoin Margin Master LC entry readings, recorded on the rebound candle (observation only,
+  // never a filter): long liquidations of the rebound candle vs the largest 15m bar of the cascade (cascade candle and
+  // the 3 before it), the last hour (rebound + 3 before) vs the largest 4-bar hour of the cascade, the rebound lower
+  // wick as % of price, candles since the peak liquidation bar.
+  const liqLong = (t: number): number | null => liqMap.get(t)?.longUsd ?? null;
+  const hourSum = (end: number): number | null => {
+    let sum = 0;
+    for (let k = 0; k < 4; k++) {
+      const v = liqLong(end - k * M15);
+      if (v == null) return null;
+      sum += v;
+    }
+    return sum;
+  };
+  let peakBarUsd: number | null = null;
+  let peakBarTime: number | null = null;
+  for (let k = 3; k >= 0; k--) {
+    const t = cascadeT - k * M15;
+    const v = liqLong(t);
+    if (v != null && (peakBarUsd == null || v >= peakBarUsd)) { peakBarUsd = v; peakBarTime = t; }
+  }
+  let spikeHourUsd: number | null = null;
+  for (let k = 3; k >= 0; k--) {
+    const h = hourSum(cascadeT - k * M15);
+    if (h != null && (spikeHourUsd == null || h > spikeHourUsd)) spikeHourUsd = h;
+  }
+  const reboundLiq = liqLong(reboundT);
+  const lastHour = hourSum(reboundT);
+  const rb = kMap.get(reboundT);
+  const btcRule = {
+    peakBarLongLiqUsd: peakBarUsd != null ? Math.round(peakBarUsd) : null,
+    peakBarTime: peakBarTime != null ? new Date(peakBarTime).toISOString() : null,
+    spikeHourLongLiqUsd: spikeHourUsd != null ? Math.round(spikeHourUsd) : null,
+    reboundLongLiqToPeakBarPct: reboundLiq != null && peakBarUsd ? r2((reboundLiq / peakBarUsd) * 100) : null,
+    lastHourLongLiqToSpikeHourPct: lastHour != null && spikeHourUsd ? r2((lastHour / spikeHourUsd) * 100) : null,
+    barsSincePeakBar: peakBarTime != null ? Math.round((reboundT - peakBarTime) / M15) : null,
+    reboundLowerWickOfPricePct: rb && rb.close > 0 ? r2(((Math.min(rb.open, rb.close) - rb.low) / rb.close) * 100) : null,
+    reboundCloseLocationPct: rb && rb.high > rb.low ? r2(((rb.close - rb.low) / (rb.high - rb.low)) * 100) : null,
+  };
+
   const ob = input.orderBook;
   return {
-    v: 1,
+    v: 2,
     computedAt: new Date().toISOString(),
-    dataMissing: [!fut && "futures_taker", !spot && "spot_taker", !liq && "liquidations", !kl && "candles", !ob && "order_book"].filter(Boolean),
+    dataMissing: [!fut && "futures_taker", !spot && "spot_taker", !liq && "liquidations", !kl && "candles", !ob && "order_book", !fut1h && "futures_taker_1h", !fut4h && "futures_taker_4h"].filter(Boolean),
     candles15m: [
       perCandle("minus2", cascadeT - 2 * M15),
       perCandle("minus1", cascadeT - M15),
@@ -150,6 +223,8 @@ export async function computeLcDefenseMetrics(input: {
       perCandle("rebound", reboundT),
     ],
     candles30m: { cascade: vsa30(cascadeT), rebound: vsa30(reboundT) },
+    lucyAtDecision: { "1h": lucyHtf("1h", fut1h, spot1h), "4h": lucyHtf("4h", fut4h, spot4h) },
+    btcRule,
     orderBookAtDecision: ob
       ? {
           bidVolumeUsd: Math.round(ob.bidVolumeUsd),
