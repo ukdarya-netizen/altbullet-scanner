@@ -2347,12 +2347,6 @@ export async function broadcastBatchAlert(
     return 0;
   });
 
-  const superCount = sorted.filter((s) => s.grade === "super_alpha").length;
-  const alphaCount = sorted.filter((s) => s.grade === "alpha").length;
-
-  const headerParts: string[] = [];
-  if (superCount > 0) headerParts.push(`${superCount} SUPER BULLET`);
-  if (alphaCount > 0) headerParts.push(`${alphaCount} BULLET`);
   // Owner 2026-10-23: signal messages carry no "NEW SIGNAL / BULLET DETECTED"
   // title; the message starts with the symbol line.
   const getGradeHeader = (sig: AlphaResult) =>

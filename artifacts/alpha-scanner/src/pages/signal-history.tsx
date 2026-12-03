@@ -38,7 +38,6 @@ const STEALTH_NEUTRAL_CLOSE_REASON =
 
 interface SignalRow {
   id: number;
-  alphaScore?: number | null;
   prescanCycles?: number | null;
   symbol: string;
   sentimentKey: string | null;
@@ -560,22 +559,6 @@ interface PlmCalibrationResponse {
     qualifyingCandidateKeys: string[];
     criteria: string;
     detail: string;
-  };
-  grades: {
-    alpha: {
-      completed: number;
-      profits: number;
-      stops: number;
-      negativeOi30m: number;
-    };
-    superAlpha: {
-      completed: number;
-      profits: number;
-      stops: number;
-      negativeOi30m: number;
-    };
-    superAlphaReasons: Array<{ key: string; count: number }>;
-    superAlphaScoreBreakdowns: Array<{ key: string; count: number }>;
   };
   negativeOi30mRisk: {
     observedCompleted: number;

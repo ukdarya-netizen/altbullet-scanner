@@ -799,7 +799,7 @@
   "Меньше месяцев подписки": "Fewer subscription months",
   "Месяц": "Month",
   "Методика:": "Methodology:",
-  "Метрики входа (Score, BTC 24h, P24h, OI, CVD, объёмы, Fund, WI, OB, ликвидации и SNF) зафиксированы на момент открытия сигнала. P&amp;L, ПИК% и статус — текущее состояние для активных и итоговое состояние на момент закрытия для завершённых сигналов.": "Entry metrics (Score, BTC 24h, P24h, OI, CVD, volumes, Fund, WI, OB, liquidations, and SNF) are recorded when the signal opens. P&amp;L, PEAK%, and status show the current state for active signals and the final state at closure for completed signals.",
+  "Метрики входа (BTC 24h, P24h, OI, CVD, объёмы, Fund, WI, OB, ликвидации и SNF) зафиксированы на момент открытия сигнала. P&amp;L, ПИК% и статус — текущее состояние для активных и итоговое состояние на момент закрытия для завершённых сигналов.": "Entry metrics (BTC 24h, P24h, OI, CVD, volumes, Fund, WI, OB, liquidations, and SNF) are recorded when the signal opens. P&amp;L, PEAK%, and status show the current state for active signals and the final state at closure for completed signals.",
   "Метрики выхода не записаны — сигнал закрыт до внедрения exit-снапшота": "Exit metrics were not recorded — the signal was closed before the exit snapshot was implemented",
   "Мин. liq1h:": "Min. liq1h:",
   "Мин. объём:": "Min. volume:",

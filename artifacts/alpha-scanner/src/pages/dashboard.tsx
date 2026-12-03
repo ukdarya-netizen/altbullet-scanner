@@ -1370,13 +1370,6 @@ export default function Dashboard() {
                                   <TokenChartLink symbol={s.symbol} />
                                 </td>
                                 <td className="px-3 py-2">
-                                  <div
-                                    className={`text-[10px] font-bold font-mono ${s.type === "super_alpha" ? "text-yellow-300" : "text-blue-300"}`}
-                                  >
-                                    {s.type === "super_alpha"
-                                      ? "⚡⚡ SUPER BULLET"
-                                      : "⚡ BULLET"}
-                                  </div>
                                   {s.sentimentKey && (
                                     <div className="mt-0.5 text-[10px] text-muted-foreground">
                                       <PatternName

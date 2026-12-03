@@ -12,7 +12,6 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
-import { SignalBadge } from "@/components/signal-badge";
 import { SentimentBadge } from "@/components/sentiment-badge";
 import { CoverageBadge } from "@/components/coverage-badge";
 import { useToast } from "@/hooks/use-toast";
@@ -1557,13 +1556,6 @@ function OpenPositions({
                       <History className="w-3 h-3" />
                     </button>
                   </div>
-                  <div className="text-[10px] text-muted-foreground/60">
-                    {s.signalType === "super_alpha"
-                      ? "⚡⚡ SUPER BULLET"
-                      : s.signalType === "alpha"
-                        ? "⚡ BULLET"
-                        : (s.signalType ?? "")}
-                  </div>
                   <CoverageBadge
                     isBingxExclusive={s.isBingxExclusive}
                     isBinanceSpotListed={s.isBinanceSpotListed}
@@ -1791,7 +1783,7 @@ function SignalLog({
               data-testid="text-tracker-signal-history-metrics-note"
               className="mt-1 max-w-[720px] text-[10px] leading-relaxed text-muted-foreground/70"
             >
-              Метрики входа (Score, BTC 24h, P24h, OI, CVD, объёмы, Fund, WI,
+              Метрики входа (BTC 24h, P24h, OI, CVD, объёмы, Fund, WI,
               OB, ликвидации и SNF) зафиксированы на момент открытия сигнала.
               P&amp;L, ПИК% и статус — текущее состояние для активных и итоговое
               состояние на момент закрытия для завершённых сигналов.
@@ -1917,7 +1909,6 @@ function SignalLog({
                   </th>
                   <th className="px-2 py-2 font-medium">ВРЕМЯ</th>
                   <th className="px-2 py-2 font-medium">СИМВОЛ</th>
-                  <th className="px-2 py-2 font-medium">GRADE</th>
                   <th className="px-2 py-2 font-medium">ПАТТЕРН</th>
                   <th className="px-2 py-2 font-medium text-center">СТАТУС</th>
                   <th
@@ -2177,9 +2168,6 @@ function SignalLog({
                             isBingxExclusive={s.isBingxExclusive}
                             isBinanceSpotListed={s.isBinanceSpotListed}
                           />
-                        </td>
-                        <td className="px-2 py-2">
-                          <SignalBadge type={s.signalType} />
                         </td>
                         <td className="px-2 py-2">
                           <div className="flex flex-col items-start gap-1">
@@ -3355,13 +3343,6 @@ export default function Tracker() {
                               >
                                 <History className="w-3 h-3" />
                               </button>
-                            </div>
-                            <div className="text-[10px] text-muted-foreground/60">
-                              {s.signalType === "super_alpha"
-                                ? "⚡⚡ SUPER BULLET"
-                                : s.signalType === "alpha"
-                                  ? "⚡ BULLET"
-                                  : (s.signalType ?? "")}
                             </div>
                             <CoverageBadge
                               isBingxExclusive={s.isBingxExclusive}
