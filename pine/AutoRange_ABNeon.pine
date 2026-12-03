@@ -471,7 +471,7 @@ alertcondition(signal_deviation,  title = 'Range Deviation',    message = 'Auto 
 //              ╚════════════════════════════════╝              //
 // Same zone algorithm as the server detector (stealth-abneon-detectors.ts,
 // computeSupportZones): 4H closed candles only, independent of chart timeframe.
-// Pivots length 6, 600-bar lookback, ATR(14) Wilder bins 0.35, gap 1.2 ATR,
+// Pivots length 6 (3 on daily+ zone timeframe), 600-bar lookback, ATR(14) Wilder bins 0.35, gap 1.2 ATR,
 // up to 6 zones. Touch tolerance for bounce checks: +-1%.
 
 var string group_abn = '════════ ABNeon ════════'
@@ -481,20 +481,24 @@ abn_sup_color = input.color(color.new(#00ffaa, 80), 'Zone below price', group = 
 abn_res_color = input.color(color.new(#ff0000, 80), 'Zone above price', group = group_abn)
 abn_show_tol  = input.bool(true, 'Show +-1% touch band', group = group_abn)
 
-f_abn_zones() =>
+// Pivot length: 6 bars each side on intraday zone timeframes, 3 on daily and above (server: pivotLengthFor).
+abn_piv = timeframe.in_seconds(abn_tf) >= 86400 ? 3 : 6
+
+f_abn_zones(int piv) =>
     var array<int>   pv_bar = array.new_int(0)
     var array<float> pv_px  = array.new_float(0)
     float atr = ta.atr(14)[1]
-    // pivot candidate = bar 7 back (all 6 right neighbours are closed bars)
-    if bar_index >= 14
-        float cl = low[7]
-        float ch = high[7]
+    // pivot candidate = bar piv+1 back (all piv right neighbours are closed bars)
+    int cb = piv + 1
+    if bar_index >= 2 * piv + 2
+        float cl = low[cb]
+        float ch = high[cb]
         bool isLow  = true
         bool isHigh = true
-        for k = 1 to 13
-            if k == 7
+        for k = 1 to 2 * piv + 1
+            if k == cb
                 continue
-            if k > 7
+            if k > cb
                 if low[k] <= cl
                     isLow := false
                 if high[k] >= ch
@@ -505,20 +509,20 @@ f_abn_zones() =>
                 if high[k] > ch
                     isHigh := false
         if isHigh
-            array.push(pv_bar, bar_index - 7)
+            array.push(pv_bar, bar_index - cb)
             array.push(pv_px, ch)
         if isLow
-            array.push(pv_bar, bar_index - 7)
+            array.push(pv_bar, bar_index - cb)
             array.push(pv_px, cl)
     var float[] tops = array.new_float(6, na)
     var float[] bots = array.new_float(6, na)
     var float[] cnts = array.new_float(6, na)
-    if barstate.islast and not na(atr) and atr > 0 and bar_index >= 13
+    if barstate.islast and not na(atr) and atr > 0 and bar_index >= 2 * piv + 1
         array.fill(tops, na)
         array.fill(bots, na)
         array.fill(cnts, na)
         int lastClosed = bar_index - 1
-        int first = math.max(6, lastClosed - 600)
+        int first = math.max(piv, lastClosed - 600)
         float[] pr = array.new_float(0)
         for i = 0 to array.size(pv_bar) - 1
             if array.get(pv_bar, i) >= first
@@ -576,7 +580,7 @@ f_abn_zones() =>
      array.get(cnts, 0), array.get(cnts, 1), array.get(cnts, 2), array.get(cnts, 3), array.get(cnts, 4), array.get(cnts, 5)]
 
 [t0, t1, t2, t3, t4, t5, b0, b1, b2, b3, b4, b5, c0, c1, c2, c3, c4, c5] =
-     request.security(syminfo.tickerid, abn_tf, f_abn_zones(), lookahead = barmerge.lookahead_off)
+     request.security(syminfo.tickerid, abn_tf, f_abn_zones(abn_piv), lookahead = barmerge.lookahead_off)
 
 var array<box>   abn_boxes  = array.new_box(0)
 var array<label> abn_labels = array.new_label(0)

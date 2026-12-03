@@ -137,6 +137,18 @@ function empty<Method extends ShadowDetectorMethod>(
  * 1.2 ATR minimum gap. A zone spans the extreme pivots of its cluster.
  */
 const SR_PIVOT_LENGTH = 6;
+/**
+ * Owner 2026-12-03 (BILL): on DAILY zone candles a pivot needs 3 days on each side, not 6 — inside a tight daily
+ * range a local low held only a few days, so with 6 the support price traded on (0.0042) never became a zone.
+ * 4H stays 6.
+ */
+const SR_PIVOT_LENGTH_DAILY = 3;
+function pivotLengthFor(candles: readonly { time: number }[]): number {
+  const n = candles.length;
+  if (n < 2) return SR_PIVOT_LENGTH;
+  const step = candles[n - 1]!.time - candles[n - 2]!.time;
+  return step >= 20 * 3_600_000 ? SR_PIVOT_LENGTH_DAILY : SR_PIVOT_LENGTH;
+}
 const SR_LOOKBACK = 600;
 const SR_BIN_ATR = 0.35;
 const SR_GAP_ATR = 1.2;
@@ -183,11 +195,12 @@ function zoneUndercutAfterPivot(
   zone: SupportZone,
 ): boolean {
   let pivotAt = -1;
-  for (let i = SR_PIVOT_LENGTH; i + SR_PIVOT_LENGTH < candles.length; i++) {
+  const P = pivotLengthFor(candles);
+  for (let i = P; i + P < candles.length; i++) {
     const c = candles[i]!;
     if (c.low < zone.bottom || c.low > zone.top) continue;
     let isLow = true;
-    for (let j = i - SR_PIVOT_LENGTH; j <= i + SR_PIVOT_LENGTH; j++) {
+    for (let j = i - P; j <= i + P; j++) {
       if (j !== i && candles[j]!.low < c.low) isLow = false;
     }
     if (isLow) pivotAt = i;
@@ -208,11 +221,12 @@ function zoneBrokenAfterPivot(
   reclaimBars: number,
 ): boolean {
   let pivotAt = -1;
-  for (let i = SR_PIVOT_LENGTH; i + SR_PIVOT_LENGTH < candles.length; i++) {
+  const P = pivotLengthFor(candles);
+  for (let i = P; i + P < candles.length; i++) {
     const c = candles[i]!;
     if (c.low < zone.bottom || c.low > zone.top) continue;
     let isLow = true;
-    for (let j = i - SR_PIVOT_LENGTH; j <= i + SR_PIVOT_LENGTH; j++) {
+    for (let j = i - P; j <= i + P; j++) {
       if (j !== i && candles[j]!.low < c.low) isLow = false;
     }
     if (isLow) pivotAt = i;
@@ -295,13 +309,14 @@ export function computeSupportZones(
 ): SupportZone[] {
   const n = candles.length;
   const atr = wilderAtr(candles);
-  if (atr === null || n < 2 * SR_PIVOT_LENGTH + 1) return [];
+  const P = pivotLengthFor(candles);
+  if (atr === null || n < 2 * P + 1) return [];
   const prices: number[] = [];
-  const first = Math.max(SR_PIVOT_LENGTH, n - 1 - SR_LOOKBACK);
-  for (let i = first; i + SR_PIVOT_LENGTH < n; i++) {
+  const first = Math.max(P, n - 1 - SR_LOOKBACK);
+  for (let i = first; i + P < n; i++) {
     let isHigh = true;
     let isLow = true;
-    for (let j = i - SR_PIVOT_LENGTH; j <= i + SR_PIVOT_LENGTH; j++) {
+    for (let j = i - P; j <= i + P; j++) {
       if (j === i) continue;
       const c = candles[j]!;
       const left = j < i;
