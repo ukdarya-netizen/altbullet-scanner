@@ -1138,6 +1138,8 @@ export interface AlphaResult {
   /** Immutable 1h price change evaluated at decision time. */
   price1hChange?: number | null;
   /** Impulse Buy decision payload retained until the canonical tracker snapshot is written. */
+  /** Owner 2026-12-03: Lucy's VSA colour of the signal candle and its timeframe, shown in every signal message. */
+  lucyVsa?: { tf: string; colour: string | null } | null;
   impulseDecision?: {
     score: number;
     maxScore: number;
@@ -1318,6 +1320,53 @@ function telegramRangeVenueLabel(
     ...new Set(venues.map((venue) => labels[venue]).filter(Boolean)),
   ];
   return exchanges.length ? `подтвердили: ${exchanges.join(", ")}` : null;
+}
+
+const LUCY_VSA_COLOUR_LABEL: Record<string, string> = {
+  W: "белая",
+  M: "фиолетовая",
+  O: "оранжевая",
+  A: "синяя",
+  Y: "жёлтая",
+  N: "серая",
+};
+const LUCY_VSA_TF_LABEL: Record<string, string> = { "15m": "15м", "30m": "30м", "1h": "1ч", "4h": "4ч", "1d": "1д" };
+
+/** «🎨 Lucy's VSA 4ч: фиолетовая» — the signal candle colour; «нет данных» when the volume was not available. */
+export function formatLucyVsaLine(v: AlphaResult["lucyVsa"]): string {
+  if (!v) return "";
+  const tf = LUCY_VSA_TF_LABEL[v.tf] ?? v.tf;
+  const colour = v.colour ? (LUCY_VSA_COLOUR_LABEL[v.colour] ?? v.colour) : "нет данных";
+  return `🎨 Lucy's VSA ${tf}: ${colour}`;
+}
+
+/**
+ * The colour the pattern itself evaluated (Stealth: 4H breakout candle; Impulse Buy: 30m signal candle; ABNeon: 4H
+ * buyer candle). Other patterns: the last closed 15m candle, computed now. Never throws.
+ */
+async function resolveLucyVsa(s: AlphaResult): Promise<NonNullable<AlphaResult["lucyVsa"]>> {
+  const dm = ((s as unknown as { decisionMetrics?: Record<string, any> }).decisionMetrics ?? {}) as Record<string, any>;
+  if (s.sentimentKey === "stealth_breakout" && dm.stealthNeonLevel) {
+    return { tf: String(dm.stealthNeonLevel.tf ?? "4h"), colour: dm.stealthNeonLevel.volumeColour ?? null };
+  }
+  if (s.sentimentKey === "impulse_buy") {
+    const c = (s.impulseDecision as { lucy30mColour?: string | null } | undefined)?.lucy30mColour ?? dm.lucy30mColour ?? null;
+    return { tf: "30m", colour: c };
+  }
+  if (s.sentimentKey === "neon_support_bounce") {
+    const touch = dm.neonLevel?.ruleEntry?.touchColours;
+    if (typeof touch === "string" && touch.length > 0) return { tf: "4h", colour: touch.slice(-1) };
+  }
+  try {
+    const { computeCandleFlow } = await import("./candle-flow-metrics.js");
+    const bar = 15 * 60_000;
+    const t = Math.floor(Date.now() / bar) * bar - bar;
+    const flow = await computeCandleFlow({ symbol: s.symbol, interval: "15m", candles: [{ label: "signal", time: t }] });
+    const c = ((flow.candles as Record<string, unknown>[] | undefined)?.[0]?.lucyColour as string | null | undefined) ?? null;
+    return { tf: "15m", colour: c };
+  } catch {
+    return { tf: "15m", colour: null };
+  }
 }
 
 export function formatAlphaSignal(
@@ -1527,7 +1576,7 @@ export function formatAlphaSignal(
       ? `📥 <b>Вход:</b> 50% по рынку $${fmtPrice(policy.originalEntryPrice ?? s.price)} · 50% лимиткой $${fmtPrice(policy.splitLimitPrice ?? s.price * 0.95)} (−5%)${policy.entryPrice != null && policy.originalEntryPrice != null && policy.entryPrice !== policy.originalEntryPrice ? ` · средняя $${fmtPrice(policy.entryPrice)}` : ""}`
       : `📥 <b>Вход:</b> $${fmtPrice(s.price)}`;
 
-  const entryBlock = [splitLine, stopLine, managementLine, impulseRunnerLine]
+  const entryBlock = [splitLine, stopLine, managementLine, impulseRunnerLine, formatLucyVsaLine(s.lucyVsa)]
     .filter(Boolean)
     .join("\n");
 
@@ -1744,6 +1793,7 @@ export function formatCompactAlphaSignal(
     protectionLine,
     managementLine,
     impulseRunnerLine,
+    formatLucyVsaLine(s.lucyVsa),
     linksLine,
     tagsLine,
   ];
@@ -1802,6 +1852,7 @@ export function formatCompactAlphaSignal(
     protectionLine,
     managementLine,
     impulseRunnerLine,
+    formatLucyVsaLine(s.lucyVsa),
   ].filter((line): line is string => Boolean(line));
   if (
     riskLine &&
@@ -2324,6 +2375,13 @@ export async function broadcastBatchAlert(
         /* fail-open — фандинг не критичен */
         s.fundingRate = s.fundingRate ?? null;
       }
+    }),
+  );
+
+  // ── Обогащение: цвет свечи сигнала по Lucy's VSA (owner 2026-12-03: во всех сообщениях сигналов) ──
+  await Promise.all(
+    signals.map(async (s) => {
+      if (s.lucyVsa === undefined) s.lucyVsa = await resolveLucyVsa(s);
     }),
   );
 
