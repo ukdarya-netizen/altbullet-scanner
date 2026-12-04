@@ -4,6 +4,8 @@ import { getNextCgKey } from "../lib/coinglass_keys.js";
 import { withAggregatedKlineVolume } from "../lib/aggregated-kline-volume.js";
 import { getFutureTickers } from "../lib/bingx.js";
 import { Router } from "express";
+import { getAggFuturesTakerHistory } from "../lib/coinglass_taker.js";
+import { getAggSpotTakerHistory } from "../lib/coinglass_spot_taker.js";
 import {
   getScannerState,
   getDiscoveryScannerLeaseStatus,
@@ -1620,6 +1622,29 @@ router.get(
 // GET /api/admin/reject-log?days=7&patterns=BA,TA,BG
 // Топ-причины отказов scan_reject_log за период, сгруппированные по (pattern, reason).
 // Использует индекс (pattern, cycle_at DESC) — ответ < 200ms.
+// Owner 2026-12-04: read-only export of the aggregated CoinGlass taker volume history (futures and spot, buy/sell USD)
+// for one symbol — the source of Lucy's VSA — for offline studies. Low priority, nothing is stored.
+router.get("/admin/cg-volume-history", requireAdminToken, async (req, res) => {
+  try {
+    const symbol = typeof req.query.symbol === "string" ? req.query.symbol.trim().toUpperCase() : "";
+    const interval = req.query.interval === "1h" || req.query.interval === "4h" ? req.query.interval : "15m";
+    const rawLimit = Number(req.query.limit ?? 4500);
+    const limit = Number.isFinite(rawLimit) ? Math.min(Math.max(Math.floor(rawLimit), 1), 4500) : 4500;
+    if (!/^[A-Z0-9]+-USDT$/.test(symbol)) {
+      res.status(400).json({ error: "symbol must look like ABC-USDT" });
+      return;
+    }
+    const [futures, spot] = await Promise.all([
+      getAggFuturesTakerHistory(symbol, limit, { priority: "low", timeoutMs: 30_000, interval }).catch(() => null),
+      getAggSpotTakerHistory(symbol, limit, interval).catch(() => null),
+    ]);
+    res.json({ symbol, interval, limit, futures: futures ?? null, spot: spot ?? null });
+  } catch (err) {
+    req.log.error({ err }, "GET /admin/cg-volume-history failed");
+    res.status(500).json({ error: "failed" });
+  }
+});
+
 router.get("/admin/reject-log", requireAdminToken, async (req, res) => {
   try {
     const rawDays = Number(req.query.days ?? 7);
