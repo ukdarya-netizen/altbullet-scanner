@@ -105,6 +105,7 @@ import { restoreGrvtZestAfterMonthVolumeClose } from "./lib/abneon-month-volume-
 import { restoreAfterAbneonR8Close } from "./lib/abneon-r8-restore.js";
 import { runLevelTakeTracking } from "./lib/level-takes-tracking.js";
 import { reclassifyClosedAbneonNovemberStats } from "./lib/abneon-november-neutral-reclassification.js";
+import { neutralizeCurrentMonthAbneonStatistics } from "./lib/abneon-current-month-neutral-close.js";
 import { neutralizeOpenStealthSignals } from "./lib/stealth-open-neutral-close.js";
 import { neutralizeStealthOnPublish } from "./lib/stealth-publish-neutral-close.js";
 import { neutralizeStealthNovemberPositions } from "./lib/stealth-month-neutral-close.js";
@@ -6093,6 +6094,15 @@ app.listen(port, async (err) => {
       );
     } catch (err) {
       logger.error({ err }, "neon_recalc_markers ensure failed");
+    }
+    try {
+      const abneonMonth = await neutralizeCurrentMonthAbneonStatistics();
+      logger.info(
+        abneonMonth,
+        "ABNeon current-month signals removed from statistics neutrally",
+      );
+    } catch (err) {
+      logger.error({ err }, "ABNeon current-month neutral close failed");
     }
     try {
       const recalc = await applyNeonNoWaitRecalc();
