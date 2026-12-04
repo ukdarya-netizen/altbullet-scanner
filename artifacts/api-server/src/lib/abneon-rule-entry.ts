@@ -6,8 +6,8 @@
  * On an armed ABNeon zone (the detector's frozen level, the zone resolved as the detector holds it):
  *   - the test: a closed 1H candle after the arm whose low reaches the zone top +2% (a sweep under the zone is
  *     allowed — liquidity grab);
- *   - buyer: the touch 4H candle, if it closes after the touch, or any later closed 4H candle whose Lucy VSA
- *     colour is not grey and whose close is above the candle midpoint (futures + spot);
+ *   - buyer: the touch 4H candle, if it closes after the touch, or one of the next two closed 4H candles, whose
+ *     volume (futures + spot) is at or above the 120-bar average (Lucy's VSA; owner 2026-12-04);
  *   - entry: the first closed green 1H candle closing at or above the zone bottom and no earlier than the buyer
  *     candle's close; only the latest closed 1H candle may fire, so a missed eligible candle is followed by a wait
  *     for the next eligible candle;
@@ -25,7 +25,9 @@ const H4 = 4 * H1;
 /**
  * Owner 2026-12-03: back to the v1 timing. Live 21.11–03.12 under v2 (buyer any time within 14 days, no limit after
  * the test low): 43 signals, 1 profit, 28 stops, −119.3% — entries > 8 h after the test low: 23 signals, 18 stops,
- * −66%; v1 12–19.11: 41 signals, +137.6%. The buyer colour rule (Lucy VSA not grey, close above the middle) stays.
+ * −66%; v1 12–19.11: 41 signals, +137.6%.
+ * Owner 2026-12-04: the buyer = 4H candle volume >= the 120-bar average (Lucy's VSA) only; the 20-bar Welkin
+ * comparison and «close above the middle» are removed (abneon-volume-gate.ts lucyBuyerAt4hCandle).
  */
 export const ABNEON_RULE_VERSION = "abneon-r8-v3";
 export const ABNEON_ARM_WINDOW_H = 48;

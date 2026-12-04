@@ -159,11 +159,13 @@ export function lucyBuyerAt4hCandle(input: {
     }
     volume.push(usd);
   }
+  // Owner 2026-12-04 (FOLKS 02–03.12, v3 signals): the buyer is Lucy's VSA only — the candle's volume at or above
+  // the average of the last 120 4H candles (the candle included). The 20-bar Welkin comparison (it greyed the
+  // pullback after a bright breakout: FOLKS 1.27–1.38× the 120-bar average, below a 20-bar average swollen by the
+  // breakout bars) and the «close above the candle middle» condition are removed. The Welkin colour is still recorded.
   const colour = lucyColour(volume, volume.length - 1);
-  if (colour === "N") return { ok: false, reason: "touch_volume_grey", colours: [colour] };
-  if (!closesAboveMiddle(candle)) {
-    return { ok: false, reason: "touch_volume_no_buying", colours: [colour] };
-  }
+  const avg120 = volume.reduce((a, b) => a + b, 0) / volume.length;
+  if (!(volume[volume.length - 1]! >= avg120)) return { ok: false, reason: "touch_volume_grey", colours: [colour] };
   return { ok: true, colours: [colour], firstTouchTime: candle.time };
 }
 
