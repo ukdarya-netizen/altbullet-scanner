@@ -117,10 +117,10 @@ export function findLowBounce(input: {
 }
 
 /**
- * ABNeon stop (owner 2026-11-12): −6% from the entry, with room for a sweep of the level (liquidity grab).
+ * ABNeon stop (owner 2026-11-12: −6% → owner 2026-12-04: −8%) from the entry, with room for a sweep of the level (liquidity grab).
  * Replaces the stop under the level (stopUnderLevel, kept for the studies of 2026-11-11/12) for new signals.
  */
-export const ABNEON_STOP_PCT = 6;
+export const ABNEON_STOP_PCT = 8;
 export function abneonStop(entryPrice: number): number | null {
   return entryPrice > 0 ? entryPrice * (1 - ABNEON_STOP_PCT / 100) : null;
 }

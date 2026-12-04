@@ -48,7 +48,7 @@ test("treats Neon Support Bounce as a full pattern with its standalone name", ()
 test("treats Impulse Buy as a finalized pattern", () => {
   assert.equal(
     IMPULSE_BUY_TELEGRAM_NAME,
-    "⚡ Импульсная покупка — закрытый 30m импульс с подтверждённым объёмом",
+    "⚡ Импульсная покупка — 3 часовые свечи подряд на ярком объёме",
   );
 });
 

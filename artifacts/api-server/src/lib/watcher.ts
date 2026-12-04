@@ -22,6 +22,17 @@ import {
 import { maybeRecordStealthHourlySnapshot } from "./stealth-hourly-snapshots.js";
 import { attachLcDefenseSignal, scheduleLcDefenseMetrics } from "./lc-defense-metrics.js";
 import {
+  evaluateIbVsaSeq,
+  ibSeqPriceQualifies,
+  IB_SEQ_COOLDOWN_MS,
+  IB_SEQ_VERSION,
+  loadClosed1h,
+  loadIbSeqVolumes,
+  LUCY_COLOUR_RU,
+} from "./ib-vsa-seq.js";
+import { recordPatternDecisionEvent } from "./pattern-decision-history.js";
+import { isAnalysisBlockedSymbol as isIbSeqBlockedSymbol } from "./excluded-signal-symbols.js";
+import {
   evaluateLcLiqDecay,
   loadLcLongLiq15m,
   LC_DECAY_MAX_LAST_HOUR_TO_SPIKE_HOUR,
@@ -15685,6 +15696,33 @@ export function startWatcher(): void {
   setTimeout(runLiqCascadeFire, 6 * 60_000);
   logger.info("Layer 10 Liq Cascade fire cycle scheduled (1min, first run at 6min)");
 
+  // Owner 2026-12-04: Impulse Buy detection v2 — three green 1H candles with bright Lucy's VSA volume, the last one
+  // white, its body ≥2% (ib-vsa-seq.ts). Checked once per closed hour, from 4 minutes after the close (CoinGlass
+  // settles the hour); every worker may run it, the signal's broadcast window key keeps one signal per coin and hour.
+  let ibSeqRunning = false;
+  let ibSeqDoneHour = 0;
+  const runIbSeq = async () => {
+    if (!liqCascadeTimer) return;
+    const hourEnd = Math.floor(Date.now() / 3_600_000) * 3_600_000;
+    const sinceClose = Date.now() - hourEnd;
+    if (!ibSeqRunning && ibSeqDoneHour !== hourEnd && sinceClose >= 4 * 60_000 && sinceClose < 40 * 60_000) {
+      if (!(await deferWhileScannerActive("ib-vsa-seq"))) {
+        ibSeqRunning = true;
+        try {
+          await runIbVsaSeqCycle(hourEnd);
+          ibSeqDoneHour = hourEnd;
+        } catch (err) {
+          logger.error({ err }, "IB VSA sequence cycle error");
+        } finally {
+          ibSeqRunning = false;
+        }
+      }
+    }
+    setTimeout(runIbSeq, 60_000);
+  };
+  setTimeout(runIbSeq, 5 * 60_000);
+  logger.info("Impulse Buy 1H VSA sequence detector scheduled (each closed hour, from +4 min)");
+
   // Price24h refresh every 20 min — пересчитывает lastPrice24h через 1h klines.
   // BingX ticker priceChangePercent считается от суточной свечи (UTC midnight), а не
   // от реального 24h назад. Первый запуск через 25 мин (после окончания первого скана).
@@ -16836,6 +16874,180 @@ async function refreshNullEntryMetrics(): Promise<void> {
       `backfilled ${totalFilled} fields for ${totalSignals} signals`,
     );
   }
+}
+
+/**
+ * Owner 2026-12-04: Impulse Buy v2 cycle for the 1H candle that closed at `hourEnd` (ib-vsa-seq.ts).
+ * Price pre-check on BingX 1H candles for every USDT future, then CoinGlass volume only for the coins that pass it.
+ * One IB per coin per 72 h; an open position on the coin is left to trackSignal's same-symbol guard.
+ */
+async function runIbVsaSeqCycle(hourEnd: number): Promise<void> {
+  const tickers = ((await getFutureTickers()) as { symbol: string; lastPrice: string; priceChangePercent?: string; quoteVolume?: string }[])
+    .filter((t) => t.symbol.endsWith("-USDT") && !isIbSeqBlockedSymbol(t.symbol));
+  const signalCandle = hourEnd - 3_600_000;
+  const priced: { t: (typeof tickers)[number]; candles: Awaited<ReturnType<typeof loadClosed1h>> }[] = [];
+  let cursor = 0;
+  const worker = async () => {
+    while (cursor < tickers.length) {
+      const t = tickers[cursor++]!;
+      const candles = await loadClosed1h(t.symbol, hourEnd).catch(() => []);
+      if (candles.length === 3 && candles[2]!.time === signalCandle && ibSeqPriceQualifies(candles)) priced.push({ t, candles });
+    }
+  };
+  await Promise.all(Array.from({ length: 6 }, worker));
+  let fired = 0;
+  for (const { t, candles } of priced) {
+    const symbol = t.symbol;
+    try {
+      const recent = await db
+        .select({ id: trackedSignalsTable.id })
+        .from(trackedSignalsTable)
+        .where(
+          and(
+            eq(trackedSignalsTable.symbol, symbol),
+            eq(trackedSignalsTable.sentimentKey, "impulse_buy"),
+            gt(trackedSignalsTable.detectedAt, new Date(Date.now() - IB_SEQ_COOLDOWN_MS)),
+            sql`${trackedSignalsTable.status}::text <> 'reclassified'`,
+          ),
+        )
+        .limit(1);
+      const vol = recent.length > 0 ? null : await loadIbSeqVolumes(symbol);
+      const decision = recent.length > 0 ? null : evaluateIbVsaSeq(candles, vol ?? new Map());
+      const reason = recent.length > 0 ? "ib_seq_cooldown_72h" : decision!.pass ? "ok" : `ib_seq_${decision!.reason}`;
+      const metrics = {
+        version: IB_SEQ_VERSION,
+        signalCandle: new Date(signalCandle).toISOString(),
+        candles: candles.map((c) => ({ time: new Date(c.time).toISOString(), open: c.open, high: c.high, low: c.low, close: c.close })),
+        ...(decision && decision.colours ? decision : {}),
+      };
+      if (!decision?.pass) {
+        void recordPatternDecisionEvent({
+          eventKey: `ib_seq:${symbol}:${signalCandle}`,
+          symbol,
+          patternKey: "impulse_buy",
+          decisionKind: "rejected",
+          reason,
+          decisionAt: new Date(),
+          entryPrice: Number(t.lastPrice) || candles[2]!.close,
+          metrics,
+          provenance: { record: "ib_vsa_seq", capture: "live_1h_close" },
+          source: "ib_vsa_seq",
+        }).catch(() => undefined);
+        continue;
+      }
+      const d = decision as Extract<typeof decision, { colours: string[] }>;
+      const price = Number(t.lastPrice) || candles[2]!.close;
+      const colourText = d.colours.map((c) => LUCY_COLOUR_RU[c] ?? c).join(" → ");
+      const traderAction = `LONG (3 зелёные часовые свечи подряд с ярким объёмом Lucy's VSA: ${colourText}; тело последней +${d.bodiesPct[2]!.toFixed(1)}%; стоп −10%, БУ с +5%, на +10% фиксация 50%)`;
+      const alphaResult: AlphaResult = {
+        symbol,
+        grade: "alpha",
+        price,
+        priceChange30m: 0,
+        currentVolume: Number(t.quoteVolume) || 0,
+        avgVolume: 0,
+        volumeMultiplier: 0,
+        oiChangePercent: 0,
+        openInterest: null,
+        cmcRank: null,
+        cmcSource: null,
+        cmcAvailable: false,
+        liquidationsUsd: null,
+        liquidationsMultiple: null,
+        coinglassAvailable: true,
+        sentiment: "Impulse Buy",
+        sentimentKey: "impulse_buy",
+        traderAction,
+        alphaScore: 0,
+        isContinuing: false,
+        cumulativeOiChange: 0,
+        tradingViewUrl: `https://www.tradingview.com/chart/?symbol=BINGX:${symbol.replace("-", "")}.P`,
+        bingxUrl: `https://bingx.com/en/perpetual/${symbol.replace("-USDT", "")}-USDT/`,
+        lucyVsa: { tf: "1h", colour: LUCY_COLOUR_RU[d.colours[2]!] ?? null },
+        scoreBreakdown: `Объём Lucy's VSA 1h: ${colourText} · рост за 3 свечи +${d.seriesRisePct.toFixed(1)}%`,
+      } as AlphaResult;
+      const rows = await dbWriteStrict("signals/ib-vsa-seq-insert", () =>
+        db
+          .insert(signalsTable)
+          .values({
+            symbol,
+            type: "alpha",
+            value: 0,
+            threshold: 0,
+            price,
+            priceChangePercent: Number(t.priceChangePercent) || 0,
+            volume24h: Number(t.quoteVolume) || 0,
+            avgVolume: 0,
+            openInterest: null,
+            oiChangePercent: null,
+            tradingViewUrl: alphaResult.tradingViewUrl,
+            sentiment: "Impulse Buy",
+            sentimentKey: "impulse_buy",
+            alphaScore: 0,
+            isContinuing: false,
+            cumulativeOiChange: null,
+            broadcastWindowKey: `ib1h:${symbol}:${signalCandle}`,
+            telegramAlertQueued: false,
+            altBulletSnapshotRequestedAt: new Date(),
+            detectedAt: new Date(),
+          } as InsertSignal)
+          .onConflictDoNothing()
+          .returning(),
+      );
+      if (rows.length === 0) continue; // another worker already fired this coin for this hour
+      const inserted = rows[0]!;
+      const trackResult = await trackSignal({
+        symbol,
+        signalId: inserted.id,
+        signalType: "alpha",
+        sentiment: "Impulse Buy",
+        sentimentKey: "impulse_buy",
+        alphaScore: 0,
+        entrySource: "scan:ib_vsa_seq_1h",
+        entryPrice: price,
+        decisionMetrics: { ibVsaSeq: metrics, lucy1hColour: LUCY_COLOUR_RU[d.colours[2]!] ?? null },
+      } as Parameters<typeof trackSignal>[0]);
+      if (trackResult === false || trackResult === "skip") {
+        await discardUntrackedSignal(inserted.id, trackResult === "skip" ? "ib_seq_active_signal_exists" : "ib_seq_tracker_failed");
+        void recordPatternDecisionEvent({
+          eventKey: `ib_seq:${symbol}:${signalCandle}`,
+          symbol,
+          patternKey: "impulse_buy",
+          decisionKind: "rejected",
+          reason: trackResult === "skip" ? "same_symbol_position_open" : "tracker_failed",
+          decisionAt: new Date(),
+          entryPrice: price,
+          metrics,
+          provenance: { record: "ib_vsa_seq", capture: "live_1h_close" },
+          source: "ib_vsa_seq",
+        }).catch(() => undefined);
+        continue;
+      }
+      await broadcastBatchAlert([{ ...alphaResult, signalId: inserted.id } as AlphaResult], { eventKey: `signal:${inserted.id}` });
+      scheduleAltBulletIndicatorSnapshot({ signalId: inserted.id, symbol, sentimentKey: "impulse_buy" });
+      await dbWriteStrict("signals/alert-queued", () =>
+        db.update(signalsTable).set({ telegramAlertQueued: true }).where(eq(signalsTable.id, inserted.id)),
+      );
+      void recordPatternDecisionEvent({
+        eventKey: `ib_seq:${symbol}:${signalCandle}`,
+        symbol,
+        patternKey: "impulse_buy",
+        decisionKind: "fired",
+        reason: "ok",
+        decisionAt: new Date(),
+        entryPrice: price,
+        metrics,
+        provenance: { record: "ib_vsa_seq", capture: "live_1h_close" },
+        source: "ib_vsa_seq",
+        signalId: inserted.id,
+      }).catch(() => undefined);
+      fired++;
+      logger.info({ symbol, colours: d.colours, bodies: d.bodiesPct, price }, "⚡ IMPULSE BUY v2: 1H bright-volume sequence fired");
+    } catch (err) {
+      logger.error({ err, symbol }, "IB VSA sequence: candidate failed");
+    }
+  }
+  logger.info({ hour: new Date(signalCandle).toISOString(), checked: tickers.length, priceQualified: priced.length, fired }, "IB VSA sequence cycle done");
 }
 
 async function _runLiqCascadeFireCycle(): Promise<void> {

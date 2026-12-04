@@ -389,6 +389,8 @@ import {
 // fires; its arms keep their bookkeeping and expire on their own.
 // Owner 2026-10-29: ABNeon confirms only on the closed 1H candle (see the
 // armed-zone block in the Neon evaluation).
+/** Owner 2026-12-04: the old 30m Impulse Buy path is off (no fire, no CoinGlass volume reads); see ib-vsa-seq.ts. */
+const IMPULSE_BUY_LEGACY_30M_FIRE = false as boolean;
 const NEON_15M_CONFIRMATION_LIVE = false;
 const STEALTH_LEGACY_DETECTION_LIVE = false as boolean;
 // Owner 2026-10-29: the fresh 24H-high detection is off; Stealth fires on a
@@ -8897,7 +8899,7 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
                   stealthNeonLevel?: { stopPrice?: unknown };
                 }
               | undefined;
-            // Owner 2026-11-12: ABNeon stop −6% from entry (room for a liquidity sweep of the level),
+            // Owner 2026-11-12 / 2026-12-04: ABNeon stop −8% from entry (was −6%; room for a liquidity sweep of the level),
             // zone bounce and low bounce alike.
             const _neonStopRaw =
               res.sentimentKey === "neon_support_bounce"
@@ -10544,6 +10546,7 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
                   100
                 : null;
             const _impulseMeasureCandle =
+              IMPULSE_BUY_LEGACY_30M_FIRE &&
               _closed30m !== undefined &&
               _impulseBodyPct !== null &&
               (_impulseBodyPct >= 2 ||
@@ -14105,7 +14108,10 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
             // Выход: прямой сигнал, стоп -10% (глобальный)
             const _impulseFireFlow =
               resolveImpulseBuyScannerFlow(_impulseLiveDecision);
+            // Owner 2026-12-04: the 30m impulse path no longer fires — Impulse Buy is detected by the 1H Lucy's VSA
+            // sequence (ib-vsa-seq.ts, watcher.ts runIbVsaSeqCycle). This block only records its decisions now.
             if (
+              IMPULSE_BUY_LEGACY_30M_FIRE &&
               canEvaluateNonStealth &&
               !det &&
               _impulseFireFlow.isConfirmedFire

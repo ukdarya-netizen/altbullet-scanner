@@ -1978,7 +1978,7 @@
   "часовая свеча отскока закрылась вверх": "the hourly bounce candle closed upward",
   "вход только у уровня: закрытие часовой свечи отскока не выше верха зоны более чем на 1% — если цена уже ушла выше, сигнала нет": "entry only at the level: the 1H bounce candle closes no more than 1% above the zone top — if the price has already moved above it, there is no signal",
   "Сигнал приходит после закрытия свечи отскока. Если зона пробита вниз, сигнал не выходит и ждётся следующая зона.": "The signal arrives after the bounce candle closes. If the zone breaks downward, no signal is issued and the next zone is awaited.",
-  "Стоп: −6% от входа — с запасом на прокол уровня (захват ликвидности)": "Stop: −6% from entry — room for a sweep of the level (liquidity grab)",
+  "Стоп: −8% от входа — с запасом на прокол уровня (захват ликвидности)": "Stop: −8% from entry — room for a sweep of the level (liquidity grab)",
   "+10%: стоп в безубыток и частичная фиксация — вручную закрыть 20–25% позиции (придёт уведомление)": "+10%: stop to break-even and a partial take — close 20–25% of the position manually (you get a notification)",
   "Экспериментальный паттерн. Цена вернулась к сильной зоне поддержки или обновила минимум и оттолкнулась вверх на объёме. Ловим отскок от поддержки.": "Experimental pattern. Price returned to a strong support zone or made a new low and bounced up on volume. Catching the bounce off support.",
   "Цена прошла +10%: стоп в безубыток": "Price moved +10%: stop to breakeven",
@@ -2026,5 +2026,17 @@
   "Нет данных ликвидаций CoinGlass для проверки затухания": "No CoinGlass liquidation data to check the decay",
   "пробой — часть уже начавшегося движения: закрытие свечи пробоя минимум на 12% выше минимума за последние 24 часа": "the breakout is part of a move already under way: the breakout candle closes at least 12% above the low of the last 24 hours",
   "волатильность разгоняется: средний размах 4H-свечи за 14 свечей (ATR) не ниже среднего за 50 свечей": "volatility is expanding: the average 4H candle range over 14 candles (ATR) is not below its 50-candle average",
-  "в монету заходят новые деньги: открытый интерес за последний час вырос минимум на 4%": "new money is coming in: open interest has grown by at least 4% over the last hour"
+  "в монету заходят новые деньги: открытый интерес за последний час вырос минимум на 4%": "new money is coming in: open interest has grown by at least 4% over the last hour",
+  "Три часовые свечи подряд растут на ярком объёме, и последняя — на самом сильном. Ловим движение, в которое уже пошли крупные деньги.": "Three hourly candles in a row rise on bright volume, the last one on the strongest. We catch a move that big money has already joined.",
+  "до 5 д": "up to 5 d",
+  "три закрытые часовые свечи подряд — зелёные": "three closed hourly candles in a row are green",
+  "объём всех трёх яркий по Lucy's VSA (спот + фьючерсы всех бирж, в долларах): оранжевый, фиолетовый или белый; объём ниже среднего за 120 свечей не считается": "the volume of all three is bright on Lucy's VSA (spot + futures of all exchanges, in dollars): orange, purple or white; volume below the 120-candle average does not count",
+  "объём последней свечи белый — самый сильный": "the volume of the last candle is white — the strongest",
+  "последняя свеча выросла минимум на 2%": "the last candle rose at least 2%",
+  "Сигнал приходит через несколько минут после закрытия третьей часовой свечи, когда досчитан её объём. По одной монете — не чаще одного сигнала за 72 часа.": "The signal comes a few minutes after the third hourly candle closes, once its volume is counted. One signal per coin per 72 hours at most.",
+  "⚡ Импульсная покупка — 3 часовые свечи подряд на ярком объёме": "⚡ Impulse Buy — 3 hourly candles in a row on bright volume",
+  "IB: не у всех трёх часовых свечей яркий объём (оранжевый, фиолетовый или белый)": "IB: not all three hourly candles have bright volume (orange, purple or white)",
+  "IB: объём последней часовой свечи не белый": "IB: the last hourly candle's volume is not white",
+  "IB: нет объёма CoinGlass за 123 часа": "IB: no CoinGlass volume for 123 hours",
+  "IB: по монете уже был сигнал за последние 72 часа": "IB: the coin already had a signal in the last 72 hours"
 }

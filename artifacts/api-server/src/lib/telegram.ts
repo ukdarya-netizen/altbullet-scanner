@@ -1454,7 +1454,7 @@ export function formatAlphaSignal(
   const _PATTERN_DURATION: Record<string, string> = {
     stealth_breakout: "от 2ч до 10ч",
     price_led_momentum: "от 3ч до 14ч",
-    impulse_buy: "от 2ч до 12ч",
+    impulse_buy: "до 5 дней",
     balanced_grind: "от 5ч до 18ч",
     bullish_accumulation: "от 4ч до 16ч",
     liquidation_cascade: "от 10ч до 4д",

@@ -8,4 +8,4 @@ export const NEON_SUPPORT_BOUNCE_TELEGRAM_NAME =
   "🩷 Neon Support 🧪 тестовый режим — Отскок от поддержки";
 
 export const IMPULSE_BUY_TELEGRAM_NAME =
-  "⚡ Импульсная покупка — закрытый 30m импульс с подтверждённым объёмом";
+  "⚡ Импульсная покупка — 3 часовые свечи подряд на ярком объёме";

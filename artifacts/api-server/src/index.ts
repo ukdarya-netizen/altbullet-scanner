@@ -100,6 +100,7 @@ import { runStealthVsaPublishNeutralClose } from "./lib/stealth-vsa-publish-neut
 import { runBtcCrowdNeutralClose } from "./lib/btc-crowd-neutral-close.js";
 import { runLcMonthNeutralClose } from "./lib/lc-month-neutral-close.js";
 import { runLcLiqDecayNeutralClose } from "./lib/lc-liq-decay-neutral-close.js";
+import { runIbV2MonthNeutralClose } from "./lib/ib-v2-month-neutral-close.js";
 import { restoreGrvtZestAfterMonthVolumeClose } from "./lib/abneon-month-volume-restore.js";
 import { restoreAfterAbneonR8Close } from "./lib/abneon-r8-restore.js";
 import { runLevelTakeTracking } from "./lib/level-takes-tracking.js";
@@ -6035,6 +6036,13 @@ app.listen(port, async (err) => {
         .then((r) => logger.info(r, "LC liquidation decay neutral close reviewed"))
         .catch((err) => logger.error({ err }, "LC liquidation decay neutral close failed"));
     }, 3 * 60_000);
+    // Owner 2026-12-04: Impulse Buy v2 → this month's IB leave the statistics, open IB closed neutrally; once (marker).
+    try {
+      const ibMonth = await runIbV2MonthNeutralClose();
+      logger.info(ibMonth, "IB v2 month neutral close reviewed");
+    } catch (err) {
+      logger.error({ err }, "IB v2 month neutral close failed");
+    }
     // Owner 2026-11-12: the month-volume filter is withdrawn (Lucy's VSA rule instead); its one-time close is not run
     // again (it would retry rows without data). GRVT and ZEST, closed by it by mistake, are restored once.
     void restoreGrvtZestAfterMonthVolumeClose()

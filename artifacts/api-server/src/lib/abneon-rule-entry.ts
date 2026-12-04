@@ -14,7 +14,7 @@
  *   - void: a closed 4H candle under the zone bottom, or 14 days after the arm without an entry. Missing 4H
  *     aggregate volume skips that buyer candle and keeps the setup waiting.
  * Exit (owner, variant B): take at the nearest resistance — the bottom of the nearest ABNeon zone above the entry;
- *   no zone above → the usual ABNeon exit (B.U. +10%, trailing from +20% at 20 p.p.). Stop −6% from the entry and
+ *   no zone above → the usual ABNeon exit (B.U. +10%, trailing from +20% at 20 p.p.). Stop −8% from the entry and
  *   the cancel on a 4H close under the zone stay.
  * The bounce from a fresh low (no zone) is not part of R8 and is off (study: −1.11% a trade, the worst).
  */
