@@ -27,6 +27,9 @@ export const TRADING_SIGNAL_TTL_MS = 10 * 60_000;
 const RELAY_INTERVAL_MS = 15_000;
 // Owner decision 2026-10-03: every active pattern is relayed.
 export const RELAY_PATTERN_KEYS = [...ACTIVE_PATTERN_KEYS];
+// Owner 2026-12-05: ABNeon is in test mode — no new ABNeon signal is captured for the trading bot (abneon-test-mode.ts).
+// The exit rules of every active pattern stay in RELAY_PATTERN_RULES for positions already sent.
+export const RELAY_CAPTURE_PATTERN_KEYS = RELAY_PATTERN_KEYS.filter((key) => key !== "neon_support_bounce");
 // The receiver's documented order contract requires an explicit quantity.
 // This is the user's initial $10 isolated margin at 10x, not a loss limit.
 const INITIAL_MARGIN_USD = 10;
@@ -282,7 +285,7 @@ async function captureConfirmedSignals(): Promise<number> {
   // Reconcile a missed confirmation capture after a transient DB failure.
   // The payload is frozen at capture, including the original signal timestamp.
   const result = await pool.query(CAPTURE_CONFIRMED_SIGNALS_SQL, [
-    RELAY_PATTERN_KEYS,
+    RELAY_CAPTURE_PATTERN_KEYS,
     null,
     JSON.stringify(RELAY_PATTERN_RULES),
     INITIAL_MARGIN_USD,
@@ -300,7 +303,7 @@ export async function captureTradingSignalAtConfirmation(
 ): Promise<void> {
   if (process.env.NODE_ENV !== "production") return;
   const result = await pool.query(CAPTURE_CONFIRMED_SIGNALS_SQL, [
-    RELAY_PATTERN_KEYS,
+    RELAY_CAPTURE_PATTERN_KEYS,
     signalId,
     JSON.stringify(RELAY_PATTERN_RULES),
     INITIAL_MARGIN_USD,

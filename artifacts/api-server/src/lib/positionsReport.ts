@@ -1,4 +1,5 @@
 import { db, trackedSignalsTable } from "@workspace/db";
+import { withoutAbneonTestMode } from "./abneon-test-mode.js";
 import type { TrackedSignal } from "@workspace/db";
 import { inArray, gte, lt, and } from "drizzle-orm";
 import { getFutureTickers } from "./bingx.js";
@@ -229,7 +230,7 @@ function reportSummaryBlock(
 export async function buildDailyReport(): Promise<string> {
   const since = new Date(Date.now() - 24 * 60 * 60 * 1000);
   // Owner 2026-11-29: only closed positions, each with all details; open positions are not listed.
-  const closedRows = await db
+  const closedRows = await withoutAbneonTestMode(await db
     .select()
     .from(trackedSignalsTable)
     .where(
@@ -244,7 +245,7 @@ export async function buildDailyReport(): Promise<string> {
           "cancelled",
         ]),
       ),
-    );
+    ));
 
   const profits = closedRows.filter((s) => s.status === "profit");
   const stops = closedRows.filter((s) => s.status === "stop_loss");
@@ -385,7 +386,7 @@ export async function loadClosedInPeriod(
   start: Date,
   end: Date,
 ): Promise<TrackedSignal[]> {
-  return db
+  return withoutAbneonTestMode(await db
     .select()
     .from(trackedSignalsTable)
     .where(
@@ -394,7 +395,7 @@ export async function loadClosedInPeriod(
         lt(trackedSignalsTable.closedAt, end),
         inArray(trackedSignalsTable.status, [...PERIOD_CLOSED_STATUSES]),
       ),
-    );
+    ));
 }
 
 export async function buildWeeklyReport(): Promise<string> {
@@ -413,10 +414,10 @@ export async function buildMonthlyDigest(): Promise<string> {
 export async function buildPositionsStatusText(): Promise<string> {
   const dbHost =
     process.env.DATABASE_URL?.match(/@([^/]+)\//)?.[1] ?? "unknown";
-  let allOpen = await db
+  let allOpen = await withoutAbneonTestMode(await db
     .select()
     .from(trackedSignalsTable)
-    .where(inArray(trackedSignalsTable.status, ["active", "in_run"]));
+    .where(inArray(trackedSignalsTable.status, ["active", "in_run"])));
 
   logger.info(
     {
@@ -432,10 +433,10 @@ export async function buildPositionsStatusText(): Promise<string> {
   // result SET без exception вместо connection timeout. Retry отсеивает ложные нули.
   if (allOpen.length === 0) {
     await new Promise((r) => setTimeout(r, 30_000));
-    allOpen = await db
+    allOpen = await withoutAbneonTestMode(await db
       .select()
       .from(trackedSignalsTable)
-      .where(inArray(trackedSignalsTable.status, ["active", "in_run"]));
+      .where(inArray(trackedSignalsTable.status, ["active", "in_run"])));
     logger.info(
       {
         count: allOpen.length,
