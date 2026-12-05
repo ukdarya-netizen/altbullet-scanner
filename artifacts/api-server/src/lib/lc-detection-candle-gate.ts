@@ -98,6 +98,8 @@ export function evaluateLcDetectionCandleGate(
   candles: readonly LcDetectionCandle[] | null,
   detectedAt: number,
   now: number,
+  /** Owner 2026-12-05: the entry also waits for this time (the close of the white detection hour). */
+  notBefore = 0,
 ): LcDetectionCandleDecision {
   const pending = {
     pass: false as const,
@@ -155,7 +157,7 @@ export function evaluateLcDetectionCandleGate(
   }
   // The edge is the entry right after the rebound (or the window end, whichever is later); a late fire
   // is a different trade, so the window is terminal.
-  const readyAt = Math.max(windowClose, reboundTime + M15);
+  const readyAt = Math.max(windowClose, reboundTime + M15, notBefore);
   if (now > readyAt + LC_DETECTION_ENTRY_WINDOW_MS) {
     return { pass: false, reason: "detection_candle_entry_window_passed", ...base, reboundBodyPct };
   }

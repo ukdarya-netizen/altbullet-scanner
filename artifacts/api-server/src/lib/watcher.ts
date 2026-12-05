@@ -40,6 +40,12 @@ import {
   type LcLiqDecayDecision,
 } from "./lc-liq-decay-gate.js";
 import {
+  LC_WHITE_GATE_VERSION,
+  lcDetectionHourCloseAt,
+  loadAndEvaluateLcWhiteHour,
+  type LcWhiteDecision,
+} from "./lc-white-candle-gate.js";
+import {
   evaluateLcDetectionCandleGate,
   lcCascadeWindowClosesAt,
   LC_MIN_REBOUND_BODY_PCT,
@@ -17542,6 +17548,7 @@ async function _runLiqCascadeFireCycle(): Promise<void> {
               : await loadLcDetectionCandle(symbol, detectedAt),
             detectedAt,
             Date.now(),
+            lcDetectionHourCloseAt(detectedAt),
           );
       // Owner 2026-11-30: level-defence metrics (observation only) once the candle verdict is final.
       if (
@@ -17571,6 +17578,21 @@ async function _runLiqCascadeFireCycle(): Promise<void> {
           minReboundBodyPct: LC_MIN_REBOUND_BODY_PCT,
         });
         continue;
+      }
+      // Owner 2026-12-05: the 1H candle of the cascade detection must be white by Lucy's VSA and close red
+      // (lc-white-candle-gate.ts). Pending until that hour closes; the candle gate's entry window starts after it.
+      let lcWhiteHour: LcWhiteDecision | null = null;
+      if (lcCandleGate?.pass) {
+        lcWhiteHour = await loadAndEvaluateLcWhiteHour(symbol, detectedAt);
+        if (!lcWhiteHour.pass) {
+          _pdbReject("liquidation_cascade_bg", lcWhiteHour.reason);
+          observeLiqCandidate("rejected", lcWhiteHour.reason, {
+            price24hPct,
+            cascadeCandleTime: lcCandleGate.cascadeCandleTime,
+            ...lcWhiteHour,
+          });
+          continue;
+        }
       }
       // Owner 2026-12-03: liquidation decay filter (lc-liq-decay-gate.ts, the Bitcoin Margin Master LC rule): on the
       // rebound candle long liquidations ≤ 25% of the cascade's largest 15m bar and the last hour ≤ 50% of the
@@ -18332,6 +18354,7 @@ async function _runLiqCascadeFireCycle(): Promise<void> {
           lcLiqDecay: lcLiqDecay
             ? { version: "lc_liq_decay:v1", cascadeCandleTime: lcCandleGate?.pass ? lcCandleGate.cascadeCandleTime : null, ...lcLiqDecay }
             : null,
+          lcWhiteHour: lcWhiteHour ? { version: LC_WHITE_GATE_VERSION, ...lcWhiteHour } : null,
         },
       });
 

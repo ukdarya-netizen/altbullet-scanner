@@ -101,6 +101,7 @@ import { runBtcCrowdNeutralClose } from "./lib/btc-crowd-neutral-close.js";
 import { runLcMonthNeutralClose } from "./lib/lc-month-neutral-close.js";
 import { runLcLiqDecayNeutralClose } from "./lib/lc-liq-decay-neutral-close.js";
 import { runIbV2MonthNeutralClose } from "./lib/ib-v2-month-neutral-close.js";
+import { runLcWhiteHourNeutralClose } from "./lib/lc-white-month-neutral-close.js";
 import { restoreGrvtZestAfterMonthVolumeClose } from "./lib/abneon-month-volume-restore.js";
 import { restoreAfterAbneonR8Close } from "./lib/abneon-r8-restore.js";
 import { runLevelTakeTracking } from "./lib/level-takes-tracking.js";
@@ -6035,7 +6036,12 @@ app.listen(port, async (err) => {
     setTimeout(() => {
       void runLcLiqDecayNeutralClose()
         .then((r) => logger.info(r, "LC liquidation decay neutral close reviewed"))
-        .catch((err) => logger.error({ err }, "LC liquidation decay neutral close failed"));
+        .catch((err) => logger.error({ err }, "LC liquidation decay neutral close failed"))
+        // Owner 2026-12-05: LC white detection hour filter → December LC (except BTC) and open LC it would have
+        // stopped leave the statistics / close neutrally; once (marker), after the decay close.
+        .then(() => runLcWhiteHourNeutralClose())
+        .then((r) => logger.info(r, "LC white detection hour neutral close reviewed"))
+        .catch((err) => logger.error({ err }, "LC white detection hour neutral close failed"));
     }, 3 * 60_000);
     // Owner 2026-12-04: Impulse Buy v2 → this month's IB leave the statistics, open IB closed neutrally; once (marker).
     try {
