@@ -104,6 +104,7 @@ import { runIbV2MonthNeutralClose } from "./lib/ib-v2-month-neutral-close.js";
 import { runLcWhiteHourNeutralClose } from "./lib/lc-white-month-neutral-close.js";
 import { runStealthV2MonthNeutralClose } from "./lib/stealth-v2-month-neutral-close.js";
 import { runAbneonMoneyMonthNeutralClose } from "./lib/abneon-money-month-neutral-close.js";
+import { runAbneonV4MonthNeutralClose } from "./lib/abneon-v4-month-neutral-close.js";
 import { restoreGrvtZestAfterMonthVolumeClose } from "./lib/abneon-month-volume-restore.js";
 import { restoreAfterAbneonR8Close } from "./lib/abneon-r8-restore.js";
 import { runLevelTakeTracking } from "./lib/level-takes-tracking.js";
@@ -6053,7 +6054,12 @@ app.listen(port, async (err) => {
         // statistics / close neutrally; once (marker).
         .then(() => runAbneonMoneyMonthNeutralClose())
         .then((r) => logger.info(r, "ABNeon money gate month neutral close reviewed"))
-        .catch((err) => logger.error({ err }, "ABNeon money gate month neutral close failed"));
+        .catch((err) => logger.error({ err }, "ABNeon money gate month neutral close failed"))
+        // Owner 2026-12-05: ABNeon v4 (white 4H candle at support) → December ABNeon leave the statistics, open ABNeon
+        // closed neutrally; once (marker).
+        .then(() => runAbneonV4MonthNeutralClose())
+        .then((r) => logger.info(r, "ABNeon v4 month neutral close reviewed"))
+        .catch((err) => logger.error({ err }, "ABNeon v4 month neutral close failed"));
     }, 3 * 60_000);
     // Owner 2026-12-04: Impulse Buy v2 → this month's IB leave the statistics, open IB closed neutrally; once (marker).
     try {

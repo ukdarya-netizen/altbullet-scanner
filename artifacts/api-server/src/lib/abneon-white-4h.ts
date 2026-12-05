@@ -1,0 +1,75 @@
+/**
+ * ABNeon entry v4 (owner 2026-12-05): a white green 4H candle with a small body at a daily support zone.
+ *
+ * The last closed 4H candle is green, its body (close / open − 1) is at most 3%, its Lucy's VSA colour is white
+ * (aggregated CoinGlass futures + spot USD, 20-bar rule, grey under the 120-bar average), its low reaches a daily
+ * ABNeon zone (low ≤ top × 1.02) and it closes in the zone or just above it (bottom ≤ close ≤ top × 1.05).
+ * Entry at that close. Of several zones the highest one counts.
+ * Study (reports/vsa4h-1205/w4.py, 546 coins, 4H 15.07–04.12, ABNeon management): body ≤3% — Jul–Sep 173 trades
+ * +1.51% a trade, Oct–Dec 75 trades +0.74%; body >6% — −0.15% / −2.35%; the old ABNeon replay −2.39% in Oct–Dec.
+ */
+import type { SupportZone } from "./stealth-abneon-detectors.js";
+import { LUCY_LONG_BARS, lucyColour } from "./abneon-volume-gate.js";
+
+export const ABNEON_WHITE4H_VERSION = "abneon-white-4h-v1";
+export const ABNEON_WHITE4H_MAX_BODY_PCT = 3;
+export const ABNEON_WHITE4H_TOUCH_ABOVE_TOP = 1.02;
+export const ABNEON_WHITE4H_CLOSE_ABOVE_TOP = 1.05;
+/** A qualified candle is offered only within this time after its close (one scan after the 4H close). */
+export const ABNEON_WHITE4H_FRESH_MS = 60 * 60_000;
+const H4 = 4 * 60 * 60_000;
+
+type Candle = { time: number; open: number; high: number; low: number; close: number };
+
+export type White4hPrice = {
+  candle: Candle;
+  closeAt: number;
+  bodyPct: number;
+  lowerWickPct: number;
+  zone: { bottom: number; top: number; count: number };
+};
+
+/** Price part only (no volume request): the last closed 4H candle and its zone, or null. */
+export function white4hPriceCandidate(
+  candles4h: readonly Candle[],
+  zones: readonly SupportZone[],
+  nowMs: number,
+): White4hPrice | null {
+  const c = candles4h.at(-1);
+  if (!c) return null;
+  const closeAt = c.time + H4;
+  if (closeAt > nowMs || nowMs - closeAt > ABNEON_WHITE4H_FRESH_MS) return null;
+  if (!(c.close > c.open)) return null;
+  const bodyPct = (c.close / c.open - 1) * 100;
+  if (bodyPct > ABNEON_WHITE4H_MAX_BODY_PCT) return null;
+  const hits = zones.filter(
+    (z) => c.low <= z.top * ABNEON_WHITE4H_TOUCH_ABOVE_TOP && c.close >= z.bottom && c.close <= z.top * ABNEON_WHITE4H_CLOSE_ABOVE_TOP,
+  );
+  if (!hits.length) return null;
+  const zone = hits.sort((a, b) => b.top - a.top)[0]!;
+  const range = c.high - c.low;
+  return {
+    candle: c,
+    closeAt,
+    bodyPct,
+    lowerWickPct: range > 0 ? ((c.open - c.low) / range) * 100 : 0,
+    zone: { bottom: zone.bottom, top: zone.top, count: zone.count },
+  };
+}
+
+/** Lucy's colour of the 4H candle that opened at `time`; null without 120 bars of aggregated futures volume. */
+export function white4hColour(
+  time: number,
+  fut: ReadonlyMap<number, number> | null,
+  spot: ReadonlyMap<number, number> | null,
+): string | null {
+  if (!fut) return null;
+  const series: number[] = [];
+  for (let k = LUCY_LONG_BARS - 1; k >= 0; k--) {
+    const t = time - k * H4;
+    const f = fut.get(t);
+    if (!(f != null && f > 0)) return null;
+    series.push(f + Math.max(0, spot?.get(t) ?? 0));
+  }
+  return lucyColour(series, series.length - 1);
+}

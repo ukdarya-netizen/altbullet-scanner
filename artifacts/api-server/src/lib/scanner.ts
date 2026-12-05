@@ -70,6 +70,7 @@ import {
   type CoinglassOIResult,
 } from "./coinglass_oi.js";
 import { evaluateAbneonOi15mGate } from "./abneon-oi15m-gate.js";
+import { white4hPriceCandidate, white4hColour, ABNEON_WHITE4H_VERSION } from "./abneon-white-4h.js";
 import { evaluateAbneonMoneyGate, loadAbneonMoneyReadings, loadAbneonVsaAllTimeframes, type AbneonMoneyGate } from "./abneon-money-gate.js";
 import { isBingxExclusive, isBinanceSpotListed } from "./coinglass_listings.js";
 import {
@@ -7540,6 +7541,48 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
           };
         }
       }
+      // Owner 2026-12-05 (ABNeon v4, abneon-white-4h.ts): the only ABNeon entry is a white green 4H candle with a
+      // body ≤3% at a daily support zone. The R8 arm / buyer / 1H entry above stays for the record and never fires.
+      if (support.status === "qualified") {
+        support = { ...support, status: "armed", reason: "r8_entry_replaced_by_white_4h", triggerCandleTime: null };
+      }
+      {
+        const _w4 = white4hPriceCandidate(closed4h, computeSupportZones(zoneDays), Date.now());
+        if (_w4) {
+          const [w4Fut, w4Spot] = await Promise.all([
+            getAggFuturesVolumeByInterval(symbol, "4h", LUCY_LONG_BARS + 6).catch(() => null),
+            getAggSpotVolumeByInterval(symbol, "4h", LUCY_LONG_BARS + 6).catch(() => null),
+          ]);
+          const w4Colour = white4hColour(_w4.candle.time, w4Fut, w4Spot);
+          const w4Evidence = {
+            version: ABNEON_WHITE4H_VERSION,
+            zone: _w4.zone,
+            candleTime: _w4.candle.time,
+            closeAt: _w4.closeAt,
+            entryClose: _w4.candle.close,
+            bodyPct: Math.round(_w4.bodyPct * 100) / 100,
+            lowerWickPct: Math.round(_w4.lowerWickPct),
+            colour: w4Colour,
+          };
+          if (w4Colour === "W") {
+            const w4Trigger = _w4.closeAt - 3_600_000;
+            if (_neonRuleEntryEvidence.size > 500) _neonRuleEntryEvidence.clear();
+            _neonRuleEntryEvidence.set(`${symbol}:${w4Trigger}`, w4Evidence);
+            support = {
+              method: "abneon_support_bounce",
+              status: "qualified",
+              reason: "white_4h_at_support",
+              frozenLevel: _w4.zone.top,
+              armCandleTime: _w4.candle.time,
+              triggerCandleTime: w4Trigger,
+              volumeEvidence: { triggerVolume: null, baselineVolume: null, ratio: null },
+              evidence: { white4h: w4Evidence },
+            };
+          } else {
+            _symRej(symbol, "neon_support_bounce", w4Colour == null ? "abneon_white4h_volume_unavailable" : "abneon_white4h_not_white", null, null, null, null, "rejected", w4Evidence);
+          }
+        }
+      }
       const persistedSupport = await persistStealthAbneonShadow({
         symbol,
         result: support,
@@ -14278,11 +14321,12 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
             // means the level is broken, not bounced. Hold the qualified event;
             // it may fire later only if price is back at or above the band.
             const _neonPriceNow = parseFloat(ticker.lastPrice);
+            // Owner 2026-12-05 (ABNeon v4): the white 4H candle may close inside the zone — broken means under its bottom.
             const _neonLevelBroken =
               _neonSupportBounceEvent !== null &&
               Number.isFinite(_neonPriceNow) &&
               _neonPriceNow > 0 &&
-              _neonPriceNow < _neonSupportBounceEvent.frozenLevel * 0.995;
+              _neonPriceNow < (_neonLevelBottom ?? _neonSupportBounceEvent.frozenLevel) * 0.995;
             // Owner 2026-10-27: broken = 3 consecutive 4H closes >1% below
             // the bottom; a shorter dip that is reclaimed is a sweep.
             const _neonZoneClosedBroken =
@@ -14409,12 +14453,12 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
               _neonMoneyGate = evaluateAbneonMoneyGate(
                 await loadAbneonMoneyReadings({ symbol, price: _neonPriceNow ?? null, prescan: _pe ?? null }),
               );
+              // Owner 2026-12-05 (ABNeon v4): the money gate is recorded only, never blocks.
               if (!_neonMoneyGate.pass) {
-                _neonFlowBlocked = true;
                 _symRej(
                   symbol,
                   "neon_support_bounce",
-                  "abneon_money_below_6_of_7",
+                  "abneon_money_below_6_of_7_observed",
                   null,
                   null,
                   null,
@@ -14427,9 +14471,8 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
                     moneyReadings: _neonMoneyGate.readings,
                   },
                 );
-              } else {
-                _neonVsaAll = await loadAbneonVsaAllTimeframes(symbol).catch(() => null);
               }
+              _neonVsaAll = await loadAbneonVsaAllTimeframes(symbol).catch(() => null);
             }
             if (
               !det &&
