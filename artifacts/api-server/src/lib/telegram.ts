@@ -1333,7 +1333,13 @@ const LUCY_VSA_TF_LABEL: Record<string, string> = { "15m": "15м", "30m": "30м"
 export function formatLucyVsaLine(v: AlphaResult["lucyVsa"]): string {
   if (!v) return "";
   const tf = LUCY_VSA_TF_LABEL[v.tf] ?? v.tf;
-  const colour = v.colour ? (LUCY_VSA_COLOUR_LABEL[v.colour] ?? v.colour) : "нет данных";
+  // Owner 2026-12-05: Stealth shows its confirming pair of 1H candles, e.g. «оранжевая → фиолетовая».
+  const label = (c: string) => LUCY_VSA_COLOUR_LABEL[c] ?? c;
+  const colour = !v.colour
+    ? "нет данных"
+    : /^[WMOAYN]{2}$/.test(v.colour)
+      ? `${label(v.colour[0]!)} → ${label(v.colour[1]!)}`
+      : label(v.colour);
   return `🎨 Lucy's VSA ${tf}: ${colour}`;
 }
 
@@ -1344,7 +1350,9 @@ export function formatLucyVsaLine(v: AlphaResult["lucyVsa"]): string {
 async function resolveLucyVsa(s: AlphaResult): Promise<NonNullable<AlphaResult["lucyVsa"]>> {
   const dm = ((s as unknown as { decisionMetrics?: Record<string, any> }).decisionMetrics ?? {}) as Record<string, any>;
   if (s.sentimentKey === "stealth_breakout" && dm.stealthNeonLevel) {
-    return { tf: String(dm.stealthNeonLevel.tf ?? "4h"), colour: dm.stealthNeonLevel.volumeColour ?? null };
+    // Owner 2026-12-05: «W» there means "hour pair confirmed", not the 4H candle colour — show the 1H pair instead.
+    const pair = dm.stealthNeonLevel.hourPair;
+    return { tf: "1h", colour: typeof pair === "string" && /^[WMOAYN]{2}$/.test(pair) ? pair : null };
   }
   if (s.sentimentKey === "impulse_buy") {
     const c = (s.impulseDecision as { lucy30mColour?: string | null } | undefined)?.lucy30mColour ?? dm.lucy30mColour ?? null;

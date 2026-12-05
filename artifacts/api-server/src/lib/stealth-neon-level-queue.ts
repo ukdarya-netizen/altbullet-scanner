@@ -12,6 +12,8 @@ export type StealthNeonLevelQueueEvent = NeonLevelBreakout & {
   detectedAt: number;
   quoteVolume24h: number | null;
   volumeColour: string | null;
+  /** Owner 2026-12-05: Lucy colours of the two 1H candles that confirmed the breakout, e.g. "OM" (Telegram line). */
+  hourPair?: string | null;
 };
 
 export type PersistedStealthNeonLevelEvent = {

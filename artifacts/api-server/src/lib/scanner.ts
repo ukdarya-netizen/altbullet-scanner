@@ -833,6 +833,14 @@ function rememberNeonLevelBreakout(
   });
 }
 
+/** The two hourly Lucy colours that completed the Stealth pair ("OM"), or null when the pair did not pass. */
+function stealthPairColours(pair: StealthHourPair | null): string | null {
+  if (!pair?.pass || pair.pairEnd == null) return null;
+  const a = pair.colours[pair.pairEnd - 1];
+  const b = pair.colours[pair.pairEnd];
+  return a && b ? `${a}${b}` : null;
+}
+
 async function readNeonLevelVolumeColour(
   symbol: string,
   breakoutOpen: number,
@@ -900,6 +908,7 @@ async function runStealthNeonRecheck(now = Date.now()): Promise<void> {
     const nextReadCount = claimed.volumeReadCount + 1;
     let candles: NlCandle[] = [];
     let colour: string | null = null;
+    let pairColours: string | null = null;
     let readError: string | null = null;
     try {
       candles = await neonLevel4hCandles(
@@ -915,6 +924,7 @@ async function runStealthNeonRecheck(now = Date.now()): Promise<void> {
         true,
       );
       colour = read.colour;
+      pairColours = stealthPairColours(read.pair);
       readError = read.error;
     } catch (error) {
       readError = compactNeonLevelError(error);
@@ -923,6 +933,7 @@ async function runStealthNeonRecheck(now = Date.now()): Promise<void> {
     const updatedEvent: StealthNeonLevelQueueEvent = {
       ...claimedEvent,
       volumeColour: colour,
+      hourPair: pairColours,
     };
     const bright = isNeonVsaBright(colour);
     if (readError) {
@@ -1212,6 +1223,7 @@ async function runStealthNeonLevel(now = Date.now()): Promise<void> {
                   const volumeEvent: StealthNeonLevelQueueEvent = {
                     ...queued.event,
                     volumeColour: read.colour,
+                    hourPair: stealthPairColours(read.pair),
                   };
                   const bright = isNeonVsaBright(read.colour);
                   const saved = await updateStealthNeonLevelVolumeState({
@@ -16178,6 +16190,7 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
           stealthNeonLevel: {
             version: NEON_VSA_VERSION,
             volumeColour: ev.volumeColour ?? null,
+            hourPair: ev.hourPair ?? null,
             tf: ev.tf,
             candleOpenAt: new Date(ev.candleTime).toISOString(),
             candleOpen: ev.open,
