@@ -838,7 +838,7 @@ async function readNeonLevelVolumeColour(
   _fresh: boolean,
 ): Promise<{ colour: string | null; error: string | null; pair: StealthHourPair | null }> {
   // Owner 2026-12-05 (stealth-hour-pair.ts): the volume confirmation is a pair of 1H candles inside the breakout
-  // candle — both green on bright Lucy's VSA volume, the second white. «W» = confirmed; otherwise the four hourly
+  // candle — both green on bright Lucy's VSA volume, the second purple or white. «W» = confirmed; otherwise the four hourly
   // colours are kept as «pair:...» (never «bright»), so the durable rereads keep trying until the TTL.
   try {
     const pair = await loadStealthHourPair(symbol, breakoutOpen);
@@ -16102,7 +16102,7 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
         sentiment: {
           key: "stealth_breakout",
           label: "Stealth Breakout",
-          traderAction: `LONG (пробой зоны ABNeon ${p(ev.level.bottom)}–${p(ev.level.top)} на закрытой свече ${tfLabel}, две часовые свечи на ярком объёме Lucy's VSA, вторая белая; закрытие ${p(ev.close)}; следующее сопротивление ${ev.nextResistance ? `${p(ev.nextResistance.bottom)}–${p(ev.nextResistance.top)}` : "нет"}; стоп ${p(ev.stopPrice)} (−${NEON_LEVEL_STOP_PCT}%))`,
+          traderAction: `LONG (пробой зоны ABNeon ${p(ev.level.bottom)}–${p(ev.level.top)} на закрытой свече ${tfLabel}, две часовые свечи на ярком объёме Lucy's VSA, вторая фиолетовая или белая; закрытие ${p(ev.close)}; следующее сопротивление ${ev.nextResistance ? `${p(ev.nextResistance.bottom)}–${p(ev.nextResistance.top)}` : "нет"}; стоп ${p(ev.stopPrice)} (−${NEON_LEVEL_STOP_PCT}%))`,
           oiFalling: false,
         },
         coinglassOI: _nlOi ?? {

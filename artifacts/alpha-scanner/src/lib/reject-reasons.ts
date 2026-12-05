@@ -63,7 +63,7 @@ export const REJECT_LABELS: Record<string, string> = {
   stealth_neon_level_oi1h_below_4pct: "Пробой без новых денег: OI за 1 час вырос меньше чем на 4%",
   stealth_neon_level_oi1h_unavailable: "Нет данных OI за 1 час — пробой ждёт в очереди",
   stealth_neon_level_upper_wick_50pct: "Свеча пробоя с верхней тенью больше половины размаха — пробой выкупили и продали",
-  stealth_neon_level_volume_not_bright_after_3_rereads: "Внутри свечи пробоя нет двух часовых зелёных свечей на ярком объёме Lucy's VSA со второй белой",
+  stealth_neon_level_volume_not_bright_after_3_rereads: "Внутри свечи пробоя нет двух часовых зелёных свечей на ярком объёме Lucy's VSA со второй фиолетовой или белой",
   rule_arm_window_over: "48 часов от арма истекли без входа",
   rule_no_buyer_on_touch: "Покупателя на касании не было (свеча касания и две следующие 4H)",
   ib_seq_not_all_bright: "IB: не у всех трёх часовых свечей яркий объём (оранжевый, фиолетовый или белый)",
