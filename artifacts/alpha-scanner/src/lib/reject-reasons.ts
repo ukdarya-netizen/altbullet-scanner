@@ -91,6 +91,8 @@ export const REJECT_LABELS: Record<string, string> = {
   support_broken_before_entry: "Поддержка пробита до входа",
   oi15m_no_new_money: "OI 15m не вырос больше +0,18% — нет новых денег",
   oi15m_unknown: "Нет данных OI 15m",
+  oi15m_no_new_money_observed: "ABNeon: OI 15m не вырос больше +0,18% (только запись)",
+  oi15m_unknown_observed: "ABNeon: нет данных OI 15m (только запись)",
   support_not_reached: "Цена не дошла до поддержки",
   no_retested_support: "Нет поддержки с ретестами",
   srv2_touch_without_reaction: "Касание поддержки без реакции",

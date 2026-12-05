@@ -14421,21 +14421,22 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
                 );
               }
             }
-            // Owner 2026-11-13: new money at the fire — aggregated OI 15m > +0.18% (unknown = no signal).
+            // Owner 2026-11-13: new money at the fire — aggregated OI 15m > +0.18%.
+            // Owner 2026-12-05 (ABNeon v4): recorded only, never blocks.
+            let _neonOiGate: ReturnType<typeof evaluateAbneonOi15mGate> | null = null;
             if (!det && _neonSupportBounceEvent !== null && !_neonLevelBroken && !_neonFlowBlocked) {
               const _neonOi15m = await getCoinglassOi15mChange(symbol).catch(() => null);
-              const _neonOiGate = evaluateAbneonOi15mGate(_neonOi15m);
+              _neonOiGate = evaluateAbneonOi15mGate(_neonOi15m);
               if (!_neonOiGate.pass) {
-                _neonFlowBlocked = true;
                 _symRej(
                   symbol,
                   "neon_support_bounce",
-                  _neonOiGate.reason,
+                  `${_neonOiGate.reason}_observed`,
                   null,
                   null,
                   null,
                   null,
-                  "rejected",
+                  "deferred",
                   {
                     frozenLevel: _neonSupportBounceEvent.frozenLevel,
                     triggerCandleTime: _neonSupportBounceEvent.triggerCandleTime,
@@ -15721,6 +15722,7 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
                             _neonRuleEntryEvidence.get(`${symbol}:${_neonSupportBounceEvent.triggerCandleTime}`) ?? null,
                           // Owner 2026-12-05: the money gate at the fire and Lucy's VSA on all timeframes (record).
                           moneyGate: _neonMoneyGate,
+                          oi15mGate: _neonOiGate,
                           vsaAllTimeframes: _neonVsaAll,
                         },
                       }
