@@ -28,7 +28,21 @@ import {
 const API_BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
 const PAGE_SIZE = 100;
 const SCORE_EXPLANATION =
-  "Скор активности: модуль изменения цены за 24 ч (%) × log₁₀(объём фьючерсных торгов в USDT + 1), с бонусами за ускорение объёма и OI. Чем выше число, тем заметнее движение и активность. Это не оценка качества сигнала и не прогноз прибыли. ↓ — сортировка от большего к меньшему.";
+  "Скор активности: чем выше число, тем заметнее движение и активность монеты. Это не оценка качества сигнала и не прогноз прибыли. ↓ — сортировка от большего к меньшему.";
+
+// Owner 2026-12-05: subscribers see what each layer is about, not its thresholds.
+const MEMBER_LAYER_DESC: Record<string, string> = {
+  L1: "Самые активные монеты рынка",
+  L2: "Монеты с наибольшим объёмом торгов",
+  L3: "Резкий рост открытого интереса",
+  L4: "Монеты, в которых просыпается объём",
+  L5: "Открытый интерес ускоряется",
+  L6c: "Резервный источник данных",
+  L7: "Монеты, которые бот продолжает отслеживать",
+  L8: "Устойчивый рост без откатов",
+  L8b: "Лидеры по росту открытого интереса за сутки",
+  L10: "Фоновый пул каскадов ликвидаций",
+};
 
 type Layer = {
   tag: string;
@@ -381,11 +395,8 @@ export default function MemberScanner({ layers }: { layers: Layer[] }) {
         "border-yellow-500/25 bg-yellow-500/5 hover:border-yellow-400/60 hover:bg-yellow-500/10",
       desc: (
         <>
-          Окно ожидания 6–12ч: <span className="text-blue-400">PATH A</span> —
-          OI накоплено, ждём цену (6ч);{" "}
-          <span className="text-blue-400">PATH B</span> — тихое накопление +
-          объём (6ч); L8b проактивный (12ч). Статусы:{" "}
-          <em>watching → fired / expired</em>.
+          Монеты, в которые заходят деньги: бот ждёт, подтвердит ли их цена.
+          Статусы: <em>watching → fired / expired</em>.
         </>
       ),
       cta: "Открыть токены →",
@@ -397,7 +408,7 @@ export default function MemberScanner({ layers }: { layers: Layer[] }) {
       color: "text-orange-400",
       border:
         "border-orange-500/25 bg-orange-500/5 hover:border-orange-400/60 hover:bg-orange-500/10",
-      desc: "500+ USDT-перп пар → 15+ слоёв формируют батч 100–400 токенов.",
+      desc: "Весь рынок фьючерсов → слои отбирают монеты для проверки.",
       cta: "Открыть токены →",
     },
     {
@@ -409,8 +420,7 @@ export default function MemberScanner({ layers }: { layers: Layer[] }) {
         "border-cyan-500/25 bg-cyan-500/5 hover:border-cyan-400/60 hover:bg-cyan-500/10",
       desc: (
         <>
-          Токены с аномальным спот-объёмом (spotVolMult ≥1.5x). Показывает
-          spotVolCycles ≥1.
+          Монеты с аномальным объёмом на споте.
         </>
       ),
       cta: "Открыть токены →",
@@ -509,8 +519,7 @@ export default function MemberScanner({ layers }: { layers: Layer[] }) {
               </span>
             </div>
             <p className="leading-relaxed text-muted-foreground">
-              Все гейты пройдены: OI + объём (фьюч/спот) + CVD + цена + funding
-              → трекер + Telegram. 10+ паттернов.
+              Все проверки паттерна пройдены → трекер + Telegram.
             </p>
           </div>
         </div>
@@ -518,7 +527,7 @@ export default function MemberScanner({ layers }: { layers: Layer[] }) {
           Слои прескана и фоновые пулы
         </p>
         <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
-          {layers.map(({ tag, name, bg, border, badge, desc }) => (
+          {layers.map(({ tag, name, bg, border, badge }) => (
             <button
               key={tag}
               type="button"
@@ -537,7 +546,7 @@ export default function MemberScanner({ layers }: { layers: Layer[] }) {
                 </span>
               </div>
               <p className="text-[10px] leading-snug text-muted-foreground">
-                {desc}
+                {MEMBER_LAYER_DESC[tag] ?? ""}
               </p>
               <span className="mt-1.5 block text-[9px] font-medium text-primary/70">
                 Открыть токены →
@@ -549,8 +558,7 @@ export default function MemberScanner({ layers }: { layers: Layer[] }) {
           <span className="font-medium text-yellow-400">OI Watch</span>,{" "}
           <span className="font-medium text-orange-400">Prescan</span>,{" "}
           <span className="font-medium text-cyan-400">Спот</span> — параллельные
-          фазы. L10 — фоновый пул с отдельной вкладкой. Vol 1.0x = норма, vol
-          ≥1.5–2x = повышенный (подтверждение).
+          фазы. L10 — фоновый пул с отдельной вкладкой.
         </p>
       </div>
 

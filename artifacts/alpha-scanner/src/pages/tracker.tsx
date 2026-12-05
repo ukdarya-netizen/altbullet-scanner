@@ -1,3 +1,4 @@
+import { getStoredUser } from "@/hooks/useAuth";
 import { useEffect, useState } from "react";
 import { Link } from "wouter";
 import { TokenChartLink } from "@/components/token-chart-link";
@@ -373,9 +374,11 @@ function StealthLevelSourceBadge({
     return (
       <span
         className="mt-1 inline-flex rounded border border-amber-400/40 bg-amber-400/10 px-1 py-0.5 text-[9px] font-medium leading-none text-amber-300"
-        title="Пробой уровня сопротивления ABNeon на закрытой свече; стоп −8% от закрытия, Б/У после +8%, трейлинг с +15%"
+        title="Пробой уровня сопротивления"
       >
-        Пробой уровня ABNeon · {source === "neon_level_4h" ? "4ч" : "1д"}
+        {getStoredUser()?.role === "owner"
+          ? `Пробой уровня ABNeon · ${source === "neon_level_4h" ? "4ч" : "1д"}`
+          : "Пробой уровня ABNeon"}
       </span>
     );
   }
@@ -383,7 +386,7 @@ function StealthLevelSourceBadge({
     return (
       <span
         className="mt-1 inline-flex rounded border border-blue-400/30 bg-blue-400/10 px-1 py-0.5 text-[9px] font-medium leading-none text-blue-300"
-        title="Пробой узкого ренджа на закрытой 1H-свече; стоп −8% от закрытия, Б/У на +1R, трейлинг 1R"
+        title="Пробой узкого ренджа"
       >
         Пробой узкого ренджа · 1ч
       </span>
@@ -393,7 +396,7 @@ function StealthLevelSourceBadge({
     return (
       <span
         className="mt-1 inline-flex rounded border border-blue-400/30 bg-blue-400/10 px-1 py-0.5 text-[9px] font-medium leading-none text-blue-300"
-        title="Пробой 4H-ренджа на закрытой 4H-свече, объём ×2 по всем биржам, тейкеры и спот в покупке; стоп под верхом ренджа −1%, Б/У на +1R, трейлинг 1R"
+        title="Пробой ренджа"
       >
         Пробой 4H-ренджа
       </span>
@@ -403,7 +406,7 @@ function StealthLevelSourceBadge({
     return (
       <span
         className="mt-1 inline-flex rounded border border-blue-400/30 bg-blue-400/10 px-1 py-0.5 text-[9px] font-medium leading-none text-blue-300"
-        title="Свежий пробой 24ч-хая на закрытой 1H-свече; стоп под уровнем, Б/У на +1R, трейлинг 1R"
+        title="Пробой суточного максимума"
       >
         Пробой 24ч-хая · 1ч
       </span>
@@ -448,7 +451,7 @@ function StealthLevelSourceBadge({
       {isRange
         ? `Range Breakout ${source === "auto_range_1h" ? "1H" : "4H"}${exchangeText}${
             entryPath === "fast_volume"
-              ? " · ⚡ Быстрый путь: объём ≥10×"
+              ? " · ⚡ Быстрый путь"
               : entryPath === "hold_30m"
                 ? " · Путь: удержание 30m"
                 : ""

@@ -13,7 +13,8 @@ interface RangeCandidate {
   status: "armed" | "broken_out";
   level: number;
   levelBottom: number;
-  levelPivots: number;
+  /** Owner-only: null for subscribers. */
+  levelPivots: number | null;
   detectionPrice: number | null;
   currentPrice: number | null;
   changePct: number | null;
@@ -78,14 +79,14 @@ export default function RangeBreakoutTab({ filterQ }: { filterQ: string }) {
   if (rows.length === 0)
     return (
       <div className="p-6 text-xs text-muted-foreground">
-        Нет кандидатов на пробой сопротивления ABNeon (список обновляется на закрытии каждой 4ч свечи).
+        Нет кандидатов на пробой (список обновляется автоматически).
       </div>
     );
 
   return (
     <div className="overflow-x-auto">
       <div className="px-3 py-2 text-[11px] text-muted-foreground">
-        Кандидаты на пробой сопротивления ABNeon: ближайшая дневная зона сопротивления (уровни по свечам 1D) не дальше 5% над закрытием последней 4ч свечи. Сигнал — закрытие 4ч свечи выше верха зоны на ярком объёме.
+        Кандидаты на пробой: монеты, которые подошли к сильному уровню сопротивления.
       </div>
       <table className="w-full text-xs">
         <thead>
@@ -94,7 +95,7 @@ export default function RangeBreakoutTab({ filterQ }: { filterQ: string }) {
             <th className="px-3 py-2">Статус</th>
             <th className="px-3 py-2 text-right">Зона сопротивления (низ – верх)</th>
             <th className="px-3 py-2 text-right">До верха зоны</th>
-            <th className="px-3 py-2 text-right">Закрытие 4ч</th>
+            <th className="px-3 py-2 text-right">Цена при обнаружении</th>
             <th className="px-3 py-2 text-right">Текущая цена</th>
             <th className="px-3 py-2">Обновлено</th>
             <th className="px-3 py-2">Пробой</th>
@@ -115,13 +116,17 @@ export default function RangeBreakoutTab({ filterQ }: { filterQ: string }) {
                   }`}
                 >
                   {c.status === "broken_out"
-                    ? `пробой ${c.timeframe === "1d" ? "1д" : "4ч"}`
+                    ? c.timeframe
+                      ? `пробой ${c.timeframe === "1d" ? "1д" : "4ч"}`
+                      : "пробой"
                     : "ждёт пробоя"}
                 </span>
               </td>
               <td className="px-3 py-2.5 text-right font-mono">
                 {fmtPx(c.levelBottom)} – {fmtPx(c.level)}
-                <span className="ml-1 text-muted-foreground">({c.levelPivots} пив.)</span>
+                {c.levelPivots != null && (
+                  <span className="ml-1 text-muted-foreground">({c.levelPivots} пив.)</span>
+                )}
               </td>
               <td className="px-3 py-2.5 text-right font-mono">
                 {c.distancePct === null

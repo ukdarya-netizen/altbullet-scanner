@@ -1358,6 +1358,8 @@ router.get(
   requireAuthenticatedDashboardAccess,
   async (_req, res) => {
     try {
+      // Owner 2026-12-05: subscribers do not see the breakout timeframe or the zone's pivot count.
+      const isOwner = res.locals.dashboardIsOwner === true;
       const rows = getNeonLevelCandidates().filter(
         (c) => !(ANALYSIS_BLOCKED_SYMBOLS as readonly string[]).includes(c.symbol),
       );
@@ -1382,11 +1384,11 @@ router.get(
           return {
             id: c.symbol,
             symbol: c.symbol,
-            timeframe: c.breakout?.tf ?? null,
+            timeframe: isOwner ? (c.breakout?.tf ?? null) : null,
             status: c.breakout ? "broken_out" : "armed",
             level: c.levelTop,
             levelBottom: c.levelBottom,
-            levelPivots: c.levelPivots,
+            levelPivots: isOwner ? c.levelPivots : null,
             detectionPrice: c.candleClose,
             currentPrice,
             changePct:
