@@ -102,6 +102,7 @@ import { runLcMonthNeutralClose } from "./lib/lc-month-neutral-close.js";
 import { runLcLiqDecayNeutralClose } from "./lib/lc-liq-decay-neutral-close.js";
 import { runIbV2MonthNeutralClose } from "./lib/ib-v2-month-neutral-close.js";
 import { runLcWhiteHourNeutralClose } from "./lib/lc-white-month-neutral-close.js";
+import { runStealthV2MonthNeutralClose } from "./lib/stealth-v2-month-neutral-close.js";
 import { restoreGrvtZestAfterMonthVolumeClose } from "./lib/abneon-month-volume-restore.js";
 import { restoreAfterAbneonR8Close } from "./lib/abneon-r8-restore.js";
 import { runLevelTakeTracking } from "./lib/level-takes-tracking.js";
@@ -6041,7 +6042,12 @@ app.listen(port, async (err) => {
         // stopped leave the statistics / close neutrally; once (marker), after the decay close.
         .then(() => runLcWhiteHourNeutralClose())
         .then((r) => logger.info(r, "LC white detection hour neutral close reviewed"))
-        .catch((err) => logger.error({ err }, "LC white detection hour neutral close failed"));
+        .catch((err) => logger.error({ err }, "LC white detection hour neutral close failed"))
+        // Owner 2026-12-05: Stealth detection v2 (1H pair) → December Stealth leaves the statistics, open Stealth
+        // closed neutrally; once (marker).
+        .then(() => runStealthV2MonthNeutralClose())
+        .then((r) => logger.info(r, "Stealth v2 month neutral close reviewed"))
+        .catch((err) => logger.error({ err }, "Stealth v2 month neutral close failed"));
     }, 3 * 60_000);
     // Owner 2026-12-04: Impulse Buy v2 → this month's IB leave the statistics, open IB closed neutrally; once (marker).
     try {

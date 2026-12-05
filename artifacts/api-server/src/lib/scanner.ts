@@ -1,4 +1,5 @@
 import { LUCY_LONG_BARS, lucyBuyerAt4hCandle, touchVolumeNotGrey } from "./abneon-volume-gate.js";
+import { STEALTH_MIN_ZONE_PIVOTS, STEALTH_MAX_UPPER_WICK_PCT, loadStealthHourPair, upperWickPct, type StealthHourPair } from "./stealth-hour-pair.js";
 import { ABNEON_ARM_WINDOW_H, ABNEON_LOW_BOUNCE_LIVE, ABNEON_RULE_VERSION, entryReadings, resistancesAbove, ruleEntryOnArm } from "./abneon-rule-entry.js";
 import { abneonStop, findLowBounce, lowBouncePriceCandidate } from "./abneon-low-bounce.js";
 import {
@@ -360,7 +361,6 @@ import {
   neonLevelRiseFrom24hLowPct,
   neonLevelAtrExpansionPct,
   NEON_LEVEL_MIN_ATR_EXPANSION_PCT,
-  NEON_LEVEL_MIN_OI1H_PCT,
   NEON_LEVEL_MIN_RISE_FROM_24H_LOW_PCT,
   neonLevelTfLabel,
   NEON_LEVEL_1D_METHOD,
@@ -833,33 +833,19 @@ function rememberNeonLevelBreakout(
 
 async function readNeonLevelVolumeColour(
   symbol: string,
-  candles: NlCandle[],
-  fresh: boolean,
-): Promise<{ colour: string | null; error: string | null }> {
+  breakoutOpen: number,
+  _fresh: boolean,
+): Promise<{ colour: string | null; error: string | null; pair: StealthHourPair | null }> {
+  // Owner 2026-12-05 (stealth-hour-pair.ts): the volume confirmation is a pair of 1H candles inside the breakout
+  // candle — both green on bright Lucy's VSA volume, the second white. «W» = confirmed; otherwise the four hourly
+  // colours are kept as «pair:...» (never «bright»), so the durable rereads keep trying until the TTL.
   try {
-    const agg4h = await getAggFuturesVolumeByInterval(
-      symbol,
-      "4h",
-      LUCY_LONG_BARS + 20,
-      Date.now(),
-      "high",
-      15_000,
-      fresh,
-    );
-    if (!agg4h) {
-      return { colour: null, error: "aggregated_futures_volume_unavailable" };
-    }
-    const spot4h = await getAggSpotVolumeByInterval(
-      symbol,
-      "4h",
-      LUCY_LONG_BARS + 20,
-    );
-    return {
-      colour: neonBreakoutColour(candles, agg4h, spot4h),
-      error: null,
-    };
+    const pair = await loadStealthHourPair(symbol, breakoutOpen);
+    if (pair.pass) return { colour: "W", error: null, pair };
+    const error = pair.reason === "no_bright_green_pair_white_last" ? null : pair.reason;
+    return { colour: `pair:${pair.colours.map((c) => c ?? "-").join("")}`, error, pair };
   } catch (error) {
-    return { colour: null, error: compactNeonLevelError(error) };
+    return { colour: null, error: compactNeonLevelError(error), pair: null };
   }
 }
 
@@ -923,7 +909,7 @@ async function runStealthNeonRecheck(now = Date.now()): Promise<void> {
       }
       const read = await readNeonLevelVolumeColour(
         claimed.symbol,
-        candles,
+        claimedEvent.candleTime,
         true,
       );
       colour = read.colour;
@@ -1118,34 +1104,35 @@ async function runStealthNeonLevel(now = Date.now()): Promise<void> {
             // that closed before this 4H candle opened (a return above a support zone is not a breakout).
             const prevDay = [...zoneDays].reverse().find((d) => d.time + ABNEON_D1_MS <= h4Start);
             const prevDayClose = prevDay ? prevDay.close : null;
-            const cross = neonLevelCrossing4h(candles, h4Start, dayZones, prevDayClose);
-            if (!cross && prevDayClose != null && neonLevelCrossing4h(candles, h4Start, dayZones)) {
+            // Owner 2026-12-05: a zone with a single pivot is not a level to break (12 breakouts, −1.5%, 75% stops).
+            const breakZones = dayZones.filter((zone) => zone.count >= STEALTH_MIN_ZONE_PIVOTS);
+            const cross = neonLevelCrossing4h(candles, h4Start, breakZones, prevDayClose);
+            if (!cross && prevDayClose != null && neonLevelCrossing4h(candles, h4Start, breakZones)) {
               await recordNeonLevelReject(symbol, "stealth_neon_level_zone_was_support");
             }
             // Owner 2026-11-27: no Stealth on a sluggish breakout — the close must be ≥ 12% above the 24 h low.
             const riseFrom24hLow = cross ? neonLevelRiseFrom24hLowPct(candles, h4Start) : null;
-            if (cross && (riseFrom24hLow == null || riseFrom24hLow < NEON_LEVEL_MIN_RISE_FROM_24H_LOW_PCT)) {
-              await recordNeonLevelReject(symbol, "stealth_neon_level_weak_move_24h");
+            // Owner 2026-12-05: the rise from the 24 h low, ATR and the 4H colour are recorded only (with the 1H pair
+            // they cut more good breakouts than bad). The breakout candle's upper wick must be under 50%.
+            const wickPct = cross ? upperWickPct(lastBar) : null;
+            const wickPass = wickPct != null && wickPct < STEALTH_MAX_UPPER_WICK_PCT;
+            if (cross && !wickPass) {
+              await recordNeonLevelReject(symbol, "stealth_neon_level_upper_wick_50pct");
             }
-            const risePass = cross != null && riseFrom24hLow != null && riseFrom24hLow >= NEON_LEVEL_MIN_RISE_FROM_24H_LOW_PCT;
+            const risePass = cross != null && wickPass;
             // Owner 2026-11-28: only a breakout with expanding volatility — 4H ATR14 ≥ 100% of ATR50.
-            const atrExpansion = risePass ? neonLevelAtrExpansionPct(candles, h4Start) : null;
-            if (risePass && (atrExpansion == null || atrExpansion < NEON_LEVEL_MIN_ATR_EXPANSION_PCT)) {
-              await recordNeonLevelReject(symbol, "stealth_neon_level_atr_contracting");
-            }
+            const atrExpansion = cross ? neonLevelAtrExpansionPct(candles, h4Start) : null;
             // Owner 2026-11-30: who broke the level — every zone crossing (passed or not), record only.
             {
-              const _crossAny = cross ?? (prevDayClose != null ? neonLevelCrossing4h(candles, h4Start, dayZones) : null);
+              const _crossAny = cross ?? (prevDayClose != null ? neonLevelCrossing4h(candles, h4Start, breakZones) : null);
               if (_crossAny) {
                 const _h4 = 4 * 60 * 60_000;
                 const _h1 = 60 * 60_000;
                 const _verdict = !cross
                   ? "stealth_neon_level_zone_was_support"
-                  : !risePass
-                    ? "stealth_neon_level_weak_move_24h"
-                    : atrExpansion == null || atrExpansion < NEON_LEVEL_MIN_ATR_EXPANSION_PCT
-                      ? "stealth_neon_level_atr_contracting"
-                      : "passed_detection_filters";
+                  : !wickPass
+                    ? "stealth_neon_level_upper_wick_50pct"
+                    : "passed_detection_filters";
                 const _lvl = (_crossAny as { level?: { top?: number; bottom?: number } }).level;
                 scheduleCandleFlowLog({
                   pattern: "stealth_breakout",
@@ -1161,6 +1148,7 @@ async function runStealthNeonLevel(now = Date.now()): Promise<void> {
                       _lvl?.top && lastBar.close > 0 ? Math.round(((lastBar.close - _lvl.top) / _lvl.top) * 10000) / 100 : null,
                     riseFrom24hLowPct: riseFrom24hLow,
                     atrExpansionPct: atrExpansion,
+                    upperWickPct: wickPct,
                   },
                   windows: [
                     {
@@ -1188,7 +1176,7 @@ async function runStealthNeonLevel(now = Date.now()): Promise<void> {
                 });
               }
             }
-            if (cross && risePass && atrExpansion != null && atrExpansion >= NEON_LEVEL_MIN_ATR_EXPANSION_PCT) {
+            if (cross && risePass) {
               const event: StealthNeonLevelQueueEvent = {
                 ...cross,
                 symbol,
@@ -1210,7 +1198,7 @@ async function runStealthNeonLevel(now = Date.now()): Promise<void> {
                 ) {
                   const read = await readNeonLevelVolumeColour(
                     symbol,
-                    candles,
+                    h4Start,
                     false,
                   );
                   if (read.error) {
@@ -16056,18 +16044,7 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
         ]);
         _nlOi1h = _live?.available && _live.oiChange1h != null && Number.isFinite(_live.oiChange1h) ? _live.oiChange1h : null;
       }
-      if (_nlOi1h == null) {
-        _symRej(ev.symbol, "stealth_breakout", "stealth_neon_level_oi1h_unavailable", null, null, null, null, "deferred");
-        continue;
-      }
-      if (_nlOi1h < NEON_LEVEL_MIN_OI1H_PCT) {
-        const reason = "stealth_neon_level_oi1h_below_4pct";
-        await finishStealthNeonLevelCandidate({ id: queued.id, status: "blocked", reason }).catch((error) =>
-          logger.error({ err: error, symbol: ev.symbol, candidateId: queued.id }, "Stealth ABNeon OI-1h reject could not be stored"),
-        );
-        _symRej(ev.symbol, "stealth_breakout", reason, null, null, null, null, "blocked");
-        continue;
-      }
+      // Owner 2026-12-05: OI Δ1h is recorded only — not checked together with the 1H pair rule on history.
       neonLevelSymbolsQueuedThisCycle.add(ev.symbol);
       const tfLabel = neonLevelTfLabel(ev.tf);
       const p = (v: number | null | undefined) => (v == null || !Number.isFinite(v) ? "—" : v.toPrecision(6));
@@ -16090,7 +16067,7 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
         sentiment: {
           key: "stealth_breakout",
           label: "Stealth Breakout",
-          traderAction: `LONG (пробой зоны ABNeon ${p(ev.level.bottom)}–${p(ev.level.top)} на закрытой свече ${tfLabel}, объём ${ev.volumeColour === "W" ? "белый" : "фиолетовый"} по VSA; закрытие ${p(ev.close)}; следующее сопротивление ${ev.nextResistance ? `${p(ev.nextResistance.bottom)}–${p(ev.nextResistance.top)}` : "нет"}; стоп ${p(ev.stopPrice)} (−${NEON_LEVEL_STOP_PCT}%))`,
+          traderAction: `LONG (пробой зоны ABNeon ${p(ev.level.bottom)}–${p(ev.level.top)} на закрытой свече ${tfLabel}, две часовые свечи на ярком объёме Lucy's VSA, вторая белая; закрытие ${p(ev.close)}; следующее сопротивление ${ev.nextResistance ? `${p(ev.nextResistance.bottom)}–${p(ev.nextResistance.top)}` : "нет"}; стоп ${p(ev.stopPrice)} (−${NEON_LEVEL_STOP_PCT}%))`,
           oiFalling: false,
         },
         coinglassOI: _nlOi ?? {
