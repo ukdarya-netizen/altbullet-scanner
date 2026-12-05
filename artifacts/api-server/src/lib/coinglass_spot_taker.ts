@@ -68,7 +68,7 @@ async function fetchAggSpotTaker(
   bingxSymbol: string,
   apiKey: string,
   limit: number = 4,
-  interval: "15m" | "1h" | "4h" = "15m",
+  interval: "15m" | "1h" | "4h" | "1d" = "15m",
   timeoutMs = 6000,
 ): Promise<SpotCandle[] | null> {
   const base = bingxSymbol.replace(/-?USDT$/i, "").toUpperCase();
@@ -222,7 +222,7 @@ export async function getSpotTakerFlow(
 export async function getAggSpotTakerHistory(
   bingxSymbol: string,
   limit: number,
-  interval: "15m" | "1h" | "4h" = "15m",
+  interval: "15m" | "1h" | "4h" | "1d" = "15m",
 ): Promise<{ time: number; buy: number; sell: number }[] | null> {
   const apiKey = getNextCgKey();
   if (!apiKey) return null;

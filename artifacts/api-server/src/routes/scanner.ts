@@ -2,7 +2,7 @@ import { logger } from "../lib/logger.js";
 import { cgTimedFetch } from "../lib/cg_latency.js";
 import { getNextCgKey } from "../lib/coinglass_keys.js";
 import { withAggregatedKlineVolume } from "../lib/aggregated-kline-volume.js";
-import { getFutureTickers } from "../lib/bingx.js";
+import { getFutureTickers, getKlines } from "../lib/bingx.js";
 import { Router } from "express";
 import { getAggFuturesTakerHistory } from "../lib/coinglass_taker.js";
 import { getAggSpotTakerHistory } from "../lib/coinglass_spot_taker.js";
@@ -1629,7 +1629,8 @@ router.get(
 router.get("/admin/cg-volume-history", requireAdminToken, async (req, res) => {
   try {
     const symbol = typeof req.query.symbol === "string" ? req.query.symbol.trim().toUpperCase() : "";
-    const interval = req.query.interval === "1h" || req.query.interval === "4h" ? req.query.interval : "15m";
+    const interval =
+      req.query.interval === "1h" || req.query.interval === "4h" || req.query.interval === "1d" ? req.query.interval : "15m";
     const rawLimit = Number(req.query.limit ?? 4500);
     const limit = Number.isFinite(rawLimit) ? Math.min(Math.max(Math.floor(rawLimit), 1), 4500) : 4500;
     if (!/^[A-Z0-9]+-USDT$/.test(symbol)) {
@@ -1640,7 +1641,27 @@ router.get("/admin/cg-volume-history", requireAdminToken, async (req, res) => {
       getAggFuturesTakerHistory(symbol, limit, { priority: "low", timeoutMs: 30_000, interval }).catch(() => null),
       getAggSpotTakerHistory(symbol, limit, interval).catch(() => null),
     ]);
-    res.json({ symbol, interval, limit, futures: futures ?? null, spot: spot ?? null });
+    // Owner 2026-12-05: daily study — BingX perpetual 1d OHLC with the volume (paged back, up to 3000 days).
+    let price: { time: number; open: number; high: number; low: number; close: number }[] | null = null;
+    if (interval === "1d") {
+      try {
+        const byTime = new Map<number, { time: number; open: number; high: number; low: number; close: number }>();
+        let endTime: number | undefined;
+        for (let page = 0; page < 3; page++) {
+          const rows = await getKlines(symbol, "1d", 1000, undefined, endTime);
+          if (rows.length === 0) break;
+          for (const k of rows) {
+            byTime.set(k.time, { time: k.time, open: Number(k.open), high: Number(k.high), low: Number(k.low), close: Number(k.close) });
+          }
+          if (rows.length < 1000) break;
+          endTime = Math.min(...rows.map((k) => k.time)) - 1;
+        }
+        price = [...byTime.values()].sort((a, b) => a.time - b.time);
+      } catch {
+        price = null;
+      }
+    }
+    res.json({ symbol, interval, limit, futures: futures ?? null, spot: spot ?? null, price });
   } catch (err) {
     req.log.error({ err }, "GET /admin/cg-volume-history failed");
     res.status(500).json({ error: "failed" });
