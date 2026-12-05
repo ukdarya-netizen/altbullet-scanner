@@ -151,10 +151,7 @@ export function buildSignalManagementLine(
           : "под пробитым 24ч-хаем −1%";
     return `🛡 <b>Сопровождение (1R = ${r}%):</b> стоп ${level} · при +1R (+${r}%) стоп в Б/У · дальше трейлинг на 1R (${r} п.п.) ниже пика · максимум 72ч`;
   }
-  const beActivation =
-    sentimentKey === "impulse_buy"
-      ? 5
-      : getBuStopMilestone(sentimentKey, symbol);
+  const beActivation = getBuStopMilestone(sentimentKey, symbol);
   const exitProfile = getExitProfile(sentimentKey, symbol);
 
   if (isBitcoin) {
@@ -166,7 +163,7 @@ export function buildSignalManagementLine(
   if (sentimentKey === "neon_support_bounce") {
     return `🛡 <b>Сопровождение:</b> частичная фиксация +8% · БУ с +${beActivation}% · трейлинг с +${exitProfile.trailingActivation}% на ${exitProfile.trailingGap} п.п. ниже пика · отмена, если 4H закроется под уровнем`;
   }
-  // Owner 2026-11-26 / 2026-11-29: IB core (50%) is taken at +10%; the runner (50%) keeps B.U., trailing +30% / 30 p.p.
+  // Owner 2026-11-26 / 2026-11-29 / 2026-12-05: IB B.U. at +10%, core (50%) taken at +10%; the runner (50%) keeps B.U., trailing +20% / 20 p.p.
   if (sentimentKey === "impulse_buy") {
     return `🛡 <b>Сопровождение:</b> БУ с +${beActivation}% · на +10% фиксация ${Math.round(IMPULSE_RUNNER_CORE_WEIGHT * 100)}% позиции · остаток ${Math.round(IMPULSE_RUNNER_RUNNER_WEIGHT * 100)}%: стоп в Б/У, трейлинг с +${IMPULSE_RUNNER_TRAILING_ACTIVATION_PCT}% на ${IMPULSE_RUNNER_TRAILING_GAP_PCT} п.п. ниже пика, максимум 5 дней`;
   }

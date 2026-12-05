@@ -13,8 +13,10 @@ export const IMPULSE_RUNNER_CORE_TAKE_PCT = 10;
 export const IMPULSE_RUNNER_RUNNER_WEIGHT = 0.5;
 export const IMPULSE_RUNNER_EMERGENCY_STOP_PCT = 0;
 export const IMPULSE_RUNNER_NEW_EMERGENCY_STOP_PCT = 0;
-export const IMPULSE_RUNNER_TRAILING_ACTIVATION_PCT = 30;
-export const IMPULSE_RUNNER_TRAILING_GAP_PCT = 30;
+// Owner 2026-12-05 (exit study, 182 replayed IB 15.07–04.12, reports/abneon-vsa-1205/ib.py): B.U. only at +10% (was +5%)
+// and the runner trailing from +20% at 20 p.p. (was +30% / 30) — Jul–Sep −73% vs −139%, Oct–Dec +87% vs +24%.
+export const IMPULSE_RUNNER_TRAILING_ACTIVATION_PCT = 20;
+export const IMPULSE_RUNNER_TRAILING_GAP_PCT = 20;
 export const IMPULSE_RUNNER_ACCOUNTING_CORRECTION_VERSION =
   "canonical_accounting_v1" as const;
 export const BR_RUNNER_CORRECTION_KEY = "br-1688-runner-close-v2";

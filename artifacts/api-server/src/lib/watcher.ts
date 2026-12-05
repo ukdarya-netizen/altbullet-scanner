@@ -8925,8 +8925,8 @@ async function runInRunFastCycle(
       // ── IMPULSE BUY: CORE TAKE AT +10% ──────────────────────────────────────
       // Owner 2026-11-26: the IB core (50% since 2026-11-29, was 80%) is fixed at +10% (a resting take at
       // the first target), not by the trailing from +15%. The runner (50%) then
-      // lives by its own rules: stop at the original entry, trailing from +30%
-      // at 30 p.p. Waits for the +10% milestone delivery (pendingMilestone) so
+      // lives by its own rules: stop at the original entry, trailing from +20%
+      // at 20 p.p. Waits for the +10% milestone delivery (pendingMilestone) so
       // the messages arrive in order; settles at exactly +10%.
       if (
         tracked.status === "in_run" &&
@@ -16944,7 +16944,7 @@ async function runIbVsaSeqCycle(hourEnd: number): Promise<void> {
       const d = decision as Extract<typeof decision, { colours: string[] }>;
       const price = Number(t.lastPrice) || candles[2]!.close;
       const colourText = d.colours.map((c) => LUCY_COLOUR_RU[c] ?? c).join(" → ");
-      const traderAction = `LONG (3 зелёные часовые свечи подряд с ярким объёмом Lucy's VSA: ${colourText}; тело последней +${d.bodiesPct[2]!.toFixed(1)}%; стоп −10%, БУ с +5%, на +10% фиксация 50%)`;
+      const traderAction = `LONG (3 зелёные часовые свечи подряд с ярким объёмом Lucy's VSA: ${colourText}; тело последней +${d.bodiesPct[2]!.toFixed(1)}%; стоп −10%, БУ с +10%, на +10% фиксация 50%, остаток: трейлинг с +20% на 20 п.п.)`;
       const alphaResult: AlphaResult = {
         symbol,
         grade: "alpha",

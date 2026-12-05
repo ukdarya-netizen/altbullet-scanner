@@ -259,6 +259,10 @@ export function getBuStopMilestone(
   if (sentimentKey === "liquidation_cascade") {
     return 8;
   }
+  // Owner 2026-12-05: Impulse Buy B.U. only at +10% (with the core take), no B.U. at +5% (impulse-runner-policy.ts).
+  if (sentimentKey === "impulse_buy") {
+    return 10;
+  }
   return PARTIAL_TARGET;
 }
 
@@ -273,7 +277,9 @@ export function hasNoProfitStopPromotion(
   return (
     sentimentKey === "stealth_breakout" ||
     sentimentKey === "neon_support_bounce" ||
-    sentimentKey === "liquidation_cascade"
+    sentimentKey === "liquidation_cascade" ||
+    // Owner 2026-12-05: IB — the runner stays at B.U. after the +10% core take, no +5% profit stop.
+    sentimentKey === "impulse_buy"
   );
 }
 
