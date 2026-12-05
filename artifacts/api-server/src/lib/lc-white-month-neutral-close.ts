@@ -3,13 +3,13 @@ import { LUCY_LONG_BARS } from "./abneon-volume-gate.js";
 import { getAggFuturesTakerHistory } from "./coinglass_taker.js";
 import { getAggSpotTakerHistory } from "./coinglass_spot_taker.js";
 import { loadClosed1h } from "./ib-vsa-seq.js";
-import { LC_WHITE_GATE_VERSION, evaluateLcWhiteHour, lcDetectionHourCloseAt, lcDetectionHourOpen } from "./lc-white-candle-gate.js";
+import { LC_WHITE_GATE_VERSION, LC_WHITE_HOURS_BACK, evaluateLcWhiteHour, lcDetectionHourCloseAt, lcDetectionHourOpen } from "./lc-white-candle-gate.js";
 import { logger } from "./logger.js";
 
 /**
  * Owner 2026-12-05 (one-time, with the LC white detection hour filter, lc-white-candle-gate.ts): every Liquidation
- * Cascade signal (except BTC) detected since Dubai 1 December, and every still open LC signal, whose detection 1H
- * candle was not white-and-red by Lucy's VSA leaves the statistics (status 'reclassified', outcome kept in
+ * Cascade signal (except BTC) detected since Dubai 1 December, and every still open LC signal, whose detection hour
+ * and the 2 hours before it had no white red 1H candle by Lucy's VSA leaves the statistics (status 'reclassified', outcome kept in
  * decision_metrics.beforeNeutralClose); open ones are closed neutrally the same way (the tracker trigger sends
  * cancel_entry to the trading bot, pending deliveries are quarantined).
  * The detection time is the watch the signal fired from (liq_cascade_watch.signal_id, else the latest watch of the
@@ -22,7 +22,7 @@ const DUBAI_DECEMBER_START_UTC = "2026-11-30 20:00:00+00";
 const H1 = 60 * 60_000;
 
 async function historicVolumes(symbol: string, hourOpen: number): Promise<Map<number, number> | null> {
-  const bars = Math.min(4500, Math.ceil((Date.now() - hourOpen) / H1) + LUCY_LONG_BARS + 8);
+  const bars = Math.min(4500, Math.ceil((Date.now() - hourOpen) / H1) + LUCY_LONG_BARS + LC_WHITE_HOURS_BACK + 8);
   const [fut, spot] = await Promise.all([
     getAggFuturesTakerHistory(symbol, bars, { priority: "low", timeoutMs: 30_000, interval: "1h" }).catch(() => null),
     getAggSpotTakerHistory(symbol, bars, "1h").catch(() => null),
@@ -87,10 +87,10 @@ export async function runLcWhiteHourNeutralClose(): Promise<{
     if (r.watch_at == null) { noWatch++; continue; }
     const watchAt = Number(r.watch_at);
     const [candles, vol] = await Promise.all([
-      loadClosed1h(r.symbol, lcDetectionHourCloseAt(watchAt), 1).catch(() => []),
+      loadClosed1h(r.symbol, lcDetectionHourCloseAt(watchAt), LC_WHITE_HOURS_BACK + 1).catch(() => []),
       historicVolumes(r.symbol, lcDetectionHourOpen(watchAt)),
     ]);
-    const d = evaluateLcWhiteHour(candles[candles.length - 1] ?? null, vol, watchAt, Date.now());
+    const d = evaluateLcWhiteHour(candles, vol, watchAt, Date.now());
     if (d.reason === "white_hour_candle_unavailable" || d.reason === "white_hour_volume_unavailable" || d.reason === "white_hour_pending") {
       noData++;
       continue;

@@ -11,7 +11,8 @@ import { getKlinesRange } from "./bingx.js";
  * Sep<28 and Sep28+. Thresholds are not a proven edge; flow reduction is
  * accepted by the owner. Missing candle data blocks (no data, no signal).
  */
-export const LC_MIN_DETECTION_CANDLE_RANGE_PCT = 5.6;
+// Owner 2026-12-05 (reports/lc-vsa-1204, 15m windows): 4% (was 5.6%) — with the white hour the 4–5.6% cascades were fine.
+export const LC_MIN_DETECTION_CANDLE_RANGE_PCT = 4;
 // Owner 2026-10-27: capitulation entry. The closed detection candle must have
 // range >= 5.6% AND a red body of at least 3.5% (close <= open * (1 - 3.5%));
 // entry at once after its close (within LC_DETECTION_ENTRY_WINDOW_MS), stop -10%.
@@ -60,7 +61,7 @@ export type LcDetectionCandleDecision =
       lowerWickPct: number;
       bodyPct: number;
       cascadeCandleTime: number;
-      reboundBodyPct: number;
+      reboundBodyPct: number | null;
     }
   | {
       pass: false;
@@ -145,19 +146,14 @@ export function evaluateLcDetectionCandleGate(
   if (rangePct < LC_MIN_DETECTION_CANDLE_RANGE_PCT) {
     return { pass: false, reason: "detection_candle_too_small", ...base, reboundBodyPct: null };
   }
+  // Owner 2026-12-05: the «next candle must not keep falling» rule is removed — with the white hour the candles
+  // falling −1…−3% after the cascade were the best trades (20 signals, +10.6%, 0 stops). The next candle's body is
+  // only recorded when it has closed.
   const reboundTime = cascade.time + M15;
-  if (reboundTime + M15 > now) return { ...pending, ...base, reboundBodyPct: null };
-  const rebound = byTime.get(reboundTime);
-  if (!validCandle(rebound)) {
-    return { ...unavailable, ...base, reboundBodyPct: null };
-  }
-  const reboundBodyPct = ((rebound.close - rebound.open) / rebound.open) * 100;
-  if (reboundBodyPct < LC_MIN_REBOUND_BODY_PCT) {
-    return { pass: false, reason: "detection_candle_no_rebound", ...base, reboundBodyPct };
-  }
-  // The edge is the entry right after the rebound (or the window end, whichever is later); a late fire
-  // is a different trade, so the window is terminal.
-  const readyAt = Math.max(windowClose, reboundTime + M15, notBefore);
+  const rebound = reboundTime + M15 <= now ? byTime.get(reboundTime) : undefined;
+  const reboundBodyPct = validCandle(rebound) ? ((rebound.close - rebound.open) / rebound.open) * 100 : null;
+  // Entry after the cascade window and the white-hour close; a late fire is a different trade (terminal).
+  const readyAt = Math.max(windowClose, notBefore);
   if (now > readyAt + LC_DETECTION_ENTRY_WINDOW_MS) {
     return { pass: false, reason: "detection_candle_entry_window_passed", ...base, reboundBodyPct };
   }

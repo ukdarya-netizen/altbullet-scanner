@@ -1,14 +1,14 @@
 /**
- * Liquidation Cascade — white detection hour (owner 2026-12-05, reports/lc-vsa-1204).
+ * Liquidation Cascade — white red 1H candle (owner 2026-12-05, reports/lc-vsa-1204).
  *
- * The 1H candle that contains the cascade detection (liq_cascade_watch.detected_at) must be WHITE by Lucy's VSA
- * (aggregated CoinGlass futures + spot USD, Welkin > avg + 4σ over 20 bars, not under the 120-bar average) and
- * close RED (close < open) — the selling climax of the cascade itself.
- * Study (real LC signals 21.07–03.12, outcome known): white red detection hour 89 signals +5.29% a trade,
- * 36% profit, 11% stops; the rest 380 signals +1.66%, 16% profit, 25% stops. White on 4H / 15m gave no edge,
- * a white green hour was worse than average.
- * The candle closes up to an hour after the detection, so the LC entry waits for its close (the candle gate's
- * entry window starts no earlier than this close). Missing volume = no signal.
+ * One of the 1H candles from the detection hour (liq_cascade_watch.detected_at) back to 2 hours before it must be
+ * WHITE by Lucy's VSA (aggregated CoinGlass futures + spot USD, Welkin > avg + 4σ over 20 bars, not under the 120-bar
+ * average) and close RED (close < open) — the selling climax of the cascade. The bot often detects the cascade an hour
+ * late (BB #1248: white red 22:00, detection 23:07, +46%), hence the 2 hours before.
+ * Study, real LC signals 21.07–03.12 with an outcome: white red in the detection hour or 2 hours before — 98 signals
+ * +5.39% a trade, 35% profit, 11% stops; no white 1H/4H at all — 304 signals +1.57%, 24% stops. 4H white was weaker
+ * (−2.7% in November), 15m white gave no edge.
+ * Waits for the detection hour to close (the LC entry window starts after it). Missing volume = no signal.
  */
 import { LUCY_LONG_BARS, lucyColour } from "./abneon-volume-gate.js";
 import { loadClosed1h, loadIbSeqVolumes, type IbSeqCandle } from "./ib-vsa-seq.js";
@@ -31,8 +31,10 @@ export type LcWhiteDecision =
       avg120Usd: number | null;
     };
 
+export const LC_WHITE_HOURS_BACK = 2;
+
 export function evaluateLcWhiteHour(
-  candle: IbSeqCandle | null,
+  candles: readonly IbSeqCandle[] | null,
   volByTime: ReadonlyMap<number, number> | null,
   detectedAt: number,
   now: number,
@@ -40,23 +42,36 @@ export function evaluateLcWhiteHour(
   const candleOpen = lcDetectionHourOpen(detectedAt);
   const none = { colour: null, candleOpen, bodyPct: null, volumeUsd: null, avg120Usd: null };
   if (candleOpen + H1 > now) return { pass: false, reason: "white_hour_pending", ...none };
-  if (!candle || candle.time !== candleOpen || !(candle.open > 0) || !(candle.close > 0)) {
-    return { pass: false, reason: "white_hour_candle_unavailable", ...none };
+  const byTime = new Map((candles ?? []).map((c) => [c.time, c]));
+  if (!byTime.has(candleOpen)) return { pass: false, reason: "white_hour_candle_unavailable", ...none };
+  let firstNotWhite: LcWhiteDecision | null = null;
+  // Detection hour first, then the hours before it.
+  for (let back = 0; back <= LC_WHITE_HOURS_BACK; back++) {
+    const open = candleOpen - back * H1;
+    const candle = byTime.get(open);
+    const series: number[] = [];
+    for (let k = LUCY_LONG_BARS - 1; k >= 0; k--) {
+      const v = volByTime?.get(open - k * H1);
+      if (!(v != null && v > 0)) break;
+      series.push(v);
+    }
+    if (!candle || !(candle.open > 0) || !(candle.close > 0) || series.length < LUCY_LONG_BARS) {
+      if (back === 0) return { pass: false, reason: "white_hour_volume_unavailable", ...none };
+      continue;
+    }
+    const colour = lucyColour(series, series.length - 1);
+    const bodyPct = Math.round((candle.close / candle.open - 1) * 10_000) / 100;
+    const volumeUsd = Math.round(series[series.length - 1]!);
+    const avg120Usd = Math.round(series.reduce((a, b) => a + b, 0) / series.length);
+    const base = { colour, candleOpen: open, bodyPct, volumeUsd, avg120Usd };
+    if (colour === "W" && candle.close < candle.open) return { pass: true, reason: "ok", ...base, colour: "W" };
+    if (!firstNotWhite) {
+      firstNotWhite = colour === "W"
+        ? { pass: false, reason: "detection_hour_white_green", ...base }
+        : { pass: false, reason: "detection_hour_not_white", ...base };
+    }
   }
-  const bodyPct = Math.round((candle.close / candle.open - 1) * 10_000) / 100;
-  const series: number[] = [];
-  for (let k = LUCY_LONG_BARS - 1; k >= 0; k--) {
-    const v = volByTime?.get(candleOpen - k * H1);
-    if (!(v != null && v > 0)) return { pass: false, reason: "white_hour_volume_unavailable", ...none, bodyPct };
-    series.push(v);
-  }
-  const colour = lucyColour(series, series.length - 1);
-  const volumeUsd = Math.round(series[series.length - 1]!);
-  const avg120Usd = Math.round(series.reduce((a, b) => a + b, 0) / series.length);
-  const base = { colour, candleOpen, bodyPct, volumeUsd, avg120Usd };
-  if (colour !== "W") return { pass: false, reason: "detection_hour_not_white", ...base };
-  if (!(candle.close < candle.open)) return { pass: false, reason: "detection_hour_white_green", ...base };
-  return { pass: true, reason: "ok", ...base, colour: "W" };
+  return firstNotWhite ?? { pass: false, reason: "white_hour_volume_unavailable", ...none };
 }
 
 /** Loads the detection 1H BingX candle and the CoinGlass 1H aggregate volumes, then evaluates the gate. */
@@ -64,8 +79,8 @@ export async function loadAndEvaluateLcWhiteHour(symbol: string, detectedAt: num
   const closeAt = lcDetectionHourCloseAt(detectedAt);
   if (closeAt > now) return evaluateLcWhiteHour(null, null, detectedAt, now);
   const [candles, vol] = await Promise.all([
-    loadClosed1h(symbol, closeAt, 1).catch(() => [] as IbSeqCandle[]),
+    loadClosed1h(symbol, closeAt, LC_WHITE_HOURS_BACK + 1).catch(() => [] as IbSeqCandle[]),
     loadIbSeqVolumes(symbol).catch(() => null),
   ]);
-  return evaluateLcWhiteHour(candles[candles.length - 1] ?? null, vol, detectedAt, now);
+  return evaluateLcWhiteHour(candles, vol, detectedAt, now);
 }

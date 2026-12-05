@@ -17579,8 +17579,8 @@ async function _runLiqCascadeFireCycle(): Promise<void> {
         });
         continue;
       }
-      // Owner 2026-12-05: the 1H candle of the cascade detection must be white by Lucy's VSA and close red
-      // (lc-white-candle-gate.ts). Pending until that hour closes; the candle gate's entry window starts after it.
+      // Owner 2026-12-05: a white red 1H candle by Lucy's VSA in the detection hour or the 2 hours before it
+      // (lc-white-candle-gate.ts). Pending until the detection hour closes; the entry window starts after it.
       let lcWhiteHour: LcWhiteDecision | null = null;
       if (lcCandleGate?.pass) {
         lcWhiteHour = await loadAndEvaluateLcWhiteHour(symbol, detectedAt);
@@ -17722,8 +17722,12 @@ async function _runLiqCascadeFireCycle(): Promise<void> {
         if (oiData?.oiChange24h == null) _lcAggMissing.push("oi24h");
         if (cvdData?.cvd4h == null) _lcAggMissing.push("spot_cvd4h");
         if (longLiq1hAtDetect == null) _lcAggMissing.push("liq1h");
-        if (_lcAggMissing.length > 0) {
-          const _lcAggReason = `liquidation_cascade_${_lcAggMissing.join("+")}_unavailable`;
+        // Owner 2026-12-05: for the alt capitulation entry only the data the decision uses are required (CoinGlass
+        // liquidations here; the 1H aggregate volume of the white-hour gate and the 15m liquidations of the decay gate
+        // block on their own). Takers, CVD, OI and the whale index are recorded when present and never block.
+        const _lcAggBlocking = lcCapitulationEntry ? _lcAggMissing.filter((m) => m === "liq1h") : _lcAggMissing;
+        if (_lcAggBlocking.length > 0) {
+          const _lcAggReason = `liquidation_cascade_${_lcAggBlocking.join("+")}_unavailable`;
           _pdbReject("liquidation_cascade_bg", _lcAggReason);
           observeLiqCandidate("rejected", _lcAggReason, {
             price24hPct,
@@ -17924,7 +17928,7 @@ async function _runLiqCascadeFireCycle(): Promise<void> {
         sentiment: "Liquidation Cascade",
         sentimentKey: "liquidation_cascade",
         traderAction: lcCapitulationEntry
-          ? `LONG (отскок после каскада лонг-ликвидаций: свеча каскада ${lcCandleGate?.rangePct != null ? lcCandleGate.rangePct.toFixed(1) : "?"}%, следующая свеча ${lcCandleGate?.reboundBodyPct != null ? (lcCandleGate.reboundBodyPct >= 0 ? "+" : "") + lcCandleGate.reboundBodyPct.toFixed(1) : "?"}%, обнаружено ${ageStr} назад, источник: ${reasonStr}, стоп -10%, Б/У с +8%, трейлинг с +15% на 10 п.п.)`
+          ? `LONG (отскок после каскада лонг-ликвидаций: свеча каскада ${lcCandleGate?.rangePct != null ? lcCandleGate.rangePct.toFixed(1) : "?"}%, белая красная часовая свеча по Lucy's VSA, обнаружено ${ageStr} назад, источник: ${reasonStr}, стоп -10%, Б/У с +8%, трейлинг с +15% на 10 п.п.)`
           : `LONG (каскад лонг-ликвидаций исчерпан ${ageStr} назад, источник: ${reasonStr}, liqExhausted: ${exhausted}, стоп -10%, Б/У с +8%, трейлинг с +15% на 10 п.п.)`,
         alphaScore,
         isContinuing: false,
