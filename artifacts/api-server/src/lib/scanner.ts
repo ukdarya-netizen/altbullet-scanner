@@ -70,6 +70,7 @@ import {
   type CoinglassOIResult,
 } from "./coinglass_oi.js";
 import { evaluateAbneonOi15mGate } from "./abneon-oi15m-gate.js";
+import { evaluateAbneonMoneyGate, loadAbneonMoneyReadings, loadAbneonVsaAllTimeframes, type AbneonMoneyGate } from "./abneon-money-gate.js";
 import { isBingxExclusive, isBinanceSpotListed } from "./coinglass_listings.js";
 import {
   getSpotMarketStatus,
@@ -14399,6 +14400,37 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
                 );
               }
             }
+            // Owner 2026-12-05 (variant 2): money coming in — at least 6 of 7 readings positive (abneon-money-gate.ts).
+            // Lucy's VSA on 15m / 1h / 4h / 1d is recorded at the fire, never blocks.
+            let _neonMoneyGate: AbneonMoneyGate | null = null;
+            let _neonVsaAll: Awaited<ReturnType<typeof loadAbneonVsaAllTimeframes>> | null = null;
+            if (!det && _neonSupportBounceEvent !== null && !_neonLevelBroken && !_neonFlowBlocked) {
+              const _pe = prescanTracker.get(symbol);
+              _neonMoneyGate = evaluateAbneonMoneyGate(
+                await loadAbneonMoneyReadings({ symbol, price: _neonPriceNow ?? null, prescan: _pe ?? null }),
+              );
+              if (!_neonMoneyGate.pass) {
+                _neonFlowBlocked = true;
+                _symRej(
+                  symbol,
+                  "neon_support_bounce",
+                  "abneon_money_below_6_of_7",
+                  null,
+                  null,
+                  null,
+                  null,
+                  "rejected",
+                  {
+                    frozenLevel: _neonSupportBounceEvent.frozenLevel,
+                    triggerCandleTime: _neonSupportBounceEvent.triggerCandleTime,
+                    moneyPositive: _neonMoneyGate.positive,
+                    moneyReadings: _neonMoneyGate.readings,
+                  },
+                );
+              } else {
+                _neonVsaAll = await loadAbneonVsaAllTimeframes(symbol).catch(() => null);
+              }
+            }
             if (
               !det &&
               _neonSupportBounceEvent !== null &&
@@ -15644,6 +15676,9 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
                           rule: ABNEON_RULE_VERSION,
                           ruleEntry:
                             _neonRuleEntryEvidence.get(`${symbol}:${_neonSupportBounceEvent.triggerCandleTime}`) ?? null,
+                          // Owner 2026-12-05: the money gate at the fire and Lucy's VSA on all timeframes (record).
+                          moneyGate: _neonMoneyGate,
+                          vsaAllTimeframes: _neonVsaAll,
                         },
                       }
                     : undefined,

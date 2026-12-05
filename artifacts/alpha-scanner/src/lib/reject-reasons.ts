@@ -49,6 +49,7 @@ export const REJECT_LABELS: Record<string, string> = {
   aggregated_volume_unavailable: "Нет агрегированного объёма",
   // ABNeon (Neon Support) / Order Block
   rule_waiting_no_test_yet: "Ждёт касания зоны",
+  abneon_money_below_6_of_7: "Деньги не заходят: в плюсе меньше 6 из 7 (OI 4ч, OI 24ч, SNF 4ч, SNF 24ч, тейкеры спота, тейкеры фьючерсов, биды > аски)",
   rule_waiting_waiting_for_buyer: "Ждёт покупателя по Lucy VSA на 4H",
   rule_waiting_awaiting_buyer_data: "Ждёт агрегированные данные 4H для проверки покупателя",
   rule_waiting_no_reaction_yet: "Покупатель подтверждён; ждёт зелёную 1H-свечу",
