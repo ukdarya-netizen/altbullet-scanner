@@ -2,7 +2,6 @@ import {
   belowPctOfMcap,
   LC_SMALL_LIQ_1H_PCT_OF_MCAP,
 } from "./turnover-threshold.js";
-import { withoutAbneonTestMode } from "./abneon-test-mode.js";
 import { isTelegramMuted } from "./telegram-mute.js";
 import {
   buildBtcTickerContext,
@@ -6217,10 +6216,10 @@ export async function sendDailyReport(
 
   // Owner 2026-11-29: the daily report lists only closed positions, each with all details; open ones are not written.
   const closedToday = (
-    await withoutAbneonTestMode(await db
+    await db
       .select()
       .from(trackedSignalsTable)
-      .where(sql`${trackedSignalsTable.closedAt} >= ${since}`))
+      .where(sql`${trackedSignalsTable.closedAt} >= ${since}`)
   ).filter((s) =>
     ["profit", "bu_stop", "breakeven", "stop_loss", "expired", "cancelled"].includes(s.status),
   );

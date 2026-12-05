@@ -103,7 +103,6 @@ import { runLcLiqDecayNeutralClose } from "./lib/lc-liq-decay-neutral-close.js";
 import { runIbV2MonthNeutralClose } from "./lib/ib-v2-month-neutral-close.js";
 import { runLcWhiteHourNeutralClose } from "./lib/lc-white-month-neutral-close.js";
 import { runStealthV2MonthNeutralClose } from "./lib/stealth-v2-month-neutral-close.js";
-import { abneonTestModeSince } from "./lib/abneon-test-mode.js";
 import { restoreGrvtZestAfterMonthVolumeClose } from "./lib/abneon-month-volume-restore.js";
 import { restoreAfterAbneonR8Close } from "./lib/abneon-r8-restore.js";
 import { runLevelTakeTracking } from "./lib/level-takes-tracking.js";
@@ -5790,8 +5789,6 @@ app.listen(port, async (err) => {
     process.exit(1);
   }
   if (process.env.NODE_ENV === "production") {
-    // Owner 2026-12-05: ABNeon test mode starts before the scanner can fire (abneon-test-mode.ts).
-    await abneonTestModeSince();
     // Reviewed one-off closes must never block boot: a failure is logged and
     // retried on the next start (the close is idempotent).
     try {

@@ -1,5 +1,4 @@
 import { createHash, randomUUID } from "node:crypto";
-import { isAbneonTestModeTelegramEvent } from "./abneon-test-mode.js";
 import {
   isAbneonPrimarySignalEventKey,
   isEligibleAbneonPrimaryTelegramEvent,
@@ -2525,8 +2524,6 @@ export async function isShadowTelegramEvent(
   eventKey: string | undefined,
 ): Promise<boolean> {
   if (!eventKey) return false;
-  // Owner 2026-12-05: ABNeon signals detected in test mode send nothing (abneon-test-mode.ts).
-  if (await isAbneonTestModeTelegramEvent(eventKey)) return true;
   if (
     (await isEligibleAbneonPrimaryEvent(eventKey)) ||
     (await isEligibleAbneonTrackedLifecycleEvent(eventKey)) ||
