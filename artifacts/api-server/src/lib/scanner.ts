@@ -71,6 +71,7 @@ import {
 } from "./coinglass_oi.js";
 import { evaluateAbneonOi15mGate } from "./abneon-oi15m-gate.js";
 import { white4hPriceCandidate, white4hColour, ABNEON_WHITE4H_VERSION } from "./abneon-white-4h.js";
+import { reclaimPriceCandidates, reclaimIsFirstWhite, reclaimStop, ABNEON_RECLAIM4H_VERSION } from "./abneon-reclaim-4h.js";
 import { evaluateAbneonMoneyGate, loadAbneonMoneyReadings, loadAbneonVsaAllTimeframes, type AbneonMoneyGate } from "./abneon-money-gate.js";
 import { isBingxExclusive, isBinanceSpotListed } from "./coinglass_listings.js";
 import {
@@ -7595,6 +7596,74 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
           }
         }
       }
+      // Owner 2026-12-06 (abneon-reclaim-4h.ts): the second ABNeon entry — a return into the zone after a false
+      // breakdown, on the first bright green 4H close back at or above the bottom, and that candle is white.
+      if (support.status !== "qualified") {
+        const _rcZoneCache = new Map<number, ReturnType<typeof computeSupportZones>>();
+        const _rc = reclaimPriceCandidates(
+          closed4h,
+          (t) => {
+            const day = Math.floor(t / 86_400_000) * 86_400_000;
+            let zs = _rcZoneCache.get(day);
+            if (!zs) {
+              zs = computeSupportZones(zoneDays.filter((d) => d.time < day));
+              _rcZoneCache.set(day, zs);
+            }
+            return zs;
+          },
+          Date.now(),
+        );
+        if (_rc.length) {
+          const [rcFut, rcSpot] = await Promise.all([
+            getAggFuturesVolumeByInterval(symbol, "4h", LUCY_LONG_BARS + 20).catch(() => null),
+            getAggSpotVolumeByInterval(symbol, "4h", LUCY_LONG_BARS + 20).catch(() => null),
+          ]);
+          const colourAt = (t: number) => white4hColour(t, rcFut, rcSpot);
+          for (const r of _rc) {
+            const chk = reclaimIsFirstWhite(r, closed4h, colourAt);
+            const rcEvidence = {
+              version: ABNEON_RECLAIM4H_VERSION,
+              entryKind: "reclaim",
+              zone: r.zone,
+              sweepTime: r.sweepTime,
+              sweepType: r.sweepType,
+              sweepLow: r.sweepLow,
+              candleTime: r.candle.time,
+              closeAt: r.closeAt,
+              entryClose: r.candle.close,
+              colour: chk.colour,
+              earlierBrightTime: chk.earlierBright,
+              stopPrice: reclaimStop(r.candle.close, r.sweepLow),
+            };
+            if (chk.pass) {
+              const rcTrigger = r.closeAt - 3_600_000;
+              if (_neonRuleEntryEvidence.size > 500) _neonRuleEntryEvidence.clear();
+              _neonRuleEntryEvidence.set(`${symbol}:${rcTrigger}`, rcEvidence);
+              support = {
+                method: "abneon_support_bounce",
+                status: "qualified",
+                reason: "reclaim_white_4h",
+                frozenLevel: r.zone.top,
+                armCandleTime: r.candle.time,
+                triggerCandleTime: rcTrigger,
+                volumeEvidence: { triggerVolume: null, baselineVolume: null, ratio: null },
+                evidence: { reclaim4h: rcEvidence },
+              };
+              break;
+            }
+            _symRej(
+              symbol,
+              "neon_support_bounce",
+              chk.colour == null
+                ? "abneon_reclaim_volume_unavailable"
+                : chk.earlierBright != null
+                  ? "abneon_reclaim_not_first_bright"
+                  : "abneon_reclaim_not_white",
+              null, null, null, null, "rejected", rcEvidence,
+            );
+          }
+        }
+      }
       const persistedSupport = await persistStealthAbneonShadow({
         symbol,
         result: support,
@@ -8945,9 +9014,18 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
               | undefined;
             // Owner 2026-11-12 / 2026-12-04: ABNeon stop −8% from entry (was −6%; room for a liquidity sweep of the level),
             // zone bounce and low bounce alike.
+            // Owner 2026-12-06: the reclaim entry — under the sweep low −1%, at most −15% (abneon-reclaim-4h.ts).
+            const _neonReclaimSweepLow = Number(
+              (res.decisionMetrics as { neonLevel?: { ruleEntry?: { entryKind?: unknown; sweepLow?: unknown } | null } } | undefined)
+                ?.neonLevel?.ruleEntry?.entryKind === "reclaim"
+                ? (res.decisionMetrics as { neonLevel: { ruleEntry: { sweepLow?: unknown } } }).neonLevel.ruleEntry.sweepLow
+                : NaN,
+            );
             const _neonStopRaw =
               res.sentimentKey === "neon_support_bounce"
-                ? abneonStop(canonicalFire.entryPrice)
+                ? ((Number.isFinite(_neonReclaimSweepLow)
+                    ? reclaimStop(canonicalFire.entryPrice, _neonReclaimSweepLow)
+                    : null) ?? abneonStop(canonicalFire.entryPrice))
                 : null;
             const _fhStopRaw = _isRStealth
               ? Number(
@@ -14310,10 +14388,23 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
                   )
                 : null;
             // Owner 2026-11-11: a low bounce has no zone — its level is the low itself.
+            // Owner 2026-12-06: a reclaim entry's level is the sweep low (stop, 4H-close cancel, broken check).
+            const _neonReclaimLow =
+              _neonSupportBounceEvent !== null
+                ? Number(
+                    (_neonRuleEntryEvidence.get(`${symbol}:${_neonSupportBounceEvent.triggerCandleTime}`) as
+                      | { entryKind?: unknown; sweepLow?: unknown }
+                      | undefined)?.entryKind === "reclaim"
+                      ? (_neonRuleEntryEvidence.get(`${symbol}:${_neonSupportBounceEvent.triggerCandleTime}`) as { sweepLow?: unknown }).sweepLow
+                      : NaN,
+                  )
+                : NaN;
             const _neonLevelBottom =
-              _neonSupportBounceEvent?.lowBounce === true
-                ? _neonSupportBounceEvent.frozenLevel
-                : (_neonZones?.zone?.bottom ?? null);
+              Number.isFinite(_neonReclaimLow) && _neonReclaimLow > 0
+                ? _neonReclaimLow
+                : _neonSupportBounceEvent?.lowBounce === true
+                  ? _neonSupportBounceEvent.frozenLevel
+                  : (_neonZones?.zone?.bottom ?? null);
             const _neonZoneMetrics = {
               zoneBottom: _neonLevelBottom,
               zoneTop:

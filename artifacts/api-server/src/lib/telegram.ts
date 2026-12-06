@@ -1361,6 +1361,9 @@ async function resolveLucyVsa(s: AlphaResult): Promise<NonNullable<AlphaResult["
   if (s.sentimentKey === "neon_support_bounce") {
     const touch = dm.neonLevel?.ruleEntry?.touchColours;
     if (typeof touch === "string" && touch.length > 0) return { tf: "4h", colour: touch.slice(-1) };
+    // Owner 2026-12-06: ABNeon v4 and the reclaim entry keep the 4H entry candle's colour.
+    const entryColour = dm.neonLevel?.ruleEntry?.colour;
+    if (typeof entryColour === "string" && entryColour.length === 1) return { tf: "4h", colour: entryColour };
   }
   try {
     const { computeCandleFlow } = await import("./candle-flow-metrics.js");
