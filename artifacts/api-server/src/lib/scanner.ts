@@ -70,7 +70,7 @@ import {
   type CoinglassOIResult,
 } from "./coinglass_oi.js";
 import { evaluateAbneonOi15mGate } from "./abneon-oi15m-gate.js";
-import { white4hPriceCandidate, white4hColour, ABNEON_WHITE4H_VERSION } from "./abneon-white-4h.js";
+import { white4hPriceCandidate, white4hPriceVerdict, white4hColour, ABNEON_WHITE4H_VERSION } from "./abneon-white-4h.js";
 import { reclaimPriceCandidates, reclaimIsFirstWhite, reclaimStop, ABNEON_RECLAIM4H_VERSION } from "./abneon-reclaim-4h.js";
 import { evaluateAbneonMoneyGate, loadAbneonMoneyReadings, loadAbneonVsaAllTimeframes, type AbneonMoneyGate } from "./abneon-money-gate.js";
 import { isBingxExclusive, isBinanceSpotListed } from "./coinglass_listings.js";
@@ -773,6 +773,7 @@ function neonLevelQueueCandidateId(decisionMetrics: unknown): number | null {
 }
 
 async function recordNeonLevelReject(symbol: string, reason: string): Promise<void> {
+  setStealthV2Verdict(symbol, reason, /error|expired|retry/.test(reason) ? "deferred" : "rejected");
   try {
     await persistStealthNeonLevelReject({ symbol, reason });
   } catch (error) {
@@ -788,6 +789,7 @@ async function blockNeonLevelQueueCandidate(
   symbol: string,
   reason: string,
 ): Promise<void> {
+  setStealthV2Verdict(symbol, reason, "blocked");
   try {
     const updated = await finishStealthNeonLevelCandidate({
       id: candidateId,
@@ -967,6 +969,7 @@ async function runStealthNeonRecheck(now = Date.now()): Promise<void> {
       continue;
     }
 
+    if (bright) setStealthV2Verdict(claimed.symbol, "stealth_v2_passed_waiting_fire", "deferred", { hourPair: pairColours });
     const nextCheck = bright
       ? null
       : nextNeonLevelVolumeCheckAt(updatedEvent, nextReadCount, Date.now());
@@ -1123,6 +1126,21 @@ async function runStealthNeonLevel(now = Date.now()): Promise<void> {
             const cross = neonLevelCrossing4h(candles, h4Start, breakZones, prevDayClose);
             if (!cross && prevDayClose != null && neonLevelCrossing4h(candles, h4Start, breakZones)) {
               await recordNeonLevelReject(symbol, "stealth_neon_level_zone_was_support");
+            } else if (!cross) {
+              // Owner 2026-12-06 (PDB): the exact reason when there is no breakout to check.
+              const singlePivot = neonLevelCrossing4h(candles, h4Start, dayZones, prevDayClose);
+              setStealthV2Verdict(
+                symbol,
+                singlePivot ? "stealth_v2_zone_single_pivot" : "stealth_v2_no_4h_close_above_zone",
+                "rejected",
+                {
+                  candle4hAt: new Date(h4Start).toISOString(),
+                  close: lastBar.close,
+                  nearestZoneAbove: nearest
+                    ? { bottom: nearest.bottom, top: nearest.top, pivots: nearest.count, distancePct: Math.round(distance * 100) / 100 }
+                    : null,
+                },
+              );
             }
             // Owner 2026-11-27: no Stealth on a sluggish breakout — the close must be ≥ 12% above the 24 h low.
             const riseFrom24hLow = cross ? neonLevelRiseFrom24hLowPct(candles, h4Start) : null;
@@ -1247,8 +1265,15 @@ async function runStealthNeonLevel(now = Date.now()): Promise<void> {
                   if (bright) {
                     rememberNeonLevelBreakout(volumeEvent);
                     passes.push(`${symbol}:${cross.tf}:${read.colour}`);
+                    setStealthV2Verdict(symbol, "stealth_v2_passed_waiting_fire", "deferred", { hourPair: volumeEvent.hourPair ?? null });
                   } else {
                     stats.notBright++;
+                    setStealthV2Verdict(
+                      symbol,
+                      `stealth_v2_hour_pair_not_bright:${typeof read.colour === "string" && read.colour.startsWith("pair:") ? read.colour.slice(5) : ""}`,
+                      "deferred",
+                      { colour: read.colour, rereadsLeft: NEON_RECHECK_TRIES },
+                    );
                   }
                 } else if (queued.readyToFire) {
                   passes.push(
@@ -2043,9 +2068,16 @@ export function _pdbReject(
     decisionMetrics?: Record<string, unknown>;
   },
 ) {
+  const context = _pdbCtx.value;
+  if (key === "stealth_breakout" && context) {
+    const v2 = stealthV2For(context.symbol, gate);
+    if (v2) {
+      gate = v2.reason;
+      options = { ...(options ?? {}), decisionKind: v2.kind, decisionMetrics: { ...(options?.decisionMetrics ?? {}), ...v2.evidence } };
+    }
+  }
   const e = (lastPatternDebug[key] ??= _pdbNew());
   e.rejectedAt[gate] = (e.rejectedAt[gate] ?? 0) + 1;
-  const context = _pdbCtx.value;
   if (context) {
     const patternMetrics = context.patternDecisionMetrics?.[key];
     const legacyPatternMetrics =
@@ -2226,6 +2258,57 @@ async function consumeStealthArmLogged(
   await markStealthArmConsumed(armId, reason);
 }
 
+// Owner 2026-12-06 (PDB): the exact Stealth decision per symbol, from the last 4H-close scan (Stealth v2 = the
+// ABNeon-level breakout). The old range / structure method still runs for the record; its reasons are replaced
+// by this verdict in the PDB so the owner sees why the live rule did not fire.
+const stealthV2Verdict = new Map<
+  string,
+  { reason: string; kind: "rejected" | "blocked" | "deferred"; at: number; evidence?: Record<string, unknown> }
+>();
+function setStealthV2Verdict(
+  symbol: string,
+  reason: string,
+  kind: "rejected" | "blocked" | "deferred",
+  evidence?: Record<string, unknown>,
+): void {
+  if (stealthV2Verdict.size > 5000) stealthV2Verdict.clear();
+  stealthV2Verdict.set(symbol, { reason, kind, at: Date.now(), evidence });
+}
+const STEALTH_LEGACY_REASON_PREFIXES = [
+  "range_",
+  "armed_",
+  "structure_4h_",
+  "breakout_4h_",
+  "breakout_candle_",
+  "breakout_active_",
+  "breakout_entry_window",
+  "breakout_rejected",
+  "refinement_30m_",
+  "stealth_r1h_",
+  "stealth_r4h_",
+  "inside_wider_active_range",
+  "stealth_spot_volume_unavailable",
+  "stealth_unclassified_decision_state",
+];
+function stealthV2For(
+  symbol: string,
+  reason: string,
+): { reason: string; kind: "rejected" | "blocked" | "deferred"; evidence: Record<string, unknown> } | null {
+  if (!STEALTH_LEGACY_REASON_PREFIXES.some((prefix) => reason.startsWith(prefix))) return null;
+  const v = stealthV2Verdict.get(symbol);
+  const fresh = v !== undefined && Date.now() - v.at < 8 * 3_600_000;
+  return fresh
+    ? { reason: v.reason, kind: v.kind, evidence: { stealthV2: v.evidence ?? null, legacyRangeReason: reason } }
+    : { reason: "stealth_v2_not_scanned", kind: "deferred", evidence: { legacyRangeReason: reason } };
+}
+// Generic "no setup" rows are skipped when the same pattern already has its exact reason in this cycle.
+const GENERIC_REJECT_REASONS = new Set([
+  "no_live_pattern_matched",
+  "pattern_evaluation_not_scheduled_in_supplemental_scan",
+  "pattern_decision_not_recorded",
+]);
+const _symRejSpecific = new Set<string>();
+
 function _symRej(
   symbol: string,
   pattern: string,
@@ -2247,7 +2330,24 @@ function _symRej(
   }
   if (_symRejDedupCycleMs !== cycleMs) {
     _symRejDedup.clear();
+    _symRejSpecific.clear();
     _symRejDedupCycleMs = cycleMs;
+  }
+  if (pattern === "stealth_breakout") {
+    const v2 = stealthV2For(symbol, reason);
+    if (v2) {
+      reason = v2.reason;
+      decisionKind = v2.kind;
+      decisionMetrics = { ...(decisionMetrics ?? {}), ...v2.evidence };
+    }
+  }
+  {
+    const specificKey = `${pattern}\u0000${symbol}`;
+    if (GENERIC_REJECT_REASONS.has(reason)) {
+      if (_symRejSpecific.has(specificKey)) return;
+    } else {
+      _symRejSpecific.add(specificKey);
+    }
   }
   const dedupKey = `${pattern}\u0000${symbol}\u0000${reason}\u0000${decisionKind}`;
   if (_symRejDedup.has(dedupKey)) return;
@@ -7559,8 +7659,12 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
       if (support.status === "qualified") {
         support = { ...support, status: "armed", reason: "r8_entry_replaced_by_white_4h", triggerCandleTime: null };
       }
+      // Owner 2026-12-06 (PDB): the exact v4 / reclaim reason replaces the old R8 reason in the decision log.
+      let _abneonV4Verdict: { reason: string; kind: "rejected" | "deferred"; evidence: Record<string, unknown> } | null = null;
       {
-        const _w4 = white4hPriceCandidate(closed4h, computeSupportZones(zoneDays), Date.now());
+        const _w4Zones = computeSupportZones(zoneDays);
+        const _w4 = white4hPriceCandidate(closed4h, _w4Zones, Date.now());
+        if (!_w4) _abneonV4Verdict = white4hPriceVerdict(closed4h, _w4Zones, Date.now());
         if (_w4) {
           const [w4Fut, w4Spot] = await Promise.all([
             getAggFuturesVolumeByInterval(symbol, "4h", LUCY_LONG_BARS + 6).catch(() => null),
@@ -7592,6 +7696,11 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
               evidence: { white4h: w4Evidence },
             };
           } else {
+            _abneonV4Verdict = {
+              reason: w4Colour == null ? "abneon_white4h_volume_unavailable" : "abneon_white4h_not_white",
+              kind: "rejected",
+              evidence: w4Evidence,
+            };
             _symRej(symbol, "neon_support_bounce", w4Colour == null ? "abneon_white4h_volume_unavailable" : "abneon_white4h_not_white", null, null, null, null, "rejected", w4Evidence);
           }
         }
@@ -7651,16 +7760,14 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
               };
               break;
             }
-            _symRej(
-              symbol,
-              "neon_support_bounce",
+            const rcReason =
               chk.colour == null
                 ? "abneon_reclaim_volume_unavailable"
                 : chk.earlierBright != null
                   ? "abneon_reclaim_not_first_bright"
-                  : "abneon_reclaim_not_white",
-              null, null, null, null, "rejected", rcEvidence,
-            );
+                  : "abneon_reclaim_not_white";
+            _abneonV4Verdict = { reason: rcReason, kind: "rejected", evidence: rcEvidence };
+            _symRej(symbol, "neon_support_bounce", rcReason, null, null, null, null, "rejected", rcEvidence);
           }
         }
       }
@@ -7676,9 +7783,12 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
           !persistedSupport.liveEligible)
           ? "qualified_event_not_live_eligible"
           : support.reason;
+      const _v4Diag = support.status !== "qualified" ? _abneonV4Verdict : null;
       neonSupportDecisionDiagnostics.set(symbol, {
-        status: support.status,
-        reason: effectiveReason,
+        status: _v4Diag ? (_v4Diag.kind === "deferred" ? "armed" : "rejected") : support.status,
+        reason: _v4Diag ? _v4Diag.reason : effectiveReason,
+        v4Evidence: _v4Diag ? _v4Diag.evidence : null,
+        r8Reason: _v4Diag ? effectiveReason : null,
         detectorReason: support.reason,
         frozenLevel: support.frozenLevel,
         armCandleTime: support.armCandleTime,

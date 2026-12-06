@@ -8,6 +8,7 @@ import {
   Filter,
 } from "lucide-react";
 import { rejectReason } from "@/lib/reject-reasons";
+import { rejectDetails, DECISION_KIND_RU } from "@/lib/reject-details";
 import { getPatternTgLabel } from "@/lib/pattern-labels";
 
 interface RejectionEntry {
@@ -66,6 +67,67 @@ interface RejectedToken {
   peakPct: number | null;
   troughPct: number | null;
   candles: number;
+  decisionKind?: string | null;
+  details?: Record<string, unknown> | null;
+}
+
+function RejectedTokenRow({ t, pattern }: { t: RejectedToken; pattern?: string }) {
+  const [open, setOpen] = useState(false);
+  const items = rejectDetails(t.details);
+  const kind = t.decisionKind ? (DECISION_KIND_RU[t.decisionKind] ?? t.decisionKind) : null;
+  return (
+    <div className="border-b border-zinc-900/60">
+      <div
+        className={`flex items-center gap-2 text-[11px] font-mono ${items.length ? "cursor-pointer hover:bg-zinc-900/60" : ""}`}
+        onClick={() => items.length && setOpen((o) => !o)}
+      >
+        <span className="w-3 text-zinc-600 shrink-0">{items.length ? (open ? "▾" : "▸") : ""}</span>
+        <span className="w-24 truncate text-foreground/80" title={t.symbol}>
+          {t.symbol.replace(/-?USDT$/, "")}
+        </span>
+        {!pattern && (
+          <span className="w-28 truncate text-zinc-500" title={t.pattern}>
+            {getPatternTgLabel(t.pattern) ?? t.pattern}
+          </span>
+        )}
+        <span
+          className={`flex-1 min-w-0 truncate ${t.decisionKind === "deferred" ? "text-amber-400/80" : "text-red-400/80"}`}
+          title={rejectReason(t.reason).title}
+        >
+          {kind && <span className="text-zinc-500">[{kind}] </span>}
+          {rejectReason(t.reason).text}
+        </span>
+        <span className="w-14 text-right shrink-0">
+          {pctCell(t.nowPct, "Цена сейчас к цене в момент отказа")}
+        </span>
+        <span className="w-14 text-right shrink-0">
+          {pctCell(t.peakPct, `Максимум после отказа (${t.candles} свечей 15м)`)}
+        </span>
+        <span className="w-14 text-right shrink-0">
+          {pctCell(t.troughPct, `Минимум после отказа (${t.candles} свечей 15м)`)}
+        </span>
+        <span className="text-zinc-600 shrink-0">
+          {new Date(t.cycle_at).toLocaleTimeString("ru-RU", {
+            hour: "2-digit",
+            minute: "2-digit",
+          })}
+        </span>
+      </div>
+      {open && (
+        <div className="pl-5 pr-1 pb-1.5 pt-0.5 text-[10.5px] font-mono">
+          <div className="text-zinc-500 mb-0.5 break-all">код: {t.reason}</div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-0.5">
+            {items.map((d, i) => (
+              <div key={i} className="flex gap-1.5 min-w-0">
+                <span className="text-zinc-500 shrink-0">{d.label}:</span>
+                <span className="text-zinc-200 break-all">{d.value}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
 }
 
 function pctCell(v: number | null, title: string) {
@@ -123,9 +185,10 @@ function RejectedTokensList({
       </p>
     );
   return (
-    <div className="space-y-0.5 max-h-72 overflow-y-auto">
+    <div className="space-y-0.5 max-h-[32rem] overflow-y-auto">
       <div className="flex items-center gap-2 text-[10px] text-zinc-600 font-mono">
-        <span className="w-28">токен</span>
+        <span className="w-3" />
+        <span className="w-24">токен</span>
         {!pattern && <span className="w-28">паттерн</span>}
         <span className="flex-1">причина</span>
         <span className="w-14 text-right">сейчас</span>
@@ -134,46 +197,7 @@ function RejectedTokensList({
         <span className="w-10 text-right">время</span>
       </div>
       {rows.map((t) => (
-        <div
-          key={`${t.symbol}|${t.pattern}`}
-          className="flex items-center gap-2 text-[11px] font-mono"
-        >
-          <span className="w-28 truncate text-foreground/80" title={t.symbol}>
-            {t.symbol.replace(/-?USDT$/, "")}
-          </span>
-          {!pattern && (
-            <span className="w-28 truncate text-zinc-500" title={t.pattern}>
-              {getPatternTgLabel(t.pattern) ?? t.pattern}
-            </span>
-          )}
-          <span
-            className="flex-1 min-w-0 truncate text-red-400/80"
-            title={rejectReason(t.reason).title}
-          >
-            {rejectReason(t.reason).text}
-          </span>
-          <span className="w-14 text-right shrink-0">
-            {pctCell(t.nowPct, "Цена сейчас к цене в момент отказа")}
-          </span>
-          <span className="w-14 text-right shrink-0">
-            {pctCell(
-              t.peakPct,
-              `Максимум после отказа (${t.candles} свечей 15м)`,
-            )}
-          </span>
-          <span className="w-14 text-right shrink-0">
-            {pctCell(
-              t.troughPct,
-              `Минимум после отказа (${t.candles} свечей 15м)`,
-            )}
-          </span>
-          <span className="text-zinc-600 shrink-0">
-            {new Date(t.cycle_at).toLocaleTimeString("ru-RU", {
-              hour: "2-digit",
-              minute: "2-digit",
-            })}
-          </span>
-        </div>
+        <RejectedTokenRow key={`${t.symbol}|${t.pattern}`} t={t} pattern={pattern} />
       ))}
     </div>
   );
@@ -240,12 +264,12 @@ function PatternCard({ row }: { row: PatternRow }) {
               нет данных об отклонениях
             </p>
           ) : (
-            <div className="space-y-1.5 mt-1">
+            <div className="space-y-1.5 mt-1 max-h-80 overflow-y-auto pr-1">
               {row.topRejections.map((r) => (
                 <div key={r.gate} className="flex items-center gap-2 text-xs">
                   <XCircle className="w-3 h-3 text-red-500/60 shrink-0" />
                   <span
-                    className="font-mono text-muted-foreground w-52 truncate"
+                    className="font-mono text-muted-foreground w-72 max-w-[60%] truncate"
                     title={rejectReason(r.gate).title}
                   >
                     {rejectReason(r.gate).text}

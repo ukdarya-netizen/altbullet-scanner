@@ -104,6 +104,81 @@ export const REJECT_LABELS: Record<string, string> = {
   order_block_invalidated_below_zone: "OB пробит ниже зоны",
   insufficient_closed_candles: "Мало закрытых свечей",
   signal_persistence_claimed: "Сигнал захвачен для записи",
+  // Owner 2026-12-06: PDB — every reason the bot writes now has a Russian label.
+  // Общие
+  no_live_pattern_matched: "Сетапа нет: паттерн на этой монете в этом цикле не сложился",
+  pattern_evaluation_not_scheduled_in_supplemental_scan: "Монета в дополнительном скане: паттерн в этом проходе не проверялся",
+  pattern_decision_not_recorded: "Решение по паттерну не записано в этом цикле",
+  pattern_decommissioned: "Паттерн отключён",
+  confirmed_fire_duplicate_or_post_pump: "Повтор сигнала или вход уже после пампа",
+  ticker_unavailable: "Нет тикера BingX",
+  // Общие фильтры (до паттернов)
+  spot_vol_unavailable: "Нет спотового объёма CoinGlass",
+  mcap_unavailable: "Нет капитализации",
+  oi_not_growing_two_cycles: "OI 30м не растёт два цикла подряд",
+  oi_history_unavailable: "Нет истории OI CoinGlass",
+  contra_oi24h: "OI за 24ч против движения",
+  oi24h_below_minus10_daily_dump: "OI за 24ч упал больше чем на 10% — дневной слив",
+  oi4h_below_minus5: "OI за 4ч упал больше чем на 5% — последние 4ч продажи",
+  exhaustedPump: "Памп уже выдохся",
+  volume_below_1x_and_price_below_2_5pct: "Мало объёма (меньше 1x) или движения цены (меньше 2,5%)",
+  spot_fail_low_spot_volume_share: "Мала доля спота в объёме",
+  volume_baseline_missing: "Нет базы объёма для сравнения",
+  // Impulse Buy
+  price24h_below_15: "IB: рост за 24ч меньше 15%",
+  long_liq24h_below_47k: "IB: ликвидации лонгов за 24ч меньше $47k",
+  volume_lt_1_5x: "IB: объём свечи меньше 1,5x",
+  funding_below_minus_0_1pct: "IB: фандинг ниже −0,1%",
+  price3h_ge_20pct: "IB: за 3ч уже +20% и больше — поздний вход",
+  oi1h_above_20pct: "IB: OI за 1ч вырос больше чем на 20%",
+  wyckoff_breakout_without_base: "IB: фаза Вайкоффа — пробой без базы",
+  ib_vsa30m_low_volume: "IB: объём 30м-свечи ниже 0,95 среднего за 120 баров",
+  ib_vsa30m_climax: "IB: климакс на 30м-свече (белый объём на вершине)",
+  impulse_spot_mcap_6_to_15pct: "IB: спотовый объём 6–15% капитализации",
+  impulse_spot_taker_netbuy_le_10pct: "IB: чистые покупки тейкеров спота ≤10%",
+  spot_taker_sell_dominance: "Спотовые тейкеры продают",
+  // Liquidation Cascade
+  long_liq_1h_below_min: "LC: ликвидации лонгов за 1ч ниже минимума",
+  liq_data_unavailable: "LC: нет данных ликвидаций",
+  long_liq_24h_missing_or_zero: "LC: нет ликвидаций лонгов за 24ч",
+  liq_spike: "LC: всплеск ликвидаций — монета в наблюдении",
+  liq_order_stream: "LC: поток ликвидаций — монета в наблюдении",
+  detection_candle_too_small: "LC: свеча детекции слишком маленькая",
+  detection_candle_no_rebound: "LC: на свече детекции нет отскока",
+  detection_candle_unavailable: "LC: нет свечи детекции",
+  detection_candle_entry_window_passed: "LC: окно входа после свечи детекции прошло",
+  price_not_dumping: "LC: цена не падает",
+  price24h_crash: "LC: обвал за 24ч слишком глубокий",
+  lc_no_active_watch_no_cascade_detected: "LC: каскада ликвидаций нет",
+  lc_watch_active_no_fire_decision_yet: "LC: каскад в наблюдении, решения ещё нет",
+  lc_watcher_not_initialized: "LC: наблюдатель каскадов ещё не запущен",
+  // ABNeon
+  neon_evaluation_not_recorded: "ABNeon: монета в этом цикле не проверялась",
+  support_touch_not_reclaimed: "ABNeon (старое правило R8, не решает): касание зоны без возврата",
+  price_above_support_touch_range: "ABNeon (старое правило R8, не решает): цена выше зоны касания",
+  r8_entry_replaced_by_white_4h: "ABNeon: старый вход R8 отключён, решает белая 4ч-свеча",
+  rule_entry_r8: "ABNeon: сработал старый вход R8 (не используется)",
+  abneon_zone_was_resistance: "ABNeon: зона была сопротивлением, а не поддержкой",
+  abneon_v4_wait_4h_close: "ABNeon: ждёт закрытия следующей 4ч-свечи (проверка раз в 4 часа)",
+  abneon_v4_red_4h: "ABNeon: последняя 4ч-свеча красная",
+  abneon_v4_body_gt_3pct: "ABNeon: тело 4ч-свечи больше 3%",
+  abneon_v4_not_at_zone: "ABNeon: 4ч-свеча не у дневной зоны поддержки",
+  abneon_v4_no_zones: "ABNeon: нет дневных зон",
+  flow_observed_taker_net_sell: "ABNeon: тейкеры фьючерсов продают (только запись)",
+  flow_observed_spot_cvd_negative: "ABNeon: CVD спота отрицательный (только запись)",
+  flow_observed_spot_cvd_unknown: "ABNeon: нет CVD спота (только запись)",
+  neon_claim_lost_or_stealth_precedence: "ABNeon: по монете уже сработал Stealth",
+  // Stealth (v2)
+  stealth_v2_no_4h_close_above_zone: "Stealth: 4ч-свеча не закрылась над дневной зоной",
+  stealth_v2_zone_single_pivot: "Stealth: пробита зона с одним пивотом (нужно ≥2)",
+  stealth_v2_waiting_hour_pair: "Stealth: пробой есть, ждёт проверки пары часовых свечей",
+  stealth_v2_passed_waiting_fire: "Stealth: все условия выполнены, сигнал выдаётся",
+  stealth_v2_not_scanned: "Stealth: монета ещё не проверялась на закрытии 4ч-свечи",
+  stealth_neon_level_event_expired_before_fire: "Stealth: пробой устарел до выдачи сигнала",
+  stealth_neon_level_active_stealth_duplicate: "Stealth: по монете уже открыт Stealth",
+  stealth_neon_level_initial_volume_read_error: "Stealth: не удалось прочитать объём часовых свечей",
+  stealth_neon_level_symbol_scan_error: "Stealth: ошибка проверки свечи",
+  stealth_neon_level_scan_retry_expired_after_24h: "Stealth: свечу не удалось проверить за 24 часа",
   // Общие гейты других паттернов
   oi1h_low: "OI 1ч слишком мал",
   oi30m_low: "OI 30м слишком мал",
@@ -146,6 +221,36 @@ const PREFIXES: Array<[string, string]> = [
 ];
 
 /** Возвращает русский текст и исходный код (для title). */
+const COLOUR_RU: Record<string, string> = { W: "белая", M: "фиолетовая", O: "оранжевая", A: "тусклая", Y: "тусклая", N: "серая", G: "серая" };
+function coloursRu(code: string): string {
+  return code.split("").map((c) => COLOUR_RU[c] ?? c).join(", ");
+}
+
+/** Codes with numbers or a sub-reason inside (owner 2026-12-06: PDB shows the exact reason). */
+function dynamicReason(raw: string): string | null {
+  let m: RegExpMatchArray | null;
+  if (raw.includes("+") && !raw.includes(":")) {
+    return raw.split("+").map((p) => rejectReason(p).text).join(" + ");
+  }
+  if ((m = raw.match(/^spread_(-?[\d.]+)pct_ge_([\d.]+)$/))) return `Спред ${m[1]}% ≥ ${m[2]}% — неликвидный стакан`;
+  if ((m = raw.match(/^price_growth_(-?[\d.]+)pct_lt_0_5_after_3_cycles$/))) return `Цена за 3 цикла изменилась на ${m[1]}% (нужно ≥ +0,5%)`;
+  if ((m = raw.match(/^volume_below_pattern_threshold_([\d.]+)x$/))) return `Объём ниже порога паттерна ${m[1]}x`;
+  if ((m = raw.match(/^low_turnover_to_oi_([\d.]+)_lt_0\.15$/))) return `Оборот к OI ${m[1]} (нужно ≥ 0,15)`;
+  if ((m = raw.match(/^stale_price_move_([\d.]+)pct_ge_([\d.]+)pct$/))) return `Движение цены устарело: ${m[1]}% ≥ ${m[2]}%`;
+  if ((m = raw.match(/^blocked_by_global_gate:(.+)$/))) return `Общий фильтр: ${rejectReason(m[1]).text}`;
+  if ((m = raw.match(/^baseline_pass_no_fire:(.+)$/))) return `Прошёл паттерн, но остановлен: ${rejectReason(m[1]).text}`;
+  if ((m = raw.match(/^lc_last_rejection:(.+)$/))) return rejectReason(m[1]).text;
+  if ((m = raw.match(/^(.+)_observed$/)) && REJECT_LABELS[m[1]]) return `${REJECT_LABELS[m[1]]} (только запись, не блокирует)`;
+  if ((m = raw.match(/^wyckoff_phase_unknown_(.+)$/))) return `IB: фаза Вайкоффа не определена (${m[1]})`;
+  if ((m = raw.match(/^ib_vsa30m_unknown_(.+)$/))) return `IB: объём 30м-свечи не определён (${m[1]})`;
+  if ((m = raw.match(/^stealth_neon_level_volume_not_bright_after_\d+_rereads:colour=pair:([A-Z]+)$/)))
+    return `Stealth: нет пары ярких зелёных часовых свечей (вторая фиолетовая или белая); часы: ${coloursRu(m[1])}`;
+  if ((m = raw.match(/^stealth_v2_hour_pair_not_bright:([A-Z]*)$/)))
+    return `Stealth: нет пары ярких зелёных часовых свечей (вторая фиолетовая или белая)${m[1] ? `; часы: ${coloursRu(m[1])}` : ""}`;
+  if ((m = raw.match(/^(stealth_neon_level_[a-z_]+?)(?:_error)?:(.+)$/)) && REJECT_LABELS[m[1]]) return `${REJECT_LABELS[m[1]]}: ${m[2]}`;
+  return null;
+}
+
 export function rejectReason(code: string | null | undefined): {
   text: string;
   title: string;
@@ -153,6 +258,10 @@ export function rejectReason(code: string | null | undefined): {
 } {
   const raw = (code ?? "").trim();
   if (!raw) return { text: "—", title: "", known: true };
+  if (!REJECT_LABELS[raw]) {
+    const dyn = dynamicReason(raw);
+    if (dyn) return { text: dyn, title: raw, known: true };
+  }
   const base = raw.split(":")[0]!;
   const suffix = raw.includes(":") ? raw.slice(raw.indexOf(":") + 1) : "";
   const hit =

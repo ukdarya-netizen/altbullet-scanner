@@ -73,3 +73,47 @@ export function white4hColour(
   }
   return lucyColour(series, series.length - 1);
 }
+
+/**
+ * Owner 2026-12-06 (PDB): why the last closed 4H candle is not an ABNeon v4 entry by price (the volume colour is
+ * checked after this). null when the price part qualifies.
+ */
+export function white4hPriceVerdict(
+  candles4h: readonly Candle[],
+  zones: readonly SupportZone[],
+  nowMs: number,
+): { reason: string; kind: "rejected" | "deferred"; evidence: Record<string, unknown> } | null {
+  const c = candles4h.at(-1);
+  if (!c) return { reason: "abneon_v4_wait_4h_close", kind: "deferred", evidence: { candles: 0 } };
+  const closeAt = c.time + H4;
+  const next = Math.floor(nowMs / H4) * H4 + H4;
+  if (closeAt > nowMs || nowMs - closeAt > ABNEON_WHITE4H_FRESH_MS) {
+    return {
+      reason: "abneon_v4_wait_4h_close",
+      kind: "deferred",
+      evidence: { lastClosed4hAt: new Date(c.time).toISOString(), nextCloseAt: new Date(next).toISOString() },
+    };
+  }
+  const bodyPct = Math.round((c.close / c.open - 1) * 10000) / 100;
+  const base = { candle4hAt: new Date(c.time).toISOString(), open: c.open, high: c.high, low: c.low, close: c.close, bodyPct };
+  if (!(c.close > c.open)) return { reason: "abneon_v4_red_4h", kind: "rejected", evidence: base };
+  if (bodyPct > ABNEON_WHITE4H_MAX_BODY_PCT) return { reason: "abneon_v4_body_gt_3pct", kind: "rejected", evidence: base };
+  if (!zones.length) return { reason: "abneon_v4_no_zones", kind: "rejected", evidence: base };
+  const hits = zones.filter(
+    (z) => c.low <= z.top * ABNEON_WHITE4H_TOUCH_ABOVE_TOP && c.close >= z.bottom && c.close <= z.top * ABNEON_WHITE4H_CLOSE_ABOVE_TOP,
+  );
+  if (hits.length) return null;
+  const below = [...zones].filter((z) => z.bottom <= c.close).sort((a, b) => b.top - a.top)[0] ?? null;
+  const above = [...zones].filter((z) => z.bottom > c.close).sort((a, b) => a.bottom - b.bottom)[0] ?? null;
+  return {
+    reason: "abneon_v4_not_at_zone",
+    kind: "rejected",
+    evidence: {
+      ...base,
+      zoneBelow: below
+        ? { bottom: below.bottom, top: below.top, pivots: below.count, lowAboveTopPct: Math.round((c.low / below.top - 1) * 10000) / 100 }
+        : null,
+      zoneAbove: above ? { bottom: above.bottom, top: above.top, pivots: above.count, distancePct: Math.round((above.bottom / c.close - 1) * 10000) / 100 } : null,
+    },
+  };
+}

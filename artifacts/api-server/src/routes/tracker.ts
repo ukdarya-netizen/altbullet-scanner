@@ -6498,7 +6498,7 @@ router.get(
       // from stored post-decision 15m trajectory when it exists.
       const result = await db.execute(sql`
         SELECT t.symbol, t.pattern, t.reason, t.cycle_at, t.price24h,
-               t.entry_price, t.trajectory_status,
+               t.entry_price, t.trajectory_status, t.decision_kind, t.details,
                c.max_high, c.min_low, c.candles
           FROM (
             SELECT * FROM (
@@ -6506,7 +6506,8 @@ router.get(
                      id, symbol, pattern_key AS pattern,
                      decision_reason AS reason, decision_at AS cycle_at,
                      (entry_metrics->>'price24h')::float AS price24h,
-                     entry_price, trajectory_status
+                     entry_price, trajectory_status, decision_kind,
+                     entry_metrics - 'flowSnapshot' AS details
                 FROM pattern_decision_snapshots
                WHERE decision_at > now() - (${hours} * interval '1 hour')
                  AND decision_kind IN ('rejected', 'blocked', 'deferred')
@@ -6520,10 +6521,14 @@ router.get(
                        )})`
                      : sql``
                  }
-               ORDER BY symbol, pattern_key, decision_at DESC
+               -- Owner 2026-12-06: the exact reason wins over a generic "no setup" row of the same cycle.
+               ORDER BY symbol, pattern_key, decision_at DESC,
+                        (decision_reason IN ('no_live_pattern_matched',
+                                             'pattern_evaluation_not_scheduled_in_supplemental_scan',
+                                             'pattern_decision_not_recorded')) ASC
             ) d
             ORDER BY cycle_at DESC
-            LIMIT 500
+            LIMIT 3000
           ) t
           LEFT JOIN LATERAL (
             SELECT max(high) AS max_high, min(low) AS min_low,
@@ -6558,6 +6563,8 @@ router.get(
           pattern: row.pattern,
           reason: row.reason,
           cycle_at: row.cycle_at,
+          decisionKind: row.decision_kind ?? null,
+          details: row.details ?? null,
           price24h: row.price24h ?? null,
           entryPrice: hasEntry ? entry : null,
           nowPct: hasEntry && now ? pct(now, entry) : null,
@@ -6695,7 +6702,7 @@ router.get(
         );
         const topRejections = Object.entries(e.rejectedAt)
           .sort((a, b) => b[1] - a[1])
-          .slice(0, 7)
+          .slice(0, 40)
           .map(([gate, count]) => ({
             gate,
             count,
