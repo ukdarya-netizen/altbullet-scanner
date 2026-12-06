@@ -131,8 +131,8 @@ const DEDICATED_POLICIES: Record<
   },
   whale_watch: {
     pattern: "whale_watch",
-    // Experimental pattern: no automatic cancellation. The position stays open
-    // until a normal trade exit (stop-loss, profit target, BE or trailing).
+    // No automatic cancellation. The position stays open until a normal trade
+    // exit (stop-loss, profit target, BE or trailing).
     automaticCancellationEnabled: false,
     staleGraceHours: null,
     smartGraceHours: 0,

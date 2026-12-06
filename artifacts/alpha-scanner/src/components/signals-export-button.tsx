@@ -20,8 +20,8 @@ type Coverage = {
 };
 const NAMES: Record<string, string> = {
   impulse_buy: "Impulse Buy",
-  stealth_breakout: "🧪 Stealth Breakout",
-  neon_support_bounce: "🧪 ABNeon",
+  stealth_breakout: "Stealth Breakout",
+  neon_support_bounce: "ABNeon",
   liquidation_cascade: "Liquidation Cascade",
 };
 

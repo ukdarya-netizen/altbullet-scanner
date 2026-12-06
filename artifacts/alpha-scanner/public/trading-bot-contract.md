@@ -21,7 +21,7 @@
 | `price_led_momentum`  | Price-Led Momentum            | YES                                            |
 | `impulse_buy`         | Impulse Buy                   | YES, with the separate core/runner exit policy |
 
-**Reject every other `patternId` (fail closed).** In particular, `stealth_breakout` remains experimental and must **not** be traded, even if Bullet shows it in Telegram or the dashboard. `bullish_accumulation`, `balanced_grind` and `whale_watch` are decommissioned: finish any pre-existing position under its saved policy, but never open a new one. Do not assume a future newly added pattern is automatically approved; require an explicit contract update.
+**Reject every other `patternId` (fail closed).** In particular, `stealth_breakout` is not in this executor's approved allowlist and must **not** be traded, even if Bullet shows it in Telegram or the dashboard. `bullish_accumulation`, `balanced_grind` and `whale_watch` are decommissioned: finish any pre-existing position under its saved policy, but never open a new one. Do not assume a future newly added pattern is automatically approved; require an explicit contract update.
 
 ## Accept/reject an incoming signal
 
@@ -55,6 +55,6 @@ For `payload.exitRules`, honor the supplied `priceMoveBasis`, `breakevenAtPct`, 
 
 ## Safe rollout / proof of understanding
 
-Before the receiver is allowed to place real orders, show a **paper-mode** example for each of the four allowed pattern IDs, including Neon Support, and demonstrate all of these cases: an experimental or retired pattern and unknown pattern are rejected; a duplicate and an expired event do not create second/late entries; initial stop is installed; +10% does not close the full position; +15% activates the correct percentage-point trailing; Impulse Buy keeps its runner after core exit; missing exit functionality is reported rather than described as implemented. Record exchange order IDs, fills, stops, and final exits separately from HTTP receipt status.
+Before the receiver is allowed to place real orders, show a **paper-mode** example for each of the four allowed pattern IDs, including Neon Support, and demonstrate all of these cases: an unapproved or retired pattern and unknown pattern are rejected; a duplicate and an expired event do not create second/late entries; initial stop is installed; +10% does not close the full position; +15% activates the correct percentage-point trailing; Impulse Buy keeps its runner after core exit; missing exit functionality is reported rather than described as implemented. Record exchange order IDs, fills, stops, and final exits separately from HTTP receipt status.
 
 **Source-of-truth note:** this is a human/agent-readable handoff. The live relay's allowlist and each frozen event payload govern what Bullet actually sends. If this page and a payload disagree, **do not trade** until reconciled. Sending this URL alone does not connect the receiver, change its code, activate orders, or prove that it follows these rules.

@@ -1,5 +1,5 @@
 /**
- * Stealth Breakout — experimental detection "fresh 24H-high breakout" (owner
+ * Stealth Breakout — "fresh 24H-high breakout" detection (owner
  * 2026-10-28, live, no shadow). Replaces the quiet-zone / Range arm detection.
  *
  * Fitted on reports/full/stealth_research2 (BingX 1H, 100 days, 954 coins,

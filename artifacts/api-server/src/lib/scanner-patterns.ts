@@ -42,7 +42,7 @@ export function shouldBlockConfirmedFireForMissingSpotVolume(params: {
 //       4h cooldown; блок 12ч после недавнего stop_loss
 //       → прямой сигнал, стоп -5%
 //
-// 10. liquidation_cascade — РЕДИЗАЙН 2026-07-15 (ЭКСПЕРИМЕНТ)
+// 10. liquidation_cascade — РЕДИЗАЙН 2026-07-15
 //       Layer 10 pool ≥30 мин + liqExhausted=true (fail-closed) + price1h≥-1% + oi30m≥0
 //       SpotTaker не sell (fail-open) + CVD1h не медвежий (fail-open) + толпа <75% long
 //       → OI Watch 6ч (+2%), стоп -8%
