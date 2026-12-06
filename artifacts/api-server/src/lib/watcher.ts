@@ -1046,7 +1046,6 @@ import {
   msgBreakevenAsStopLoss,
   fmtHealthLine,
   fmtSplitFillMarketContext,
-  withExperimentalPatternNotice,
   type SplitFillMarketContext,
   type SpotHealth,
 } from "./watcher-formatters.js";
@@ -5045,14 +5044,12 @@ export async function runStartupReset(): Promise<void> {
             : price < 100
               ? price.toFixed(4)
               : price.toFixed(2);
-        const fillMessage = withExperimentalPatternNotice(
-          tracked,
+        const fillMessage =
           `📥 <b>${tracked.symbol} — лимитка −5% сработала пока бот перезапускался</b>\n` +
-            `💰 Вход: $${_fmtP(_origEntry)} → средняя $${_fmtP(_avgEntry)} (−2.5%)\n` +
-            `🛑 Стоп смещён: $${_fmtP(_newStopPrice)} (−${effStopPct(tracked).toFixed(1)}% от средней)\n` +
-            `${formatMarketLinks(tracked.symbol)}\n` +
-            `${tickerTag(tracked.symbol)} ${patternTag(tracked.sentimentKey)}`,
-        );
+          `💰 Вход: $${_fmtP(_origEntry)} → средняя $${_fmtP(_avgEntry)} (−2.5%)\n` +
+          `🛑 Стоп смещён: $${_fmtP(_newStopPrice)} (−${effStopPct(tracked).toFixed(1)}% от средней)\n` +
+          `${formatMarketLinks(tracked.symbol)}\n` +
+          `${tickerTag(tracked.symbol)} ${patternTag(tracked.sentimentKey)}`;
         const filledAt = new Date();
         const delivery = await broadcastPhotoAfterClaim(
           POSITION_UPDATE_IMG,
@@ -5324,16 +5321,14 @@ export async function runStartupReset(): Promise<void> {
       pnl <= -effStopPct(tracked)
     ) {
       const _fill = stopLossFill(tracked, currentPrice, pnl);
-      const msg = withExperimentalPatternNotice(
-        tracked,
+      const msg =
         `🛑 <b>Пропущен стоп-лосс (сервер перезапускался)</b>\n\n` +
-          `<b>${tracked.symbol}</b>\n` +
-          `Вход: <b>$${tracked.entryPrice.toPrecision(4)}</b> → Выход: <b>$${_fill.exitPrice.toPrecision(4)}</b>\n` +
-          `Убыток: <b>${_fill.pnl.toFixed(1)}%</b>\n\n` +
-          `Позиция закрыта по стоп-лоссу.\n` +
-          `${formatMarketLinks(tracked.symbol)}\n\n` +
-          `${tickerTag(tracked.symbol)} ${patternTag(tracked.sentimentKey)} #stop_loss`,
-      );
+        `<b>${tracked.symbol}</b>\n` +
+        `Вход: <b>$${tracked.entryPrice.toPrecision(4)}</b> → Выход: <b>$${_fill.exitPrice.toPrecision(4)}</b>\n` +
+        `Убыток: <b>${_fill.pnl.toFixed(1)}%</b>\n\n` +
+        `Позиция закрыта по стоп-лоссу.\n` +
+        `${formatMarketLinks(tracked.symbol)}\n\n` +
+        `${tickerTag(tracked.symbol)} ${patternTag(tracked.sentimentKey)} #stop_loss`;
       const closedAt = new Date();
       const delivery = await broadcastPhotoAfterClaim(
         STOPLOSS_IMG,
@@ -5531,17 +5526,14 @@ export async function runStartupReset(): Promise<void> {
             finalPnl,
             tracked.sentimentKey,
           ) ?? 0;
-        const msg = withExperimentalPatternNotice(
-          tracked,
-          trailingHit
-            ? `🔴 <b>Пропущен трейлинг-стоп (сервер перезапускался)</b>\n\n` +
-                `<b>${tracked.symbol}</b>\n` +
-                `Вход: <b>$${tracked.entryPrice.toPrecision(4)}</b> → Выход по трейлингу: <b>$${trailingStop.toPrecision(4)}</b>\n` +
-                `Пик: <b>$${peak.toPrecision(4)}</b> | Трейлинг уровень: <b>$${trailingStop.toPrecision(4)}</b>\n` +
-                `P&L: <b>${recordedPnl >= 0 ? "+" : ""}${recordedPnl.toFixed(1)}%</b>\n\n` +
-                `${formatMarketLinks(tracked.symbol)}\n\n${tickerTag(tracked.symbol)} ${patternTag(tracked.sentimentKey)} #trailing_stop`
-            : msgBUStop(tracked, exitPrice, recordedPnl, null),
-        );
+        const msg = trailingHit
+          ? `🔴 <b>Пропущен трейлинг-стоп (сервер перезапускался)</b>\n\n` +
+            `<b>${tracked.symbol}</b>\n` +
+            `Вход: <b>$${tracked.entryPrice.toPrecision(4)}</b> → Выход по трейлингу: <b>$${trailingStop.toPrecision(4)}</b>\n` +
+            `Пик: <b>$${peak.toPrecision(4)}</b> | Трейлинг уровень: <b>$${trailingStop.toPrecision(4)}</b>\n` +
+            `P&L: <b>${recordedPnl >= 0 ? "+" : ""}${recordedPnl.toFixed(1)}%</b>\n\n` +
+            `${formatMarketLinks(tracked.symbol)}\n\n${tickerTag(tracked.symbol)} ${patternTag(tracked.sentimentKey)} #trailing_stop`
+          : msgBUStop(tracked, exitPrice, recordedPnl, null);
         const closedAt = new Date();
         const delivery = await broadcastPhotoAfterClaim(
           trailingHit ? TRAILING_STOP_IMG : BU_STOP_IMG,
@@ -5675,22 +5667,20 @@ export async function runStartupReset(): Promise<void> {
       const btcStartupTrailingActive =
         btcStartupRecovery &&
         computePnl(tracked, startupPeak) >= exitProfile.trailingActivation;
-      const msg = withExperimentalPatternNotice(
-        tracked,
+      const msg =
         (btcStartupRecovery
           ? `₿ <b>BTC достиг уровня +${firstTargetTransition.milestone}% пока бот перезапускался</b>\n\n`
           : `🚀 <b>Цель +${firstTargetTransition.milestone}% достигнута пока бот перезапускался</b>\n\n`) +
-          `<b>${tracked.symbol}</b>\n` +
-          `Вход: <b>$${tracked.entryPrice.toPrecision(4)}</b> → Сейчас: <b>$${currentPrice.toPrecision(4)}</b>\n` +
-          `Профит: <b>${sign}${pnl.toFixed(1)}%</b>\n\n` +
-          (btcStartupRecovery
-            ? btcStartupTrailingActive
-              ? `Сигнал переведён в <b>IN RUN</b>. BTC-трейлинг активен с +2%: стоп отстоит на 1 п.п. от пика. Это не подтверждение биржевого исполнения.\n`
-              : `Сигнал переведён в <b>IN RUN</b>. BTC-стоп в Б/У на цене входа; трейлинг включится только при пике +2%. Это не подтверждение биржевого исполнения.\n`
-            : `Сигнал переведён в <b>IN RUN</b>. Стоп перенесён в безубыток.\n`) +
-          `${formatMarketLinks(tracked.symbol)}\n\n` +
-          `${tickerTag(tracked.symbol)} ${patternTag(tracked.sentimentKey)} #in_run`,
-      );
+        `<b>${tracked.symbol}</b>\n` +
+        `Вход: <b>$${tracked.entryPrice.toPrecision(4)}</b> → Сейчас: <b>$${currentPrice.toPrecision(4)}</b>\n` +
+        `Профит: <b>${sign}${pnl.toFixed(1)}%</b>\n\n` +
+        (btcStartupRecovery
+          ? btcStartupTrailingActive
+            ? `Сигнал переведён в <b>IN RUN</b>. BTC-трейлинг активен с +2%: стоп отстоит на 1 п.п. от пика. Это не подтверждение биржевого исполнения.\n`
+            : `Сигнал переведён в <b>IN RUN</b>. BTC-стоп в Б/У на цене входа; трейлинг включится только при пике +2%. Это не подтверждение биржевого исполнения.\n`
+          : `Сигнал переведён в <b>IN RUN</b>. Стоп перенесён в безубыток.\n`) +
+        `${formatMarketLinks(tracked.symbol)}\n\n` +
+        `${tickerTag(tracked.symbol)} ${patternTag(tracked.sentimentKey)} #in_run`;
       const transitionedAt = new Date();
       const delivery = await broadcastPhotoAfterClaim(
         milestoneImageFor(tracked, firstTargetTransition.imageMilestone) ??
@@ -8565,23 +8555,20 @@ async function runInRunFastCycle(
           )
         ) {
           const closedAt = new Date();
-          const msg = withExperimentalPatternNotice(
-            tracked,
-            [
-              `❌ <b>Позиция отменена — цена недоступна</b>`,
-              ``,
-              `<b>${tracked.symbol}</b>`,
-              `Цена не найдена на BingX более ${Math.round(ageMs / 60_000)}м.`,
-              `Цена недоступна на BingX — торги приостановлены или символ снят с торгов.`,
-              activeForLine(tracked.detectedAt, closedAt),
-              ``,
-              formatMarketLinks(tracked.symbol),
-              ``,
-              `${tickerTag(tracked.symbol)} ${patternTag(tracked.sentimentKey)} #cancelled`,
-            ]
-              .filter(Boolean)
-              .join("\n"),
-          );
+          const msg = [
+            `❌ <b>Позиция отменена — цена недоступна</b>`,
+            ``,
+            `<b>${tracked.symbol}</b>`,
+            `Цена не найдена на BingX более ${Math.round(ageMs / 60_000)}м.`,
+            `Цена недоступна на BingX — торги приостановлены или символ снят с торгов.`,
+            activeForLine(tracked.detectedAt, closedAt),
+            ``,
+            formatMarketLinks(tracked.symbol),
+            ``,
+            `${tickerTag(tracked.symbol)} ${patternTag(tracked.sentimentKey)} #cancelled`,
+          ]
+            .filter(Boolean)
+            .join("\n");
 
           const delivery = await broadcastPhotoAfterClaim(
             CANCEL_IMG,
@@ -8675,15 +8662,13 @@ async function runInRunFastCycle(
           const fillMarketLines = fmtSplitFillMarketContext(fillMarketContext);
           const fillMarketBlock =
             fillMarketLines.length > 0 ? `${fillMarketLines.join("\n")}\n` : "";
-          const fillMessage = withExperimentalPatternNotice(
-            tracked,
+          const fillMessage =
             `📥 <b>${tracked.symbol} — лимитка −5% сработала</b>\n` +
-              `💰 Вход: $${_fmtP(_origEntry)} → средняя $${_fmtP(_avgEntry)} (−2.5%)\n` +
-              `🛑 Стоп смещён: $${_fmtP(_newStopPrice)} (−${effStopPct(tracked).toFixed(1)}% от средней)\n` +
-              fillMarketBlock +
-              `${formatMarketLinks(tracked.symbol)}\n` +
-              `${tickerTag(tracked.symbol)} ${patternTag(tracked.sentimentKey)}`,
-          );
+            `💰 Вход: $${_fmtP(_origEntry)} → средняя $${_fmtP(_avgEntry)} (−2.5%)\n` +
+            `🛑 Стоп смещён: $${_fmtP(_newStopPrice)} (−${effStopPct(tracked).toFixed(1)}% от средней)\n` +
+            fillMarketBlock +
+            `${formatMarketLinks(tracked.symbol)}\n` +
+            `${tickerTag(tracked.symbol)} ${patternTag(tracked.sentimentKey)}`;
           const filledAt = new Date();
           const delivery = await broadcastPhotoAfterClaim(
             POSITION_UPDATE_IMG,
@@ -9361,24 +9346,21 @@ async function runInRunFastCycle(
         if (_nlClose !== null) {
           const _nlIsStopLoss = pnl <= -CANCEL_STOP_LOSS_PCT;
           const closedAt = new Date();
-          const zoneLostMessage = withExperimentalPatternNotice(
-            tracked,
-            [
-              _nlIsStopLoss
-                ? `🔴 <b>${tracked.symbol.replace("-USDT", "")}</b> — ОТМЕНА: 4H ЗАКРЫЛАСЬ ПОД УРОВНЕМ — STOP LOSS`
-                : `⚠️ <b>${tracked.symbol.replace("-USDT", "")}</b> — ОТМЕНА: 4H ЗАКРЫЛАСЬ ПОД УРОВНЕМ`,
-              `Причина: 4H-свеча закрылась на ${_nlClose.toPrecision(4)} — ниже уровня ${_nlBottom.toPrecision(4)}; отскок не удержался`,
-              _nlIsStopLoss
-                ? `⚠️ Засчитан как стоп лосс (цена ниже входа ≥5%)`
-                : `<i>Позиция закрыта по рынку.</i>`,
-              `Вход: <b>${tracked.entryPrice.toPrecision(4)}</b> | Сейчас: <b>${currentPrice.toPrecision(4)}</b> (${pnl >= 0 ? "+" : ""}${pnl.toFixed(1)}%)`,
-              activeForLine(tracked.detectedAt, closedAt),
-              ``,
-              `${tickerTag(tracked.symbol)} ${patternTag(tracked.sentimentKey)} ${_nlIsStopLoss ? "#stop_loss" : "#level_lost"}`,
-            ]
-              .filter(Boolean)
-              .join("\n"),
-          );
+          const zoneLostMessage = [
+            _nlIsStopLoss
+              ? `🔴 <b>${tracked.symbol.replace("-USDT", "")}</b> — ОТМЕНА: 4H ЗАКРЫЛАСЬ ПОД УРОВНЕМ — STOP LOSS`
+              : `⚠️ <b>${tracked.symbol.replace("-USDT", "")}</b> — ОТМЕНА: 4H ЗАКРЫЛАСЬ ПОД УРОВНЕМ`,
+            `Причина: 4H-свеча закрылась на ${_nlClose.toPrecision(4)} — ниже уровня ${_nlBottom.toPrecision(4)}; отскок не удержался`,
+            _nlIsStopLoss
+              ? `⚠️ Засчитан как стоп лосс (цена ниже входа ≥5%)`
+              : `<i>Позиция закрыта по рынку.</i>`,
+            `Вход: <b>${tracked.entryPrice.toPrecision(4)}</b> | Сейчас: <b>${currentPrice.toPrecision(4)}</b> (${pnl >= 0 ? "+" : ""}${pnl.toFixed(1)}%)`,
+            activeForLine(tracked.detectedAt, closedAt),
+            ``,
+            `${tickerTag(tracked.symbol)} ${patternTag(tracked.sentimentKey)} ${_nlIsStopLoss ? "#stop_loss" : "#level_lost"}`,
+          ]
+            .filter(Boolean)
+            .join("\n");
           const _nlReason = _nlIsStopLoss ? "stop_loss" : "neon_level_lost_4h";
           const delivery = await broadcastPhotoAfterClaim(
             _nlIsStopLoss ? STOP_LOSS_IMG : CANCEL_IMG,
@@ -9690,24 +9672,21 @@ async function runInRunFastCycle(
             }
             const _oldIsStopLoss = pnl <= -CANCEL_STOP_LOSS_PCT;
             const closedAt = new Date();
-            const maxAgeMessage = withExperimentalPatternNotice(
-              tracked,
-              [
-                _oldIsStopLoss
-                  ? `🔴⏱ <b>${tracked.symbol.replace("-USDT", "")}</b> — MAX-AGE (${cancellationPolicy.maxAgeHours}ч) — STOP LOSS`
-                  : `⏱ <b>${tracked.symbol.replace("-USDT", "")}</b> — MAX-AGE (${cancellationPolicy.maxAgeHours}ч)`,
-                `Причина: max-age — за ${cancellationPolicy.maxAgeHours}ч цена не поднялась выше +2% от входа`,
-                _oldIsStopLoss
-                  ? `⚠️ Засчитан как стоп лосс (цена ниже входа ≥5%)`
-                  : `<i>Позиция закрыта принудительно. Попробуем снова при новом сигнале.</i>`,
-                `Вход: <b>${tracked.entryPrice!.toPrecision(4)}</b> | Сейчас: <b>${currentPrice.toPrecision(4)}</b> (${pnl >= 0 ? "+" : ""}${pnl.toFixed(1)}%)`,
-                activeForLine(tracked.detectedAt, closedAt),
-                ``,
-                `${tickerTag(tracked.symbol)} ${patternTag(tracked.sentimentKey)} ${_oldIsStopLoss ? "#stop_loss" : "#max_age"}`,
-              ]
-                .filter(Boolean)
-                .join("\n"),
-            );
+            const maxAgeMessage = [
+              _oldIsStopLoss
+                ? `🔴⏱ <b>${tracked.symbol.replace("-USDT", "")}</b> — MAX-AGE (${cancellationPolicy.maxAgeHours}ч) — STOP LOSS`
+                : `⏱ <b>${tracked.symbol.replace("-USDT", "")}</b> — MAX-AGE (${cancellationPolicy.maxAgeHours}ч)`,
+              `Причина: max-age — за ${cancellationPolicy.maxAgeHours}ч цена не поднялась выше +2% от входа`,
+              _oldIsStopLoss
+                ? `⚠️ Засчитан как стоп лосс (цена ниже входа ≥5%)`
+                : `<i>Позиция закрыта принудительно. Попробуем снова при новом сигнале.</i>`,
+              `Вход: <b>${tracked.entryPrice!.toPrecision(4)}</b> | Сейчас: <b>${currentPrice.toPrecision(4)}</b> (${pnl >= 0 ? "+" : ""}${pnl.toFixed(1)}%)`,
+              activeForLine(tracked.detectedAt, closedAt),
+              ``,
+              `${tickerTag(tracked.symbol)} ${patternTag(tracked.sentimentKey)} ${_oldIsStopLoss ? "#stop_loss" : "#max_age"}`,
+            ]
+              .filter(Boolean)
+              .join("\n");
 
             const cancelOutcomeReason = _oldIsStopLoss
               ? "stop_loss"
@@ -10121,28 +10100,25 @@ async function runInRunFastCycle(
                 ? `<i>Накопление не переросло в импульс. Возможен повторный вход при новом сигнале.</i>`
                 : `<i>Капитал освобождён для новых сделок.</i>`;
           const closedAt = new Date();
-          const staleMessage = withExperimentalPatternNotice(
-            tracked,
-            [
-              _staleIsStopLoss
-                ? `🔴⏱ <b>${tracked.symbol.replace("-USDT", "")}</b> — STALE CANCEL — STOP LOSS`
-                : `⏱ <b>${tracked.symbol.replace("-USDT", "")}</b> — STALE CANCEL`,
-              ``,
-              staleCancelReason,
-              _cvdFlippedNeg
-                ? `⚠️ Спот CVD (1h+4h) перевернулся — устойчивая распродажа`
-                : null,
-              _staleHealthLine,
-              ``,
-              `💰 Вход: <b>${tracked.entryPrice.toPrecision(4)}</b> | Сейчас: <b>${currentPrice.toPrecision(4)}</b> (${pnl >= 0 ? "+" : ""}${pnl.toFixed(1)}%)`,
-              activeForLine(tracked.detectedAt, closedAt),
-              ``,
-              staleHint,
-              `${tickerTag(tracked.symbol)} ${patternTag(tracked.sentimentKey)} ${_staleIsStopLoss ? "#stop_loss" : "#stale_cancel"}`,
-            ]
-              .filter(Boolean)
-              .join("\n"),
-          );
+          const staleMessage = [
+            _staleIsStopLoss
+              ? `🔴⏱ <b>${tracked.symbol.replace("-USDT", "")}</b> — STALE CANCEL — STOP LOSS`
+              : `⏱ <b>${tracked.symbol.replace("-USDT", "")}</b> — STALE CANCEL`,
+            ``,
+            staleCancelReason,
+            _cvdFlippedNeg
+              ? `⚠️ Спот CVD (1h+4h) перевернулся — устойчивая распродажа`
+              : null,
+            _staleHealthLine,
+            ``,
+            `💰 Вход: <b>${tracked.entryPrice.toPrecision(4)}</b> | Сейчас: <b>${currentPrice.toPrecision(4)}</b> (${pnl >= 0 ? "+" : ""}${pnl.toFixed(1)}%)`,
+            activeForLine(tracked.detectedAt, closedAt),
+            ``,
+            staleHint,
+            `${tickerTag(tracked.symbol)} ${patternTag(tracked.sentimentKey)} ${_staleIsStopLoss ? "#stop_loss" : "#stale_cancel"}`,
+          ]
+            .filter(Boolean)
+            .join("\n");
 
           const cancelOutcomeReason = _staleIsStopLoss
             ? "stop_loss"
@@ -11082,26 +11058,23 @@ async function runInRunFastCycle(
                     ? `📈 ${_scCvdParts.join(" | ")}`
                     : null;
                 const closedAt = new Date();
-                const smartCancelMessage = withExperimentalPatternNotice(
-                  tracked,
-                  [
-                    _scIsStopLoss
-                      ? `🔴🚫 <b>SMART CANCEL — ${base} — STOP LOSS</b>`
-                      : `🟣🚫 <b>SMART CANCEL — ${base}</b>`,
-                    `Причина: smart — спот CVD (30m + 1h) устойчиво отрицательный, разворот подтверждён`,
-                    _scHealthLine,
-                    `${fmtP(tracked.entryPrice)} → ${fmtP(currentPrice)} (${pnl >= 0 ? "+" : ""}${pnl.toFixed(1)}%)`,
-                    activeForLine(tracked.detectedAt, closedAt),
-                    ``,
-                    _scIsStopLoss
-                      ? `⚠️ Засчитан как стоп лосс (цена ниже входа ≥5%)`
-                      : null,
-                    ``,
-                    `${tickerTag(tracked.symbol)} ${patternTag(tracked.sentimentKey)} ${_scIsStopLoss ? "#stop_loss" : "#smart_cancel"}`,
-                  ]
-                    .filter(Boolean)
-                    .join("\n"),
-                );
+                const smartCancelMessage = [
+                  _scIsStopLoss
+                    ? `🔴🚫 <b>SMART CANCEL — ${base} — STOP LOSS</b>`
+                    : `🟣🚫 <b>SMART CANCEL — ${base}</b>`,
+                  `Причина: smart — спот CVD (30m + 1h) устойчиво отрицательный, разворот подтверждён`,
+                  _scHealthLine,
+                  `${fmtP(tracked.entryPrice)} → ${fmtP(currentPrice)} (${pnl >= 0 ? "+" : ""}${pnl.toFixed(1)}%)`,
+                  activeForLine(tracked.detectedAt, closedAt),
+                  ``,
+                  _scIsStopLoss
+                    ? `⚠️ Засчитан как стоп лосс (цена ниже входа ≥5%)`
+                    : null,
+                  ``,
+                  `${tickerTag(tracked.symbol)} ${patternTag(tracked.sentimentKey)} ${_scIsStopLoss ? "#stop_loss" : "#smart_cancel"}`,
+                ]
+                  .filter(Boolean)
+                  .join("\n");
 
                 const cancelOutcomeReason = _scIsStopLoss
                   ? "stop_loss"
@@ -14898,22 +14871,19 @@ async function repairMisclassifiedBuStopsFromPeak(): Promise<void> {
       protectedProfitPct > 0
         ? `PROFIT STOP +${protectedProfitPct}%`
         : "BE STOP";
-    const correctionMessage = withExperimentalPatternNotice(
-      tracked,
-      [
-        `⚠️ <b>ИСПРАВЛЕНИЕ РЕЗУЛЬТАТА — ${tracked.symbol.replace("-USDT", "")}</b>`,
-        ``,
-        `Сохранённый пик позиции: <b>+${persistedPeakPnl.toFixed(2)}%</b>.`,
-        `Уровень защиты +${milestone}% был достигнут, поэтому обычный STOP LOSS был ошибочным.`,
-        `Предыдущее сообщение STOP LOSS аннулировано.`,
-        ``,
-        `🛡 Итог исправлен на <b>${protectedLabel}</b>: ${fmtP(tracked.entryPrice)} → ${fmtP(protectedExit.exitPrice ?? tracked.entryPrice)} (${fmtPct(protectedExit.pnlPercent)}).`,
-        ``,
-        `${tickerTag(tracked.symbol)} ${patternTag(tracked.sentimentKey)} #be_stop #correction`,
-      ]
-        .filter(Boolean)
-        .join("\n"),
-    );
+    const correctionMessage = [
+      `⚠️ <b>ИСПРАВЛЕНИЕ РЕЗУЛЬТАТА — ${tracked.symbol.replace("-USDT", "")}</b>`,
+      ``,
+      `Сохранённый пик позиции: <b>+${persistedPeakPnl.toFixed(2)}%</b>.`,
+      `Уровень защиты +${milestone}% был достигнут, поэтому обычный STOP LOSS был ошибочным.`,
+      `Предыдущее сообщение STOP LOSS аннулировано.`,
+      ``,
+      `🛡 Итог исправлен на <b>${protectedLabel}</b>: ${fmtP(tracked.entryPrice)} → ${fmtP(protectedExit.exitPrice ?? tracked.entryPrice)} (${fmtPct(protectedExit.pnlPercent)}).`,
+      ``,
+      `${tickerTag(tracked.symbol)} ${patternTag(tracked.sentimentKey)} #be_stop #correction`,
+    ]
+      .filter(Boolean)
+      .join("\n");
 
     const delivery = await broadcastPhotoAfterClaim(
       BU_STOP_IMG,

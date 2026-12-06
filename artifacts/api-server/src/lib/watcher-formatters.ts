@@ -503,24 +503,6 @@ type LifecycleOptions = {
   showRunnerPolicy?: boolean;
 };
 
-export function withExperimentalPatternNotice(
-  signal: Pick<TrackedSignal, "sentimentKey">,
-  message: string,
-): string {
-  const notice =
-    signal.sentimentKey === "neon_support_bounce"
-      ? "🧪 <b>ТЕСТОВЫЙ РЕЖИМ · ABNeon</b>"
-      : signal.sentimentKey === "stealth_breakout"
-        ? "🧪 <b>ТЕСТОВЫЙ РЕЖИМ · Stealth Breakout</b>"
-        : "";
-  if (!notice || message.includes(notice)) return message;
-
-  const firstLineEnd = message.indexOf("\n");
-  return firstLineEnd < 0
-    ? `${message}\n${notice}`
-    : `${message.slice(0, firstLineEnd + 1)}${notice}\n${message.slice(firstLineEnd + 1)}`;
-}
-
 function lifecycleEvidence(
   t: TrackedSignal,
   liqCtx?: LiqContext | null,
@@ -537,25 +519,22 @@ function buildPositionUpdate(
   options: LifecycleOptions,
 ): string {
   const sym = t.symbol.replace("-USDT", "");
-  return withExperimentalPatternNotice(
-    t,
-    [
-      `🟣📊 <b>POSITION UPDATE — ${sym}</b>`,
-      `<b>${options.event}</b>`,
-      options.price,
-      ``,
-      // Exit policy text only for the Core-close message (and the IB signal).
-      options.showRunnerPolicy ? fmtImpulseRunnerPolicyLine(t) : "",
-      ...(options.context ?? []),
-      fmtHealthLine(options.health, options.health !== undefined),
-      ...lifecycleEvidence(t, options.liqCtx),
-      ``,
-      // Owner 2026-10-23: the hashtag carries the pattern; no pattern-name line.
-      options.tags,
-    ]
-      .filter(Boolean)
-      .join("\n"),
-  );
+  return [
+    `🟣📊 <b>POSITION UPDATE — ${sym}</b>`,
+    `<b>${options.event}</b>`,
+    options.price,
+    ``,
+    // Exit policy text only for the Core-close message (and the IB signal).
+    options.showRunnerPolicy ? fmtImpulseRunnerPolicyLine(t) : "",
+    ...(options.context ?? []),
+    fmtHealthLine(options.health, options.health !== undefined),
+    ...lifecycleEvidence(t, options.liqCtx),
+    ``,
+    // Owner 2026-10-23: the hashtag carries the pattern; no pattern-name line.
+    options.tags,
+  ]
+    .filter(Boolean)
+    .join("\n");
 }
 
 function buildPositionClosed(
@@ -563,25 +542,22 @@ function buildPositionClosed(
   options: LifecycleOptions,
 ): string {
   const sym = t.symbol.replace("-USDT", "");
-  return withExperimentalPatternNotice(
-    t,
-    [
-      `🏁 <b>POSITION CLOSED — ${sym}</b>`,
-      `<b>${options.event}</b>`,
-      options.price,
-      ``,
-      ...(options.context ?? []),
-      // Owner 2026-10-23: closure messages carry no OI/CVD, OB or SNF metrics.
-      // Stop-loss keeps its liquidation context line only.
-      ...(/STOP LOSS/i.test(options.event)
-        ? [fmtLiqContextLine(options.liqCtx)]
-        : []),
-      ``,
-      options.tags,
-    ]
-      .filter(Boolean)
-      .join("\n"),
-  );
+  return [
+    `🏁 <b>POSITION CLOSED — ${sym}</b>`,
+    `<b>${options.event}</b>`,
+    options.price,
+    ``,
+    ...(options.context ?? []),
+    // Owner 2026-10-23: closure messages carry no OI/CVD, OB or SNF metrics.
+    // Stop-loss keeps its liquidation context line only.
+    ...(/STOP LOSS/i.test(options.event)
+      ? [fmtLiqContextLine(options.liqCtx)]
+      : []),
+    ``,
+    options.tags,
+  ]
+    .filter(Boolean)
+    .join("\n");
 }
 
 // ── P&L math ──────────────────────────────────────────────────────────────────
