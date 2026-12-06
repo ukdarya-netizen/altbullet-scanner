@@ -12,6 +12,7 @@ import {
   LogOut,
   Bitcoin,
   ChartCandlestick,
+  Coins,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
@@ -283,6 +284,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
       label: "PDB Агрегат",
       sub: "паттерны · checked / passed",
       icon: Bug,
+      ownerOnly: true,
+    },
+    {
+      href: "/spot",
+      label: "Спот",
+      sub: "теневая запись · 4ч связки",
+      icon: Coins,
       ownerOnly: true,
     },
     {

@@ -6523,6 +6523,20 @@ app.listen(port, async (err) => {
     setTimeout(runLevelTakes, 150_000);
     setInterval(runLevelTakes, 10 * 60 * 1000);
 
+    // Owner 2026-12-06, record only: spot shadow — 4H Lucy's VSA sequences, entry metrics, 4H snapshots, outcomes
+    // for 90 days (spot-shadow.ts, own tables). No Telegram, no trading bot, no tracked_signals.
+    const runSpotShadow = () =>
+      runOptionalDbJob(
+        "spot-shadow",
+        getScannerDbAdmissionBlocker() !== null,
+        () => runWhenMarketCycleIdle(isMarketCycleLeaseBusy, async () => {
+          const { runSpotShadowCycle } = await import("./lib/spot-shadow.js");
+          await runSpotShadowCycle();
+        }),
+      ).catch((err) => logger.warn({ err }, "spot shadow failed (non-critical)"));
+    setTimeout(runSpotShadow, 200_000);
+    setInterval(runSpotShadow, 5 * 60 * 1000);
+
     // Fills historical OI/CVD/taker at the crossing time of Stealth arms
     // (separate field, never mixed with live captures).
     const runStealthBackfill = () =>

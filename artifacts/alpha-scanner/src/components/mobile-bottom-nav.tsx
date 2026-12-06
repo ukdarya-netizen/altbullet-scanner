@@ -13,6 +13,7 @@ import {
   X,
   Bitcoin,
   ChartCandlestick,
+  Coins,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { getStoredUser } from "@/hooks/useAuth";
@@ -48,6 +49,12 @@ const ALL_NAV = [
     href: "/pattern-debug",
     label: "PDB Агрегат",
     icon: Bug,
+    ownerOnly: true as const,
+  },
+  {
+    href: "/spot",
+    label: "Спот",
+    icon: Coins,
     ownerOnly: true as const,
   },
   {

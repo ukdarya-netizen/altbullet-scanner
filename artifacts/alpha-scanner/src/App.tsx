@@ -14,6 +14,7 @@ const Members = lazy(() => import("@/pages/members"));
 const Analytics = lazy(() => import("@/pages/analytics"));
 const PatternDebug = lazy(() => import("@/pages/pattern-debug"));
 const BotHealth = lazy(() => import("@/pages/bot-health"));
+const Spot = lazy(() => import("@/pages/spot"));
 const PatternReference = lazy(() => import("@/pages/pattern-reference"));
 const TokenCharts = lazy(() => import("@/pages/token-charts"));
 const BtcAnalysis = lazy(() => import("@/pages/btc-analysis"));
@@ -149,6 +150,11 @@ function Router() {
                 <Route path="/pattern-debug">
                   <OwnerRoute>
                     <PatternDebug />
+                  </OwnerRoute>
+                </Route>
+                <Route path="/spot">
+                  <OwnerRoute>
+                    <Spot />
                   </OwnerRoute>
                 </Route>
                 <Route path="/bot-health">

@@ -1,0 +1,447 @@
+/**
+ * Spot shadow (owner 2026-12-06): record-only spot signals on 4H Lucy's VSA candle sequences.
+ *
+ * No Telegram, no trading bot, no tracked_signals. Every 4H close (UTC grid) all BingX USDT contracts are checked
+ * for the 7 sequences of the "Lucy's VSA, 4h — примеры 2 и 3 свечей" document; a match is written with every
+ * metric the bot can read at that moment (entry_metrics) and the market context (context). Each open record is
+ * followed for 90 days: peak / low and when, the first time each threshold was reached, and the result of several
+ * exit rules (exits), recomputed from 4H candles every 4 hours. Every 4 hours a metric snapshot is written per symbol
+ * with an open record (spot_shadow_snapshots). Own tables, created here; existing tables are not touched.
+ */
+import { db } from "@workspace/db";
+import { sql } from "drizzle-orm";
+import { logger } from "./logger.js";
+import { getFutureTickers, getKlines, getFundingRate, getOrderBookAnalysis, type BingXKline } from "./bingx.js";
+import { getAggFuturesVolumeByInterval, getAggFuturesTakerHistory, getAggregatedFuturesTakerNetBuyPct15m } from "./coinglass_taker.js";
+import { getAggSpotVolumeByInterval, getSpotTakerFlow } from "./coinglass_spot_taker.js";
+import { white4hColour } from "./abneon-white-4h.js";
+import { LUCY_LONG_BARS } from "./abneon-volume-gate.js";
+import { computeSupportZones } from "./stealth-abneon-detectors.js";
+import { isAnalysisBlockedSymbol } from "./excluded-signal-symbols.js";
+import { loadAbneonMoneyReadings, loadAbneonVsaAllTimeframes } from "./abneon-money-gate.js";
+import { getCoinglassOI } from "./coinglass_oi.js";
+import { getSpotCvdMtf } from "./coinglass_spot_cvd.js";
+import { getSpotVolume } from "./coinglass_spot_volume.js";
+import { getTokenWhaleIndex } from "./whale_index.js";
+import { getGlobalAccountRatio } from "./coinglass_global_ratio.js";
+import { getCoinglassCurrentFunding } from "./coinglass_funding.js";
+import { getCachedLiqDataEx } from "./coinglass_liquidation.js";
+import { getSpotNetflowEntry } from "./spot-netflow-cache.js";
+import { lastSettledCandleFlow } from "./candle-flow-metrics.js";
+
+export const SPOT_SHADOW_VERSION = "spot-shadow-v1";
+const H = 3_600_000;
+const H4 = 4 * H;
+const D1 = 24 * H;
+export const SPOT_SHADOW_TRACK_DAYS = 90;
+/** Detection waits this long after the 4H close so CoinGlass has the closed bar. */
+const DETECT_DELAY_MS = 8 * 60_000;
+const BRIGHT = new Set(["W", "M", "O"]);
+const CONCURRENCY = 3;
+const TIMEOUT_MS = 12_000;
+
+type C = { time: number; open: number; high: number; low: number; close: number; volume: number };
+const toC = (k: BingXKline): C => ({
+  time: Number(k.time),
+  open: Number(k.open),
+  high: Number(k.high),
+  low: Number(k.low),
+  close: Number(k.close),
+  volume: Number(k.volume),
+});
+
+/** The 7 sequences (last candle = index 2 of the last three closed 4H candles). */
+export const SPOT_SHADOW_VARIANTS: { key: string; label: string; test: (c: string[], g: boolean[]) => boolean }[] = [
+  { key: "g3_last_w", label: "3 ярких зелёных, последняя белая", test: (c, g) => [0, 1, 2].every((i) => BRIGHT.has(c[i]!) && g[i]) && c[2] === "W" },
+  { key: "g3", label: "3 ярких зелёных", test: (c, g) => [0, 1, 2].every((i) => BRIGHT.has(c[i]!) && g[i]) },
+  { key: "g2_second_w", label: "2 ярких зелёных, вторая белая", test: (c, g) => [1, 2].every((i) => BRIGHT.has(c[i]!) && g[i]) && c[2] === "W" },
+  { key: "g2", label: "2 ярких зелёных", test: (c, g) => [1, 2].every((i) => BRIGHT.has(c[i]!) && g[i]) },
+  { key: "rw_g", label: "белая красная → зелёная", test: (c, g) => c[1] === "W" && !g[1] && g[2]! },
+  { key: "rb_gb", label: "яркая красная → яркая зелёная", test: (c, g) => BRIGHT.has(c[1]!) && !g[1] && BRIGHT.has(c[2]!) && g[2]! },
+  { key: "rb2_g", label: "2 ярких красных → зелёная", test: (c, g) => BRIGHT.has(c[0]!) && !g[0] && BRIGHT.has(c[1]!) && !g[1] && g[2]! },
+];
+
+let schemaReady = false;
+export async function ensureSpotShadowSchema(): Promise<void> {
+  if (schemaReady) return;
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS spot_shadow_signals (
+      id               serial PRIMARY KEY,
+      version          text NOT NULL,
+      symbol           text NOT NULL,
+      candle_at        timestamptz NOT NULL,
+      detected_at      timestamptz NOT NULL DEFAULT now(),
+      variants         text[] NOT NULL,
+      colours          text,
+      entry_price      double precision NOT NULL,
+      seq_low          double precision,
+      entry_metrics    jsonb,
+      context          jsonb,
+      status           text NOT NULL DEFAULT 'open',
+      done_at          timestamptz,
+      last_price       double precision,
+      last_at          timestamptz,
+      peak_price       double precision,
+      peak_at          timestamptz,
+      min_price        double precision,
+      min_at           timestamptz,
+      min_before_peak  double precision,
+      firsts           jsonb,
+      exits            jsonb,
+      updated_at       timestamptz,
+      UNIQUE (symbol, candle_at)
+    )
+  `);
+  await db.execute(sql`CREATE INDEX IF NOT EXISTS spot_shadow_signals_status_idx ON spot_shadow_signals (status, candle_at DESC)`);
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS spot_shadow_snapshots (
+      id          serial PRIMARY KEY,
+      symbol      text NOT NULL,
+      slot_at     timestamptz NOT NULL,
+      price       double precision,
+      metrics     jsonb,
+      created_at  timestamptz NOT NULL DEFAULT now(),
+      UNIQUE (symbol, slot_at)
+    )
+  `);
+  schemaReady = true;
+}
+
+function withTimeout<T>(p: Promise<T>, ms = TIMEOUT_MS): Promise<T | null> {
+  return Promise.race([
+    p.catch(() => null),
+    new Promise<null>((resolve) => setTimeout(() => resolve(null), ms).unref?.()),
+  ]);
+}
+
+async function pool<T>(items: readonly T[], n: number, fn: (x: T) => Promise<void>): Promise<void> {
+  let i = 0;
+  await Promise.all(
+    Array.from({ length: Math.min(n, items.length) }, async () => {
+      while (i < items.length) {
+        const x = items[i++]!;
+        await fn(x).catch((err) => logger.warn({ err }, "spot shadow item failed (non-critical)"));
+      }
+    }),
+  );
+}
+
+const num = (v: unknown): number | null => (typeof v === "number" && Number.isFinite(v) ? v : null);
+
+/** Every metric the bot reads for a symbol now (record only). Never throws. */
+export async function collectSpotMetrics(
+  symbol: string,
+  price: number | null,
+  /** Lucy's VSA on 15m/1h/4h/1d (two heavy CoinGlass reads): at the entry only; snapshots carry 15m/1h from the candle flows. */
+  withAllTfVsa = true,
+): Promise<Record<string, unknown>> {
+  const [oi, taker15m, cvd, spotVol, takerHist, wi, ob, crowd, fundingBingx, fundingCg, spotFlow, money, vsaAll, flow15m, flow1h] =
+    await Promise.all([
+      withTimeout(getCoinglassOI(symbol, price ?? undefined, undefined, { bypassCache: true, priority: "low" })),
+      withTimeout(getAggregatedFuturesTakerNetBuyPct15m(symbol, 7000)),
+      withTimeout(getSpotCvdMtf(symbol, { priority: "low" })),
+      withTimeout(getSpotVolume(symbol, { priority: "low" })),
+      withTimeout(getAggFuturesTakerHistory(symbol, 24)),
+      withTimeout(getTokenWhaleIndex(symbol, { priority: "low" })),
+      withTimeout(getOrderBookAnalysis(symbol, 20)),
+      withTimeout(getGlobalAccountRatio(symbol)),
+      withTimeout(getFundingRate(symbol)),
+      withTimeout(getCoinglassCurrentFunding(symbol)),
+      withTimeout(getSpotTakerFlow(symbol, 96)),
+      withTimeout(loadAbneonMoneyReadings({ symbol, price })),
+      withAllTfVsa ? withTimeout(loadAbneonVsaAllTimeframes(symbol), 30_000) : Promise.resolve(null),
+      withTimeout(lastSettledCandleFlow(symbol, "15m")),
+      withTimeout(lastSettledCandleFlow(symbol, "1h")),
+    ]);
+  const liq = getCachedLiqDataEx(symbol);
+  const snf = getSpotNetflowEntry(symbol);
+  const oiOk = oi?.available === true;
+  const flowOk = spotFlow?.available === true;
+  const fundingBingxRate = (() => {
+    const raw = (fundingBingx as { lastFundingRate?: string | number } | null)?.lastFundingRate;
+    const v = raw == null ? NaN : Number(raw);
+    return Number.isFinite(v) ? v : null;
+  })();
+  return {
+    at: new Date().toISOString(),
+    price,
+    oiUsd: oiOk ? (oi.oiUsd ?? null) : null,
+    oiChange30mPct: oiOk ? (oi.oiChange30m ?? null) : null,
+    oiChange1hPct: oiOk ? (oi.oiChange1h ?? null) : null,
+    oiChange4hPct: oiOk ? (oi.oiChange4h ?? null) : null,
+    oiChange24hPct: oiOk ? (oi.oiChange24h ?? null) : null,
+    futuresTakerNetBuyPct15m: taker15m?.available ? taker15m.netBuyPct : null,
+    futuresTakerHistory15m: takerHist ? takerHist.map((r) => ({ time: r.time, buy: r.buy, sell: r.sell })) : null,
+    spotCvd: cvd ?? null,
+    spotVolume: spotVol ?? null,
+    spotTakerNetBuyPct: flowOk ? num(spotFlow.netBuyPct) : null,
+    snf1hPct: flowOk ? num(spotFlow.takerNetBuy1h) : num(snf?.netPct1h),
+    snf4hPct: flowOk ? num(spotFlow.takerNetBuy4h) : num(snf?.netPct4h),
+    snf24hPct: flowOk ? num(spotFlow.takerNetBuy24h) : num(snf?.netPct24h),
+    whaleIndex: num(wi),
+    orderBook: ob ?? null,
+    crowd: crowd ?? null,
+    fundingRateBingx: fundingBingxRate,
+    fundingRateCoinglass: num(fundingCg),
+    liquidations: liq ?? null,
+    money: money ?? null,
+    lucyVsa: vsaAll ?? null,
+    lastCandleFlow15m: flow15m ?? null,
+    lastCandleFlow1h: flow1h ?? null,
+  };
+}
+
+async function closed4h(symbol: string, limit: number, now: number): Promise<C[]> {
+  const rows = await getKlines(symbol, "4h", limit);
+  return rows.map(toC).filter((c) => c.time + H4 <= now).sort((a, b) => a.time - b.time);
+}
+
+async function colourSeries(symbol: string, bars: number, now: number): Promise<(t: number) => string | null> {
+  const [fut, spot] = await Promise.all([
+    getAggFuturesVolumeByInterval(symbol, "4h", Math.min(4500, LUCY_LONG_BARS + bars), now, "low", 20_000).catch(() => null),
+    getAggSpotVolumeByInterval(symbol, "4h", Math.min(4500, LUCY_LONG_BARS + bars)).catch(() => null),
+  ]);
+  return (t: number) => white4hColour(t, fut, spot);
+}
+
+let lastDetectedCandle = 0;
+let lastTrackedSlot = 0;
+let running = false;
+
+async function detect(now: number, candleAt: number, btc: { price: number | null; change24h: number | null }): Promise<number> {
+  const tickers = await getFutureTickers();
+  const symbols = tickers
+    .map((t) => t.symbol)
+    .filter((s) => s.endsWith("-USDT") && !isAnalysisBlockedSymbol(s));
+  const tickerBy = new Map(tickers.map((t) => [t.symbol, t]));
+  let inserted = 0;
+  await pool(symbols, CONCURRENCY, async (symbol) => {
+    const cs = await closed4h(symbol, 40, now);
+    const last = cs.at(-1);
+    if (!last || last.time !== candleAt || cs.length < 4) return;
+    if (!(last.close > last.open)) return; // every sequence ends on a green candle
+    const colourAt = await colourSeries(symbol, 40, now);
+    const three = cs.slice(-3);
+    const colours = three.map((c) => colourAt(c.time) ?? "");
+    const greens = three.map((c) => c.close > c.open);
+    const variants = SPOT_SHADOW_VARIANTS.filter((v) => v.test(colours, greens)).map((v) => v.key);
+    if (!variants.length) return;
+    const entry = last.close;
+    const seqLen = variants.some((v) => v === "g3" || v === "g3_last_w" || v === "rb2_g") ? 3 : 2;
+    const seqLow = Math.min(...cs.slice(-seqLen).map((c) => c.low));
+    const [metrics, days] = await Promise.all([
+      collectSpotMetrics(symbol, entry),
+      withTimeout(getKlines(symbol, "1d", 602)),
+    ]);
+    const daily = (days ?? []).map(toC).filter((c) => c.time + D1 <= now).sort((a, b) => a.time - b.time);
+    const zones = daily.length >= 30 ? computeSupportZones(daily.slice(-600)) : [];
+    const below = zones.filter((z) => z.top <= entry).sort((a, b) => b.top - a.top)[0] ?? null;
+    const above = zones.filter((z) => z.bottom > entry).sort((a, b) => a.bottom - b.bottom)[0] ?? null;
+    const inside = zones.find((z) => z.bottom <= entry && entry <= z.top) ?? null;
+    const chg = (n: number) => {
+      const ref = daily.length > n ? daily[daily.length - 1 - n]!.close : null;
+      return ref ? Math.round((entry / ref - 1) * 10000) / 100 : null;
+    };
+    const t = tickerBy.get(symbol);
+    const context = {
+      candles4h: cs.slice(-30).map((c) => ({ ...c, colour: colourAt(c.time) })),
+      zones,
+      zoneInside: inside,
+      zoneBelow: below,
+      zoneAbove: above,
+      distToZoneBelowTopPct: below ? Math.round((entry / below.top - 1) * 10000) / 100 : null,
+      distToZoneAboveBottomPct: above ? Math.round((above.bottom / entry - 1) * 10000) / 100 : null,
+      change1dPct: chg(1),
+      change7dPct: chg(7),
+      change30dPct: chg(30),
+      dailyHistoryDays: daily.length,
+      ticker24hChangePct: t ? Number(t.priceChangePercent) : null,
+      ticker24hQuoteVolume: t ? Number(t.quoteVolume) : null,
+      btcPrice: btc.price,
+      btc24hChangePct: btc.change24h,
+      seqLen,
+    };
+    const r = await db.execute(sql`
+      INSERT INTO spot_shadow_signals (version, symbol, candle_at, variants, colours, entry_price, seq_low, entry_metrics, context,
+        last_price, last_at, peak_price, peak_at, min_price, min_at, updated_at)
+      VALUES (${SPOT_SHADOW_VERSION}, ${symbol}, ${new Date(candleAt)}, ${sql.raw(`ARRAY[${variants.map((v) => `'${v}'`).join(",")}]::text[]`)},
+        ${three.map((c, i) => `${colours[i] || "?"}${greens[i] ? "+" : "-"}`).join(" ")}, ${entry}, ${seqLow},
+        ${JSON.stringify(metrics)}::jsonb, ${JSON.stringify(context)}::jsonb,
+        ${entry}, ${new Date(candleAt + H4)}, ${entry}, ${new Date(candleAt + H4)}, ${entry}, ${new Date(candleAt + H4)}, now())
+      ON CONFLICT (symbol, candle_at) DO NOTHING
+      RETURNING id
+    `);
+    if ((r as unknown as { rows?: unknown[] }).rows?.length) inserted++;
+  });
+  return inserted;
+}
+
+const UP = [10, 20, 30, 50, 100, 200, 500, 1000];
+const DOWN = [10, 15, 20, 25, 30, 50];
+
+type Exit = { pct: number; at: number | null; how: string; open?: boolean };
+
+/** Outcome of one record from the 4H candles after its entry candle (deterministic, recomputed each time). */
+export function spotShadowOutcome(
+  entry: number,
+  seqLow: number | null,
+  after: readonly C[],
+  colourAt: (t: number) => string | null,
+): {
+  last: C | null;
+  peak: { price: number; at: number };
+  min: { price: number; at: number };
+  minBeforePeak: number;
+  firsts: Record<string, number | null>;
+  exits: Record<string, Exit>;
+} {
+  const last = after.at(-1) ?? null;
+  let peak = { price: entry, at: after[0]?.time ?? 0 };
+  let min = { price: entry, at: after[0]?.time ?? 0 };
+  let minBeforePeak = entry;
+  let runMin = entry;
+  const firsts: Record<string, number | null> = {};
+  for (const u of UP) firsts[`up${u}`] = null;
+  for (const d of DOWN) firsts[`down${d}`] = null;
+  for (const c of after) {
+    runMin = Math.min(runMin, c.low);
+    if (c.high > peak.price) {
+      peak = { price: c.high, at: c.time };
+      minBeforePeak = runMin;
+    }
+    if (c.low < min.price) min = { price: c.low, at: c.time };
+    for (const u of UP) if (firsts[`up${u}`] == null && c.high >= entry * (1 + u / 100)) firsts[`up${u}`] = c.time;
+    for (const d of DOWN) if (firsts[`down${d}`] == null && c.low <= entry * (1 - d / 100)) firsts[`down${d}`] = c.time;
+  }
+  const pct = (p: number) => Math.round((p / entry - 1) * 10000) / 100;
+  const openExit = (): Exit => ({ pct: last ? pct(last.close) : 0, at: null, how: "open", open: true });
+  const redExit = (want: (c: string | null) => boolean, minPct: number, stop: number | null): Exit => {
+    let sl = stop;
+    for (const c of after) {
+      if (sl != null && c.low <= sl) return { pct: pct(Math.min(sl, c.open)), at: c.time, how: sl >= entry ? "be" : "stop" };
+      if (sl != null && c.high >= entry * 1.1) sl = Math.max(sl, entry);
+      if (c.close < c.open && want(colourAt(c.time)) && c.close >= entry * (1 + minPct / 100)) return { pct: pct(c.close), at: c.time, how: "candle" };
+    }
+    return openExit();
+  };
+  const tpsl = (tp: number, sl: number): Exit => {
+    for (const c of after) {
+      if (c.low <= entry * (1 - sl / 100)) return { pct: -sl, at: c.time, how: "stop" };
+      if (c.high >= entry * (1 + tp / 100)) return { pct: tp, at: c.time, how: "take" };
+    }
+    return openExit();
+  };
+  const trail = (act: number, gap: number, sl: number): Exit => {
+    let stop = entry * (1 - sl / 100);
+    let pk = 0;
+    for (const c of after) {
+      if (c.low <= stop) return { pct: pct(Math.min(stop, c.open)), at: c.time, how: pk >= act ? "trail" : stop >= entry ? "be" : "stop" };
+      const hp = (c.high / entry - 1) * 100;
+      pk = Math.max(pk, hp);
+      if (hp >= 10) stop = Math.max(stop, entry);
+      if (pk >= act) stop = Math.max(stop, entry * (1 + (pk - gap) / 100));
+    }
+    return openExit();
+  };
+  const isBright = (c: string | null) => c != null && BRIGHT.has(c);
+  const exits: Record<string, Exit> = {
+    hold: openExit(),
+    redBright10_noStop: redExit(isBright, 10, null),
+    redWhite20_noStop: redExit((c) => c === "W", 20, null),
+    redBright10_seqLowStop: redExit(isBright, 10, seqLow != null && seqLow < entry ? seqLow * 0.99 : null),
+    redBright10_stop15: redExit(isBright, 10, entry * 0.85),
+    tp15_sl10: tpsl(15, 10),
+    tp20_sl10: tpsl(20, 10),
+    trail50_30_sl15: trail(50, 30, 15),
+  };
+  return { last, peak, min, minBeforePeak, firsts, exits };
+}
+
+async function track(now: number, slotAt: number): Promise<{ updated: number; snapshots: number }> {
+  const open = (await db.execute(sql`
+    SELECT id, symbol, candle_at, entry_price, seq_low FROM spot_shadow_signals WHERE status = 'open'
+  `)) as unknown as { rows: { id: number; symbol: string; candle_at: string | Date; entry_price: number; seq_low: number | null }[] };
+  const bySymbol = new Map<string, typeof open.rows>();
+  for (const r of open.rows) {
+    const list = bySymbol.get(r.symbol) ?? [];
+    list.push(r);
+    bySymbol.set(r.symbol, list);
+  }
+  const snapDone = (await db.execute(sql`SELECT symbol FROM spot_shadow_snapshots WHERE slot_at = ${new Date(slotAt)}`)) as unknown as {
+    rows: { symbol: string }[];
+  };
+  const haveSnap = new Set(snapDone.rows.map((r) => r.symbol));
+  let updated = 0;
+  let snapshots = 0;
+  await pool([...bySymbol.entries()], CONCURRENCY, async ([symbol, rows]) => {
+    const earliest = Math.min(...rows.map((r) => new Date(r.candle_at).getTime()));
+    const bars = Math.min(1000, Math.ceil((now - earliest) / H4) + 6);
+    const cs = await closed4h(symbol, bars, now);
+    if (!cs.length) return;
+    const colourAt = await colourSeries(symbol, bars, now);
+    for (const r of rows) {
+      const candleAt = new Date(r.candle_at).getTime();
+      const end = candleAt + SPOT_SHADOW_TRACK_DAYS * D1;
+      const after = cs.filter((c) => c.time > candleAt && c.time < end);
+      const o = spotShadowOutcome(Number(r.entry_price), r.seq_low == null ? null : Number(r.seq_low), after, colourAt);
+      const done = now >= end;
+      await db.execute(sql`
+        UPDATE spot_shadow_signals SET
+          last_price = ${o.last?.close ?? null}, last_at = ${o.last ? new Date(o.last.time + H4) : null},
+          peak_price = ${o.peak.price}, peak_at = ${o.peak.at ? new Date(o.peak.at) : null},
+          min_price = ${o.min.price}, min_at = ${o.min.at ? new Date(o.min.at) : null},
+          min_before_peak = ${o.minBeforePeak},
+          firsts = ${JSON.stringify(o.firsts)}::jsonb, exits = ${JSON.stringify(o.exits)}::jsonb,
+          status = ${done ? "done" : "open"}, done_at = ${done ? new Date() : null}, updated_at = now()
+        WHERE id = ${r.id}
+      `);
+      updated++;
+    }
+    if (!haveSnap.has(symbol)) {
+      const price = cs.at(-1)!.close;
+      const metrics = {
+        ...(await collectSpotMetrics(symbol, price, false)),
+        lucy4hLastCandles: cs.slice(-3).map((c) => ({ time: c.time, open: c.open, high: c.high, low: c.low, close: c.close, colour: colourAt(c.time) })),
+      };
+      await db.execute(sql`
+        INSERT INTO spot_shadow_snapshots (symbol, slot_at, price, metrics)
+        VALUES (${symbol}, ${new Date(slotAt)}, ${price}, ${JSON.stringify(metrics)}::jsonb)
+        ON CONFLICT (symbol, slot_at) DO NOTHING
+      `);
+      snapshots++;
+    }
+  });
+  return { updated, snapshots };
+}
+
+/** Called every few minutes; does work once per 4H close. Never throws. */
+export async function runSpotShadowCycle(): Promise<void> {
+  if (running) return;
+  running = true;
+  try {
+    await ensureSpotShadowSchema();
+    const now = Date.now();
+    const candleAt = Math.floor(now / H4) * H4 - H4; // last closed 4H candle (open time)
+    if (now - (candleAt + H4) < DETECT_DELAY_MS) return;
+    if (lastDetectedCandle !== candleAt) {
+      const tickers: Awaited<ReturnType<typeof getFutureTickers>> = await getFutureTickers().catch(() => []);
+      const b = tickers.find((t) => t.symbol === "BTC-USDT");
+      const n = await detect(now, candleAt, {
+        price: b ? Number(b.lastPrice) : null,
+        change24h: b ? Number(b.priceChangePercent) : null,
+      });
+      lastDetectedCandle = candleAt;
+      logger.info({ candleAt: new Date(candleAt).toISOString(), inserted: n }, "spot shadow: detection done");
+    }
+    const slotAt = candleAt + H4;
+    if (lastTrackedSlot !== slotAt) {
+      const r = await track(Date.now(), slotAt);
+      lastTrackedSlot = slotAt;
+      logger.info({ slotAt: new Date(slotAt).toISOString(), ...r }, "spot shadow: tracking done");
+    }
+  } catch (err) {
+    logger.warn({ err }, "spot shadow cycle failed (non-critical)");
+  } finally {
+    running = false;
+  }
+}
