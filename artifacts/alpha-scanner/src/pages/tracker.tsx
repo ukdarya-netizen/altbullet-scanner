@@ -691,18 +691,6 @@ function LiqShortCell({ value }: { value: number | null | undefined }) {
   );
 }
 
-function LiqTriggerCell({ value }: { value: string | null | undefined }) {
-  if (!value) return <span className="text-border text-[10px]">—</span>;
-  const label =
-    value === "liq_order_stream"
-      ? "stream"
-      : value === "liq_spike"
-        ? "spike"
-        : value;
-  const cls =
-    value === "liq_order_stream" ? "text-purple-400" : "text-orange-400";
-  return <span className={`font-mono text-[9px] ${cls}`}>{label}</span>;
-}
 
 function ObCell({ value }: { value: number | null | undefined }) {
   if (value == null) return <span className="text-muted-foreground/30">—</span>;
@@ -1465,12 +1453,6 @@ function OpenPositions({
               LiqR
             </th>
             <th
-              className="px-2 py-2 font-medium text-center"
-              title="Причина входа в пул: liq_spike или liq_order_stream (только liq_cascade)"
-            >
-              Триггер
-            </th>
-            <th
               className="px-2 py-2 font-medium text-right"
               title="Spot Net Flow 1h % (CoinGlass)"
             >
@@ -1695,9 +1677,6 @@ function OpenPositions({
                 </td>
                 <td className="px-2 py-3 text-right">
                   <LiqRCell value={s.entryLiqRatio} />
-                </td>
-                <td className="px-2 py-3 text-center">
-                  <LiqTriggerCell value={s.entryLiqReason} />
                 </td>
                 {snfCells(s, snfMap)}
                 <td className="px-3 py-3 text-right font-mono text-[11px] text-muted-foreground whitespace-nowrap">
@@ -2055,12 +2034,6 @@ function SignalLog({
                     Стоп%
                   </th>
                   <th
-                    className="px-2 py-2 font-medium text-left"
-                    title="Источник записи (OI Watch trigger / entrySource)"
-                  >
-                    Источник
-                  </th>
-                  <th
                     className="px-2 py-2 font-medium text-right"
                     title="Long-ликвидации за 1h в момент детекта (только liq_cascade)"
                   >
@@ -2083,12 +2056,6 @@ function SignalLog({
                     title="Liq1h / Liq24h — концентрация ликвидаций в последний час"
                   >
                     LiqR
-                  </th>
-                  <th
-                    className="px-2 py-2 font-medium text-left"
-                    title="Тип триггера: liq_spike или liq_order_stream"
-                  >
-                    Триггер
                   </th>
                   <th
                     className="px-2 py-2 font-medium text-right"
@@ -2114,7 +2081,7 @@ function SignalLog({
                 {signals.length === 0 ? (
                   <tr>
                     <td
-                      colSpan={34}
+                      colSpan={32}
                       className="px-4 py-10 text-center text-muted-foreground"
                     >
                       Нет сигналов
@@ -2351,12 +2318,6 @@ function SignalLog({
                             <span className="text-muted-foreground">—</span>
                           )}
                         </td>
-                        <td
-                          className="px-2 py-2 text-left font-mono text-[10px] text-muted-foreground/70 max-w-[100px] truncate"
-                          title={s.entrySource ?? ""}
-                        >
-                          {s.entrySource ?? "—"}
-                        </td>
                         <td className="px-2 py-2 text-right font-mono text-[10px]">
                           {(s.liveLiqLong1h ?? s.entryLiqLong1h) != null ? (
                             <span className="text-orange-300">
@@ -2396,15 +2357,6 @@ function SignalLog({
                             >
                               {((s.entryLiqRatio as number) * 100).toFixed(0)}%
                             </span>
-                          ) : (
-                            <span className="text-muted-foreground/30">—</span>
-                          )}
-                        </td>
-                        <td className="px-2 py-2 text-left font-mono text-[10px]">
-                          {s.entryLiqReason === "liq_order_stream" ? (
-                            <span className="text-purple-400">stream</span>
-                          ) : s.entryLiqReason === "liq_spike" ? (
-                            <span className="text-orange-400/80">spike</span>
                           ) : (
                             <span className="text-muted-foreground/30">—</span>
                           )}
@@ -2938,12 +2890,6 @@ export default function Tracker() {
                       LiqR
                     </th>
                     <th
-                      className="px-2 py-2 text-center"
-                      title="Причина входа в пул (только liq_cascade)"
-                    >
-                      Триггер
-                    </th>
-                    <th
                       className="px-2 py-2 text-right"
                       title="Spot Net Flow 1h % (CoinGlass)"
                     >
@@ -3135,9 +3081,6 @@ export default function Tracker() {
                         <td className="px-2 py-2 text-right">
                           <LiqRCell value={s.entryLiqRatio} />
                         </td>
-                        <td className="px-2 py-2 text-center">
-                          <LiqTriggerCell value={s.entryLiqReason} />
-                        </td>
                         {snfCells(s, snfMap)}
                         <td className="px-3 py-2 text-right font-mono text-[11px] text-muted-foreground whitespace-nowrap">
                           {fmtDT(s.detectedAt)}
@@ -3279,12 +3222,6 @@ export default function Tracker() {
                         title="Ratio: liq1h / liq24h"
                       >
                         LiqR
-                      </th>
-                      <th
-                        className="px-2 py-2 text-center"
-                        title="Причина входа в пул (только liq_cascade)"
-                      >
-                        Триггер
                       </th>
                       <th
                         className="px-2 py-2 text-right"
@@ -3471,9 +3408,6 @@ export default function Tracker() {
                           </td>
                           <td className="px-2 py-2 text-right">
                             <LiqRCell value={s.entryLiqRatio} />
-                          </td>
-                          <td className="px-2 py-2 text-center">
-                            <LiqTriggerCell value={s.entryLiqReason} />
                           </td>
                           {snfCells(s, snfMap)}
                           <td className="px-3 py-2 text-center">
