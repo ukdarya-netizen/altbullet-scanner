@@ -9155,13 +9155,19 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
                     ? reclaimStop(canonicalFire.entryPrice, _neonReclaimSweepLow)
                     : null) ?? abneonStop(canonicalFire.entryPrice))
                 : null;
-            const _fhStopRaw = _isRStealth
-              ? Number(
-                  _rMetrics?.stealthNeonLevel?.stopPrice ??
-                    _rMetrics?.stealthRange4h?.stopPrice ??
-                    _rMetrics?.stealthFreshHigh?.stopPrice,
-                )
-              : _neonStopRaw;
+            // Owner 2026-12-06 (POWER): the ABNeon-level Stealth stop is −8% from the ENTRY price, not from the 4H close —
+            // the fire comes minutes after the close at the live price, so a close-based stop gave −3.9% (POWER) or wider.
+            const _isNeonLevelStealth =
+              res.stealthDetectionMethod === NEON_LEVEL_4H_METHOD || res.stealthDetectionMethod === NEON_LEVEL_1D_METHOD;
+            const _fhStopRaw = _isNeonLevelStealth
+              ? canonicalFire.entryPrice * (1 - NEON_LEVEL_STOP_PCT / 100)
+              : _isRStealth
+                ? Number(
+                    _rMetrics?.stealthNeonLevel?.stopPrice ??
+                      _rMetrics?.stealthRange4h?.stopPrice ??
+                      _rMetrics?.stealthFreshHigh?.stopPrice,
+                  )
+                : _neonStopRaw;
             const _fhStop =
               _fhStopRaw !== null &&
               Number.isFinite(_fhStopRaw) &&
@@ -16380,7 +16386,7 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
         sentiment: {
           key: "stealth_breakout",
           label: "Stealth Breakout",
-          traderAction: `LONG (пробой зоны ABNeon ${p(ev.level.bottom)}–${p(ev.level.top)} на закрытой свече ${tfLabel}, две часовые свечи на ярком объёме Lucy's VSA, вторая фиолетовая или белая; закрытие ${p(ev.close)}; следующее сопротивление ${ev.nextResistance ? `${p(ev.nextResistance.bottom)}–${p(ev.nextResistance.top)}` : "нет"}; стоп ${p(ev.stopPrice)} (−${NEON_LEVEL_STOP_PCT}%))`,
+          traderAction: `LONG (пробой зоны ABNeon ${p(ev.level.bottom)}–${p(ev.level.top)} на закрытой свече ${tfLabel}, две часовые свечи на ярком объёме Lucy's VSA, вторая фиолетовая или белая; закрытие ${p(ev.close)}; следующее сопротивление ${ev.nextResistance ? `${p(ev.nextResistance.bottom)}–${p(ev.nextResistance.top)}` : "нет"}; стоп −${NEON_LEVEL_STOP_PCT}% от цены входа)`,
           oiFalling: false,
         },
         coinglassOI: _nlOi ?? {
