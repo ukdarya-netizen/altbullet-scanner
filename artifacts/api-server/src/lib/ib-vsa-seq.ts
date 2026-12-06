@@ -118,3 +118,18 @@ export async function loadIbSeqVolumes(symbol: string): Promise<Map<number, numb
   }
   return out;
 }
+
+/**
+ * Owner 2026-12-06 (PDB): per-hour totals of the IB cycle — coins checked, coins whose 1H candles passed the price part
+ * (3 green, last body ≥2%), signals fired. The price part is checked for every coin each hour and is not stored per
+ * coin; these totals (last 4 days, in memory, reset on restart) are what the PDB shows for it.
+ */
+export type IbSeqCycleStat = { hourEnd: number; checked: number; priceQualified: number; fired: number };
+export const ibSeqCycleStats: IbSeqCycleStat[] = [];
+export function recordIbSeqCycleStat(stat: IbSeqCycleStat): void {
+  const i = ibSeqCycleStats.findIndex((s) => s.hourEnd === stat.hourEnd);
+  if (i >= 0) ibSeqCycleStats[i] = stat;
+  else ibSeqCycleStats.push(stat);
+  ibSeqCycleStats.sort((a, b) => a.hourEnd - b.hourEnd);
+  while (ibSeqCycleStats.length > 96) ibSeqCycleStats.shift();
+}

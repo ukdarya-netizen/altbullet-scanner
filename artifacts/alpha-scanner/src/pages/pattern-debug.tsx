@@ -1,55 +1,38 @@
 import React, { useEffect, useState, useCallback } from "react";
-import {
-  RefreshCw,
-  ChevronDown,
-  ChevronRight,
-  CheckCircle2,
-  XCircle,
-  Filter,
-} from "lucide-react";
+import { RefreshCw, ChevronDown, ChevronRight } from "lucide-react";
 import { rejectReason } from "@/lib/reject-reasons";
 import { rejectDetails, DECISION_KIND_RU } from "@/lib/reject-details";
 import { getPatternTgLabel } from "@/lib/pattern-labels";
 
-interface RejectionEntry {
-  gate: string;
-  count: number;
-  pct: number;
+interface LiveReason {
+  code: string;
+  prefix: boolean;
+  kind: "rejected" | "deferred" | "watching" | "info";
+  n: number;
+  symbols: number | null;
+  lastAt: string | null;
+  variants: Record<string, number>;
+  note: string | null;
 }
-interface PatternRow {
+interface LiveStage {
+  title: string;
+  reasons: LiveReason[];
+}
+interface LivePattern {
   pattern: string;
-  checked: number;
-  passed: number;
-  passRate: number;
-  cycles: number;
-  topRejections: RejectionEntry[];
-  topRejectCoverage: number;
-  totalGates: number;
+  rule: string;
+  fired: { n: number; symbols: number };
+  stages: LiveStage[];
+  unknown: { pattern: string; reason: string; kind: string; n: number; symbols: number; lastAt: string | null }[];
 }
-interface AggregateResponse {
-  cyclesRequested: number;
-  latestCycle: number;
-  patterns: PatternRow[];
-  liveSnapshot: Record<
-    string,
-    { checked: number; passed: number; rejectedAt: Record<string, number> }
-  >;
+interface LiveResponse {
+  hours: number;
+  serverStartedAt: string;
+  patterns: LivePattern[];
 }
 
 const API_BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
 
-function passColor(rate: number) {
-  if (rate === 0) return "text-zinc-600";
-  if (rate < 2) return "text-red-400";
-  if (rate < 8) return "text-yellow-400";
-  return "text-green-400";
-}
-function passBarColor(rate: number) {
-  if (rate === 0) return "bg-zinc-700";
-  if (rate < 2) return "bg-red-600/60";
-  if (rate < 8) return "bg-yellow-500/60";
-  return "bg-green-500/60";
-}
 function fmt(n: number) {
   if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M`;
   if (n >= 1_000) return `${(n / 1_000).toFixed(1)}K`;
@@ -146,17 +129,25 @@ function pctCell(v: number | null, title: string) {
 function RejectedTokensList({
   pattern,
   symbol,
+  reason,
+  prefix,
+  hours = 24,
 }: {
   pattern?: string;
   symbol?: string;
+  reason?: string;
+  prefix?: boolean;
+  hours?: number;
 }) {
   const [rows, setRows] = useState<RejectedToken[] | null>(null);
   const [err, setErr] = useState<string | null>(null);
   useEffect(() => {
     const ctrl = new AbortController();
-    const qs = new URLSearchParams({ hours: "24" });
+    const qs = new URLSearchParams({ hours: String(Math.min(hours, 72)) });
     if (pattern) qs.set("pattern", pattern);
     if (symbol) qs.set("symbol", symbol);
+    if (reason) qs.set("reason", reason);
+    if (prefix) qs.set("prefix", "1");
     setRows(null);
     setErr(null);
     fetch(`${API_BASE}/api/scanner/pattern-debug/rejected-tokens?${qs}`, {
@@ -174,14 +165,14 @@ function RejectedTokensList({
         if (!ctrl.signal.aborted) setErr(String(e));
       });
     return () => ctrl.abort();
-  }, [pattern, symbol]);
+  }, [pattern, symbol, reason, prefix, hours]);
 
   if (err) return <p className="text-xs text-red-400">{err}</p>;
   if (!rows) return <p className="text-xs text-zinc-600">Загрузка...</p>;
   if (rows.length === 0)
     return (
       <p className="text-xs text-zinc-600 italic">
-        нет отклонённых токенов за 24ч
+        нет отклонённых токенов за {Math.min(hours, 72)}ч
       </p>
     );
   return (
@@ -203,12 +194,81 @@ function RejectedTokensList({
   );
 }
 
-function PatternCard({ row }: { row: PatternRow }) {
-  const [open, setOpen] = useState(false);
-  const [showTokens, setShowTokens] = useState(false);
-  const label = getPatternTgLabel(row.pattern) ?? row.pattern;
-  const barW = Math.min(row.passRate * 3, 100);
 
+const KIND_TAG: Record<string, { text: string; cls: string }> = {
+  deferred: { text: "ждёт", cls: "text-amber-400/80 border-amber-500/30" },
+  watching: { text: "наблюдение", cls: "text-sky-400/80 border-sky-500/30" },
+  info: { text: "отсев", cls: "text-zinc-400 border-zinc-600/40" },
+};
+
+function ReasonRow({
+  pattern,
+  r,
+  max,
+  hours,
+}: {
+  pattern: string;
+  r: LiveReason;
+  max: number;
+  hours: number;
+}) {
+  const [open, setOpen] = useState(false);
+  const label = rejectReason(r.code);
+  const tag = KIND_TAG[r.kind];
+  const clickable = r.n > 0 && r.code !== "ib_seq_price_not_qualified";
+  const variants = Object.entries(r.variants).sort((a, b) => b[1] - a[1]);
+  return (
+    <div>
+      <div
+        className={`flex items-center gap-2 text-xs py-0.5 ${clickable ? "cursor-pointer hover:bg-zinc-900/60" : ""} ${r.n === 0 ? "opacity-45" : ""}`}
+        onClick={() => clickable && setOpen((o) => !o)}
+        title={`${label.title}\nкод: ${r.code}${r.prefix ? "…" : ""}`}
+      >
+        <span className="w-3 text-zinc-600 shrink-0">{clickable ? (open ? "▾" : "▸") : ""}</span>
+        <span className="flex-1 min-w-0 text-muted-foreground">
+          {tag && <span className={`mr-1.5 text-[9px] px-1 py-px rounded border ${tag.cls}`}>{tag.text}</span>}
+          {label.text}
+        </span>
+        <div className="w-24 h-1 bg-zinc-800 rounded-full overflow-hidden shrink-0 hidden sm:block">
+          <div
+            className={`h-full rounded-full ${r.kind === "deferred" ? "bg-amber-500/50" : r.kind === "watching" ? "bg-sky-500/50" : "bg-red-600/50"}`}
+            style={{ width: `${max > 0 ? Math.max(r.n > 0 ? 2 : 0, (r.n / max) * 100) : 0}%` }}
+          />
+        </div>
+        <span className="w-14 text-right font-mono text-zinc-300 shrink-0" title="раз (записей)">
+          {fmt(r.n)}
+        </span>
+        <span className="w-16 text-right font-mono text-zinc-500 shrink-0" title="монет">
+          {r.symbols == null ? "" : `${fmt(r.symbols)} мон.`}
+        </span>
+      </div>
+      {r.note && <div className="pl-5 text-[10px] text-zinc-600">{r.note}</div>}
+      {open && (
+        <div className="pl-5 pb-2 pt-1 space-y-1">
+          {variants.length > 0 && (
+            <div className="text-[10px] font-mono space-y-0.5">
+              {variants.map(([v, n]) => (
+                <div key={v} className="flex gap-2">
+                  <span className="flex-1 text-zinc-500">{rejectReason(v).text}</span>
+                  <span className="text-zinc-400">{fmt(n)}</span>
+                </div>
+              ))}
+            </div>
+          )}
+          <RejectedTokensList pattern={pattern} reason={r.code} prefix={r.prefix} hours={hours} />
+        </div>
+      )}
+    </div>
+  );
+}
+
+function LivePatternCard({ p, hours }: { p: LivePattern; hours: number }) {
+  const [open, setOpen] = useState(true);
+  const [showTokens, setShowTokens] = useState(false);
+  const label = getPatternTgLabel(p.pattern) ?? p.pattern;
+  const all = p.stages.flatMap((s) => s.reasons);
+  const max = Math.max(0, ...all.filter((r) => r.kind !== "info").map((r) => r.n));
+  const rejected = all.filter((r) => r.kind === "rejected").reduce((a, r) => a + r.n, 0);
   return (
     <div className="border border-border/40 rounded-lg bg-card overflow-hidden">
       <button
@@ -220,109 +280,44 @@ function PatternCard({ row }: { row: PatternRow }) {
         ) : (
           <ChevronRight className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
         )}
-
-        <span
-          className="flex-1 min-w-0 text-sm font-mono text-foreground/90 truncate"
-          title={row.pattern}
-        >
+        <span className="flex-1 min-w-0 text-sm font-mono text-foreground/90 truncate" title={p.pattern}>
           {label}
         </span>
-
-        <div className="flex items-center gap-4 shrink-0 text-xs text-muted-foreground">
-          <span className="w-16 text-right">{fmt(row.checked)} пров.</span>
-
-          <div className="w-20 flex items-center gap-1.5">
-            <div className="flex-1 h-1.5 bg-zinc-800 rounded-full overflow-hidden">
-              <div
-                className={`h-full rounded-full transition-all ${passBarColor(row.passRate)}`}
-                style={{ width: `${barW}%` }}
-              />
-            </div>
-            <span
-              className={`w-10 text-right font-mono ${passColor(row.passRate)}`}
-            >
-              {row.passRate.toFixed(1)}%
-            </span>
-          </div>
-
-          <span className="w-14 text-right">
-            {row.passed > 0 ? (
-              <span className="text-green-400 font-mono">
-                {fmt(row.passed)} ✓
-              </span>
-            ) : (
-              <span className="text-zinc-600">0 ✓</span>
-            )}
-          </span>
-        </div>
+        <span className="text-xs text-zinc-500 shrink-0">{fmt(rejected)} отказов</span>
+        <span className={`text-xs font-mono shrink-0 ${p.fired.n > 0 ? "text-green-400" : "text-zinc-600"}`}>
+          {p.fired.n} сигн.
+        </span>
       </button>
-
       {open && (
-        <div className="px-4 pb-3 pt-1 border-t border-border/30">
-          {row.topRejections.length === 0 ? (
-            <p className="text-xs text-zinc-600 italic">
-              нет данных об отклонениях
-            </p>
-          ) : (
-            <div className="space-y-1.5 mt-1 max-h-80 overflow-y-auto pr-1">
-              {row.topRejections.map((r) => (
-                <div key={r.gate} className="flex items-center gap-2 text-xs">
-                  <XCircle className="w-3 h-3 text-red-500/60 shrink-0" />
-                  <span
-                    className="font-mono text-muted-foreground w-72 max-w-[60%] truncate"
-                    title={rejectReason(r.gate).title}
-                  >
-                    {rejectReason(r.gate).text}
+        <div className="px-4 pb-3 pt-1 border-t border-border/30 space-y-2.5">
+          <p className="text-[11px] text-zinc-500 leading-snug">{p.rule}</p>
+          {p.stages.map((st) => (
+            <div key={st.title}>
+              <p className="text-[10px] uppercase tracking-wide text-zinc-500 mb-0.5">{st.title}</p>
+              {st.reasons.map((r) => (
+                <ReasonRow key={r.code} pattern={p.pattern} r={r} max={max} hours={hours} />
+              ))}
+            </div>
+          ))}
+          {p.unknown.length > 0 && (
+            <div className="border border-amber-700/40 rounded p-2">
+              <p className="text-[10px] text-amber-400/90 mb-1">
+                Причины, которых нет в справочнике текущих правил (записаны после перезапуска сервера) — сообщи о них:
+              </p>
+              {p.unknown.map((u) => (
+                <div key={`${u.reason}|${u.kind}`} className="flex gap-2 text-[11px] font-mono">
+                  <span className="flex-1 text-zinc-400 break-all">
+                    {rejectReason(u.reason).text} <span className="text-zinc-600">({u.reason})</span>
                   </span>
-                  <div className="flex-1 h-1 bg-zinc-800 rounded-full overflow-hidden">
-                    <div
-                      className="h-full bg-red-600/50 rounded-full"
-                      style={{ width: `${Math.min(r.pct * 2, 100)}%` }}
-                    />
-                  </div>
-                  <span className="text-zinc-400 w-12 text-right font-mono">
-                    {fmt(r.count)}
-                  </span>
-                  <span className="text-zinc-600 w-12 text-right font-mono">
-                    {r.pct}%
-                  </span>
+                  <span className="text-zinc-300">{fmt(u.n)}</span>
                 </div>
               ))}
             </div>
           )}
-          <button
-            className="mt-2 text-xs text-sky-400 hover:underline"
-            onClick={() => setShowTokens((s) => !s)}
-          >
-            {showTokens ? "Скрыть токены" : "Отклонённые токены (24ч)"}
+          <button className="text-xs text-sky-400 hover:underline" onClick={() => setShowTokens((s) => !s)}>
+            {showTokens ? "Скрыть токены" : `Все отклонённые токены (${Math.min(hours, 72)}ч)`}
           </button>
-          {showTokens && (
-            <div className="mt-1">
-              <RejectedTokensList pattern={row.pattern} />
-            </div>
-          )}
-          <div className="mt-2 flex items-center justify-between text-[10px] text-zinc-600">
-            <span>
-              {row.cycles} цикл(ов) · {fmt(row.checked)} проверок ·{" "}
-              {fmt(row.passed)} прошло
-            </span>
-            {row.topRejections.length > 0 && (
-              <span
-                className={
-                  row.topRejectCoverage >= 80
-                    ? "text-green-500/70"
-                    : row.topRejectCoverage >= 50
-                      ? "text-yellow-500/70"
-                      : "text-zinc-500"
-                }
-              >
-                топ-{row.topRejections.length} из {row.totalGates} гейтов
-                охватывает{" "}
-                <span className="font-mono">{row.topRejectCoverage}%</span>{" "}
-                отказов
-              </span>
-            )}
-          </div>
+          {showTokens && <RejectedTokensList pattern={p.pattern} hours={hours} />}
         </div>
       )}
     </div>
@@ -330,149 +325,70 @@ function PatternCard({ row }: { row: PatternRow }) {
 }
 
 export default function PatternDebug() {
-  const [data, setData] = useState<AggregateResponse | null>(null);
+  const [data, setData] = useState<LiveResponse | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [cycles, setCycles] = useState(20);
-  const [filter, setFilter] = useState("");
-  const [showAllOnly, setShowAllOnly] = useState(false);
+  const [hours, setHours] = useState(24);
   const [tokenQuery, setTokenQuery] = useState("");
 
   const load = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
-      const r = await fetch(
-        `${API_BASE}/api/scanner/pattern-debug/aggregate?cycles=${cycles}`,
-        {
-          headers: {
-            Authorization: `Bearer ${localStorage.getItem("authToken") ?? ""}`,
-          },
-        },
-      );
+      const r = await fetch(`${API_BASE}/api/scanner/pattern-debug/live?hours=${hours}`, {
+        headers: { Authorization: `Bearer ${localStorage.getItem("authToken") ?? ""}` },
+      });
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      setData((await r.json()) as AggregateResponse);
+      setData((await r.json()) as LiveResponse);
     } catch (e) {
       setError(String(e));
     } finally {
       setLoading(false);
     }
-  }, [cycles]);
+  }, [hours]);
 
   useEffect(() => {
     void load();
   }, [load]);
 
-  const filtered =
-    data?.patterns.filter((p) => {
-      if (showAllOnly && p.passed === 0) return false;
-      if (filter) {
-        const q = filter.toLowerCase();
-        return (
-          p.pattern.toLowerCase().includes(q) ||
-          (getPatternTgLabel(p.pattern) ?? "").toLowerCase().includes(q)
-        );
-      }
-      return true;
-    }) ?? [];
-
-  const totalChecked = filtered.reduce((s, r) => s + r.checked, 0);
-  const totalPassed = filtered.reduce((s, r) => s + r.passed, 0);
-
   return (
     <div className="flex flex-col h-full overflow-hidden">
-      {/* Header */}
       <div className="border-b border-border/50 px-5 py-3 shrink-0">
         <div className="flex items-center justify-between gap-3 flex-wrap">
           <div>
-            <h1 className="text-sm font-semibold text-foreground">
-              PDB Агрегат
-            </h1>
+            <h1 className="text-sm font-semibold text-foreground">PDB — причины отказов</h1>
             <p className="text-[11px] text-muted-foreground mt-0.5">
-              Паттерны · проверено / прошло / топ-причины отказа
+              Только работающие паттерны и только причины их текущих правил · клик по причине — монеты и точные значения
             </p>
           </div>
-
           <div className="flex items-center gap-2 shrink-0">
             <select
-              value={cycles}
-              onChange={(e) => setCycles(Number(e.target.value))}
+              value={hours}
+              onChange={(e) => setHours(Number(e.target.value))}
               className="bg-zinc-900 border border-border/40 rounded text-xs text-foreground px-2 py-1"
             >
-              {[5, 10, 20, 50, 100].map((n) => (
+              {[6, 24, 72, 168].map((n) => (
                 <option key={n} value={n}>
-                  {n} циклов
+                  {n < 168 ? `${n} ч` : "7 дней"}
                 </option>
               ))}
             </select>
-
-            <button
-              onClick={() => setShowAllOnly((o) => !o)}
-              className={`flex items-center gap-1 text-xs px-2 py-1 rounded border transition-colors ${
-                showAllOnly
-                  ? "border-green-500/50 bg-green-500/10 text-green-400"
-                  : "border-border/40 text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              <CheckCircle2 className="w-3 h-3" />
-              только с fires
-            </button>
-
             <button
               onClick={() => void load()}
               disabled={loading}
               className="flex items-center gap-1.5 text-xs bg-zinc-800 hover:bg-zinc-700 border border-border/40 rounded px-3 py-1.5 transition-colors disabled:opacity-50"
             >
-              <RefreshCw
-                className={`w-3 h-3 ${loading ? "animate-spin" : ""}`}
-              />
+              <RefreshCw className={`w-3 h-3 ${loading ? "animate-spin" : ""}`} />
               Обновить
             </button>
           </div>
         </div>
-
-        {/* Search + stats */}
-        <div className="flex items-center gap-3 mt-2">
-          <div className="flex items-center gap-1.5 flex-1 min-w-0">
-            <Filter className="w-3 h-3 text-muted-foreground shrink-0" />
-            <input
-              type="text"
-              placeholder="Фильтр паттернов..."
-              value={filter}
-              onChange={(e) => setFilter(e.target.value)}
-              className="bg-transparent text-xs text-foreground placeholder:text-muted-foreground/50 outline-none flex-1"
-            />
-          </div>
-          {data && (
-            <div className="flex items-center gap-3 text-[11px] text-muted-foreground shrink-0">
-              <span>
-                Цикл{" "}
-                <span className="text-foreground font-mono">
-                  #{data.latestCycle}
-                </span>
-              </span>
-              <span>{filtered.length} паттернов</span>
-              <span className="text-zinc-500">
-                {fmt(totalChecked)} проверок
-              </span>
-              {totalPassed > 0 && (
-                <span className="text-green-400">
-                  {fmt(totalPassed)} прошло
-                </span>
-              )}
-            </div>
-          )}
-        </div>
       </div>
 
-      {/* Body */}
-      <div className="flex-1 overflow-y-auto px-4 py-3 space-y-1.5">
+      <div className="flex-1 overflow-y-auto px-4 py-3 space-y-2">
         {error && (
-          <div className="text-red-400 text-sm bg-red-900/20 rounded p-3 border border-red-800/40">
-            {error}
-          </div>
+          <div className="text-red-400 text-sm bg-red-900/20 rounded p-3 border border-red-800/40">{error}</div>
         )}
-
         {loading && !data && (
           <div className="flex items-center justify-center mt-12 gap-2 text-muted-foreground text-sm">
             <RefreshCw className="w-4 h-4 animate-spin" />
@@ -480,63 +396,9 @@ export default function PatternDebug() {
           </div>
         )}
 
-        {/* Global top rejection gates (aggregated across all patterns, current cycle snapshot) */}
-        {data &&
-          Object.keys(data.liveSnapshot).length > 0 &&
-          (() => {
-            const gateSum = new Map<string, number>();
-            for (const snap of Object.values(data.liveSnapshot)) {
-              for (const [gate, cnt] of Object.entries(snap.rejectedAt ?? {})) {
-                gateSum.set(gate, (gateSum.get(gate) ?? 0) + cnt);
-              }
-            }
-            const top = [...gateSum.entries()]
-              .sort((a, b) => b[1] - a[1])
-              .slice(0, 10);
-            const total = top.reduce((s, [, c]) => s + c, 0);
-            if (top.length === 0) return null;
-            return (
-              <div className="border border-border/30 rounded-lg p-3 mb-2">
-                <p className="text-[10px] text-zinc-500 mb-2 font-medium uppercase tracking-wide">
-                  Топ причин отказа · все паттерны · текущий цикл
-                </p>
-                <div className="space-y-1">
-                  {top.map(([gate, cnt]) => {
-                    const pct = total > 0 ? Math.round((cnt / total) * 100) : 0;
-                    return (
-                      <div
-                        key={gate}
-                        className="flex items-center gap-2 text-[10px]"
-                      >
-                        <span
-                          className="font-mono text-zinc-500 w-48 truncate shrink-0"
-                          title={rejectReason(gate).title}
-                        >
-                          {rejectReason(gate).text}
-                        </span>
-                        <div className="flex-1 h-1 bg-zinc-800 rounded-full overflow-hidden">
-                          <div
-                            className="h-full bg-red-600/40 rounded-full"
-                            style={{ width: `${Math.min(pct * 2, 100)}%` }}
-                          />
-                        </div>
-                        <span className="text-zinc-400 w-10 text-right font-mono shrink-0">
-                          {fmt(cnt)}
-                        </span>
-                        <span className="text-zinc-600 w-8 text-right font-mono shrink-0">
-                          {pct}%
-                        </span>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            );
-          })()}
-
-        <div className="border border-border/30 rounded-lg p-3 mb-2">
+        <div className="border border-border/30 rounded-lg p-3">
           <p className="text-[10px] text-zinc-500 mb-2 font-medium uppercase tracking-wide">
-            Поиск токена · причины отказа по всем паттернам · 24ч
+            Поиск токена · последняя причина по каждому паттерну · {Math.min(hours, 72)}ч
           </p>
           <input
             type="text"
@@ -545,55 +407,10 @@ export default function PatternDebug() {
             onChange={(e) => setTokenQuery(e.target.value)}
             className="bg-zinc-900 border border-border/40 rounded text-xs text-foreground px-2 py-1 mb-2 w-48"
           />
-          {tokenQuery.trim().length >= 2 && (
-            <RejectedTokensList symbol={tokenQuery.trim()} />
-          )}
+          {tokenQuery.trim().length >= 2 && <RejectedTokensList symbol={tokenQuery.trim()} hours={hours} />}
         </div>
 
-        {filtered.map((row) => (
-          <PatternCard key={row.pattern} row={row} />
-        ))}
-
-        {filtered.length === 0 && data && !loading && (
-          <div className="text-zinc-600 text-sm text-center mt-8">
-            {filter
-              ? `Паттерны не найдены: "${filter}"`
-              : "Нет данных в pattern_debug_log"}
-          </div>
-        )}
-
-        {/* Live snapshot */}
-        {data && Object.keys(data.liveSnapshot).length > 0 && (
-          <div className="mt-4 border border-border/30 rounded-lg p-3">
-            <p className="text-[10px] text-zinc-500 mb-2 font-medium uppercase tracking-wide">
-              Live snapshot (текущий цикл)
-            </p>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-1">
-              {Object.entries(data.liveSnapshot)
-                .filter(([p]) => !p.startsWith("liqgate_"))
-                .sort((a, b) => b[1].checked - a[1].checked)
-                .map(([pattern, e]) => (
-                  <div
-                    key={pattern}
-                    className="flex items-center gap-1.5 text-[10px]"
-                  >
-                    <span
-                      className="text-zinc-600 font-mono truncate flex-1"
-                      title={pattern}
-                    >
-                      {getPatternTgLabel(pattern) ?? pattern}
-                    </span>
-                    <span className="text-zinc-500 shrink-0">{e.checked}→</span>
-                    <span
-                      className={`shrink-0 font-mono ${e.passed > 0 ? "text-green-400" : "text-zinc-600"}`}
-                    >
-                      {e.passed}
-                    </span>
-                  </div>
-                ))}
-            </div>
-          </div>
-        )}
+        {data?.patterns.map((p) => <LivePatternCard key={p.pattern} p={p} hours={hours} />)}
       </div>
     </div>
   );

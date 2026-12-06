@@ -5,6 +5,15 @@ import {
   type Response,
 } from "express";
 import { getCached, setCached } from "../lib/routeCache.js";
+import {
+  IB_PRICE_NOT_QUALIFIED,
+  PDB_CATALOG,
+  PDB_LIVE_PATTERN_KEYS,
+  PDB_SERVER_STARTED_AT,
+  pdbCatalogCode,
+  pdbCatalogCodes,
+} from "../lib/pdb-catalog.js";
+import { ibSeqCycleStats } from "../lib/ib-vsa-seq.js";
 import { TRACKED_SIGNALS_WITH_CORE_SQL } from "../lib/core-settlement-stats.js";
 import { getLcWaitingShadowReport } from "../lib/lc-waiting-shadow.js";
 import { getLcRepeatWatchReport } from "../lib/lc-repeat-watch.js";
@@ -6472,6 +6481,25 @@ router.get("/admin/backtest-spot-mcap", requireAdminToken, async (req, res) => {
   }
 });
 
+// Owner 2026-12-06 (PDB): rows of the live patterns whose reason belongs to the live rules (pdb-catalog.ts), or any
+// reason written after this server start (a reason missing from the catalog must still be visible). Record-only
+// notes (*_observed) are never rejections.
+const likeEscape = (v: string) => v.replace(/[\\%_]/g, (m) => `\\${m}`);
+function pdbLiveReasonSql(onlyPattern?: string) {
+  const parts = PDB_CATALOG.filter((d) => !onlyPattern || d.key === onlyPattern).map((d) => {
+    const { exact, prefixes } = pdbCatalogCodes(d.key);
+    const conds = [
+      ...(exact.length ? [sql`decision_reason IN (${sql.join(exact.map((e) => sql`${e}`), sql`, `)})`] : []),
+      ...prefixes.map((pr) => sql`decision_reason LIKE ${likeEscape(pr) + "%"}`),
+      sql`decision_at >= ${new Date(PDB_SERVER_STARTED_AT)}`,
+    ];
+    return sql`(pattern_key = ${d.key} AND (${sql.join(conds, sql` OR `)}))`;
+  });
+  return sql`(${parts.length ? sql.join(parts, sql` OR `) : sql`false`})
+    AND decision_reason NOT LIKE ${"%" + likeEscape("_observed")}
+    AND decision_reason NOT LIKE ${likeEscape("flow_observed_") + "%"}`;
+}
+
 // GET /api/scanner/pattern-debug/rejected-tokens?hours=3&pattern=&symbol=
 // Последняя причина отказа по каждому токену и паттерну (scan_reject_log).
 router.get(
@@ -6491,8 +6519,10 @@ router.get(
             .toUpperCase()
             .replace(/[^A-Z0-9_-]/g, "")
         : "";
+    // Owner 2026-12-06: one catalog reason (exact, or every reason under a prefix code).
+    const reasonCode = typeof req.query.reason === "string" ? req.query.reason.trim() : "";
+    const reasonIsPrefix = req.query.prefix === "1";
     try {
-      const hidden = PDB_HIDDEN_PATTERN_KEYS;
       // Source: pattern_decision_snapshots (covers every active pattern incl.
       // liquidation_cascade, with the reject-time price). Candle extremes come
       // from stored post-decision 15m trajectory when it exists.
@@ -6514,18 +6544,14 @@ router.get(
                  ${pattern ? sql`AND pattern_key = ${pattern}` : sql``}
                  ${symbol ? sql`AND symbol ILIKE ${symbol + "%"}` : sql``}
                  ${
-                   hidden.length > 0
-                     ? sql`AND pattern_key NOT IN (${sql.join(
-                         hidden.map((h) => sql`${h}`),
-                         sql`, `,
-                       )})`
+                   reasonCode
+                     ? reasonIsPrefix
+                       ? sql`AND decision_reason LIKE ${likeEscape(reasonCode) + "%"}`
+                       : sql`AND decision_reason = ${reasonCode}`
                      : sql``
                  }
-               -- Owner 2026-12-06: the exact reason wins over a generic "no setup" row of the same cycle.
-               ORDER BY symbol, pattern_key, decision_at DESC,
-                        (decision_reason IN ('no_live_pattern_matched',
-                                             'pattern_evaluation_not_scheduled_in_supplemental_scan',
-                                             'pattern_decision_not_recorded')) ASC
+                 AND ${pdbLiveReasonSql(pattern || undefined)}
+               ORDER BY symbol, pattern_key, decision_at DESC
             ) d
             ORDER BY cycle_at DESC
             LIMIT 3000
@@ -6577,6 +6603,107 @@ router.get(
     } catch (err) {
       req.log.error({ err }, "pattern-debug rejected-tokens error");
       res.status(500).json({ error: "DB error" });
+    }
+  },
+);
+
+// GET /api/scanner/pattern-debug/live?hours=24 — Owner 2026-12-06: the live patterns only, every reason their current
+// rules can give (pdb-catalog.ts, zero counts too), counted from pattern_decision_snapshots over the window.
+router.get(
+  "/scanner/pattern-debug/live",
+  requireAdminToken,
+  async (req, res) => {
+    const rawHours = Number(req.query.hours ?? 24);
+    const hours = Number.isFinite(rawHours) ? Math.min(Math.max(rawHours, 1), 168) : 24;
+    try {
+      const counts = await db.execute(sql`
+        SELECT pattern_key, decision_kind, decision_reason,
+               count(*)::int AS n, count(DISTINCT symbol)::int AS symbols,
+               max(decision_at) AS last_at
+          FROM pattern_decision_snapshots
+         WHERE decision_at > now() - (${hours} * interval '1 hour')
+           AND decision_kind IN ('rejected', 'blocked', 'deferred', 'watching')
+           AND ${pdbLiveReasonSql()}
+         GROUP BY 1, 2, 3
+      `);
+      const fired = await db.execute(sql`
+        SELECT sentiment_key, count(*)::int AS n, count(DISTINCT symbol)::int AS symbols
+          FROM tracked_signals
+         WHERE detected_at > now() - (${hours} * interval '1 hour')
+           AND sentiment_key IN (${sql.join(PDB_LIVE_PATTERN_KEYS.map((k) => sql`${k}`), sql`, `)})
+           AND status::text <> 'reclassified'
+         GROUP BY 1
+      `);
+      const firedBy = new Map(
+        fired.rows.map((r) => {
+          const row = r as { sentiment_key: string; n: number; symbols: number };
+          return [row.sentiment_key, { n: Number(row.n), symbols: Number(row.symbols) }] as const;
+        }),
+      );
+      type Cell = { n: number; symbols: number; lastAt: string | null; variants: Record<string, number> };
+      const byCode = new Map<string, Cell>();
+      const unknown: { pattern: string; reason: string; kind: string; n: number; symbols: number; lastAt: string | null }[] = [];
+      for (const r of counts.rows) {
+        const row = r as { pattern_key: string; decision_kind: string; decision_reason: string; n: number; symbols: number; last_at: unknown };
+        const lastAt = row.last_at ? new Date(String(row.last_at)).toISOString() : null;
+        const code = pdbCatalogCode(row.pattern_key, row.decision_reason);
+        if (!code) {
+          unknown.push({ pattern: row.pattern_key, reason: row.decision_reason, kind: row.decision_kind, n: Number(row.n), symbols: Number(row.symbols), lastAt });
+          continue;
+        }
+        const key = `${row.pattern_key}|${code}`;
+        const cell = byCode.get(key) ?? { n: 0, symbols: 0, lastAt: null, variants: {} };
+        cell.n += Number(row.n);
+        // distinct coins per exact reason; for prefix codes this sums variants (a coin may be counted twice)
+        cell.symbols += Number(row.symbols);
+        if (row.decision_reason !== code) cell.variants[row.decision_reason] = (cell.variants[row.decision_reason] ?? 0) + Number(row.n);
+        if (lastAt && (!cell.lastAt || lastAt > cell.lastAt)) cell.lastAt = lastAt;
+        byCode.set(key, cell);
+      }
+      const since = Date.now() - hours * 3_600_000;
+      const ibStats = ibSeqCycleStats.filter((x) => x.hourEnd > since);
+      const ibChecked = ibStats.reduce((a, x) => a + x.checked, 0);
+      const ibPriced = ibStats.reduce((a, x) => a + x.priceQualified, 0);
+      const patterns = PDB_CATALOG.map((d) => ({
+        pattern: d.key,
+        rule: d.rule,
+        fired: firedBy.get(d.key) ?? { n: 0, symbols: 0 },
+        stages: d.stages.map((st) => ({
+          title: st.title,
+          reasons: st.reasons.map((x) => {
+            if (x.code === IB_PRICE_NOT_QUALIFIED) {
+              return {
+                code: x.code,
+                prefix: false,
+                kind: x.kind ?? "rejected",
+                n: ibChecked - ibPriced,
+                symbols: null,
+                lastAt: ibStats.length ? new Date(ibStats[ibStats.length - 1]!.hourEnd).toISOString() : null,
+                variants: {},
+                note: ibStats.length
+                  ? `${ibStats.length} ч. проверок: проверено ${ibChecked} монето-часов, ценовую часть прошли ${ibPriced}`
+                  : "нет данных с момента последнего перезапуска сервера",
+              };
+            }
+            const cell = byCode.get(`${d.key}|${x.code}`);
+            return {
+              code: x.code,
+              prefix: x.prefix === true,
+              kind: x.kind ?? "rejected",
+              n: cell?.n ?? 0,
+              symbols: cell?.symbols ?? 0,
+              lastAt: cell?.lastAt ?? null,
+              variants: cell?.variants ?? {},
+              note: null,
+            };
+          }),
+        })),
+        unknown: unknown.filter((u) => u.pattern === d.key),
+      }));
+      res.json({ hours, serverStartedAt: new Date(PDB_SERVER_STARTED_AT).toISOString(), patterns });
+    } catch (err) {
+      req.log.error({ err }, "pattern-debug/live error");
+      res.status(500).json({ error: String(err) });
     }
   },
 );

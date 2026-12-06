@@ -333,6 +333,7 @@ import {
   SPOT_TAKER_HEAVY_SELL,
 } from "./scanner-patterns.js";
 import { getLcScanDecisionForSymbol } from "./liq-cascade-watcher.js";
+import { PDB_LIVE_PATTERN_KEYS, pdbCatalogCode } from "./pdb-catalog.js";
 import {
   prescanTelemetryOutboxStore,
   type PrescanTelemetryItem,
@@ -772,8 +773,8 @@ function neonLevelQueueCandidateId(decisionMetrics: unknown): number | null {
   return typeof id === "number" && Number.isInteger(id) && id > 0 ? id : null;
 }
 
-async function recordNeonLevelReject(symbol: string, reason: string): Promise<void> {
-  setStealthV2Verdict(symbol, reason, /error|expired|retry/.test(reason) ? "deferred" : "rejected");
+async function recordNeonLevelReject(symbol: string, reason: string, evidence?: Record<string, unknown>): Promise<void> {
+  setStealthV2Verdict(symbol, reason, /error|_retry_/.test(reason) && !/expired/.test(reason) ? "deferred" : "rejected", evidence);
   try {
     await persistStealthNeonLevelReject({ symbol, reason });
   } catch (error) {
@@ -1125,7 +1126,11 @@ async function runStealthNeonLevel(now = Date.now()): Promise<void> {
             const breakZones = dayZones.filter((zone) => zone.count >= STEALTH_MIN_ZONE_PIVOTS);
             const cross = neonLevelCrossing4h(candles, h4Start, breakZones, prevDayClose);
             if (!cross && prevDayClose != null && neonLevelCrossing4h(candles, h4Start, breakZones)) {
-              await recordNeonLevelReject(symbol, "stealth_neon_level_zone_was_support");
+              await recordNeonLevelReject(symbol, "stealth_neon_level_zone_was_support", {
+                candle4hAt: new Date(h4Start).toISOString(),
+                close: lastBar.close,
+                prevDayClose,
+              });
             } else if (!cross) {
               // Owner 2026-12-06 (PDB): the exact reason when there is no breakout to check.
               const singlePivot = neonLevelCrossing4h(candles, h4Start, dayZones, prevDayClose);
@@ -1149,7 +1154,12 @@ async function runStealthNeonLevel(now = Date.now()): Promise<void> {
             const wickPct = cross ? upperWickPct(lastBar) : null;
             const wickPass = wickPct != null && wickPct < STEALTH_MAX_UPPER_WICK_PCT;
             if (cross && !wickPass) {
-              await recordNeonLevelReject(symbol, "stealth_neon_level_upper_wick_50pct");
+              await recordNeonLevelReject(symbol, "stealth_neon_level_upper_wick_50pct", {
+                candle4hAt: new Date(h4Start).toISOString(),
+                close: lastBar.close,
+                upperWickPct: wickPct,
+                level: cross?.level ?? null,
+              });
             }
             const risePass = cross != null && wickPass;
             // Owner 2026-11-28: only a breakout with expanding volatility — 4H ATR14 ≥ 100% of ATR50.
@@ -2069,13 +2079,6 @@ export function _pdbReject(
   },
 ) {
   const context = _pdbCtx.value;
-  if (key === "stealth_breakout" && context) {
-    const v2 = stealthV2For(context.symbol, gate);
-    if (v2) {
-      gate = v2.reason;
-      options = { ...(options ?? {}), decisionKind: v2.kind, decisionMetrics: { ...(options?.decisionMetrics ?? {}), ...v2.evidence } };
-    }
-  }
   const e = (lastPatternDebug[key] ??= _pdbNew());
   e.rejectedAt[gate] = (e.rejectedAt[gate] ?? 0) + 1;
   if (context) {
@@ -2258,48 +2261,38 @@ async function consumeStealthArmLogged(
   await markStealthArmConsumed(armId, reason);
 }
 
-// Owner 2026-12-06 (PDB): the exact Stealth decision per symbol, from the last 4H-close scan (Stealth v2 = the
-// ABNeon-level breakout). The old range / structure method still runs for the record; its reasons are replaced
-// by this verdict in the PDB so the owner sees why the live rule did not fire.
-const stealthV2Verdict = new Map<
-  string,
-  { reason: string; kind: "rejected" | "blocked" | "deferred"; at: number; evidence?: Record<string, unknown> }
->();
+// Owner 2026-12-06 (PDB): the exact Stealth v2 decision (the ABNeon-level breakout) is written once per symbol, 4H
+// candle and reason at the moment it is made — independent of the general scan loop and its gates. The old range /
+// structure method still runs for the record; its reasons are not written (see _symRej).
+const stealthV2Recorded = new Map<string, string>();
+/** Owner 2026-12-06 (PDB): last written ABNeon verdict per symbol (reason | 4H bucket). */
+const abneonVerdictRecorded = new Map<string, string>();
 function setStealthV2Verdict(
   symbol: string,
   reason: string,
   kind: "rejected" | "blocked" | "deferred",
   evidence?: Record<string, unknown>,
 ): void {
-  if (stealthV2Verdict.size > 5000) stealthV2Verdict.clear();
-  stealthV2Verdict.set(symbol, { reason, kind, at: Date.now(), evidence });
-}
-const STEALTH_LEGACY_REASON_PREFIXES = [
-  "range_",
-  "armed_",
-  "structure_4h_",
-  "breakout_4h_",
-  "breakout_candle_",
-  "breakout_active_",
-  "breakout_entry_window",
-  "breakout_rejected",
-  "refinement_30m_",
-  "stealth_r1h_",
-  "stealth_r4h_",
-  "inside_wider_active_range",
-  "stealth_spot_volume_unavailable",
-  "stealth_unclassified_decision_state",
-];
-function stealthV2For(
-  symbol: string,
-  reason: string,
-): { reason: string; kind: "rejected" | "blocked" | "deferred"; evidence: Record<string, unknown> } | null {
-  if (!STEALTH_LEGACY_REASON_PREFIXES.some((prefix) => reason.startsWith(prefix))) return null;
-  const v = stealthV2Verdict.get(symbol);
-  const fresh = v !== undefined && Date.now() - v.at < 8 * 3_600_000;
-  return fresh
-    ? { reason: v.reason, kind: v.kind, evidence: { stealthV2: v.evidence ?? null, legacyRangeReason: reason } }
-    : { reason: "stealth_v2_not_scanned", kind: "deferred", evidence: { legacyRangeReason: reason } };
+  const key = `${reason}|${Math.floor(Date.now() / (4 * 3_600_000))}`;
+  if (stealthV2Recorded.get(symbol) === key) return;
+  if (stealthV2Recorded.size > 5000) stealthV2Recorded.clear();
+  stealthV2Recorded.set(symbol, key);
+  // Written straight to the decision store: this scan runs on its own timer, not inside the scanner cycle.
+  const close = typeof evidence?.close === "number" && evidence.close > 0 ? evidence.close : null;
+  void recordPatternDecisionEventsBatch([
+    {
+      eventKey: `stealth_v2:${symbol}:${key}`,
+      symbol,
+      patternKey: "stealth_breakout",
+      decisionKind: kind,
+      reason,
+      decisionAt: new Date(),
+      entryPrice: close,
+      metrics: evidence ? { stealthV2: evidence } : {},
+      provenance: { record: "stealth_v2", capture: "live_4h_close" },
+      source: "stealth_v2",
+    },
+  ]).catch(() => undefined);
 }
 // Generic "no setup" rows are skipped when the same pattern already has its exact reason in this cycle.
 const GENERIC_REJECT_REASONS = new Set([
@@ -2333,14 +2326,17 @@ function _symRej(
     _symRejSpecific.clear();
     _symRejDedupCycleMs = cycleMs;
   }
-  if (pattern === "stealth_breakout") {
-    const v2 = stealthV2For(symbol, reason);
-    if (v2) {
-      reason = v2.reason;
-      decisionKind = v2.kind;
-      decisionMetrics = { ...(decisionMetrics ?? {}), ...v2.evidence };
-    }
-  }
+  // Owner 2026-12-06 (PDB: only reasons that exist today). Retired rules still run for the record in this
+  // scanner, but their reasons are not decisions any more and are not written:
+  //  • Impulse Buy is decided only by the 1H Lucy's VSA cycle (watcher, ib-vsa-seq.ts) — the old 30m path here is off;
+  //  • the range / structure Stealth method and the R8 ABNeon detector (see below);
+  //  • generic "no setup" markers and decommissioned patterns.
+  if (pattern === "impulse_buy") return;
+  if (reason === "pattern_decommissioned") return;
+  if (GENERIC_REJECT_REASONS.has(reason) && (PDB_LIVE_PATTERN_KEYS as readonly string[]).includes(pattern)) return;
+  // Stealth and ABNeon: only the reasons of the live rules (pdb-catalog.ts) — the old range Stealth, the R8 ABNeon
+  // detector and the record-only notes (*_observed) keep running for the record but are not decisions.
+  if ((pattern === "stealth_breakout" || pattern === "neon_support_bounce") && pdbCatalogCode(pattern, reason) === null) return;
   {
     const specificKey = `${pattern}\u0000${symbol}`;
     if (GENERIC_REJECT_REASONS.has(reason)) {
@@ -2585,12 +2581,11 @@ function recordImpulseBuyShadowCandidate(input: {
   })();
 }
 
-const LIVE_PATTERNS_FOR_REJECT_GAPS = [
-  "stealth_breakout",
-  "impulse_buy",
-  "neon_support_bounce",
+// Owner 2026-12-06: Impulse Buy (1H Lucy's VSA cycle), Stealth v2 (4H-close level scan) and ABNeon (its own evaluation)
+// write their verdicts where they are decided — no gap markers for them from this loop.
+const LIVE_PATTERNS_FOR_REJECT_GAPS: readonly string[] = [
   "liquidation_cascade",
-] as const;
+];
 
 // Decision-event batches whose scan_reject_log rows are already committed but
 // whose pattern_decision_snapshots write failed. Retried without re-inserting
@@ -7701,7 +7696,6 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
               kind: "rejected",
               evidence: w4Evidence,
             };
-            _symRej(symbol, "neon_support_bounce", w4Colour == null ? "abneon_white4h_volume_unavailable" : "abneon_white4h_not_white", null, null, null, null, "rejected", w4Evidence);
           }
         }
       }
@@ -7767,7 +7761,6 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
                   ? "abneon_reclaim_not_first_bright"
                   : "abneon_reclaim_not_white";
             _abneonV4Verdict = { reason: rcReason, kind: "rejected", evidence: rcEvidence };
-            _symRej(symbol, "neon_support_bounce", rcReason, null, null, null, null, "rejected", rcEvidence);
           }
         }
       }
@@ -7798,6 +7791,31 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
         persistedStatus: persistedSupport?.status ?? null,
         persistedLiveEligible: persistedSupport?.liveEligible ?? null,
       });
+      // Owner 2026-12-06 (PDB): the exact v4 / reclaim verdict is written here, once per symbol, 4H candle and reason,
+      // for every coin the ABNeon evaluation reaches (the general scan loop and its gates do not decide ABNeon).
+      // «Waiting for the next 4H close» is not a decision and is not written.
+      {
+        const _abReason = _v4Diag ? _v4Diag.reason : effectiveReason === "qualified_event_not_live_eligible" ? effectiveReason : null;
+        if (_abReason && _abReason !== "abneon_v4_wait_4h_close") {
+          const _abKey = `${_abReason}|${Math.floor(Date.now() / (4 * 3_600_000))}`;
+          if (abneonVerdictRecorded.get(symbol) !== _abKey) {
+            if (abneonVerdictRecorded.size > 5000) abneonVerdictRecorded.clear();
+            abneonVerdictRecorded.set(symbol, _abKey);
+            _symRej(
+              symbol,
+              "neon_support_bounce",
+              _abReason,
+              null,
+              null,
+              null,
+              null,
+              _v4Diag ? (_v4Diag.kind === "deferred" ? "deferred" : "rejected") : "blocked",
+              { abneonV4: _v4Diag ? _v4Diag.evidence : null, r8Reason: _v4Diag ? effectiveReason : null },
+              parseFloat(ticker.lastPrice) || null,
+            );
+          }
+        }
+      }
       const neonLastPrice = parseFloat(ticker.lastPrice);
       const neonNearZone =
         neonTouchPossible &&
@@ -12817,7 +12835,9 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
                 const zoneBottom =
                   numberOrNull(detectorEvidence.supportBottom) ??
                   numberOrNull(nearestZone.bottom);
-                _pdbReject("neon_support_bounce", reason, {
+                // Owner 2026-12-06 (PDB): the verdict itself is written by the ABNeon evaluation; here only a coin the
+                // evaluation did not reach (or that failed) is written, so it is visible.
+                if (reason === "neon_evaluation_not_recorded" || status === "error") _pdbReject("neon_support_bounce", reason, {
                   decisionKind,
                   decisionMetrics: {
                     abneonDecision: diagnostic,

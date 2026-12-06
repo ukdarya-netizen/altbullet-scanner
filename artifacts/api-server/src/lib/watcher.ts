@@ -29,6 +29,7 @@ import {
   loadClosed1h,
   loadIbSeqVolumes,
   LUCY_COLOUR_RU,
+  recordIbSeqCycleStat,
 } from "./ib-vsa-seq.js";
 import { recordPatternDecisionEvent } from "./pattern-decision-history.js";
 import { isAnalysisBlockedSymbol as isIbSeqBlockedSymbol } from "./excluded-signal-symbols.js";
@@ -17053,6 +17054,7 @@ async function runIbVsaSeqCycle(hourEnd: number): Promise<void> {
       logger.error({ err, symbol }, "IB VSA sequence: candidate failed");
     }
   }
+  recordIbSeqCycleStat({ hourEnd, checked: tickers.length, priceQualified: priced.length, fired });
   logger.info({ hour: new Date(signalCandle).toISOString(), checked: tickers.length, priceQualified: priced.length, fired }, "IB VSA sequence cycle done");
 }
 

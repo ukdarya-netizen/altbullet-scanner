@@ -119,7 +119,11 @@ export async function recordLiqCascadeObservation(input: {
             FROM canonical_observation o
             -- Owner 2026-11-26: the decision snapshot is the real verdict, never the
             -- non-terminal "candle still open" wait.
+            -- Owner 2026-12-06: the same for the white-hour wait (detection hour still open) and the liquidation-decay
+            -- wait (15m liquidations not in yet) — they are waits, not the verdict.
             WHERE o.reason IS DISTINCT FROM 'detection_candle_pending'
+              AND o.reason IS DISTINCT FROM 'white_hour_pending'
+              AND o.reason IS DISTINCT FROM 'liq_decay_unavailable'
             ON CONFLICT (event_key) DO NOTHING
           `)
         : db.execute(sql`
