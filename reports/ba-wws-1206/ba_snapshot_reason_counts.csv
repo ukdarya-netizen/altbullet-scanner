@@ -1,0 +1,17 @@
+decision_reason,rows
+pattern_decommissioned,72671
+price24h_too_high_5pct,1117
+oi_too_low,996
+prev_oi_not_building,731
+,595
+expired,326
+vol_low_with_oi,247
+oi1h_negative,119
+fut_vol_low,110
+fired,62
+slow_oi1h_too_hot,46
+cvd_negative,8
+cvd_unavail,8
+confirmed,6
+oi4h_unwinding,6
+oi4h_too_hot_10.5pct,1
