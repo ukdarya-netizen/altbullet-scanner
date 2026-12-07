@@ -268,7 +268,7 @@ export async function buildDailyReport(): Promise<string> {
 /** Watcher daily report body (scheduled 22:00 Samara): closed positions of the Samara day only. */
 export function formatDailyClosedReport(closedRows: readonly TrackedSignal[], dateLabel: string): string[] {
   const lines: string[] = [`📊 <b>DAILY REPORT — AltBullet Watcher</b>`, `<i>${dateLabel}</i>`, ``];
-  if (closedRows.length === 0) lines.push(`Сегодня закрытых сделок нет.`, ``);
+  if (closedRows.length === 0) lines.push(`Закрытых сделок за этот период нет.`, ``);
   else lines.push(...formatClosedTradeSections(closedRows));
   return lines;
 }

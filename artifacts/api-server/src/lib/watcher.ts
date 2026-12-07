@@ -6199,28 +6199,34 @@ export async function sendDailyReport(
     if (!claimed) return;
   }
 
-  // Граница — полночь самарского времени (UTC+4).
-  // Было: Date.now() - 24h (скользящее окно) → одни и те же сигналы попадали в 2 отчёта подряд
-  // если оба отчёта запустились с интервалом <24h (перезапуск, ручной вызов, дрейф расписания).
-  // Теперь: строгая граница по календарному дню Самары — дубликаты исключены.
-  const samaraMidnightMs =
-    Math.floor((Date.now() + 4 * 3_600_000) / 86_400_000) * 86_400_000 -
-    4 * 3_600_000;
-  const since = new Date(samaraMidnightMs);
+  // Owner 2026-12-07: the window is report-to-report — [22:00 Samara yesterday, 22:00 Samara today) = [18:00 UTC, 18:00 UTC).
+  // It was "since Samara midnight": positions closed 22:00–24:00 fell into no report (AVAAI 06.12 22:52).
+  // A late or catch-up run (missed-report guard) reports the last full window; a manual run from the dashboard
+  // shows what closed since the last report. +5 min tolerance: the timer may fire a few ms before 18:00 UTC.
+  const DAY_MS = 86_400_000;
+  const REPORT_UTC_MS = 18 * 3_600_000;
+  const lastBoundary =
+    Math.floor((Date.now() + 5 * 60_000 - REPORT_UTC_MS) / DAY_MS) * DAY_MS + REPORT_UTC_MS;
+  const manualRun = Boolean(targetChatId) || bypassDedupe;
+  const since = new Date(manualRun ? lastBoundary : lastBoundary - DAY_MS);
+  const until = new Date(manualRun ? Math.max(Date.now(), lastBoundary) : lastBoundary);
 
   // Owner 2026-11-29: the daily report lists only closed positions, each with all details; open ones are not written.
   const closedToday = (
     await db
       .select()
       .from(trackedSignalsTable)
-      .where(sql`${trackedSignalsTable.closedAt} >= ${since}`)
+      .where(sql`${trackedSignalsTable.closedAt} >= ${since} AND ${trackedSignalsTable.closedAt} < ${until}`)
   ).filter((s) =>
     ["profit", "bu_stop", "breakeven", "stop_loss", "expired", "cancelled"].includes(s.status),
   );
 
+  const fmtSamara = (d: Date) =>
+    d.toLocaleString("ru-RU", { timeZone: "Europe/Samara", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+  const reportDay = new Date(until.getTime() - 1);
   const lines: string[] = formatDailyClosedReport(
     closedToday,
-    new Date().toLocaleString("ru-RU", { timeZone: "Europe/Samara", day: "2-digit", month: "long", year: "numeric" }),
+    `${reportDay.toLocaleString("ru-RU", { timeZone: "Europe/Samara", day: "2-digit", month: "long", year: "numeric" })} · закрытые с ${fmtSamara(since)} до ${fmtSamara(until)} (Самара)`,
   );
 
   const dailyEstimate = summarizePnlWithEstimatedBuStop(closedToday);
@@ -6234,7 +6240,7 @@ export async function sendDailyReport(
   lines.push(``, `#ежедневный_отчет #daily_report`);
 
   const fullText = telegramReportPlainText(lines.join("\n"));
-  await sendPhotoTo(DAILY_REPORT_IMG, fullText, targetChatId, reportEventKey("daily", samaraDateLabel(), bypassDedupe));
+  await sendPhotoTo(DAILY_REPORT_IMG, fullText, targetChatId, reportEventKey("daily", samaraDateLabel(reportDay), bypassDedupe));
   logger.info("Daily report sent");
 }
 
