@@ -86,6 +86,7 @@ export const PDB_CATALOG: PdbPatternDef[] = [
         title: "Объём Lucy's VSA — пара 1ч внутри свечи пробоя",
         reasons: [
           p("stealth_v2_hour_pair_not_bright", "deferred"),
+          p("stealth_v2_hour_pair_inside_zone", "deferred"),
           p("stealth_neon_level_volume_not_bright_after_"),
           r("stealth_neon_level_event_expired_before_volume"),
           r("stealth_v2_passed_waiting_fire", "deferred"),
