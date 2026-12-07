@@ -848,20 +848,16 @@ function stealthPairColours(pair: StealthHourPair | null): string | null {
 async function readNeonLevelVolumeColour(
   symbol: string,
   breakoutOpen: number,
-  levelTop: number,
   _fresh: boolean,
 ): Promise<{ colour: string | null; error: string | null; pair: StealthHourPair | null }> {
   // Owner 2026-12-05 (stealth-hour-pair.ts): the volume confirmation is a pair of 1H candles inside the breakout
   // candle — both green on bright Lucy's VSA volume, the second purple or white. «W» = confirmed; otherwise the four hourly
   // colours are kept as «pair:...» (never «bright»), so the durable rereads keep trying until the TTL.
   try {
-    const pair = await loadStealthHourPair(symbol, breakoutOpen, levelTop);
+    const pair = await loadStealthHourPair(symbol, breakoutOpen);
     if (pair.pass) return { colour: "W", error: null, pair };
-    // Owner 2026-12-07: a bright pair whose second hour closed inside the zone is not a confirmation (not an error).
-    const error =
-      pair.reason === "no_bright_green_pair_white_last" || pair.reason === "bright_pair_inside_zone" ? null : pair.reason;
-    const tag = pair.reason === "bright_pair_inside_zone" ? "inzone:" : "pair:";
-    return { colour: `${tag}${pair.colours.map((c) => c ?? "-").join("")}`, error, pair };
+    const error = pair.reason === "no_bright_green_pair_white_last" ? null : pair.reason;
+    return { colour: `pair:${pair.colours.map((c) => c ?? "-").join("")}`, error, pair };
   } catch (error) {
     return { colour: null, error: compactNeonLevelError(error), pair: null };
   }
@@ -929,7 +925,6 @@ async function runStealthNeonRecheck(now = Date.now()): Promise<void> {
       const read = await readNeonLevelVolumeColour(
         claimed.symbol,
         claimedEvent.candleTime,
-        claimedEvent.level.top,
         true,
       );
       colour = read.colour;
@@ -1246,7 +1241,6 @@ async function runStealthNeonLevel(now = Date.now()): Promise<void> {
                   const read = await readNeonLevelVolumeColour(
                     symbol,
                     h4Start,
-                    cross.level.top,
                     false,
                   );
                   if (read.error) {
@@ -1286,9 +1280,7 @@ async function runStealthNeonLevel(now = Date.now()): Promise<void> {
                     stats.notBright++;
                     setStealthV2Verdict(
                       symbol,
-                      typeof read.colour === "string" && read.colour.startsWith("inzone:")
-                        ? `stealth_v2_hour_pair_inside_zone:${read.colour.slice(7)}`
-                        : `stealth_v2_hour_pair_not_bright:${typeof read.colour === "string" && read.colour.startsWith("pair:") ? read.colour.slice(5) : ""}`,
+                      `stealth_v2_hour_pair_not_bright:${typeof read.colour === "string" && read.colour.startsWith("pair:") ? read.colour.slice(5) : ""}`,
                       "deferred",
                       { colour: read.colour, rereadsLeft: NEON_RECHECK_TRIES },
                     );
