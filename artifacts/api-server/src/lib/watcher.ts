@@ -6222,11 +6222,11 @@ export async function sendDailyReport(
   );
 
   const fmtSamara = (d: Date) =>
-    d.toLocaleString("ru-RU", { timeZone: "Europe/Samara", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+    d.toLocaleString("ru-RU", { timeZone: "Asia/Dubai", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
   const reportDay = new Date(until.getTime() - 1);
   const lines: string[] = formatDailyClosedReport(
     closedToday,
-    `${reportDay.toLocaleString("ru-RU", { timeZone: "Europe/Samara", day: "2-digit", month: "long", year: "numeric" })} · закрытые с ${fmtSamara(since)} до ${fmtSamara(until)} (Самара)`,
+    `${reportDay.toLocaleString("ru-RU", { timeZone: "Asia/Dubai", day: "2-digit", month: "long", year: "numeric" })} · закрытые с ${fmtSamara(since)} до ${fmtSamara(until)} (Дубай)`,
   );
 
   const dailyEstimate = summarizePnlWithEstimatedBuStop(closedToday);
