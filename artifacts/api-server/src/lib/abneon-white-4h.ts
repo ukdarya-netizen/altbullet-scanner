@@ -1,18 +1,22 @@
 /**
  * ABNeon entry v4 (owner 2026-12-05): a white green 4H candle with a small body at a daily support zone.
  *
- * The last closed 4H candle is green, its body (close / open − 1) is at most 3%, its Lucy's VSA colour is white
+ * The last closed 4H candle is green, its body (close / open − 1) is at most 5% (3% until 2026-12-07), its Lucy's VSA colour is white
  * (aggregated CoinGlass futures + spot USD, 20-bar rule, grey under the 120-bar average), its low reaches a daily
  * ABNeon zone (low ≤ top × 1.02) and it closes in the zone or just above it (bottom ≤ close ≤ top × 1.05).
  * Entry at that close. Of several zones the highest one counts.
  * Study (reports/vsa4h-1205/w4.py, 546 coins, 4H 15.07–04.12, ABNeon management): body ≤3% — Jul–Sep 173 trades
  * +1.51% a trade, Oct–Dec 75 trades +0.74%; body >6% — −0.15% / −2.35%; the old ABNeon replay −2.39% in Oct–Dec.
+ * Owner 2026-12-07: body ≤5% (was 3%) together with the Stealth exit (B.U. +10%, trailing from +20% at 10 p.p., no +8%
+ * take). Replay 15.07–06.12 (daily zones as live, one trade per coin per 72 h, stop −8%, 4 days): body ≤3% + old exit
+ * 260 trades +1.05% (+272%), Oct–Dec +0.24%; body ≤5% + new exit 423 trades +1.40% (+594%), Jul–Sep +1.68%,
+ * Oct–Dec +0.85%. Wider zone tolerance and closes under the zone were checked and are worse.
  */
 import type { SupportZone } from "./stealth-abneon-detectors.js";
 import { LUCY_LONG_BARS, lucyColour } from "./abneon-volume-gate.js";
 
 export const ABNEON_WHITE4H_VERSION = "abneon-white-4h-v1";
-export const ABNEON_WHITE4H_MAX_BODY_PCT = 3;
+export const ABNEON_WHITE4H_MAX_BODY_PCT = 5;
 export const ABNEON_WHITE4H_TOUCH_ABOVE_TOP = 1.02;
 export const ABNEON_WHITE4H_CLOSE_ABOVE_TOP = 1.05;
 /** A qualified candle is offered only within this time after its close (one scan after the 4H close). */
@@ -97,7 +101,7 @@ export function white4hPriceVerdict(
   const bodyPct = Math.round((c.close / c.open - 1) * 10000) / 100;
   const base = { candle4hAt: new Date(c.time).toISOString(), open: c.open, high: c.high, low: c.low, close: c.close, bodyPct };
   if (!(c.close > c.open)) return { reason: "abneon_v4_red_4h", kind: "rejected", evidence: base };
-  if (bodyPct > ABNEON_WHITE4H_MAX_BODY_PCT) return { reason: "abneon_v4_body_gt_3pct", kind: "rejected", evidence: base };
+  if (bodyPct > ABNEON_WHITE4H_MAX_BODY_PCT) return { reason: "abneon_v4_body_gt_5pct", kind: "rejected", evidence: base };
   if (!zones.length) return { reason: "abneon_v4_no_zones", kind: "rejected", evidence: base };
   const hits = zones.filter(
     (z) => c.low <= z.top * ABNEON_WHITE4H_TOUCH_ABOVE_TOP && c.close >= z.bottom && c.close <= z.top * ABNEON_WHITE4H_CLOSE_ABOVE_TOP,

@@ -1988,6 +1988,7 @@
   "Сигнал приходит после закрытия 4H-свечи пробоя — сразу или в течение 15 минут, пока досчитывается объём свечи. Пробой без яркого объёма сигналом не считается.": "The signal arrives after the 4H breakout candle closes — right away or within 15 minutes while the candle's volume is being finalised. A breakout without bright volume is not a signal.",
   "Вход в начало нового движения сразу после пробоя уровня.": "Entry at the start of a new move right after the level breakout.",
   "Стоп: −8% от цены закрытия свечи пробоя": "Stop: −8% from the breakout candle close",
+  "Стоп: −8% от цены входа": "Stop: −8% from the entry price",
   "Цена протестировала сильную зону поддержки и оттолкнулась вверх на объёме. Ловим отскок от поддержки по правилам трейдинга.": "Price tested a strong support zone and bounced up on volume. Catching the support bounce by the trading rules.",
   "касание зоны засчитывается только сверху: предыдущая закрытая 4H-свеча закрылась строго выше верха зоны, а 4H-свеча касания открылась не ниже низа зоны; иначе это пробой снизу, не отскок": "A zone touch counts only from above: the previous closed 4H candle closed strictly above the zone top, and the 4H touch candle opened at or above the zone bottom; otherwise this is a breakout from below, not a bounce",
   "Касание зоны пришло снизу — это пробой, не отскок": "The zone was approached from below — this is a breakout, not a bounce",

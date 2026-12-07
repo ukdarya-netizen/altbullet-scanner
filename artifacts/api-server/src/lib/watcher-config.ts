@@ -107,10 +107,12 @@ const WHALE_WATCH_EXIT_PROFILE: ExitProfile = {
 // Owner 2026-11-13: ABNeon — at +5% a notice (optional partial take, B.U. from +10%), at +8% the partial take
 // (20–25%), B.U. at +10%, trailing from +20% at 20 p.p. under the peak (the 2026-11-11 run on her November coins:
 // ELSA, INIT, PIEVERSE +181% vs +111% on +8 / +15 / 10); no take at the nearest resistance.
+// Owner 2026-12-07: ABNeon gets the Stealth exit — no +8% take, B.U. +10%, trailing from +20% at 10 p.p. (was 20).
+// Replay 15.07–06.12, ABNeon v4 entries (body ≤3%), 260 trades: +1.05% → +1.75% a trade, Oct–Dec +0.24% → +0.92%.
 const NEON_SUPPORT_EXIT_PROFILE: ExitProfile = {
   firstTarget: 10,
   trailingActivation: 20,
-  trailingGap: 20,
+  trailingGap: 10,
 };
 
 // Owner 2026-11-27 (reports/stealth-final-1127): Stealth gets the ABNeon exit — B.U. at +10%, trailing from +20%

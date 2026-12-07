@@ -8906,7 +8906,7 @@ async function runInRunFastCycle(
         peakPnlNow >= trailingActivation;
 
       // Owner 2026-11-13: the ABNeon take at the nearest resistance (2026-11-12, R8 exit B) is removed — ABNeon is
-      // managed by its exit profile (+5% notice, partial take +8%, B.U. +10%, trailing from +20% at 20 p.p.).
+      // managed by its exit profile (+5% notice, B.U. +10%, trailing from +20% at 10 p.p.; no +8% take since 2026-12-07).
 
       // ── IMPULSE BUY: CORE TAKE AT +10% ──────────────────────────────────────
       // Owner 2026-11-26: the IB core (50% since 2026-11-29, was 80%) is fixed at +10% (a resting take at
@@ -11312,9 +11312,9 @@ async function runInRunFastCycle(
         pnl >= 8 &&
         (tracked.lastMilestone ?? 0) < 8
       ) {
-        // Owner 2026-11-13: ABNeon's +8% is its partial take (20–25%), B.U. comes at +10%.
-        const milestone8Kind =
-          tracked.sentimentKey === "neon_support_bounce" || _buMilestone <= 8 ? "intermediate" : "pre_target";
+        // Owner 2026-12-07: ABNeon no longer takes 20–25% at +8% (Stealth exit) — its +8% is a plain progress notice
+        // like Stealth's; B.U. comes at +10%.
+        const milestone8Kind = _buMilestone <= 8 ? "intermediate" : "pre_target";
         const claimed8 = await dbWriteStrict(
           "trackedSignal/fast-8pct-milestone",
           () =>

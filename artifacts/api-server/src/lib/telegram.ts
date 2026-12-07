@@ -158,10 +158,10 @@ export function buildSignalManagementLine(
     return `🛡 <b>Сопровождение BTC:</b> Б/У после +1% · трейлинг только с +2% от входа, отступ от пика 1 п.п. · после активации каждый новый +1% пика подтягивает стоп на +1 п.п.`;
   }
 
-  // Owner 2026-11-13: ABNeon — +5% notice, partial take +8%, B.U. +10%, trailing from +20% at 20 p.p. under the peak
-  // (no take at the nearest resistance); cancel on a 4H close under the level.
+  // Owner 2026-12-07: ABNeon — +5% notice, B.U. +10%, trailing from +20% at 10 p.p. under the peak (Stealth exit; the +8%
+  // take is gone); no take at the nearest resistance; cancel on a 4H close under the level.
   if (sentimentKey === "neon_support_bounce") {
-    return `🛡 <b>Сопровождение:</b> частичная фиксация +8% · БУ с +${beActivation}% · трейлинг с +${exitProfile.trailingActivation}% на ${exitProfile.trailingGap} п.п. ниже пика · отмена, если 4H закроется под уровнем`;
+    return `🛡 <b>Сопровождение:</b> БУ с +${beActivation}% · трейлинг с +${exitProfile.trailingActivation}% на ${exitProfile.trailingGap} п.п. ниже пика · отмена, если 4H закроется под уровнем`;
   }
   // Owner 2026-11-26 / 2026-11-29 / 2026-12-05: IB B.U. at +10%, core (50%) taken at +10%; the runner (50%) keeps B.U., trailing +20% / 20 p.p.
   if (sentimentKey === "impulse_buy") {
