@@ -856,8 +856,11 @@ async function readNeonLevelVolumeColour(
   try {
     const pair = await loadStealthHourPair(symbol, breakoutOpen);
     if (pair.pass) return { colour: "W", error: null, pair };
-    const error = pair.reason === "no_bright_green_pair_white_last" ? null : pair.reason;
-    return { colour: `pair:${pair.colours.map((c) => c ?? "-").join("")}`, error, pair };
+    // Owner 2026-12-07: a pair with a dull last hour (right before the signal) is not a confirmation (not an error).
+    const error =
+      pair.reason === "no_bright_green_pair_white_last" || pair.reason === "last_hour_not_bright" ? null : pair.reason;
+    const tag = pair.reason === "last_hour_not_bright" ? "lasthour:" : "pair:";
+    return { colour: `${tag}${pair.colours.map((c) => c ?? "-").join("")}`, error, pair };
   } catch (error) {
     return { colour: null, error: compactNeonLevelError(error), pair: null };
   }
@@ -1280,7 +1283,9 @@ async function runStealthNeonLevel(now = Date.now()): Promise<void> {
                     stats.notBright++;
                     setStealthV2Verdict(
                       symbol,
-                      `stealth_v2_hour_pair_not_bright:${typeof read.colour === "string" && read.colour.startsWith("pair:") ? read.colour.slice(5) : ""}`,
+                      typeof read.colour === "string" && read.colour.startsWith("lasthour:")
+                        ? `stealth_v2_last_hour_not_bright:${read.colour.slice(9)}`
+                        : `stealth_v2_hour_pair_not_bright:${typeof read.colour === "string" && read.colour.startsWith("pair:") ? read.colour.slice(5) : ""}`,
                       "deferred",
                       { colour: read.colour, rereadsLeft: NEON_RECHECK_TRIES },
                     );

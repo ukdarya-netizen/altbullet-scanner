@@ -191,6 +191,7 @@ export const REJECT_LABELS: Record<string, string> = {
   confirmed_fire_retryable_error: "Ошибка при выдаче сигнала, будет повтор",
   confirmed_fire_unhandled_error: "Необработанная ошибка при выдаче сигнала",
   stealth_v2_hour_pair_not_bright: "Stealth: пара 1ч свечей внутри пробоя не яркая (ждёт перечтения объёма)",
+  stealth_v2_last_hour_not_bright: "Stealth: яркая пара 1ч свечей была, но последний час перед сигналом не яркий",
   stealth_neon_level_volume_not_bright_after_: "Stealth: после всех перечтений пара 1ч свечей так и не яркая",
   stealth_neon_level_event_expired_before_volume: "Stealth: пробой устарел, пока ждали объём",
   stealth_neon_level_volume_read_error: "Stealth: ошибка чтения объёма 1ч свечей",
@@ -271,6 +272,10 @@ function dynamicReason(raw: string): string | null {
   if ((m = raw.match(/^ib_vsa30m_unknown_(.+)$/))) return `IB: объём 30м-свечи не определён (${m[1]})`;
   if ((m = raw.match(/^stealth_neon_level_volume_not_bright_after_\d+_rereads:colour=pair:([A-Z]+)$/)))
     return `Stealth: нет пары ярких зелёных часовых свечей (вторая фиолетовая или белая); часы: ${coloursRu(m[1])}`;
+  if ((m = raw.match(/^stealth_neon_level_volume_not_bright_after_\d+_rereads:colour=lasthour:([A-Z-]+)$/)))
+    return `Stealth: яркая пара часовых свечей была, но последний час перед сигналом не яркий; часы: ${coloursRu(m[1])}`;
+  if ((m = raw.match(/^stealth_v2_last_hour_not_bright:([A-Z-]*)$/)))
+    return `Stealth: яркая пара часовых свечей была, но последний час перед сигналом не яркий${m[1] ? `; часы: ${coloursRu(m[1])}` : ""}`;
   if ((m = raw.match(/^stealth_v2_hour_pair_not_bright:([A-Z]*)$/)))
     return `Stealth: нет пары ярких зелёных часовых свечей (вторая фиолетовая или белая)${m[1] ? `; часы: ${coloursRu(m[1])}` : ""}`;
   if ((m = raw.match(/^(stealth_neon_level_[a-z_]+?)(?:_error)?:(.+)$/)) && REJECT_LABELS[m[1]]) return `${REJECT_LABELS[m[1]]}: ${m[2]}`;

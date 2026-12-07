@@ -11,6 +11,11 @@
  * ≥2 pivots and «zone was resistance» — 128 breakouts, +2.33% a trade, positive August–November; the old rules
  * (purple/white 4H, rise ≥12% from the 24 h low, ATR ≥100%) — 456 breakouts, +0.03%. White first, then bright —
  * −1.20%; a 4H pair of bright green candles — −0.34%.
+ * Owner 2026-12-07 (XAN #4155): the LAST hour of the breakout candle (the hour right before the signal) must be bright
+ * too (orange / purple / white) — a pair hours before the signal with dull volume at the signal is not a breakout
+ * (XAN: purple 20:00 and 21:00, then 22:00 / 23:00 not bright, signal at 00:05). The pair may close inside the zone.
+ * Replay 15.07–06.12: 361 → 263 breakouts, +1.42% → +2.44% a trade, +514% → +642%, Jul–Sep +1.50% → +2.33%,
+ * Oct–Dec +1.24% → +2.73%.
  */
 import { LUCY_LONG_BARS, lucyColour } from "./abneon-volume-gate.js";
 import { loadClosed1h, loadIbSeqVolumes, type IbSeqCandle } from "./ib-vsa-seq.js";
@@ -29,7 +34,12 @@ export type StealthHourPair = {
   green: (boolean | null)[];
   /** Index (1..3) of the purple / white hour that completed the pair. */
   pairEnd: number | null;
-  reason: "ok" | "hour_pair_volume_unavailable" | "hour_pair_candles_unavailable" | "no_bright_green_pair_white_last";
+  reason:
+    | "ok"
+    | "hour_pair_volume_unavailable"
+    | "hour_pair_candles_unavailable"
+    | "no_bright_green_pair_white_last"
+    | "last_hour_not_bright";
 };
 
 export function evaluateStealthHourPair(
@@ -58,13 +68,20 @@ export function evaluateStealthHourPair(
       volumeMissing = true;
     } else colours.push(lucyColour(series, series.length - 1));
   }
+  let pairEnd: number | null = null;
   for (let h = 1; h < 4; h++) {
     if (
       green[h - 1] === true && green[h] === true &&
       colours[h - 1] != null && BRIGHT.has(colours[h - 1]!) && colours[h] != null && SECOND.has(colours[h]!)
     ) {
-      return { pass: true, colours, green, pairEnd: h, reason: "ok" };
+      pairEnd = h;
+      break;
     }
+  }
+  if (pairEnd != null) {
+    // Owner 2026-12-07: the last hour before the signal must be bright as well.
+    if (colours[3] != null && BRIGHT.has(colours[3]!)) return { pass: true, colours, green, pairEnd, reason: "ok" };
+    return { pass: false, colours, green, pairEnd, reason: "last_hour_not_bright" };
   }
   const reason = volumeMissing
     ? "hour_pair_volume_unavailable"
