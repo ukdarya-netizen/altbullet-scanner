@@ -1137,6 +1137,8 @@ export interface AlphaResult {
   /** Impulse Buy decision payload retained until the canonical tracker snapshot is written. */
   /** Owner 2026-12-03: Lucy's VSA colour of the signal candle and its timeframe, shown in every signal message. */
   lucyVsa?: { tf: string; colour: string | null } | null;
+  /** Owner 2026-12-07: Impulse Buy detection timeframe (two detections: 1H and 30m), shown in the signal. */
+  ibDetectionTf?: "1h" | "30m" | null;
   impulseDecision?: {
     score: number;
     maxScore: number;
@@ -1455,7 +1457,10 @@ export function formatAlphaSignal(
     stealth_breakout: STEALTH_BREAKOUT_TELEGRAM_NAME,
     neon_support_bounce: NEON_SUPPORT_BOUNCE_TELEGRAM_NAME,
     price_led_momentum: PRICE_LED_MOMENTUM_TELEGRAM_NAME,
-    impulse_buy: IMPULSE_BUY_TELEGRAM_NAME,
+    // Owner 2026-12-07: IB has two detections — the timeframe is shown next to the name.
+    impulse_buy: s.ibDetectionTf
+      ? `${IMPULSE_BUY_TELEGRAM_NAME} · обнаружение на ${s.ibDetectionTf === "30m" ? "30м" : "1ч"}`
+      : IMPULSE_BUY_TELEGRAM_NAME,
   };
 
   // Длительность отработки (от → до; LC — реальные данные n=44; остальные — оценка)
@@ -1739,6 +1744,8 @@ export function formatCompactAlphaSignal(
     telegramEntryPathLabel(s.sentimentKey, s.stealthEntryPath),
     telegramReentryLabel(s).replace(/^ · /, ""),
     telegramNeonConfluence(s).replace(/^ · /, ""),
+    // Owner 2026-12-07: IB detection timeframe (1H or 30m).
+    s.sentimentKey === "impulse_buy" && s.ibDetectionTf ? `Обнаружение на ${s.ibDetectionTf === "30m" ? "30м" : "1ч"}` : "",
   ].filter(Boolean);
   const patternLine =
     patternDetails.length > 0

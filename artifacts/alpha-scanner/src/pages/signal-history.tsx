@@ -162,6 +162,27 @@ interface SignalHistoryResponse {
   signals: SignalRow[];
 }
 
+/** Owner 2026-12-07: Impulse Buy has two detections — 1H and 30m; the timeframe is shown on every IB row. */
+function IbDetectionTfBadge({
+  sentimentKey,
+  entrySource,
+}: {
+  sentimentKey: string | null | undefined;
+  entrySource: string | null | undefined;
+}) {
+  if (sentimentKey !== "impulse_buy" || !entrySource) return null;
+  const tf = entrySource.endsWith("_30m") ? "30м" : entrySource.endsWith("_1h") ? "1ч" : null;
+  if (!tf) return null;
+  return (
+    <span
+      className="mt-1 inline-flex rounded border border-cyan-400/30 bg-cyan-400/10 px-1 py-0.5 text-[9px] font-medium leading-none text-cyan-300"
+      title="Таймфрейм, на котором обнаружен сигнал"
+    >
+      Обнаружение · {tf}
+    </span>
+  );
+}
+
 function WhaleObTimeframeBadge({
   sentimentKey,
   timeframe,
@@ -1348,6 +1369,10 @@ function ExpandedRow({ s }: { s: SignalRow }) {
             sentimentKey={s.sentimentKey}
             timeframe={s.whaleObTimeframe}
           />
+          <IbDetectionTfBadge
+            sentimentKey={s.sentimentKey}
+            entrySource={(s as { entrySource?: string | null }).entrySource}
+          />
           <span>
             Цена: ${fmtPrice(s.entryPrice)} → ${fmtPrice(protectedExitPrice(s))}
           </span>
@@ -1481,6 +1506,10 @@ function SignalHistoryRow({
             <WhaleObTimeframeBadge
               sentimentKey={s.sentimentKey}
               timeframe={s.whaleObTimeframe}
+            />
+            <IbDetectionTfBadge
+              sentimentKey={s.sentimentKey}
+              entrySource={(s as { entrySource?: string | null }).entrySource}
             />
           </div>
         </td>

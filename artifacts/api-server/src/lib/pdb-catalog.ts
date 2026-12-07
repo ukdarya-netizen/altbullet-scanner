@@ -18,12 +18,17 @@ export const IB_PRICE_NOT_QUALIFIED = "ib_seq_price_not_qualified";
 export const PDB_CATALOG: PdbPatternDef[] = [
   {
     key: "impulse_buy",
-    rule: "3 зелёные 1ч свечи подряд, тело последней ≥2%; объём Lucy's VSA (агрегированный) у всех трёх яркий, последняя белая. Проверка на закрытии каждого часа.",
+    rule: "Две детекции — на 1ч и на 30м: 3 зелёные свечи подряд, тело последней ≥2% (на 30м ещё и ≤5%); объём Lucy's VSA (агрегированный) у всех трёх яркий, последняя белая. Проверка на закрытии каждой свечи; сигнал даёт та детекция, что сработала раньше.",
     stages: [
-      { title: "Цена: 3 зелёные 1ч свечи, тело последней ≥2%", reasons: [r(IB_PRICE_NOT_QUALIFIED, "info")] },
+      { title: "Цена: 3 зелёные свечи (1ч или 30м), тело последней ≥2%", reasons: [r(IB_PRICE_NOT_QUALIFIED, "info")] },
       {
-        title: "Объём Lucy's VSA 1ч",
-        reasons: [r("ib_seq_volume_unavailable"), r("ib_seq_not_all_bright"), r("ib_seq_last_not_white")],
+        title: "Объём Lucy's VSA (1ч или 30м)",
+        reasons: [
+          r("ib_seq_volume_unavailable"),
+          r("ib_seq_not_all_bright"),
+          r("ib_seq_last_not_white"),
+          r("ib_seq_last_body_gt_5pct"),
+        ],
       },
       {
         title: "Перед входом",

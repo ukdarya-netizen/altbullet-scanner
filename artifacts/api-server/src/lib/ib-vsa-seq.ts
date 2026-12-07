@@ -18,6 +18,18 @@ import { getAggFuturesTakerHistory } from "./coinglass_taker.js";
  * +10% before −10%, 9 the other way, 7 neither; positive in all three parts of the period.
  */
 export const IB_SEQ_VERSION = "ib_vsa_seq_1h:v1";
+/**
+ * Owner 2026-12-07: a second IB detection on 30m candles — the same rule (3 green, all bright, last white, last body
+ * ≥2%) plus the last 30m body ≤5%. Both run; whichever fires first takes the coin (one IB per coin per 72 h).
+ * Study 23.10–26.11 (565 coins, 15m BingX + CoinGlass summed to 30m): 1H alone 17 trades +7.94% (+135%); 1H + 30m
+ * 45 trades +4.96% (+223%); 1H + 30m with the 30m last body ≤5% — 32 trades +7.35% (+235%). 30m bodies 2–5% +4.97%,
+ * 5–10% +0.67%, >10% −2.94% (CLAUDIA, EVAA, BLUAI, WAVES). Volume = CoinGlass 15m bars summed into 30m.
+ */
+export const IB_SEQ30_VERSION = "ib_vsa_seq_30m:v1";
+export const IB_SEQ30_MAX_LAST_BODY_PCT = 5;
+export type IbSeqTf = "1h" | "30m";
+const M30 = 30 * 60_000;
+export const IB_SEQ_TF_MS: Record<IbSeqTf, number> = { "1h": 60 * 60_000, "30m": M30 };
 export const IB_SEQ_BARS = 3;
 export const IB_SEQ_MIN_LAST_BODY_PCT = 2;
 export const IB_SEQ_BRIGHT = new Set(["O", "M", "W"]);
@@ -54,17 +66,31 @@ export type IbSeqDecision =
       candleTimes: number[];
       volumesUsd: number[];
     }
-  | { pass: false; reason: "price_not_qualified" | "volume_unavailable"; colours: null };
+  | { pass: false; reason: "price_not_qualified" | "volume_unavailable"; colours: null }
+  | {
+      pass: false;
+      reason: "last_body_gt_5pct";
+      colours: string[];
+      bodiesPct: number[];
+      seriesRisePct: number;
+      candleTimes: number[];
+      volumesUsd: number[];
+    };
 
 /**
  * Pure: `candles` ascending closed 1H candles ending with the signal candle; `volByTime` total USD by candle open.
  */
-export function evaluateIbVsaSeq(candles: readonly IbSeqCandle[], volByTime: ReadonlyMap<number, number>): IbSeqDecision {
+export function evaluateIbVsaSeq(
+  candles: readonly IbSeqCandle[],
+  volByTime: ReadonlyMap<number, number>,
+  tf: IbSeqTf = "1h",
+): IbSeqDecision {
   if (!ibSeqPriceQualifies(candles)) return { pass: false, reason: "price_not_qualified", colours: null };
+  const step = IB_SEQ_TF_MS[tf];
   const lastTime = candles[candles.length - 1]!.time;
   const series: number[] = [];
   for (let k = LUCY_LONG_BARS + IB_SEQ_BARS - 2; k >= 0; k--) {
-    const v = volByTime.get(lastTime - k * H1);
+    const v = volByTime.get(lastTime - k * step);
     if (!(v != null && v > 0)) return { pass: false, reason: "volume_unavailable", colours: null };
     series.push(v);
   }
@@ -80,12 +106,14 @@ export function evaluateIbVsaSeq(candles: readonly IbSeqCandle[], volByTime: Rea
   };
   if (!colours.every((c) => IB_SEQ_BRIGHT.has(c))) return { pass: false, reason: "not_all_bright", ...base };
   if (colours[2] !== "W") return { pass: false, reason: "last_not_white", ...base };
+  if (tf === "30m" && base.bodiesPct[2]! > IB_SEQ30_MAX_LAST_BODY_PCT) return { pass: false, reason: "last_body_gt_5pct", ...base };
   return { pass: true, reason: "ok", ...base };
 }
 
 /** Closed 1H BingX candles: the last `count` that closed by `hourEnd` (exclusive end = the signal candle's close). */
-export async function loadClosed1h(symbol: string, hourEnd: number, count = IB_SEQ_BARS): Promise<IbSeqCandle[]> {
-  const raw = await getKlinesRange(symbol, "1h", hourEnd - (count + 1) * H1, hourEnd).catch(() => []);
+export async function loadClosed1h(symbol: string, hourEnd: number, count = IB_SEQ_BARS, tf: IbSeqTf = "1h"): Promise<IbSeqCandle[]> {
+  const step = IB_SEQ_TF_MS[tf];
+  const raw = await getKlinesRange(symbol, tf, hourEnd - (count + 1) * step, hourEnd).catch(() => []);
   return raw
     .map((k) => ({
       time: Number(k.time),
@@ -94,16 +122,18 @@ export async function loadClosed1h(symbol: string, hourEnd: number, count = IB_S
       low: Number(k.low),
       close: Number(k.close),
     }))
-    .filter((k) => k.time + H1 <= hourEnd && Number.isFinite(k.close))
+    .filter((k) => k.time + step <= hourEnd && Number.isFinite(k.close))
     .slice(-count);
 }
 
 /** CoinGlass aggregated futures (required) + spot 1H USD by candle open (ms); null when futures are missing. */
-export async function loadIbSeqVolumes(symbol: string): Promise<Map<number, number> | null> {
-  const bars = LUCY_LONG_BARS + IB_SEQ_BARS + 8;
+export async function loadIbSeqVolumes(symbol: string, tf: IbSeqTf = "1h"): Promise<Map<number, number> | null> {
+  // 30m: CoinGlass 15m bars summed in pairs (a 30m total needs both of its 15m bars).
+  const bars = (LUCY_LONG_BARS + IB_SEQ_BARS + 8) * (tf === "30m" ? 2 : 1);
+  const interval = tf === "30m" ? "15m" : "1h";
   const [fut, spot] = await Promise.all([
-    getAggFuturesTakerHistory(symbol, bars, { priority: "high", timeoutMs: 20_000, interval: "1h" }).catch(() => null),
-    getAggSpotTakerHistory(symbol, bars, "1h").catch(() => null),
+    getAggFuturesTakerHistory(symbol, bars, { priority: "high", timeoutMs: 20_000, interval }).catch(() => null),
+    getAggSpotTakerHistory(symbol, bars, interval).catch(() => null),
   ]);
   if (!fut || fut.length === 0) return null;
   const ms = (t: number) => (t < 1e12 ? t * 1000 : t);
@@ -116,7 +146,14 @@ export async function loadIbSeqVolumes(symbol: string): Promise<Map<number, numb
     const s = spotBy.get(t);
     out.set(t, f + (s != null && s > 0 ? s : 0));
   }
-  return out;
+  if (tf !== "30m") return out;
+  const out30 = new Map<number, number>();
+  for (const [t, v] of out) {
+    if (t % M30 !== 0) continue;
+    const second = out.get(t + M30 / 2);
+    if (second != null) out30.set(t, v + second);
+  }
+  return out30;
 }
 
 /**
@@ -124,12 +161,12 @@ export async function loadIbSeqVolumes(symbol: string): Promise<Map<number, numb
  * (3 green, last body ≥2%), signals fired. The price part is checked for every coin each hour and is not stored per
  * coin; these totals (last 4 days, in memory, reset on restart) are what the PDB shows for it.
  */
-export type IbSeqCycleStat = { hourEnd: number; checked: number; priceQualified: number; fired: number };
+export type IbSeqCycleStat = { hourEnd: number; tf?: IbSeqTf; checked: number; priceQualified: number; fired: number };
 export const ibSeqCycleStats: IbSeqCycleStat[] = [];
 export function recordIbSeqCycleStat(stat: IbSeqCycleStat): void {
-  const i = ibSeqCycleStats.findIndex((s) => s.hourEnd === stat.hourEnd);
+  const i = ibSeqCycleStats.findIndex((s) => s.hourEnd === stat.hourEnd && (s.tf ?? "1h") === (stat.tf ?? "1h"));
   if (i >= 0) ibSeqCycleStats[i] = stat;
   else ibSeqCycleStats.push(stat);
   ibSeqCycleStats.sort((a, b) => a.hourEnd - b.hourEnd);
-  while (ibSeqCycleStats.length > 96) ibSeqCycleStats.shift();
+  while (ibSeqCycleStats.length > 288) ibSeqCycleStats.shift();
 }
