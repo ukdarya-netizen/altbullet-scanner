@@ -2529,10 +2529,12 @@ async function isSuppressedByTelegramMute(
   );
 }
 
+// Owner 2026-12-08: the Stealth / LC "shadow policy" (stale primary signals, LC position messages) is OFF too.
+const TELEGRAM_SHADOW_POLICY = false;
 export async function isShadowTelegramEvent(
   eventKey: string | undefined,
 ): Promise<boolean> {
-  if (!eventKey) return false;
+  if (!TELEGRAM_SHADOW_POLICY || !eventKey) return false;
   if (
     (await isEligibleAbneonPrimaryEvent(eventKey)) ||
     (await isEligibleAbneonTrackedLifecycleEvent(eventKey)) ||

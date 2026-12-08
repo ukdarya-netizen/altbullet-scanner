@@ -3,7 +3,10 @@
  * alerts and scoped events from all active patterns may bypass it. LC bypass
  * applies only to fresh primary signals; other LC lifecycle events stay muted.
  */
-export const TELEGRAM_MUTED = true;
+// Owner 2026-12-08: the global mute is OFF — she never asked for it (it came in 03.11 as a fix for "the bot spams",
+// which meant bad signals, not too many messages). Everything goes to Telegram again; the bypass lists below stay
+// only for the case it is ever switched back on.
+export const TELEGRAM_MUTED = false;
 export const ABNEON_PRIMARY_ALERT_MAX_AGE_MS = 10 * 60_000;
 export const STEALTH_PRIMARY_ALERT_MAX_AGE_MS = 10 * 60_000;
 export const LIQUIDATION_CASCADE_PRIMARY_ALERT_MAX_AGE_MS = 10 * 60_000;
