@@ -12,13 +12,18 @@
  * Owner 2026-12-08: a PURPLE (M) red 1H candle counts too ("попробуем, убрать всегда можем"). Same study: purple red
  * (no white red) 107 signals +3.14%, 25% profit, 21% stops (without 23–24.09: 83, +1.97%, 24% stops); white or purple
  * red 205 signals +4.21%, sum +864% vs +528% white only. To undo: LC_CLIMAX_COLOURS = {"W"}.
+ * Owner 2026-12-08 (H #4162: purple red 13:00 = the reversal at the top of a pump, detection 14:46): PURPLE counts only
+ * in the detection hour; WHITE keeps the 2 hours before. Same study: 179 signals +4.85%, 32% profit, sum +868%; the 26
+ * cut (purple only in the hours before) −0.18%, 12% profit, sum −5%.
  */
 import { LUCY_LONG_BARS, lucyColour } from "./abneon-volume-gate.js";
 import { loadClosed1h, loadIbSeqVolumes, type IbSeqCandle } from "./ib-vsa-seq.js";
 
-export const LC_WHITE_GATE_VERSION = "lc_white_detection_hour:v2";
+export const LC_WHITE_GATE_VERSION = "lc_white_detection_hour:v3";
 /** Lucy's VSA colours that count as the selling climax (red 1H candle). */
 export const LC_CLIMAX_COLOURS: ReadonlySet<string> = new Set(["W", "M"]);
+/** Colours that count in the hours before the detection hour (owner 2026-12-08: white only). */
+export const LC_CLIMAX_COLOURS_BEFORE: ReadonlySet<string> = new Set(["W"]);
 const H1 = 60 * 60_000;
 
 export const lcDetectionHourOpen = (detectedAt: number): number => Math.floor(detectedAt / H1) * H1;
@@ -69,7 +74,8 @@ export function evaluateLcWhiteHour(
     const volumeUsd = Math.round(series[series.length - 1]!);
     const avg120Usd = Math.round(series.reduce((a, b) => a + b, 0) / series.length);
     const base = { colour, candleOpen: open, bodyPct, volumeUsd, avg120Usd };
-    if (LC_CLIMAX_COLOURS.has(colour) && candle.close < candle.open)
+    const allowed = back === 0 ? LC_CLIMAX_COLOURS : LC_CLIMAX_COLOURS_BEFORE;
+    if (allowed.has(colour) && candle.close < candle.open)
       return { pass: true, reason: "ok", ...base, colour: colour as "W" | "M" };
     if (!firstNotWhite) {
       firstNotWhite = LC_CLIMAX_COLOURS.has(colour)

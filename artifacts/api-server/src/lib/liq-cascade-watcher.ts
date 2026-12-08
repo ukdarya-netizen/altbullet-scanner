@@ -110,8 +110,9 @@ const _liqRejectedDecisionBuffer = new Map<string, PatternDecisionEventInput>();
 // Owner 2026-11-02 (shadow mode): the 1h/24h liquidation ratio no longer blocks.
 const LIQ_SPIKE_RATIO = 0;
 /** Не ловим памп-токены (long-сквиз при росте — не каскад) */
-// Owner 2026-11-02 (shadow mode): the p24h cap no longer blocks.
-const LIQ_SPIKE_P24H_MAX = Number.POSITIVE_INFINITY;
+// Owner 2026-11-02 (shadow mode): the p24h cap no longer blocked. Owner 2026-12-08 (H #4162, +38% in 24 h — a
+// pullback after a pump, not a cascade): back to +5%. Study 21.07–03.12: only 3 of 205 signals above +5%, none good.
+const LIQ_SPIKE_P24H_MAX = 5;
 
 // ── Ранний триггер по liq order stream ────────────────────────────────────────
 /** Минимум long-liq ордеров ≥$10K за 15-мин окно.
