@@ -102,6 +102,7 @@ import { runLcMonthNeutralClose } from "./lib/lc-month-neutral-close.js";
 import { runLcLiqDecayNeutralClose } from "./lib/lc-liq-decay-neutral-close.js";
 import { runIbV2MonthNeutralClose } from "./lib/ib-v2-month-neutral-close.js";
 import { runLcWhiteHourNeutralClose } from "./lib/lc-white-month-neutral-close.js";
+import { runDataArchive } from "./lib/data-archive.js";
 import { runStealthV2MonthNeutralClose } from "./lib/stealth-v2-month-neutral-close.js";
 import { runAbneonMoneyMonthNeutralClose } from "./lib/abneon-money-month-neutral-close.js";
 import { runAbneonV4MonthNeutralClose } from "./lib/abneon-v4-month-neutral-close.js";
@@ -6033,6 +6034,13 @@ app.listen(port, async (err) => {
     } catch (err) {
       logger.error({ err }, "LC November neutral close failed");
     }
+    // Owner 2026-12-08: daily data archive to the private GitHub repo (DATA_ARCHIVE_TOKEN / DATA_ARCHIVE_REPO);
+    // every 30 min it exports the oldest missing Dubai day (backfill first), one day per run; no secrets → no-op.
+    setTimeout(() => {
+      const tick = () => void runDataArchive().catch((err) => logger.error({ err }, "Data archive run failed"));
+      tick();
+      setInterval(tick, 30 * 60_000).unref?.();
+    }, 10 * 60_000).unref?.();
     // Owner 2026-12-03: LC liquidation decay filter → LC (except BTC) since Dubai 1 November that it would have stopped
     // leave the statistics, open ones closed neutrally; once (marker). In the background, after the CoinGlass keys and
     // caches are up (it fetches candles and liquidations per signal).
