@@ -12,8 +12,9 @@
  * neon_recalc_markers (one export per day, both worker processes). Missing days are caught up, oldest first, one day
  * per run, back to ARCHIVE_BACKFILL_DAYS (rejects are kept 14–30 days in the DB, so the first runs save them).
  *
- * Runs only in the production deployment. Uses the GitHub token the deployment already has (DATA_ARCHIVE_TOKEN,
- * GITHUB_TOKEN, GH_TOKEN, GITHUB_PAT or GITHUB_PERSONAL_ACCESS_TOKEN — the first set); without one it does nothing.
+ * Runs only in the production deployment. GitHub access: the Replit project's GitHub connection (Replit connectors);
+ * a secret DATA_ARCHIVE_TOKEN / GITHUB_TOKEN / GH_TOKEN / GITHUB_PAT / GITHUB_PERSONAL_ACCESS_TOKEN wins if set.
+ * Without either it does nothing.
  * Repo / branch: DATA_ARCHIVE_REPO / DATA_ARCHIVE_BRANCH override the defaults (this bot's repo, `data-archive`).
  */
 import { gzipSync } from "node:zlib";
@@ -24,10 +25,39 @@ import { logger } from "./logger.js";
 const DEFAULT_REPO = "ukdarya-netizen/altbullet-scanner";
 const archiveRepo = () => process.env.DATA_ARCHIVE_REPO || DEFAULT_REPO;
 const archiveBranch = () => process.env.DATA_ARCHIVE_BRANCH || "data-archive";
-/** The token the deployment already has for GitHub (first one set). */
-const archiveToken = () =>
+/** A GitHub token from a secret, if one is set. */
+const secretToken = () =>
   process.env.DATA_ARCHIVE_TOKEN || process.env.GITHUB_TOKEN || process.env.GH_TOKEN || process.env.GITHUB_PAT ||
   process.env.GITHUB_PERSONAL_ACCESS_TOKEN || "";
+let connectorToken: { value: string; at: number } | null = null;
+/**
+ * Owner 2026-12-08: no new token — the GitHub connection the Replit project already has (Replit connectors, the same
+ * account the project syncs to GitHub with); a secret, if set, wins. Re-read every 30 min (the OAuth token rotates).
+ */
+async function archiveToken(): Promise<string> {
+  const fromSecret = secretToken();
+  if (fromSecret) return fromSecret;
+  if (connectorToken && Date.now() - connectorToken.at < 30 * 60_000) return connectorToken.value;
+  const host = process.env.REPLIT_CONNECTORS_HOSTNAME;
+  const xReplitToken = process.env.REPL_IDENTITY
+    ? `repl ${process.env.REPL_IDENTITY}`
+    : process.env.WEB_REPL_RENEWAL
+      ? `depl ${process.env.WEB_REPL_RENEWAL}`
+      : null;
+  if (!host || !xReplitToken) return "";
+  try {
+    const res = await fetch(`https://${host}/api/v2/connection?include_secrets=true&connector_names=github`, {
+      headers: { Accept: "application/json", X_REPLIT_TOKEN: xReplitToken },
+    });
+    if (!res.ok) return "";
+    const item = ((await res.json()) as { items?: { settings?: Record<string, any> }[] }).items?.[0];
+    const value = String(item?.settings?.access_token ?? item?.settings?.oauth?.credentials?.access_token ?? "");
+    if (value) connectorToken = { value, at: Date.now() };
+    return value;
+  } catch {
+    return "";
+  }
+}
 const PREFIX = "cab";
 const DAY_MS = 86_400_000;
 const TZ_MS = 4 * 3_600_000; // Dubai
@@ -136,7 +166,7 @@ async function exportTable(
 }
 
 async function gh(path: string, init: RequestInit = {}): Promise<any> {
-  const token = archiveToken();
+  const token = await archiveToken();
   const res = await fetch(`https://api.github.com${path}`, {
     ...init,
     headers: {
@@ -237,9 +267,13 @@ let running = false;
 
 /** Exports the oldest missing Dubai day (from ARCHIVE_BACKFILL_DAYS ago up to yesterday); one day per call. */
 export async function runDataArchive(now = Date.now()): Promise<void> {
-  if (running || !archiveToken()) return;
+  if (running) return;
   // Production deployment only — the dev workspace (its own DB) never writes to the archive.
   if (process.env.REPLIT_DEPLOYMENT !== "1" && process.env.NODE_ENV !== "production") return;
+  if (!(await archiveToken())) {
+    logger.warn("Data archive: no GitHub access (Replit GitHub connection / token) — skipped");
+    return;
+  }
   running = true;
   try {
     await pool.query(
