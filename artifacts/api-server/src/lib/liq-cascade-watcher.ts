@@ -32,6 +32,7 @@
 
 import {
   aggregatedVolume24hUsd,
+  rememberBingxQuoteVolumes,
   refreshAggregatedVolume24h,
 } from "./coinglass_vol24h.js";
 import { logger } from "./logger.js";
@@ -524,6 +525,7 @@ export async function runLiqCascadeWatcherJob(
     const detectorObservedAt = new Date();
 
     await refreshAggregatedVolume24h();
+    rememberBingxQuoteVolumes(tickers);
     for (const ticker of tickers) {
       if (!ticker.symbol.endsWith("-USDT")) continue;
       // Owner blacklist (BTC since 2026-11-13: its own bot) — not scanned.

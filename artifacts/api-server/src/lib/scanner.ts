@@ -1,4 +1,5 @@
 import { LUCY_LONG_BARS, lucyBuyerAt4hCandle, touchVolumeNotGrey } from "./abneon-volume-gate.js";
+import { usesBingxVolume } from "./bingx-volume-fallback.js";
 import { STEALTH_MIN_ZONE_PIVOTS, STEALTH_MAX_UPPER_WICK_PCT, loadStealthHourPair, upperWickPct, type StealthHourPair } from "./stealth-hour-pair.js";
 import { ABNEON_ARM_WINDOW_H, ABNEON_LOW_BOUNCE_LIVE, ABNEON_RULE_VERSION, entryReadings, resistancesAbove, ruleEntryOnArm } from "./abneon-rule-entry.js";
 import { abneonStop, findLowBounce, lowBouncePriceCandidate } from "./abneon-low-bounce.js";
@@ -10557,9 +10558,11 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
             // signal. No optimistic pass for missing pool entries.
             // Owner 2026-11-10: a qualified ABNeon bounce is exempt like Stealth (its own volume rule is the
             // aggregated touch volume); these general gates had cut the owner's bounces (EDGEX, INIT, PIEVERSE…).
+            // Owner 2026-12-08: coins on BingX volume (no CoinGlass data) are exempt as well.
             if (
               !isStealthTechnicalFire &&
               !_isQueuedNeonSupportBounce &&
+              !usesBingxVolume(symbol) &&
               (!preSpotEntry ||
                 preSpotEntry.spotVol24h === null ||
                 preSpotEntry.mcapUsd === null)

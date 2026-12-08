@@ -3,6 +3,17 @@ import { getNextCgKey } from "./coinglass_keys.js";
 import { cgTimedFetch } from "./cg_latency.js";
 import { applyCgAlias } from "./cg-symbol-alias.js";
 import { runWithoutMemo } from "./coinglass-memo.js";
+import { usesBingxVolume } from "./bingx-volume-fallback.js";
+
+/** Owner 2026-12-08: BingX 24h quote volume of the coins on BingX volume (no CoinGlass data), from the tickers. */
+const bingxQuoteVol24h = new Map<string, number>();
+export function rememberBingxQuoteVolumes(tickers: readonly { symbol: string; quoteVolume?: string | number }[]): void {
+  for (const t of tickers) {
+    if (!usesBingxVolume(t.symbol)) continue;
+    const v = Number(t.quoteVolume);
+    if (Number.isFinite(v) && v > 0) bingxQuoteVol24h.set(t.symbol.replace(/-?USDT$/, "").toUpperCase(), v);
+  }
+}
 
 /**
  * Aggregated (CoinGlass, all exchanges) 24h futures volume in USD per coin.
@@ -256,11 +267,9 @@ export async function refreshAggregatedVolume24h(): Promise<void> {
 
 /** Aggregated 24h futures volume (USD) for a BingX symbol; 0 when unknown. */
 export function aggregatedVolume24hUsd(bingxSymbol: string): number {
-  if (!cache) return 0;
   const base = bingxSymbol.replace(/-?USDT$/, "").toUpperCase();
-  return (
-    cache.data.get(applyCgAlias(base).toUpperCase()) ??
-    cache.data.get(base) ??
-    0
-  );
+  const cg = cache ? (cache.data.get(applyCgAlias(base).toUpperCase()) ?? cache.data.get(base) ?? 0) : 0;
+  // Owner 2026-12-08: a coin without CoinGlass data counts its BingX 24h quote volume.
+  if (!(cg > 0) && usesBingxVolume(bingxSymbol)) return bingxQuoteVol24h.get(base) ?? 0;
+  return cg;
 }
