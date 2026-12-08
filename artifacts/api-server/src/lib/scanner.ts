@@ -10642,7 +10642,8 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
             }
 
             // Owner rule: volume is aggregated only (CoinGlass, 7 exchanges, 15m taker
-            // buy+sell summed to 30m). BingX candle volume is never used.
+            // buy+sell summed to 30m). Exception (owner 2026-12-08): coins without CoinGlass data use the BingX
+            // candle volume (bingx-volume-fallback.ts).
             const _aggVolSeries = await getAggregatedFuturesVolumeSeries30m(
               symbol,
             ).catch(() => null);

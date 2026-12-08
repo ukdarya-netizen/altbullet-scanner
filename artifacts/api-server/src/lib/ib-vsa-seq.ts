@@ -132,7 +132,7 @@ export async function loadIbSeqVolumes(symbol: string, tf: IbSeqTf = "1h"): Prom
   const bars = (LUCY_LONG_BARS + IB_SEQ_BARS + 8) * (tf === "30m" ? 2 : 1);
   const interval = tf === "30m" ? "15m" : "1h";
   const [fut, spot] = await Promise.all([
-    getAggFuturesTakerHistory(symbol, bars, { priority: "high", timeoutMs: 20_000, interval }).catch(() => null),
+    getAggFuturesTakerHistory(symbol, bars, { priority: "high", timeoutMs: 20_000, interval, volumeOnly: true }).catch(() => null),
     getAggSpotTakerHistory(symbol, bars, interval).catch(() => null),
   ]);
   if (!fut || fut.length === 0) return null;

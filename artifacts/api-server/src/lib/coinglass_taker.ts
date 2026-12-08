@@ -26,6 +26,7 @@
 
 import type { CoinglassPriority } from "./coinglass_governor.js";
 import { applyCgAlias } from "./cg-symbol-alias.js";
+import { usesBingxVolume, markCoinglassNoData, bingxVolumeCandles } from "./bingx-volume-fallback.js";
 import { runWithoutMemo } from "./coinglass-memo.js";
 import { logger } from "./logger.js";
 import { reportApiSuccess, reportApiFailure } from "./apiHealth.js";
@@ -91,7 +92,15 @@ async function fetchAggFuturesTakerCandles(
   timeoutMs = 6000,
   priority?: CoinglassPriority,
   interval = "15m",
+  /** Owner 2026-12-08: the caller reads only the volume (buy + sell) — a coin without CoinGlass data gets BingX. */
+  volumeOnly = false,
 ): Promise<CgTakerCandle[] | null> {
+  const bingx = async (): Promise<CgTakerCandle[] | null> => {
+    const rows = await bingxVolumeCandles(bingxSymbol, interval as "15m" | "1h" | "4h", limit);
+    // Volume only: buy + sell = the candle volume; the split is not a taker reading and is never used as one.
+    return rows?.map((r) => ({ time: r.time, taker_buy_volume_usd: String(r.volumeUsd / 2), taker_sell_volume_usd: String(r.volumeUsd / 2) })) ?? null;
+  };
+  if (volumeOnly && usesBingxVolume(bingxSymbol)) return bingx();
   const base = applyCgAlias(bingxSymbol.replace(/-?USDT$/i, "").toUpperCase());
   const url = new URL(
     "https://open-api-v4.coinglass.com/api/futures/aggregated-taker-buy-sell-volume/history",
@@ -130,6 +139,10 @@ async function fetchAggFuturesTakerCandles(
     };
     if (body.code !== "0" || !body.data?.length) {
       lastAggVolumeError = body.code !== "0" ? `CoinGlass код ${body.code}: ${String(body.msg ?? "").slice(0, 80)}` : "CoinGlass: по монете нет данных";
+      if (body.code === "0") {
+        markCoinglassNoData(bingxSymbol);
+        if (volumeOnly) return bingx();
+      }
       return null;
     }
     reportApiSuccess("coinglass");
@@ -527,17 +540,24 @@ async function fetchNetBuyPct15m(
 export async function getAggFuturesTakerHistory(
   bingxSymbol: string,
   limit: number,
-  options: { priority?: CoinglassPriority; timeoutMs?: number; interval?: "15m" | "1h" | "4h" | "1d" } = {},
+  options: {
+    priority?: CoinglassPriority;
+    timeoutMs?: number;
+    interval?: "15m" | "1h" | "4h" | "1d";
+    /** Owner 2026-12-08: only buy + sell is used — a coin without CoinGlass data gets the BingX candle volume. */
+    volumeOnly?: boolean;
+  } = {},
 ): Promise<{ time: number; buy: number; sell: number }[] | null> {
   const apiKey = getNextCgKey();
-  if (!apiKey) return null;
+  if (!apiKey && !(options.volumeOnly && usesBingxVolume(bingxSymbol))) return null;
   const rows = await fetchAggFuturesTakerCandles(
     bingxSymbol,
-    apiKey,
+    apiKey ?? "",
     limit,
     options.timeoutMs ?? 15_000,
     options.priority,
     options.interval ?? "15m",
+    options.volumeOnly ?? false,
   );
   return (
     rows?.map((r) => ({
@@ -565,7 +585,7 @@ export async function getAggregatedFuturesVolumeSeries30m(
 ): Promise<Map<number, number> | null> {
   const hit = aggVolSeriesCache.get(bingxSymbol);
   if (hit && Date.now() - hit.ts < AGG_VOL_SERIES_TTL) return hit.series;
-  const rows = await getAggFuturesTakerHistory(bingxSymbol, 120);
+  const rows = await getAggFuturesTakerHistory(bingxSymbol, 120, { volumeOnly: true });
   let series: Map<number, number> | null = null;
   if (rows && rows.length > 0) {
     const step = 15 * 60_000;
@@ -700,14 +720,15 @@ export async function getAggFuturesVolumeByInterval(
     return hit.volumes;
   }
   const apiKey = getNextCgKey();
-  if (!apiKey) return null;
+  if (!apiKey && !usesBingxVolume(bingxSymbol)) return null;
   const rows = await fetchAggFuturesTakerCandles(
     bingxSymbol,
-    apiKey,
+    apiKey ?? "",
     Math.min(4500, Math.max(1, Math.round(limit))),
     timeoutMs,
     priority,
     interval,
+    true,
   );
   if (!rows) return null;
   const volumes = new Map(

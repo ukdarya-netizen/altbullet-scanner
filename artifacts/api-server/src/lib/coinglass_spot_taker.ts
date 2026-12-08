@@ -18,6 +18,7 @@
 
 import { getAllSpotExchanges } from "./coinglass-exchanges.js";
 import { applyCgAlias } from "./cg-symbol-alias.js";
+import { usesBingxVolume, bingxVolumeCandles } from "./bingx-volume-fallback.js";
 import { logger } from "./logger.js";
 import { reportApiSuccess, reportApiFailure } from "./apiHealth.js";
 import { getNextCgKey, logCg429 } from "./coinglass_keys.js";
@@ -253,6 +254,11 @@ export async function getAggSpotVolumeByInterval(
   interval: "15m" | "1h" | "4h",
   limit: number,
 ): Promise<Map<number, number> | null> {
+  // Owner 2026-12-08: a coin on BingX volume has no spot reading — spot counts as 0 on every BingX candle.
+  if (usesBingxVolume(bingxSymbol)) {
+    const rows = await bingxVolumeCandles(bingxSymbol, interval, limit);
+    return rows ? new Map(rows.map((r) => [r.time, 0])) : null;
+  }
   const apiKey = getNextCgKey();
   if (!apiKey) return null;
   const base = applyCgAlias(bingxSymbol.replace(/-?USDT$/i, "").toUpperCase());
