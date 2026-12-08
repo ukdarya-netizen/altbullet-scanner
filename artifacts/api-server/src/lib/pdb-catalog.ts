@@ -154,7 +154,7 @@ export const PDB_CATALOG: PdbPatternDef[] = [
         reasons: [r("detection_candle_unavailable"), r("detection_candle_too_small"), r("detection_candle_entry_window_passed")],
       },
       {
-        title: "Объём Lucy's VSA — белая красная 1ч",
+        title: "Объём Lucy's VSA — белая или фиолетовая красная 1ч",
         reasons: [
           r("white_hour_candle_unavailable"),
           r("white_hour_volume_unavailable"),

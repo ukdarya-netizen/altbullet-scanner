@@ -9,18 +9,23 @@
  * +5.39% a trade, 35% profit, 11% stops; no white 1H/4H at all — 304 signals +1.57%, 24% stops. 4H white was weaker
  * (−2.7% in November), 15m white gave no edge.
  * Waits for the detection hour to close (the LC entry window starts after it). Missing volume = no signal.
+ * Owner 2026-12-08: a PURPLE (M) red 1H candle counts too ("попробуем, убрать всегда можем"). Same study: purple red
+ * (no white red) 107 signals +3.14%, 25% profit, 21% stops (without 23–24.09: 83, +1.97%, 24% stops); white or purple
+ * red 205 signals +4.21%, sum +864% vs +528% white only. To undo: LC_CLIMAX_COLOURS = {"W"}.
  */
 import { LUCY_LONG_BARS, lucyColour } from "./abneon-volume-gate.js";
 import { loadClosed1h, loadIbSeqVolumes, type IbSeqCandle } from "./ib-vsa-seq.js";
 
-export const LC_WHITE_GATE_VERSION = "lc_white_detection_hour:v1";
+export const LC_WHITE_GATE_VERSION = "lc_white_detection_hour:v2";
+/** Lucy's VSA colours that count as the selling climax (red 1H candle). */
+export const LC_CLIMAX_COLOURS: ReadonlySet<string> = new Set(["W", "M"]);
 const H1 = 60 * 60_000;
 
 export const lcDetectionHourOpen = (detectedAt: number): number => Math.floor(detectedAt / H1) * H1;
 export const lcDetectionHourCloseAt = (detectedAt: number): number => lcDetectionHourOpen(detectedAt) + H1;
 
 export type LcWhiteDecision =
-  | { pass: true; reason: "ok"; colour: "W"; candleOpen: number; bodyPct: number; volumeUsd: number; avg120Usd: number }
+  | { pass: true; reason: "ok"; colour: "W" | "M"; candleOpen: number; bodyPct: number; volumeUsd: number; avg120Usd: number }
   | {
       pass: false;
       reason: "white_hour_pending" | "white_hour_volume_unavailable" | "white_hour_candle_unavailable" | "detection_hour_not_white" | "detection_hour_white_green";
@@ -64,9 +69,10 @@ export function evaluateLcWhiteHour(
     const volumeUsd = Math.round(series[series.length - 1]!);
     const avg120Usd = Math.round(series.reduce((a, b) => a + b, 0) / series.length);
     const base = { colour, candleOpen: open, bodyPct, volumeUsd, avg120Usd };
-    if (colour === "W" && candle.close < candle.open) return { pass: true, reason: "ok", ...base, colour: "W" };
+    if (LC_CLIMAX_COLOURS.has(colour) && candle.close < candle.open)
+      return { pass: true, reason: "ok", ...base, colour: colour as "W" | "M" };
     if (!firstNotWhite) {
-      firstNotWhite = colour === "W"
+      firstNotWhite = LC_CLIMAX_COLOURS.has(colour)
         ? { pass: false, reason: "detection_hour_white_green", ...base }
         : { pass: false, reason: "detection_hour_not_white", ...base };
     }

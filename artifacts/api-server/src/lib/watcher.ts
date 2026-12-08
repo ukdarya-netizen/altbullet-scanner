@@ -17587,6 +17587,7 @@ async function _runLiqCascadeFireCycle(): Promise<void> {
         continue;
       }
       // Owner 2026-12-05: a white red 1H candle by Lucy's VSA in the detection hour or the 2 hours before it
+      // (owner 2026-12-08: purple red counts too — lc-white-candle-gate.ts)
       // (lc-white-candle-gate.ts). Pending until the detection hour closes; the entry window starts after it.
       let lcWhiteHour: LcWhiteDecision | null = null;
       if (lcCandleGate?.pass) {
@@ -17935,7 +17936,7 @@ async function _runLiqCascadeFireCycle(): Promise<void> {
         sentiment: "Liquidation Cascade",
         sentimentKey: "liquidation_cascade",
         traderAction: lcCapitulationEntry
-          ? `LONG (отскок после каскада лонг-ликвидаций: свеча каскада ${lcCandleGate?.rangePct != null ? lcCandleGate.rangePct.toFixed(1) : "?"}%, белая красная часовая свеча по Lucy's VSA, обнаружено ${ageStr} назад, источник: ${reasonStr}, стоп -10%, Б/У с +8%, трейлинг с +15% на 10 п.п.)`
+          ? `LONG (отскок после каскада лонг-ликвидаций: свеча каскада ${lcCandleGate?.rangePct != null ? lcCandleGate.rangePct.toFixed(1) : "?"}%, ${lcWhiteHour?.pass && lcWhiteHour.colour === "M" ? "фиолетовая" : "белая"} красная часовая свеча по Lucy's VSA, обнаружено ${ageStr} назад, источник: ${reasonStr}, стоп -10%, Б/У с +8%, трейлинг с +15% на 10 п.п.)`
           : `LONG (каскад лонг-ликвидаций исчерпан ${ageStr} назад, источник: ${reasonStr}, liqExhausted: ${exhausted}, стоп -10%, Б/У с +8%, трейлинг с +15% на 10 п.п.)`,
         alphaScore,
         isContinuing: false,
