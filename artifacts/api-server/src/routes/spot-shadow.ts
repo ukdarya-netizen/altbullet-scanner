@@ -25,7 +25,8 @@ router.get("/spot-shadow", requireDashboardOwner, async (req, res) => {
         entry_metrics->'money' AS money,
         entry_metrics->'snf1hPct' AS snf1h, entry_metrics->'snf4hPct' AS snf4h, entry_metrics->'snf24hPct' AS snf24h,
         entry_metrics->'oiChange1hPct' AS oi1h, entry_metrics->'oiChange4hPct' AS oi4h, entry_metrics->'oiChange24hPct' AS oi24h,
-        entry_metrics->'futuresTakerNetBuyPct15m' AS fut_taker15m, entry_metrics->'spotTakerNetBuyPct' AS spot_taker,
+        entry_metrics->'entryCandleTakers'->'futures'->'pct' AS fut_taker15m, entry_metrics->'entryCandleTakers'->'spot'->'pct' AS spot_taker,
+        COALESCE((entry_metrics->>'backfilled')::boolean, false) AS backfilled,
         entry_metrics->'fundingRateBingx' AS funding, entry_metrics->'whaleIndex' AS wi,
         context->'change7dPct' AS change7d, context->'change30dPct' AS change30d, context->'btc24hChangePct' AS btc24h,
         context->'distToZoneBelowTopPct' AS dist_zone_below, context->'distToZoneAboveBottomPct' AS dist_zone_above

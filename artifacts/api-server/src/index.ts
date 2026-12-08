@@ -6534,14 +6534,15 @@ app.listen(port, async (err) => {
 
     // Owner 2026-12-06, record only: spot shadow — 4H Lucy's VSA sequences, entry metrics, 4H snapshots, outcomes
     // for 90 days (spot-shadow.ts, own tables). No Telegram, no trading bot, no tracked_signals.
+    // 2026-12-08: no longer waits for an idle market cycle — it was deferred every time after the first run.
     const runSpotShadow = () =>
       runOptionalDbJob(
         "spot-shadow",
         getScannerDbAdmissionBlocker() !== null,
-        () => runWhenMarketCycleIdle(isMarketCycleLeaseBusy, async () => {
+        async () => {
           const { runSpotShadowCycle } = await import("./lib/spot-shadow.js");
           await runSpotShadowCycle();
-        }),
+        },
       ).catch((err) => logger.warn({ err }, "spot shadow failed (non-critical)"));
     setTimeout(runSpotShadow, 200_000);
     setInterval(runSpotShadow, 5 * 60 * 1000);

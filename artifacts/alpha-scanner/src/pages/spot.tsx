@@ -25,6 +25,7 @@ type Row = {
   oi24h: number | null;
   fut_taker15m: number | null;
   spot_taker: number | null;
+  backfilled?: boolean | null;
   change7d: number | null;
   btc24h: number | null;
   money: { obRatio?: number | null } | null;
@@ -230,7 +231,7 @@ export default function SpotPage() {
               <th className="px-2 py-1 text-right">Трейл 50/30</th>
               <th className="px-2 py-1 text-right">SNF 4ч</th>
               <th className="px-2 py-1 text-right">OI 4ч</th>
-              <th className="px-2 py-1 text-right">Тейкеры фьюч / спот</th>
+              <th className="px-2 py-1 text-right">Тейкеры свечи входа фьюч / спот</th>
               <th className="px-2 py-1 text-right">7д до входа</th>
               <th className="px-2 py-1 text-left">Статус</th>
             </tr>
@@ -265,7 +266,10 @@ export default function SpotPage() {
                       {pct(n(r.fut_taker15m))} / {pct(n(r.spot_taker))}
                     </td>
                     <td className={`px-2 py-1 text-right font-mono ${tone(n(r.change7d))}`}>{pct(n(r.change7d))}</td>
-                    <td className="px-2 py-1">{r.status === "open" ? "открыта" : "завершена"}</td>
+                    <td className="px-2 py-1">
+                      {r.status === "open" ? "открыта" : "завершена"}
+                      {r.backfilled ? " · догон" : ""}
+                    </td>
                   </tr>
                   {open === r.id && (
                     <tr className="border-t border-border/40 bg-muted/10">
@@ -280,7 +284,7 @@ export default function SpotPage() {
           </tbody>
         </table>
         <div className="px-2 py-1 text-[10px] text-muted-foreground">
-          «·» — по правилу ещё не закрыта, показан результат по последней цене. Нажми на строку — все выходы, пороги и метрики.
+          «·» — по правилу ещё не закрыта, показан результат по последней цене. Тейкеры — за саму 4ч свечу входа (закрытые 15м бары). «догон» — свеча найдена позже, живых метрик на входе нет. Нажми на строку — все выходы, пороги и метрики.
         </div>
       </div>
     </div>
