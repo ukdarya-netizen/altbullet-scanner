@@ -2269,7 +2269,10 @@ async function isEligibleAbneonPrimaryEvent(
       sentimentKey: trackedSignalsTable.sentimentKey,
       status: trackedSignalsTable.status,
       updatedAt: trackedSignalsTable.updatedAt,
-      detectedAt: signalsTable.detectedAt,
+      // Owner 2026-12-08 (GUA #25028): the fresh-signal age is counted from the FIRE (tracked_signals.detected_at),
+      // not from signals.detected_at — for 4H patterns that one is the candle time, so a fire 36 min after the close
+      // looked 36 min old and the mute swallowed it.
+      detectedAt: trackedSignalsTable.detectedAt,
     })
     .from(trackedSignalsTable)
     .innerJoin(signalsTable, eq(signalsTable.id, trackedSignalsTable.signalId))
@@ -2302,7 +2305,10 @@ async function isEligibleLiquidationCascadePrimaryEvent(
       sentimentKey: trackedSignalsTable.sentimentKey,
       status: trackedSignalsTable.status,
       updatedAt: trackedSignalsTable.updatedAt,
-      detectedAt: signalsTable.detectedAt,
+      // Owner 2026-12-08 (GUA #25028): the fresh-signal age is counted from the FIRE (tracked_signals.detected_at),
+      // not from signals.detected_at — for 4H patterns that one is the candle time, so a fire 36 min after the close
+      // looked 36 min old and the mute swallowed it.
+      detectedAt: trackedSignalsTable.detectedAt,
     })
     .from(trackedSignalsTable)
     .innerJoin(signalsTable, eq(signalsTable.id, trackedSignalsTable.signalId))
@@ -2358,7 +2364,10 @@ async function isEligibleStealthPrimaryEvent(
       sentimentKey: trackedSignalsTable.sentimentKey,
       status: trackedSignalsTable.status,
       updatedAt: trackedSignalsTable.updatedAt,
-      detectedAt: signalsTable.detectedAt,
+      // Owner 2026-12-08 (GUA #25028): the fresh-signal age is counted from the FIRE (tracked_signals.detected_at),
+      // not from signals.detected_at — for 4H patterns that one is the candle time, so a fire 36 min after the close
+      // looked 36 min old and the mute swallowed it.
+      detectedAt: trackedSignalsTable.detectedAt,
     })
     .from(trackedSignalsTable)
     .innerJoin(signalsTable, eq(signalsTable.id, trackedSignalsTable.signalId))
