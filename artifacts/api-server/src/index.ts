@@ -58,6 +58,7 @@ import { repairImpulseRunnerCanonicalAccounting } from "./lib/impulse-runner-acc
 import { reclassifyReviewedStealthOneHourFailures } from "./lib/stealth-one-hour-reclassification.js";
 import { reclassifyReviewedStealthInsideRangeEntry } from "./lib/stealth-cfx-inside-range-reclassification.js";
 import { reclassifyOwnerReviewedInitNoBreakout } from "./lib/stealth-init-no-breakout-reclassification.js";
+import { reclassifyOwnerRequestedXanSignal } from "./lib/xan-signal-neutral-reclassification.js";
 import { backfillOpenStealthBreakoutVolume } from "./lib/stealth-open-breakout-volume-backfill.js";
 import { startRangeDeviationFollowup } from "./lib/range-deviation-followup.js";
 import {
@@ -6686,6 +6687,7 @@ app.listen(port, async (err) => {
       try {
         // Remove excluded open positions before any close checks, scanner
         // cycle, or notification workers can act on them.
+        await reclassifyOwnerRequestedXanSignal();
         await reclassifyOpenExcludedSignalSymbols();
         await closeOverdueImpulseRunnersBeforeScanner();
         await closeRequestedLossesBeforeScanner();
