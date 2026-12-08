@@ -294,6 +294,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
       ownerOnly: true,
     },
     {
+      href: "/ib-test",
+      label: "IB тест",
+      sub: "тестовая детекция · 30м · не в TG",
+      icon: Coins,
+      ownerOnly: true,
+    },
+    {
       href: "/bot-health",
       label: "Bot Health",
       sub: "статус джобов · CG · БД",

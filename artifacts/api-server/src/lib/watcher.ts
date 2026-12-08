@@ -16918,6 +16918,21 @@ async function runIbVsaSeqCycle(hourEnd: number, tf: IbSeqTf = "1h"): Promise<vo
       const vol = recent.length > 0 ? null : await loadIbSeqVolumes(symbol, tf);
       const decision = recent.length > 0 ? null : evaluateIbVsaSeq(candles, vol ?? new Map(), tf);
       const reason = recent.length > 0 ? "ib_seq_cooldown_72h" : decision!.pass ? "ok" : `ib_seq_${decision!.reason}`;
+      // Owner 2026-12-08: IB test detection (30m, 3 bright, last any) — shadow only, the live IB below is untouched.
+      if (is30) {
+        void import("./ib-shadow.js")
+          .then(({ recordIbShadow }) =>
+            recordIbShadow({
+              symbol,
+              candles,
+              vol,
+              liveFired: decision?.pass === true,
+              price: Number(t.lastPrice) || candles[2]!.close,
+              liveDecision: { reason, colours: decision && decision.colours ? decision.colours : null },
+            }),
+          )
+          .catch(() => undefined);
+      }
       const metrics = {
         version: seqVersion,
         detectionTf: tf,

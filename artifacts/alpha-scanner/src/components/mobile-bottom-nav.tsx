@@ -58,6 +58,12 @@ const ALL_NAV = [
     ownerOnly: true as const,
   },
   {
+    href: "/ib-test",
+    label: "IB тест",
+    icon: Coins,
+    ownerOnly: true as const,
+  },
+  {
     href: "/bot-health",
     label: "Bot Health",
     icon: HeartPulse,

@@ -6547,6 +6547,20 @@ app.listen(port, async (err) => {
     setTimeout(runSpotShadow, 200_000);
     setInterval(runSpotShadow, 5 * 60 * 1000);
 
+    // Owner 2026-12-08: IB test detection (30m, 3 bright, last any) — follows the records and links the live IB
+    // (ib-shadow.ts, own table). Detection itself runs inside the live 30m IB cycle. No Telegram, no trading bot.
+    const runIbShadow = () =>
+      runOptionalDbJob(
+        "ib-shadow",
+        getScannerDbAdmissionBlocker() !== null,
+        async () => {
+          const { runIbShadowTrackCycle } = await import("./lib/ib-shadow.js");
+          await runIbShadowTrackCycle();
+        },
+      ).catch((err) => logger.warn({ err }, "ib shadow failed (non-critical)"));
+    setTimeout(runIbShadow, 230_000);
+    setInterval(runIbShadow, 5 * 60 * 1000);
+
     // Fills historical OI/CVD/taker at the crossing time of Stealth arms
     // (separate field, never mixed with live captures).
     const runStealthBackfill = () =>
