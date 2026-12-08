@@ -1,0 +1,106 @@
+[
+  {
+    "symbol": "AEONBSC-USDT",
+    "stage": "entry_metrics",
+    "errors": [
+      "oi:no_data",
+      "liquidation:no_data",
+      "funding:code_400:The requested pair does not exist on the exchange. Please check the documentatio"
+    ]
+  },
+  {
+    "symbol": "BITLIGHT-USDT",
+    "stage": "entry_metrics",
+    "errors": [
+      "liquidation:no_data"
+    ]
+  },
+  {
+    "symbol": "CITREA-USDT",
+    "stage": "entry_metrics",
+    "errors": [
+      "oi:no_data",
+      "liquidation:no_data",
+      "funding:code_400:The requested pair does not exist on the exchange. Please check the documentatio"
+    ]
+  },
+  {
+    "symbol": "CROSS-USDT",
+    "stage": "entry_metrics",
+    "errors": [
+      "funding:code_400:The requested pair does not exist on the exchange. Please check the documentatio"
+    ]
+  },
+  {
+    "symbol": "EDGEX-USDT",
+    "stage": "entry_metrics",
+    "errors": [
+      "liquidation:no_data"
+    ]
+  },
+  {
+    "symbol": "FIGHTID-USDT",
+    "stage": "entry_metrics",
+    "errors": [
+      "funding:code_400:The requested pair does not exist on the exchange. Please check the documentatio"
+    ]
+  },
+  {
+    "symbol": "GENSYN-USDT",
+    "stage": "entry_metrics",
+    "errors": [
+      "funding:code_400:The requested pair does not exist on the exchange. Please check the documentatio"
+    ]
+  },
+  {
+    "symbol": "METEORA-USDT",
+    "stage": "entry_metrics",
+    "errors": [
+      "liquidation:no_data"
+    ]
+  },
+  {
+    "symbol": "OPENEDEN-USDT",
+    "stage": "entry_metrics",
+    "errors": [
+      "funding:code_400:The requested pair does not exist on the exchange. Please check the documentatio"
+    ]
+  },
+  {
+    "symbol": "PHAROS-USDT",
+    "stage": "entry_metrics",
+    "errors": [
+      "funding:code_400:The requested pair does not exist on the exchange. Please check the documentatio"
+    ]
+  },
+  {
+    "symbol": "SPACECOIN-USDT",
+    "stage": "entry_metrics",
+    "errors": [
+      "funding:code_400:The requested pair does not exist on the exchange. Please check the documentatio"
+    ]
+  },
+  {
+    "symbol": "SPORTFUN-USDT",
+    "stage": "entry_metrics",
+    "errors": [
+      "funding:code_400:The requested pair does not exist on the exchange. Please check the documentatio"
+    ]
+  },
+  {
+    "symbol": "TRUMPSOL-USDT",
+    "stage": "entry_metrics",
+    "errors": [
+      "liquidation:no_data",
+      "funding:code_400:The requested pair does not exist on the exchange. Please check the documentatio"
+    ]
+  },
+  {
+    "symbol": "WOTAMALAILE-USDT",
+    "stage": "entry_metrics",
+    "errors": [
+      "liquidation:no_data",
+      "funding:code_400:The requested pair does not exist on the exchange. Please check the documentatio"
+    ]
+  }
+]
