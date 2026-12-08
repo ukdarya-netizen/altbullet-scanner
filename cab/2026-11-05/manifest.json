@@ -1,0 +1,688 @@
+{
+  "bot": "cab",
+  "day": "2026-11-05",
+  "timezone": "Asia/Dubai (UTC+4)",
+  "windowUtc": [
+    "2026-11-04T20:00:00.000Z",
+    "2026-11-05T20:00:00.000Z"
+  ],
+  "exportedAt": "2026-12-08T06:53:06.337Z",
+  "tables": {
+    "abneon_gate_review": {
+      "rows": 9,
+      "timeColumn": "detected_at",
+      "sql": "SELECT * FROM \"abneon_gate_review\" WHERE (\"detected_at\" >= $1 AND \"detected_at\" < $2)",
+      "files": [
+        "abneon_gate_review.jsonl.gz"
+      ]
+    },
+    "abneon_lucy_level_review": {
+      "rows": 0,
+      "timeColumn": "detected_at",
+      "sql": "SELECT * FROM \"abneon_lucy_level_review\" WHERE (\"detected_at\" >= $1 AND \"detected_at\" < $2)",
+      "files": []
+    },
+    "abneon_month_volume_review": {
+      "rows": 0,
+      "timeColumn": "detected_at",
+      "sql": "SELECT * FROM \"abneon_month_volume_review\" WHERE (\"detected_at\" >= $1 AND \"detected_at\" < $2)",
+      "files": []
+    },
+    "altbullet_indicator_snapshots": {
+      "rows": 54,
+      "timeColumn": "captured_at",
+      "sql": "SELECT * FROM \"altbullet_indicator_snapshots\" WHERE (\"captured_at\" >= $1 AND \"captured_at\" < $2) AND id >= 4785 AND id < 4842",
+      "files": [
+        "altbullet_indicator_snapshots.jsonl.gz"
+      ]
+    },
+    "altbullet_take_profit_shadow": {
+      "rows": 0,
+      "timeColumn": "created_at",
+      "sql": "SELECT * FROM \"altbullet_take_profit_shadow\" WHERE (\"created_at\" >= $1 AND \"created_at\" < $2) AND id >= 2086 AND id < 2086",
+      "files": []
+    },
+    "bid_wall_pool": {
+      "rows": 0,
+      "timeColumn": "detected_at",
+      "sql": "SELECT * FROM \"bid_wall_pool\" WHERE (\"detected_at\" >= $1 AND \"detected_at\" < $2) AND id >= 227 AND id < 227",
+      "files": []
+    },
+    "bid_wall_watch_log": {
+      "rows": 0,
+      "timeColumn": "ts",
+      "sql": "SELECT * FROM \"bid_wall_watch_log\" WHERE (\"ts\" >= $1 AND \"ts\" < $2) AND id >= 468 AND id < 468",
+      "files": []
+    },
+    "breakout_analysis_snapshots": {
+      "rows": 48,
+      "timeColumn": "analyzed_at",
+      "sql": "SELECT * FROM \"breakout_analysis_snapshots\" WHERE (\"analyzed_at\" >= $1 AND \"analyzed_at\" < $2) AND id >= 90242 AND id < 90338",
+      "files": [
+        "breakout_analysis_snapshots.jsonl.gz"
+      ]
+    },
+    "btc_cross_alert_events": {
+      "rows": 1,
+      "timeColumn": "created_at",
+      "sql": "SELECT * FROM \"btc_cross_alert_events\" WHERE (\"created_at\" >= $1 AND \"created_at\" < $2) AND id >= 646 AND id < 1823",
+      "files": [
+        "btc_cross_alert_events.jsonl.gz"
+      ]
+    },
+    "btc_cross_alert_owner_state": {
+      "rows": 0,
+      "timeColumn": "read_at",
+      "sql": "SELECT * FROM \"btc_cross_alert_owner_state\" WHERE (\"read_at\" >= $1 AND \"read_at\" < $2)",
+      "files": []
+    },
+    "btc_cross_alert_state": {
+      "rows": 0,
+      "timeColumn": "updated_at",
+      "sql": "SELECT * FROM \"btc_cross_alert_state\" WHERE (\"updated_at\" >= $1 AND \"updated_at\" < $2) AND id >= 2 AND id < 2",
+      "files": []
+    },
+    "btc_dominance_observations": {
+      "rows": 23,
+      "timeColumn": "observed_at",
+      "sql": "SELECT * FROM \"btc_dominance_observations\" WHERE (\"observed_at\" >= $1 AND \"observed_at\" < $2)",
+      "files": [
+        "btc_dominance_observations.jsonl.gz"
+      ]
+    },
+    "btc_regime_observations": {
+      "rows": 20,
+      "timeColumn": "observed_at",
+      "sql": "SELECT * FROM \"btc_regime_observations\" WHERE (\"observed_at\" >= $1 AND \"observed_at\" < $2) AND id >= 483 AND id < 505",
+      "files": [
+        "btc_regime_observations.jsonl.gz"
+      ]
+    },
+    "bu_stop_followup_snapshots": {
+      "rows": 3504,
+      "timeColumn": "observed_at|closed_at",
+      "sql": "SELECT * FROM \"bu_stop_followup_snapshots\" WHERE ((\"observed_at\" >= $1 AND \"observed_at\" < $2) OR (\"closed_at\" >= $1 AND \"closed_at\" < $2))",
+      "files": [
+        "bu_stop_followup_snapshots.jsonl.gz"
+      ]
+    },
+    "cancel_outcome_weekly_snapshots": {
+      "rows": 0,
+      "timeColumn": "created_at",
+      "sql": "SELECT * FROM \"cancel_outcome_weekly_snapshots\" WHERE (\"created_at\" >= $1 AND \"created_at\" < $2) AND id >= 6 AND id < 6",
+      "files": []
+    },
+    "candidate_growth_tracking": {
+      "rows": 0,
+      "timeColumn": "entry_timestamp",
+      "sql": "SELECT * FROM \"candidate_growth_tracking\" WHERE \"entry_timestamp\" >= $1 AND \"entry_timestamp\" < $2",
+      "files": []
+    },
+    "cg_hl_whale_events": {
+      "rows": 0,
+      "timeColumn": "collected_at",
+      "sql": "SELECT * FROM \"cg_hl_whale_events\" WHERE \"collected_at\" >= $1 AND \"collected_at\" < $2",
+      "files": []
+    },
+    "cg_hl_whale_positions": {
+      "rows": 0,
+      "timeColumn": "snapshot_at",
+      "sql": "SELECT * FROM \"cg_hl_whale_positions\" WHERE \"snapshot_at\" >= $1 AND \"snapshot_at\" < $2",
+      "files": []
+    },
+    "cg_large_orders_futures": {
+      "rows": 0,
+      "timeColumn": "collected_at",
+      "sql": "SELECT * FROM \"cg_large_orders_futures\" WHERE \"collected_at\" >= $1 AND \"collected_at\" < $2",
+      "files": []
+    },
+    "cg_large_orders_spot": {
+      "rows": 0,
+      "timeColumn": "collected_at",
+      "sql": "SELECT * FROM \"cg_large_orders_spot\" WHERE \"collected_at\" >= $1 AND \"collected_at\" < $2",
+      "files": []
+    },
+    "cg_liq_heatmap_snapshot": {
+      "rows": 0,
+      "timeColumn": "snapshot_at",
+      "sql": "SELECT * FROM \"cg_liq_heatmap_snapshot\" WHERE \"snapshot_at\" >= $1 AND \"snapshot_at\" < $2",
+      "files": []
+    },
+    "cg_netflow_snapshot": {
+      "rows": 2000,
+      "timeColumn": "snapshot_at",
+      "sql": "SELECT * FROM \"cg_netflow_snapshot\" WHERE (\"snapshot_at\" >= $1 AND \"snapshot_at\" < $2) AND id >= 301169 AND id < 303369",
+      "files": [
+        "cg_netflow_snapshot.jsonl.gz"
+      ]
+    },
+    "coinglass_cycle_metrics": {
+      "rows": 6,
+      "timeColumn": "recorded_at",
+      "sql": "SELECT * FROM \"coinglass_cycle_metrics\" WHERE (\"recorded_at\" >= $1 AND \"recorded_at\" < $2) AND id >= 697 AND id < 703",
+      "files": [
+        "coinglass_cycle_metrics.jsonl.gz"
+      ]
+    },
+    "expansion_breakout_setups": {
+      "rows": 0,
+      "timeColumn": "created_at",
+      "sql": "SELECT * FROM \"expansion_breakout_setups\" WHERE \"created_at\" >= $1 AND \"created_at\" < $2",
+      "files": []
+    },
+    "growth_leader_log": {
+      "rows": 0,
+      "timeColumn": "logged_at",
+      "sql": "SELECT * FROM \"growth_leader_log\" WHERE (\"logged_at\" >= $1 AND \"logged_at\" < $2) AND id >= 14255 AND id < 14255",
+      "files": []
+    },
+    "impulse_runner_accounting_ambiguity_audit": {
+      "rows": 0,
+      "timeColumn": "observed_at",
+      "sql": "SELECT * FROM \"impulse_runner_accounting_ambiguity_audit\" WHERE (\"observed_at\" >= $1 AND \"observed_at\" < $2)",
+      "files": []
+    },
+    "impulse_runner_accounting_repair_audit": {
+      "rows": 0,
+      "timeColumn": "repaired_at",
+      "sql": "SELECT * FROM \"impulse_runner_accounting_repair_audit\" WHERE (\"repaired_at\" >= $1 AND \"repaired_at\" < $2)",
+      "files": []
+    },
+    "impulse_runner_original_entry_backfill_audit": {
+      "rows": 0,
+      "timeColumn": "backfilled_at",
+      "sql": "SELECT * FROM \"impulse_runner_original_entry_backfill_audit\" WHERE (\"backfilled_at\" >= $1 AND \"backfilled_at\" < $2)",
+      "files": []
+    },
+    "impulse_runner_trailing_floor_repair_audit": {
+      "rows": 0,
+      "timeColumn": "repaired_at",
+      "sql": "SELECT * FROM \"impulse_runner_trailing_floor_repair_audit\" WHERE (\"repaired_at\" >= $1 AND \"repaired_at\" < $2)",
+      "files": []
+    },
+    "indicator_target_observation_experiments": {
+      "rows": 0,
+      "timeColumn": "start_at",
+      "sql": "SELECT * FROM \"indicator_target_observation_experiments\" WHERE (\"start_at\" >= $1 AND \"start_at\" < $2)",
+      "files": []
+    },
+    "indicator_target_observations": {
+      "rows": 162,
+      "timeColumn": "signal_at",
+      "sql": "SELECT * FROM \"indicator_target_observations\" WHERE (\"signal_at\" >= $1 AND \"signal_at\" < $2) AND id >= 4114 AND id < 4285",
+      "files": [
+        "indicator_target_observations.jsonl.gz"
+      ]
+    },
+    "inflow_outflow_l14_pool": {
+      "rows": 0,
+      "timeColumn": "detected_at",
+      "sql": "SELECT * FROM \"inflow_outflow_l14_pool\" WHERE \"detected_at\" >= $1 AND \"detected_at\" < $2",
+      "files": []
+    },
+    "lc_ob_wait": {
+      "rows": 0,
+      "timeColumn": "detected_at",
+      "sql": "SELECT * FROM \"lc_ob_wait\" WHERE (\"detected_at\" >= $1 AND \"detected_at\" < $2) AND id >= 114 AND id < 114",
+      "files": []
+    },
+    "lc_rapid_rebound_observations": {
+      "rows": 432,
+      "timeColumn": "detected_at",
+      "sql": "SELECT * FROM \"lc_rapid_rebound_observations\" WHERE (\"detected_at\" >= $1 AND \"detected_at\" < $2)",
+      "files": [
+        "lc_rapid_rebound_observations.jsonl.gz"
+      ]
+    },
+    "lc_stop_bid_observations": {
+      "rows": 0,
+      "timeColumn": "observed_at",
+      "sql": "SELECT * FROM \"lc_stop_bid_observations\" WHERE (\"observed_at\" >= $1 AND \"observed_at\" < $2)",
+      "files": []
+    },
+    "lc_waiting_shadow_observations": {
+      "rows": 0,
+      "timeColumn": "detected_at",
+      "sql": "SELECT * FROM \"lc_waiting_shadow_observations\" WHERE (\"detected_at\" >= $1 AND \"detected_at\" < $2) AND id >= 281 AND id < 281",
+      "files": []
+    },
+    "level_take_tracking": {
+      "rows": 26,
+      "timeColumn": "detected_at",
+      "sql": "SELECT * FROM \"level_take_tracking\" WHERE (\"detected_at\" >= $1 AND \"detected_at\" < $2)",
+      "files": [
+        "level_take_tracking.jsonl.gz"
+      ]
+    },
+    "liq_cascade_candidate_observations": {
+      "rows": 4405,
+      "timeColumn": "detected_at",
+      "sql": "SELECT * FROM \"liq_cascade_candidate_observations\" WHERE (\"detected_at\" >= $1 AND \"detected_at\" < $2) AND id >= 1101079 AND id < 1110217",
+      "files": [
+        "liq_cascade_candidate_observations.jsonl.gz"
+      ]
+    },
+    "liq_cascade_watch": {
+      "rows": 432,
+      "timeColumn": "detected_at",
+      "sql": "SELECT * FROM \"liq_cascade_watch\" WHERE (\"detected_at\" >= $1 AND \"detected_at\" < $2) AND id >= 9386 AND id < 9818",
+      "files": [
+        "liq_cascade_watch.jsonl.gz"
+      ]
+    },
+    "missed_mover_prescan_snapshots": {
+      "rows": 0,
+      "timeColumn": "cycle_at",
+      "sql": "SELECT * FROM \"missed_mover_prescan_snapshots\" WHERE (\"cycle_at\" >= $1 AND \"cycle_at\" < $2) AND id >= 8785 AND id < 8785",
+      "files": []
+    },
+    "missed_movers": {
+      "rows": 0,
+      "timeColumn": "exited_at",
+      "sql": "SELECT * FROM \"missed_movers\" WHERE (\"exited_at\" >= $1 AND \"exited_at\" < $2) AND id >= 3294 AND id < 3294",
+      "files": []
+    },
+    "missed_movers_prices": {
+      "rows": 0,
+      "timeColumn": "sampled_at",
+      "sql": "SELECT * FROM \"missed_movers_prices\" WHERE (\"sampled_at\" >= $1 AND \"sampled_at\" < $2) AND id >= 12000 AND id < 12000",
+      "files": []
+    },
+    "missed_signals_log": {
+      "rows": 4633,
+      "timeColumn": "logged_at",
+      "sql": "SELECT * FROM \"missed_signals_log\" WHERE (\"logged_at\" >= $1 AND \"logged_at\" < $2) AND id >= 108452 AND id < 113536",
+      "files": [
+        "missed_signals_log.jsonl.gz"
+      ]
+    },
+    "neon_snapshots": {
+      "rows": 0,
+      "timeColumn": "snapshot_at",
+      "sql": "SELECT * FROM \"neon_snapshots\" WHERE (\"snapshot_at\" >= $1 AND \"snapshot_at\" < $2) AND id >= 1 AND id < 1",
+      "files": []
+    },
+    "oi_baselines": {
+      "rows": 0,
+      "timeColumn": "taken_at",
+      "sql": "SELECT * FROM \"oi_baselines\" WHERE (\"taken_at\" >= $1 AND \"taken_at\" < $2)",
+      "files": []
+    },
+    "oi_daily_snapshots": {
+      "rows": 545,
+      "timeColumn": "taken_at",
+      "sql": "SELECT * FROM \"oi_daily_snapshots\" WHERE (\"taken_at\" >= $1 AND \"taken_at\" < $2) AND id >= 77345 AND id < 77890",
+      "files": [
+        "oi_daily_snapshots.jsonl.gz"
+      ]
+    },
+    "oi_watch": {
+      "rows": 319,
+      "timeColumn": "added_at",
+      "sql": "SELECT * FROM \"oi_watch\" WHERE (\"added_at\" >= $1 AND \"added_at\" < $2) AND id >= 88565 AND id < 88918",
+      "files": [
+        "oi_watch.jsonl.gz"
+      ]
+    },
+    "overheat_log": {
+      "rows": 0,
+      "timeColumn": "snapshot_at",
+      "sql": "SELECT * FROM \"overheat_log\" WHERE (\"snapshot_at\" >= $1 AND \"snapshot_at\" < $2) AND id >= 744 AND id < 744",
+      "files": []
+    },
+    "pattern_backfill_candles": {
+      "rows": 0,
+      "timeColumn": "candle_at",
+      "sql": "SELECT * FROM \"pattern_backfill_candles\" WHERE (\"candle_at\" >= $1 AND \"candle_at\" < $2) AND id >= 47592177 AND id < 47592177",
+      "files": []
+    },
+    "pattern_debug_log": {
+      "rows": 92,
+      "timeColumn": "logged_at",
+      "sql": "SELECT * FROM \"pattern_debug_log\" WHERE (\"logged_at\" >= $1 AND \"logged_at\" < $2) AND id >= 264196 AND id < 264296",
+      "files": [
+        "pattern_debug_log.jsonl.gz"
+      ]
+    },
+    "pattern_decision_snapshots": {
+      "rows": 15514,
+      "timeColumn": "created_at",
+      "sql": "SELECT * FROM \"pattern_decision_snapshots\" WHERE (\"created_at\" >= $1 AND \"created_at\" < $2) AND id >= 38861684 AND id < 38939196",
+      "files": [
+        "pattern_decision_snapshots.jsonl.gz"
+      ]
+    },
+    "periodic_collection_log": {
+      "rows": 0,
+      "timeColumn": "started_at",
+      "sql": "SELECT * FROM \"periodic_collection_log\" WHERE (\"started_at\" >= $1 AND \"started_at\" < $2) AND id >= 282 AND id < 282",
+      "files": []
+    },
+    "prescan_history": {
+      "rows": 0,
+      "timeColumn": "ts",
+      "sql": "SELECT * FROM \"prescan_history\" WHERE (\"ts\" >= $1 AND \"ts\" < $2) AND id >= 1156153 AND id < 1156153",
+      "files": []
+    },
+    "prescan_snapshots": {
+      "rows": 0,
+      "timeColumn": "cycle_at",
+      "sql": "SELECT * FROM \"prescan_snapshots\" WHERE (\"cycle_at\" >= $1 AND \"cycle_at\" < $2) AND id >= 1031935 AND id < 1031935",
+      "files": []
+    },
+    "prescan_tracker": {
+      "rows": 0,
+      "timeColumn": "updated_at",
+      "sql": "SELECT * FROM \"prescan_tracker\" WHERE (\"updated_at\" >= $1 AND \"updated_at\" < $2)",
+      "files": []
+    },
+    "process_health": {
+      "rows": 0,
+      "timeColumn": "recorded_at",
+      "sql": "SELECT * FROM \"process_health\" WHERE (\"recorded_at\" >= $1 AND \"recorded_at\" < $2) AND id >= 58975 AND id < 58975",
+      "files": []
+    },
+    "reentry_shadow_events": {
+      "rows": 0,
+      "timeColumn": "candidate_at",
+      "sql": "SELECT * FROM \"reentry_shadow_events\" WHERE (\"candidate_at\" >= $1 AND \"candidate_at\" < $2) AND id >= 146 AND id < 146",
+      "files": []
+    },
+    "retro_pre_growth": {
+      "rows": 0,
+      "timeColumn": "created_at",
+      "sql": "SELECT * FROM \"retro_pre_growth\" WHERE (\"created_at\" >= $1 AND \"created_at\" < $2) AND id >= 7621 AND id < 7621",
+      "files": []
+    },
+    "rsi_watch": {
+      "rows": 0,
+      "timeColumn": "added_at",
+      "sql": "SELECT * FROM \"rsi_watch\" WHERE (\"added_at\" >= $1 AND \"added_at\" < $2) AND id >= 104 AND id < 104",
+      "files": []
+    },
+    "scan_reject_log": {
+      "rows": 0,
+      "timeColumn": "cycle_at",
+      "sql": "SELECT * FROM \"scan_reject_log\" WHERE (\"cycle_at\" >= $1 AND \"cycle_at\" < $2) AND id >= 11400059 AND id < 11400059",
+      "files": []
+    },
+    "short_scalp_decision_events": {
+      "rows": 0,
+      "timeColumn": "created_at",
+      "sql": "SELECT * FROM \"short_scalp_decision_events\" WHERE (\"created_at\" >= $1 AND \"created_at\" < $2) AND id >= 5 AND id < 5",
+      "files": []
+    },
+    "short_scalp_trajectory": {
+      "rows": 0,
+      "timeColumn": "decision_at",
+      "sql": "SELECT * FROM \"short_scalp_trajectory\" WHERE (\"decision_at\" >= $1 AND \"decision_at\" < $2) AND id >= 62 AND id < 62",
+      "files": []
+    },
+    "signal_cancel_outcomes": {
+      "rows": 5,
+      "timeColumn": "sent_at",
+      "sql": "SELECT * FROM \"signal_cancel_outcomes\" WHERE (\"sent_at\" >= $1 AND \"sent_at\" < $2) AND id >= 251 AND id < 256",
+      "files": [
+        "signal_cancel_outcomes.jsonl.gz"
+      ]
+    },
+    "signal_drawdown_extrema": {
+      "rows": 22,
+      "timeColumn": "updated_at",
+      "sql": "SELECT * FROM \"signal_drawdown_extrema\" WHERE (\"updated_at\" >= $1 AND \"updated_at\" < $2) AND id >= 171121 AND id < 189487",
+      "files": [
+        "signal_drawdown_extrema.jsonl.gz"
+      ]
+    },
+    "signal_entry_extras": {
+      "rows": 660,
+      "timeColumn": "recorded_at",
+      "sql": "SELECT * FROM \"signal_entry_extras\" WHERE (\"recorded_at\" >= $1 AND \"recorded_at\" < $2) AND id >= 981 AND id < 2670",
+      "files": [
+        "signal_entry_extras.jsonl.gz"
+      ]
+    },
+    "signal_health_events": {
+      "rows": 0,
+      "timeColumn": "sent_at",
+      "sql": "SELECT * FROM \"signal_health_events\" WHERE (\"sent_at\" >= $1 AND \"sent_at\" < $2) AND id >= 9999 AND id < 9999",
+      "files": []
+    },
+    "signal_pre_growth": {
+      "rows": 0,
+      "timeColumn": "created_at",
+      "sql": "SELECT * FROM \"signal_pre_growth\" WHERE (\"created_at\" >= $1 AND \"created_at\" < $2) AND id >= 1113 AND id < 1113",
+      "files": []
+    },
+    "signal_profit_lock_shadow_events": {
+      "rows": 30,
+      "timeColumn": "observed_at",
+      "sql": "SELECT * FROM \"signal_profit_lock_shadow_events\" WHERE (\"observed_at\" >= $1 AND \"observed_at\" < $2) AND id >= 74359 AND id < 95703",
+      "files": [
+        "signal_profit_lock_shadow_events.jsonl.gz"
+      ]
+    },
+    "signal_trailing_events": {
+      "rows": 5,
+      "timeColumn": "observed_at|closed_at",
+      "sql": "SELECT * FROM \"signal_trailing_events\" WHERE ((\"observed_at\" >= $1 AND \"observed_at\" < $2) OR (\"closed_at\" >= $1 AND \"closed_at\" < $2))",
+      "files": [
+        "signal_trailing_events.jsonl.gz"
+      ]
+    },
+    "signal_trailing_shadow_events": {
+      "rows": 2244,
+      "timeColumn": "observed_at",
+      "sql": "SELECT * FROM \"signal_trailing_shadow_events\" WHERE (\"observed_at\" >= $1 AND \"observed_at\" < $2) AND id >= 8644383 AND id < 13098079",
+      "files": [
+        "signal_trailing_shadow_events.jsonl.gz"
+      ]
+    },
+    "signal_trajectory_log": {
+      "rows": 487,
+      "timeColumn": "snapshot_at",
+      "sql": "SELECT * FROM \"signal_trajectory_log\" WHERE (\"snapshot_at\" >= $1 AND \"snapshot_at\" < $2) AND id >= 92508 AND id < 99259",
+      "files": [
+        "signal_trajectory_log.jsonl.gz"
+      ]
+    },
+    "signal_volume_colors": {
+      "rows": 198,
+      "timeColumn": "recorded_at",
+      "sql": "SELECT * FROM \"signal_volume_colors\" WHERE (\"recorded_at\" >= $1 AND \"recorded_at\" < $2) AND id >= 180 AND id < 2149",
+      "files": [
+        "signal_volume_colors.jsonl.gz"
+      ]
+    },
+    "signal_whale_seeds": {
+      "rows": 0,
+      "timeColumn": "seeded_at",
+      "sql": "SELECT * FROM \"signal_whale_seeds\" WHERE (\"seeded_at\" >= $1 AND \"seeded_at\" < $2) AND id >= 64 AND id < 64",
+      "files": []
+    },
+    "signals": {
+      "rows": 54,
+      "timeColumn": "detected_at",
+      "sql": "SELECT * FROM \"signals\" WHERE (\"detected_at\" >= $1 AND \"detected_at\" < $2) AND id >= 21144 AND id < 21300",
+      "files": [
+        "signals.jsonl.gz"
+      ]
+    },
+    "spot_ob_pool": {
+      "rows": 0,
+      "timeColumn": "detected_at",
+      "sql": "SELECT * FROM \"spot_ob_pool\" WHERE (\"detected_at\" >= $1 AND \"detected_at\" < $2) AND id >= 557 AND id < 557",
+      "files": []
+    },
+    "spot_shadow_signals": {
+      "rows": 0,
+      "timeColumn": "detected_at",
+      "sql": "SELECT * FROM \"spot_shadow_signals\" WHERE (\"detected_at\" >= $1 AND \"detected_at\" < $2) AND id >= 1 AND id < 1",
+      "files": []
+    },
+    "spot_shadow_snapshots": {
+      "rows": 0,
+      "timeColumn": "created_at",
+      "sql": "SELECT * FROM \"spot_shadow_snapshots\" WHERE (\"created_at\" >= $1 AND \"created_at\" < $2) AND id >= 1 AND id < 1",
+      "files": []
+    },
+    "stealth_abneon_shadow_candidates": {
+      "rows": 473,
+      "timeColumn": "created_at",
+      "sql": "SELECT * FROM \"stealth_abneon_shadow_candidates\" WHERE (\"created_at\" >= $1 AND \"created_at\" < $2) AND id >= 806861 AND id < 819256",
+      "files": [
+        "stealth_abneon_shadow_candidates.jsonl.gz"
+      ]
+    },
+    "stealth_abneon_shadow_evaluations": {
+      "rows": 2287,
+      "timeColumn": "observed_at",
+      "sql": "SELECT * FROM \"stealth_abneon_shadow_evaluations\" WHERE (\"observed_at\" >= $1 AND \"observed_at\" < $2) AND id >= 98435 AND id < 100946",
+      "files": [
+        "stealth_abneon_shadow_evaluations.jsonl.gz"
+      ]
+    },
+    "stealth_arm_verdict_log": {
+      "rows": 809,
+      "timeColumn": "cycle_at",
+      "sql": "SELECT * FROM \"stealth_arm_verdict_log\" WHERE (\"cycle_at\" >= $1 AND \"cycle_at\" < $2) AND id >= 23998 AND id < 24831",
+      "files": [
+        "stealth_arm_verdict_log.jsonl.gz"
+      ]
+    },
+    "stealth_breakout_armed_setups": {
+      "rows": 322,
+      "timeColumn": "created_at",
+      "sql": "SELECT * FROM \"stealth_breakout_armed_setups\" WHERE (\"created_at\" >= $1 AND \"created_at\" < $2) AND id >= 53946 AND id < 54284",
+      "files": [
+        "stealth_breakout_armed_setups.jsonl.gz"
+      ]
+    },
+    "stealth_breakout_candle_snapshots": {
+      "rows": 0,
+      "timeColumn": "created_at",
+      "sql": "SELECT * FROM \"stealth_breakout_candle_snapshots\" WHERE (\"created_at\" >= $1 AND \"created_at\" < $2) AND id >= 17152 AND id < 17152",
+      "files": []
+    },
+    "stealth_breakout_decision_metrics": {
+      "rows": 29,
+      "timeColumn": "observed_at",
+      "sql": "SELECT * FROM \"stealth_breakout_decision_metrics\" WHERE (\"observed_at\" >= $1 AND \"observed_at\" < $2) AND id >= 11871 AND id < 11940",
+      "files": [
+        "stealth_breakout_decision_metrics.jsonl.gz"
+      ]
+    },
+    "stealth_breakout_observations": {
+      "rows": 0,
+      "timeColumn": "created_at",
+      "sql": "SELECT * FROM \"stealth_breakout_observations\" WHERE (\"created_at\" >= $1 AND \"created_at\" < $2) AND id >= 11 AND id < 11",
+      "files": []
+    },
+    "stealth_continuation_shelf_events": {
+      "rows": 0,
+      "timeColumn": "created_at",
+      "sql": "SELECT * FROM \"stealth_continuation_shelf_events\" WHERE (\"created_at\" >= $1 AND \"created_at\" < $2) AND id >= 221 AND id < 221",
+      "files": []
+    },
+    "stealth_cutoff_shadow": {
+      "rows": 44,
+      "timeColumn": "cut_at",
+      "sql": "SELECT * FROM \"stealth_cutoff_shadow\" WHERE (\"cut_at\" >= $1 AND \"cut_at\" < $2) AND id >= 2363 AND id < 2407",
+      "files": [
+        "stealth_cutoff_shadow.jsonl.gz"
+      ]
+    },
+    "stealth_hourly_snapshots": {
+      "rows": 1413,
+      "timeColumn": "snapshot_at",
+      "sql": "SELECT * FROM \"stealth_hourly_snapshots\" WHERE (\"snapshot_at\" >= $1 AND \"snapshot_at\" < $2) AND id >= 18508 AND id < 20490",
+      "files": [
+        "stealth_hourly_snapshots.jsonl.gz"
+      ]
+    },
+    "tracked_signals": {
+      "rows": 54,
+      "timeColumn": "detected_at|closed_at",
+      "sql": "SELECT * FROM \"tracked_signals\" WHERE ((\"detected_at\" >= $1 AND \"detected_at\" < $2) OR (\"closed_at\" >= $1 AND \"closed_at\" < $2))",
+      "files": [
+        "tracked_signals.jsonl.gz"
+      ]
+    },
+    "trade_calculator_monthly": {
+      "rows": 0,
+      "timeColumn": "updated_at",
+      "sql": "SELECT * FROM \"trade_calculator_monthly\" WHERE (\"updated_at\" >= $1 AND \"updated_at\" < $2) AND id >= 4106 AND id < 4106",
+      "files": []
+    },
+    "unlock_list_snapshot": {
+      "rows": 0,
+      "timeColumn": "fetched_at",
+      "sql": "SELECT * FROM \"unlock_list_snapshot\" WHERE (\"fetched_at\" >= $1 AND \"fetched_at\" < $2) AND id >= 1 AND id < 1",
+      "files": []
+    },
+    "vsa_entry_metrics": {
+      "rows": 54,
+      "timeColumn": "recorded_at",
+      "sql": "SELECT * FROM \"vsa_entry_metrics\" WHERE (\"recorded_at\" >= $1 AND \"recorded_at\" < $2) AND id >= 1573 AND id < 1630",
+      "files": [
+        "vsa_entry_metrics.jsonl.gz"
+      ]
+    },
+    "whale_alert_pool": {
+      "rows": 0,
+      "timeColumn": "detected_at",
+      "sql": "SELECT * FROM \"whale_alert_pool\" WHERE (\"detected_at\" >= $1 AND \"detected_at\" < $2) AND id >= 87 AND id < 87",
+      "files": []
+    },
+    "whale_alert_seen": {
+      "rows": 0,
+      "timeColumn": "ts",
+      "sql": "SELECT * FROM \"whale_alert_seen\" WHERE (\"ts\" >= $1 AND \"ts\" < $2)",
+      "files": []
+    },
+    "whale_alert_watch_log": {
+      "rows": 0,
+      "timeColumn": "ts",
+      "sql": "SELECT * FROM \"whale_alert_watch_log\" WHERE (\"ts\" >= $1 AND \"ts\" < $2) AND id >= 22 AND id < 22",
+      "files": []
+    },
+    "whale_event_tracking": {
+      "rows": 0,
+      "timeColumn": "checkpoint_at",
+      "sql": "SELECT * FROM \"whale_event_tracking\" WHERE \"checkpoint_at\" >= $1 AND \"checkpoint_at\" < $2",
+      "files": []
+    },
+    "whale_futures_watchlist": {
+      "rows": 0,
+      "timeColumn": "detected_at",
+      "sql": "SELECT * FROM \"whale_futures_watchlist\" WHERE (\"detected_at\" >= $1 AND \"detected_at\" < $2) AND id >= 880 AND id < 880",
+      "files": []
+    },
+    "whale_onchain_pool": {
+      "rows": 0,
+      "timeColumn": "detected_at",
+      "sql": "SELECT * FROM \"whale_onchain_pool\" WHERE \"detected_at\" >= $1 AND \"detected_at\" < $2",
+      "files": []
+    },
+    "whale_position_pool": {
+      "rows": 0,
+      "timeColumn": "detected_at",
+      "sql": "SELECT * FROM \"whale_position_pool\" WHERE (\"detected_at\" >= $1 AND \"detected_at\" < $2) AND id >= 46 AND id < 46",
+      "files": []
+    },
+    "whale_watchlist": {
+      "rows": 0,
+      "timeColumn": "updated_at",
+      "sql": "SELECT * FROM \"whale_watchlist\" WHERE \"updated_at\" >= $1 AND \"updated_at\" < $2",
+      "files": []
+    },
+    "wyckoff_entry_metrics": {
+      "rows": 54,
+      "timeColumn": "recorded_at",
+      "sql": "SELECT * FROM \"wyckoff_entry_metrics\" WHERE (\"recorded_at\" >= $1 AND \"recorded_at\" < $2) AND id >= 1582 AND id < 1639",
+      "files": [
+        "wyckoff_entry_metrics.jsonl.gz"
+      ]
+    }
+  }
+}
