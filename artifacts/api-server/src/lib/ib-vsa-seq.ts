@@ -25,7 +25,15 @@ export const IB_SEQ_VERSION = "ib_vsa_seq_1h:v1";
  * 45 trades +4.96% (+223%); 1H + 30m with the 30m last body ≤5% — 32 trades +7.35% (+235%). 30m bodies 2–5% +4.97%,
  * 5–10% +0.67%, >10% −2.94% (CLAUDIA, EVAA, BLUAI, WAVES). Volume = CoinGlass 15m bars summed into 30m.
  */
-export const IB_SEQ30_VERSION = "ib_vsa_seq_30m:v1";
+/**
+ * Owner 2026-12-08 — the ONLY IB detection now (the 1H detection and the 30m test shadow are removed): 3 green 30m
+ * candles in a row, Lucy's VSA of all three bright (O / M / W, the last one may be any of them — no white needed),
+ * body of the last 2–5%; plus the flow of the signal 30m candle: futures takers net buy > 0, spot takers net buy > 0
+ * (spot missing at CoinGlass → not checked), spot CVD 15m and 30m positive (evaluateIbFlow). Run 08.11–08.12 (30m,
+ * 3 bright, last any): 100 trades +1.93%; with futures and spot takers > 0 on the candle — 56 trades, 38% good,
+ * 39% stops, +4.31%; the 44 cut −1.11%. The 15m CVD condition was not in that run (live only).
+ */
+export const IB_SEQ30_VERSION = "ib_vsa_seq_30m:v2";
 export const IB_SEQ30_MAX_LAST_BODY_PCT = 5;
 export type IbSeqTf = "1h" | "30m";
 const M30 = 30 * 60_000;
@@ -105,7 +113,8 @@ export function evaluateIbVsaSeq(
     volumesUsd: series.slice(-IB_SEQ_BARS).map((v) => Math.round(v)),
   };
   if (!colours.every((c) => IB_SEQ_BRIGHT.has(c))) return { pass: false, reason: "not_all_bright", ...base };
-  if (colours[2] !== "W") return { pass: false, reason: "last_not_white", ...base };
+  // 30m (owner 2026-12-08): the last one may be any bright colour; the white-last rule stays for the retired 1H path.
+  if (tf === "1h" && colours[2] !== "W") return { pass: false, reason: "last_not_white", ...base };
   if (tf === "30m" && base.bodiesPct[2]! > IB_SEQ30_MAX_LAST_BODY_PCT) return { pass: false, reason: "last_body_gt_5pct", ...base };
   return { pass: true, reason: "ok", ...base };
 }
@@ -169,4 +178,61 @@ export function recordIbSeqCycleStat(stat: IbSeqCycleStat): void {
   else ibSeqCycleStats.push(stat);
   ibSeqCycleStats.sort((a, b) => a.hourEnd - b.hourEnd);
   while (ibSeqCycleStats.length > 288) ibSeqCycleStats.shift();
+}
+
+export type IbFlow = {
+  candleOpen: string;
+  futNetPct: number | null;
+  spotNetPct: number | null;
+  futBars: number;
+  spotBars: number;
+  cvd15m: boolean | null;
+  cvd30m: boolean | null;
+  cvdSource: string | null;
+};
+export type IbFlowDecision = {
+  pass: boolean;
+  reason: "ok" | "takers_unavailable" | "futures_takers_not_positive" | "spot_takers_not_positive" | "cvd_unavailable" | "cvd_not_positive";
+};
+
+/** Pure (owner 2026-12-08): takers of the signal candle > 0 (futures required, spot when it exists), CVD 15m and 30m positive. */
+export function evaluateIbFlow(f: IbFlow): IbFlowDecision {
+  if (f.futNetPct == null) return { pass: false, reason: "takers_unavailable" };
+  if (!(f.futNetPct > 0)) return { pass: false, reason: "futures_takers_not_positive" };
+  if (f.spotNetPct != null && !(f.spotNetPct > 0)) return { pass: false, reason: "spot_takers_not_positive" };
+  if (f.cvd15m == null || f.cvd30m == null) return { pass: false, reason: "cvd_unavailable" };
+  if (!(f.cvd15m && f.cvd30m)) return { pass: false, reason: "cvd_not_positive" };
+  return { pass: true, reason: "ok" };
+}
+
+/** Taker net buy % of the signal candle (its closed 15m bars, CoinGlass aggregate), futures and spot. */
+export async function loadIbCandleTakers(
+  symbol: string,
+  candleOpen: number,
+  step: number,
+  now: number,
+): Promise<Pick<IbFlow, "candleOpen" | "futNetPct" | "spotNetPct" | "futBars" | "spotBars">> {
+  const M15 = 15 * 60_000;
+  const ms = (t: number) => (t < 1e12 ? t * 1000 : t);
+  const net = (rows: { time: number; buy: number; sell: number }[] | null) => {
+    let buy = 0;
+    let sell = 0;
+    let bars = 0;
+    for (const r of rows ?? []) {
+      const t = ms(Number(r.time));
+      if (t < candleOpen || t >= candleOpen + step || t + M15 > now) continue;
+      buy += Number(r.buy) || 0;
+      sell += Number(r.sell) || 0;
+      bars++;
+    }
+    const tot = buy + sell;
+    return { pct: bars && tot > 0 ? Math.round(((buy - sell) / tot) * 10_000) / 100 : null, bars };
+  };
+  const [fut, spot] = await Promise.all([
+    getAggFuturesTakerHistory(symbol, 8, { priority: "high", timeoutMs: 20_000, interval: "15m" }).catch(() => null),
+    getAggSpotTakerHistory(symbol, 8, "15m").catch(() => null),
+  ]);
+  const f = net(fut);
+  const s = net(spot);
+  return { candleOpen: new Date(candleOpen).toISOString(), futNetPct: f.pct, spotNetPct: s.pct, futBars: f.bars, spotBars: s.bars };
 }

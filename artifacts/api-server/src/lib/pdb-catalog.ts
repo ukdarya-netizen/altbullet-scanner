@@ -18,16 +18,21 @@ export const IB_PRICE_NOT_QUALIFIED = "ib_seq_price_not_qualified";
 export const PDB_CATALOG: PdbPatternDef[] = [
   {
     key: "impulse_buy",
-    rule: "Две детекции — на 1ч и на 30м: 3 зелёные свечи подряд, тело последней ≥2% (на 30м ещё и ≤5%); объём Lucy's VSA (агрегированный) у всех трёх яркий, последняя белая. Проверка на закрытии каждой свечи; сигнал даёт та детекция, что сработала раньше.",
+    rule: "Одна детекция на 30м (с 08.12): 3 зелёные 30м свечи подряд, тело последней 2–5%; объём Lucy's VSA (агрегированный) у всех трёх яркий (оранжевый, фиолетовый или белый — последняя любая из них). Плюс поток сигнальной свечи: тейкеры фьючерсов > 0, тейкеры спота > 0 (если спот есть), дельта (CVD) 15м и 30м положительная. Детекция на 1ч убрана.",
     stages: [
-      { title: "Цена: 3 зелёные свечи (1ч или 30м), тело последней ≥2%", reasons: [r(IB_PRICE_NOT_QUALIFIED, "info")] },
+      { title: "Цена: 3 зелёные 30м свечи, тело последней 2–5%", reasons: [r(IB_PRICE_NOT_QUALIFIED, "info")] },
       {
-        title: "Объём Lucy's VSA (1ч или 30м)",
+        title: "Объём Lucy's VSA (30м)",
+        reasons: [r("ib_seq_volume_unavailable"), r("ib_seq_not_all_bright"), r("ib_seq_last_body_gt_5pct")],
+      },
+      {
+        title: "Поток сигнальной свечи: тейкеры и дельта",
         reasons: [
-          r("ib_seq_volume_unavailable"),
-          r("ib_seq_not_all_bright"),
-          r("ib_seq_last_not_white"),
-          r("ib_seq_last_body_gt_5pct"),
+          r("ib_seq_takers_unavailable"),
+          r("ib_seq_futures_takers_not_positive"),
+          r("ib_seq_spot_takers_not_positive"),
+          r("ib_seq_cvd_unavailable"),
+          r("ib_seq_cvd_not_positive"),
         ],
       },
       {

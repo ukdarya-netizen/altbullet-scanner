@@ -11,7 +11,6 @@ import clientErrorsRouter from "./client-errors.js";
 import tradingCommandsRouter from "./trading-commands.js";
 import signalsExportRouter from "./signals-export.js";
 import spotShadowRouter from "./spot-shadow.js";
-import ibShadowRouter from "./ib-shadow.js";
 const router: IRouter = Router();
 
 router.use(healthRouter);
@@ -26,6 +25,5 @@ router.use(clientErrorsRouter);
 router.use(tradingCommandsRouter);
 router.use(signalsExportRouter);
 router.use(spotShadowRouter);
-router.use(ibShadowRouter);
 
 export default router;

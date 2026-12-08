@@ -23,6 +23,9 @@ import { maybeRecordStealthHourlySnapshot } from "./stealth-hourly-snapshots.js"
 import { attachLcDefenseSignal, scheduleLcDefenseMetrics } from "./lc-defense-metrics.js";
 import {
   evaluateIbVsaSeq,
+  evaluateIbFlow,
+  loadIbCandleTakers,
+  type IbFlow,
   ibSeqPriceQualifies,
   IB_SEQ_COOLDOWN_MS,
   IB_SEQ_VERSION,
@@ -15696,7 +15699,8 @@ export function startWatcher(): void {
     const sinceClose = Date.now() - hourEnd;
     const halfEnd = Math.floor(Date.now() / 1_800_000) * 1_800_000;
     const sinceHalf = Date.now() - halfEnd;
-    const due1h = ibSeqDoneHour !== hourEnd && sinceClose >= 4 * 60_000 && sinceClose < 40 * 60_000;
+    // Owner 2026-12-08: the 1H IB detection is removed — only the 30m one runs.
+    const due1h = false && ibSeqDoneHour !== hourEnd && sinceClose >= 4 * 60_000 && sinceClose < 40 * 60_000;
     const due30 = ibSeq30Done !== halfEnd && sinceHalf >= 4 * 60_000 && sinceHalf < 25 * 60_000;
     if (!ibSeqRunning && (due1h || due30)) {
       if (!(await deferWhileScannerActive("ib-vsa-seq"))) {
@@ -16917,30 +16921,34 @@ async function runIbVsaSeqCycle(hourEnd: number, tf: IbSeqTf = "1h"): Promise<vo
         .limit(1);
       const vol = recent.length > 0 ? null : await loadIbSeqVolumes(symbol, tf);
       const decision = recent.length > 0 ? null : evaluateIbVsaSeq(candles, vol ?? new Map(), tf);
-      const reason = recent.length > 0 ? "ib_seq_cooldown_72h" : decision!.pass ? "ok" : `ib_seq_${decision!.reason}`;
-      // Owner 2026-12-08: IB test detection (30m, 3 bright, last any) — shadow only, the live IB below is untouched.
-      if (is30) {
-        void import("./ib-shadow.js")
-          .then(({ recordIbShadow }) =>
-            recordIbShadow({
-              symbol,
-              candles,
-              vol,
-              liveFired: decision?.pass === true,
-              price: Number(t.lastPrice) || candles[2]!.close,
-              liveDecision: { reason, colours: decision && decision.colours ? decision.colours : null },
-            }),
-          )
-          .catch(() => undefined);
+      let reason = recent.length > 0 ? "ib_seq_cooldown_72h" : decision!.pass ? "ok" : `ib_seq_${decision!.reason}`;
+      // Owner 2026-12-08: the flow of the signal candle — takers > 0 (futures, spot when it exists), CVD 15m and 30m +.
+      let flow: (IbFlow & { pass: boolean; reason: string }) | null = null;
+      if (decision?.pass) {
+        const [tk, health] = await Promise.all([
+          loadIbCandleTakers(symbol, signalCandle, IB_SEQ_TF_MS[tf], Date.now()),
+          _fetchSignalHealth(symbol, Number(t.lastPrice) || candles[2]!.close).catch(() => null),
+        ]);
+        const f: IbFlow = {
+          ...tk,
+          cvd15m: typeof health?.cvd15m === "boolean" ? health.cvd15m : null,
+          cvd30m: typeof health?.cvd30m === "boolean" ? health.cvd30m : null,
+          cvdSource: (health as { cvdSource?: string } | null)?.cvdSource ?? null,
+        };
+        const fd = evaluateIbFlow(f);
+        flow = { ...f, ...fd };
+        if (!fd.pass) reason = `ib_seq_${fd.reason}`;
       }
+      const passed = decision?.pass === true && (flow == null || flow.pass);
       const metrics = {
         version: seqVersion,
         detectionTf: tf,
         signalCandle: new Date(signalCandle).toISOString(),
         candles: candles.map((c) => ({ time: new Date(c.time).toISOString(), open: c.open, high: c.high, low: c.low, close: c.close })),
         ...(decision && decision.colours ? decision : {}),
+        ...(flow ? { flow } : {}),
       };
-      if (!decision?.pass) {
+      if (!passed) {
         void recordPatternDecisionEvent({
           eventKey: `${eventPrefix}:${symbol}:${signalCandle}`,
           symbol,
