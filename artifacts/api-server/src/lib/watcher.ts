@@ -16924,7 +16924,10 @@ async function runIbVsaSeqCycle(hourEnd: number, tf: IbSeqTf = "1h"): Promise<vo
       let reason = recent.length > 0 ? "ib_seq_cooldown_72h" : decision!.pass ? "ok" : `ib_seq_${decision!.reason}`;
       // Owner 2026-12-08: the flow of the signal candle — takers > 0 (futures, spot when it exists), CVD 15m and 30m +.
       let flow: (IbFlow & { pass: boolean; reason: string }) | null = null;
-      if (decision?.pass) {
+      // Owner 2026-12-08: the flow is also recorded for the «body > 5%» rejects (record only — they stay rejected),
+      // so the champions among them can be checked against the takers / CVD later.
+      const bodyReject = decision != null && !decision.pass && decision.reason === "last_body_gt_5pct";
+      if (decision?.pass || bodyReject) {
         const [tk, health] = await Promise.all([
           loadIbCandleTakers(symbol, signalCandle, IB_SEQ_TF_MS[tf], Date.now()),
           _fetchSignalHealth(symbol, Number(t.lastPrice) || candles[2]!.close).catch(() => null),
@@ -16937,7 +16940,7 @@ async function runIbVsaSeqCycle(hourEnd: number, tf: IbSeqTf = "1h"): Promise<vo
         };
         const fd = evaluateIbFlow(f);
         flow = { ...f, ...fd };
-        if (!fd.pass) reason = `ib_seq_${fd.reason}`;
+        if (!fd.pass && !bodyReject) reason = `ib_seq_${fd.reason}`;
       }
       const passed = decision?.pass === true && (flow == null || flow.pass);
       const metrics = {
