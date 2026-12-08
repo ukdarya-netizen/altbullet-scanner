@@ -71,7 +71,7 @@ async function fetchAggSpotTaker(
   interval: "15m" | "1h" | "4h" | "1d" = "15m",
   timeoutMs = 6000,
 ): Promise<SpotCandle[] | null> {
-  const base = bingxSymbol.replace(/-?USDT$/i, "").toUpperCase();
+  const base = applyCgAlias(bingxSymbol.replace(/-?USDT$/i, "").toUpperCase());
   const url = new URL(
     "https://open-api-v4.coinglass.com/api/spot/aggregated-taker-buy-sell-volume/history",
   );
