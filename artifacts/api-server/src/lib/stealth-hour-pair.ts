@@ -17,11 +17,16 @@
  * (XAN: purple 20:00 and 21:00, then 22:00 / 23:00 not bright, signal at 00:05). The pair may close inside the zone.
  * Replay 15.07–06.12: 361 → 263 breakouts, +1.42% → +2.44% a trade, +514% → +642%, Jul–Sep +1.50% → +2.33%,
  * Oct–Dec +1.24% → +2.73%.
+ * Owner 2026-12-09 (IOTX 09.12: hours grey, grey, grey, white, +118% in the breakout candle, no signal): second
+ * detection — no bright pair, but the LAST hour is a GREEN WHITE candle → pass (mode «last_white»). History 15.07–01.12
+ * (zone ≥2 pivots, zone was resistance, upper wick <55%): 69 breakouts, +4.11% a trade, Jul–Sep +2.53%, Oct–Dec +6.89%;
+ * the pair rule on the same base: 231, +1.93%; both together: 301, +2.40%. One period only — recheck on CoinGlass 1h
+ * Dec 2025 – Jun 2026.
  */
 import { LUCY_LONG_BARS, lucyColour } from "./abneon-volume-gate.js";
 import { loadClosed1h, loadIbSeqVolumes, type IbSeqCandle } from "./ib-vsa-seq.js";
 
-export const STEALTH_PAIR_VERSION = "stealth_hour_pair:v2";
+export const STEALTH_PAIR_VERSION = "stealth_hour_pair:v3";
 const SECOND = new Set(["M", "W"]);
 export const STEALTH_MAX_UPPER_WICK_PCT = 55;
 export const STEALTH_MIN_ZONE_PIVOTS = 2;
@@ -35,8 +40,11 @@ export type StealthHourPair = {
   green: (boolean | null)[];
   /** Index (1..3) of the purple / white hour that completed the pair. */
   pairEnd: number | null;
+  /** «pair» = bright green pair + bright last hour; «last_white» = no pair, the last hour is green white (owner 2026-12-09). */
+  mode: "pair" | "last_white" | null;
   reason:
     | "ok"
+    | "ok_last_white"
     | "hour_pair_volume_unavailable"
     | "hour_pair_candles_unavailable"
     | "no_bright_green_pair_white_last"
@@ -81,15 +89,19 @@ export function evaluateStealthHourPair(
   }
   if (pairEnd != null) {
     // Owner 2026-12-07: the last hour before the signal must be bright as well.
-    if (colours[3] != null && BRIGHT.has(colours[3]!)) return { pass: true, colours, green, pairEnd, reason: "ok" };
-    return { pass: false, colours, green, pairEnd, reason: "last_hour_not_bright" };
+    if (colours[3] != null && BRIGHT.has(colours[3]!)) return { pass: true, colours, green, pairEnd, mode: "pair", reason: "ok" };
+    return { pass: false, colours, green, pairEnd, mode: null, reason: "last_hour_not_bright" };
+  }
+  // Owner 2026-12-09: second detection — the last hour (right before the signal) is a green white candle.
+  if (colours[3] === "W" && green[3] === true) {
+    return { pass: true, colours, green, pairEnd: null, mode: "last_white", reason: "ok_last_white" };
   }
   const reason = volumeMissing
     ? "hour_pair_volume_unavailable"
     : candleMissing
       ? "hour_pair_candles_unavailable"
       : "no_bright_green_pair_white_last";
-  return { pass: false, colours, green, pairEnd: null, reason };
+  return { pass: false, colours, green, pairEnd: null, mode: null, reason };
 }
 
 export async function loadStealthHourPair(symbol: string, breakoutOpen: number): Promise<StealthHourPair> {

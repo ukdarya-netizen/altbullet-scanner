@@ -838,8 +838,10 @@ function rememberNeonLevelBreakout(
   });
 }
 
-/** The two hourly Lucy colours that completed the Stealth pair ("OM"), or null when the pair did not pass. */
+/** The two hourly Lucy colours that completed the Stealth pair ("OM"); «W» for the last-white-hour detection
+ * (owner 2026-12-09); null when nothing passed. */
 function stealthPairColours(pair: StealthHourPair | null): string | null {
+  if (pair?.pass && pair.mode === "last_white") return pair.colours[3] ?? null;
   if (!pair?.pass || pair.pairEnd == null) return null;
   const a = pair.colours[pair.pairEnd - 1];
   const b = pair.colours[pair.pairEnd];
@@ -852,7 +854,8 @@ async function readNeonLevelVolumeColour(
   _fresh: boolean,
 ): Promise<{ colour: string | null; error: string | null; pair: StealthHourPair | null }> {
   // Owner 2026-12-05 (stealth-hour-pair.ts): the volume confirmation is a pair of 1H candles inside the breakout
-  // candle — both green on bright Lucy's VSA volume, the second purple or white. «W» = confirmed; otherwise the four hourly
+  // candle — both green on bright Lucy's VSA volume, the second purple or white; or (owner 2026-12-09) the last hour
+  // alone is a green white candle. «W» = confirmed; otherwise the four hourly
   // colours are kept as «pair:...» (never «bright»), so the durable rereads keep trying until the TTL.
   try {
     const pair = await loadStealthHourPair(symbol, breakoutOpen);

@@ -1352,9 +1352,10 @@ export function formatLucyVsaLine(v: AlphaResult["lucyVsa"]): string {
 async function resolveLucyVsa(s: AlphaResult): Promise<NonNullable<AlphaResult["lucyVsa"]>> {
   const dm = ((s as unknown as { decisionMetrics?: Record<string, any> }).decisionMetrics ?? {}) as Record<string, any>;
   if (s.sentimentKey === "stealth_breakout" && dm.stealthNeonLevel) {
-    // Owner 2026-12-05: «W» there means "hour pair confirmed", not the 4H candle colour — show the 1H pair instead.
+    // Owner 2026-12-05: «W» there means "hour pair confirmed", not the 4H candle colour — show the 1H pair instead
+    // (one letter = the last-white-hour detection, owner 2026-12-09).
     const pair = dm.stealthNeonLevel.hourPair;
-    return { tf: "1h", colour: typeof pair === "string" && /^[WMOAYN]{2}$/.test(pair) ? pair : null };
+    return { tf: "1h", colour: typeof pair === "string" && /^[WMOAYN]{1,2}$/.test(pair) ? pair : null };
   }
   if (s.sentimentKey === "impulse_buy") {
     const c = (s.impulseDecision as { lucy30mColour?: string | null } | undefined)?.lucy30mColour ?? dm.lucy30mColour ?? null;
