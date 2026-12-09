@@ -71,7 +71,7 @@ import {
   type CoinglassOIResult,
 } from "./coinglass_oi.js";
 import { evaluateAbneonOi15mGate } from "./abneon-oi15m-gate.js";
-import { white4hPriceCandidate, white4hPriceVerdict, white4hColour, ABNEON_WHITE4H_VERSION } from "./abneon-white-4h.js";
+import { white4hPriceCandidate, white4hPriceVerdict, white4hColour, ABNEON_WHITE4H_VERSION, ABNEON_WHITE4H_MAX_FUT_TAKER_NET_PCT } from "./abneon-white-4h.js";
 import { reclaimPriceCandidates, reclaimIsFirstWhite, reclaimStop, ABNEON_RECLAIM4H_VERSION } from "./abneon-reclaim-4h.js";
 import { evaluateAbneonMoneyGate, loadAbneonMoneyReadings, loadAbneonVsaAllTimeframes, type AbneonMoneyGate } from "./abneon-money-gate.js";
 import { isBingxExclusive, isBinanceSpotListed } from "./coinglass_listings.js";
@@ -7684,8 +7684,20 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
             bodyPct: Math.round(_w4.bodyPct * 100) / 100,
             lowerWickPct: Math.round(_w4.lowerWickPct),
             colour: w4Colour,
+            futTakerNetPct: null as number | null,
           };
+          // Owner 2026-12-09: the bounce candle's aggregated futures takers must be net sellers or flat (absorption).
           if (w4Colour === "W") {
+            const w4Takers = await getAggFuturesTakerHistory(symbol, 6, { interval: "4h", priority: "high" }).catch(() => null);
+            const w4Bar = w4Takers?.find((r) => (r.time < 1e12 ? r.time * 1000 : r.time) === _w4.candle.time) ?? null;
+            const w4Tot = w4Bar ? w4Bar.buy + w4Bar.sell : 0;
+            if (w4Bar && w4Tot > 0) w4Evidence.futTakerNetPct = Math.round(((w4Bar.buy - w4Bar.sell) / w4Tot) * 10000) / 100;
+          }
+          if (w4Colour === "W" && w4Evidence.futTakerNetPct == null) {
+            _abneonV4Verdict = { reason: "abneon_v4_futures_takers_unavailable", kind: "rejected", evidence: w4Evidence };
+          } else if (w4Colour === "W" && w4Evidence.futTakerNetPct! > ABNEON_WHITE4H_MAX_FUT_TAKER_NET_PCT) {
+            _abneonV4Verdict = { reason: "abneon_v4_futures_takers_buying", kind: "rejected", evidence: w4Evidence };
+          } else if (w4Colour === "W") {
             const w4Trigger = _w4.closeAt - 3_600_000;
             if (_neonRuleEntryEvidence.size > 500) _neonRuleEntryEvidence.clear();
             _neonRuleEntryEvidence.set(`${symbol}:${w4Trigger}`, w4Evidence);

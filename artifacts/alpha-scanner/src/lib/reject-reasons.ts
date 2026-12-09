@@ -168,6 +168,8 @@ export const REJECT_LABELS: Record<string, string> = {
   abneon_v4_wait_4h_close: "ABNeon: ждёт закрытия следующей 4ч-свечи (проверка раз в 4 часа)",
   abneon_v4_red_4h: "ABNeon: последняя 4ч-свеча красная",
   abneon_v4_body_le_3pct: "ABNeon: тело 4ч-свечи 3% или меньше",
+  abneon_v4_futures_takers_buying: "ABNeon: тейкеры фьючерсов на свече отскока покупают (нужны продажи или ноль)",
+  abneon_v4_futures_takers_unavailable: "ABNeon: нет данных тейкеров фьючерсов по свече отскока",
   abneon_v4_body_gt_10pct: "ABNeon: тело 4ч-свечи больше 10%",
   abneon_v4_no_bounce: "ABNeon: нет отскока — минимум 4ч-свечи не в дневной зоне или закрытие не над зоной",
   abneon_v4_body_gt_5pct: "ABNeon: тело 4ч-свечи больше 5% (до 09.12)",

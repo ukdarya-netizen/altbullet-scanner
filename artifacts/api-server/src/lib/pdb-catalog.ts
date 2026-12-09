@@ -43,7 +43,7 @@ export const PDB_CATALOG: PdbPatternDef[] = [
   },
   {
     key: "neon_support_bounce",
-    rule: "Вход 1: отскок — белая (Lucy's VSA) зелёная 4ч свеча, минимум в дневной зоне поддержки, закрытие над зоной, тело больше 3% и не больше 10%. Вход 2: возврат в зону после закрытия 4ч свечи под зоной — первая яркая зелёная 4ч свеча обратно в зоне, и она белая.",
+    rule: "Вход 1: отскок — белая (Lucy's VSA) зелёная 4ч свеча, минимум в дневной зоне поддержки, закрытие над зоной, тело больше 3% и не больше 10%, тейкеры фьючерсов на этой свече продают или в нуле. Вход 2: возврат в зону после закрытия 4ч свечи под зоной — первая яркая зелёная 4ч свеча обратно в зоне, и она белая.",
     stages: [
       {
         title: "Вход 1 — 4ч свеча отскока от дневной зоны",
@@ -51,7 +51,7 @@ export const PDB_CATALOG: PdbPatternDef[] = [
       },
       {
         title: "Вход 1 — объём Lucy's VSA 4ч",
-        reasons: [r("abneon_white4h_volume_unavailable"), r("abneon_white4h_not_white")],
+        reasons: [r("abneon_white4h_volume_unavailable"), r("abneon_white4h_not_white"), r("abneon_v4_futures_takers_unavailable"), r("abneon_v4_futures_takers_buying")],
       },
       {
         title: "Вход 2 — возврат в зону, объём Lucy's VSA 4ч",

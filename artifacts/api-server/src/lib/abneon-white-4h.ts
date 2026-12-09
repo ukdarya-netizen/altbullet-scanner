@@ -16,6 +16,10 @@
  * (close in the zone up to top +5%, body ≤5%) was −0.43% a trade on Jan–Jun 2026 (264 trades), +1.09% Jul–Dec. The bounce:
  * 364 trades, +1.43%, Jan–Jun +1.56%, Jul–Dec +1.32% (stop −8%, ABNeon exit). Body ≤3% −0.60%; close inside the zone
  * −0.39% on Jan–Jun; a low under the zone −0.41%; purple / orange instead of white ≈0%; a long lower wick adds nothing.
+ * Owner 2026-12-09: the aggregated FUTURES takers of the bounce candle must be net sellers or flat (buy − sell ≤ 0):
+ * sellers hit the bid and the candle still closes green above the zone — absorption at support. Bounce with futures
+ * takers ≤ 0: 156 trades, +3.33% a trade, Jan–Jun +3.00%, Jul–Dec +3.56%; takers > 0: 208 trades, 0.00%. No taker data →
+ * no entry.
  */
 import type { SupportZone } from "./stealth-abneon-detectors.js";
 import { LUCY_LONG_BARS, lucyColour } from "./abneon-volume-gate.js";
@@ -25,6 +29,8 @@ export const ABNEON_WHITE4H_VERSION = "abneon-white-4h-v2";
 export const ABNEON_WHITE4H_MIN_BODY_PCT = 3;
 export const ABNEON_WHITE4H_MAX_BODY_PCT = 10;
 export const ABNEON_WHITE4H_TOUCH_ABOVE_TOP = 1.02;
+/** Owner 2026-12-09: futures taker net buy of the bounce candle, % of its taker volume, must be at most this. */
+export const ABNEON_WHITE4H_MAX_FUT_TAKER_NET_PCT = 0;
 /** A qualified candle is offered only within this time after its close (one scan after the 4H close). */
 export const ABNEON_WHITE4H_FRESH_MS = 60 * 60_000;
 const H4 = 4 * 60 * 60_000;
