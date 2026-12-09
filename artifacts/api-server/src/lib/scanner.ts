@@ -9162,7 +9162,7 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
                 }
               | undefined;
             // Owner 2026-11-12 / 2026-12-04: ABNeon stop −8% from entry (was −6%; room for a liquidity sweep of the level),
-            // zone bounce and low bounce alike.
+            // zone bounce and low bounce alike. Owner 2026-12-09: −15% (ABNEON_STOP_PCT).
             // Owner 2026-12-06: the reclaim entry — under the sweep low −1%, at most −15% (abneon-reclaim-4h.ts).
             const _neonReclaimSweepLow = Number(
               (res.decisionMetrics as { neonLevel?: { ruleEntry?: { entryKind?: unknown; sweepLow?: unknown } | null } } | undefined)

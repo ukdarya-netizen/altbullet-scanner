@@ -198,7 +198,8 @@ export const PATTERN_MAX_STOP: Record<string, number> = {
   impulse_buy: 10,
   // Owner decision 2026-10-22: Neon Support stop is exactly 8% (was global 10%).
   // Owner 2026-11-11: under the level (zone bottom / low −1%, 3…15%) when the level is known; 8% otherwise.
-  neon_support_bounce: 8,
+  // Owner 2026-12-09: the bounce entry stop is −15% (abneon-low-bounce.ts ABNEON_STOP_PCT); the reclaim stays under the sweep low, ≤15%.
+  neon_support_bounce: 15,
   balanced_grind: 10,
   // Owner decision 2026-10-10: Liquidation Cascade stop is back to exactly 10%
   // (was 8% from 2026-10-01; AIN was stopped at -8% and rebounded).
