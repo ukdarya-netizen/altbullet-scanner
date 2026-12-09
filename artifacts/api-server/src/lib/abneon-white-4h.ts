@@ -11,14 +11,20 @@
  * take). Replay 15.07–06.12 (daily zones as live, one trade per coin per 72 h, stop −8%, 4 days): body ≤3% + old exit
  * 260 trades +1.05% (+272%), Oct–Dec +0.24%; body ≤5% + new exit 423 trades +1.40% (+594%), Jul–Sep +1.68%,
  * Oct–Dec +0.85%. Wider zone tolerance and closes under the zone were checked and are worse.
+ * Owner 2026-12-09 (bounce, reports: new 4H data Jan–Dec 2026): the entry is a real bounce — the 4H candle's LOW is inside
+ * the zone (bottom ≤ low ≤ top × 1.02), it CLOSES ABOVE the zone top, body over 3% and at most 10%, white. The old v4
+ * (close in the zone up to top +5%, body ≤5%) was −0.43% a trade on Jan–Jun 2026 (264 trades), +1.09% Jul–Dec. The bounce:
+ * 364 trades, +1.43%, Jan–Jun +1.56%, Jul–Dec +1.32% (stop −8%, ABNeon exit). Body ≤3% −0.60%; close inside the zone
+ * −0.39% on Jan–Jun; a low under the zone −0.41%; purple / orange instead of white ≈0%; a long lower wick adds nothing.
  */
 import type { SupportZone } from "./stealth-abneon-detectors.js";
 import { LUCY_LONG_BARS, lucyColour } from "./abneon-volume-gate.js";
 
-export const ABNEON_WHITE4H_VERSION = "abneon-white-4h-v1";
-export const ABNEON_WHITE4H_MAX_BODY_PCT = 5;
+export const ABNEON_WHITE4H_VERSION = "abneon-white-4h-v2";
+/** Body must be over this (owner 2026-12-09). */
+export const ABNEON_WHITE4H_MIN_BODY_PCT = 3;
+export const ABNEON_WHITE4H_MAX_BODY_PCT = 10;
 export const ABNEON_WHITE4H_TOUCH_ABOVE_TOP = 1.02;
-export const ABNEON_WHITE4H_CLOSE_ABOVE_TOP = 1.05;
 /** A qualified candle is offered only within this time after its close (one scan after the 4H close). */
 export const ABNEON_WHITE4H_FRESH_MS = 60 * 60_000;
 const H4 = 4 * 60 * 60_000;
@@ -33,6 +39,12 @@ export type White4hPrice = {
   zone: { bottom: number; top: number; count: number };
 };
 
+/** Owner 2026-12-09: the low inside the zone (bottom ≤ low ≤ top × 1.02) and the close above the zone top. */
+const isBounce =
+  (c: Candle) =>
+  (z: { bottom: number; top: number }): boolean =>
+    c.low >= z.bottom && c.low <= z.top * ABNEON_WHITE4H_TOUCH_ABOVE_TOP && c.close > z.top;
+
 /** Price part only (no volume request): the last closed 4H candle and its zone, or null. */
 export function white4hPriceCandidate(
   candles4h: readonly Candle[],
@@ -45,10 +57,8 @@ export function white4hPriceCandidate(
   if (closeAt > nowMs || nowMs - closeAt > ABNEON_WHITE4H_FRESH_MS) return null;
   if (!(c.close > c.open)) return null;
   const bodyPct = (c.close / c.open - 1) * 100;
-  if (bodyPct > ABNEON_WHITE4H_MAX_BODY_PCT) return null;
-  const hits = zones.filter(
-    (z) => c.low <= z.top * ABNEON_WHITE4H_TOUCH_ABOVE_TOP && c.close >= z.bottom && c.close <= z.top * ABNEON_WHITE4H_CLOSE_ABOVE_TOP,
-  );
+  if (!(bodyPct > ABNEON_WHITE4H_MIN_BODY_PCT) || bodyPct > ABNEON_WHITE4H_MAX_BODY_PCT) return null;
+  const hits = zones.filter(isBounce(c));
   if (!hits.length) return null;
   const zone = hits.sort((a, b) => b.top - a.top)[0]!;
   const range = c.high - c.low;
@@ -101,16 +111,15 @@ export function white4hPriceVerdict(
   const bodyPct = Math.round((c.close / c.open - 1) * 10000) / 100;
   const base = { candle4hAt: new Date(c.time).toISOString(), open: c.open, high: c.high, low: c.low, close: c.close, bodyPct };
   if (!(c.close > c.open)) return { reason: "abneon_v4_red_4h", kind: "rejected", evidence: base };
-  if (bodyPct > ABNEON_WHITE4H_MAX_BODY_PCT) return { reason: "abneon_v4_body_gt_5pct", kind: "rejected", evidence: base };
+  if (!(bodyPct > ABNEON_WHITE4H_MIN_BODY_PCT)) return { reason: "abneon_v4_body_le_3pct", kind: "rejected", evidence: base };
+  if (bodyPct > ABNEON_WHITE4H_MAX_BODY_PCT) return { reason: "abneon_v4_body_gt_10pct", kind: "rejected", evidence: base };
   if (!zones.length) return { reason: "abneon_v4_no_zones", kind: "rejected", evidence: base };
-  const hits = zones.filter(
-    (z) => c.low <= z.top * ABNEON_WHITE4H_TOUCH_ABOVE_TOP && c.close >= z.bottom && c.close <= z.top * ABNEON_WHITE4H_CLOSE_ABOVE_TOP,
-  );
+  const hits = zones.filter(isBounce(c));
   if (hits.length) return null;
   const below = [...zones].filter((z) => z.bottom <= c.close).sort((a, b) => b.top - a.top)[0] ?? null;
   const above = [...zones].filter((z) => z.bottom > c.close).sort((a, b) => a.bottom - b.bottom)[0] ?? null;
   return {
-    reason: "abneon_v4_not_at_zone",
+    reason: "abneon_v4_no_bounce",
     kind: "rejected",
     evidence: {
       ...base,

@@ -7658,8 +7658,8 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
           };
         }
       }
-      // Owner 2026-12-05 (ABNeon v4, abneon-white-4h.ts): the only ABNeon entry is a white green 4H candle with a
-      // body ≤5% (3% until 2026-12-07) at a daily support zone. The R8 arm / buyer / 1H entry above stays for the record and never fires.
+      // Owner 2026-12-05 (ABNeon v4, abneon-white-4h.ts): the ABNeon entry is a white green 4H candle at a daily
+      // support zone; since 2026-12-09 a bounce — low inside the zone, close above its top, body over 3% and ≤10%. The R8 arm / buyer / 1H entry above stays for the record and never fires.
       if (support.status === "qualified") {
         support = { ...support, status: "armed", reason: "r8_entry_replaced_by_white_4h", triggerCandleTime: null };
       }

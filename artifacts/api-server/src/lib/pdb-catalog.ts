@@ -43,11 +43,11 @@ export const PDB_CATALOG: PdbPatternDef[] = [
   },
   {
     key: "neon_support_bounce",
-    rule: "Вход 1: белая (Lucy's VSA) зелёная 4ч свеча с телом ≤5% у дневной зоны поддержки. Вход 2: возврат в зону после ложного пробоя — первая яркая зелёная 4ч свеча обратно в зоне, и она белая.",
+    rule: "Вход 1: отскок — белая (Lucy's VSA) зелёная 4ч свеча, минимум в дневной зоне поддержки, закрытие над зоной, тело больше 3% и не больше 10%. Вход 2: возврат в зону после закрытия 4ч свечи под зоной — первая яркая зелёная 4ч свеча обратно в зоне, и она белая.",
     stages: [
       {
-        title: "Вход 1 — 4ч свеча у дневной зоны",
-        reasons: [r("abneon_v4_no_zones"), r("abneon_v4_red_4h"), r("abneon_v4_body_gt_5pct"), r("abneon_v4_not_at_zone")],
+        title: "Вход 1 — 4ч свеча отскока от дневной зоны",
+        reasons: [r("abneon_v4_no_zones"), r("abneon_v4_red_4h"), r("abneon_v4_body_le_3pct"), r("abneon_v4_body_gt_10pct"), r("abneon_v4_no_bounce")],
       },
       {
         title: "Вход 1 — объём Lucy's VSA 4ч",

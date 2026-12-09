@@ -2,8 +2,9 @@
  * ABNeon second entry (owner 2026-12-06): a return into a daily support zone after a false breakdown,
  * confirmed by a white green 4H candle.
  *
- * Sweep: a 4H candle closed under the zone bottom while the candle before it closed at or above the bottom,
- * or a 4H candle that opened at or above the bottom, dipped more than 3% under it and closed back at or above it.
+ * Sweep: a 4H candle closed under the zone bottom while the candle before it closed at or above the bottom.
+ * Owner 2026-12-09: the wick sweep (opened at or above the bottom, dipped >3% under it, closed back) is removed — Jan–Jun 2026
+ * −3.75%, Jul–Dec −4.00% a trade (37 trades); the close-under sweep: 393 trades, +0.67% / +1.47%.
  * Entry: within 12 4H candles from the sweep (the sweep candle itself included), the first green 4H candle with a
  * bright Lucy's VSA colour (white, purple or orange) that closes at or above the bottom — and that candle is white.
  * Entry at its close. Stop under the sweep low −1%, at most −15% from the entry. Of several zones the highest one counts.
@@ -12,8 +13,7 @@
  */
 import type { SupportZone } from "./stealth-abneon-detectors.js";
 
-export const ABNEON_RECLAIM4H_VERSION = "abneon-reclaim-4h-v1";
-export const ABNEON_RECLAIM_WICK_UNDER = 0.97;
+export const ABNEON_RECLAIM4H_VERSION = "abneon-reclaim-4h-v2";
 export const ABNEON_RECLAIM_WINDOW_BARS = 12;
 export const ABNEON_RECLAIM_MAX_STOP_PCT = 15;
 const H4 = 4 * 60 * 60_000;
@@ -27,7 +27,7 @@ export type ReclaimPrice = {
   closeAt: number;
   zone: { bottom: number; top: number; count: number };
   sweepTime: number;
-  sweepType: "close_under" | "wick_under";
+  sweepType: "close_under";
   sweepLow: number;
   /** 4H candles between the sweep and the entry candle (sweep included, entry excluded): their open times. */
   between: number[];
@@ -57,7 +57,6 @@ export function reclaimPriceCandidates(
       if (!(c.close >= z.bottom)) continue;
       let type: ReclaimPrice["sweepType"] | null = null;
       if (s.close < z.bottom && prev.close >= z.bottom) type = "close_under";
-      else if (s.low < z.bottom * ABNEON_RECLAIM_WICK_UNDER && s.close >= z.bottom && s.open >= z.bottom) type = "wick_under";
       if (!type) continue;
       let sweepLow = Infinity;
       for (let q = k; q < n; q++) sweepLow = Math.min(sweepLow, candles4h[q]!.low);
