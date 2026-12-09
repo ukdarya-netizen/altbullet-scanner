@@ -6883,6 +6883,7 @@ async function closeImpulseRunnerFinalPosition(input: {
           input.exitReason === "operator_take_profit"
           ? input.exitReason
           : undefined,
+        persistedPeakPnl,
       ),
     eventKey,
     async (tx) => {
@@ -6900,6 +6901,7 @@ async function closeImpulseRunnerFinalPosition(input: {
         eventKey,
         closedAt,
         lifetimeClose: input.exitReason === "age_expired",
+        emergencyStop: input.exitReason === "emergency_stop",
       });
       if (persisted) {
         persistedExitPrice = persisted.runnerExitPrice ?? input.exitPrice;

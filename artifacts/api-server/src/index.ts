@@ -75,6 +75,7 @@ import { neutralizeIbWyckoffSignals } from "./lib/ib-wyckoff-neutral-close.js";
 import { neutralizeIbPrice24hRejects } from "./lib/ib-p24h-neutral-close.js";
 import { neutralizeIbCrowdRejects } from "./lib/ib-crowd-neutral-close.js";
 import { neutralizeLcH4162 } from "./lib/lc-h-4162-neutral-close.js";
+import { fixIbRunnerBeAsStop } from "./lib/ib-runner-be-status-fix.js";
 import { neutralizeStealthRise12Rejects } from "./lib/stealth-rise12-neutral-close.js";
 import { neutralizeStealthAtrRejects } from "./lib/stealth-atr-neutral-close.js";
 import { neutralizeStealthOi1hRejects } from "./lib/stealth-oi1h-neutral-close.js";
@@ -5832,6 +5833,13 @@ app.listen(port, async (err) => {
       logger.info(lcH, "LC #4162 H-USDT removed from statistics neutrally");
     } catch (err) {
       logger.error({ err }, "LC #4162 neutral close failed");
+    }
+    try {
+      // Owner 2026-12-09 (CAP #4166): IB runners closed at the entry after the core take were stored as stop_loss.
+      const ibBe = await fixIbRunnerBeAsStop();
+      logger.info(ibBe, "IB runners closed at break-even re-labelled bu_stop");
+    } catch (err) {
+      logger.error({ err }, "IB runner break-even status fix failed");
     }
     try {
       // Owner 2026-11-06: old Stealth retired — open positions closed neutrally, November out of stats.

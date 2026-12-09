@@ -118,6 +118,8 @@ export async function claimImpulseRunnerFinalClose(
     eventKey: string;
     closedAt: Date;
     lifetimeClose?: boolean;
+    /** Owner 2026-12-09 (CAP #4166): the runner's emergency stop after the core take is its break-even. */
+    emergencyStop?: boolean;
   },
 ): Promise<ClaimedImpulseRunnerClose | null> {
   // A stale worker may provide both a low exit and a stale stored stop. Rebuild
@@ -155,10 +157,16 @@ export async function claimImpulseRunnerFinalClose(
         WHEN ${lifetimeTrailingActive} THEN GREATEST(${input.exitPrice}, ${effectiveTrailingStop})
         ELSE ${trackedSignalsTable.originalEntryPrice}
       END`
-    : sql<number>`GREATEST(
-        ${input.exitPrice},
-        COALESCE(${effectiveTrailingStop}, ${input.exitPrice})
-      )`;
+    : input.emergencyStop === true
+      ? // Owner 2026-12-09: a stop fills exactly at its level — the B.E. runner closes at the entry, not a tick below.
+        sql<number>`GREATEST(
+          COALESCE(${effectiveTrailingStop}, ${trackedSignalsTable.originalEntryPrice}),
+          ${trackedSignalsTable.originalEntryPrice}
+        )`
+      : sql<number>`GREATEST(
+          ${input.exitPrice},
+          COALESCE(${effectiveTrailingStop}, ${input.exitPrice})
+        )`;
   const effectiveRunnerPnl = sql<number>`(
     ${effectiveRunnerExit} -
     ${trackedSignalsTable.originalEntryPrice}
@@ -172,7 +180,9 @@ export async function claimImpulseRunnerFinalClose(
       WHEN ${lifetimeTrailingActive} THEN 'profit'
       ELSE 'bu_stop'
     END
-    WHEN ${effectiveRunnerPnl} >= 0 THEN 'profit'
+    WHEN ${effectiveRunnerPnl} > 0.05 THEN 'profit'
+    -- Owner 2026-12-09 (CAP #4166): a runner closed at its entry after the core take is a B.E. stop, not a stop loss.
+    WHEN ${input.emergencyStop === true} OR ${effectiveRunnerPnl} >= -0.05 THEN 'bu_stop'
     ELSE 'stop_loss'
   END)::tracked_status`;
 

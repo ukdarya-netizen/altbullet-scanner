@@ -818,9 +818,13 @@ export function msgImpulseRunnerFinalClose(
   finalStatus: "profit" | "stop_loss" | "expired" | "bu_stop",
   health?: SpotHealth | null,
   closeNote?: "age_expired" | "operator_take_profit",
+  /** Owner 2026-12-09: the position peak from the original entry, shown in every final close. */
+  peakPnl?: number | null,
 ): string {
   const dur = hoursAndDays(t.detectedAt);
   const runnerEntryPrice = t.originalEntryPrice ?? t.entryPrice;
+  // Owner 2026-12-09 (CAP #4166): the whole position result — core and runner by their weights.
+  const totalPnl = IMPULSE_RUNNER_CORE_WEIGHT * corePnl + (1 - IMPULSE_RUNNER_CORE_WEIGHT) * runnerPnl;
   return buildPositionClosed(t, {
     event:
       finalStatus === "expired"
@@ -842,6 +846,8 @@ export function msgImpulseRunnerFinalClose(
         runnerExitPrice: runnerPrice,
         runnerPnlPercent: runnerPnl,
       }),
+      `💰 Итог позиции: ${fmtPct(totalPnl)} (core ${Math.round(IMPULSE_RUNNER_CORE_WEIGHT * 100)}% · runner ${Math.round((1 - IMPULSE_RUNNER_CORE_WEIGHT) * 100)}%)`,
+      ...(finalStatus !== "bu_stop" && peakPnl != null && Number.isFinite(peakPnl) ? [`📈 Пик позиции: ${fmtPct(peakPnl)}`] : []),
       ...(finalStatus === "bu_stop"
         ? fmtBreakevenContext(
             {
