@@ -5,8 +5,9 @@
  * bright Lucy's VSA volume (orange / purple / white: aggregated CoinGlass futures + spot USD, 20-bar rule,
  * grey under the 120-bar average), the SECOND one purple or white (owner 2026-12-05 after UAI: purple allowed —
  * breakouts 07–11: second white 128, +2.33% a trade, +298% in sum; second purple or white 312, +0.94%, +295%,
- * positive in July–September and October–November; any bright second −0.36% in October–November). The 4H breakout candle's upper wick must be under 50% of
- * its range. Zones with a single pivot do not count.
+ * positive in July–September and October–November; any bright second −0.36% in October–November). The 4H breakout candle's upper wick must be under 55% of
+ * its range (owner 2026-12-09, was 50%: with the current colour rules the limit hardly matters — 45% +1.61%, 50% +1.58%,
+ * 55% +1.61%, none +1.60% a trade on 15.07–01.12; STAR 08.12 had 52%). Zones with a single pivot do not count.
  * Study (replay of the bot's daily ABNeon zones, 4H breakouts 15.07–30.11, Stealth management): with the zone
  * ≥2 pivots and «zone was resistance» — 128 breakouts, +2.33% a trade, positive August–November; the old rules
  * (purple/white 4H, rise ≥12% from the 24 h low, ATR ≥100%) — 456 breakouts, +0.03%. White first, then bright —
@@ -22,7 +23,7 @@ import { loadClosed1h, loadIbSeqVolumes, type IbSeqCandle } from "./ib-vsa-seq.j
 
 export const STEALTH_PAIR_VERSION = "stealth_hour_pair:v2";
 const SECOND = new Set(["M", "W"]);
-export const STEALTH_MAX_UPPER_WICK_PCT = 50;
+export const STEALTH_MAX_UPPER_WICK_PCT = 55;
 export const STEALTH_MIN_ZONE_PIVOTS = 2;
 const H1 = 60 * 60_000;
 const BRIGHT = new Set(["O", "M", "W"]);

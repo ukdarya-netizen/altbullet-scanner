@@ -1154,7 +1154,7 @@ async function runStealthNeonLevel(now = Date.now()): Promise<void> {
             // Owner 2026-11-27: no Stealth on a sluggish breakout — the close must be ≥ 12% above the 24 h low.
             const riseFrom24hLow = cross ? neonLevelRiseFrom24hLowPct(candles, h4Start) : null;
             // Owner 2026-12-05: the rise from the 24 h low, ATR and the 4H colour are recorded only (with the 1H pair
-            // they cut more good breakouts than bad). The breakout candle's upper wick must be under 50%.
+            // they cut more good breakouts than bad). The breakout candle's upper wick must be under STEALTH_MAX_UPPER_WICK_PCT (55% since 2026-12-09).
             const wickPct = cross ? upperWickPct(lastBar) : null;
             const wickPass = wickPct != null && wickPct < STEALTH_MAX_UPPER_WICK_PCT;
             if (cross && !wickPass) {
