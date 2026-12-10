@@ -1,0 +1,2279 @@
+symbol,source,reason
+0G-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+0G-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+1000000BABYDOGE-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+1000000BABYDOGE-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+1000000MOG-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+1000000MOG-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+10000NEX-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-05-21T08:00:00.000Z
+10000NEX-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+10000SATS-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+10000SATS-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+1000BONK-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+1000BONK-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+1000CAT-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+1000CAT-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+1000CHEEMS-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+1000CHEEMS-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+1000PEPE-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+1000PEPE-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+1000SHIB-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+1000SHIB-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+1000XEC-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+1000XEC-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+1INCH-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+1INCH-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+2Z-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+2Z-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+4-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+4-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+A-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+A-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+AAVE-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+AAVE-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+ACE-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+ACE-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+ACH-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+ACH-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+ACT-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+ACT-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+ACU-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-01-20T10:00:00.000Z
+ACU-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+ADA-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+ADA-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+AEONBSC-USDT,funding_1h,empty_response
+AEONBSC-USDT,liq_15m,empty_response
+AEONBSC-USDT,liq_1h,empty_response
+AERO-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+AERO-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+AEVO-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+AEVO-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+AGLD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+AGLD-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+AGT-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+AGT-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+AIA-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+AIA-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+AIN-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+AIN-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+AIO-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+AIO-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+AIOT-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+AIOT-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+AIXBT-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+AIXBT-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+AKE-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+AKE-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+AKT-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+AKT-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+ALCH-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+ALCH-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+ALGO-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+ALGO-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+ALICE-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+ALICE-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+ALLO-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+ALLO-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+ALPINE-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+ALPINE-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+ALT-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+ALT-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+ANIME-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+ANIME-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+ANKR-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+ANKR-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+ANSEM-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-28T07:00:00.000Z
+ANSEM-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+APE-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+APE-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+APEX-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+APEX-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+API3-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+API3-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+APR-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+APR-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+APT-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+APT-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+AR-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+AR-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+ARB-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+ARB-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+ARC-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+ARC-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+ARIA-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+ARIA-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+ARK-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+ARK-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T10:00:00.000Z
+ARKM-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+ARKM-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+ARPA-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+ARPA-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+ARX-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-22T10:00:00.000Z
+ARX-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+ASR-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+ASR-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+ASTER-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+ASTER-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+ASTR-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+ASTR-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+AT-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+AT-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+ATH-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+ATH-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+ATOM-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+ATOM-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+AUCTION-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+AUCTION-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+AVA-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+AVA-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+AVAAI-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+AVAAI-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+AVAX-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+AVAX-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+AVNT-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+AVNT-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+AWE-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+AWE-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+AXIS-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-10-21T12:00:00.000Z
+AXIS-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+AXL-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+AXL-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+AXS-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+AXS-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+AZTEC-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-02-11T04:00:00.000Z
+AZTEC-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+B-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+B-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+B2-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+B2-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BABY-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BABY-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BANANA-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BANANA-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BANANAS31-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BANANAS31-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BANK-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BANK-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BARD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BARD-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BAS-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BAS-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BASED-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-03-30T08:00:00.000Z
+BASED-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BAT-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BAT-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BB-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BB-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BCH-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BCH-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BEAM-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BEAM-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BEAT-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BEAT-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BERA-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BERA-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BICO-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BICO-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BIGTIME-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BIGTIME-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BILL-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-05-04T07:00:00.000Z
+BILL-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BIO-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BIO-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BIRB-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-01-28T11:00:00.000Z
+BIRB-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BITLIGHT-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BITLIGHT-USDT,liq_15m,empty_response
+BITLIGHT-USDT,liq_1h,empty_response
+BLEND-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-04-24T13:00:00.000Z
+BLEND-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BLESS-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BLESS-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BLUAI-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BLUAI-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BLUR-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BLUR-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BMT-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BMT-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BNB-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BNB-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BNLIFE-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BNLIFE-USDT,liq_15m,empty_response
+BNLIFE-USDT,liq_1h,empty_response
+BOME-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BOME-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BR-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BR-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BRETT-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BRETT-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BREV-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-30T10:00:00.000Z
+BREV-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BROCCOLI-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BROCCOLI-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BROCCOLIF3B-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BROCCOLIF3B-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BSB-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-03-04T10:00:00.000Z
+BSB-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BSV-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BSV-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BTC-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BTC-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BTR-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BTR-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BTW-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-03-02T08:00:00.000Z
+BTW-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BULLA-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+BULLA-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+C-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+C-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+CAKE-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+CAKE-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+CAP-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-24T22:00:00.000Z
+CAP-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+CARV-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+CARV-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+CASHCAT-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-08T10:00:00.000Z
+CASHCAT-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+CATI-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+CATI-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+CC-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+CC-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+CELO-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+CELO-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+CELR-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+CELR-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+CETUS-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+CETUS-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+CFG-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-02-26T05:00:00.000Z
+CFG-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+CFX-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+CFX-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+CGPT-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+CGPT-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+CHILLGUY-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+CHILLGUY-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+CHIP-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-04-16T07:00:00.000Z
+CHIP-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+CHOO-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-11-06T11:00:00.000Z
+CHOO-USDT,liq_15m,empty_response
+CHOO-USDT,liq_1h,empty_response
+CHR-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+CHR-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+CHZ-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+CHZ-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+CITREA-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-05-26T13:00:00.000Z
+CITREA-USDT,liq_15m,empty_response
+CITREA-USDT,liq_1h,empty_response
+CKB-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+CKB-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+CLANKER-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+CLANKER-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+CLO-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+CLO-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+CNPY-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-09-07T12:00:00.000Z
+CNPY-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+COAI-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+COAI-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+COLLECT-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-29T10:00:00.000Z
+COLLECT-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+COMP-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+COMP-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+COOKIE-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+COOKIE-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+CORE-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+CORE-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+COTI-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+COTI-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+COW-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+COW-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+CP-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-09-02T14:00:00.000Z
+CP-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+CRO-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+CRO-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+CROSS-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+CROSS-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+CRV-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+CRV-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+CT-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-09-30T08:00:00.000Z
+CT-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+CTK-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+CTK-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+CTSI-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+CTSI-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+CVC-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+CVC-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+CVX-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+CVX-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+CYBER-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+CYBER-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+CYBERLEEK-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-23T13:00:00.000Z
+CYBERLEEK-USDT,liq_15m,empty_response
+CYBERLEEK-USDT,liq_1h,empty_response
+CYS-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+CYS-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+DACITYCOIN-USDT,funding_1h,empty_response
+DACITYCOIN-USDT,liq_15m,empty_response
+DACITYCOIN-USDT,liq_1h,empty_response
+DASH-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+DASH-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+DATANETWORK-USDT,funding_1h,empty_response
+DATANETWORK-USDT,liq_15m,empty_response
+DATANETWORK-USDT,liq_1h,empty_response
+DCTY-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-11-19T03:00:00.000Z
+DCTY-USDT,liq_15m,empty_response
+DCTY-USDT,liq_1h,empty_response
+DEEP-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+DEEP-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+DEXE-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+DEXE-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+DGAI-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-24T10:00:00.000Z
+DGAI-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+DIA-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+DIA-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+DNA-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-10-16T08:00:00.000Z
+DNA-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+DOGE-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+DOGE-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+DOGS-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+DOGS-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+DOLO-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+DOLO-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+DOOD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+DOOD-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+DOS-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-10T10:00:00.000Z
+DOS-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+DOT-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+DOT-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+DRIFT-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+DRIFT-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+DUSK-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+DUSK-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+DYDX-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+DYDX-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+DYM-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+DYM-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+EDGEX-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-03-19T14:00:00.000Z
+EDGEX-USDT,liq_15m,empty_response
+EDGEX-USDT,liq_1h,empty_response
+EDU-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+EDU-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+EGLD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+EGLD-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+EIGEN-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+EIGEN-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+ELSA-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-01-20T08:00:00.000Z
+ELSA-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+ENA-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+ENA-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+ENJ-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+ENJ-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+ENS-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+ENS-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+ENSO-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+ENSO-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+ERA-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+ERA-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+ESP-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-02-10T08:00:00.000Z
+ESP-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+ESPORTS-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+ESPORTS-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+ETC-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+ETC-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+ETH-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+ETH-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+ETHFI-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+ETHFI-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+ETHW-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+ETHW-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+EUL-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+EUL-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+EVAA-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+EVAA-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+F-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+F-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+FARTCOIN-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+FARTCOIN-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+FET-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+FET-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+FF-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+FF-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+FHE-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+FHE-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+FIDA-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+FIDA-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+FIGHTID-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-01-22T11:00:00.000Z
+FIGHTID-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+FIL-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+FIL-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+FIONA-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-11-24T04:00:00.000Z
+FIONA-USDT,liq_15m,empty_response
+FIONA-USDT,liq_1h,empty_response
+FLOAT-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-11-03T08:00:00.000Z
+FLOAT-USDT,liq_15m,empty_response
+FLOAT-USDT,liq_1h,empty_response
+FLOCK-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+FLOCK-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+FLOKI-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+FLOKI-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+FLOW-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+FLOW-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+FLUID-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+FLUID-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+FLUX-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+FLUX-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+FOGO-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+FOGO-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+FOLKS-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+FOLKS-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+FORM-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+FORM-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+FRAX-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-01-15T07:00:00.000Z
+FRAX-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+G-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+G-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+GALA-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+GALA-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+GAS-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+GAS-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+GATO-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-11-05T03:00:00.000Z
+GATO-USDT,liq_15m,empty_response
+GATO-USDT,liq_1h,empty_response
+GENIUS-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-04-13T15:00:00.000Z
+GENIUS-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+GENSYN-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-04-29T12:00:00.000Z
+GENSYN-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+GIGGLE-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+GIGGLE-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+GLM-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+GLM-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+GMT-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+GMT-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+GMX-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+GMX-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+GOAT-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+GOAT-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+GPS-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+GPS-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+GRAMTON-USDT,funding_1h,empty_response
+GRAMTON-USDT,liq_15m,empty_response
+GRAMTON-USDT,liq_1h,empty_response
+GRASS-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+GRASS-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+GRIFFAIN-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+GRIFFAIN-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+GRT-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+GRT-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+GRVT-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-30T12:00:00.000Z
+GRVT-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+GTA6-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-10-29T05:00:00.000Z
+GTA6-USDT,liq_15m,empty_response
+GTA6-USDT,liq_1h,empty_response
+GTC-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+GTC-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+GUA-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+GUA-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+GUN-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+GUN-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+GWEI-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-01-21T12:00:00.000Z
+GWEI-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+H-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+H-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+HAEDAL-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+HAEDAL-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+HAJIMI-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+HAJIMI-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+HANA-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+HANA-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+HBAR-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+HBAR-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+HEI-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+HEI-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+HEMI-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+HEMI-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+HIVE-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+HIVE-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+HMSTR-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+HMSTR-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+HOLO-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+HOLO-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+HOME-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+HOME-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+HOT-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+HOT-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+HUMA-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+HUMA-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+HYPE-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+HYPE-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+HYPERLANE-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+HYPERLANE-USDT,liq_15m,empty_response
+HYPERLANE-USDT,liq_1h,empty_response
+ICEBERG-USDT,funding_1h,empty_response
+ICEBERG-USDT,liq_15m,empty_response
+ICEBERG-USDT,liq_1h,empty_response
+ICNT-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+ICNT-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T11:00:00.000Z
+ICP-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+ICP-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+ID-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+ID-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+IDOL-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+IDOL-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+ILV-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+ILV-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+IMX-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+IMX-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+IN-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+IN-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+INIT-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+INIT-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+INJ-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+INJ-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+INX-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-01-29T09:00:00.000Z
+INX-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+IO-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+IO-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+IOST-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+IOST-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+IOTA-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+IOTA-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+IOTX-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+IOTX-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+IRYS-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+IRYS-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+JACKET-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-11-24T04:00:00.000Z
+JACKET-USDT,liq_15m,empty_response
+JACKET-USDT,liq_1h,empty_response
+JASMY-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+JASMY-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+JCT-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+JCT-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+JST-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+JST-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+JTO-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+JTO-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+JUP-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+JUP-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+KAIA-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+KAIA-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+KAITO-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+KAITO-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+KAS-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+KAS-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+KAT-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-03-02T05:00:00.000Z
+KAT-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+KAVA-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+KAVA-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+KERNEL-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+KERNEL-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+KGEN-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+KGEN-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+KII-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-14T13:00:00.000Z
+KII-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+KITE-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+KITE-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+KMNO-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+KMNO-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+KNC-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+KNC-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+KOMA-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+KOMA-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+KSM-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+KSM-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+LA-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+LA-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+LAB-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+LAB-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+LAYER-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+LAYER-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+LDO-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+LDO-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+LIGHTER-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-23T02:00:00.000Z
+LIGHTER-USDT,liq_15m,empty_response
+LIGHTER-USDT,liq_1h,empty_response
+LINEA-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+LINEA-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+LINK-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+LINK-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+LISTA-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+LISTA-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+LONGXIA-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-03-09T06:00:00.000Z
+LONGXIA-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+LPT-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+LPT-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+LQTY-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+LQTY-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+LSK-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+LSK-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+LTC-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+LTC-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+LUMIA-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+LUMIA-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+LUNA-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+LUNA-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+LUNC-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+LUNC-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+LYN-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+LYN-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+M-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+M-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+MAGIC-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+MAGIC-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+MAGMA-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-16T10:00:00.000Z
+MAGMA-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+MANA-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+MANA-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+MANTA-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+MANTA-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+MANTRA-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-03-04T08:00:00.000Z
+MANTRA-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+MARSCOIN-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-30T08:00:00.000Z
+MARSCOIN-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+MASK-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+MASK-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+MAV-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+MAV-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+MAVIA-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+MAVIA-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+ME-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+ME-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+MEGA-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+MEGA-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+MELANIA-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+MELANIA-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+MEME-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+MEME-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+MERL-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+MERL-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+METEORA-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+METEORA-USDT,liq_15m,empty_response
+METEORA-USDT,liq_1h,empty_response
+METIS-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+METIS-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+MEW-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+MEW-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+MIHAO-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-11-11T03:00:00.000Z
+MIHAO-USDT,liq_15m,empty_response
+MIHAO-USDT,liq_1h,empty_response
+MINA-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+MINA-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+MIRANETWORK-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+MIRANETWORK-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+MMT-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+MMT-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+MNT-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+MNT-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+MONAD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+MONAD-USDT,liq_15m,empty_response
+MONAD-USDT,liq_1h,empty_response
+MONTRA-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-11-27T04:00:00.000Z
+MONTRA-USDT,liq_15m,empty_response
+MONTRA-USDT,liq_1h,empty_response
+MOODENG-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+MOODENG-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+MORPHO-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+MORPHO-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+MOVE-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+MOVE-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+MOVR-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+MOVR-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+MTL-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+MTL-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+MUBARAK-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+MUBARAK-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+MYX-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+MYX-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+NAIWA-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-12-02T12:00:00.000Z
+NAIWA-USDT,liq_15m,empty_response
+NAIWA-USDT,liq_1h,empty_response
+NAORIS-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+NAORIS-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+NCCO1OILBRENT2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCCO1OILBRENT2USD-USDT,liq_15m,empty_response
+NCCO1OILBRENT2USD-USDT,liq_1h,empty_response
+NCCO1OILWTI2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCCO1OILWTI2USD-USDT,liq_15m,empty_response
+NCCO1OILWTI2USD-USDT,liq_1h,empty_response
+NCCO7241NATGAS2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCCO7241NATGAS2USD-USDT,liq_15m,empty_response
+NCCO7241NATGAS2USD-USDT,liq_1h,empty_response
+NCCO724COPPER2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCCO724COPPER2USD-USDT,liq_15m,empty_response
+NCCO724COPPER2USD-USDT,liq_1h,empty_response
+NCCOALUMINIUM2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCCOALUMINIUM2USD-USDT,liq_15m,empty_response
+NCCOALUMINIUM2USD-USDT,liq_1h,empty_response
+NCCOGOLD2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-04-13T09:00:00.000Z
+NCCOGOLD2USD-USDT,liq_15m,empty_response
+NCCOGOLD2USD-USDT,liq_1h,empty_response
+NCCOHEATINGOIL2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCCOHEATINGOIL2USD-USDT,liq_15m,empty_response
+NCCOHEATINGOIL2USD-USDT,liq_1h,empty_response
+NCCOPALLADIUM2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCCOPALLADIUM2USD-USDT,liq_15m,empty_response
+NCCOPALLADIUM2USD-USDT,liq_1h,empty_response
+NCCOXAG2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCCOXAG2USD-USDT,liq_15m,empty_response
+NCCOXAG2USD-USDT,liq_1h,empty_response
+NCCOXAGEUR2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-23T10:00:00.000Z
+NCCOXAGEUR2USD-USDT,liq_15m,empty_response
+NCCOXAGEUR2USD-USDT,liq_1h,empty_response
+NCCOXAGJPYUSD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-23T10:00:00.000Z
+NCCOXAGJPYUSD-USDT,liq_15m,empty_response
+NCCOXAGJPYUSD-USDT,liq_1h,empty_response
+NCCOXAUAUD2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCCOXAUAUD2USD-USDT,liq_15m,empty_response
+NCCOXAUAUD2USD-USDT,liq_1h,empty_response
+NCCOXAUCAD2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-14T10:00:00.000Z
+NCCOXAUCAD2USD-USDT,liq_15m,empty_response
+NCCOXAUCAD2USD-USDT,liq_1h,empty_response
+NCCOXAUCHF2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-14T10:00:00.000Z
+NCCOXAUCHF2USD-USDT,liq_15m,empty_response
+NCCOXAUCHF2USD-USDT,liq_1h,empty_response
+NCCOXAUEUR2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCCOXAUEUR2USD-USDT,liq_15m,empty_response
+NCCOXAUEUR2USD-USDT,liq_1h,empty_response
+NCCOXAUGBP2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-14T10:00:00.000Z
+NCCOXAUGBP2USD-USDT,liq_15m,empty_response
+NCCOXAUGBP2USD-USDT,liq_1h,empty_response
+NCCOXAUINR2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-19T09:00:00.000Z
+NCCOXAUINR2USD-USDT,liq_15m,empty_response
+NCCOXAUINR2USD-USDT,liq_1h,empty_response
+NCCOXAUJPY2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCCOXAUJPY2USD-USDT,liq_15m,empty_response
+NCCOXAUJPY2USD-USDT,liq_1h,empty_response
+NCCOXAUKRW2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-10-19T07:00:00.000Z
+NCCOXAUKRW2USD-USDT,liq_15m,empty_response
+NCCOXAUKRW2USD-USDT,liq_1h,empty_response
+NCCOXAUSGD2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-19T09:00:00.000Z
+NCCOXAUSGD2USD-USDT,liq_15m,empty_response
+NCCOXAUSGD2USD-USDT,liq_1h,empty_response
+NCCOXAUXAG2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-09-07T09:00:00.000Z
+NCCOXAUXAG2USD-USDT,liq_15m,empty_response
+NCCOXAUXAG2USD-USDT,liq_1h,empty_response
+NCCOXAUXPT2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-10-19T07:00:00.000Z
+NCCOXAUXPT2USD-USDT,liq_15m,empty_response
+NCCOXAUXPT2USD-USDT,liq_1h,empty_response
+NCCOXAUZAR2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-10-19T07:00:00.000Z
+NCCOXAUZAR2USD-USDT,liq_15m,empty_response
+NCCOXAUZAR2USD-USDT,liq_1h,empty_response
+NCCOXPT2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCCOXPT2USD-USDT,liq_15m,empty_response
+NCCOXPT2USD-USDT,liq_1h,empty_response
+NCCOZINC2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCCOZINC2USD-USDT,liq_15m,empty_response
+NCCOZINC2USD-USDT,liq_1h,empty_response
+NCFXAUD2JPY-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCFXAUD2JPY-USDT,liq_15m,empty_response
+NCFXAUD2JPY-USDT,liq_1h,empty_response
+NCFXAUD2USD-USDT,funding_1h,empty_response
+NCFXAUD2USD-USDT,liq_15m,empty_response
+NCFXAUD2USD-USDT,liq_1h,empty_response
+NCFXCAD2CHF-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-10T03:00:00.000Z
+NCFXCAD2CHF-USDT,liq_15m,empty_response
+NCFXCAD2CHF-USDT,liq_1h,empty_response
+NCFXCAD2JPY-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCFXCAD2JPY-USDT,liq_15m,empty_response
+NCFXCAD2JPY-USDT,liq_1h,empty_response
+NCFXCHF2JPY-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-19T09:00:00.000Z
+NCFXCHF2JPY-USDT,liq_15m,empty_response
+NCFXCHF2JPY-USDT,liq_1h,empty_response
+NCFXEUR2CAD-USDT,funding_1h,empty_response
+NCFXEUR2CAD-USDT,liq_15m,empty_response
+NCFXEUR2CAD-USDT,liq_1h,empty_response
+NCFXEUR2CHF-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCFXEUR2CHF-USDT,liq_15m,empty_response
+NCFXEUR2CHF-USDT,liq_1h,empty_response
+NCFXEUR2GBP-USDT,funding_1h,empty_response
+NCFXEUR2GBP-USDT,liq_15m,empty_response
+NCFXEUR2GBP-USDT,liq_1h,empty_response
+NCFXEUR2JPY-USDT,funding_1h,empty_response
+NCFXEUR2JPY-USDT,liq_15m,empty_response
+NCFXEUR2JPY-USDT,liq_1h,empty_response
+NCFXEUR2NZD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-27T09:00:00.000Z
+NCFXEUR2NZD-USDT,liq_15m,empty_response
+NCFXEUR2NZD-USDT,liq_1h,empty_response
+NCFXEUR2USD-USDT,funding_1h,empty_response
+NCFXEUR2USD-USDT,liq_15m,empty_response
+NCFXEUR2USD-USDT,liq_1h,empty_response
+NCFXEURSGD2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCFXEURSGD2USD-USDT,liq_15m,empty_response
+NCFXEURSGD2USD-USDT,liq_1h,empty_response
+NCFXGBP2AUD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-09T09:00:00.000Z
+NCFXGBP2AUD-USDT,liq_15m,empty_response
+NCFXGBP2AUD-USDT,liq_1h,empty_response
+NCFXGBP2CAD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-10T03:00:00.000Z
+NCFXGBP2CAD-USDT,liq_15m,empty_response
+NCFXGBP2CAD-USDT,liq_1h,empty_response
+NCFXGBP2CHF-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCFXGBP2CHF-USDT,liq_15m,empty_response
+NCFXGBP2CHF-USDT,liq_1h,empty_response
+NCFXGBP2JPY-USDT,funding_1h,empty_response
+NCFXGBP2JPY-USDT,liq_15m,empty_response
+NCFXGBP2JPY-USDT,liq_1h,empty_response
+NCFXGBP2NZD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-10T03:00:00.000Z
+NCFXGBP2NZD-USDT,liq_15m,empty_response
+NCFXGBP2NZD-USDT,liq_1h,empty_response
+NCFXGBP2USD-USDT,funding_1h,empty_response
+NCFXGBP2USD-USDT,liq_15m,empty_response
+NCFXGBP2USD-USDT,liq_1h,empty_response
+NCFXGBPSGD2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCFXGBPSGD2USD-USDT,liq_15m,empty_response
+NCFXGBPSGD2USD-USDT,liq_1h,empty_response
+NCFXNZD2CAD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCFXNZD2CAD-USDT,liq_15m,empty_response
+NCFXNZD2CAD-USDT,liq_1h,empty_response
+NCFXNZD2JPY-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCFXNZD2JPY-USDT,liq_15m,empty_response
+NCFXNZD2JPY-USDT,liq_1h,empty_response
+NCFXNZD2USD-USDT,funding_1h,empty_response
+NCFXNZD2USD-USDT,liq_15m,empty_response
+NCFXNZD2USD-USDT,liq_1h,empty_response
+NCFXUSD2CAD-USDT,funding_1h,empty_response
+NCFXUSD2CAD-USDT,liq_15m,empty_response
+NCFXUSD2CAD-USDT,liq_1h,empty_response
+NCFXUSD2CHF-USDT,funding_1h,empty_response
+NCFXUSD2CHF-USDT,liq_15m,empty_response
+NCFXUSD2CHF-USDT,liq_1h,empty_response
+NCFXUSD2DKK-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCFXUSD2DKK-USDT,liq_15m,empty_response
+NCFXUSD2DKK-USDT,liq_1h,empty_response
+NCFXUSD2IDR-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-22T07:00:00.000Z
+NCFXUSD2IDR-USDT,liq_15m,empty_response
+NCFXUSD2IDR-USDT,liq_1h,empty_response
+NCFXUSD2INR-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-10T03:00:00.000Z
+NCFXUSD2INR-USDT,liq_15m,empty_response
+NCFXUSD2INR-USDT,liq_1h,empty_response
+NCFXUSD2JPY-USDT,funding_1h,empty_response
+NCFXUSD2JPY-USDT,liq_15m,empty_response
+NCFXUSD2JPY-USDT,liq_1h,empty_response
+NCFXUSD2KRW-USDT,funding_1h,empty_response
+NCFXUSD2KRW-USDT,liq_15m,empty_response
+NCFXUSD2KRW-USDT,liq_1h,empty_response
+NCFXUSD2MXN-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-09T08:00:00.000Z
+NCFXUSD2MXN-USDT,liq_15m,empty_response
+NCFXUSD2MXN-USDT,liq_1h,empty_response
+NCFXUSD2NOK-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCFXUSD2NOK-USDT,liq_15m,empty_response
+NCFXUSD2NOK-USDT,liq_1h,empty_response
+NCFXUSD2PLN-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-10T03:00:00.000Z
+NCFXUSD2PLN-USDT,liq_15m,empty_response
+NCFXUSD2PLN-USDT,liq_1h,empty_response
+NCFXUSD2SEK-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCFXUSD2SEK-USDT,liq_15m,empty_response
+NCFXUSD2SEK-USDT,liq_1h,empty_response
+NCFXUSD2THB-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-19T09:00:00.000Z
+NCFXUSD2THB-USDT,liq_15m,empty_response
+NCFXUSD2THB-USDT,liq_1h,empty_response
+NCFXUSD2TRY-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCFXUSD2TRY-USDT,liq_15m,empty_response
+NCFXUSD2TRY-USDT,liq_1h,empty_response
+NCFXUSD2TWD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-22T07:00:00.000Z
+NCFXUSD2TWD-USDT,liq_15m,empty_response
+NCFXUSD2TWD-USDT,liq_1h,empty_response
+NCFXUSD2ZAR-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-09T08:00:00.000Z
+NCFXUSD2ZAR-USDT,liq_15m,empty_response
+NCFXUSD2ZAR-USDT,liq_1h,empty_response
+NCFXUSDBRL2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T13:00:00.000Z
+NCFXUSDBRL2USD-USDT,liq_15m,empty_response
+NCFXUSDBRL2USD-USDT,liq_1h,empty_response
+NCFXUSDSGD2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCFXUSDSGD2USD-USDT,liq_15m,empty_response
+NCFXUSDSGD2USD-USDT,liq_1h,empty_response
+NCSIDOWJONES2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSIDOWJONES2USD-USDT,liq_15m,empty_response
+NCSIDOWJONES2USD-USDT,liq_1h,empty_response
+NCSIDXY2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSIDXY2USD-USDT,liq_15m,empty_response
+NCSIDXY2USD-USDT,liq_1h,empty_response
+NCSIKOSPI2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSIKOSPI2USD-USDT,liq_15m,empty_response
+NCSIKOSPI2USD-USDT,liq_1h,empty_response
+NCSINASDAQ1002USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSINASDAQ1002USD-USDT,liq_15m,empty_response
+NCSINASDAQ1002USD-USDT,liq_1h,empty_response
+NCSINIFTY52USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSINIFTY52USD-USDT,liq_15m,empty_response
+NCSINIFTY52USD-USDT,liq_1h,empty_response
+NCSINIFTYBK2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSINIFTYBK2USD-USDT,liq_15m,empty_response
+NCSINIFTYBK2USD-USDT,liq_1h,empty_response
+NCSINIKKEI2252USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSINIKKEI2252USD-USDT,liq_15m,empty_response
+NCSINIKKEI2252USD-USDT,liq_1h,empty_response
+NCSIRUSSELL20002USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSIRUSSELL20002USD-USDT,liq_15m,empty_response
+NCSIRUSSELL20002USD-USDT,liq_1h,empty_response
+NCSISP5002USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSISP5002USD-USDT,liq_15m,empty_response
+NCSISP5002USD-USDT,liq_1h,empty_response
+NCSKAAL2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-23T14:00:00.000Z
+NCSKAAL2USD-USDT,liq_15m,empty_response
+NCSKAAL2USD-USDT,liq_1h,empty_response
+NCSKAAOI2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKAAOI2USD-USDT,liq_15m,empty_response
+NCSKAAOI2USD-USDT,liq_1h,empty_response
+NCSKAAPL2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKAAPL2USD-USDT,liq_15m,empty_response
+NCSKAAPL2USD-USDT,liq_1h,empty_response
+NCSKABBV2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-03T14:00:00.000Z
+NCSKABBV2USD-USDT,liq_15m,empty_response
+NCSKABBV2USD-USDT,liq_1h,empty_response
+NCSKACN2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-09-29T09:00:00.000Z
+NCSKACN2USD-USDT,liq_15m,empty_response
+NCSKACN2USD-USDT,liq_1h,empty_response
+NCSKADBE2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-27T08:00:00.000Z
+NCSKADBE2USD-USDT,liq_15m,empty_response
+NCSKADBE2USD-USDT,liq_1h,empty_response
+NCSKADI2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-16T08:00:00.000Z
+NCSKADI2USD-USDT,liq_15m,empty_response
+NCSKADI2USD-USDT,liq_1h,empty_response
+NCSKADVANTEST2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-20T09:00:00.000Z
+NCSKADVANTEST2USD-USDT,liq_15m,empty_response
+NCSKADVANTEST2USD-USDT,liq_1h,empty_response
+NCSKAEHR2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-16T08:00:00.000Z
+NCSKAEHR2USD-USDT,liq_15m,empty_response
+NCSKAEHR2USD-USDT,liq_1h,empty_response
+NCSKAGPU2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-09-18T09:00:00.000Z
+NCSKAGPU2USD-USDT,liq_15m,empty_response
+NCSKAGPU2USD-USDT,liq_1h,empty_response
+NCSKAKAM2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-10-07T02:00:00.000Z
+NCSKAKAM2USD-USDT,liq_15m,empty_response
+NCSKAKAM2USD-USDT,liq_1h,empty_response
+NCSKALAB2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-03T07:00:00.000Z
+NCSKALAB2USD-USDT,liq_15m,empty_response
+NCSKALAB2USD-USDT,liq_1h,empty_response
+NCSKAMAT2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKAMAT2USD-USDT,liq_15m,empty_response
+NCSKAMAT2USD-USDT,liq_1h,empty_response
+NCSKAMC2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-15T13:00:00.000Z
+NCSKAMC2USD-USDT,liq_15m,empty_response
+NCSKAMC2USD-USDT,liq_1h,empty_response
+NCSKAMD2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKAMD2USD-USDT,liq_15m,empty_response
+NCSKAMD2USD-USDT,liq_1h,empty_response
+NCSKAMDL2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-14T14:00:00.000Z
+NCSKAMDL2USD-USDT,liq_15m,empty_response
+NCSKAMDL2USD-USDT,liq_1h,empty_response
+NCSKAMGN2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-24T08:00:00.000Z
+NCSKAMGN2USD-USDT,liq_15m,empty_response
+NCSKAMGN2USD-USDT,liq_1h,empty_response
+NCSKAMZN2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKAMZN2USD-USDT,liq_15m,empty_response
+NCSKAMZN2USD-USDT,liq_1h,empty_response
+NCSKAMZU2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-28T09:00:00.000Z
+NCSKAMZU2USD-USDT,liq_15m,empty_response
+NCSKAMZU2USD-USDT,liq_1h,empty_response
+NCSKANDD2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-11-25T15:00:00.000Z
+NCSKANDD2USD-USDT,liq_15m,empty_response
+NCSKANDD2USD-USDT,liq_1h,empty_response
+NCSKANET2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-20T11:00:00.000Z
+NCSKANET2USD-USDT,liq_15m,empty_response
+NCSKANET2USD-USDT,liq_1h,empty_response
+NCSKANTHROPIC2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKANTHROPIC2USD-USDT,liq_15m,empty_response
+NCSKANTHROPIC2USD-USDT,liq_1h,empty_response
+NCSKAPLD2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKAPLD2USD-USDT,liq_15m,empty_response
+NCSKAPLD2USD-USDT,liq_1h,empty_response
+NCSKAPP2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKAPP2USD-USDT,liq_15m,empty_response
+NCSKAPP2USD-USDT,liq_1h,empty_response
+NCSKARKK2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-28T09:00:00.000Z
+NCSKARKK2USD-USDT,liq_15m,empty_response
+NCSKARKK2USD-USDT,liq_1h,empty_response
+NCSKARM2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKARM2USD-USDT,liq_15m,empty_response
+NCSKARM2USD-USDT,liq_1h,empty_response
+NCSKARTY2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-11-18T10:00:00.000Z
+NCSKARTY2USD-USDT,liq_15m,empty_response
+NCSKARTY2USD-USDT,liq_1h,empty_response
+NCSKASML2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKASML2USD-USDT,liq_15m,empty_response
+NCSKASML2USD-USDT,liq_1h,empty_response
+NCSKASTS2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKASTS2USD-USDT,liq_15m,empty_response
+NCSKASTS2USD-USDT,liq_1h,empty_response
+NCSKAVGO2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKAVGO2USD-USDT,liq_15m,empty_response
+NCSKAVGO2USD-USDT,liq_1h,empty_response
+NCSKAXP2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-09-08T10:00:00.000Z
+NCSKAXP2USD-USDT,liq_15m,empty_response
+NCSKAXP2USD-USDT,liq_1h,empty_response
+NCSKAXTI2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKAXTI2USD-USDT,liq_15m,empty_response
+NCSKAXTI2USD-USDT,liq_1h,empty_response
+NCSKBA2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-25T08:00:00.000Z
+NCSKBA2USD-USDT,liq_15m,empty_response
+NCSKBA2USD-USDT,liq_1h,empty_response
+NCSKBABA2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-04T09:00:00.000Z
+NCSKBABA2USD-USDT,liq_15m,empty_response
+NCSKBABA2USD-USDT,liq_1h,empty_response
+NCSKBAC2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-01T14:00:00.000Z
+NCSKBAC2USD-USDT,liq_15m,empty_response
+NCSKBAC2USD-USDT,liq_1h,empty_response
+NCSKBB2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKBB2USD-USDT,liq_15m,empty_response
+NCSKBB2USD-USDT,liq_1h,empty_response
+NCSKBE2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKBE2USD-USDT,liq_15m,empty_response
+NCSKBE2USD-USDT,liq_1h,empty_response
+NCSKBIDU2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-17T08:00:00.000Z
+NCSKBIDU2USD-USDT,liq_15m,empty_response
+NCSKBIDU2USD-USDT,liq_1h,empty_response
+NCSKBIIB2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-25T08:00:00.000Z
+NCSKBIIB2USD-USDT,liq_15m,empty_response
+NCSKBIIB2USD-USDT,liq_1h,empty_response
+NCSKBILI2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-11-30T10:00:00.000Z
+NCSKBILI2USD-USDT,liq_15m,empty_response
+NCSKBILI2USD-USDT,liq_1h,empty_response
+NCSKBITO2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-16T14:00:00.000Z
+NCSKBITO2USD-USDT,liq_15m,empty_response
+NCSKBITO2USD-USDT,liq_1h,empty_response
+NCSKBKNG2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-10-08T09:00:00.000Z
+NCSKBKNG2USD-USDT,liq_15m,empty_response
+NCSKBKNG2USD-USDT,liq_1h,empty_response
+NCSKBMNR2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-18T09:00:00.000Z
+NCSKBMNR2USD-USDT,liq_15m,empty_response
+NCSKBMNR2USD-USDT,liq_1h,empty_response
+NCSKBMNU2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-10-12T07:00:00.000Z
+NCSKBMNU2USD-USDT,liq_15m,empty_response
+NCSKBMNU2USD-USDT,liq_1h,empty_response
+NCSKBNC2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-10T10:00:00.000Z
+NCSKBNC2USD-USDT,liq_15m,empty_response
+NCSKBNC2USD-USDT,liq_1h,empty_response
+NCSKBOT2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-10T10:00:00.000Z
+NCSKBOT2USD-USDT,liq_15m,empty_response
+NCSKBOT2USD-USDT,liq_1h,empty_response
+NCSKBRKB2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKBRKB2USD-USDT,liq_15m,empty_response
+NCSKBRKB2USD-USDT,liq_1h,empty_response
+NCSKBSP2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-03T10:00:00.000Z
+NCSKBSP2USD-USDT,liq_15m,empty_response
+NCSKBSP2USD-USDT,liq_1h,empty_response
+NCSKBTDR2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-11T14:00:00.000Z
+NCSKBTDR2USD-USDT,liq_15m,empty_response
+NCSKBTDR2USD-USDT,liq_1h,empty_response
+NCSKBWET2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-09-29T09:00:00.000Z
+NCSKBWET2USD-USDT,liq_15m,empty_response
+NCSKBWET2USD-USDT,liq_1h,empty_response
+NCSKBX2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-27T08:00:00.000Z
+NCSKBX2USD-USDT,liq_15m,empty_response
+NCSKBX2USD-USDT,liq_1h,empty_response
+NCSKC2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-14T14:00:00.000Z
+NCSKC2USD-USDT,liq_15m,empty_response
+NCSKC2USD-USDT,liq_1h,empty_response
+NCSKCAT2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-02T13:00:00.000Z
+NCSKCAT2USD-USDT,liq_15m,empty_response
+NCSKCAT2USD-USDT,liq_1h,empty_response
+NCSKCBRS2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKCBRS2USD-USDT,liq_15m,empty_response
+NCSKCBRS2USD-USDT,liq_1h,empty_response
+NCSKCCJ2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-09-14T09:00:00.000Z
+NCSKCCJ2USD-USDT,liq_15m,empty_response
+NCSKCCJ2USD-USDT,liq_1h,empty_response
+NCSKCEG2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-13T14:00:00.000Z
+NCSKCEG2USD-USDT,liq_15m,empty_response
+NCSKCEG2USD-USDT,liq_1h,empty_response
+NCSKCGNX2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-09-02T09:00:00.000Z
+NCSKCGNX2USD-USDT,liq_15m,empty_response
+NCSKCGNX2USD-USDT,liq_1h,empty_response
+NCSKCIEN2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-03T10:00:00.000Z
+NCSKCIEN2USD-USDT,liq_15m,empty_response
+NCSKCIEN2USD-USDT,liq_1h,empty_response
+NCSKCIFR2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-01T14:00:00.000Z
+NCSKCIFR2USD-USDT,liq_15m,empty_response
+NCSKCIFR2USD-USDT,liq_1h,empty_response
+NCSKCISCO2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-03T10:00:00.000Z
+NCSKCISCO2USD-USDT,liq_15m,empty_response
+NCSKCISCO2USD-USDT,liq_1h,empty_response
+NCSKCLSK2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-24T14:00:00.000Z
+NCSKCLSK2USD-USDT,liq_15m,empty_response
+NCSKCLSK2USD-USDT,liq_1h,empty_response
+NCSKCOHR2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKCOHR2USD-USDT,liq_15m,empty_response
+NCSKCOHR2USD-USDT,liq_1h,empty_response
+NCSKCOIN2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKCOIN2USD-USDT,liq_15m,empty_response
+NCSKCOIN2USD-USDT,liq_1h,empty_response
+NCSKCONL2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-27T08:00:00.000Z
+NCSKCONL2USD-USDT,liq_15m,empty_response
+NCSKCONL2USD-USDT,liq_1h,empty_response
+NCSKCORZ2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-09-03T14:00:00.000Z
+NCSKCORZ2USD-USDT,liq_15m,empty_response
+NCSKCORZ2USD-USDT,liq_1h,empty_response
+NCSKCOST2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKCOST2USD-USDT,liq_15m,empty_response
+NCSKCOST2USD-USDT,liq_1h,empty_response
+NCSKCRCL2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKCRCL2USD-USDT,liq_15m,empty_response
+NCSKCRCL2USD-USDT,liq_1h,empty_response
+NCSKCRDO2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKCRDO2USD-USDT,liq_15m,empty_response
+NCSKCRDO2USD-USDT,liq_1h,empty_response
+NCSKCRM2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-03T07:00:00.000Z
+NCSKCRM2USD-USDT,liq_15m,empty_response
+NCSKCRM2USD-USDT,liq_1h,empty_response
+NCSKCRML2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-01T14:00:00.000Z
+NCSKCRML2USD-USDT,liq_15m,empty_response
+NCSKCRML2USD-USDT,liq_1h,empty_response
+NCSKCRWD2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-03T10:00:00.000Z
+NCSKCRWD2USD-USDT,liq_15m,empty_response
+NCSKCRWD2USD-USDT,liq_1h,empty_response
+NCSKCRWV2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKCRWV2USD-USDT,liq_15m,empty_response
+NCSKCRWV2USD-USDT,liq_1h,empty_response
+NCSKCVNA2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-09-28T09:00:00.000Z
+NCSKCVNA2USD-USDT,liq_15m,empty_response
+NCSKCVNA2USD-USDT,liq_1h,empty_response
+NCSKCVX2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-23T10:00:00.000Z
+NCSKCVX2USD-USDT,liq_15m,empty_response
+NCSKCVX2USD-USDT,liq_1h,empty_response
+NCSKCYPH2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-09-18T09:00:00.000Z
+NCSKCYPH2USD-USDT,liq_15m,empty_response
+NCSKCYPH2USD-USDT,liq_1h,empty_response
+NCSKDAMD2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-12-08T09:00:00.000Z
+NCSKDAMD2USD-USDT,liq_15m,empty_response
+NCSKDAMD2USD-USDT,liq_1h,empty_response
+NCSKDDOG2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-18T08:00:00.000Z
+NCSKDDOG2USD-USDT,liq_15m,empty_response
+NCSKDDOG2USD-USDT,liq_1h,empty_response
+NCSKDELL2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKDELL2USD-USDT,liq_15m,empty_response
+NCSKDELL2USD-USDT,liq_1h,empty_response
+NCSKDIS2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-05T09:00:00.000Z
+NCSKDIS2USD-USDT,liq_15m,empty_response
+NCSKDIS2USD-USDT,liq_1h,empty_response
+NCSKDJT2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-25T09:00:00.000Z
+NCSKDJT2USD-USDT,liq_15m,empty_response
+NCSKDJT2USD-USDT,liq_1h,empty_response
+NCSKDKNG2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-27T08:00:00.000Z
+NCSKDKNG2USD-USDT,liq_15m,empty_response
+NCSKDKNG2USD-USDT,liq_1h,empty_response
+NCSKDRAM2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKDRAM2USD-USDT,liq_15m,empty_response
+NCSKDRAM2USD-USDT,liq_1h,empty_response
+NCSKDUOL2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-26T14:00:00.000Z
+NCSKDUOL2USD-USDT,liq_15m,empty_response
+NCSKDUOL2USD-USDT,liq_1h,empty_response
+NCSKEBAY2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-03T10:00:00.000Z
+NCSKEBAY2USD-USDT,liq_15m,empty_response
+NCSKEBAY2USD-USDT,liq_1h,empty_response
+NCSKEIDO2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-10-26T09:00:00.000Z
+NCSKEIDO2USD-USDT,liq_15m,empty_response
+NCSKEIDO2USD-USDT,liq_1h,empty_response
+NCSKEQT2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-10-26T09:00:00.000Z
+NCSKEQT2USD-USDT,liq_15m,empty_response
+NCSKEQT2USD-USDT,liq_1h,empty_response
+NCSKETN2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-09-08T10:00:00.000Z
+NCSKETN2USD-USDT,liq_15m,empty_response
+NCSKETN2USD-USDT,liq_1h,empty_response
+NCSKEWT2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-23T10:00:00.000Z
+NCSKEWT2USD-USDT,liq_15m,empty_response
+NCSKEWT2USD-USDT,liq_1h,empty_response
+NCSKEWZ2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-02T14:00:00.000Z
+NCSKEWZ2USD-USDT,liq_15m,empty_response
+NCSKEWZ2USD-USDT,liq_1h,empty_response
+NCSKEWZS2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-11-03T07:00:00.000Z
+NCSKEWZS2USD-USDT,liq_15m,empty_response
+NCSKEWZS2USD-USDT,liq_1h,empty_response
+NCSKFISV2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-11-11T09:00:00.000Z
+NCSKFISV2USD-USDT,liq_15m,empty_response
+NCSKFISV2USD-USDT,liq_1h,empty_response
+NCSKFLEX2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-03T10:00:00.000Z
+NCSKFLEX2USD-USDT,liq_15m,empty_response
+NCSKFLEX2USD-USDT,liq_1h,empty_response
+NCSKFLNC2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKFLNC2USD-USDT,liq_15m,empty_response
+NCSKFLNC2USD-USDT,liq_1h,empty_response
+NCSKFLY2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKFLY2USD-USDT,liq_15m,empty_response
+NCSKFLY2USD-USDT,liq_1h,empty_response
+NCSKFN2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-11-02T15:00:00.000Z
+NCSKFN2USD-USDT,liq_15m,empty_response
+NCSKFN2USD-USDT,liq_1h,empty_response
+NCSKFORM2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-09-15T10:00:00.000Z
+NCSKFORM2USD-USDT,liq_15m,empty_response
+NCSKFORM2USD-USDT,liq_1h,empty_response
+NCSKFRHC2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-11-13T03:00:00.000Z
+NCSKFRHC2USD-USDT,liq_15m,empty_response
+NCSKFRHC2USD-USDT,liq_1h,empty_response
+NCSKFUTU2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-11T08:00:00.000Z
+NCSKFUTU2USD-USDT,liq_15m,empty_response
+NCSKFUTU2USD-USDT,liq_1h,empty_response
+NCSKFWDI2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-10T10:00:00.000Z
+NCSKFWDI2USD-USDT,liq_15m,empty_response
+NCSKFWDI2USD-USDT,liq_1h,empty_response
+NCSKGDX2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-01T14:00:00.000Z
+NCSKGDX2USD-USDT,liq_15m,empty_response
+NCSKGDX2USD-USDT,liq_1h,empty_response
+NCSKGE2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKGE2USD-USDT,liq_15m,empty_response
+NCSKGE2USD-USDT,liq_1h,empty_response
+NCSKGEV2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-09T09:00:00.000Z
+NCSKGEV2USD-USDT,liq_15m,empty_response
+NCSKGEV2USD-USDT,liq_1h,empty_response
+NCSKGILD2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-18T08:00:00.000Z
+NCSKGILD2USD-USDT,liq_15m,empty_response
+NCSKGILD2USD-USDT,liq_1h,empty_response
+NCSKGLW2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKGLW2USD-USDT,liq_15m,empty_response
+NCSKGLW2USD-USDT,liq_1h,empty_response
+NCSKGLXY2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-09-03T10:00:00.000Z
+NCSKGLXY2USD-USDT,liq_15m,empty_response
+NCSKGLXY2USD-USDT,liq_1h,empty_response
+NCSKGME2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKGME2USD-USDT,liq_15m,empty_response
+NCSKGME2USD-USDT,liq_1h,empty_response
+NCSKGOOGL2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKGOOGL2USD-USDT,liq_15m,empty_response
+NCSKGOOGL2USD-USDT,liq_1h,empty_response
+NCSKGPRO2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-09-03T13:00:00.000Z
+NCSKGPRO2USD-USDT,liq_15m,empty_response
+NCSKGPRO2USD-USDT,liq_1h,empty_response
+NCSKGRAL2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-10-15T07:00:00.000Z
+NCSKGRAL2USD-USDT,liq_15m,empty_response
+NCSKGRAL2USD-USDT,liq_1h,empty_response
+NCSKGS2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-15T15:00:00.000Z
+NCSKGS2USD-USDT,liq_15m,empty_response
+NCSKGS2USD-USDT,liq_1h,empty_response
+NCSKGTLB2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-24T14:00:00.000Z
+NCSKGTLB2USD-USDT,liq_15m,empty_response
+NCSKGTLB2USD-USDT,liq_1h,empty_response
+NCSKHANMI2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-14T07:00:00.000Z
+NCSKHANMI2USD-USDT,liq_15m,empty_response
+NCSKHANMI2USD-USDT,liq_1h,empty_response
+NCSKHD2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-03T10:00:00.000Z
+NCSKHD2USD-USDT,liq_15m,empty_response
+NCSKHD2USD-USDT,liq_1h,empty_response
+NCSKHIMS2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-03T10:00:00.000Z
+NCSKHIMS2USD-USDT,liq_15m,empty_response
+NCSKHIMS2USD-USDT,liq_1h,empty_response
+NCSKHOOD2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKHOOD2USD-USDT,liq_15m,empty_response
+NCSKHOOD2USD-USDT,liq_1h,empty_response
+NCSKHPE2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-03T10:00:00.000Z
+NCSKHPE2USD-USDT,liq_15m,empty_response
+NCSKHPE2USD-USDT,liq_1h,empty_response
+NCSKHUT2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-09-01T10:00:00.000Z
+NCSKHUT2USD-USDT,liq_15m,empty_response
+NCSKHUT2USD-USDT,liq_1h,empty_response
+NCSKHYUNDAI2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-03T10:00:00.000Z
+NCSKHYUNDAI2USD-USDT,liq_15m,empty_response
+NCSKHYUNDAI2USD-USDT,liq_1h,empty_response
+NCSKIBIT2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-16T14:00:00.000Z
+NCSKIBIT2USD-USDT,liq_15m,empty_response
+NCSKIBIT2USD-USDT,liq_1h,empty_response
+NCSKIBMR2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKIBMR2USD-USDT,liq_15m,empty_response
+NCSKIBMR2USD-USDT,liq_1h,empty_response
+NCSKIGV2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-17T14:00:00.000Z
+NCSKIGV2USD-USDT,liq_15m,empty_response
+NCSKIGV2USD-USDT,liq_1h,empty_response
+NCSKILMN2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-09-22T14:00:00.000Z
+NCSKILMN2USD-USDT,liq_15m,empty_response
+NCSKILMN2USD-USDT,liq_1h,empty_response
+NCSKINFQ2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKINFQ2USD-USDT,liq_15m,empty_response
+NCSKINFQ2USD-USDT,liq_1h,empty_response
+NCSKINTC2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKINTC2USD-USDT,liq_15m,empty_response
+NCSKINTC2USD-USDT,liq_1h,empty_response
+NCSKINTU2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-18T09:00:00.000Z
+NCSKINTU2USD-USDT,liq_15m,empty_response
+NCSKINTU2USD-USDT,liq_1h,empty_response
+NCSKINTW2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-10T10:00:00.000Z
+NCSKINTW2USD-USDT,liq_15m,empty_response
+NCSKINTW2USD-USDT,liq_1h,empty_response
+NCSKIONQ2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKIONQ2USD-USDT,liq_15m,empty_response
+NCSKIONQ2USD-USDT,liq_1h,empty_response
+NCSKIREN2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKIREN2USD-USDT,liq_15m,empty_response
+NCSKIREN2USD-USDT,liq_1h,empty_response
+NCSKISRG2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-24T08:00:00.000Z
+NCSKISRG2USD-USDT,liq_15m,empty_response
+NCSKISRG2USD-USDT,liq_1h,empty_response
+NCSKIWM2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-26T07:00:00.000Z
+NCSKIWM2USD-USDT,liq_15m,empty_response
+NCSKIWM2USD-USDT,liq_1h,empty_response
+NCSKJD2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-10T08:00:00.000Z
+NCSKJD2USD-USDT,liq_15m,empty_response
+NCSKJD2USD-USDT,liq_1h,empty_response
+NCSKJNJ2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-15T15:00:00.000Z
+NCSKJNJ2USD-USDT,liq_15m,empty_response
+NCSKJNJ2USD-USDT,liq_1h,empty_response
+NCSKJPL2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-10-28T11:00:00.000Z
+NCSKJPL2USD-USDT,liq_15m,empty_response
+NCSKJPL2USD-USDT,liq_1h,empty_response
+NCSKJPM2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKJPM2USD-USDT,liq_15m,empty_response
+NCSKJPM2USD-USDT,liq_1h,empty_response
+NCSKKIOXIA2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-03T10:00:00.000Z
+NCSKKIOXIA2USD-USDT,liq_15m,empty_response
+NCSKKIOXIA2USD-USDT,liq_1h,empty_response
+NCSKKLAC2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-03T07:00:00.000Z
+NCSKKLAC2USD-USDT,liq_15m,empty_response
+NCSKKLAC2USD-USDT,liq_1h,empty_response
+NCSKKODEX2002USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-14T07:00:00.000Z
+NCSKKODEX2002USD-USDT,liq_15m,empty_response
+NCSKKODEX2002USD-USDT,liq_1h,empty_response
+NCSKKORU2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-15T11:00:00.000Z
+NCSKKORU2USD-USDT,liq_15m,empty_response
+NCSKKORU2USD-USDT,liq_1h,empty_response
+NCSKKR2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-11-23T15:00:00.000Z
+NCSKKR2USD-USDT,liq_15m,empty_response
+NCSKKR2USD-USDT,liq_1h,empty_response
+NCSKKSTR2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-04T09:00:00.000Z
+NCSKKSTR2USD-USDT,liq_15m,empty_response
+NCSKKSTR2USD-USDT,liq_1h,empty_response
+NCSKKWEB2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-25T08:00:00.000Z
+NCSKKWEB2USD-USDT,liq_15m,empty_response
+NCSKKWEB2USD-USDT,liq_1h,empty_response
+NCSKLASERTEC2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-20T09:00:00.000Z
+NCSKLASERTEC2USD-USDT,liq_15m,empty_response
+NCSKLASERTEC2USD-USDT,liq_1h,empty_response
+NCSKLGELE2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-14T07:00:00.000Z
+NCSKLGELE2USD-USDT,liq_15m,empty_response
+NCSKLGELE2USD-USDT,liq_1h,empty_response
+NCSKLI2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-17T14:00:00.000Z
+NCSKLI2USD-USDT,liq_15m,empty_response
+NCSKLI2USD-USDT,liq_1h,empty_response
+NCSKLITE2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKLITE2USD-USDT,liq_15m,empty_response
+NCSKLITE2USD-USDT,liq_1h,empty_response
+NCSKLLY2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKLLY2USD-USDT,liq_15m,empty_response
+NCSKLLY2USD-USDT,liq_1h,empty_response
+NCSKLRCX2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKLRCX2USD-USDT,liq_15m,empty_response
+NCSKLRCX2USD-USDT,liq_1h,empty_response
+NCSKLULU2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-09-09T09:00:00.000Z
+NCSKLULU2USD-USDT,liq_15m,empty_response
+NCSKLULU2USD-USDT,liq_1h,empty_response
+NCSKLUNR2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-02T14:00:00.000Z
+NCSKLUNR2USD-USDT,liq_15m,empty_response
+NCSKLUNR2USD-USDT,liq_1h,empty_response
+NCSKLYTE2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-17T08:00:00.000Z
+NCSKLYTE2USD-USDT,liq_15m,empty_response
+NCSKLYTE2USD-USDT,liq_1h,empty_response
+NCSKMA2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-03T10:00:00.000Z
+NCSKMA2USD-USDT,liq_15m,empty_response
+NCSKMA2USD-USDT,liq_1h,empty_response
+NCSKMAGS2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-18T14:00:00.000Z
+NCSKMAGS2USD-USDT,liq_15m,empty_response
+NCSKMAGS2USD-USDT,liq_1h,empty_response
+NCSKMARA2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-16T14:00:00.000Z
+NCSKMARA2USD-USDT,liq_15m,empty_response
+NCSKMARA2USD-USDT,liq_1h,empty_response
+NCSKMDB2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-31T08:00:00.000Z
+NCSKMDB2USD-USDT,liq_15m,empty_response
+NCSKMDB2USD-USDT,liq_1h,empty_response
+NCSKMDT2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-10-14T07:00:00.000Z
+NCSKMDT2USD-USDT,liq_15m,empty_response
+NCSKMDT2USD-USDT,liq_1h,empty_response
+NCSKMELI2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-17T14:00:00.000Z
+NCSKMELI2USD-USDT,liq_15m,empty_response
+NCSKMELI2USD-USDT,liq_1h,empty_response
+NCSKMETA2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKMETA2USD-USDT,liq_15m,empty_response
+NCSKMETA2USD-USDT,liq_1h,empty_response
+NCSKMNST2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-20T09:00:00.000Z
+NCSKMNST2USD-USDT,liq_15m,empty_response
+NCSKMNST2USD-USDT,liq_1h,empty_response
+NCSKMO2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-24T08:00:00.000Z
+NCSKMO2USD-USDT,liq_15m,empty_response
+NCSKMO2USD-USDT,liq_1h,empty_response
+NCSKMP2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKMP2USD-USDT,liq_15m,empty_response
+NCSKMP2USD-USDT,liq_1h,empty_response
+NCSKMPWR2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-09-14T14:00:00.000Z
+NCSKMPWR2USD-USDT,liq_15m,empty_response
+NCSKMPWR2USD-USDT,liq_1h,empty_response
+NCSKMRK2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-03T14:00:00.000Z
+NCSKMRK2USD-USDT,liq_15m,empty_response
+NCSKMRK2USD-USDT,liq_1h,empty_response
+NCSKMRNA2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-21T14:00:00.000Z
+NCSKMRNA2USD-USDT,liq_15m,empty_response
+NCSKMRNA2USD-USDT,liq_1h,empty_response
+NCSKMRVL2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKMRVL2USD-USDT,liq_15m,empty_response
+NCSKMRVL2USD-USDT,liq_1h,empty_response
+NCSKMSFT2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKMSFT2USD-USDT,liq_15m,empty_response
+NCSKMSFT2USD-USDT,liq_1h,empty_response
+NCSKMSFU2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-28T09:00:00.000Z
+NCSKMSFU2USD-USDT,liq_15m,empty_response
+NCSKMSFU2USD-USDT,liq_1h,empty_response
+NCSKMSTR2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKMSTR2USD-USDT,liq_15m,empty_response
+NCSKMSTR2USD-USDT,liq_1h,empty_response
+NCSKMSTU2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-09-07T09:00:00.000Z
+NCSKMSTU2USD-USDT,liq_15m,empty_response
+NCSKMSTU2USD-USDT,liq_1h,empty_response
+NCSKMU2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKMU2USD-USDT,liq_15m,empty_response
+NCSKMU2USD-USDT,liq_1h,empty_response
+NCSKMURATA2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-11-04T07:00:00.000Z
+NCSKMURATA2USD-USDT,liq_15m,empty_response
+NCSKMURATA2USD-USDT,liq_1h,empty_response
+NCSKMUU2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-15T11:00:00.000Z
+NCSKMUU2USD-USDT,liq_15m,empty_response
+NCSKMUU2USD-USDT,liq_1h,empty_response
+NCSKMVLL2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-03T07:00:00.000Z
+NCSKMVLL2USD-USDT,liq_15m,empty_response
+NCSKMVLL2USD-USDT,liq_1h,empty_response
+NCSKMXL2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-10-23T07:00:00.000Z
+NCSKMXL2USD-USDT,liq_15m,empty_response
+NCSKMXL2USD-USDT,liq_1h,empty_response
+NCSKNAVER2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-14T07:00:00.000Z
+NCSKNAVER2USD-USDT,liq_15m,empty_response
+NCSKNAVER2USD-USDT,liq_1h,empty_response
+NCSKNBIS2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKNBIS2USD-USDT,liq_15m,empty_response
+NCSKNBIS2USD-USDT,liq_1h,empty_response
+NCSKNCLD2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-18T08:00:00.000Z
+NCSKNCLD2USD-USDT,liq_15m,empty_response
+NCSKNCLD2USD-USDT,liq_1h,empty_response
+NCSKNET2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-12T07:00:00.000Z
+NCSKNET2USD-USDT,liq_15m,empty_response
+NCSKNET2USD-USDT,liq_1h,empty_response
+NCSKNETFLIX2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKNETFLIX2USD-USDT,liq_15m,empty_response
+NCSKNETFLIX2USD-USDT,liq_1h,empty_response
+NCSKNIO2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-17T08:00:00.000Z
+NCSKNIO2USD-USDT,liq_15m,empty_response
+NCSKNIO2USD-USDT,liq_1h,empty_response
+NCSKNOK2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKNOK2USD-USDT,liq_15m,empty_response
+NCSKNOK2USD-USDT,liq_1h,empty_response
+NCSKNOW2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-03T10:00:00.000Z
+NCSKNOW2USD-USDT,liq_15m,empty_response
+NCSKNOW2USD-USDT,liq_1h,empty_response
+NCSKNU2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-24T14:00:00.000Z
+NCSKNU2USD-USDT,liq_15m,empty_response
+NCSKNU2USD-USDT,liq_1h,empty_response
+NCSKNVD2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-17T08:00:00.000Z
+NCSKNVD2USD-USDT,liq_15m,empty_response
+NCSKNVD2USD-USDT,liq_1h,empty_response
+NCSKNVDA2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKNVDA2USD-USDT,liq_15m,empty_response
+NCSKNVDA2USD-USDT,liq_1h,empty_response
+NCSKNVDL2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-20T11:00:00.000Z
+NCSKNVDL2USD-USDT,liq_15m,empty_response
+NCSKNVDL2USD-USDT,liq_1h,empty_response
+NCSKNVO2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-03T10:00:00.000Z
+NCSKNVO2USD-USDT,liq_15m,empty_response
+NCSKNVO2USD-USDT,liq_1h,empty_response
+NCSKNXPI2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-09-14T14:00:00.000Z
+NCSKNXPI2USD-USDT,liq_15m,empty_response
+NCSKNXPI2USD-USDT,liq_1h,empty_response
+NCSKOKLO2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-23T10:00:00.000Z
+NCSKOKLO2USD-USDT,liq_15m,empty_response
+NCSKOKLO2USD-USDT,liq_1h,empty_response
+NCSKOKTA2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-30T09:00:00.000Z
+NCSKOKTA2USD-USDT,liq_15m,empty_response
+NCSKOKTA2USD-USDT,liq_1h,empty_response
+NCSKON2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-09T09:00:00.000Z
+NCSKON2USD-USDT,liq_15m,empty_response
+NCSKON2USD-USDT,liq_1h,empty_response
+NCSKONDS2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-03T07:00:00.000Z
+NCSKONDS2USD-USDT,liq_15m,empty_response
+NCSKONDS2USD-USDT,liq_1h,empty_response
+NCSKOPENAI2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKOPENAI2USD-USDT,liq_15m,empty_response
+NCSKOPENAI2USD-USDT,liq_1h,empty_response
+NCSKORCL2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKORCL2USD-USDT,liq_15m,empty_response
+NCSKORCL2USD-USDT,liq_1h,empty_response
+NCSKOSCR2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-13T09:00:00.000Z
+NCSKOSCR2USD-USDT,liq_15m,empty_response
+NCSKOSCR2USD-USDT,liq_1h,empty_response
+NCSKOURA2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-09-23T09:00:00.000Z
+NCSKOURA2USD-USDT,liq_15m,empty_response
+NCSKOURA2USD-USDT,liq_1h,empty_response
+NCSKOUST2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKOUST2USD-USDT,liq_15m,empty_response
+NCSKOUST2USD-USDT,liq_1h,empty_response
+NCSKOXY2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T13:00:00.000Z
+NCSKOXY2USD-USDT,liq_15m,empty_response
+NCSKOXY2USD-USDT,liq_1h,empty_response
+NCSKPANW2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKPANW2USD-USDT,liq_15m,empty_response
+NCSKPANW2USD-USDT,liq_1h,empty_response
+NCSKPATH2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-16T14:00:00.000Z
+NCSKPATH2USD-USDT,liq_15m,empty_response
+NCSKPATH2USD-USDT,liq_1h,empty_response
+NCSKPAYP2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-03T10:00:00.000Z
+NCSKPAYP2USD-USDT,liq_15m,empty_response
+NCSKPAYP2USD-USDT,liq_1h,empty_response
+NCSKPBR2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-13T14:00:00.000Z
+NCSKPBR2USD-USDT,liq_15m,empty_response
+NCSKPBR2USD-USDT,liq_1h,empty_response
+NCSKPDD2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-10T08:00:00.000Z
+NCSKPDD2USD-USDT,liq_15m,empty_response
+NCSKPDD2USD-USDT,liq_1h,empty_response
+NCSKPENG2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-21T08:00:00.000Z
+NCSKPENG2USD-USDT,liq_15m,empty_response
+NCSKPENG2USD-USDT,liq_1h,empty_response
+NCSKPEP2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-24T08:00:00.000Z
+NCSKPEP2USD-USDT,liq_15m,empty_response
+NCSKPEP2USD-USDT,liq_1h,empty_response
+NCSKPFE2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-23T14:00:00.000Z
+NCSKPFE2USD-USDT,liq_15m,empty_response
+NCSKPFE2USD-USDT,liq_1h,empty_response
+NCSKPG2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-03T14:00:00.000Z
+NCSKPG2USD-USDT,liq_15m,empty_response
+NCSKPG2USD-USDT,liq_1h,empty_response
+NCSKPLTR2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKPLTR2USD-USDT,liq_15m,empty_response
+NCSKPLTR2USD-USDT,liq_1h,empty_response
+NCSKPOET2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-14T07:00:00.000Z
+NCSKPOET2USD-USDT,liq_15m,empty_response
+NCSKPOET2USD-USDT,liq_1h,empty_response
+NCSKPOLYMARKET2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-09-22T08:00:00.000Z
+NCSKPOLYMARKET2USD-USDT,liq_15m,empty_response
+NCSKPOLYMARKET2USD-USDT,liq_1h,empty_response
+NCSKPURR2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-17T14:00:00.000Z
+NCSKPURR2USD-USDT,liq_15m,empty_response
+NCSKPURR2USD-USDT,liq_1h,empty_response
+NCSKPYPL2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-29T07:00:00.000Z
+NCSKPYPL2USD-USDT,liq_15m,empty_response
+NCSKPYPL2USD-USDT,liq_1h,empty_response
+NCSKQCOM2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKQCOM2USD-USDT,liq_15m,empty_response
+NCSKQCOM2USD-USDT,liq_1h,empty_response
+NCSKQNT2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKQNT2USD-USDT,liq_15m,empty_response
+NCSKQNT2USD-USDT,liq_1h,empty_response
+NCSKQQQ2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKQQQ2USD-USDT,liq_15m,empty_response
+NCSKQQQ2USD-USDT,liq_1h,empty_response
+NCSKRAM12USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-15T10:00:00.000Z
+NCSKRAM12USD-USDT,liq_15m,empty_response
+NCSKRAM12USD-USDT,liq_1h,empty_response
+NCSKRDDT2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKRDDT2USD-USDT,liq_15m,empty_response
+NCSKRDDT2USD-USDT,liq_1h,empty_response
+NCSKRDW2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKRDW2USD-USDT,liq_15m,empty_response
+NCSKRDW2USD-USDT,liq_1h,empty_response
+NCSKREGN2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-25T08:00:00.000Z
+NCSKREGN2USD-USDT,liq_15m,empty_response
+NCSKREGN2USD-USDT,liq_1h,empty_response
+NCSKRIOT2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-12T09:00:00.000Z
+NCSKRIOT2USD-USDT,liq_15m,empty_response
+NCSKRIOT2USD-USDT,liq_1h,empty_response
+NCSKRIVN2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-18T09:00:00.000Z
+NCSKRIVN2USD-USDT,liq_15m,empty_response
+NCSKRIVN2USD-USDT,liq_1h,empty_response
+NCSKRKLB2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKRKLB2USD-USDT,liq_15m,empty_response
+NCSKRKLB2USD-USDT,liq_1h,empty_response
+NCSKROK2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-09-09T09:00:00.000Z
+NCSKROK2USD-USDT,liq_15m,empty_response
+NCSKROK2USD-USDT,liq_1h,empty_response
+NCSKRUM2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-09-15T14:00:00.000Z
+NCSKRUM2USD-USDT,liq_15m,empty_response
+NCSKRUM2USD-USDT,liq_1h,empty_response
+NCSKSAMSUNG2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKSAMSUNG2USD-USDT,liq_15m,empty_response
+NCSKSAMSUNG2USD-USDT,liq_1h,empty_response
+NCSKSAMSUNGEM2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-14T07:00:00.000Z
+NCSKSAMSUNGEM2USD-USDT,liq_15m,empty_response
+NCSKSAMSUNGEM2USD-USDT,liq_1h,empty_response
+NCSKSDGR2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-10-12T07:00:00.000Z
+NCSKSDGR2USD-USDT,liq_15m,empty_response
+NCSKSDGR2USD-USDT,liq_1h,empty_response
+NCSKSECZ2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-14T14:00:00.000Z
+NCSKSECZ2USD-USDT,liq_15m,empty_response
+NCSKSECZ2USD-USDT,liq_1h,empty_response
+NCSKSHAZ2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-21T08:00:00.000Z
+NCSKSHAZ2USD-USDT,liq_15m,empty_response
+NCSKSHAZ2USD-USDT,liq_1h,empty_response
+NCSKSHLD2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-09-08T10:00:00.000Z
+NCSKSHLD2USD-USDT,liq_15m,empty_response
+NCSKSHLD2USD-USDT,liq_1h,empty_response
+NCSKSHOP2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-04T09:00:00.000Z
+NCSKSHOP2USD-USDT,liq_15m,empty_response
+NCSKSHOP2USD-USDT,liq_1h,empty_response
+NCSKSIMO2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-13T09:00:00.000Z
+NCSKSIMO2USD-USDT,liq_15m,empty_response
+NCSKSIMO2USD-USDT,liq_1h,empty_response
+NCSKSKDD2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-03T10:00:00.000Z
+NCSKSKDD2USD-USDT,liq_15m,empty_response
+NCSKSKDD2USD-USDT,liq_1h,empty_response
+NCSKSKHYNIX2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKSKHYNIX2USD-USDT,liq_15m,empty_response
+NCSKSKHYNIX2USD-USDT,liq_1h,empty_response
+NCSKSKUU2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-21T14:00:00.000Z
+NCSKSKUU2USD-USDT,liq_15m,empty_response
+NCSKSKUU2USD-USDT,liq_1h,empty_response
+NCSKSMCI2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKSMCI2USD-USDT,liq_15m,empty_response
+NCSKSMCI2USD-USDT,liq_1h,empty_response
+NCSKSMH2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-08T09:00:00.000Z
+NCSKSMH2USD-USDT,liq_15m,empty_response
+NCSKSMH2USD-USDT,liq_1h,empty_response
+NCSKSMR2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-15T13:00:00.000Z
+NCSKSMR2USD-USDT,liq_15m,empty_response
+NCSKSMR2USD-USDT,liq_1h,empty_response
+NCSKSMTC2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-10-20T14:00:00.000Z
+NCSKSMTC2USD-USDT,liq_15m,empty_response
+NCSKSMTC2USD-USDT,liq_1h,empty_response
+NCSKSNDK2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKSNDK2USD-USDT,liq_15m,empty_response
+NCSKSNDK2USD-USDT,liq_1h,empty_response
+NCSKSNDQ2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-10T14:00:00.000Z
+NCSKSNDQ2USD-USDT,liq_15m,empty_response
+NCSKSNDQ2USD-USDT,liq_1h,empty_response
+NCSKSNOW2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-10T09:00:00.000Z
+NCSKSNOW2USD-USDT,liq_15m,empty_response
+NCSKSNOW2USD-USDT,liq_1h,empty_response
+NCSKSNPS2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-25T08:00:00.000Z
+NCSKSNPS2USD-USDT,liq_15m,empty_response
+NCSKSNPS2USD-USDT,liq_1h,empty_response
+NCSKSNXX2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-10T10:00:00.000Z
+NCSKSNXX2USD-USDT,liq_15m,empty_response
+NCSKSNXX2USD-USDT,liq_1h,empty_response
+NCSKSOFI2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-16T14:00:00.000Z
+NCSKSOFI2USD-USDT,liq_15m,empty_response
+NCSKSOFI2USD-USDT,liq_1h,empty_response
+NCSKSOFTBANK2JPY-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-09-09T09:00:00.000Z
+NCSKSOFTBANK2JPY-USDT,liq_15m,empty_response
+NCSKSOFTBANK2JPY-USDT,liq_1h,empty_response
+NCSKSONY2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-30T09:00:00.000Z
+NCSKSONY2USD-USDT,liq_15m,empty_response
+NCSKSONY2USD-USDT,liq_1h,empty_response
+NCSKSOXL2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKSOXL2USD-USDT,liq_15m,empty_response
+NCSKSOXL2USD-USDT,liq_1h,empty_response
+NCSKSOXS12USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-16T08:00:00.000Z
+NCSKSOXS12USD-USDT,liq_15m,empty_response
+NCSKSOXS12USD-USDT,liq_1h,empty_response
+NCSKSOXX2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-08T09:00:00.000Z
+NCSKSOXX2USD-USDT,liq_15m,empty_response
+NCSKSOXX2USD-USDT,liq_1h,empty_response
+NCSKSPCH2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-14T14:00:00.000Z
+NCSKSPCH2USD-USDT,liq_15m,empty_response
+NCSKSPCH2USD-USDT,liq_1h,empty_response
+NCSKSPCX2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKSPCX2USD-USDT,liq_15m,empty_response
+NCSKSPCX2USD-USDT,liq_1h,empty_response
+NCSKSPOT2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-24T08:00:00.000Z
+NCSKSPOT2USD-USDT,liq_15m,empty_response
+NCSKSPOT2USD-USDT,liq_1h,empty_response
+NCSKSPXL2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-18T14:00:00.000Z
+NCSKSPXL2USD-USDT,liq_15m,empty_response
+NCSKSPXL2USD-USDT,liq_1h,empty_response
+NCSKSPY2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKSPY2USD-USDT,liq_15m,empty_response
+NCSKSPY2USD-USDT,liq_1h,empty_response
+NCSKSQQQ2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-15T13:00:00.000Z
+NCSKSQQQ2USD-USDT,liq_15m,empty_response
+NCSKSQQQ2USD-USDT,liq_1h,empty_response
+NCSKSSPC2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-05T09:00:00.000Z
+NCSKSSPC2USD-USDT,liq_15m,empty_response
+NCSKSSPC2USD-USDT,liq_1h,empty_response
+NCSKSTM2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-09-14T14:00:00.000Z
+NCSKSTM2USD-USDT,liq_15m,empty_response
+NCSKSTM2USD-USDT,liq_1h,empty_response
+NCSKSTRC2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-30T09:00:00.000Z
+NCSKSTRC2USD-USDT,liq_15m,empty_response
+NCSKSTRC2USD-USDT,liq_1h,empty_response
+NCSKSTX2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKSTX2USD-USDT,liq_15m,empty_response
+NCSKSTX2USD-USDT,liq_1h,empty_response
+NCSKTBTUSDT-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-27T13:00:00.000Z
+NCSKTBTUSDT-USDT,liq_15m,empty_response
+NCSKTBTUSDT-USDT,liq_1h,empty_response
+NCSKTEAM2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-07T14:00:00.000Z
+NCSKTEAM2USD-USDT,liq_15m,empty_response
+NCSKTEAM2USD-USDT,liq_1h,empty_response
+NCSKTEM2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-23T10:00:00.000Z
+NCSKTEM2USD-USDT,liq_15m,empty_response
+NCSKTEM2USD-USDT,liq_1h,empty_response
+NCSKTER2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-03T10:00:00.000Z
+NCSKTER2USD-USDT,liq_15m,empty_response
+NCSKTER2USD-USDT,liq_1h,empty_response
+NCSKTGT2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-10-26T07:00:00.000Z
+NCSKTGT2USD-USDT,liq_15m,empty_response
+NCSKTGT2USD-USDT,liq_1h,empty_response
+NCSKTJX2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-11-23T15:00:00.000Z
+NCSKTJX2USD-USDT,liq_15m,empty_response
+NCSKTJX2USD-USDT,liq_1h,empty_response
+NCSKTLT2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-25T13:00:00.000Z
+NCSKTLT2USD-USDT,liq_15m,empty_response
+NCSKTLT2USD-USDT,liq_1h,empty_response
+NCSKTMFUSDT-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-27T13:00:00.000Z
+NCSKTMFUSDT-USDT,liq_15m,empty_response
+NCSKTMFUSDT-USDT,liq_1h,empty_response
+NCSKTMO2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-09-15T14:00:00.000Z
+NCSKTMO2USD-USDT,liq_15m,empty_response
+NCSKTMO2USD-USDT,liq_1h,empty_response
+NCSKTQQQ2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-15T13:00:00.000Z
+NCSKTQQQ2USD-USDT,liq_15m,empty_response
+NCSKTQQQ2USD-USDT,liq_1h,empty_response
+NCSKTSEM2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-30T09:00:00.000Z
+NCSKTSEM2USD-USDT,liq_15m,empty_response
+NCSKTSEM2USD-USDT,liq_1h,empty_response
+NCSKTSLA2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKTSLA2USD-USDT,liq_15m,empty_response
+NCSKTSLA2USD-USDT,liq_1h,empty_response
+NCSKTSLL2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-20T11:00:00.000Z
+NCSKTSLL2USD-USDT,liq_15m,empty_response
+NCSKTSLL2USD-USDT,liq_1h,empty_response
+NCSKTSMU2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKTSMU2USD-USDT,liq_15m,empty_response
+NCSKTSMU2USD-USDT,liq_1h,empty_response
+NCSKTTMI2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-09-08T14:00:00.000Z
+NCSKTTMI2USD-USDT,liq_15m,empty_response
+NCSKTTMI2USD-USDT,liq_1h,empty_response
+NCSKTTWO2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-03T10:00:00.000Z
+NCSKTTWO2USD-USDT,liq_15m,empty_response
+NCSKTTWO2USD-USDT,liq_1h,empty_response
+NCSKTWLO2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-03T10:00:00.000Z
+NCSKTWLO2USD-USDT,liq_15m,empty_response
+NCSKTWLO2USD-USDT,liq_1h,empty_response
+NCSKTWST2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-20T13:00:00.000Z
+NCSKTWST2USD-USDT,liq_15m,empty_response
+NCSKTWST2USD-USDT,liq_1h,empty_response
+NCSKTXN2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKTXN2USD-USDT,liq_15m,empty_response
+NCSKTXN2USD-USDT,liq_1h,empty_response
+NCSKTZA2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-16T09:00:00.000Z
+NCSKTZA2USD-USDT,liq_15m,empty_response
+NCSKTZA2USD-USDT,liq_1h,empty_response
+NCSKUBER2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-02T14:00:00.000Z
+NCSKUBER2USD-USDT,liq_15m,empty_response
+NCSKUBER2USD-USDT,liq_1h,empty_response
+NCSKUMC2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-14T14:00:00.000Z
+NCSKUMC2USD-USDT,liq_15m,empty_response
+NCSKUMC2USD-USDT,liq_1h,empty_response
+NCSKUNH2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-13T09:00:00.000Z
+NCSKUNH2USD-USDT,liq_15m,empty_response
+NCSKUNH2USD-USDT,liq_1h,empty_response
+NCSKURNM2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-27T08:00:00.000Z
+NCSKURNM2USD-USDT,liq_15m,empty_response
+NCSKURNM2USD-USDT,liq_1h,empty_response
+NCSKUSAR2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKUSAR2USD-USDT,liq_15m,empty_response
+NCSKUSAR2USD-USDT,liq_1h,empty_response
+NCSKUSDE2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-10-07T02:00:00.000Z
+NCSKUSDE2USD-USDT,liq_15m,empty_response
+NCSKUSDE2USD-USDT,liq_1h,empty_response
+NCSKUSO2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-13T14:00:00.000Z
+NCSKUSO2USD-USDT,liq_15m,empty_response
+NCSKUSO2USD-USDT,liq_1h,empty_response
+NCSKUVXY2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-03T10:00:00.000Z
+NCSKUVXY2USD-USDT,liq_15m,empty_response
+NCSKUVXY2USD-USDT,liq_1h,empty_response
+NCSKV2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-09T09:00:00.000Z
+NCSKV2USD-USDT,liq_15m,empty_response
+NCSKV2USD-USDT,liq_1h,empty_response
+NCSKVICR2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-10-08T14:00:00.000Z
+NCSKVICR2USD-USDT,liq_15m,empty_response
+NCSKVICR2USD-USDT,liq_1h,empty_response
+NCSKVIST2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-10-14T07:00:00.000Z
+NCSKVIST2USD-USDT,liq_15m,empty_response
+NCSKVIST2USD-USDT,liq_1h,empty_response
+NCSKVKTX2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-10-07T02:00:00.000Z
+NCSKVKTX2USD-USDT,liq_15m,empty_response
+NCSKVKTX2USD-USDT,liq_1h,empty_response
+NCSKVRT2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-10T09:00:00.000Z
+NCSKVRT2USD-USDT,liq_15m,empty_response
+NCSKVRT2USD-USDT,liq_1h,empty_response
+NCSKVRTX2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-25T08:00:00.000Z
+NCSKVRTX2USD-USDT,liq_15m,empty_response
+NCSKVRTX2USD-USDT,liq_1h,empty_response
+NCSKVST2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-21T09:00:00.000Z
+NCSKVST2USD-USDT,liq_15m,empty_response
+NCSKVST2USD-USDT,liq_1h,empty_response
+NCSKWDC2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T07:00:00.000Z
+NCSKWDC2USD-USDT,liq_15m,empty_response
+NCSKWDC2USD-USDT,liq_1h,empty_response
+NCSKWMT2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-26T07:00:00.000Z
+NCSKWMT2USD-USDT,liq_15m,empty_response
+NCSKWMT2USD-USDT,liq_1h,empty_response
+NCSKXBI2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-10T10:00:00.000Z
+NCSKXBI2USD-USDT,liq_15m,empty_response
+NCSKXBI2USD-USDT,liq_1h,empty_response
+NCSKXLE2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T13:00:00.000Z
+NCSKXLE2USD-USDT,liq_15m,empty_response
+NCSKXLE2USD-USDT,liq_1h,empty_response
+NCSKXLF2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-23T14:00:00.000Z
+NCSKXLF2USD-USDT,liq_15m,empty_response
+NCSKXLF2USD-USDT,liq_1h,empty_response
+NCSKXLI2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-04T14:00:00.000Z
+NCSKXLI2USD-USDT,liq_15m,empty_response
+NCSKXLI2USD-USDT,liq_1h,empty_response
+NCSKXLK2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-25T13:00:00.000Z
+NCSKXLK2USD-USDT,liq_15m,empty_response
+NCSKXLK2USD-USDT,liq_1h,empty_response
+NCSKXLP2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-14T14:00:00.000Z
+NCSKXLP2USD-USDT,liq_15m,empty_response
+NCSKXLP2USD-USDT,liq_1h,empty_response
+NCSKXLU2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-29T14:00:00.000Z
+NCSKXLU2USD-USDT,liq_15m,empty_response
+NCSKXLU2USD-USDT,liq_1h,empty_response
+NCSKXLV2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-25T08:00:00.000Z
+NCSKXLV2USD-USDT,liq_15m,empty_response
+NCSKXLV2USD-USDT,liq_1h,empty_response
+NCSKXOM2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-12T13:00:00.000Z
+NCSKXOM2USD-USDT,liq_15m,empty_response
+NCSKXOM2USD-USDT,liq_1h,empty_response
+NCSKXP2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-10-09T09:00:00.000Z
+NCSKXP2USD-USDT,liq_15m,empty_response
+NCSKXP2USD-USDT,liq_1h,empty_response
+NCSKYINN2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-12-04T08:00:00.000Z
+NCSKYINN2USD-USDT,liq_15m,empty_response
+NCSKYINN2USD-USDT,liq_1h,empty_response
+NCSKYPF2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-14T14:00:00.000Z
+NCSKYPF2USD-USDT,liq_15m,empty_response
+NCSKYPF2USD-USDT,liq_1h,empty_response
+NCSKZCSH2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-10-12T09:00:00.000Z
+NCSKZCSH2USD-USDT,liq_15m,empty_response
+NCSKZCSH2USD-USDT,liq_1h,empty_response
+NCSKZM2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-04T09:00:00.000Z
+NCSKZM2USD-USDT,liq_15m,empty_response
+NCSKZM2USD-USDT,liq_1h,empty_response
+NCSKZS2USD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-14T14:00:00.000Z
+NCSKZS2USD-USDT,liq_15m,empty_response
+NCSKZS2USD-USDT,liq_1h,empty_response
+NEAR-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+NEAR-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+NEIROCTO-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+NEIROCTO-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+NEO-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+NEO-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T12:00:00.000Z
+NES-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-24T12:00:00.000Z
+NES-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+NIGHT-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+NIGHT-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+NIL-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+NIL-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+NIUBI-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-11-09T12:00:00.000Z
+NIUBI-USDT,liq_15m,empty_response
+NIUBI-USDT,liq_1h,empty_response
+NIULAI-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-15T16:00:00.000Z
+NIULAI-USDT,liq_15m,empty_response
+NIULAI-USDT,liq_1h,empty_response
+NMR-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+NMR-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+NOMINA-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+NOMINA-USDT,liq_15m,empty_response
+NOMINA-USDT,liq_1h,empty_response
+NOT-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+NOT-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+NULLMASK-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-09-28T04:00:00.000Z
+NULLMASK-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-10-02T22:00:00.000Z
+NXPC-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+NXPC-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+O-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-17T14:00:00.000Z
+O-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+OFC-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-04-09T10:00:00.000Z
+OFC-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+OG-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+OG-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+OGN-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+OGN-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+OKB-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+OKB-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+ON-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+ON-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+ONDO-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+ONDO-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+ONE-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+ONE-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+ONG-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+ONG-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+ONT-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+ONT-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+OP-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+OP-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+OPENEDEN-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+OPENEDEN-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+OPENLEDGER-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+OPENLEDGER-USDT,liq_15m,empty_response
+OPENLEDGER-USDT,liq_1h,empty_response
+OPG-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-04-21T11:00:00.000Z
+OPG-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+OPN-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-02-11T10:00:00.000Z
+OPN-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+ORCA-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+ORCA-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+ORDER-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+ORDER-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+ORDI-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+ORDI-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+PARTI-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+PARTI-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+PAXG-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+PAXG-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+PEARL-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-10-09T12:00:00.000Z
+PEARL-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-10-08T12:00:00.000Z
+PENDLE-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+PENDLE-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+PENGU-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+PENGU-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+PEOPLE-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+PEOPLE-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+PHA-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+PHA-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+PHAROS-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-04-28T14:00:00.000Z
+PHAROS-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+PI-USDT,funding_1h,empty_response
+PI-USDT,liq_15m,empty_response
+PI-USDT,liq_1h,empty_response
+PIEVERSE-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+PIEVERSE-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+PIPPIN-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+PIPPIN-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+PIXEL-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+PIXEL-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+PLAYSOUT-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+PLAYSOUT-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+PLUME-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+PLUME-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+PNUT-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+PNUT-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+POL-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+POL-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+POLYX-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+POLYX-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+PONS-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-07-15T09:00:00.000Z
+PONS-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+POPCAT-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+POPCAT-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+PORTAL-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+PORTAL-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+POWER-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+POWER-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+POWR-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+POWR-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+PREDICT-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-10-21T12:00:00.000Z
+PREDICT-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+PRIORS-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-10-29T05:00:00.000Z
+PRIORS-USDT,liq_15m,empty_response
+PRIORS-USDT,liq_1h,empty_response
+PRL-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-03-25T10:00:00.000Z
+PRL-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+PROM-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+PROM-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+PROVE-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+PROVE-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+PUMP-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+PUMP-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+PUNDIX-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+PUNDIX-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+PYTH-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+PYTH-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+Q-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+Q-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+QNT-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+QNT-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+QTUM-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+QTUM-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+RARE-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+RARE-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+RATS-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+RATS-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+RAVE-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+RAVE-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+RAY-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+RAY-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+RE-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-06-17T10:00:00.000Z
+RE-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+RECALL-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+RECALL-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+REDSTONE-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+REDSTONE-USDT,liq_15m,empty_response
+REDSTONE-USDT,liq_1h,empty_response
+RENDER-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+RENDER-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+RESOLV-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+RESOLV-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+REZ-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+REZ-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+RIF-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+RIF-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+RIVER-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+RIVER-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+RLC-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+RLC-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+RLS-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+RLS-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+ROBO-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-02-25T10:00:00.000Z
+ROBO-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+RON-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+RON-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+ROSE-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+ROSE-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+RPL-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+RPL-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+RSR-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+RSR-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+RUNE-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+RUNE-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+RVN-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+RVN-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+S-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+S-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SAFE-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SAFE-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SAGA-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SAGA-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SAHARA-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SAHARA-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SAND-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SAND-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SANTOS-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SANTOS-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SAPIEN-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SAPIEN-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SEI-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SEI-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SENT-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SENT-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SFP-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SFP-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SHELL-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SHELL-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SIGN-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SIGN-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SIREN-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SIREN-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SKL-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SKL-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SKR-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-01-20T11:00:00.000Z
+SKR-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SKY-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SKY-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SKYAI-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SKYAI-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SLP-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SLP-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SLX-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-05-25T13:00:00.000Z
+SLX-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SNX-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SNX-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SOL-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SOL-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SOLV-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SOLV-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SOMI-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SOMI-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SOON-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SOON-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SOPH-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SOPH-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SPACECOIN-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-01-23T10:00:00.000Z
+SPACECOIN-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SPK-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SPK-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SPORTFUN-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-01-15T14:00:00.000Z
+SPORTFUN-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SPX-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SPX-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SQD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SQD-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SSV-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SSV-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+STABLE-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+STABLE-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+STAR-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-05-14T05:00:00.000Z
+STAR-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+STBL-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+STBL-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+STEEM-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+STEEM-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+STO-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+STO-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+STONK-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-08-06T05:00:00.000Z
+STONK-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+STRK-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+STRK-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+STX-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+STX-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SUI-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SUI-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SUN-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SUN-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SUPER-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SUPER-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SUSHI-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SUSHI-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SWARMS-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SWARMS-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SXT-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SXT-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SYN-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SYN-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SYRUP-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+SYRUP-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+TA-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+TA-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+TAC-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+TAC-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+TAG-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+TAG-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+TAIKO-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+TAIKO-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+TAKE-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+TAKE-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+TAO-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+TAO-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+THE-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+THE-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+THETA-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+THETA-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+TIA-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+TIA-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+TLM-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+TLM-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+TNSR-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+TNSR-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+TOSHI-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+TOSHI-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+TOWNS-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+TOWNS-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+TRADOOR-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+TRADOOR-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+TRB-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+TRB-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+TREE-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+TREE-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+TRIA-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-02-03T08:00:00.000Z
+TRIA-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+TRUMPSOL-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+TRUMPSOL-USDT,liq_15m,empty_response
+TRUMPSOL-USDT,liq_1h,empty_response
+TRUST-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+TRUST-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+TRUTH-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+TRUTH-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+TRX-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+TRX-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+TST-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+TST-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+TURBO-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+TURBO-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+TURTLE-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+TURTLE-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+TUT-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+TUT-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+TWT-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+TWT-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+UAI-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+UAI-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+UB-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+UB-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+UMA-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+UMA-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+UNI-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+UNI-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+US-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+US-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+USELESS-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+USELESS-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+USUAL-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+USUAL-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+VANA-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+VANA-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+VELVET-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+VELVET-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+VET-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+VET-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+VIRTUAL-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+VIRTUAL-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+VRAX-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-10-15T04:00:00.000Z
+VRAX-USDT,liq_15m,empty_response
+VRAX-USDT,liq_1h,empty_response
+VTHO-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+VTHO-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+VVV-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+VVV-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+W-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+W-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+WAL-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+WAL-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+WAVES-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+WAVES-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+WAXP-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+WAXP-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+WCT-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+WCT-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+WET-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+WET-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+WIF-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+WIF-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+WLD-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+WLD-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+WLFI-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+WLFI-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+WOO-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+WOO-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+WOTAMALAILE-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-01-09T02:00:00.000Z
+WOTAMALAILE-USDT,liq_15m,empty_response
+WOTAMALAILE-USDT,liq_1h,empty_response
+XAI-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+XAI-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+XAN-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+XAN-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+XAUT-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+XAUT-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+XCN-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+XCN-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+XDP-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-09-28T13:00:00.000Z
+XDP-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+XLM-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+XLM-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+XMR-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+XMR-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+XNY-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+XNY-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+XPIN-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+XPIN-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+XPL-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+XPL-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+XRP-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+XRP-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+XTZ-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+XTZ-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+XVG-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+XVG-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+YB-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+YB-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+YFI-USDT,funding_1h,"funding_1h:YFI-USDT API code 400; Invalid time range: the earliest allowed start_time is 1765803600000, and end_time must be greater than start_time."
+YFI-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+YFI-USDT,funding_1h,partial_history; rows=8636
+YFI-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T13:00:00.000Z
+YGG-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T14:00:00.000Z
+YGG-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T14:00:00.000Z
+ZAMA-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-01-09T09:00:00.000Z
+ZAMA-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T14:00:00.000Z
+ZBT-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T14:00:00.000Z
+ZBT-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T14:00:00.000Z
+ZEC-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T14:00:00.000Z
+ZEC-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T14:00:00.000Z
+ZEN-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T14:00:00.000Z
+ZEN-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T14:00:00.000Z
+ZEREBRO-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T14:00:00.000Z
+ZEREBRO-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T14:00:00.000Z
+ZEST-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2026-05-19T13:00:00.000Z
+ZEST-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T14:00:00.000Z
+ZETA-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T14:00:00.000Z
+ZETA-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T14:00:00.000Z
+ZIL-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T14:00:00.000Z
+ZIL-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T14:00:00.000Z
+ZK-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T14:00:00.000Z
+ZK-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T14:00:00.000Z
+ZKC-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T14:00:00.000Z
+ZKC-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T14:00:00.000Z
+ZKP-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-19T11:00:00.000Z
+ZKP-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T14:00:00.000Z
+ZORA-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T14:00:00.000Z
+ZORA-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T14:00:00.000Z
+ZRO-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T14:00:00.000Z
+ZRO-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T14:00:00.000Z
+ZRX-USDT,funding_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T14:00:00.000Z
+ZRX-USDT,liq_1h,incomplete_start; expected=2025-12-14T00:00:00.000Z; earliest=2025-12-15T14:00:00.000Z
