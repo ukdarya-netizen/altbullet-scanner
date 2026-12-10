@@ -12,22 +12,32 @@ export type PdbPatternDef = { key: string; rule: string; stages: PdbStageDef[] }
 const r = (code: string, kind?: PdbReasonDef["kind"]): PdbReasonDef => (kind ? { code, kind } : { code });
 const p = (code: string, kind?: PdbReasonDef["kind"]): PdbReasonDef => (kind ? { code, prefix: true, kind } : { code, prefix: true });
 
-/** Synthetic: counted in memory by the IB cycle (coins with no 1H breakout of the 24 h high, body ≥1%), not stored per coin. */
+/** Synthetic: counted in memory by the IB cycle (coins whose 1H candles failed the price part), not stored per coin. */
 export const IB_PRICE_NOT_QUALIFIED = "ib_seq_price_not_qualified";
 
 export const PDB_CATALOG: PdbPatternDef[] = [
   {
     key: "impulse_buy",
-    rule: "С 10.12 одна детекция на 1ч: часовая свеча зелёная, тело ≥1%, закрылась выше максимума 24 предыдущих часов; за сутки до неё OI (агрегированный CoinGlass) вырос на ≥15%, а цена стояла (±3%); тейкеры фьючерсов за эти 24 часа (включая свечу пробоя) не покупали — чистая покупка ≤ +0,7%; RSI(14) свечи пробоя > 65; сжатие: ширина Боллинджера (20 свечей) часа до пробоя не шире, чем в половине из 120 предыдущих часов. Выход: стоп −10%, 50% на +10% и остаток в Б/У, трейлинг с +20% на 10 п.п., максимум 48 часов, без отмен. Детекция на 30м (3 яркие свечи) убрана.",
+    rule: "Одна детекция на 30м (с 08.12): 3 зелёные 30м свечи подряд, тело последней 2–5%; объём Lucy's VSA (агрегированный) у всех трёх яркий (оранжевый, фиолетовый или белый — последняя любая из них). Плюс поток сигнальной свечи: тейкеры фьючерсов > 0, тейкеры спота > 0 (если спот есть), дельта (CVD) 15м и 30м положительная. Детекция на 1ч убрана.",
     stages: [
-      { title: "Цена: пробой максимума 24ч, тело ≥1%, RSI, сжатие", reasons: [r(IB_PRICE_NOT_QUALIFIED, "info"), r("ib_oi_price_drift_gt_3pct"), r("ib_oi_rsi_le_65"), r("ib_oi_not_squeezed")] },
+      { title: "Цена: 3 зелёные 30м свечи, тело последней 2–5%", reasons: [r(IB_PRICE_NOT_QUALIFIED, "info")] },
       {
-        title: "Набор OI и тейкеры за сутки",
-        reasons: [r("ib_oi_oi_unavailable"), r("ib_oi_oi_rise_lt_15pct"), r("ib_oi_takers_unavailable"), r("ib_oi_futures_takers_buying")],
+        title: "Объём Lucy's VSA (30м)",
+        reasons: [r("ib_seq_volume_unavailable"), r("ib_seq_not_all_bright"), r("ib_seq_last_body_gt_5pct")],
+      },
+      {
+        title: "Поток сигнальной свечи: тейкеры и дельта",
+        reasons: [
+          r("ib_seq_takers_unavailable"),
+          r("ib_seq_futures_takers_not_positive"),
+          r("ib_seq_spot_takers_not_positive"),
+          r("ib_seq_cvd_unavailable"),
+          r("ib_seq_cvd_not_positive"),
+        ],
       },
       {
         title: "Перед входом",
-        reasons: [r("ib_oi_cooldown_72h"), r("same_symbol_position_open"), r("tracker_failed")],
+        reasons: [r("ib_seq_cooldown_72h"), r("same_symbol_position_open"), r("tracker_failed")],
       },
     ],
   },

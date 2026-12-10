@@ -47,7 +47,7 @@ function slotMsFor(tracked: typeof trackedSignalsTable.$inferSelect): number {
   return SLOT_MS_BY_KEY[key] ?? DEFAULT_SLOT_MS;
 }
 const DEFAULT_SLOT_MS = HOUR_MS;
-// Stealth/ABNeon keep their 72 h; the rest cover the whole position life (IB up to 48 h).
+// Stealth/ABNeon keep their 72 h; the rest cover the whole position life (IB runner up to 5 days).
 const MAX_HOURS_BY_KEY: Record<string, number> = {
   stealth_breakout: 72,
   neon_support_bounce: 72,

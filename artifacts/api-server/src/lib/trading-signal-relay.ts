@@ -18,7 +18,6 @@ import {
   IMPULSE_RUNNER_POLICY_VERSION,
   IMPULSE_RUNNER_TRAILING_ACTIVATION_PCT,
   IMPULSE_RUNNER_TRAILING_GAP_PCT,
-  IMPULSE_RUNNER_MAX_AGE_HOURS,
 } from "./impulse-runner-policy.js";
 
 // The trading bot's address (owner 2026-11-03: its domain changes) — Secret TRADING_SIGNAL_ENDPOINT, else the old one.
@@ -80,7 +79,7 @@ export const RELAY_PATTERN_RULES = Object.fromEntries(
                 trailingActivationPct: IMPULSE_RUNNER_TRAILING_ACTIVATION_PCT,
                 trailingGapPercentagePoints: IMPULSE_RUNNER_TRAILING_GAP_PCT,
                 trailingGapBasis: "percentage_points_of_entry_pnl",
-                maxAgeHoursFromOriginalEntry: IMPULSE_RUNNER_MAX_AGE_HOURS,
+                maxAgeHoursFromOriginalEntry: 120,
                 expiryExitPrice: "observed_market_quote",
               },
             }

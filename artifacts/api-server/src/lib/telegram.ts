@@ -163,9 +163,9 @@ export function buildSignalManagementLine(
   if (sentimentKey === "neon_support_bounce") {
     return `🛡 <b>Сопровождение:</b> БУ с +${beActivation}% · трейлинг с +${exitProfile.trailingActivation}% на ${exitProfile.trailingGap} п.п. ниже пика · отмена, если 4H закроется под уровнем`;
   }
-  // Owner 2026-11-26 / 2026-11-29 / 2026-12-05 / 2026-12-10: IB B.U. at +10%, core (50%) taken at +10%; the runner (50%) keeps B.U., trailing +20% / 10 p.p.; 48 h.
+  // Owner 2026-11-26 / 2026-11-29 / 2026-12-05: IB B.U. at +10%, core (50%) taken at +10%; the runner (50%) keeps B.U., trailing +20% / 20 p.p.
   if (sentimentKey === "impulse_buy") {
-    return `🛡 <b>Сопровождение:</b> БУ с +${beActivation}% · на +10% фиксация ${Math.round(IMPULSE_RUNNER_CORE_WEIGHT * 100)}% позиции · остаток ${Math.round(IMPULSE_RUNNER_RUNNER_WEIGHT * 100)}%: стоп в Б/У, трейлинг с +${IMPULSE_RUNNER_TRAILING_ACTIVATION_PCT}% на ${IMPULSE_RUNNER_TRAILING_GAP_PCT} п.п. ниже пика, вся позиция максимум 48 часов`;
+    return `🛡 <b>Сопровождение:</b> БУ с +${beActivation}% · на +10% фиксация ${Math.round(IMPULSE_RUNNER_CORE_WEIGHT * 100)}% позиции · остаток ${Math.round(IMPULSE_RUNNER_RUNNER_WEIGHT * 100)}%: стоп в Б/У, трейлинг с +${IMPULSE_RUNNER_TRAILING_ACTIVATION_PCT}% на ${IMPULSE_RUNNER_TRAILING_GAP_PCT} п.п. ниже пика, максимум 5 дней`;
   }
   const protectionPlan = hasNoProfitStopPromotion(sentimentKey)
     ? `БУ с +${beActivation}%`
@@ -1346,7 +1346,7 @@ export function formatLucyVsaLine(v: AlphaResult["lucyVsa"]): string {
 }
 
 /**
- * The colour the pattern itself evaluated (Stealth: 4H breakout candle; Impulse Buy: 1H breakout candle; ABNeon: 4H
+ * The colour the pattern itself evaluated (Stealth: 4H breakout candle; Impulse Buy: 30m signal candle; ABNeon: 4H
  * buyer candle). Other patterns: the last closed 15m candle, computed now. Never throws.
  */
 async function resolveLucyVsa(s: AlphaResult): Promise<NonNullable<AlphaResult["lucyVsa"]>> {
@@ -1358,8 +1358,6 @@ async function resolveLucyVsa(s: AlphaResult): Promise<NonNullable<AlphaResult["
     return { tf: "1h", colour: typeof pair === "string" && /^[WMOAYN]{1,2}$/.test(pair) ? pair : null };
   }
   if (s.sentimentKey === "impulse_buy") {
-    // Owner 2026-12-10: IB v3 is detected on the 1H candle (ib-oi-breakout.ts) — its colour; older 30m IB keep theirs.
-    if (dm.lucy1hColour !== undefined || dm.ibOiBreakout) return { tf: "1h", colour: dm.lucy1hColour ?? null };
     const c = (s.impulseDecision as { lucy30mColour?: string | null } | undefined)?.lucy30mColour ?? dm.lucy30mColour ?? null;
     return { tf: "30m", colour: c };
   }
@@ -1470,7 +1468,7 @@ export function formatAlphaSignal(
   const _PATTERN_DURATION: Record<string, string> = {
     stealth_breakout: "от 2ч до 10ч",
     price_led_momentum: "от 3ч до 14ч",
-    impulse_buy: "до 48 часов",
+    impulse_buy: "до 5 дней",
     balanced_grind: "от 5ч до 18ч",
     bullish_accumulation: "от 4ч до 16ч",
     liquidation_cascade: "от 10ч до 4д",
@@ -1747,7 +1745,7 @@ export function formatCompactAlphaSignal(
     telegramEntryPathLabel(s.sentimentKey, s.stealthEntryPath),
     telegramReentryLabel(s).replace(/^ · /, ""),
     telegramNeonConfluence(s).replace(/^ · /, ""),
-    // Owner 2026-12-07 / 2026-12-10: IB detection timeframe (1H since v3; 30m for the older signals).
+    // Owner 2026-12-07: IB detection timeframe (1H or 30m).
     s.sentimentKey === "impulse_buy" && s.ibDetectionTf ? `Обнаружение на ${s.ibDetectionTf === "30m" ? "30м" : "1ч"}` : "",
   ].filter(Boolean);
   const patternLine =

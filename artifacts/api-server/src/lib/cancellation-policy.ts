@@ -90,12 +90,14 @@ const DEDICATED_POLICIES: Record<
   },
   impulse_buy: {
     pattern: "impulse_buy",
-    // Owner 2026-12-10 (IB v3, ib-oi-breakout.ts): no automatic cancellation — the study exits only by stop, take,
-    // B.U., trailing or the 48 h limit; IB v3 enters when the takers were selling, so a CVD cancel would cut it.
-    automaticCancellationEnabled: false,
+    // Impulse Buy's historical cancellations do not support the generic
+    // one-hour stale path. The newer dedicated forward cohort also showed that
+    // CVD-only cancellation can remove later recoveries, so keep the six-hour
+    // smart path but require complete entry CVD plus current CVD/OI evidence.
+    automaticCancellationEnabled: true,
     staleGraceHours: null,
     smartGraceHours: 6,
-    smartCancelEnabled: false,
+    smartCancelEnabled: true,
     maxAgeHours: 72,
     smartPnlThreshold: -2,
     smartOiHoldPct: 1,
