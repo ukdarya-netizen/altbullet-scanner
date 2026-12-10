@@ -186,7 +186,7 @@ async function fetchOiOhlcHistory(
   apiKey: string,
   signal?: AbortSignal,
   priority?: CoinglassPriority,
-  interval: "30m" | "15m" = "30m",
+  interval: "30m" | "15m" | "1h" = "30m",
   limit = 50,
 ): Promise<FetchOiHistoryResult> {
   const url =
@@ -477,6 +477,29 @@ export async function getCoinglassOiHistory30m(
   for (const cgSym of cgSymbolCandidates(toBaseSymbol(symbol))) {
     const attempt = await runWithoutMemo(() =>
       fetchOiOhlcHistory(cgSym, apiKey, undefined, "normal", "30m", limit),
+    ).catch((): FetchOiHistoryResult => ({ candles: null, timedOut: false, retryable: false, reason: "transport" }));
+    if (!attempt.candles) continue;
+    return [...attempt.candles]
+      .map((c) => ({ time: Number(c.time) < 1e12 ? Number(c.time) * 1000 : Number(c.time), close: typeof c.close === "string" ? parseFloat(c.close) : c.close }))
+      .filter((c) => Number.isFinite(c.time) && Number.isFinite(c.close) && c.close > 0)
+      .sort((a, b) => a.time - b.time);
+  }
+  return null;
+}
+
+/**
+ * Owner 2026-12-10 (Impulse Buy v3, ib-oi-breakout.ts): aggregated OI 1H history (oldest → newest), close in USD,
+ * keyed by the bar open (ms). null when CoinGlass has none.
+ */
+export async function getCoinglassOiHistory1h(
+  symbol: string,
+  limit: number,
+): Promise<{ time: number; close: number }[] | null> {
+  const apiKey = getNextCgKey();
+  if (!apiKey) return null;
+  for (const cgSym of cgSymbolCandidates(toBaseSymbol(symbol))) {
+    const attempt = await runWithoutMemo(() =>
+      fetchOiOhlcHistory(cgSym, apiKey, undefined, "high", "1h", limit),
     ).catch((): FetchOiHistoryResult => ({ candles: null, timedOut: false, retryable: false, reason: "transport" }));
     if (!attempt.candles) continue;
     return [...attempt.candles]

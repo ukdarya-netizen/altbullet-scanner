@@ -16,7 +16,9 @@ export const IMPULSE_RUNNER_NEW_EMERGENCY_STOP_PCT = 0;
 // Owner 2026-12-05 (exit study, 182 replayed IB 15.07–04.12, reports/abneon-vsa-1205/ib.py): B.U. only at +10% (was +5%)
 // and the runner trailing from +20% at 20 p.p. (was +30% / 30) — Jul–Sep −73% vs −139%, Oct–Dec +87% vs +24%.
 export const IMPULSE_RUNNER_TRAILING_ACTIVATION_PCT = 20;
-export const IMPULSE_RUNNER_TRAILING_GAP_PCT = 20;
+// Owner 2026-12-10 (IB v3, ib-oi-breakout.ts; 2026 study, 470 trades): trailing from +20% at 10 p.p. and the whole
+// position closed 48 h after the entry — +1.07% per trade vs +0.39% with 20 p.p. / 5 days.
+export const IMPULSE_RUNNER_TRAILING_GAP_PCT = 10;
 export const IMPULSE_RUNNER_ACCOUNTING_CORRECTION_VERSION =
   "canonical_accounting_v1" as const;
 export const BR_RUNNER_CORRECTION_KEY = "br-1688-runner-close-v2";
@@ -160,7 +162,9 @@ export function isImpulseRunnerPolicy(
   return policyVersion === IMPULSE_RUNNER_POLICY_VERSION;
 }
 
-export const IMPULSE_RUNNER_MAX_AGE_MS = 5 * 24 * 60 * 60_000;
+/** Owner 2026-12-10: 48 h (was 5 days); the name of isImpulseRunnerFiveDaysOld is kept for its call sites. */
+export const IMPULSE_RUNNER_MAX_AGE_MS = 48 * 60 * 60_000;
+export const IMPULSE_RUNNER_MAX_AGE_HOURS = IMPULSE_RUNNER_MAX_AGE_MS / 3_600_000;
 
 export function isImpulseRunnerFiveDaysOld(
   originalOpenedAt: Date,

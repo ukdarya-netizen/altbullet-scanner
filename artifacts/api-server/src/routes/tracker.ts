@@ -6681,7 +6681,7 @@ router.get(
                 lastAt: ibStats.length ? new Date(ibStats[ibStats.length - 1]!.hourEnd).toISOString() : null,
                 variants: {},
                 note: ibStats.length
-                  ? `${ibStats.length} проверок (1ч и 30м): проверено ${ibChecked} монето-свечей, ценовую часть прошли ${ibPriced}`
+                  ? `${ibStats.length} проверок (1ч): проверено ${ibChecked} монето-свечей, пробой максимума 24ч с телом ≥1% был у ${ibPriced}`
                   : "нет данных с момента последнего перезапуска сервера",
               };
             }

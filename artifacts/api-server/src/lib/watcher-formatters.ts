@@ -683,7 +683,7 @@ export function msgFirstTarget(
             ? // Owner 2026-11-26 / 2026-11-29: IB core (50%) is taken at +10%; the runner (50%) stays.
               [
                 `✂️ Фиксируй ${Math.round(IMPULSE_RUNNER_CORE_WEIGHT * 100)}% позиции`,
-                `⏳ Остаток ${Math.round(IMPULSE_RUNNER_RUNNER_WEIGHT * 100)}%: стоп в Б/У, трейлинг с +${IMPULSE_RUNNER_TRAILING_ACTIVATION_PCT}% на ${IMPULSE_RUNNER_TRAILING_GAP_PCT} п.п. ниже пика, максимум 5 дней`,
+                `⏳ Остаток ${Math.round(IMPULSE_RUNNER_RUNNER_WEIGHT * 100)}%: стоп в Б/У, трейлинг с +${IMPULSE_RUNNER_TRAILING_ACTIVATION_PCT}% на ${IMPULSE_RUNNER_TRAILING_GAP_PCT} п.п. ниже пика, вся позиция максимум 48 часов`,
               ]
             : [
                 ...(t.sentimentKey === "neon_support_bounce" ? [] : [`✂️ Фиксируй 20-25%`]),
@@ -863,8 +863,8 @@ export function msgImpulseRunnerFinalClose(
       ...(closeNote === "age_expired"
         ? [
             finalStatus === "bu_stop"
-              ? "5 суток от исходного входа: оставшийся runner закрыт по защищённому Б/У."
-              : "5 суток от исходного входа: закрыт по наблюдаемой цене или заработанному трейлинг-уровню с фактическим PNL.",
+              ? "48 часов от исходного входа: оставшийся runner закрыт по защищённому Б/У."
+              : "48 часов от исходного входа: закрыт по наблюдаемой цене или заработанному трейлинг-уровню с фактическим PNL.",
           ]
         : closeNote === "operator_take_profit"
           ? ["Принудительное закрытие старого runner по Take Profit."]

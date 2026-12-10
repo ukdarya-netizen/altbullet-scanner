@@ -147,10 +147,13 @@ export function getExitProfile(
 // ── Per-pattern max watch days ────────────────────────────────────────────────
 // Owner 2026-10-12: PLM срок возвращён к общему (4 дня); 11.10 было 1 день.
 export const PLM_MAX_WATCH_DAYS = 4;
+export const IB_MAX_WATCH_DAYS = 2;
 
 export function getMaxWatchDays(
   sentimentKey: string | null | undefined,
 ): number {
+  // Owner 2026-12-10: Impulse Buy (v3) — the whole position lives 48 h (impulse-runner-policy.ts IMPULSE_RUNNER_MAX_AGE_MS).
+  if (sentimentKey === "impulse_buy") return IB_MAX_WATCH_DAYS;
   return sentimentKey === "price_led_momentum"
     ? PLM_MAX_WATCH_DAYS
     : MAX_WATCH_DAYS;

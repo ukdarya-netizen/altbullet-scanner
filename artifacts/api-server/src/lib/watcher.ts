@@ -22,21 +22,25 @@ import {
 import { maybeRecordStealthHourlySnapshot } from "./stealth-hourly-snapshots.js";
 import { attachLcDefenseSignal, scheduleLcDefenseMetrics } from "./lc-defense-metrics.js";
 import {
-  evaluateIbVsaSeq,
-  evaluateIbFlow,
-  loadIbCandleTakers,
-  type IbFlow,
-  ibSeqPriceQualifies,
   IB_SEQ_COOLDOWN_MS,
-  IB_SEQ_VERSION,
-  IB_SEQ30_VERSION,
   IB_SEQ_TF_MS,
-  type IbSeqTf,
+  type IbSeqCandle,
   loadClosed1h,
   loadIbSeqVolumes,
   LUCY_COLOUR_RU,
   recordIbSeqCycleStat,
 } from "./ib-vsa-seq.js";
+import {
+  evaluateIbOiFlow,
+  ibOiLucyColour,
+  ibOiPriceCheck,
+  IB_OI_CANDLES,
+  IB_OI_VERSION,
+  type IbOiFlow,
+  type IbOiPrice,
+  loadIbOiRise,
+  loadIbOiTakers,
+} from "./ib-oi-breakout.js";
 import { recordPatternDecisionEvent } from "./pattern-decision-history.js";
 import { isAnalysisBlockedSymbol as isIbSeqBlockedSymbol } from "./excluded-signal-symbols.js";
 import {
@@ -15687,37 +15691,25 @@ export function startWatcher(): void {
   setTimeout(runLiqCascadeFire, 6 * 60_000);
   logger.info("Layer 10 Liq Cascade fire cycle scheduled (1min, first run at 6min)");
 
-  // Owner 2026-12-04: Impulse Buy detection v2 — three green 1H candles with bright Lucy's VSA volume, the last one
-  // white, its body ≥2% (ib-vsa-seq.ts). Checked once per closed hour, from 4 minutes after the close (CoinGlass
-  // settles the hour); every worker may run it, the signal's broadcast window key keeps one signal per coin and hour.
-  // Owner 2026-12-07: plus a 30m detection (same rule, last 30m body ≤5%) on every closed 30m candle; on the hour the
-  // 1H cycle runs first, then the 30m one; the 72 h per-coin cooldown keeps one IB per coin (whichever fired first).
+  // Owner 2026-12-10: Impulse Buy v3 — OI built up for a day at a standing price, futures takers not buying, a tight base,
+  // then a strong 1H close above the day's high (RSI > 65) (ib-oi-breakout.ts). The only IB detection (the 30m bright-volume one is removed).
+  // Checked once per closed hour, from 4 minutes after the close (CoinGlass settles the hour); every worker may run it,
+  // the signal's broadcast window key keeps one signal per coin and hour; one IB per coin per 72 h.
   let ibSeqRunning = false;
   let ibSeqDoneHour = 0;
-  let ibSeq30Done = 0;
   const runIbSeq = async () => {
     if (!liqCascadeTimer) return;
     const hourEnd = Math.floor(Date.now() / 3_600_000) * 3_600_000;
     const sinceClose = Date.now() - hourEnd;
-    const halfEnd = Math.floor(Date.now() / 1_800_000) * 1_800_000;
-    const sinceHalf = Date.now() - halfEnd;
-    // Owner 2026-12-08: the 1H IB detection is removed — only the 30m one runs.
-    const due1h = false && ibSeqDoneHour !== hourEnd && sinceClose >= 4 * 60_000 && sinceClose < 40 * 60_000;
-    const due30 = ibSeq30Done !== halfEnd && sinceHalf >= 4 * 60_000 && sinceHalf < 25 * 60_000;
-    if (!ibSeqRunning && (due1h || due30)) {
-      if (!(await deferWhileScannerActive("ib-vsa-seq"))) {
+    const due1h = ibSeqDoneHour !== hourEnd && sinceClose >= 4 * 60_000 && sinceClose < 40 * 60_000;
+    if (!ibSeqRunning && due1h) {
+      if (!(await deferWhileScannerActive("ib-oi-breakout"))) {
         ibSeqRunning = true;
         try {
-          if (due1h) {
-            await runIbVsaSeqCycle(hourEnd, "1h");
-            ibSeqDoneHour = hourEnd;
-          }
-          if (due30) {
-            await runIbVsaSeqCycle(halfEnd, "30m");
-            ibSeq30Done = halfEnd;
-          }
+          await runIbOiBreakoutCycle(hourEnd);
+          ibSeqDoneHour = hourEnd;
         } catch (err) {
-          logger.error({ err }, "IB VSA sequence cycle error");
+          logger.error({ err }, "IB OI breakout cycle error");
         } finally {
           ibSeqRunning = false;
         }
@@ -15726,7 +15718,7 @@ export function startWatcher(): void {
     setTimeout(runIbSeq, 60_000);
   };
   setTimeout(runIbSeq, 5 * 60_000);
-  logger.info("Impulse Buy VSA sequence detector scheduled (1H each closed hour, 30m each closed half hour, from +4 min)");
+  logger.info("Impulse Buy OI build-up breakout detector scheduled (each closed 1H candle, from +4 min)");
 
   // Price24h refresh every 20 min — пересчитывает lastPrice24h через 1h klines.
   // BingX ticker priceChangePercent считается от суточной свечи (UTC midnight), а не
@@ -16882,33 +16874,63 @@ async function refreshNullEntryMetrics(): Promise<void> {
 }
 
 /**
- * Owner 2026-12-04: Impulse Buy v2 cycle for the 1H candle that closed at `hourEnd` (ib-vsa-seq.ts).
- * Price pre-check on BingX 1H candles for every USDT future, then CoinGlass volume only for the coins that pass it.
+ * Owner 2026-12-10: Impulse Buy v3 cycle for the 1H candle that closed at `hourEnd` (ib-oi-breakout.ts): OI built up
+ * for a day at a standing price, futures takers not buying, then the close above the day's high.
+ * Price check on BingX 1H candles for every USDT future, then CoinGlass OI and takers only for the coins that pass it.
  * One IB per coin per 72 h; an open position on the coin is left to trackSignal's same-symbol guard.
  */
-async function runIbVsaSeqCycle(hourEnd: number, tf: IbSeqTf = "1h"): Promise<void> {
+async function runIbOiBreakoutCycle(hourEnd: number): Promise<void> {
   const tickers = ((await getFutureTickers()) as { symbol: string; lastPrice: string; priceChangePercent?: string; quoteVolume?: string }[])
     .filter((t) => t.symbol.endsWith("-USDT") && !isIbSeqBlockedSymbol(t.symbol));
-  const signalCandle = hourEnd - IB_SEQ_TF_MS[tf];
-  const is30 = tf === "30m";
-  const tfRu = is30 ? "30м" : "1ч";
-  const seqVersion = is30 ? IB_SEQ30_VERSION : IB_SEQ_VERSION;
-  const eventPrefix = is30 ? "ib_seq30" : "ib_seq";
-  const capture = is30 ? "live_30m_close" : "live_1h_close";
-  const priced: { t: (typeof tickers)[number]; candles: Awaited<ReturnType<typeof loadClosed1h>> }[] = [];
+  const signalCandle = hourEnd - IB_SEQ_TF_MS["1h"];
+  const eventPrefix = "ib_oi";
+  const capture = "live_1h_close";
+  type Priced = { t: (typeof tickers)[number]; candles: IbSeqCandle[]; price: IbOiPrice; passed: boolean; reason: string };
+  const priced: Priced[] = [];
   let cursor = 0;
   const worker = async () => {
     while (cursor < tickers.length) {
       const t = tickers[cursor++]!;
-      const candles = await loadClosed1h(t.symbol, hourEnd, 3, tf).catch(() => []);
-      if (candles.length === 3 && candles[2]!.time === signalCandle && ibSeqPriceQualifies(candles)) priced.push({ t, candles });
+      const candles = await loadClosed1h(t.symbol, hourEnd, IB_OI_CANDLES, "1h").catch(() => []);
+      if (candles.length !== IB_OI_CANDLES || candles[candles.length - 1]!.time !== signalCandle) continue;
+      const pc = ibOiPriceCheck(candles);
+      // Only a green ≥1% close above the day's high is a candidate; its price rejects (drift, RSI, squeeze) are recorded per coin.
+      if (pc.pass) priced.push({ t, candles, price: pc.price, passed: true, reason: "ok" });
+      else if ((pc.reason === "price_drift_gt_3pct" || pc.reason === "rsi_le_65" || pc.reason === "not_squeezed") && pc.price)
+        priced.push({ t, candles, price: pc.price, passed: false, reason: `ib_oi_${pc.reason}` });
     }
   };
   await Promise.all(Array.from({ length: 6 }, worker));
   let fired = 0;
-  for (const { t, candles } of priced) {
+  for (const { t, candles, price: pc, passed: pricePassed, reason: priceReason } of priced) {
     const symbol = t.symbol;
+    const last = candles[candles.length - 1]!;
+    const entryPrice = Number(t.lastPrice) || last.close;
+    const baseMetrics = {
+      version: IB_OI_VERSION,
+      detectionTf: "1h" as const,
+      signalCandle: new Date(signalCandle).toISOString(),
+      candle: { open: last.open, high: last.high, low: last.low, close: last.close },
+      ...pc,
+    };
+    const reject = (reason: string, metrics: Record<string, unknown>) =>
+      void recordPatternDecisionEvent({
+        eventKey: `${eventPrefix}:${symbol}:${signalCandle}`,
+        symbol,
+        patternKey: "impulse_buy",
+        decisionKind: "rejected",
+        reason,
+        decisionAt: new Date(),
+        entryPrice,
+        metrics,
+        provenance: { record: "ib_oi_breakout", capture },
+        source: "ib_oi_breakout",
+      }).catch(() => undefined);
     try {
+      if (!pricePassed) {
+        reject(priceReason, baseMetrics);
+        continue;
+      }
       const recent = await db
         .select({ id: trackedSignalsTable.id })
         .from(trackedSignalsTable)
@@ -16921,61 +16943,28 @@ async function runIbVsaSeqCycle(hourEnd: number, tf: IbSeqTf = "1h"): Promise<vo
           ),
         )
         .limit(1);
-      const vol = recent.length > 0 ? null : await loadIbSeqVolumes(symbol, tf);
-      const decision = recent.length > 0 ? null : evaluateIbVsaSeq(candles, vol ?? new Map(), tf);
-      let reason = recent.length > 0 ? "ib_seq_cooldown_72h" : decision!.pass ? "ok" : `ib_seq_${decision!.reason}`;
-      // Owner 2026-12-08: the flow of the signal candle — takers > 0 (futures, spot when it exists), CVD 15m and 30m +.
-      let flow: (IbFlow & { pass: boolean; reason: string }) | null = null;
-      // Owner 2026-12-08: the flow is also recorded for the «body > 5%» rejects (record only — they stay rejected),
-      // so the champions among them can be checked against the takers / CVD later.
-      const bodyReject = decision != null && !decision.pass && decision.reason === "last_body_gt_5pct";
-      if (decision?.pass || bodyReject) {
-        const [tk, health] = await Promise.all([
-          loadIbCandleTakers(symbol, signalCandle, IB_SEQ_TF_MS[tf], Date.now()),
-          _fetchSignalHealth(symbol, Number(t.lastPrice) || candles[2]!.close).catch(() => null),
-        ]);
-        const f: IbFlow = {
-          ...tk,
-          cvd15m: typeof health?.cvd15m === "boolean" ? health.cvd15m : null,
-          cvd30m: typeof health?.cvd30m === "boolean" ? health.cvd30m : null,
-          cvdSource: (health as { cvdSource?: string } | null)?.cvdSource ?? null,
-        };
-        const fd = evaluateIbFlow(f);
-        flow = { ...f, ...fd };
-        if (!fd.pass && !bodyReject) reason = `ib_seq_${fd.reason}`;
-      }
-      const passed = decision?.pass === true && (flow == null || flow.pass);
-      const metrics = {
-        version: seqVersion,
-        detectionTf: tf,
-        signalCandle: new Date(signalCandle).toISOString(),
-        candles: candles.map((c) => ({ time: new Date(c.time).toISOString(), open: c.open, high: c.high, low: c.low, close: c.close })),
-        ...(decision && decision.colours ? decision : {}),
-        ...(flow ? { flow } : {}),
-      };
-      if (!passed) {
-        void recordPatternDecisionEvent({
-          eventKey: `${eventPrefix}:${symbol}:${signalCandle}`,
-          symbol,
-          patternKey: "impulse_buy",
-          decisionKind: "rejected",
-          reason,
-          decisionAt: new Date(),
-          entryPrice: Number(t.lastPrice) || candles[2]!.close,
-          metrics,
-          provenance: { record: "ib_vsa_seq", capture },
-          source: "ib_vsa_seq",
-        }).catch(() => undefined);
+      if (recent.length > 0) {
+        reject("ib_oi_cooldown_72h", baseMetrics);
         continue;
       }
-      const d = decision as Extract<typeof decision, { colours: string[] }>;
-      const price = Number(t.lastPrice) || candles[2]!.close;
-      const colourText = d.colours.map((c) => LUCY_COLOUR_RU[c] ?? c).join(" → ");
-      const traderAction = `LONG (обнаружение на ${tfRu}: 3 зелёные ${is30 ? "30-минутные" : "часовые"} свечи подряд с ярким объёмом Lucy's VSA: ${colourText}; тело последней +${d.bodiesPct[2]!.toFixed(1)}%; стоп −10%, БУ с +10%, на +10% фиксация 50%, остаток: трейлинг с +20% на 20 п.п.)`;
+      const [oiRise24Pct, tk] = await Promise.all([loadIbOiRise(symbol, signalCandle), loadIbOiTakers(symbol, signalCandle)]);
+      const flow: IbOiFlow = { oiRise24Pct, ...tk };
+      const fd = evaluateIbOiFlow(flow);
+      const metrics = { ...baseMetrics, flow: { ...flow, ...fd } };
+      if (!fd.pass) {
+        reject(`ib_oi_${fd.reason}`, metrics);
+        continue;
+      }
+      // Lucy's VSA colour of the signal candle — shown in the message only, not part of the rule.
+      const vol = await loadIbSeqVolumes(symbol, "1h").catch(() => null);
+      const colourCode = vol ? ibOiLucyColour(vol, signalCandle) : null;
+      const colourRu = colourCode ? (LUCY_COLOUR_RU[colourCode] ?? null) : null;
+      const firedMetrics = { ...metrics, lucy1hColour: colourRu };
+      const traderAction = `LONG (обнаружение на 1ч: набор открытого интереса +${oiRise24Pct!.toFixed(0)}% за сутки при стоящей цене, сжатие и сильный пробой суточного максимума; стоп −10%, на +10% фиксация 50% и БУ, остаток: трейлинг с +20% на 10 п.п., максимум 48 часов)`;
       const alphaResult: AlphaResult = {
         symbol,
         grade: "alpha",
-        price,
+        price: entryPrice,
         priceChange30m: 0,
         currentVolume: Number(t.quoteVolume) || 0,
         avgVolume: 0,
@@ -16996,11 +16985,11 @@ async function runIbVsaSeqCycle(hourEnd: number, tf: IbSeqTf = "1h"): Promise<vo
         cumulativeOiChange: 0,
         tradingViewUrl: `https://www.tradingview.com/chart/?symbol=BINGX:${symbol.replace("-", "")}.P`,
         bingxUrl: `https://bingx.com/en/perpetual/${symbol.replace("-USDT", "")}-USDT/`,
-        lucyVsa: { tf, colour: LUCY_COLOUR_RU[d.colours[2]!] ?? null },
-        ibDetectionTf: tf,
-        scoreBreakdown: `Обнаружение на ${tfRu} · объём Lucy's VSA ${tfRu}: ${colourText} · рост за 3 свечи +${d.seriesRisePct.toFixed(1)}%`,
+        lucyVsa: { tf: "1h", colour: colourRu },
+        ibDetectionTf: "1h",
+        scoreBreakdown: `Обнаружение на 1ч · OI за сутки +${oiRise24Pct!.toFixed(1)}% · цена за сутки ${pc.priceDrift24Pct >= 0 ? "+" : ""}${pc.priceDrift24Pct.toFixed(1)}% · тело свечи пробоя +${pc.bodyPct.toFixed(1)}% · RSI ${pc.rsi14?.toFixed(0)}`,
       } as AlphaResult;
-      const rows = await dbWriteStrict("signals/ib-vsa-seq-insert", () =>
+      const rows = await dbWriteStrict("signals/ib-oi-breakout-insert", () =>
         db
           .insert(signalsTable)
           .values({
@@ -17008,7 +16997,7 @@ async function runIbVsaSeqCycle(hourEnd: number, tf: IbSeqTf = "1h"): Promise<vo
             type: "alpha",
             value: 0,
             threshold: 0,
-            price,
+            price: entryPrice,
             priceChangePercent: Number(t.priceChangePercent) || 0,
             volume24h: Number(t.quoteVolume) || 0,
             avgVolume: 0,
@@ -17020,7 +17009,7 @@ async function runIbVsaSeqCycle(hourEnd: number, tf: IbSeqTf = "1h"): Promise<vo
             alphaScore: 0,
             isContinuing: false,
             cumulativeOiChange: null,
-            broadcastWindowKey: `${is30 ? "ib30m" : "ib1h"}:${symbol}:${signalCandle}`,
+            broadcastWindowKey: `iboi1h:${symbol}:${signalCandle}`,
             telegramAlertQueued: false,
             altBulletSnapshotRequestedAt: new Date(),
             detectedAt: new Date(),
@@ -17037,30 +17026,13 @@ async function runIbVsaSeqCycle(hourEnd: number, tf: IbSeqTf = "1h"): Promise<vo
         sentiment: "Impulse Buy",
         sentimentKey: "impulse_buy",
         alphaScore: 0,
-        entrySource: `scan:ib_vsa_seq_${tf}`,
-        entryPrice: price,
-        decisionMetrics: {
-          ibVsaSeq: metrics,
-          ibDetectionTf: tf,
-          ...(is30
-            ? { lucy30mColour: LUCY_COLOUR_RU[d.colours[2]!] ?? null }
-            : { lucy1hColour: LUCY_COLOUR_RU[d.colours[2]!] ?? null }),
-        },
+        entrySource: "scan:ib_oi_breakout_1h",
+        entryPrice,
+        decisionMetrics: { ibOiBreakout: firedMetrics, ibDetectionTf: "1h", lucy1hColour: colourRu },
       } as Parameters<typeof trackSignal>[0]);
       if (trackResult === false || trackResult === "skip") {
-        await discardUntrackedSignal(inserted.id, trackResult === "skip" ? "ib_seq_active_signal_exists" : "ib_seq_tracker_failed");
-        void recordPatternDecisionEvent({
-          eventKey: `${eventPrefix}:${symbol}:${signalCandle}`,
-          symbol,
-          patternKey: "impulse_buy",
-          decisionKind: "rejected",
-          reason: trackResult === "skip" ? "same_symbol_position_open" : "tracker_failed",
-          decisionAt: new Date(),
-          entryPrice: price,
-          metrics,
-          provenance: { record: "ib_vsa_seq", capture },
-          source: "ib_vsa_seq",
-        }).catch(() => undefined);
+        await discardUntrackedSignal(inserted.id, trackResult === "skip" ? "ib_oi_active_signal_exists" : "ib_oi_tracker_failed");
+        reject(trackResult === "skip" ? "same_symbol_position_open" : "tracker_failed", firedMetrics);
         continue;
       }
       await broadcastBatchAlert([{ ...alphaResult, signalId: inserted.id } as AlphaResult], { eventKey: `signal:${inserted.id}` });
@@ -17075,20 +17047,22 @@ async function runIbVsaSeqCycle(hourEnd: number, tf: IbSeqTf = "1h"): Promise<vo
         decisionKind: "fired",
         reason: "ok",
         decisionAt: new Date(),
-        entryPrice: price,
-        metrics,
-        provenance: { record: "ib_vsa_seq", capture },
-        source: "ib_vsa_seq",
+        entryPrice,
+        metrics: firedMetrics,
+        provenance: { record: "ib_oi_breakout", capture },
+        source: "ib_oi_breakout",
         signalId: inserted.id,
       }).catch(() => undefined);
       fired++;
-      logger.info({ symbol, tf, colours: d.colours, bodies: d.bodiesPct, price }, `⚡ IMPULSE BUY v2: ${tf} bright-volume sequence fired`);
+      logger.info({ symbol, oiRise24Pct, takers: tk.futTakerNet24Pct, body: pc.bodyPct, price: entryPrice }, "⚡ IMPULSE BUY v3: OI build-up breakout fired");
     } catch (err) {
-      logger.error({ err, symbol }, "IB VSA sequence: candidate failed");
+      logger.error({ err, symbol }, "IB OI breakout: candidate failed");
     }
   }
-  recordIbSeqCycleStat({ hourEnd, tf, checked: tickers.length, priceQualified: priced.length, fired });
-  logger.info({ tf, candle: new Date(signalCandle).toISOString(), checked: tickers.length, priceQualified: priced.length, fired }, "IB VSA sequence cycle done");
+  const candidates = priced.filter((x) => x.passed).length;
+  // priceQualified = every 1H breakout (body ≥1%); the drift / RSI / squeeze rejects among them are recorded per coin.
+  recordIbSeqCycleStat({ hourEnd, tf: "1h", checked: tickers.length, priceQualified: priced.length, fired });
+  logger.info({ candle: new Date(signalCandle).toISOString(), checked: tickers.length, breakouts: priced.length, priceRejected: priced.length - candidates, fired }, "IB OI breakout cycle done");
 }
 
 async function _runLiqCascadeFireCycle(): Promise<void> {
