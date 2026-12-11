@@ -4880,7 +4880,9 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
   let tickers;
   try {
     tickers = await getFutureTickers();
-    await refreshAggregatedVolume24h();
+    // Owner 2026-12-11: one fresh coins-markets load at the scan start serves the 24h volume map AND the cycle
+    // snapshot of the OI phase (loadCycleCoinsMarketsSnapshot reuses it when ≤2 min old) — was loaded twice a scan.
+    await refreshAggregatedVolume24h({ fresh: true });
   } catch (err) {
     logger.error({ err }, "Failed to fetch BingX tickers");
     state.bingxConnected = false;
@@ -11018,7 +11020,9 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
               _impulseDecision.missingReasons.length === 0 &&
               _impulseDecision.rejectReasons.length > 0 &&
               _impulseDecision.rejectReasons.every((r) => r === "price24h_below_15");
-            if (_impulseDecision.passes || _ibOnlyP24) {
+            // Owner 2026-12-11: the 30m IB path no longer fires (IB = «импульс в пампе», ib-pump-impulse.ts) — its
+            // CoinGlass reads (Wyckoff, signal-candle VSA, 30m volume) are skipped; ~400–500 requests per scan.
+            if (IMPULSE_BUY_LEGACY_30M_FIRE && (_impulseDecision.passes || _ibOnlyP24)) {
               const _impulseWy = await impulseWyckoffCheck(symbol);
               _impulseDecision = { ..._impulseDecision, wyckoffPhase: _impulseWy.phase, wyckoffReason: _impulseWy.reason };
               if (_impulseDecision.passes && (_impulseWy.phase === null || _impulseWy.phase === "breakout_without_base")) {
@@ -11036,7 +11040,7 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
             }
             // Owner 2026-11-18/19: reject climax candles and, for non-climax readings, K1 volume below 0.95
             // of the same 120-bar mean (including the signal candle). Missing aggregated data → no signal.
-            if (_impulseDecision.passes && _closed30m) {
+            if (IMPULSE_BUY_LEGACY_30M_FIRE && _impulseDecision.passes && _closed30m) {
               const _ibVsa = await ibSignalCandleVsa(symbol, _closed30m.time);
               _impulseDecision = {
                 ..._impulseDecision,
@@ -11125,7 +11129,7 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
               _impulseDecision.missingReasons.length === 0 &&
               _impulseDecision.rejectReasons.length > 0 &&
               _impulseDecision.rejectReasons.every((r) => r === "price24h_below_15" || r.startsWith("wyckoff_") || r.startsWith("ib_vsa30m_"));
-            if ((_impulseDecision.passes || _ibOnlyFilters) && _impulseDecision.volumeMultiplier === null && _closed30m) {
+            if (IMPULSE_BUY_LEGACY_30M_FIRE && (_impulseDecision.passes || _ibOnlyFilters) && _impulseDecision.volumeMultiplier === null && _closed30m) {
               const _ibVol = await getAggregatedFuturesVolume30m(symbol, _closed30m.time).catch(() => null);
               if (_ibVol && _ibVol.baselineVolumeUsd > 0) {
                 _impulseDecision = { ..._impulseDecision, volumeMultiplier: _ibVol.candleVolumeUsd / _ibVol.baselineVolumeUsd };
@@ -11134,7 +11138,9 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
             const _impulseLiveDecision: ImpulseBuyDecision =
               shouldEmitImpulseBuyLive(
                 _impulseDecision,
-                IMPULSE_BUY_LIVE_FIRE_ENABLED,
+                // Owner 2026-12-11: with the 30m IB path off, its reading must not bypass the common gates of the
+                // other patterns either.
+                IMPULSE_BUY_LIVE_FIRE_ENABLED && IMPULSE_BUY_LEGACY_30M_FIRE,
               )
                 ? _impulseDecision
                 : { ..._impulseDecision, passes: false };

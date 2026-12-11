@@ -161,6 +161,7 @@ async function load(trigger: string, fresh: boolean): Promise<void> {
     if (rowsByBase.size > 0) {
       oiRows = rowsByBase;
       oiRowsAt = Date.now();
+      if (fresh) lastFresh = { rows: rowsByBase, at: oiRowsAt };
     }
     stat.ok = true;
   } catch (err) {
@@ -171,6 +172,9 @@ async function load(trigger: string, fresh: boolean): Promise<void> {
   }
 }
 let oiRowsAt = 0;
+/** The last complete load that bypassed the memo (fresh = live data). */
+let lastFresh: { rows: Map<string, CoinsMarketsOiRow>; at: number } | null = null;
+const CYCLE_SNAPSHOT_REUSE_MS = 2 * 60_000;
 
 /**
  * Refreshes the bulk coins-markets snapshot when older than maxAgeMs. Shared
@@ -206,6 +210,10 @@ export async function loadCycleCoinsMarketsSnapshot(
   // whole cycle without current OI: retry a few times with a pause.
   const MAX_ATTEMPTS = 4;
   const RETRY_PAUSE_MS = 15_000;
+  // Owner 2026-12-11: the scan start already made a fresh complete load — reuse it instead of a second set of pages.
+  if (lastFresh && Date.now() - lastFresh.at <= CYCLE_SNAPSHOT_REUSE_MS && lastFresh.rows.size > 0) {
+    return { rows: lastFresh.rows, loadedAt: lastFresh.at };
+  }
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
     if (signal?.aborted) return null;
     // A load already running may have started earlier, at a lower priority and
@@ -253,9 +261,10 @@ export function getCoinsMarketsOiRow(
 }
 
 /** Refreshes the bulk aggregated volume map when stale. Never throws. */
-export async function refreshAggregatedVolume24h(): Promise<void> {
-  if (cache && Date.now() - cache.ts < TTL_MS) return;
-  inflight ??= load("volume24h", false)
+export async function refreshAggregatedVolume24h(opts: { fresh?: boolean } = {}): Promise<void> {
+  if (!opts.fresh && cache && Date.now() - cache.ts < TTL_MS) return;
+  if (opts.fresh) while (inflight) await inflight;
+  inflight ??= load(opts.fresh ? "scan-start" : "volume24h", opts.fresh === true)
     .catch((err) =>
       logger.warn({ err }, "CoinGlass aggregated 24h volume refresh failed"),
     )
