@@ -50,7 +50,7 @@ import {
   useGetLiqCascade,
   getGetLiqCascadeQueryKey,
 } from "@workspace/api-client-react";
-import LiqCascadeTab from "@/components/liq-cascade-tab";
+import LcCapitulationTab from "@/components/lc-capitulation-tab";
 import AbneonTab, { useAbneonCandidates } from "@/components/abneon-tab";
 import RangeBreakoutTab, {
   useRangeBreakoutCandidates,
@@ -236,7 +236,7 @@ const TABS: { id: Tab; label: string; icon: React.ElementType }[] = [
   { id: "oi_watch", label: "OI Watch", icon: Eye },
   { id: "cycle", label: "Кандидаты", icon: List },
   { id: "spot_vol", label: "Спот", icon: BarChart2 },
-  { id: "liq_cascade", label: "L10 Каскады", icon: Zap },
+  { id: "liq_cascade", label: "Каскады · 1ч", icon: Zap },
   { id: "range_breakout", label: "Range Breakout", icon: List },
   { id: "abneon", label: "ABNeon", icon: List },
 ];
@@ -3757,7 +3757,7 @@ function OwnerCandidates() {
           {tab === "abneon" && <AbneonTab filterQ={filterQ} />}
 
           {tab === "liq_cascade" && (
-            <LiqCascadeTab
+            <LcCapitulationTab
               onSymbolSelect={setSelectedSymbol}
               filterQ={filterQ}
             />

@@ -3,9 +3,12 @@ import {
   db,
   lcObWaitTable,
   liqCascadeWatchTable,
+  patternDecisionSnapshotsTable,
   prescanTrackerTable,
 } from "@workspace/db";
-import { desc, eq, gte, inArray, or } from "drizzle-orm";
+import { and, desc, eq, gte, inArray, or } from "drizzle-orm";
+import { getFutureTickers } from "../lib/bingx.js";
+import { LC_CAP_SOURCE } from "../lib/lc-capitulation.js";
 import { getLiveMarketData } from "../lib/scanner.js";
 import { logger } from "../lib/logger.js";
 import { requireDashboardOwner } from "../middleware/dashboardAccess.js";
@@ -185,6 +188,106 @@ router.get("/liq-cascade", requireDashboardOwner, async (req, res) => {
     res.json({ entries: enriched, waiting, count: enriched.length });
   } catch (err) {
     logger.error({ err }, "GET /liq-cascade failed");
+    res.status(500).json({ error: "Internal server error" });
+  }
+});
+
+/**
+ * Owner 2026-12-11: GET /api/liq-cascade-1h — the LC tab on the 1H capitulation detection (lc-capitulation.ts).
+ * One row per event (coin + candle X) from pattern_decision_snapshots (source lc_capitulation):
+ * waiting for +2% / fired / fell −10% / no confirmation in 24 h / rejected on the candle (with the reason).
+ * ?hours=48 (max 168).
+ */
+router.get("/liq-cascade-1h", requireDashboardOwner, async (req, res) => {
+  try {
+    const hours = Math.min(parseInt((req.query.hours as string) ?? "48") || 48, 168);
+    const rows = await db
+      .select({
+        eventKey: patternDecisionSnapshotsTable.eventKey,
+        symbol: patternDecisionSnapshotsTable.symbol,
+        kind: patternDecisionSnapshotsTable.decisionKind,
+        reason: patternDecisionSnapshotsTable.decisionReason,
+        at: patternDecisionSnapshotsTable.decisionAt,
+        price: patternDecisionSnapshotsTable.entryPrice,
+        metrics: patternDecisionSnapshotsTable.entryMetrics,
+        signalId: patternDecisionSnapshotsTable.signalId,
+      })
+      .from(patternDecisionSnapshotsTable)
+      .where(
+        and(
+          eq(patternDecisionSnapshotsTable.source, LC_CAP_SOURCE),
+          gte(patternDecisionSnapshotsTable.decisionAt, new Date(Date.now() - hours * 3_600_000)),
+        ),
+      )
+      .orderBy(desc(patternDecisionSnapshotsTable.decisionAt))
+      .limit(1000);
+    type Ev = {
+      symbol: string;
+      signalCandle: number;
+      detectedAt: string;
+      status: "waiting" | "fired" | "fell_10pct" | "expired" | "rejected";
+      reason: string | null;
+      signalPrice: number | null;
+      metrics: Record<string, unknown>;
+      entryPrice: number | null;
+      signalId: number | null;
+      closedAt: string | null;
+    };
+    const byEvent = new Map<string, Ev>();
+    for (const r of [...rows].reverse()) {
+      const m = r.eventKey.match(/^lc_cap:(?:watch:)?(.+):(\d+)$/);
+      if (!m) continue;
+      const k = `${m[1]}:${m[2]}`;
+      const metrics = (r.metrics ?? {}) as Record<string, unknown>;
+      const cur = byEvent.get(k);
+      if (r.kind === "watching") {
+        byEvent.set(k, {
+          symbol: r.symbol,
+          signalCandle: Number(m[2]),
+          detectedAt: r.at.toISOString(),
+          status: cur?.status ?? "waiting",
+          reason: cur?.reason ?? null,
+          signalPrice: r.price ?? null,
+          metrics,
+          entryPrice: cur?.entryPrice ?? null,
+          signalId: cur?.signalId ?? null,
+          closedAt: cur?.closedAt ?? null,
+        });
+        continue;
+      }
+      const status: Ev["status"] =
+        r.kind === "fired" ? "fired"
+        : r.kind === "expired" ? "expired"
+        : r.reason === "lc_cap_fell_10pct_before_confirmation" ? "fell_10pct"
+        : "rejected";
+      const conf = (metrics.confirmation ?? {}) as { entryPrice?: number };
+      byEvent.set(k, {
+        symbol: r.symbol,
+        signalCandle: Number(m[2]),
+        detectedAt: cur?.detectedAt ?? r.at.toISOString(),
+        status,
+        reason: r.reason ?? null,
+        signalPrice: cur?.signalPrice ?? (status === "rejected" ? (r.price ?? null) : null),
+        metrics: cur?.metrics ?? metrics,
+        entryPrice: status === "fired" ? (conf.entryPrice ?? r.price ?? null) : null,
+        signalId: r.signalId ?? null,
+        closedAt: status === "rejected" && !cur ? null : r.at.toISOString(),
+      });
+    }
+    const events = [...byEvent.values()].sort((a, b) => b.signalCandle - a.signalCandle || a.symbol.localeCompare(b.symbol));
+    const tickers = events.some((e) => e.status === "waiting") ? await getFutureTickers().catch(() => []) : [];
+    const last = new Map(tickers.map((t) => [t.symbol, Number(t.lastPrice) || null]));
+    res.json({
+      events: events.map((e) => ({
+        ...e,
+        currentPrice: e.status === "waiting" ? (last.get(e.symbol) ?? null) : null,
+        triggerPrice: e.signalPrice ? e.signalPrice * 1.02 : null,
+        cancelPrice: e.signalPrice ? e.signalPrice * 0.9 : null,
+        expiresAt: new Date(e.signalCandle + 25 * 3_600_000).toISOString(),
+      })),
+    });
+  } catch (err) {
+    logger.error({ err }, "GET /liq-cascade-1h failed");
     res.status(500).json({ error: "Internal server error" });
   }
 });
