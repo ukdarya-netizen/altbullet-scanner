@@ -15448,7 +15448,10 @@ export function startWatcher(): void {
           db
             .select()
             .from(trackedSignalsTable)
-            .where(eq(trackedSignalsTable.status, "in_run")),
+            // Owner 2026-12-11 (AT #4170): "active" positions too — with in_run only, this 30 s refresh wiped the
+            // milestone / stop wake prices of every active position, so +5% / +8% / B.U. and stops of active positions
+            // were seen only at the 2-minute fast cycle.
+            .where(inArray(trackedSignalsTable.status, ["active", "in_run"])),
         2,
         2_000,
       );
@@ -15672,22 +15675,15 @@ export function startWatcher(): void {
   let liqCascadeTimer: ReturnType<typeof setTimeout> | null = null;
   const runLiqCascade = async () => {
     if (!liqCascadeTimer) return;
-    if (await deferWhileScannerActive("liq-cascade-watcher")) {
-      liqCascadeTimer = setTimeout(runLiqCascade, LIQ_CASCADE_INTERVAL_MS);
-      return;
-    }
-    try {
-      await runLiqCascadeWatcherJob(
-        (sym) => getPrescanEntry(sym)?.cycleCount ?? null,
-      );
-    } catch (err) {
-      logger.error({ err }, "LiqCascadeWatcherJob error");
-    }
+    // Owner 2026-12-11: the old 15m LC watch (all tickers every 3 min, CoinGlass per coin) no longer feeds any signal —
+    // LC fires only from the 1H capitulation cycle — so its work is switched off to unload the scan. The timer stays:
+    // it is the «watcher running» flag of the IB / LC hourly runners.
+    void runLiqCascadeWatcherJob;
     _jobTimings.liqCascade.lastRunAt = Date.now();
     liqCascadeTimer = setTimeout(runLiqCascade, LIQ_CASCADE_INTERVAL_MS);
   };
   liqCascadeTimer = setTimeout(runLiqCascade, 5 * 60_000);
-  logger.info("Layer 10 Liq Cascade Watch scheduled (3min, first run at 5min)");
+  logger.info("Layer 10 Liq Cascade Watch disabled (owner 2026-12-11: flag timer only, no work)");
 
   // Owner 2026-11-11: the LC fire cycle has its own 1-minute timer. Before, it ran only right after the
   // watcher job, so every deferred watcher run (289 of 586 in 48h) also skipped the fire check, and the
