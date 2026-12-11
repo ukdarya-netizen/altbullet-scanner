@@ -351,7 +351,7 @@ function IbDetectionTfBadge({
   // Owner 2026-12-11: Liquidation Cascade has two detections — on a crash and «встряска в пампе»; each row is tagged.
   if (sentimentKey === "liquidation_cascade") {
     const src = entrySource ?? "";
-    const label = src.includes("lc_pump_shakeout") ? "Встряска в пампе · 1ч" : src.includes("lc_crash") ? "Каскад на обвале · 1ч" : "Каскад · старая детекция";
+    const label = src.includes("lc_capitulation") ? "Капитуляция · 1ч" : src.includes("lc_pump_shakeout") ? "Встряска в пампе · 1ч" : src.includes("lc_crash") ? "Каскад на обвале · 1ч" : "Каскад · старая детекция";
     return (
       <span
         className="mt-1 inline-flex rounded border border-orange-400/30 bg-orange-400/10 px-1 py-0.5 text-[9px] font-medium leading-none text-orange-300"

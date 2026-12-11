@@ -132,28 +132,19 @@ export const PDB_CATALOG: PdbPatternDef[] = [
   },
   {
     key: "liquidation_cascade",
-    rule: "Две детекции на 1ч (с 11.12). Каскад на обвале: ликвидации лонгов за час ≥0,01% капы, рост за 24ч ≤ +5%, свеча каскада ≥5%, красная белая/фиолетовая (Lucy's VSA) свеча в час каскада или белая за 1–2 часа до; затем до 6 часов ждём час, где ликвидации ≤50% пика, свеча белая или фиолетовая и тейкеры фьючерсов покупают — вход на его закрытии. Встряска в пампе: рост за 24ч ≥ +50%, цена не дальше 10% от суточного максимума, свеча ≥8%, ликвидации лонгов за час ≥0,03% капы, за прошлые сутки ≥12 часов с такими выносами, покупки тейкеров за сутки ≥2,68 капы, цена не выше 4ч свинг-максимума больше чем на 0,3 ATR; вход на закрытии часа. Старая 15м детекция выключена.",
+    rule: "Одна детекция на 1ч (с 11.12) — капитуляция с подтверждением. Час X: ликвидации лонгов ≥0,1% капы; свеча X или X−1 ≥8%; цена закрытия X ниже максимума за 24 ч на 20% и больше; в этот же час ≥10 монет с ликвидациями лонгов ≥0,01% капы и свечой ≥3%; доля спота в объёме тейкеров часа ≤3%. Затем до 24 ч ждём +2% от закрытия X — вход по рынку; если цена раньше упала на −10% или прошло 24 ч — отмена. Старые детекции (15м, обвал с ожиданием, встряска в пампе) выключены.",
     stages: [
       {
-        title: "Каскад на обвале (1ч): данные",
-        reasons: [r("lc_crash_mcap_unavailable"), r("lc_crash_liq_unavailable"), r("lc_crash_volume_unavailable"), r("lc_crash_takers_unavailable")],
+        title: "Капитуляция (1ч): данные",
+        reasons: [r("lc_cap_mcap_unavailable"), r("lc_cap_liq_unavailable"), r("lc_cap_takers_unavailable")],
       },
       {
-        title: "Каскад на обвале (1ч): ожидание после каскада",
-        reasons: [r("lc_crash_liq_not_faded"), r("lc_crash_hour_not_bright"), r("lc_crash_futures_takers_not_buying")],
+        title: "Капитуляция (1ч): ликвидации, рынок, спот",
+        reasons: [r("lc_cap_long_liq_below_min"), r("lc_cap_market_not_capitulating"), r("lc_cap_spot_share_high")],
       },
       {
-        title: "Встряска в пампе (1ч): ликвидации, покупки, 4ч структура",
-        reasons: [
-          r("lc_ps_mcap_unavailable"),
-          r("lc_ps_liq_unavailable"),
-          r("lc_ps_long_liq_below_min"),
-          r("lc_ps_few_flushes_24h"),
-          r("lc_ps_takers_unavailable"),
-          r("lc_ps_thin_pump"),
-          r("lc_ps_structure_4h_unavailable"),
-          r("lc_ps_above_4h_swing_high"),
-        ],
+        title: "Подтверждение +2% (до 24 ч)",
+        reasons: [r("lc_cap_waiting_confirmation"), r("lc_cap_fell_10pct_before_confirmation"), r("lc_cap_no_confirmation_24h")],
       },
       { title: "Перед входом", reasons: [r("same_symbol_position_open"), r("tracker_failed")] },
     ],

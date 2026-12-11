@@ -1140,7 +1140,7 @@ export interface AlphaResult {
   /** Owner 2026-12-07: Impulse Buy detection timeframe (two detections: 1H and 30m), shown in the signal. */
   ibDetectionTf?: "1h" | "30m" | null;
   /** Owner 2026-12-11: Liquidation Cascade detection — on a crash (the original one) or «встряска в пампе» (1H). */
-  lcDetection?: "crash" | "pump_shakeout" | null;
+  lcDetection?: "crash" | "pump_shakeout" | "capitulation" | null;
   impulseDecision?: {
     score: number;
     maxScore: number;
@@ -1450,10 +1450,7 @@ export function formatAlphaSignal(
     bullish_accumulation: is4hEarly
       ? "📊🕯 Накопление (4h Grind) — OI + цена, SpotCVD 4h за 4ч+"
       : "📊 Бычье накопление — OI + цена растут, стандартный паттерн",
-    liquidation_cascade:
-      s.lcDetection === "pump_shakeout"
-        ? "💥🔄 Каскад ликвидаций · встряска в пампе — лонги вынесли на растущей монете"
-        : "💥🔄 Каскад ликвидаций · на обвале — ликвидации стихли, покупатели вернулись",
+    liquidation_cascade: "💥🔄 Каскад ликвидаций · капитуляция — рынок вынес лонги, цена отскочила",
     whale_watch: s.sentiment?.includes("Smart Money OB-отскок")
       ? `🐋 Whale Futures — Smart Money OB-отскок (${
           s.sentiment.includes("(1D)") ? "1D" : "4H"
@@ -1752,7 +1749,7 @@ export function formatCompactAlphaSignal(
     // Owner 2026-12-07: IB detection timeframe (1H or 30m).
     s.sentimentKey === "impulse_buy" && s.ibDetectionTf ? `Обнаружение на ${s.ibDetectionTf === "30m" ? "30м" : "1ч"}` : "",
     // Owner 2026-12-11: LC detection — «встряска в пампе» (1ч) or «каскад на обвале».
-    s.sentimentKey === "liquidation_cascade" ? (s.lcDetection === "pump_shakeout" ? "Встряска в пампе · 1ч" : "Каскад на обвале · 1ч") : "",
+    s.sentimentKey === "liquidation_cascade" ? "Капитуляция · 1ч" : "",
   ].filter(Boolean);
   const patternLine =
     patternDetails.length > 0
