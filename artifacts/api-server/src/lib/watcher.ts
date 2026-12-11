@@ -15727,15 +15727,29 @@ export function startWatcher(): void {
   // waiting events checked every minute.
   let lcPsRunning = false;
   let lcPsDoneHour = 0;
+  let lcPumpDoneHour = 0;
   const runLcPs = async () => {
     if (!liqCascadeTimer) return;
     const hourEnd = Math.floor(Date.now() / 3_600_000) * 3_600_000;
     const sinceClose = Date.now() - hourEnd;
-    if (!lcPsRunning && lcPsDoneHour !== hourEnd && sinceClose >= 6 * 60_000 && sinceClose < 40 * 60_000) {
+    const inWindow = sinceClose >= 6 * 60_000 && sinceClose < 55 * 60_000;
+    // Pump part first and never deferred by the main scan: «встряска» enters on the hour close.
+    if (!lcPsRunning && lcPumpDoneHour !== hourEnd && inWindow) {
+      lcPsRunning = true;
+      try {
+        await runLcCapitulationCycle(hourEnd, "pump");
+        lcPumpDoneHour = hourEnd;
+      } catch (err) {
+        logger.error({ err }, "LC/IB pump cycle error");
+      } finally {
+        lcPsRunning = false;
+      }
+    }
+    if (!lcPsRunning && lcPsDoneHour !== hourEnd && inWindow) {
       if (!(await deferWhileScannerActive("lc-hourly"))) {
         lcPsRunning = true;
         try {
-          await runLcCapitulationCycle(hourEnd);
+          await runLcCapitulationCycle(hourEnd, "crash");
           lcPsDoneHour = hourEnd;
         } catch (err) {
           logger.error({ err }, "LC capitulation cycle error");
@@ -15743,9 +15757,9 @@ export function startWatcher(): void {
           lcPsRunning = false;
         }
       }
-    } else if (!lcPsRunning) {
-      await runLcCapMonitor().catch((err) => logger.error({ err }, "LC capitulation monitor error"));
     }
+    // Waiting events (+2% confirmation) are checked every minute, also while the main scan runs.
+    if (!lcPsRunning) await runLcCapMonitor().catch((err) => logger.error({ err }, "LC capitulation monitor error"));
     setTimeout(runLcPs, 60_000);
   };
   setTimeout(runLcPs, 6 * 60_000);
@@ -16986,14 +17000,26 @@ const lcCapDecision = (
     ...(signalId != null ? { signalId } : {}),
   }).catch(() => undefined);
 
-async function runLcCapitulationCycle(hourEnd: number): Promise<void> {
+/**
+ * Owner 2026-12-11: two parts so the pump entries are not late (Stealth AT lesson — on 11.12 the hourly cycle waited
+ * ~10 min behind the main scan, the candle loading itself takes ~2 min):
+ *  - "pump" — встряска в пампе (entry on the hour close) + IB «импульс в пампе»; never deferred by the main scan;
+ *  - "crash" — капитуляция (market count, CoinGlass per coin), deferred while the main scan runs; its entry waits for
+ *    +2% anyway. It reuses the candles the pump part loaded for the same hour.
+ * The BingX ticker 24 h change is NOT used as a pre-filter: it counts from the UTC day candle, not the last 24 h.
+ */
+let lcHourCandles: { hourEnd: number; bySymbol: Map<string, IbSeqCandle[]> } | null = null;
+async function runLcCapitulationCycle(hourEnd: number, part: "pump" | "crash" = "crash"): Promise<void> {
   if (!lcCapRestored) {
     lcCapRestored = true;
     for (const p of await restoreLcCapPending(Date.now()).catch(() => [])) lcCapPending.set(p.symbol, p);
     for (const p of await restoreIbPumpPending(Date.now()).catch(() => [])) ibPumpPending.set(p.symbol, p);
   }
-  const tickers = ((await getFutureTickers()) as { symbol: string; lastPrice: string }[])
+  const allTickers = ((await getFutureTickers()) as { symbol: string; lastPrice: string; priceChangePercent?: string }[])
     .filter((t) => t.symbol.endsWith("-USDT") && t.symbol !== "BTC-USDT" && !isIbSeqBlockedSymbol(t.symbol));
+  const tickers = allTickers;
+  const cached = lcHourCandles?.hourEnd === hourEnd ? lcHourCandles.bySymbol : null;
+  const loaded = new Map<string, IbSeqCandle[]>();
   const X = hourEnd - 3_600_000;
   const all: { symbol: string; candles: IbSeqCandle[]; casc: number }[] = [];
   const ibCands: { symbol: string; candles: IbSeqCandle[]; price: { bodyPct: number; rise24Pct: number } }[] = [];
@@ -17002,21 +17028,23 @@ async function runLcCapitulationCycle(hourEnd: number): Promise<void> {
   const worker = async () => {
     while (cursor < tickers.length) {
       const t = tickers[cursor++]!;
-      const candles25 = await loadClosed1h(t.symbol, hourEnd, IB_PUMP_CANDLES_1H, "1h").catch(() => []);
+      const candles25 = cached?.get(t.symbol) ?? (await loadClosed1h(t.symbol, hourEnd, IB_PUMP_CANDLES_1H, "1h").catch(() => []));
+      if (candles25.length > 0) loaded.set(t.symbol, candles25);
       if (candles25.length < LC_CAP_CANDLES_1H || candles25[candles25.length - 1]!.time !== X) continue;
       const candles = candles25.slice(-LC_CAP_CANDLES_1H);
       all.push({ symbol: t.symbol, candles, casc: lcCapCascRange(candles)! });
-      if (candles25.length === IB_PUMP_CANDLES_1H) {
+      if (part === "pump" && candles25.length === IB_PUMP_CANDLES_1H) {
         const pp = lcPsPriceCheck(candles25);
         if (pp.pass && pp.price) psCands.push({ symbol: t.symbol, candles: candles25, price: pp.price });
       }
-      if (candles25.length === IB_PUMP_CANDLES_1H && !ibPumpPending.has(t.symbol)) {
+      if (part === "pump" && candles25.length === IB_PUMP_CANDLES_1H && !ibPumpPending.has(t.symbol)) {
         const ip = ibPumpPriceCheck(candles25);
         if (ip.pass) ibCands.push({ symbol: t.symbol, candles: candles25, price: ip.price! });
       }
     }
   };
   await Promise.all(Array.from({ length: 8 }, worker));
+  lcHourCandles = { hourEnd, bySymbol: loaded };
 
   const lastPrice = new Map(tickers.map((t) => [t.symbol, Number(t.lastPrice) || 0]));
   const capAtX = async (symbol: string, closeX: number) => {
@@ -17025,6 +17053,7 @@ async function runLcCapitulationCycle(hourEnd: number): Promise<void> {
     return m?.mcap && m.mcap > 0 ? (m.mcap * closeX) / px : null;
   };
 
+  if (part === "crash") {
   const cands = all.filter((a) => lcCapPriceCheck(a.candles).pass && !lcCapPending.has(a.symbol));
   // Market count (rule 4) — only when there is a price candidate; stops at 10.
   let mkt = 0;
@@ -17087,7 +17116,9 @@ async function runLcCapitulationCycle(hourEnd: number): Promise<void> {
     { candle: new Date(X).toISOString(), checked: tickers.length, loaded: all.length, priceCandidates: cands.length, marketCoins: mkt, newWatching: watching, waitingTotal: lcCapPending.size },
     "LC capitulation hourly cycle done",
   );
+  }
 
+  if (part === "pump") {
   // Owner 2026-12-11: the second LC detection «встряска в пампе» (lc-pump-shakeout.ts) on the same candles — entry on the
   // close of the hour, no confirmation.
   let psFired = 0;
@@ -17123,7 +17154,7 @@ async function runLcCapitulationCycle(hourEnd: number): Promise<void> {
       logger.error({ err, symbol }, "LC pump shake-out: candidate failed");
     }
   }
-  logger.info({ candle: new Date(X).toISOString(), priceCandidates: psCands.length, fired: psFired }, "LC pump shake-out hourly cycle done");
+  logger.info({ candle: new Date(X).toISOString(), loaded: all.length, priceCandidates: psCands.length, fired: psFired, minutesAfterClose: Math.round((Date.now() - hourEnd) / 6_000) / 10 }, "LC pump shake-out hourly cycle done");
 
   // Owner 2026-12-11: Impulse Buy «импульс в пампе» on the same candles.
   let ibWatching = 0;
@@ -17172,6 +17203,7 @@ async function runLcCapitulationCycle(hourEnd: number): Promise<void> {
     { candle: new Date(X).toISOString(), priceCandidates: ibCands.length, newWatching: ibWatching, waitingTotal: ibPumpPending.size },
     "IB pump impulse hourly cycle done",
   );
+  }
   await runLcCapMonitor();
 }
 
