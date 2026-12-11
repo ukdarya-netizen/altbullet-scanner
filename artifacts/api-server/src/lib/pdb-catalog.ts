@@ -132,7 +132,7 @@ export const PDB_CATALOG: PdbPatternDef[] = [
   },
   {
     key: "liquidation_cascade",
-    rule: "Каскад лонг-ликвидаций; 15м свеча каскада ≥4%; белая (Lucy's VSA) красная 1ч свеча в час детекции или 2 часа до; ликвидации затухли; вход сразу.",
+    rule: "Две детекции. Каскад на обвале: каскад лонг-ликвидаций; 15м свеча каскада ≥4%; белая (Lucy's VSA) красная 1ч свеча в час детекции или 2 часа до; ликвидации затухли; вход сразу. Встряска в пампе (1ч, с 11.12): рост за 24ч ≥ +50%, цена не дальше 10% от суточного максимума, свеча ≥8%, ликвидации лонгов за час ≥0,03% капы, за прошлые сутки ≥12 часов с такими выносами, покупки тейкеров за сутки ≥2,68 капы, цена не выше 4ч свинг-максимума больше чем на 0,3 ATR; вход на закрытии часа.",
     stages: [
       {
         title: "Поиск каскада",
@@ -171,6 +171,20 @@ export const PDB_CATALOG: PdbPatternDef[] = [
       {
         title: "Перед входом",
         reasons: [r("liquidation_cascade_liq1h_unavailable"), r("same_symbol_position_open")],
+      },
+      {
+        title: "Встряска в пампе (1ч): ликвидации, покупки, 4ч структура",
+        reasons: [
+          r("lc_ps_mcap_unavailable"),
+          r("lc_ps_liq_unavailable"),
+          r("lc_ps_long_liq_below_min"),
+          r("lc_ps_few_flushes_24h"),
+          r("lc_ps_takers_unavailable"),
+          r("lc_ps_thin_pump"),
+          r("lc_ps_structure_4h_unavailable"),
+          r("lc_ps_above_4h_swing_high"),
+          r("tracker_failed"),
+        ],
       },
     ],
   },

@@ -1139,6 +1139,8 @@ export interface AlphaResult {
   lucyVsa?: { tf: string; colour: string | null } | null;
   /** Owner 2026-12-07: Impulse Buy detection timeframe (two detections: 1H and 30m), shown in the signal. */
   ibDetectionTf?: "1h" | "30m" | null;
+  /** Owner 2026-12-11: Liquidation Cascade detection — on a crash (the original one) or «встряска в пампе» (1H). */
+  lcDetection?: "crash" | "pump_shakeout" | null;
   impulseDecision?: {
     score: number;
     maxScore: number;
@@ -1449,7 +1451,9 @@ export function formatAlphaSignal(
       ? "📊🕯 Накопление (4h Grind) — OI + цена, SpotCVD 4h за 4ч+"
       : "📊 Бычье накопление — OI + цена растут, стандартный паттерн",
     liquidation_cascade:
-      "💥🔄 Каскад ликвидаций → разворот — long-ликвидации выдохлись, OI стабилизировался",
+      s.lcDetection === "pump_shakeout"
+        ? "💥🔄 Каскад ликвидаций · встряска в пампе — лонги вынесли на растущей монете"
+        : "💥🔄 Каскад ликвидаций → разворот — long-ликвидации выдохлись, OI стабилизировался",
     whale_watch: s.sentiment?.includes("Smart Money OB-отскок")
       ? `🐋 Whale Futures — Smart Money OB-отскок (${
           s.sentiment.includes("(1D)") ? "1D" : "4H"
@@ -1747,6 +1751,8 @@ export function formatCompactAlphaSignal(
     telegramNeonConfluence(s).replace(/^ · /, ""),
     // Owner 2026-12-07: IB detection timeframe (1H or 30m).
     s.sentimentKey === "impulse_buy" && s.ibDetectionTf ? `Обнаружение на ${s.ibDetectionTf === "30m" ? "30м" : "1ч"}` : "",
+    // Owner 2026-12-11: LC detection — «встряска в пампе» (1ч) or «каскад на обвале».
+    s.sentimentKey === "liquidation_cascade" ? (s.lcDetection === "pump_shakeout" ? "Встряска в пампе · 1ч" : "Каскад на обвале") : "",
   ].filter(Boolean);
   const patternLine =
     patternDetails.length > 0

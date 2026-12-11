@@ -162,7 +162,8 @@ interface SignalHistoryResponse {
   signals: SignalRow[];
 }
 
-/** Owner 2026-12-07: Impulse Buy has two detections — 1H and 30m; the timeframe is shown on every IB row. */
+/** Owner 2026-12-07: Impulse Buy has two detections — 1H and 30m; the timeframe is shown on every IB row.
+ *  Owner 2026-12-11: Liquidation Cascade rows are tagged with their detection too. */
 function IbDetectionTfBadge({
   sentimentKey,
   entrySource,
@@ -170,6 +171,18 @@ function IbDetectionTfBadge({
   sentimentKey: string | null | undefined;
   entrySource: string | null | undefined;
 }) {
+  // Owner 2026-12-11: Liquidation Cascade has two detections — on a crash and «встряска в пампе»; each row is tagged.
+  if (sentimentKey === "liquidation_cascade") {
+    const pump = (entrySource ?? "").includes("lc_pump_shakeout");
+    return (
+      <span
+        className="mt-1 inline-flex rounded border border-orange-400/30 bg-orange-400/10 px-1 py-0.5 text-[9px] font-medium leading-none text-orange-300"
+        title="Какая детекция каскада ликвидаций дала сигнал"
+      >
+        {pump ? "Встряска в пампе · 1ч" : "Каскад на обвале"}
+      </span>
+    );
+  }
   if (sentimentKey !== "impulse_buy" || !entrySource) return null;
   const tf = entrySource.endsWith("_30m") ? "30м" : entrySource.endsWith("_1h") ? "1ч" : null;
   if (!tf) return null;
