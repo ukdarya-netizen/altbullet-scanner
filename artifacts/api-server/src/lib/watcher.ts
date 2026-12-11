@@ -61,17 +61,6 @@ import {
   restoreIbPumpPending,
   type IbPumpPending,
 } from "./ib-pump-impulse.js";
-import {
-  evaluateLcPsFlow,
-  lcPsDistFromSwingHighAtr,
-  lcPsFlowFrom,
-  lcPsPriceCheck,
-  LC_PS_VERSION,
-  loadLcPs4h,
-  loadLcPsBuys24,
-  loadLcPsLiq,
-  type LcPsPrice,
-} from "./lc-pump-shakeout.js";
 import { recordPatternDecisionEvent } from "./pattern-decision-history.js";
 import { isAnalysisBlockedSymbol as isIbSeqBlockedSymbol } from "./excluded-signal-symbols.js";
 import {
@@ -15763,7 +15752,7 @@ export function startWatcher(): void {
     setTimeout(runLcPs, 60_000);
   };
   setTimeout(runLcPs, 6 * 60_000);
-  logger.info("Liquidation Cascade capitulation + pump shake-out + Impulse Buy pump impulse detector scheduled (each closed 1H candle from +6 min, confirmation checked every minute)");
+  logger.info("Liquidation Cascade capitulation + Impulse Buy pump impulse detector scheduled (each closed 1H candle from +6 min, confirmation checked every minute)");
 
   // Price24h refresh every 20 min — пересчитывает lastPrice24h через 1h klines.
   // BingX ticker priceChangePercent считается от суточной свечи (UTC midnight), а не
@@ -16927,30 +16916,6 @@ async function refreshNullEntryMetrics(): Promise<void> {
  */
 const lcCapPending = new Map<string, LcCapPending>();
 let lcCapRestored = false;
-const lcPsKey = (symbol: string, signalCandle: number) => `lc_ps:${symbol}:${signalCandle}`;
-const lcPsDecision = (
-  key: string,
-  symbol: string,
-  decisionKind: "rejected" | "fired",
-  reason: string,
-  entryPrice: number,
-  metrics: Record<string, unknown>,
-  signalId?: number,
-) =>
-  void recordPatternDecisionEvent({
-    eventKey: key,
-    symbol,
-    patternKey: "liquidation_cascade",
-    decisionKind,
-    reason,
-    decisionAt: new Date(),
-    entryPrice,
-    metrics,
-    provenance: { record: "lc_pump_shakeout", capture: "live_1h_close" },
-    source: "lc_pump_shakeout",
-    ...(signalId != null ? { signalId } : {}),
-  }).catch(() => undefined);
-
 /** Owner 2026-12-11: Impulse Buy «импульс в пампе» events waiting for the +2% confirmation (ib-pump-impulse.ts). */
 const ibPumpPending = new Map<string, IbPumpPending>();
 
@@ -17003,7 +16968,7 @@ const lcCapDecision = (
 /**
  * Owner 2026-12-11: two parts so the pump entries are not late (Stealth AT lesson — on 11.12 the hourly cycle waited
  * ~10 min behind the main scan, the candle loading itself takes ~2 min):
- *  - "pump" — встряска в пампе (entry on the hour close) + IB «импульс в пампе»; never deferred by the main scan;
+ *  - "pump" — IB «импульс в пампе» (встряска в пампе removed by the owner 2026-12-11 evening); never deferred by the main scan;
  *  - "crash" — капитуляция (market count, CoinGlass per coin), deferred while the main scan runs; its entry waits for
  *    +2% anyway. It reuses the candles the pump part loaded for the same hour.
  * The BingX ticker 24 h change is NOT used as a pre-filter: it counts from the UTC day candle, not the last 24 h.
@@ -17023,7 +16988,6 @@ async function runLcCapitulationCycle(hourEnd: number, part: "pump" | "crash" = 
   const X = hourEnd - 3_600_000;
   const all: { symbol: string; candles: IbSeqCandle[]; casc: number }[] = [];
   const ibCands: { symbol: string; candles: IbSeqCandle[]; price: { bodyPct: number; rise24Pct: number } }[] = [];
-  const psCands: { symbol: string; candles: IbSeqCandle[]; price: LcPsPrice }[] = [];
   let cursor = 0;
   const worker = async () => {
     while (cursor < tickers.length) {
@@ -17033,10 +16997,6 @@ async function runLcCapitulationCycle(hourEnd: number, part: "pump" | "crash" = 
       if (candles25.length < LC_CAP_CANDLES_1H || candles25[candles25.length - 1]!.time !== X) continue;
       const candles = candles25.slice(-LC_CAP_CANDLES_1H);
       all.push({ symbol: t.symbol, candles, casc: lcCapCascRange(candles)! });
-      if (part === "pump" && candles25.length === IB_PUMP_CANDLES_1H) {
-        const pp = lcPsPriceCheck(candles25);
-        if (pp.pass && pp.price) psCands.push({ symbol: t.symbol, candles: candles25, price: pp.price });
-      }
       if (part === "pump" && candles25.length === IB_PUMP_CANDLES_1H && !ibPumpPending.has(t.symbol)) {
         const ip = ibPumpPriceCheck(candles25);
         if (ip.pass) ibCands.push({ symbol: t.symbol, candles: candles25, price: ip.price! });
@@ -17119,42 +17079,6 @@ async function runLcCapitulationCycle(hourEnd: number, part: "pump" | "crash" = 
   }
 
   if (part === "pump") {
-  // Owner 2026-12-11: the second LC detection «встряска в пампе» (lc-pump-shakeout.ts) on the same candles — entry on the
-  // close of the hour, no confirmation.
-  let psFired = 0;
-  for (const c of psCands) {
-    const symbol = c.symbol;
-    const last = c.candles[c.candles.length - 1]!;
-    const t = tickers.find((x) => x.symbol === symbol);
-    const entryPrice = lastPrice.get(symbol) || last.close;
-    const baseMetrics = {
-      version: LC_PS_VERSION,
-      detection: "pump_shakeout" as const,
-      detectionTf: "1h" as const,
-      signalCandle: new Date(X).toISOString(),
-      candle: { open: last.open, high: last.high, low: last.low, close: last.close },
-      ...c.price,
-    };
-    try {
-      const [mcapRow, liq, buys, c4h] = await Promise.all([
-        fetchMarketCap(symbol).catch(() => null),
-        loadLcPsLiq(symbol, X),
-        loadLcPsBuys24(symbol, X),
-        loadLcPs4h(symbol, hourEnd),
-      ]);
-      const flow = lcPsFlowFrom(mcapRow?.mcap ?? null, liq, c.candles, buys, lcPsDistFromSwingHighAtr(c4h));
-      const fd = evaluateLcPsFlow(flow);
-      const metrics = { ...baseMetrics, flow: { ...flow, ...fd } };
-      if (!fd.pass) {
-        lcPsDecision(lcPsKey(symbol, X), symbol, "rejected", `lc_ps_${fd.reason}`, entryPrice, metrics);
-        continue;
-      }
-      if (t && (await fireLcPumpShakeout(symbol, X, t as { symbol: string; lastPrice: string }, entryPrice, metrics, c.price, flow))) psFired++;
-    } catch (err) {
-      logger.error({ err, symbol }, "LC pump shake-out: candidate failed");
-    }
-  }
-  logger.info({ candle: new Date(X).toISOString(), loaded: all.length, priceCandidates: psCands.length, fired: psFired, minutesAfterClose: Math.round((Date.now() - hourEnd) / 6_000) / 10 }, "LC pump shake-out hourly cycle done");
 
   // Owner 2026-12-11: Impulse Buy «импульс в пампе» on the same candles.
   let ibWatching = 0;
@@ -17257,107 +17181,6 @@ async function runLcCapMonitor(): Promise<void> {
   } finally {
     lcCapMonitorRunning = false;
   }
-}
-
-/** Owner 2026-12-11: LC «встряска в пампе» — insert, track and broadcast on the close of the hour. */
-async function fireLcPumpShakeout(
-  symbol: string,
-  signalCandle: number,
-  t: { symbol: string; lastPrice: string; priceChangePercent?: string; quoteVolume?: string },
-  entryPrice: number,
-  baseMetrics: Record<string, unknown>,
-  pc: LcPsPrice,
-  flow: ReturnType<typeof lcPsFlowFrom>,
-): Promise<boolean> {
-  const key = lcPsKey(symbol, signalCandle);
-  const vol = await loadIbSeqVolumes(symbol, "1h").catch(() => null);
-  const colourCode = vol ? lcCapLucyColour(vol, signalCandle) : null;
-  const colourRu = colourCode ? (LUCY_COLOUR_RU[colourCode] ?? null) : null;
-  const metrics = { ...baseMetrics, lucy1hColour: colourRu };
-  const alphaResult: AlphaResult = {
-    symbol,
-    grade: "alpha",
-    price: entryPrice,
-    priceChange30m: 0,
-    currentVolume: Number(t.quoteVolume) || 0,
-    avgVolume: 0,
-    volumeMultiplier: 0,
-    oiChangePercent: 0,
-    openInterest: null,
-    cmcRank: null,
-    cmcSource: null,
-    cmcAvailable: false,
-    liquidationsUsd: flow.longLiqUsd,
-    liquidationsMultiple: null,
-    coinglassAvailable: true,
-    sentiment: "Liquidation Cascade",
-    sentimentKey: "liquidation_cascade",
-    traderAction: `LONG (встряска в пампе: монета +${pc.rise24Pct.toFixed(0)}% за сутки у максимума, лонги выносили ${flow.flushHours24h} ч из 24, покупки за сутки ${(flow.buy24XMcap ?? 0).toFixed(1)}× капитализации; стоп −10%, Б/У с +8%, трейлинг с +15% на 10 п.п.)`,
-    alphaScore: 0,
-    isContinuing: false,
-    cumulativeOiChange: 0,
-    tradingViewUrl: `https://www.tradingview.com/chart/?symbol=BINGX:${symbol.replace("-", "")}.P`,
-    bingxUrl: `https://bingx.com/en/perpetual/${symbol.replace("-USDT", "")}-USDT/`,
-    marketCapUsd: flow.marketCapUsd,
-    lucyVsa: { tf: "1h", colour: colourRu },
-    lcDetection: "pump_shakeout",
-    scoreBreakdown: `Встряска в пампе · 1ч · рост за сутки +${pc.rise24Pct.toFixed(0)}% · от максимума ${pc.belowHigh24Pct.toFixed(1)}% · ликвидации лонгов ${(flow.longLiqPctMcap ?? 0).toFixed(3)}% капы · выносов за сутки ${flow.flushHours24h} ч`,
-  } as AlphaResult;
-  const rows = await dbWriteStrict("signals/lc_pump_shakeout-insert", () =>
-    db
-      .insert(signalsTable)
-      .values({
-        symbol,
-        type: "alpha",
-        value: 0,
-        threshold: 0,
-        price: entryPrice,
-        priceChangePercent: Number(t.priceChangePercent) || 0,
-        volume24h: Number(t.quoteVolume) || 0,
-        avgVolume: 0,
-        openInterest: null,
-        oiChangePercent: null,
-        tradingViewUrl: alphaResult.tradingViewUrl,
-        sentiment: "Liquidation Cascade",
-        sentimentKey: "liquidation_cascade",
-        alphaScore: 0,
-        isContinuing: false,
-        cumulativeOiChange: null,
-        broadcastWindowKey: `lcps1h:${symbol}:${signalCandle}`,
-        telegramAlertQueued: false,
-        altBulletSnapshotRequestedAt: new Date(),
-        detectedAt: new Date(),
-      } as InsertSignal)
-      .onConflictDoNothing()
-      .returning(),
-  );
-  if (rows.length === 0) return false;
-  const inserted = rows[0]!;
-  const trackResult = await trackSignal({
-    symbol,
-    signalId: inserted.id,
-    signalType: "alpha",
-    sentiment: "Liquidation Cascade",
-    sentimentKey: "liquidation_cascade",
-    alphaScore: 0,
-    entrySource: "scan:lc_pump_shakeout_1h",
-    entryPrice,
-    entryLiqLong1h: flow.longLiqUsd,
-    decisionMetrics: { lcPumpShakeout: metrics, lcDetection: "pump_shakeout", lucy1hColour: colourRu },
-  } as Parameters<typeof trackSignal>[0]);
-  if (trackResult === false || trackResult === "skip") {
-    await discardUntrackedSignal(inserted.id, trackResult === "skip" ? "lc_ps_active_signal_exists" : "lc_ps_tracker_failed");
-    lcPsDecision(key, symbol, "rejected", trackResult === "skip" ? "same_symbol_position_open" : "tracker_failed", entryPrice, metrics);
-    return false;
-  }
-  await broadcastBatchAlert([{ ...alphaResult, signalId: inserted.id } as AlphaResult], { eventKey: `signal:${inserted.id}` });
-  scheduleAltBulletIndicatorSnapshot({ signalId: inserted.id, symbol, sentimentKey: "liquidation_cascade" });
-  await dbWriteStrict("signals/alert-queued", () =>
-    db.update(signalsTable).set({ telegramAlertQueued: true }).where(eq(signalsTable.id, inserted.id)),
-  );
-  lcPsDecision(key, symbol, "fired", "ok", entryPrice, metrics, inserted.id);
-  logger.info({ symbol, rise24: pc.rise24Pct, flushHours: flow.flushHours24h, price: entryPrice }, "💥 LC pump shake-out fired");
-  return true;
 }
 
 async function fireIbPumpImpulse(
