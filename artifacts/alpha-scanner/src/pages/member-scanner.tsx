@@ -41,7 +41,7 @@ const MEMBER_LAYER_DESC: Record<string, string> = {
   L7: "Монеты, которые бот продолжает отслеживать",
   L8: "Устойчивый рост без откатов",
   L8b: "Лидеры по росту открытого интереса за сутки",
-  L10: "Фоновый пул каскадов ликвидаций",
+  L10: "Каскады ликвидаций: монеты, которые ждут подтверждения отскока",
 };
 
 type Layer = {
@@ -66,7 +66,7 @@ const TABS = [
   { id: "oi_watch", label: "OI Watch", icon: Eye },
   { id: "cycle", label: "Кандидаты", icon: List },
   { id: "spot_vol", label: "Спот", icon: BarChart2 },
-  { id: "liq_cascade", label: "L10 Каскады", icon: Zap },
+  { id: "liq_cascade", label: "Каскады · 1ч", icon: Zap },
   { id: "range_breakout", label: "Range Breakout", icon: List },
   { id: "abneon", label: "ABNeon", icon: List },
 ] as const;

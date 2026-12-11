@@ -41,6 +41,7 @@ import {
   getScannerCandidatesCacheKey,
   normalizeMemberSearchQuery,
 } from "../lib/scanner-candidates-view.js";
+import { restoreLcCapPending } from "../lib/lc-capitulation.js";
 import {
   sendDailyReport,
   sendWeeklyDigest,
@@ -542,15 +543,14 @@ router.get("/scanner/candidates", async (req, res) => {
     }
     const data = await getScannerCandidates();
     if (!isOwner) {
-      const liqCascadeRows = await db
-        .select({ symbol: liqCascadeWatchTable.symbol })
-        .from(liqCascadeWatchTable)
-        .where(eq(liqCascadeWatchTable.status, "watching"));
+      // Owner 2026-12-11: the LC list = coins of the 1H capitulation detection waiting for the +2% confirmation
+      // (the old 15m watch pool is no longer filled).
+      const lcWaiting = await restoreLcCapPending(Date.now()).catch(() => []);
       const result = buildMemberScannerCandidatesResponse(
         data,
         offset,
         limit,
-        liqCascadeRows.map((row) => row.symbol),
+        lcWaiting.map((row) => row.symbol),
         normalizedQuery,
       );
       setCached(cacheKey, result, 20_000);
