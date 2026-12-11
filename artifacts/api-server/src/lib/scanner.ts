@@ -1008,6 +1008,7 @@ async function runStealthNeonRecheck(now = Date.now()): Promise<void> {
         },
         "Stealth ABNeon level breakout: bright after the persisted volume re-read",
       );
+      requestEarlyScan("stealth_neon_level_bright_reread", claimed.symbol);
     }
   }
 }
@@ -1282,6 +1283,7 @@ async function runStealthNeonLevel(now = Date.now()): Promise<void> {
                   if (bright) {
                     rememberNeonLevelBreakout(volumeEvent);
                     passes.push(`${symbol}:${cross.tf}:${read.colour}`);
+                    requestEarlyScan("stealth_neon_level_bright", symbol);
                     setStealthV2Verdict(symbol, "stealth_v2_passed_waiting_fire", "deferred", { hourPair: volumeEvent.hourPair ?? null });
                   } else {
                     stats.notBright++;
@@ -3796,6 +3798,27 @@ interface SymbolSignalState {
 const signalHistory = new Map<string, SymbolSignalState>();
 
 let scanTimer: ReturnType<typeof setTimeout> | null = null;
+
+/**
+ * Owner 2026-12-11 (AT #4170: the breakout was bright at 12:09 Dubai, the signal came with the 12:30 scan at 12:33):
+ * a Stealth ABNeon breakout that is ready to fire starts the main scan now instead of waiting for the next 30-min slot.
+ * The confirmed-fire path itself is unchanged (all its checks run in the scan). Not when a scan is running or the next
+ * one starts within 3 min; at most once per 5 min; the next regular slot stays as it was.
+ */
+let earlyScanRequestedAt = 0;
+function requestEarlyScan(reason: string, symbol: string): void {
+  if (!state.running || state.isScanning || !scanTimer) return;
+  if (scannerCycleSettlementFence.isPending()) return;
+  const now = Date.now();
+  const next = state.nextScanAt?.getTime() ?? 0;
+  if (next - now < 3 * 60_000) return;
+  if (now - earlyScanRequestedAt < 5 * 60_000) return;
+  earlyScanRequestedAt = now;
+  clearTimeout(scanTimer);
+  state.nextScanAt = new Date(now + 1000);
+  scanTimer = setTimeout(scheduledScan, 1000);
+  logger.info({ reason, symbol, regularNextScanAt: new Date(next).toISOString() }, "Early scan requested: a Stealth breakout is ready to fire");
+}
 let lastScanHeartbeatTimer: ReturnType<typeof setInterval> | null = null;
 let autoRangeBackgroundWarmupTimer: ReturnType<typeof setInterval> | null =
   null;
