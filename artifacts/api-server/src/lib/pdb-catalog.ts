@@ -132,45 +132,15 @@ export const PDB_CATALOG: PdbPatternDef[] = [
   },
   {
     key: "liquidation_cascade",
-    rule: "Две детекции. Каскад на обвале: каскад лонг-ликвидаций; 15м свеча каскада ≥4%; белая (Lucy's VSA) красная 1ч свеча в час детекции или 2 часа до; ликвидации затухли; вход сразу. Встряска в пампе (1ч, с 11.12): рост за 24ч ≥ +50%, цена не дальше 10% от суточного максимума, свеча ≥8%, ликвидации лонгов за час ≥0,03% капы, за прошлые сутки ≥12 часов с такими выносами, покупки тейкеров за сутки ≥2,68 капы, цена не выше 4ч свинг-максимума больше чем на 0,3 ATR; вход на закрытии часа.",
+    rule: "Две детекции на 1ч (с 11.12). Каскад на обвале: ликвидации лонгов за час ≥0,01% капы, рост за 24ч ≤ +5%, свеча каскада ≥5%, красная белая/фиолетовая (Lucy's VSA) свеча в час каскада или белая за 1–2 часа до; затем до 6 часов ждём час, где ликвидации ≤50% пика, свеча белая или фиолетовая и тейкеры фьючерсов покупают — вход на его закрытии. Встряска в пампе: рост за 24ч ≥ +50%, цена не дальше 10% от суточного максимума, свеча ≥8%, ликвидации лонгов за час ≥0,03% капы, за прошлые сутки ≥12 часов с такими выносами, покупки тейкеров за сутки ≥2,68 капы, цена не выше 4ч свинг-максимума больше чем на 0,3 ATR; вход на закрытии часа. Старая 15м детекция выключена.",
     stages: [
       {
-        title: "Поиск каскада",
-        reasons: [
-          r("aggregated_volume_unavailable"),
-          r("quote_volume_below_min"),
-          r("ticker_unavailable"),
-          r("price_not_dumping"),
-          r("liq_data_unavailable"),
-          r("long_liq_1h_below_min"),
-          r("long_liq_24h_missing_or_zero"),
-        ],
+        title: "Каскад на обвале (1ч): данные",
+        reasons: [r("lc_crash_mcap_unavailable"), r("lc_crash_liq_unavailable"), r("lc_crash_volume_unavailable"), r("lc_crash_takers_unavailable")],
       },
       {
-        title: "Каскад найден — наблюдение",
-        reasons: [r("liq_spike", "watching"), r("liq_order_stream", "watching"), r("no_signal_72h", "info")],
-      },
-      {
-        title: "Проверки каскада",
-        reasons: [r("no_liquidations_at_detect"), r("no_price"), r("price24h_crash")],
-      },
-      {
-        title: "Свеча каскада 15м",
-        reasons: [r("detection_candle_unavailable"), r("detection_candle_too_small"), r("detection_candle_entry_window_passed")],
-      },
-      {
-        title: "Объём Lucy's VSA — белая или фиолетовая красная 1ч",
-        reasons: [
-          r("white_hour_candle_unavailable"),
-          r("white_hour_volume_unavailable"),
-          r("detection_hour_white_green"),
-          r("detection_hour_not_white"),
-        ],
-      },
-      { title: "Затухание ликвидаций", reasons: [r("liq_not_decayed")] },
-      {
-        title: "Перед входом",
-        reasons: [r("liquidation_cascade_liq1h_unavailable"), r("same_symbol_position_open")],
+        title: "Каскад на обвале (1ч): ожидание после каскада",
+        reasons: [r("lc_crash_liq_not_faded"), r("lc_crash_hour_not_bright"), r("lc_crash_futures_takers_not_buying")],
       },
       {
         title: "Встряска в пампе (1ч): ликвидации, покупки, 4ч структура",
@@ -183,9 +153,9 @@ export const PDB_CATALOG: PdbPatternDef[] = [
           r("lc_ps_thin_pump"),
           r("lc_ps_structure_4h_unavailable"),
           r("lc_ps_above_4h_swing_high"),
-          r("tracker_failed"),
         ],
       },
+      { title: "Перед входом", reasons: [r("same_symbol_position_open"), r("tracker_failed")] },
     ],
   },
 ];
