@@ -67,23 +67,7 @@ export const RELAY_PATTERN_RULES = Object.fromEntries(
         trailingExitAction: "close_remaining_position",
         maxWatchDays: getMaxWatchDays(key),
         expiryExitPrice: "observed_market_quote",
-        ...(key === "impulse_buy"
-          ? {
-              runner: {
-                policyVersion: IMPULSE_RUNNER_POLICY_VERSION,
-                coreFraction: IMPULSE_RUNNER_CORE_WEIGHT,
-                runnerFraction: 1 - IMPULSE_RUNNER_CORE_WEIGHT,
-                coreExit: "take_profit_at_first_target",
-                coreTakeProfitPct: IMPULSE_RUNNER_CORE_TAKE_PCT,
-                afterCoreEmergencyStop: "original_entry_breakeven",
-                trailingActivationPct: IMPULSE_RUNNER_TRAILING_ACTIVATION_PCT,
-                trailingGapPercentagePoints: IMPULSE_RUNNER_TRAILING_GAP_PCT,
-                trailingGapBasis: "percentage_points_of_entry_pnl",
-                maxAgeHoursFromOriginalEntry: 120,
-                expiryExitPrice: "observed_market_quote",
-              },
-            }
-          : {}),
+        // Owner 2026-12-11: IB has no core take / runner any more — managed as LC (B.U. +8%, trailing +15% / 10 p.p.).
       },
     ];
   }),
@@ -97,8 +81,6 @@ export const BTC_RELAY_PATTERN_RULES = Object.fromEntries(
   RELAY_PATTERN_KEYS.map((key) => {
     const exit = getExitProfile(key, "BTC-USDT");
     const baseRules = { ...RELAY_PATTERN_RULES[key] };
-    // BTC has one stop ladder; the altcoin impulse runner must not replace it.
-    delete baseRules.runner;
     return [
       key,
       {

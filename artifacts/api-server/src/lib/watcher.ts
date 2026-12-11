@@ -22,21 +22,10 @@ import {
 import { maybeRecordStealthHourlySnapshot } from "./stealth-hourly-snapshots.js";
 import { attachLcDefenseSignal, scheduleLcDefenseMetrics } from "./lc-defense-metrics.js";
 import {
-  evaluateIbVsaSeq,
-  evaluateIbFlow,
-  loadIbCandleTakers,
-  type IbFlow,
-  ibSeqPriceQualifies,
-  IB_SEQ_COOLDOWN_MS,
-  IB_SEQ_VERSION,
-  IB_SEQ30_VERSION,
-  IB_SEQ_TF_MS,
-  type IbSeqTf,
   type IbSeqCandle,
   loadClosed1h,
   loadIbSeqVolumes,
   LUCY_COLOUR_RU,
-  recordIbSeqCycleStat,
 } from "./ib-vsa-seq.js";
 import {
   lcCapCascRange,
@@ -58,6 +47,20 @@ import {
   restoreLcCapPending,
   type LcCapPending,
 } from "./lc-capitulation.js";
+import {
+  ibPumpFinalKey,
+  ibPumpPendingFrom,
+  ibPumpPriceCheck,
+  ibPumpWatchKey,
+  IB_PUMP_BRIGHT,
+  IB_PUMP_CANDLES_1H,
+  IB_PUMP_MIN_OI_4H_PCT,
+  IB_PUMP_SOURCE,
+  IB_PUMP_VERSION,
+  loadIbPumpOi4h,
+  restoreIbPumpPending,
+  type IbPumpPending,
+} from "./ib-pump-impulse.js";
 import { recordPatternDecisionEvent } from "./pattern-decision-history.js";
 import { isAnalysisBlockedSymbol as isIbSeqBlockedSymbol } from "./excluded-signal-symbols.js";
 import {
@@ -15709,46 +15712,8 @@ export function startWatcher(): void {
   void runLiqCascadeFire;
   logger.info("Layer 10 Liq Cascade fire cycle disabled (owner 2026-12-11: LC fires from the 1H capitulation cycle)");
 
-  // Owner 2026-12-04: Impulse Buy detection v2 — three green 1H candles with bright Lucy's VSA volume, the last one
-  // white, its body ≥2% (ib-vsa-seq.ts). Checked once per closed hour, from 4 minutes after the close (CoinGlass
-  // settles the hour); every worker may run it, the signal's broadcast window key keeps one signal per coin and hour.
-  // Owner 2026-12-07: plus a 30m detection (same rule, last 30m body ≤5%) on every closed 30m candle; on the hour the
-  // 1H cycle runs first, then the 30m one; the 72 h per-coin cooldown keeps one IB per coin (whichever fired first).
-  let ibSeqRunning = false;
-  let ibSeqDoneHour = 0;
-  let ibSeq30Done = 0;
-  const runIbSeq = async () => {
-    if (!liqCascadeTimer) return;
-    const hourEnd = Math.floor(Date.now() / 3_600_000) * 3_600_000;
-    const sinceClose = Date.now() - hourEnd;
-    const halfEnd = Math.floor(Date.now() / 1_800_000) * 1_800_000;
-    const sinceHalf = Date.now() - halfEnd;
-    // Owner 2026-12-08: the 1H IB detection is removed — only the 30m one runs.
-    const due1h = false && ibSeqDoneHour !== hourEnd && sinceClose >= 4 * 60_000 && sinceClose < 40 * 60_000;
-    const due30 = ibSeq30Done !== halfEnd && sinceHalf >= 4 * 60_000 && sinceHalf < 25 * 60_000;
-    if (!ibSeqRunning && (due1h || due30)) {
-      if (!(await deferWhileScannerActive("ib-vsa-seq"))) {
-        ibSeqRunning = true;
-        try {
-          if (due1h) {
-            await runIbVsaSeqCycle(hourEnd, "1h");
-            ibSeqDoneHour = hourEnd;
-          }
-          if (due30) {
-            await runIbVsaSeqCycle(halfEnd, "30m");
-            ibSeq30Done = halfEnd;
-          }
-        } catch (err) {
-          logger.error({ err }, "IB VSA sequence cycle error");
-        } finally {
-          ibSeqRunning = false;
-        }
-      }
-    }
-    setTimeout(runIbSeq, 60_000);
-  };
-  setTimeout(runIbSeq, 5 * 60_000);
-  logger.info("Impulse Buy VSA sequence detector scheduled (1H each closed hour, 30m each closed half hour, from +4 min)");
+  // Owner 2026-12-11: the 30m Impulse Buy VSA-sequence detection is removed — IB («импульс в пампе», ib-pump-impulse.ts)
+  // runs in the hourly LC/IB cycle below.
 
   // Owner 2026-12-11: Liquidation Cascade — the only LC detection «капитуляция» with +2% confirmation
   // (lc-capitulation.ts). Events once per closed hour from +6 min (CoinGlass settles the hour; IB runs at +4);
@@ -15777,7 +15742,7 @@ export function startWatcher(): void {
     setTimeout(runLcPs, 60_000);
   };
   setTimeout(runLcPs, 6 * 60_000);
-  logger.info("Liquidation Cascade capitulation detector scheduled (each closed 1H candle from +6 min, confirmation checked every minute)");
+  logger.info("Liquidation Cascade capitulation + Impulse Buy pump impulse detector scheduled (each closed 1H candle from +6 min, confirmation checked every minute)");
 
   // Price24h refresh every 20 min — пересчитывает lastPrice24h через 1h klines.
   // BingX ticker priceChangePercent считается от суточной свечи (UTC midnight), а не
@@ -16932,215 +16897,6 @@ async function refreshNullEntryMetrics(): Promise<void> {
   }
 }
 
-/**
- * Owner 2026-12-04: Impulse Buy v2 cycle for the 1H candle that closed at `hourEnd` (ib-vsa-seq.ts).
- * Price pre-check on BingX 1H candles for every USDT future, then CoinGlass volume only for the coins that pass it.
- * One IB per coin per 72 h; an open position on the coin is left to trackSignal's same-symbol guard.
- */
-async function runIbVsaSeqCycle(hourEnd: number, tf: IbSeqTf = "1h"): Promise<void> {
-  const tickers = ((await getFutureTickers()) as { symbol: string; lastPrice: string; priceChangePercent?: string; quoteVolume?: string }[])
-    .filter((t) => t.symbol.endsWith("-USDT") && !isIbSeqBlockedSymbol(t.symbol));
-  const signalCandle = hourEnd - IB_SEQ_TF_MS[tf];
-  const is30 = tf === "30m";
-  const tfRu = is30 ? "30м" : "1ч";
-  const seqVersion = is30 ? IB_SEQ30_VERSION : IB_SEQ_VERSION;
-  const eventPrefix = is30 ? "ib_seq30" : "ib_seq";
-  const capture = is30 ? "live_30m_close" : "live_1h_close";
-  const priced: { t: (typeof tickers)[number]; candles: Awaited<ReturnType<typeof loadClosed1h>> }[] = [];
-  let cursor = 0;
-  const worker = async () => {
-    while (cursor < tickers.length) {
-      const t = tickers[cursor++]!;
-      const candles = await loadClosed1h(t.symbol, hourEnd, 3, tf).catch(() => []);
-      if (candles.length === 3 && candles[2]!.time === signalCandle && ibSeqPriceQualifies(candles)) priced.push({ t, candles });
-    }
-  };
-  await Promise.all(Array.from({ length: 6 }, worker));
-  let fired = 0;
-  for (const { t, candles } of priced) {
-    const symbol = t.symbol;
-    try {
-      const recent = await db
-        .select({ id: trackedSignalsTable.id })
-        .from(trackedSignalsTable)
-        .where(
-          and(
-            eq(trackedSignalsTable.symbol, symbol),
-            eq(trackedSignalsTable.sentimentKey, "impulse_buy"),
-            gt(trackedSignalsTable.detectedAt, new Date(Date.now() - IB_SEQ_COOLDOWN_MS)),
-            sql`${trackedSignalsTable.status}::text <> 'reclassified'`,
-          ),
-        )
-        .limit(1);
-      const vol = recent.length > 0 ? null : await loadIbSeqVolumes(symbol, tf);
-      const decision = recent.length > 0 ? null : evaluateIbVsaSeq(candles, vol ?? new Map(), tf);
-      let reason = recent.length > 0 ? "ib_seq_cooldown_72h" : decision!.pass ? "ok" : `ib_seq_${decision!.reason}`;
-      // Owner 2026-12-08: the flow of the signal candle — takers > 0 (futures, spot when it exists), CVD 15m and 30m +.
-      let flow: (IbFlow & { pass: boolean; reason: string }) | null = null;
-      // Owner 2026-12-08: the flow is also recorded for the «body > 5%» rejects (record only — they stay rejected),
-      // so the champions among them can be checked against the takers / CVD later.
-      const bodyReject = decision != null && !decision.pass && decision.reason === "last_body_gt_5pct";
-      if (decision?.pass || bodyReject) {
-        const [tk, health] = await Promise.all([
-          loadIbCandleTakers(symbol, signalCandle, IB_SEQ_TF_MS[tf], Date.now()),
-          _fetchSignalHealth(symbol, Number(t.lastPrice) || candles[2]!.close).catch(() => null),
-        ]);
-        const f: IbFlow = {
-          ...tk,
-          cvd15m: typeof health?.cvd15m === "boolean" ? health.cvd15m : null,
-          cvd30m: typeof health?.cvd30m === "boolean" ? health.cvd30m : null,
-          cvdSource: (health as { cvdSource?: string } | null)?.cvdSource ?? null,
-        };
-        const fd = evaluateIbFlow(f);
-        flow = { ...f, ...fd };
-        if (!fd.pass && !bodyReject) reason = `ib_seq_${fd.reason}`;
-      }
-      const passed = decision?.pass === true && (flow == null || flow.pass);
-      const metrics = {
-        version: seqVersion,
-        detectionTf: tf,
-        signalCandle: new Date(signalCandle).toISOString(),
-        candles: candles.map((c) => ({ time: new Date(c.time).toISOString(), open: c.open, high: c.high, low: c.low, close: c.close })),
-        ...(decision && decision.colours ? decision : {}),
-        ...(flow ? { flow } : {}),
-      };
-      if (!passed) {
-        void recordPatternDecisionEvent({
-          eventKey: `${eventPrefix}:${symbol}:${signalCandle}`,
-          symbol,
-          patternKey: "impulse_buy",
-          decisionKind: "rejected",
-          reason,
-          decisionAt: new Date(),
-          entryPrice: Number(t.lastPrice) || candles[2]!.close,
-          metrics,
-          provenance: { record: "ib_vsa_seq", capture },
-          source: "ib_vsa_seq",
-        }).catch(() => undefined);
-        continue;
-      }
-      const d = decision as Extract<typeof decision, { colours: string[] }>;
-      const price = Number(t.lastPrice) || candles[2]!.close;
-      const colourText = d.colours.map((c) => LUCY_COLOUR_RU[c] ?? c).join(" → ");
-      const traderAction = `LONG (обнаружение на ${tfRu}: 3 зелёные ${is30 ? "30-минутные" : "часовые"} свечи подряд с ярким объёмом Lucy's VSA: ${colourText}; тело последней +${d.bodiesPct[2]!.toFixed(1)}%; стоп −10%, БУ с +10%, на +10% фиксация 50%, остаток: трейлинг с +20% на 20 п.п.)`;
-      const alphaResult: AlphaResult = {
-        symbol,
-        grade: "alpha",
-        price,
-        priceChange30m: 0,
-        currentVolume: Number(t.quoteVolume) || 0,
-        avgVolume: 0,
-        volumeMultiplier: 0,
-        oiChangePercent: 0,
-        openInterest: null,
-        cmcRank: null,
-        cmcSource: null,
-        cmcAvailable: false,
-        liquidationsUsd: null,
-        liquidationsMultiple: null,
-        coinglassAvailable: true,
-        sentiment: "Impulse Buy",
-        sentimentKey: "impulse_buy",
-        traderAction,
-        alphaScore: 0,
-        isContinuing: false,
-        cumulativeOiChange: 0,
-        tradingViewUrl: `https://www.tradingview.com/chart/?symbol=BINGX:${symbol.replace("-", "")}.P`,
-        bingxUrl: `https://bingx.com/en/perpetual/${symbol.replace("-USDT", "")}-USDT/`,
-        lucyVsa: { tf, colour: LUCY_COLOUR_RU[d.colours[2]!] ?? null },
-        ibDetectionTf: tf,
-        scoreBreakdown: `Обнаружение на ${tfRu} · объём Lucy's VSA ${tfRu}: ${colourText} · рост за 3 свечи +${d.seriesRisePct.toFixed(1)}%`,
-      } as AlphaResult;
-      const rows = await dbWriteStrict("signals/ib-vsa-seq-insert", () =>
-        db
-          .insert(signalsTable)
-          .values({
-            symbol,
-            type: "alpha",
-            value: 0,
-            threshold: 0,
-            price,
-            priceChangePercent: Number(t.priceChangePercent) || 0,
-            volume24h: Number(t.quoteVolume) || 0,
-            avgVolume: 0,
-            openInterest: null,
-            oiChangePercent: null,
-            tradingViewUrl: alphaResult.tradingViewUrl,
-            sentiment: "Impulse Buy",
-            sentimentKey: "impulse_buy",
-            alphaScore: 0,
-            isContinuing: false,
-            cumulativeOiChange: null,
-            broadcastWindowKey: `${is30 ? "ib30m" : "ib1h"}:${symbol}:${signalCandle}`,
-            telegramAlertQueued: false,
-            altBulletSnapshotRequestedAt: new Date(),
-            detectedAt: new Date(),
-          } as InsertSignal)
-          .onConflictDoNothing()
-          .returning(),
-      );
-      if (rows.length === 0) continue; // another worker already fired this coin for this hour
-      const inserted = rows[0]!;
-      const trackResult = await trackSignal({
-        symbol,
-        signalId: inserted.id,
-        signalType: "alpha",
-        sentiment: "Impulse Buy",
-        sentimentKey: "impulse_buy",
-        alphaScore: 0,
-        entrySource: `scan:ib_vsa_seq_${tf}`,
-        entryPrice: price,
-        decisionMetrics: {
-          ibVsaSeq: metrics,
-          ibDetectionTf: tf,
-          ...(is30
-            ? { lucy30mColour: LUCY_COLOUR_RU[d.colours[2]!] ?? null }
-            : { lucy1hColour: LUCY_COLOUR_RU[d.colours[2]!] ?? null }),
-        },
-      } as Parameters<typeof trackSignal>[0]);
-      if (trackResult === false || trackResult === "skip") {
-        await discardUntrackedSignal(inserted.id, trackResult === "skip" ? "ib_seq_active_signal_exists" : "ib_seq_tracker_failed");
-        void recordPatternDecisionEvent({
-          eventKey: `${eventPrefix}:${symbol}:${signalCandle}`,
-          symbol,
-          patternKey: "impulse_buy",
-          decisionKind: "rejected",
-          reason: trackResult === "skip" ? "same_symbol_position_open" : "tracker_failed",
-          decisionAt: new Date(),
-          entryPrice: price,
-          metrics,
-          provenance: { record: "ib_vsa_seq", capture },
-          source: "ib_vsa_seq",
-        }).catch(() => undefined);
-        continue;
-      }
-      await broadcastBatchAlert([{ ...alphaResult, signalId: inserted.id } as AlphaResult], { eventKey: `signal:${inserted.id}` });
-      scheduleAltBulletIndicatorSnapshot({ signalId: inserted.id, symbol, sentimentKey: "impulse_buy" });
-      await dbWriteStrict("signals/alert-queued", () =>
-        db.update(signalsTable).set({ telegramAlertQueued: true }).where(eq(signalsTable.id, inserted.id)),
-      );
-      void recordPatternDecisionEvent({
-        eventKey: `${eventPrefix}:${symbol}:${signalCandle}`,
-        symbol,
-        patternKey: "impulse_buy",
-        decisionKind: "fired",
-        reason: "ok",
-        decisionAt: new Date(),
-        entryPrice: price,
-        metrics,
-        provenance: { record: "ib_vsa_seq", capture },
-        source: "ib_vsa_seq",
-        signalId: inserted.id,
-      }).catch(() => undefined);
-      fired++;
-      logger.info({ symbol, tf, colours: d.colours, bodies: d.bodiesPct, price }, `⚡ IMPULSE BUY v2: ${tf} bright-volume sequence fired`);
-    } catch (err) {
-      logger.error({ err, symbol }, "IB VSA sequence: candidate failed");
-    }
-  }
-  recordIbSeqCycleStat({ hourEnd, tf, checked: tickers.length, priceQualified: priced.length, fired });
-  logger.info({ tf, candle: new Date(signalCandle).toISOString(), checked: tickers.length, priceQualified: priced.length, fired }, "IB VSA sequence cycle done");
-}
 
 /**
  * Owner 2026-12-11: Liquidation Cascade — the only LC detection «капитуляция» with confirmation (lc-capitulation.ts).
@@ -17150,6 +16906,31 @@ async function runIbVsaSeqCycle(hourEnd: number, tf: IbSeqTf = "1h"): Promise<vo
  */
 const lcCapPending = new Map<string, LcCapPending>();
 let lcCapRestored = false;
+/** Owner 2026-12-11: Impulse Buy «импульс в пампе» events waiting for the +2% confirmation (ib-pump-impulse.ts). */
+const ibPumpPending = new Map<string, IbPumpPending>();
+
+const ibPumpDecision = (
+  key: string,
+  symbol: string,
+  decisionKind: "rejected" | "fired" | "watching" | "expired",
+  reason: string,
+  entryPrice: number,
+  metrics: Record<string, unknown>,
+  signalId?: number,
+) =>
+  void recordPatternDecisionEvent({
+    eventKey: key,
+    symbol,
+    patternKey: "impulse_buy",
+    decisionKind,
+    reason,
+    decisionAt: new Date(),
+    entryPrice,
+    metrics,
+    provenance: { record: IB_PUMP_SOURCE, capture: "live_1h_close" },
+    source: IB_PUMP_SOURCE,
+    ...(signalId != null ? { signalId } : {}),
+  }).catch(() => undefined);
 
 const lcCapDecision = (
   key: string,
@@ -17178,18 +16959,25 @@ async function runLcCapitulationCycle(hourEnd: number): Promise<void> {
   if (!lcCapRestored) {
     lcCapRestored = true;
     for (const p of await restoreLcCapPending(Date.now()).catch(() => [])) lcCapPending.set(p.symbol, p);
+    for (const p of await restoreIbPumpPending(Date.now()).catch(() => [])) ibPumpPending.set(p.symbol, p);
   }
   const tickers = ((await getFutureTickers()) as { symbol: string; lastPrice: string }[])
     .filter((t) => t.symbol.endsWith("-USDT") && t.symbol !== "BTC-USDT" && !isIbSeqBlockedSymbol(t.symbol));
   const X = hourEnd - 3_600_000;
   const all: { symbol: string; candles: IbSeqCandle[]; casc: number }[] = [];
+  const ibCands: { symbol: string; candles: IbSeqCandle[]; price: { bodyPct: number; rise24Pct: number } }[] = [];
   let cursor = 0;
   const worker = async () => {
     while (cursor < tickers.length) {
       const t = tickers[cursor++]!;
-      const candles = await loadClosed1h(t.symbol, hourEnd, LC_CAP_CANDLES_1H, "1h").catch(() => []);
-      if (candles.length < LC_CAP_CANDLES_1H || candles[candles.length - 1]!.time !== X) continue;
+      const candles25 = await loadClosed1h(t.symbol, hourEnd, IB_PUMP_CANDLES_1H, "1h").catch(() => []);
+      if (candles25.length < LC_CAP_CANDLES_1H || candles25[candles25.length - 1]!.time !== X) continue;
+      const candles = candles25.slice(-LC_CAP_CANDLES_1H);
       all.push({ symbol: t.symbol, candles, casc: lcCapCascRange(candles)! });
+      if (candles25.length === IB_PUMP_CANDLES_1H && !ibPumpPending.has(t.symbol)) {
+        const ip = ibPumpPriceCheck(candles25);
+        if (ip.pass) ibCands.push({ symbol: t.symbol, candles: candles25, price: ip.price! });
+      }
     }
   };
   await Promise.all(Array.from({ length: 8 }, worker));
@@ -17263,13 +17051,61 @@ async function runLcCapitulationCycle(hourEnd: number): Promise<void> {
     { candle: new Date(X).toISOString(), checked: tickers.length, loaded: all.length, priceCandidates: cands.length, marketCoins: mkt, newWatching: watching, waitingTotal: lcCapPending.size },
     "LC capitulation hourly cycle done",
   );
+
+  // Owner 2026-12-11: Impulse Buy «импульс в пампе» on the same candles.
+  let ibWatching = 0;
+  for (const c of ibCands) {
+    const symbol = c.symbol;
+    const last = c.candles[c.candles.length - 1]!;
+    const key = ibPumpFinalKey(symbol, X);
+    try {
+      const vol = await loadIbSeqVolumes(symbol, "1h").catch(() => null);
+      const colour = vol ? lcCapLucyColour(vol, X) : null;
+      const baseMetrics: Record<string, unknown> = {
+        version: IB_PUMP_VERSION,
+        detection: "pump_impulse",
+        detectionTf: "1h",
+        signalCandle: new Date(X).toISOString(),
+        candle: { open: last.open, high: last.high, low: last.low, close: last.close },
+        ...c.price,
+        lucy1hColourCode: colour,
+      };
+      if (!colour) {
+        ibPumpDecision(key, symbol, "rejected", "ib_pump_volume_unavailable", last.close, baseMetrics);
+        continue;
+      }
+      if (!IB_PUMP_BRIGHT.has(colour)) {
+        ibPumpDecision(key, symbol, "rejected", "ib_pump_not_bright", last.close, baseMetrics);
+        continue;
+      }
+      const oi = await loadIbPumpOi4h(symbol, X);
+      const metrics = { ...baseMetrics, ...oi };
+      if (oi.oi4hPct == null) {
+        ibPumpDecision(key, symbol, "rejected", "ib_pump_oi_unavailable", last.close, metrics);
+        continue;
+      }
+      if (oi.oi4hPct < IB_PUMP_MIN_OI_4H_PCT) {
+        ibPumpDecision(key, symbol, "rejected", "ib_pump_oi_4h_low", last.close, metrics);
+        continue;
+      }
+      ibPumpPending.set(symbol, ibPumpPendingFrom(symbol, X, last.close, metrics));
+      ibPumpDecision(ibPumpWatchKey(symbol, X), symbol, "watching", "ib_pump_waiting_confirmation", last.close, metrics);
+      ibWatching++;
+    } catch (err) {
+      logger.error({ err, symbol }, "IB pump impulse: candidate failed");
+    }
+  }
+  logger.info(
+    { candle: new Date(X).toISOString(), priceCandidates: ibCands.length, newWatching: ibWatching, waitingTotal: ibPumpPending.size },
+    "IB pump impulse hourly cycle done",
+  );
   await runLcCapMonitor();
 }
 
 let lcCapMonitorRunning = false;
 /** Every minute: confirm (+2%), cancel (−10%) or expire (24 h) the waiting events. */
 async function runLcCapMonitor(): Promise<void> {
-  if (lcCapMonitorRunning || lcCapPending.size === 0) return;
+  if (lcCapMonitorRunning || (lcCapPending.size === 0 && ibPumpPending.size === 0)) return;
   lcCapMonitorRunning = true;
   try {
     const tickers = (await getFutureTickers()) as { symbol: string; lastPrice: string; priceChangePercent?: string; quoteVolume?: string }[];
@@ -17294,9 +17130,122 @@ async function runLcCapMonitor(): Promise<void> {
       lcCapPending.delete(p.symbol);
       await fireLcCapitulation(p, t, px).catch((err) => logger.error({ err, symbol: p.symbol }, "LC capitulation: fire failed"));
     }
+    for (const p of [...ibPumpPending.values()]) {
+      const key = ibPumpFinalKey(p.symbol, p.signalCandle);
+      const t = bySym.get(p.symbol);
+      const px = Number(t?.lastPrice) || 0;
+      if (now >= p.expiresAt) {
+        ibPumpPending.delete(p.symbol);
+        ibPumpDecision(key, p.symbol, "expired", "ib_pump_no_confirmation_24h", p.signalPrice, { ...p.metrics, lastPrice: px });
+        continue;
+      }
+      if (!t || !(px > 0)) continue;
+      if (px <= p.cancelPrice) {
+        ibPumpPending.delete(p.symbol);
+        ibPumpDecision(key, p.symbol, "rejected", "ib_pump_fell_10pct_before_confirmation", p.signalPrice, { ...p.metrics, lastPrice: px });
+        continue;
+      }
+      if (px < p.triggerPrice) continue;
+      ibPumpPending.delete(p.symbol);
+      await fireIbPumpImpulse(p, t, px).catch((err) => logger.error({ err, symbol: p.symbol }, "IB pump impulse: fire failed"));
+    }
   } finally {
     lcCapMonitorRunning = false;
   }
+}
+
+async function fireIbPumpImpulse(
+  p: IbPumpPending,
+  t: { symbol: string; lastPrice: string; priceChangePercent?: string; quoteVolume?: string },
+  entryPrice: number,
+): Promise<void> {
+  const symbol = p.symbol;
+  const key = ibPumpFinalKey(symbol, p.signalCandle);
+  const waitHours = Math.max(0, Math.round((Date.now() - (p.signalCandle + 3_600_000)) / 3_600_000));
+  const m = p.metrics as { rise24Pct?: number; bodyPct?: number; oi4hPct?: number; lucy1hColourCode?: string };
+  const colourRu = m.lucy1hColourCode ? (LUCY_COLOUR_RU[m.lucy1hColourCode] ?? null) : null;
+  const metrics = { ...p.metrics, confirmation: { signalPrice: p.signalPrice, triggerPrice: p.triggerPrice, entryPrice, waitHours }, lucy1hColour: colourRu };
+  const alphaResult: AlphaResult = {
+    symbol,
+    grade: "alpha",
+    price: entryPrice,
+    priceChange30m: 0,
+    currentVolume: Number(t.quoteVolume) || 0,
+    avgVolume: 0,
+    volumeMultiplier: 0,
+    oiChangePercent: m.oi4hPct ?? 0,
+    openInterest: null,
+    cmcRank: null,
+    cmcSource: null,
+    cmcAvailable: false,
+    liquidationsUsd: null,
+    liquidationsMultiple: null,
+    coinglassAvailable: true,
+    sentiment: "Impulse Buy",
+    sentimentKey: "impulse_buy",
+    traderAction: `LONG (импульс в пампе: монета +${(m.rise24Pct ?? 0).toFixed(0)}% за сутки, ${colourRu ?? "яркая"} часовая свеча +${(m.bodyPct ?? 0).toFixed(1)}%, OI за 4ч +${(m.oi4hPct ?? 0).toFixed(0)}%; через ${waitHours} ч цена дала +2% — вход; стоп −10%, Б/У с +8%, трейлинг с +15% на 10 п.п.)`,
+    alphaScore: 0,
+    isContinuing: false,
+    cumulativeOiChange: 0,
+    tradingViewUrl: `https://www.tradingview.com/chart/?symbol=BINGX:${symbol.replace("-", "")}.P`,
+    bingxUrl: `https://bingx.com/en/perpetual/${symbol.replace("-USDT", "")}-USDT/`,
+    lucyVsa: { tf: "1h", colour: colourRu },
+    ibDetectionTf: "1h",
+    scoreBreakdown: `Импульс в пампе · 1ч · рост за сутки +${(m.rise24Pct ?? 0).toFixed(0)}% · свеча +${(m.bodyPct ?? 0).toFixed(1)}% · OI 4ч +${(m.oi4hPct ?? 0).toFixed(0)}% · подтверждение +2% через ${waitHours} ч`,
+  } as AlphaResult;
+  const rows = await dbWriteStrict("signals/ib_pump-insert", () =>
+    db
+      .insert(signalsTable)
+      .values({
+        symbol,
+        type: "alpha",
+        value: 0,
+        threshold: 0,
+        price: entryPrice,
+        priceChangePercent: Number(t.priceChangePercent) || 0,
+        volume24h: Number(t.quoteVolume) || 0,
+        avgVolume: 0,
+        openInterest: null,
+        oiChangePercent: null,
+        tradingViewUrl: alphaResult.tradingViewUrl,
+        sentiment: "Impulse Buy",
+        sentimentKey: "impulse_buy",
+        alphaScore: 0,
+        isContinuing: false,
+        cumulativeOiChange: null,
+        broadcastWindowKey: `ibpump1h:${symbol}:${p.signalCandle}`,
+        telegramAlertQueued: false,
+        altBulletSnapshotRequestedAt: new Date(),
+        detectedAt: new Date(),
+      } as InsertSignal)
+      .onConflictDoNothing()
+      .returning(),
+  );
+  if (rows.length === 0) return;
+  const inserted = rows[0]!;
+  const trackResult = await trackSignal({
+    symbol,
+    signalId: inserted.id,
+    signalType: "alpha",
+    sentiment: "Impulse Buy",
+    sentimentKey: "impulse_buy",
+    alphaScore: 0,
+    entrySource: "scan:ib_pump_impulse_1h",
+    entryPrice,
+    decisionMetrics: { ibPumpImpulse: metrics, ibDetection: "pump_impulse", ibDetectionTf: "1h", lucy1hColour: colourRu },
+  } as Parameters<typeof trackSignal>[0]);
+  if (trackResult === false || trackResult === "skip") {
+    await discardUntrackedSignal(inserted.id, trackResult === "skip" ? "ib_pump_active_signal_exists" : "ib_pump_tracker_failed");
+    ibPumpDecision(key, symbol, "rejected", trackResult === "skip" ? "same_symbol_position_open" : "tracker_failed", entryPrice, metrics);
+    return;
+  }
+  await broadcastBatchAlert([{ ...alphaResult, signalId: inserted.id } as AlphaResult], { eventKey: `signal:${inserted.id}` });
+  scheduleAltBulletIndicatorSnapshot({ signalId: inserted.id, symbol, sentimentKey: "impulse_buy" });
+  await dbWriteStrict("signals/alert-queued", () =>
+    db.update(signalsTable).set({ telegramAlertQueued: true }).where(eq(signalsTable.id, inserted.id)),
+  );
+  ibPumpDecision(key, symbol, "fired", "ok", entryPrice, metrics, inserted.id);
+  logger.info({ symbol, signalPrice: p.signalPrice, entryPrice, waitHours }, "⚡ IB pump impulse fired");
 }
 
 async function fireLcCapitulation(

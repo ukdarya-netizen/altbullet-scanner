@@ -18,27 +18,15 @@ export const IB_PRICE_NOT_QUALIFIED = "ib_seq_price_not_qualified";
 export const PDB_CATALOG: PdbPatternDef[] = [
   {
     key: "impulse_buy",
-    rule: "Одна детекция на 30м (с 08.12): 3 зелёные 30м свечи подряд, тело последней 2–5%; объём Lucy's VSA (агрегированный) у всех трёх яркий (оранжевый, фиолетовый или белый — последняя любая из них). Плюс поток сигнальной свечи: тейкеры фьючерсов > 0, тейкеры спота > 0 (если спот есть), дельта (CVD) 15м и 30м положительная. Детекция на 1ч убрана.",
+    rule: "Одна детекция на 1ч (с 11.12) — импульс в пампе с подтверждением. Свеча X: зелёная, тело ≥2%; Lucy's VSA X яркая (оранжевая, фиолетовая или белая); закрытие X ≥ +50% к закрытию X−24; OI CoinGlass (1ч) X ≥ +20% к X−4. Затем до 24 ч ждём +2% от закрытия X — вход по рынку; −10% раньше или 24 ч — отмена. Выход как у LC: стоп −10%, Б/У +8%, трейлинг с +15% на 10 п.п., 4 дня. Детекция 30м (серия ярких свечей) выключена.",
     stages: [
-      { title: "Цена: 3 зелёные 30м свечи, тело последней 2–5%", reasons: [r(IB_PRICE_NOT_QUALIFIED, "info")] },
+      { title: "Объём Lucy's VSA (1ч)", reasons: [r("ib_pump_volume_unavailable"), r("ib_pump_not_bright")] },
+      { title: "OI за 4ч", reasons: [r("ib_pump_oi_unavailable"), r("ib_pump_oi_4h_low")] },
       {
-        title: "Объём Lucy's VSA (30м)",
-        reasons: [r("ib_seq_volume_unavailable"), r("ib_seq_not_all_bright"), r("ib_seq_last_body_gt_5pct")],
+        title: "Подтверждение +2% (до 24 ч)",
+        reasons: [r("ib_pump_waiting_confirmation"), r("ib_pump_fell_10pct_before_confirmation"), r("ib_pump_no_confirmation_24h")],
       },
-      {
-        title: "Поток сигнальной свечи: тейкеры и дельта",
-        reasons: [
-          r("ib_seq_takers_unavailable"),
-          r("ib_seq_futures_takers_not_positive"),
-          r("ib_seq_spot_takers_not_positive"),
-          r("ib_seq_cvd_unavailable"),
-          r("ib_seq_cvd_not_positive"),
-        ],
-      },
-      {
-        title: "Перед входом",
-        reasons: [r("ib_seq_cooldown_72h"), r("same_symbol_position_open"), r("tracker_failed")],
-      },
+      { title: "Перед входом", reasons: [r("same_symbol_position_open"), r("tracker_failed")] },
     ],
   },
   {

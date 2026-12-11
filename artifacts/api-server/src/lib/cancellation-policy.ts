@@ -90,17 +90,15 @@ const DEDICATED_POLICIES: Record<
   },
   impulse_buy: {
     pattern: "impulse_buy",
-    // Impulse Buy's historical cancellations do not support the generic
-    // one-hour stale path. The newer dedicated forward cohort also showed that
-    // CVD-only cancellation can remove later recoveries, so keep the six-hour
-    // smart path but require complete entry CVD plus current CVD/OI evidence.
+    // Owner 2026-12-11: IB («импульс в пампе») is managed as LC — no CVD smart cancellation, the 4-day time exit
+    // (max-age 120 h as LC, not binding). Studied exit: stop −10%, B.U. +8%, trailing +15% / 10 p.p., 96 h.
     automaticCancellationEnabled: true,
     staleGraceHours: null,
-    smartGraceHours: 6,
-    smartCancelEnabled: true,
-    maxAgeHours: 72,
-    smartPnlThreshold: -2,
-    smartOiHoldPct: 1,
+    smartGraceHours: 24,
+    smartCancelEnabled: false,
+    maxAgeHours: 120,
+    smartPnlThreshold: -4,
+    smartOiHoldPct: 0,
     requiresCompleteConfirmation: true,
   },
   price_led_momentum: {

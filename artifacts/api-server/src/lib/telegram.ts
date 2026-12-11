@@ -163,9 +163,9 @@ export function buildSignalManagementLine(
   if (sentimentKey === "neon_support_bounce") {
     return `🛡 <b>Сопровождение:</b> БУ с +${beActivation}% · трейлинг с +${exitProfile.trailingActivation}% на ${exitProfile.trailingGap} п.п. ниже пика · отмена, если 4H закроется под уровнем`;
   }
-  // Owner 2026-11-26 / 2026-11-29 / 2026-12-05: IB B.U. at +10%, core (50%) taken at +10%; the runner (50%) keeps B.U., trailing +20% / 20 p.p.
+  // Owner 2026-12-11: IB («импульс в пампе») — the LC exit, no core take.
   if (sentimentKey === "impulse_buy") {
-    return `🛡 <b>Сопровождение:</b> БУ с +${beActivation}% · на +10% фиксация ${Math.round(IMPULSE_RUNNER_CORE_WEIGHT * 100)}% позиции · остаток ${Math.round(IMPULSE_RUNNER_RUNNER_WEIGHT * 100)}%: стоп в Б/У, трейлинг с +${IMPULSE_RUNNER_TRAILING_ACTIVATION_PCT}% на ${IMPULSE_RUNNER_TRAILING_GAP_PCT} п.п. ниже пика, максимум 5 дней`;
+    return `🛡 <b>Сопровождение:</b> БУ с +${beActivation}% · трейлинг с +${exitProfile.trailingActivation}% на ${exitProfile.trailingGap} п.п. ниже пика · максимум 4 дня`;
   }
   const protectionPlan = hasNoProfitStopPromotion(sentimentKey)
     ? `БУ с +${beActivation}%`
@@ -1360,6 +1360,7 @@ async function resolveLucyVsa(s: AlphaResult): Promise<NonNullable<AlphaResult["
     return { tf: "1h", colour: typeof pair === "string" && /^[WMOAYN]{1,2}$/.test(pair) ? pair : null };
   }
   if (s.sentimentKey === "impulse_buy") {
+    if (dm.ibDetection === "pump_impulse") return { tf: "1h", colour: dm.lucy1hColour ?? null };
     const c = (s.impulseDecision as { lucy30mColour?: string | null } | undefined)?.lucy30mColour ?? dm.lucy30mColour ?? null;
     return { tf: "30m", colour: c };
   }
@@ -1460,16 +1461,14 @@ export function formatAlphaSignal(
     neon_support_bounce: NEON_SUPPORT_BOUNCE_TELEGRAM_NAME,
     price_led_momentum: PRICE_LED_MOMENTUM_TELEGRAM_NAME,
     // Owner 2026-12-07: IB has two detections — the timeframe is shown next to the name.
-    impulse_buy: s.ibDetectionTf
-      ? `${IMPULSE_BUY_TELEGRAM_NAME} · обнаружение на ${s.ibDetectionTf === "30m" ? "30м" : "1ч"}`
-      : IMPULSE_BUY_TELEGRAM_NAME,
+    impulse_buy: `${IMPULSE_BUY_TELEGRAM_NAME} · импульс в пампе`,
   };
 
   // Длительность отработки (от → до; LC — реальные данные n=44; остальные — оценка)
   const _PATTERN_DURATION: Record<string, string> = {
     stealth_breakout: "от 2ч до 10ч",
     price_led_momentum: "от 3ч до 14ч",
-    impulse_buy: "до 5 дней",
+    impulse_buy: "до 4 дней",
     balanced_grind: "от 5ч до 18ч",
     bullish_accumulation: "от 4ч до 16ч",
     liquidation_cascade: "от 10ч до 4д",
@@ -1575,9 +1574,7 @@ export function formatAlphaSignal(
         ? s.symbol === "BTC-USDT" || s.symbol === "BTCUSDT"
           ? null
           : policy.policyVersion === undefined
-            ? policy.entryPolicyVersion === null
-              ? null
-              : IMPULSE_RUNNER_POLICY_VERSION
+            ? null
             : policy.policyVersion
         : null,
     entryPolicyVersion:
@@ -1747,7 +1744,7 @@ export function formatCompactAlphaSignal(
     telegramReentryLabel(s).replace(/^ · /, ""),
     telegramNeonConfluence(s).replace(/^ · /, ""),
     // Owner 2026-12-07: IB detection timeframe (1H or 30m).
-    s.sentimentKey === "impulse_buy" && s.ibDetectionTf ? `Обнаружение на ${s.ibDetectionTf === "30m" ? "30м" : "1ч"}` : "",
+    s.sentimentKey === "impulse_buy" ? "Импульс в пампе · 1ч" : "",
     // Owner 2026-12-11: LC detection — «встряска в пампе» (1ч) or «каскад на обвале».
     s.sentimentKey === "liquidation_cascade" ? "Капитуляция · 1ч" : "",
   ].filter(Boolean);
@@ -1790,9 +1787,7 @@ export function formatCompactAlphaSignal(
         ? s.symbol === "BTC-USDT" || s.symbol === "BTCUSDT"
           ? null
           : policy.policyVersion === undefined
-            ? policy.entryPolicyVersion === null
-              ? null
-              : IMPULSE_RUNNER_POLICY_VERSION
+            ? null
             : policy.policyVersion
         : null,
     entryPolicyVersion:

@@ -262,9 +262,9 @@ export function getBuStopMilestone(
   if (sentimentKey === "liquidation_cascade") {
     return 8;
   }
-  // Owner 2026-12-05: Impulse Buy B.U. only at +10% (with the core take), no B.U. at +5% (impulse-runner-policy.ts).
+  // Owner 2026-12-11: Impulse Buy («импульс в пампе») — the LC exit: B.U. at +8%, trailing from +15% at 10 p.p.
   if (sentimentKey === "impulse_buy") {
-    return 10;
+    return 8;
   }
   return PARTIAL_TARGET;
 }

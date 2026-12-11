@@ -149,9 +149,10 @@ export function selectImpulseRunnerPolicy(input: {
   sentimentKey: string | null | undefined;
   isShort?: boolean | null;
 }): typeof IMPULSE_RUNNER_POLICY_VERSION | null {
-  return input.sentimentKey === "impulse_buy" && input.isShort !== true
-    ? IMPULSE_RUNNER_POLICY_VERSION
-    : null;
+  // Owner 2026-12-11: new IB («импульс в пампе») uses the LC exit — no core take / runner. Open runner rows keep their
+  // persisted policy_version and their own management.
+  void input;
+  return null;
 }
 
 export function isImpulseRunnerPolicy(
