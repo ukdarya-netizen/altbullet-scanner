@@ -85,6 +85,7 @@ import {
   drainCoinsMarketsLoadStats,
   loadCycleCoinsMarketsSnapshot,
   refreshAggregatedVolume24h,
+  getCoinsMarketsOiRow,
 } from "./coinglass_vol24h.js";
 import {
   prefetchNetflowBatch,
@@ -1349,8 +1350,200 @@ async function runStealthNeonLevelWork(now = Date.now()): Promise<void> {
   if (!STEALTH_NEON_LEVEL_LIVE) return;
   await runStealthNeonLevel(now);
   await runStealthNeonRecheck(now);
+  // Owner 2026-12-11: fire ready breakouts right away (every 30 s), not with the main scan.
+  await fireStealthNeonLevelDirect();
 }
 const STEALTH_FH_SCAN_DELAY_MS = 45_000;
+
+/**
+ * Owner 2026-12-11 (BSB / PHAROS 16:13, AT 12:33 Dubai): a Stealth ABNeon breakout that is ready to fire (bright volume)
+ * fires right here, from the Stealth cycle, instead of waiting until the main scan reaches its queue (~9 min into the
+ * scan, and the scan starts at every 4H close). Same rules as the scan's confirmed fire for this Stealth: no spot / mcap
+ * / taker gates (Stealth is exempt there), stop −8% from the entry price, one active Stealth per coin, 24 h TTL, the same
+ * broadcast window key (so the scan cannot fire it a second time). Switch: STEALTH_NEON_DIRECT_FIRE = false returns the
+ * firing to the main scan.
+ */
+const STEALTH_NEON_DIRECT_FIRE = true;
+let stealthNeonDirectRunning = false;
+async function fireStealthNeonLevelDirect(): Promise<void> {
+  if (!STEALTH_NEON_DIRECT_FIRE || !STEALTH_NEON_LEVEL_LIVE || stealthNeonDirectRunning) return;
+  stealthNeonDirectRunning = true;
+  try {
+    const ready = await listReadyStealthNeonLevelEvents(100).catch(() => [] as PersistedStealthNeonLevelEvent[]);
+    for (const queued of ready) {
+      const ev = queued.event;
+      if (!ev) continue; // the scan blocks invalid rows
+      try {
+        if (Date.now() > stealthNeonLevelEventCloseAt(ev) + STEALTH_NEON_LEVEL_EVENT_TTL_MS) continue; // the scan expires it
+        const active = await db
+          .select({ id: trackedSignalsTable.id })
+          .from(trackedSignalsTable)
+          .where(
+            and(
+              eq(trackedSignalsTable.symbol, ev.symbol),
+              eq(trackedSignalsTable.sentimentKey, "stealth_breakout"),
+              inArray(trackedSignalsTable.status, ["active", "in_run"]),
+            ),
+          )
+          .limit(1);
+        if (active.length > 0) continue; // the scan resolves duplicates / recoveries
+        const entryPrice = await getFreshPrice(ev.symbol, ev.close);
+        const stopPrice = entryPrice * (1 - NEON_LEVEL_STOP_PCT / 100);
+        if (!(entryPrice > 0) || !(entryPrice * 0.997 > stopPrice)) continue;
+        const oiRow = getCoinsMarketsOiRow(ev.symbol, 30 * 60_000);
+        let oi1h: number | null = prescanTracker.get(ev.symbol)?.lastOi1h ?? oiRow?.oiChange1h ?? null;
+        if (oi1h == null || !Number.isFinite(oi1h)) {
+          const live = await Promise.race([
+            getCoinglassOI(ev.symbol, ev.close).catch(() => null),
+            new Promise<null>((res) => setTimeout(() => res(null), 8000)),
+          ]);
+          oi1h = live?.available && live.oiChange1h != null && Number.isFinite(live.oiChange1h) ? live.oiChange1h : null;
+        }
+        const [fsVol, mcapData] = await Promise.all([
+          getFsVolume(ev.symbol, { priority: "critical" }).catch(() => null),
+          fetchMarketCap(ev.symbol).catch(() => null),
+        ]);
+        const spotVol24h = fsVol?.spotVolUsd24h ?? null;
+        const marketCapUsd = mcapData?.mcap ?? null;
+        const tfLabel = neonLevelTfLabel(ev.tf);
+        const pr = (v: number | null | undefined) => (v == null || !Number.isFinite(v) ? "—" : v.toPrecision(6));
+        const decisionMetrics = {
+          stealthNeonLevel: {
+            version: NEON_VSA_VERSION,
+            volumeColour: ev.volumeColour ?? null,
+            hourPair: ev.hourPair ?? null,
+            tf: ev.tf,
+            candleOpenAt: new Date(ev.candleTime).toISOString(),
+            candleOpen: ev.open,
+            candleClose: ev.close,
+            prevClose: ev.prevClose,
+            levelTop: ev.level.top,
+            levelBottom: ev.level.bottom,
+            levelPivots: ev.level.count,
+            crossed: ev.crossed,
+            nextResistance: ev.nextResistance,
+            zones: ev.zones,
+            stopPrice: ev.stopPrice,
+            detectedAt: new Date(ev.detectedAt).toISOString(),
+            queueCandidateId: queued.id,
+            queueCandidateKey: queued.candidateKey,
+            firedBy: "stealth_cycle_direct",
+            oi1hAtFire: oi1h,
+          },
+        };
+        const traderAction = `LONG (пробой зоны ABNeon ${pr(ev.level.bottom)}–${pr(ev.level.top)} на закрытой свече ${tfLabel}, две часовые свечи на ярком объёме Lucy's VSA, вторая фиолетовая или белая; закрытие ${pr(ev.close)}; следующее сопротивление ${ev.nextResistance ? `${pr(ev.nextResistance.bottom)}–${pr(ev.nextResistance.top)}` : "нет"}; стоп −${NEON_LEVEL_STOP_PCT}% от цены входа)`;
+        const bwKey = `${ev.symbol}:stealth-neon-level:${queued.id}`;
+        const rows = await dbWriteStrict("signals/stealth-neon-direct-insert", () =>
+          db
+            .insert(signalsTable)
+            .values({
+              symbol: ev.symbol,
+              type: "alpha",
+              value: 0,
+              threshold: 0,
+              price: entryPrice,
+              priceChangePercent: 0,
+              volume24h: ev.quoteVolume24h ?? 0,
+              avgVolume: 0,
+              openInterest: oiRow?.oiUsd ?? null,
+              oiChangePercent: oiRow?.oiChange30m ?? null,
+              tradingViewUrl: `https://www.tradingview.com/chart/?symbol=BINGX:${ev.symbol.replace("-", "")}.P`,
+              sentiment: "Stealth Breakout",
+              sentimentKey: "stealth_breakout",
+              alphaScore: 0,
+              isContinuing: false,
+              cumulativeOiChange: null,
+              broadcastWindowKey: bwKey,
+              telegramAlertQueued: false,
+              altBulletSnapshotRequestedAt: new Date(),
+              detectedAt: new Date(),
+            } as typeof signalsTable.$inferInsert)
+            .onConflictDoNothing()
+            .returning(),
+        );
+        if (rows.length === 0) continue; // already fired by the scan
+        const inserted = rows[0]!;
+        const tracked = await trackSignal({
+          symbol: ev.symbol,
+          signalId: inserted.id,
+          fixedStopPrice: stopPrice,
+          signalType: "alpha",
+          sentiment: "Stealth Breakout",
+          sentimentKey: "stealth_breakout",
+          stealthDetectionMethod: ev.method,
+          allowConcurrentOtherPatternSameSymbol: true,
+          alphaScore: 0,
+          entrySource: "scan:stealth_neon_direct",
+          entryPrice,
+          decisionMetrics,
+          entryOi: oiRow?.oiUsd && oiRow.oiUsd > 0 ? oiRow.oiUsd : null,
+          marketCapUsd,
+          entryOi30m: prescanTracker.get(ev.symbol)?.lastOi30m ?? oiRow?.oiChange30m ?? null,
+          entryOi1h: oi1h,
+          entryOi4h: prescanTracker.get(ev.symbol)?.lastOi4h ?? oiRow?.oiChange4h ?? null,
+          entrySpotVol24h: spotVol24h,
+          entrySpotMcapPct: spotVol24h !== null && marketCapUsd ? (spotVol24h / marketCapUsd) * 100 : null,
+        } as Parameters<typeof trackSignal>[0]);
+        if (tracked === false || tracked === "skip") {
+          await discardUntrackedSignal(inserted.id, tracked === "skip" ? "duplicate_or_post_pump" : "tracker_persist_failed");
+          if (tracked === "skip") {
+            await finishStealthNeonLevelCandidate({ id: queued.id, status: "blocked", reason: "confirmed_fire_duplicate_or_post_pump" }).catch(() => false);
+          }
+          continue;
+        }
+        const alpha = {
+          symbol: ev.symbol,
+          grade: "alpha",
+          price: entryPrice,
+          priceChange30m: 0,
+          currentVolume: ev.quoteVolume24h ?? 0,
+          avgVolume: 0,
+          volumeMultiplier: 0,
+          oiChangePercent: oiRow?.oiChange30m ?? 0,
+          openInterest: oiRow?.oiUsd ?? null,
+          cmcRank: null,
+          cmcSource: null,
+          cmcAvailable: false,
+          liquidationsUsd: null,
+          liquidationsMultiple: null,
+          coinglassAvailable: true,
+          sentiment: "Stealth Breakout",
+          sentimentKey: "stealth_breakout",
+          traderAction,
+          alphaScore: 0,
+          isContinuing: false,
+          cumulativeOiChange: 0,
+          tradingViewUrl: `https://www.tradingview.com/chart/?symbol=BINGX:${ev.symbol.replace("-", "")}.P`,
+          bingxUrl: `https://bingx.com/en/perpetual/${ev.symbol.replace("-USDT", "")}-USDT/`,
+          stealthDetectionMethod: ev.method,
+          decisionMetrics,
+          spotVol24h,
+          marketCapUsd,
+          entryOb: consumeObAtFire(ev.symbol),
+          signalId: inserted.id,
+        } as unknown as Parameters<typeof broadcastBatchAlert>[0][number];
+        const enqueued = await broadcastBatchAlert([alpha], { eventKey: `signal:${inserted.id}` });
+        scheduleAltBulletIndicatorSnapshot({ signalId: inserted.id, symbol: ev.symbol, sentimentKey: "stealth_breakout" });
+        if (enqueued <= 0) {
+          logger.error({ symbol: ev.symbol, signalId: inserted.id }, "Stealth ABNeon direct fire: Telegram enqueue returned zero");
+          continue;
+        }
+        await finishStealthNeonLevelCandidate({ id: queued.id, status: "fired", reason: `signal:${inserted.id}:telegram_outbox_queued:direct` }).catch(() => false);
+        await dbWriteStrict("signals/alert-queued", () =>
+          db.update(signalsTable).set({ telegramAlertQueued: true }).where(eq(signalsTable.id, inserted.id)),
+        );
+        logger.info(
+          { symbol: ev.symbol, tf: ev.tf, entryPrice, stopPrice, candidateId: queued.id, signalId: inserted.id, minutesAfterClose: Math.round((Date.now() - stealthNeonLevelEventCloseAt(ev)) / 6_000) / 10 },
+          "✅ STEALTH ABNeon direct fire from the Stealth cycle",
+        );
+      } catch (err) {
+        logger.error({ err, symbol: ev.symbol, candidateId: queued.id }, "Stealth ABNeon direct fire failed; the scan will retry the queued event");
+      }
+    }
+  } finally {
+    stealthNeonDirectRunning = false;
+  }
+}
 const STEALTH_FH_HOUR_MS = 60 * 60_000;
 const stealthFreshHighQueue = new Map<
   string,
