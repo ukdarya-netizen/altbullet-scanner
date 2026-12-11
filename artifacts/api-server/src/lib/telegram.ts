@@ -1451,7 +1451,10 @@ export function formatAlphaSignal(
     bullish_accumulation: is4hEarly
       ? "📊🕯 Накопление (4h Grind) — OI + цена, SpotCVD 4h за 4ч+"
       : "📊 Бычье накопление — OI + цена растут, стандартный паттерн",
-    liquidation_cascade: "💥🔄 Каскад ликвидаций · капитуляция — рынок вынес лонги, цена отскочила",
+    liquidation_cascade:
+      s.lcDetection === "pump_shakeout"
+        ? "💥🔄 Каскад ликвидаций · встряска в пампе — лонги вынесли на растущей монете"
+        : "💥🔄 Каскад ликвидаций · капитуляция — рынок вынес лонги, цена отскочила",
     whale_watch: s.sentiment?.includes("Smart Money OB-отскок")
       ? `🐋 Whale Futures — Smart Money OB-отскок (${
           s.sentiment.includes("(1D)") ? "1D" : "4H"
@@ -1746,7 +1749,7 @@ export function formatCompactAlphaSignal(
     // Owner 2026-12-07: IB detection timeframe (1H or 30m).
     s.sentimentKey === "impulse_buy" ? "Импульс в пампе · 1ч" : "",
     // Owner 2026-12-11: LC detection — «встряска в пампе» (1ч) or «каскад на обвале».
-    s.sentimentKey === "liquidation_cascade" ? "Капитуляция · 1ч" : "",
+    s.sentimentKey === "liquidation_cascade" ? (s.lcDetection === "pump_shakeout" ? "Встряска в пампе · 1ч" : "Капитуляция · 1ч") : "",
   ].filter(Boolean);
   const patternLine =
     patternDetails.length > 0
