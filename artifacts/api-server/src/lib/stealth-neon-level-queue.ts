@@ -1,11 +1,9 @@
-import { randomUUID } from "node:crypto";
 import { db } from "@workspace/db";
 import { sql } from "drizzle-orm";
 import type { NeonLevelBreakout } from "./stealth-neon-level-breakout.js";
 
 const H4_MS = 4 * 60 * 60_000;
 const DAY_MS = 24 * 60 * 60_000;
-const VOLUME_CLAIM_OWNER = "stealth-neon-level-volume";
 
 export type StealthNeonLevelQueueEvent = NeonLevelBreakout & {
   symbol: string;
@@ -245,24 +243,6 @@ export async function updateStealthNeonLevelVolumeState(input: {
   return result.rows.length > 0;
 }
 
-export async function listReadyStealthNeonLevelEvents(
-  limit = 100,
-): Promise<PersistedStealthNeonLevelEvent[]> {
-  const boundedLimit = Math.max(1, Math.min(500, Math.floor(limit)));
-  const result = await db.execute(sql`
-    SELECT ${RETURNING_QUEUE_COLUMNS}
-    FROM stealth_abneon_shadow_candidates
-    WHERE detection_method IN ('neon_level_4h_breakout', 'neon_level_1d_breakout')
-      AND status = 'queued'
-      AND live_eligible = true
-      AND volume_evidence #>> '{volumeCheckState,readyToFire}' = 'true'
-      AND COALESCE(jsonb_typeof(volume_evidence #> '{stealthNeonLevelEvent,v3}'), 'null') <> 'object'
-    ORDER BY trigger_candle_at ASC NULLS FIRST, id ASC
-    LIMIT ${boundedLimit}
-  `);
-  return (result.rows as QueueRow[]).map(fromRow);
-}
-
 /** Owner 2026-12-12: v3 breakouts still waiting for the retest of the level (not fired, not blocked). */
 export async function listAwaitingStealthV3Events(
   limit = 200,
@@ -280,72 +260,6 @@ export async function listAwaitingStealthV3Events(
     LIMIT ${boundedLimit}
   `);
   return (result.rows as QueueRow[]).map(fromRow);
-}
-
-export async function listDueStealthNeonLevelVolumeChecks(
-  nowMs: number,
-  limit = 100,
-): Promise<PersistedStealthNeonLevelEvent[]> {
-  const boundedLimit = Math.max(1, Math.min(500, Math.floor(limit)));
-  const result = await db.execute(sql`
-    SELECT ${RETURNING_QUEUE_COLUMNS}
-    FROM stealth_abneon_shadow_candidates
-    WHERE detection_method IN ('neon_level_4h_breakout', 'neon_level_1d_breakout')
-      AND status = 'queued'
-      AND live_eligible = true
-      AND COALESCE(
-        volume_evidence #>> '{volumeCheckState,readyToFire}',
-        'false'
-      ) <> 'true'
-      AND COALESCE(jsonb_typeof(volume_evidence #> '{stealthNeonLevelEvent,v3}'), 'null') <> 'object'
-      AND CASE
-        WHEN volume_evidence #>> '{volumeCheckState,nextVolumeCheckAtMs}' ~ '^[0-9]+$'
-          THEN (volume_evidence #>> '{volumeCheckState,nextVolumeCheckAtMs}')::bigint
-        ELSE 0
-      END <= ${nowMs}
-      AND (
-        fire_claim_expires_at IS NULL
-        OR fire_claim_expires_at < now()
-      )
-    ORDER BY trigger_candle_at ASC NULLS FIRST, id ASC
-    LIMIT ${boundedLimit}
-  `);
-  return (result.rows as QueueRow[]).map(fromRow);
-}
-
-export async function claimStealthNeonLevelVolumeCheck(
-  candidate: PersistedStealthNeonLevelEvent,
-  nowMs: number,
-): Promise<ClaimedStealthNeonLevelVolumeCheck | null> {
-  const claimToken = randomUUID();
-  const result = await db.execute(sql`
-    UPDATE stealth_abneon_shadow_candidates
-    SET fire_claim_owner = ${VOLUME_CLAIM_OWNER},
-        fire_claim_token = ${claimToken},
-        fire_claim_expires_at = now() + interval '3 minutes',
-        updated_at = now()
-    WHERE id = ${candidate.id}
-      AND detection_method IN ('neon_level_4h_breakout', 'neon_level_1d_breakout')
-      AND status = 'queued'
-      AND live_eligible = true
-      AND COALESCE(
-        volume_evidence #>> '{volumeCheckState,readyToFire}',
-        'false'
-      ) <> 'true'
-      AND CASE
-        WHEN volume_evidence #>> '{volumeCheckState,nextVolumeCheckAtMs}' ~ '^[0-9]+$'
-          THEN (volume_evidence #>> '{volumeCheckState,nextVolumeCheckAtMs}')::bigint
-        ELSE 0
-      END <= ${nowMs}
-      AND (
-        fire_claim_expires_at IS NULL
-        OR fire_claim_expires_at < now()
-      )
-    RETURNING ${RETURNING_QUEUE_COLUMNS}
-  `);
-  const row = result.rows[0] as QueueRow | undefined;
-  if (!row) return null;
-  return { candidate: fromRow(row), claimToken };
 }
 
 export async function finishStealthNeonLevelCandidate(input: {
