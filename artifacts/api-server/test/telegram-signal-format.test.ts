@@ -113,6 +113,18 @@ test("primary alert formatter keeps fresh and legacy entry wording distinct", ()
   assert.doesNotMatch(legacy, /80%.*20%/);
 });
 
+test("compact primary alerts do not mark Stealth as experimental", () => {
+  const stealth = formatCompactAlphaSignal({
+    ...baseSignal,
+    sentimentKey: "stealth_breakout",
+    sentiment: "stealth_breakout",
+  });
+  assert.doesNotMatch(stealth, /ТЕСТОВЫЙ РЕЖИМ|ЭКСПЕРИМЕНТ/);
+
+  const ordinary = formatCompactAlphaSignal(baseSignal);
+  assert.doesNotMatch(ordinary, /ТЕСТОВЫЙ РЕЖИМ/);
+});
+
 test("primary alert uses detected time in Dubai, not delivery time", () => {
   const detectedAt = new Date("2026-09-24T22:57:00Z");
   assert.equal(

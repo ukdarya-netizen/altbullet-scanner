@@ -54,6 +54,9 @@ export default defineConfig({
       clean: true,
       prettier: true,
       override: {
+        query: {
+          version: 5,
+        },
         fetch: { includeHttpResponseReturnType: false },
         // Use the TEMP copy of custom-fetch so orval computes
         // the relative import as "../custom-fetch" — same as real output.
@@ -81,7 +84,7 @@ export default defineConfig({
       prettier: true,
       override: {
         zod: {
-          version: 3,
+          version: 4,
           coerce: {
             query: ["boolean", "number", "string"],
             param: ["boolean", "number", "string"],

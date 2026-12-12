@@ -13,6 +13,7 @@
  */
 import { pool } from "@workspace/db";
 import { ACTIVE_PATTERN_KEYS } from "./dead-patterns.js";
+import { STATISTICS_EXCLUDED_SYMBOLS } from "./excluded-signal-symbols.js";
 
 export const REPORT_FEE_PCT = 0.1;
 export const REPORT_EXITS = { follow_cab: null, take5: 5, take8: 8, take10: 10 } as const;
@@ -95,8 +96,14 @@ export async function readStrategyReport(days: number | null): Promise<StrategyR
      WHERE NOT is_short AND sentiment_key = ANY($1::text[]) AND status::text = ANY($2::text[])
        AND exit_price > 0 AND entry_price > 0 AND closed_at IS NOT NULL
        AND upper(replace(symbol, '-', '')) NOT IN ('BTCUSDT', 'BTC')
+       AND upper(replace(symbol, '-', '')) <> ALL($4::text[])
        AND ($3::int IS NULL OR detected_at > now() - make_interval(days => $3))`,
-    [[...ACTIVE_PATTERN_KEYS], CLOSED, days],
+    [
+      [...ACTIVE_PATTERN_KEYS],
+      CLOSED,
+      days,
+      STATISTICS_EXCLUDED_SYMBOLS.map((symbol) => symbol.replaceAll("-", "")),
+    ],
   );
   const out: ReportRow[] = rows.map((r) => {
     const peaks = [r.peak_price, r.runner_peak_price].map(Number).filter((v) => Number.isFinite(v) && v > 0);

@@ -6,6 +6,6 @@
     "codegen": "orval --config ./orval.config.ts && node ../../scripts/normalize-generated-eof.mjs ../api-client-react/src/generated ../api-zod/src/generated"
   },
   "devDependencies": {
-    "orval": "^8.21.0"
+    "orval": "^8.22.0"
   }
 }

@@ -18,7 +18,9 @@ Read the relevant topic before changing schema, generated code, publishing or pr
 - [Production SQL validation](production-sql-result-validation.md) — transaction success without a result is not evidence.
 - [Drizzle arrays](drizzle-sql-array-interpolation.md) — interpolated JS arrays are tuples, not PostgreSQL arrays.
 - [Impure helper lifetime](codeexecution-impure-helper-lifetime.md) — define and invoke network helpers in one execution cell.
+- For detached Git worktrees with Git LFS files, set `GIT_LFS_SKIP_SMUDGE=1` during worktree checkout, then add the authenticated GitHub remote before LFS operations; otherwise checkout can fail with an empty LFS endpoint.
+- A same-named local branch may not descend from `github/<branch>`; for report-only pushes, use a sparse worktree based on fetched GitHub HEAD and stage only the requested report path. Never force-push the stale workspace branch.
 
-**Why:** Build and data environments differ in ways that have caused false confidence about code and production state.
+**Why:** Build and data environments differ in ways that have caused false confidence about code and production state; detached worktrees also lack the GitHub remote needed to resolve an LFS endpoint. Replit's local branch history can be separate from the live GitHub branch, so pushing it directly risks replacing unrelated history.
 
-**How to apply:** Consult the specific topic before asserting runtime parity, changing production schema or relying on generated artifacts.
+**How to apply:** Consult the specific topic before asserting runtime parity, changing production schema or relying on generated artifacts. For temporary worktrees with LFS objects, skip smudge during checkout, configure the authenticated remote, and let the normal push transfer newly staged LFS objects. Check ancestry before pushing; if histories diverge, create the report commit from the fetched remote HEAD and push without force.

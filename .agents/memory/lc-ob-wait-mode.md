@@ -8,7 +8,18 @@ description: Durable Layer 10 Liquidation Cascade wait state driven by independe
 When all normal Layer 10 fire gates pass, a strictly lower bullish demand OB
 from any detector, timeframe, or supported spot venue defers signal creation.
 The row is stored in `lc_ob_wait`, separate from `liq_cascade_watch`, whose
-`watching|fired|expired` lifecycle and 12-hour expiry remain unchanged.
+`watching|fired|expired` lifecycle now expires after 72 hours without an LC
+signal. The watch dedup window is also 72 hours to prevent overlapping watches
+for the same symbol; detector-rejection history retains its separate 12-hour
+business-opportunity identity.
+
+**Why:** A 12-hour timeout could expire a valid cascade watch before the market
+move developed. The owner changed the LC watch window to 72 hours while keeping
+the independent 12-hour rejection-telemetry grouping.
+
+**How to apply:** New watches use a 72-hour deadline and are marked `expired`
+only after that deadline when no linked LC signal fired. Do not extend or revive
+already-terminal production rows implicitly.
 
 **Why:** Waiting is an owner-approved live behavior, not an open-position status
 or a hard rejection. It must not create a `signals` or `tracked_signals` row,

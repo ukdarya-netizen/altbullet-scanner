@@ -1,4 +1,5 @@
 import { sql } from "drizzle-orm";
+import { statisticsSymbolIncludedSql } from "./excluded-signal-symbols.js";
 
 /**
  * Owner order 2026-10-17: an Impulse Buy core settles as its own closed trade
@@ -9,8 +10,9 @@ import { sql } from "drizzle-orm";
  * aggregate statistics queries only. The core row carries the core result
  * regardless of the runner's final status.
  */
-export const TRACKED_SIGNALS_WITH_CORE_SQL = sql.raw(`(
+export const TRACKED_SIGNALS_WITH_CORE_SQL = sql`(
   SELECT * FROM tracked_signals
+  WHERE ${statisticsSymbolIncludedSql(sql`symbol`)}
   UNION ALL
   SELECT (jsonb_populate_record(t, jsonb_build_object(
     'id', -t.id,
@@ -23,6 +25,7 @@ export const TRACKED_SIGNALS_WITH_CORE_SQL = sql.raw(`(
   ))).*
   FROM tracked_signals t
   WHERE t.policy_version = 'impulse_runner_v1'
+    AND ${statisticsSymbolIncludedSql(sql`t.symbol`)}
     AND t.core_closed_at IS NOT NULL
     AND t.core_pnl_percent IS NOT NULL
-)`);
+)`;

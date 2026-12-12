@@ -21,7 +21,7 @@ Key changes vs old design:
 - `_l10Pool = new Map<string, LiqCascadeL10Entry>` declared OUTSIDE the `{}` block in scanner.ts so it's in scope for the per-symbol gate
 - `LiqCascadeL10Entry` must be imported from `liq-cascade-watcher.js` in `scanner.ts` or TS infers `{}` type
 
-**Scanner gate (as of 2026-07-20):**
+**Historical scanner gate (as of 2026-07-20):**
 ```
 isLiqCascade = _l10Entry !== undefined
   && _l10Entry.liqExhausted !== false   // false=cascade active; null=fail-open
@@ -31,6 +31,12 @@ isLiqCascade = _l10Entry !== undefined
   && price24hChange >= -50
 ```
 Direct confirmed-fire (bypasses OI Watch PATH A price gate) — same as whale_alert.
+
+**Current fire policy (owner decision, 2026-10-03):** `liqExhausted` and the 30-minute age check no longer block entry. `liqExhausted` remains recorded for diagnostics only. The separate `longLiq1hAtDetect === 0` rejection (`no_liquidations_at_detect`) remains; it means no liquidation was present at detection, not that the cascade has not yet exhausted. The `weak_liq_continued_decline` recovery rule is a distinct gate.
+
+**Why:** the owner removed the exhaustion wait after reviewing missed LC winners; restoring it would again block valid entries.
+
+**How to apply:** do not reintroduce `liqExhausted` or the 30-minute wait as a fire gate unless the owner explicitly requests it.
 
 **How to apply:**
 - Pre-loop: `layer10Raw = getLiqCascadeLayer10Candidates()` declared outside the `{}` batch block; `_l10Pool` built after.

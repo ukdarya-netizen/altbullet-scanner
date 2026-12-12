@@ -65,3 +65,6 @@ reports/.cache-gatecheck/
 reports/.cache-ib/
 reports/.cache-lc/
 /reports/stealth-final-1127/metrics_compare.csv
+reports/mfi-cmf-study/stealth_mfi.csv
+/reports/lc-final-1126/metrics-compare.csv
+/reports/lc-vsa-1204/coinglass_1h.csv.gz
