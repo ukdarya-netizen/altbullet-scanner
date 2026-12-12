@@ -190,6 +190,7 @@ import { buildBullishAccumulationCalibrationReport } from "../lib/bullish-accumu
 import { buildProfitLockEvAnalysis } from "../lib/profit-lock-shadow.js";
 import { IMPULSE_BUY_CURRENT_STATS_COHORT_STARTED_AT } from "../lib/impulse-buy-stats-cohort.js";
 import { lcStatsExclusionSql } from "../lib/lc-stats-exclusions.js";
+import { statisticsSymbolIncludedSql } from "../lib/excluded-signal-symbols.js";
 import {
   buildTrailingAnalysis,
   TRAILING_ANALYSIS_HORIZON_DAYS,
@@ -466,7 +467,10 @@ export function ensureActiveArchivePatternRows<
 }
 
 const activeTrackedPatternCondition = () =>
-  inArray(trackedSignalsTable.sentimentKey, ACTIVE_PATTERN_KEYS);
+  and(
+    inArray(trackedSignalsTable.sentimentKey, ACTIVE_PATTERN_KEYS),
+    statisticsSymbolIncludedSql(trackedSignalsTable.symbol),
+  );
 // Owner 2026-10-24: profitable trades of retired PLM count in closed-outcome
 // totals; its other outcomes stay outside them.
 const journalClosedPatternCondition = () =>
@@ -493,6 +497,7 @@ const currentStatsCohortCondition = () => sql`
   )
 
   AND ${lcStatsExclusionSql(sql`${trackedSignalsTable.id}`, sql`${trackedSignalsTable.sentimentKey}`)}
+  AND ${statisticsSymbolIncludedSql(trackedSignalsTable.symbol)}
 `;
 type BuStopMilestoneBucket = 5 | 8 | 10;
 const NON_CANCELLED_PNL_STATUSES = ["profit", "stop_loss", "expired"] as const;
@@ -763,6 +768,7 @@ router.get("/tracker", async (req, res) => {
       status === "open"
         ? inArray(trackedSignalsTable.sentimentKey, OPEN_TRACKER_PATTERN_KEYS)
         : activeTrackedPatternCondition(),
+      statisticsSymbolIncludedSql(trackedSignalsTable.symbol),
       status === "open"
         ? inArray(trackedSignalsTable.status, [...OPEN_STATUSES])
         : status && status !== "all"
@@ -1610,6 +1616,7 @@ router.get("/tracker/journal", cacheJournalResponse, async (req, res) => {
             WHERE ts.status IN ('profit', 'stop_loss', 'cancelled', 'breakeven', 'expired', 'bu_stop')
             AND ts.closed_at >= ${fromDate}
             AND ts.sentiment_key IN (${ACTIVE_PATTERN_KEYS_SQL})
+            AND ${statisticsSymbolIncludedSql(sql`ts.symbol`)}
           ORDER BY ts.closed_at DESC
           LIMIT 50
         `
@@ -1631,6 +1638,7 @@ router.get("/tracker/journal", cacheJournalResponse, async (req, res) => {
           LEFT JOIN signals s ON ts.signal_id = s.id
             WHERE ts.status IN ('profit', 'stop_loss', 'cancelled', 'breakeven', 'expired', 'bu_stop')
             AND ts.sentiment_key IN (${ACTIVE_PATTERN_KEYS_SQL})
+            AND ${statisticsSymbolIncludedSql(sql`ts.symbol`)}
           ORDER BY ts.closed_at DESC NULLS LAST
           LIMIT 50
         `,
@@ -2086,6 +2094,7 @@ router.get("/tracker/btc-analysis", async (req, res) => {
       FROM tracked_signals AS ts
       WHERE ts.sentiment_key IN (${ACTIVE_PATTERN_KEYS_SQL})
         AND ts.symbol NOT IN ('BTC-USDT', 'BTCUSDT')
+        AND ${statisticsSymbolIncludedSql(sql`ts.symbol`)}
         AND ${lcStatsExclusionSql(sql`ts.id`, sql`ts.sentiment_key`)}
       ORDER BY ts.detected_at DESC NULLS LAST
     `),
@@ -2104,7 +2113,8 @@ router.get("/tracker/btc-analysis", async (req, res) => {
         FROM tracked_signals AS ts
         WHERE ts.sentiment_key IN (${ACTIVE_PATTERN_KEYS_SQL})
           AND ts.symbol NOT IN ('BTC-USDT', 'BTCUSDT')
-        AND ${lcStatsExclusionSql(sql`ts.id`, sql`ts.sentiment_key`)}
+          AND ${statisticsSymbolIncludedSql(sql`ts.symbol`)}
+          AND ${lcStatsExclusionSql(sql`ts.id`, sql`ts.sentiment_key`)}
           AND (
             (ts.detected_at >= ${dailyPerformanceWindow.start}
               AND ts.detected_at < ${dailyPerformanceWindow.end})
@@ -3166,6 +3176,7 @@ router.get("/tracker/calculator", async (req, res) => {
 
     const rows = (await db
       .select({
+        symbol: trackedSignalsTable.symbol,
         status: trackedSignalsTable.status,
         pnlPercent: trackedSignalsTable.pnlPercent,
         lastMilestone: trackedSignalsTable.lastMilestone,
@@ -3173,8 +3184,12 @@ router.get("/tracker/calculator", async (req, res) => {
       })
       .from(trackedSignalsTable)
       .where(
-        inArray(trackedSignalsTable.status, CALCULATOR_CLOSED_STATUSES as any),
+        and(
+          inArray(trackedSignalsTable.status, CALCULATOR_CLOSED_STATUSES as any),
+          statisticsSymbolIncludedSql(trackedSignalsTable.symbol),
+        ),
       )) as Array<{
+      symbol: string;
       status: string;
       pnlPercent: number | null;
       lastMilestone: number | null;
@@ -3257,6 +3272,25 @@ router.get("/tracker/calculator", async (req, res) => {
       .orderBy(desc(tradeCalculatorMonthlyTable.month))
       .limit(24);
 
+    const archiveSummaries = new Map(
+      archive.map((row) => {
+        const archivedSettings: CalculatorSettingsInput = {
+          depositUsdt: Number(row.depositUsdt),
+          leverage: Number(row.leverage),
+          allocationPercent: Number(row.allocationPercent),
+          commissionPercent: Number(row.commissionPercent),
+        };
+        return [
+          row.month,
+          calculateCalculatorSummary(
+            row.month,
+            grouped.get(row.month) ?? [],
+            archivedSettings,
+          ),
+        ] as const;
+      }),
+    );
+
     return res.json({
       timeZone: CALCULATOR_MONTH_TIME_ZONE,
       archivePolicy: {
@@ -3265,28 +3299,33 @@ router.get("/tracker/calculator", async (req, res) => {
       },
       settings,
       current,
-      archive: archive.map((row) => ({
-        month: row.month,
-        label: getMonthLabel(row.month),
-        periodClosedAt: row.periodClosedAt?.toISOString() ?? null,
-        depositUsdt: Number(row.depositUsdt),
-        leverage: Number(row.leverage),
-        allocationPercent: Number(row.allocationPercent),
-        commissionPercent: Number(row.commissionPercent),
-        grossPnlUsdt: Number(row.grossPnlUsdt),
-        netPnlUsdt: Number(row.netPnlUsdt),
-        netPnlPercent:
-          Number(row.depositUsdt) > 0
-            ? (Number(row.netPnlUsdt) / Number(row.depositUsdt)) * 100
-            : 0,
-        closedTrades: row.closedTrades,
-        profitTrades: row.profitTrades,
-        lossTrades: row.lossTrades,
-        buStopTrades: row.buStopTrades,
-        breakevenTrades: row.breakevenTrades,
-        expiredTrades: row.expiredTrades,
-        cancelledSignals: row.cancelledSignals,
-      })),
+      archive: archive.map((row) => {
+        const summary = archiveSummaries.get(row.month);
+        return {
+          month: row.month,
+          label: getMonthLabel(row.month),
+          periodClosedAt: row.periodClosedAt?.toISOString() ?? null,
+          depositUsdt: Number(row.depositUsdt),
+          leverage: Number(row.leverage),
+          allocationPercent: Number(row.allocationPercent),
+          commissionPercent: Number(row.commissionPercent),
+          grossPnlUsdt: summary?.grossPnlUsdt ?? Number(row.grossPnlUsdt),
+          netPnlUsdt: summary?.netPnlUsdt ?? Number(row.netPnlUsdt),
+          netPnlPercent:
+            Number(row.depositUsdt) > 0
+              ? ((summary?.netPnlUsdt ?? Number(row.netPnlUsdt)) /
+                  Number(row.depositUsdt)) *
+                100
+              : 0,
+          closedTrades: summary?.closedTrades ?? row.closedTrades,
+          profitTrades: summary?.profitTrades ?? row.profitTrades,
+          lossTrades: summary?.lossTrades ?? row.lossTrades,
+          buStopTrades: summary?.buStopTrades ?? row.buStopTrades,
+          breakevenTrades: summary?.breakevenTrades ?? row.breakevenTrades,
+          expiredTrades: summary?.expiredTrades ?? row.expiredTrades,
+          cancelledSignals: summary?.cancelledSignals ?? row.cancelledSignals,
+        };
+      }),
     });
   } catch (err) {
     req.log.error({ err }, "trade calculator load error");
@@ -3823,7 +3862,7 @@ router.get("/debug/signal-metrics", requireAdminToken, async (req, res) => {
         .filter((n) => !isNaN(n));
       if (!ids.length) return res.status(400).json({ error: "no valid ids" });
       rows = await db.execute(
-        sql`SELECT ${COLS} ${JOINS} WHERE ts.id IN (${sql.raw(ids.join(","))}) ORDER BY ts.detected_at DESC`,
+        sql`SELECT ${COLS} ${JOINS} WHERE ts.id IN (${sql.raw(ids.join(","))}) AND ${statisticsSymbolIncludedSql(sql`ts.symbol`)} ORDER BY ts.detected_at DESC`,
       );
     } else if (rawSignalIds) {
       const sids = rawSignalIds
@@ -3833,7 +3872,7 @@ router.get("/debug/signal-metrics", requireAdminToken, async (req, res) => {
       if (!sids.length)
         return res.status(400).json({ error: "no valid signal_ids" });
       rows = await db.execute(
-        sql`SELECT ${COLS} ${JOINS} WHERE ts.signal_id IN (${sql.raw(sids.join(","))}) ORDER BY ts.detected_at DESC`,
+        sql`SELECT ${COLS} ${JOINS} WHERE ts.signal_id IN (${sql.raw(sids.join(","))}) AND ${statisticsSymbolIncludedSql(sql`ts.symbol`)} ORDER BY ts.detected_at DESC`,
       );
     } else if (byPattern) {
       const status = (req.query.status as string | undefined) ?? "cancelled";
@@ -3849,6 +3888,7 @@ router.get("/debug/signal-metrics", requireAdminToken, async (req, res) => {
         WHERE ts.sentiment_key = ${byPattern}
           AND ts.status IN (${sql.raw(statuses)})
           AND ts.detected_at >= NOW() - INTERVAL '${sql.raw(String(days))} days'
+          AND ${statisticsSymbolIncludedSql(sql`ts.symbol`)}
         ORDER BY ts.detected_at DESC LIMIT 100`);
     } else {
       return res
@@ -3981,6 +4021,7 @@ router.get("/tracker/cancelled-today", async (req, res) => {
         sql`
         ${trackedSignalsTable.status} = 'cancelled'
         AND ${trackedSignalsTable.closedAt} >= ${since}
+        AND ${statisticsSymbolIncludedSql(trackedSignalsTable.symbol)}
       `,
       )
       .orderBy(desc(trackedSignalsTable.closedAt));
@@ -4036,6 +4077,7 @@ router.get("/tracker/be-threshold-analysis", async (req, res) => {
           ON bfs.tracked_signal_id = ts.id
         WHERE ts.status = 'bu_stop'
           AND ts.sentiment_key IN (${ACTIVE_PATTERN_KEYS_SQL})
+          AND ${statisticsSymbolIncludedSql(sql`ts.symbol`)}
         GROUP BY ts.sentiment_key
       `),
       db.execute(sql`
@@ -4050,6 +4092,7 @@ router.get("/tracker/be-threshold-analysis", async (req, res) => {
         INNER JOIN bu_stop_followup_snapshots bfs
           ON bfs.tracked_signal_id = ts.id
         WHERE ts.status = 'bu_stop'
+          AND ${statisticsSymbolIncludedSql(sql`ts.symbol`)}
           AND ts.sentiment_key IN (${ACTIVE_PATTERN_KEYS_SQL})
           AND ts.closed_at <= NOW() - INTERVAL '72 hours'
           AND bfs.hour_after_close BETWEEN 1 AND 72
@@ -4158,6 +4201,7 @@ router.get(
           LEFT JOIN bu_stop_followup_snapshots bfs
             ON bfs.tracked_signal_id = ts.id
           WHERE ts.status = 'bu_stop'
+            AND ${statisticsSymbolIncludedSql(sql`ts.symbol`)}
         `),
           db.execute(sql`
           SELECT
@@ -4177,6 +4221,7 @@ router.get(
           LEFT JOIN bu_stop_followup_snapshots bfs
             ON bfs.tracked_signal_id = ts.id
           WHERE ts.status = 'bu_stop'
+            AND ${statisticsSymbolIncludedSql(sql`ts.symbol`)}
           GROUP BY ts.id, ts.symbol, ts.sentiment_key, ts.closed_at, ts.exit_price
           ORDER BY ts.closed_at DESC
           LIMIT ${limit}
@@ -4201,6 +4246,7 @@ router.get(
           INNER JOIN bu_stop_followup_snapshots bfs
             ON bfs.tracked_signal_id = ts.id
           WHERE ts.status = 'bu_stop'
+            AND ${statisticsSymbolIncludedSql(sql`ts.symbol`)}
             AND ts.sentiment_key IN (${ACTIVE_PATTERN_KEYS_SQL})
             AND ts.closed_at <= NOW() - INTERVAL '72 hours'
             AND bfs.hour_after_close BETWEEN 1 AND 72
@@ -4537,6 +4583,9 @@ router.get("/tracker/signal-history", async (req, res) => {
             ? or(activeTrackedPatternCondition(), neutralCloseCondition)
             : activeTrackedPatternCondition()) as any,
     ];
+    conditions.push(
+      statisticsSymbolIncludedSql(trackedSignalsTable.symbol) as any,
+    );
     if (symbol) {
       const searchTerm = symbol.includes("-") ? symbol : `%${symbol}%`;
       conditions.push(
@@ -5031,6 +5080,7 @@ router.get("/tracker/trailing-analysis", async (req, res) => {
       FROM tracked_signals ts
       LEFT JOIN trailing_cohort e ON e.signal_id = ts.id
       WHERE ts.entry_price > 0
+        AND ${statisticsSymbolIncludedSql(sql`ts.symbol`)}
         AND COALESCE(e.actual_pnl_pct, ts.pnl_percent) IS NOT NULL
         AND COALESCE(e.actual_exit_price, ts.exit_price) IS NOT NULL
         AND ts.status IN ('profit', 'stop_loss', 'bu_stop', 'breakeven', 'expired', 'cancelled')
@@ -6541,6 +6591,7 @@ router.get(
                 FROM pattern_decision_snapshots
                WHERE decision_at > now() - (${hours} * interval '1 hour')
                  AND decision_kind IN ('rejected', 'blocked', 'deferred')
+                 AND ${statisticsSymbolIncludedSql(sql`symbol`)}
                  ${pattern ? sql`AND pattern_key = ${pattern}` : sql``}
                  ${symbol ? sql`AND symbol ILIKE ${symbol + "%"}` : sql``}
                  ${
@@ -6623,6 +6674,7 @@ router.get(
           FROM pattern_decision_snapshots
          WHERE decision_at > now() - (${hours} * interval '1 hour')
            AND decision_kind IN ('rejected', 'blocked', 'deferred', 'watching')
+           AND ${statisticsSymbolIncludedSql(sql`symbol`)}
            AND ${pdbLiveReasonSql()}
          GROUP BY 1, 2, 3
       `);
@@ -6632,6 +6684,7 @@ router.get(
          WHERE detected_at > now() - (${hours} * interval '1 hour')
            AND sentiment_key IN (${sql.join(PDB_LIVE_PATTERN_KEYS.map((k) => sql`${k}`), sql`, `)})
            AND status::text <> 'reclassified'
+           AND ${statisticsSymbolIncludedSql(sql`symbol`)}
          GROUP BY 1
       `);
       const firedBy = new Map(

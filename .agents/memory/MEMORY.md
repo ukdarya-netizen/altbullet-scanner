@@ -1,37 +1,15 @@
-- [Whale Futures retired](whale-futures-retired.md) — whale_watch снят с live-скана; история, закрытие открытых позиций и подписи старых сделок сохранены.
-- [ТОЛЬКО агрегированные данные — и в анализе](aggregated-data-only-rule.md) — владелица повторяла несколько раз: объём/OI/ликвидации только агрегированные (CoinGlass), никаких BingX-расчётов.
-- [Bullish Accumulation decommissioned](bullish-accumulation-decommissioned.md) — BA не active и не dead-cleanup: новые сигналы запрещены, история и закрытие уже открытых позиций сохранены.
-- [Balanced Grind retirement](balanced-grind-retirement.md) — BG не создаёт новые сделки; три согласованных нейтральных закрытия относятся только к дашборду, не к Bybit/PnL.
-- [Neon Support trading approval](neon-support-trading-approval.md) — Neon больше не эксперимент: relay разрешён, но реальный внешний Bybit receiver требует отдельного обновления и проверки.
-- [AltBullet observational analytics](altbullet-observational-analytics.md) — ABNeon теперь только S/R + связи сохранённых индикаторов с исходами; score и новые TP-гипотезы остановлены.
-- [ABNeon range provenance](abneon-range-provenance.md) — диапазоны 1H/4H считаются независимо от Pine и только по закрытым свечам; не выдавать их за исходный Auto Range.
-- [Auto Range timeframe policy](auto-range-1h-rollout-decision.md) — только 4H Range с двумя 1H закрепами; Resistance/1H не дают новых сделок, история и объёмные метрики сохранены.
-- [AltBullet snapshot retry boundary](altbullet-snapshot-retry-boundary.md) — retry-policy проверяется до market fetch и перед записью ready; retry-schema обязательна при старте в dev и prod.
-- [Technical Stealth Breakout](technical-stealth-breakout.md) — SB: 4H структура/quiet-zone → закрытый 1H пробой → 30m защита от позднего или сломанного входа.
-- [signal_trajectory_log](signal-trajectory-log.md) — траектория каждого сигнала: 15m/30m/1h/2h/4h/8h/24h/48h/72h + 'close' снапшоты; ON CONFLICT DO NOTHING; exhaustive startup reconciliation для gap-fill.
-- [Active-pattern analytics whitelist](analytics-active-pattern-whitelist.md) — пользовательские агрегации whitelist’ят действующие паттерны; legacy-история остаётся только для аудита.
-- [Health events schema](signal-health-events-deployment.md) — owner-аналитика исходов имеет обязательный schema gate в dev и prod; accuracy SQL + цели ≥55% описаны.
-- [Health & outcomes delivery atomicity](health-outcomes-delivery-atomicity.md) — события поддержки и отмены коммитятся с claim+Telegram outbox, не отдельным fire-and-forget INSERT.
-- [Health advice evidence policy](health-advice-evidence-policy.md) — «Рассмотри выход» требует два независимых плохих сигнала и приоритетнее «Держи»; неизвестные метрики не считаются.
-- [Scanner transport governance](scanner-transport-governance.md) — all scanner-reachable market clients must share cancellation and request governance, not only the primary endpoint.
-- [Range scan universe boundary](range-scan-universe-boundary.md) — прогрев истории не равен проверке arm; bounded Range-only обход не расширяет другие live-паттерны.
-- [Dashboard auth design](dashboard-auth-design.md) — email+password auth, pending→approved flow, admin PIN for /users; /users NOT behind ProtectedRoute (owner self-approve on first setup).
-- [Dashboard API access boundary](dashboard-api-access-boundary.md) — API middleware cannot protect static public files; route-level heartbeat checks must bypass no public allowlist.
-- [Scanner member visibility boundary](scanner-member-visibility-boundary.md) — six member columns; per-token status history is an approved exception, owner diagnostics remain gated.
-- [Breakout audit tab removed](breakout-audit-member-access.md) — Тех Аудит Пробоев удалён полностью; Range Breakout в сканере виден всем (без причин отказа).
-- [Password-reset schema startup](password-reset-schema-startup.md) — reset codes and Telegram account links require the mandatory startup schema gate, not optional maintenance.
-- [Dashboard presence semantics](dashboard-presence-semantics.md) — “online” means activity in a visible dashboard session, not unavailable Telegram presence.
-- [Telegram bootstrap command resilience](telegram-bootstrap-command-resilience.md) — ID/setup commands must respond before any subscription or database lookup.
-- [Prescan trajectory retention](prescan-snapshots-pipeline.md) — missed movers own durable prescan paths; rolling cleanup must not erase them.
+- [Historical rule index](historical-rule-index.md) — earlier project decisions and their original topic links are retained in the archive index.
 - [LC score clamp warning — 5 штрафов при clamp=2](lc-score-clamp-warning.md) — score=2 не различает 2 vs 5 проблем; следующий штраф требует пересмотра схемы.
 - [liq-stop floor — STOP_LOSS (10%) нижняя граница](liq-stop-floor-rule.md) — лик-кластер мельче 10% теперь поднимается до STOP_LOSS; startup migration фиксит активные сигналы при деплое; pat-max < 10 (SVA/demark/PLM) не затрагивается.
 - [SpotFootprint API params](spotfootprint-api-params.md) — CoinGlass footprint-history requires exchange="Binance" AND symbol="BTCUSDT" (cgBase + "USDT"), NOT just "BTC"; both params missing = code 400 on every call.
 - [Environment and deployment rules](environment-deployment-rules.md) — build, schema, dev/prod and publishing caveats live in one topic index.
+- [CodeExecution large payloads](codeexecution-large-payloads.md) — large uploads can commit before a 32 MiB notebook reset; verify GitHub before retrying.
 - [LIMIT N without ORDER BY starves old rows](limit-without-orderby-starvation.md) — backfill queries need ORDER BY <age> ASC + completeness filter in SQL; without it, old rows past the LIMIT are permanently unreachable.
 - [BingX openInterest is already USD](bingx-oi-usd-unit-bug.md) — don't multiply by price again; unit bug + ticker-collision fail-open together let corrupted OI pass.
 - [CoinGlass Large OB API — field names + whitelist](coinglass-large-ob-api.md) — field is `price` not `limit_price`; all 10 whitelisted endpoints with params and symbol format.
 - [CoinGlass ticker-collision cross-validation](coinglass-ticker-collision.md) — short/generic tickers can match wrong CoinGlass instrument (OI off 80-100x); fixed via BingX-price cross-check, not per-token alias.
 - [Telegram delivery rules](telegram-delivery-rules.md) — event identity, retry, audience, expiry and message-format policies in one topic index.
+- [Telegram post-publish allowlist](telegram-restart-only-policy.md) — active-pattern signals may send through scoped exceptions; unrelated alerts stay muted.
 - [OI Watch terminal-reason races](oi-watch-terminal-reason-races.md) — diagnostic status writes must not overwrite a terminal OI Watch rejection chosen by another worker.
 - [Shared dbReadWithRetry helper](db-read-retry-helper.md) — systemic fix for Neon pool-timeout cycle skips; new cycle-start DB reads should use this helper.
 - [Fast-fail helper for non-critical DB writes](db-write-fast-helper.md) — dbWriteBestEffort (dbWriteFast.ts): short per-attempt timeout, ≤2 attempts, never throws.
@@ -53,7 +31,7 @@
 - [LC order-block audit boundary](lc-orderblock-audit-boundary.md) — OB-only ожидание 1%/2% отдельно от смешанной CoinGlass-тени; replay не доказан без Pine и forward-исходов.
 - [LC live OB wait mode](lc-ob-wait-mode.md) — OB-ожидание отключено 2026-10-03; вместо него фильтр: нижний фитиль 15m ≥1% за 24ч. Старые waits доживают сами.
 - [LC liquidity shelf evidence](lc-liquidity-shelf-evidence.md) — bid-стакан и агрегированная карта ликвидаций независимы; сохранять старую историю read-only, новые heatmap captures выключены.
-- [liquidation_cascade pool-confirmation](liq-cascade-pool-confirmation.md) — fast events can't be caught by slow-scan one-snapshot gates; redesigned to Layer 10 pool + liqExhausted fail-closed (2026-07-15).
+- [liquidation_cascade pool-confirmation](liq-cascade-pool-confirmation.md) — Layer 10 captures fast liquidation events; `liqExhausted` and the 30-minute wait no longer block fire since 2026-10-03.
 - [SpotCVD circuit breaker](spotcvd-circuit-breaker.md) — per-symbol CoinGlass call paths in the main scan loop each need their own circuit breaker, not just OI's.
 - [price_led_momentum pattern design](price-led-momentum.md) — Archetype C; live gates are p24h 5–15%, p3h 1.5–4%, frozen Spot Volume ≥1.1x, positive SNF, and ≥2 CVD; derivatives/cycle count remain telemetry.
 - [Exit metrics snapshots](exit-metrics-snapshots.md) — every final-status closure path must call _writeExitMetrics; full metric parity required across growth_leader_log/overheat_log/signal history.
@@ -124,6 +102,7 @@
 - [Concurrent position quality target](no-active-signal-capacity-limits.md) — goal ≤30 open via quality, not a hard cap; favor realized >10%.
 - [Calibration objective uses peaks](calibration-high-profit-objective.md) — качество входов оценивается по пикам; PnL выхода отдельно, окна до закрытия и forward не смешивать.
 - [Offline audit retry boundary](audit-snapshot-retry-boundary.md) — freeze один cohort для параллельных разборов; ошибка отчёта не должна повторять market fetch.
+- [Study source snapshot integrity](study-source-snapshot-integrity.md) — pin transitive calculation helpers with study scripts; matching entrypoint hashes alone can still use current-checkout logic.
 - [LC stop exactly 10%](lc-stop-exact-8.md) — с 2026-10-10 LC стоп ровно 10% (был 8%), закрытие фиксируется на −10.0.
 - [Imbalance (IMB/FVG) vs OB](imbalance-fvg-tracking.md) — IMB не ОБ; не засчитывать касание IMB как OB; влияние IMB владелица хочет наблюдать по всем паттернам.
 - [Experimental patterns never auto-cancel](experimental-patterns-no-cancel.md) — экспериментальные паттерны не отменяются автоматически; новому экспериментальному нужна политика без отмен.
@@ -176,3 +155,8 @@
 - [Never blame 'different exchange'](no-different-exchange-excuse.md) — запрет объяснять расхождения TV и бота «другой биржей/свечами»; искать причину в детекторе.
 - [Dashboard RU/EN switch](dashboard-i18n.md) — английский режим через en.json по русским ключам; новый русский текст требует записи в словарь.
 - [Stealth shadow mode](stealth-shadow-mode.md) — live Stealth = 1H range scan, no filters, no Telegram (outbox suppression); arm path never fires.
+- [Test-pattern labels retired](test-pattern-labels-retired.md) — no Telegram, dashboard, export or reference copy should mark a pattern as test/experimental.
+- [Development stays DB-backed](development-db-only.md) — don't start/restart dev API by default; keep scans and shared CoinGlass traffic production-only.
+- [Large report CSV memory use](large-csv-streaming.md) — stream and project large CSV inputs; object materialization can exceed Node's 2 GiB heap well below that file size.
+- [Git LFS worktree checkout](git-lfs-worktree-checkout.md) — detached worktrees can hit missing LFS protocol; skip smudge when only changing ordinary files.
+- [Task validation scope](task-validation-scope.md) — completion validation may run repo-wide checks beyond the task; honor narrower user verification limits.

@@ -50,7 +50,7 @@ function position(overrides: Partial<TrackedSignal> = {}): TrackedSignal {
   } as TrackedSignal;
 }
 
-test("marks ABNeon and Stealth lifecycle messages as being in testing mode", () => {
+test("keeps the ABNeon testing marker off Stealth lifecycle messages", () => {
   assert.equal(patternTag("neon_support_bounce"), "#neon_support_bounce");
   assert.equal(patternTag("price_led_momentum"), "#price_led_momentum");
 
@@ -66,7 +66,7 @@ test("marks ABNeon and Stealth lifecycle messages as being in testing mode", () 
     position({ sentimentKey: "stealth_breakout" }),
     1.1,
   );
-  assert.match(stealthTarget, /🧪 <b>ТЕСТОВЫЙ РЕЖИМ · Stealth Breakout<\/b>/);
+  assert.doesNotMatch(stealthTarget, /ТЕСТОВЫЙ РЕЖИМ|ЭКСПЕРИМЕНТ/);
   assert.match(stealthTarget, /TARGET HIT/);
 
   const ordinary = msgStopLoss(position(), 0.9, -10);

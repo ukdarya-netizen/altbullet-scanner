@@ -1,7 +1,14 @@
+import { sql, type SQLWrapper } from "drizzle-orm";
+
 /**
  * Symbols that remain available as market context and historical data but may
  * not create new trading signals or open positions.
  */
+export const STATISTICS_EXCLUDED_SYMBOLS = [
+  "MARSCOIN-USDT",
+  "APE-USDT",
+] as const;
+
 export const EXCLUDED_SIGNAL_SYMBOLS = [
   // Owner 2026-11-13: Bitcoin has its own bot (Bitcoin Margin Master) — no BTC signals in CAB.
   "BTC-USDT",
@@ -12,6 +19,7 @@ export const EXCLUDED_SIGNAL_SYMBOLS = [
   "ETC-USDT",
   "BCH-USDT",
   "NCSKECHO2USD-USDT",
+  ...STATISTICS_EXCLUDED_SYMBOLS,
 ] as const;
 
 /** Symbols the scanner must not analyse at all (owner blacklist). */
@@ -22,6 +30,7 @@ export const ANALYSIS_BLOCKED_SYMBOLS = [
   "ETH-USDT",
   "SOL-USDT",
   "DOGE-USDT",
+  ...STATISTICS_EXCLUDED_SYMBOLS,
 ] as const;
 
 const ANALYSIS_BLOCKED_SET = new Set<string>(ANALYSIS_BLOCKED_SYMBOLS);
@@ -42,6 +51,7 @@ export function isAnalysisBlockedSymbol(symbol: string): boolean {
   const base = normalized.split("-")[0] ?? normalized;
   return (
     ANALYSIS_BLOCKED_SET.has(normalized) ||
+    isStatisticsExcludedSymbol(normalized) ||
     // Owner rule: no USD/USDC-denominated tickers or USDC-quoted contracts.
     normalized.endsWith("-USDC") ||
     base.includes("USD") ||
@@ -67,4 +77,24 @@ export function isSignalSymbolExcluded(symbol: string): boolean {
     EXCLUDED_SIGNAL_SYMBOL_SET.has(normalizeSignalSymbol(symbol)) ||
     isAnalysisBlockedSymbol(symbol)
   );
+}
+
+const STATISTICS_EXCLUDED_NORMALIZED_SYMBOLS = new Set(
+  STATISTICS_EXCLUDED_SYMBOLS.flatMap((symbol) => {
+    const normalized = symbol.replaceAll("-", "");
+    return [normalized, normalized.replace(/USDT$/, "")];
+  }),
+);
+
+export function isStatisticsExcludedSymbol(symbol: string): boolean {
+  const normalized = symbol.trim().toUpperCase().replaceAll("-", "");
+  return STATISTICS_EXCLUDED_NORMALIZED_SYMBOLS.has(normalized);
+}
+
+/** SQL predicate for removing owner-excluded symbols from statistics queries. */
+export function statisticsSymbolIncludedSql(column: SQLWrapper) {
+  const excluded = [...STATISTICS_EXCLUDED_NORMALIZED_SYMBOLS].map(
+    (symbol) => sql`${symbol}`,
+  );
+  return sql`UPPER(REPLACE(BTRIM(${column}), '-', '')) NOT IN (${sql.join(excluded, sql`, `)})`;
 }

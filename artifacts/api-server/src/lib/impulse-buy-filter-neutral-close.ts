@@ -107,7 +107,7 @@ async function reclassifyClosedImpulseBuy(client: QueryClient): Promise<void> {
 
 export async function closeGroup(
   client: QueryClient,
-  group: Array<(typeof IMPULSE_BUY_FILTER_CLOSE_TARGETS)[number]>,
+  group: readonly (readonly [number, number, string, string])[],
   pattern: string,
   reason: string,
 ): Promise<number> {

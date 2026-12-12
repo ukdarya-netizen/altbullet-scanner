@@ -6,7 +6,7 @@ reports/abneon-study-v2/trades.csv filter=lfs diff=lfs merge=lfs -text
 reports/stealth-study-v2/trades.csv filter=lfs diff=lfs merge=lfs -text
 reports/breakout-study/*.csv filter=lfs diff=lfs merge=lfs -text
 reports/live-signals.csv filter=lfs diff=lfs merge=lfs -text
-reports/abneon-1d-study/*.csv filter=lfs diff=lfs merge=lfs -text
-reports/range-level-study/*.csv filter=lfs diff=lfs merge=lfs -text
+reports/lc-signals.csv filter=lfs diff=lfs merge=lfs -text
+reports/mfi-cmf-study/*.csv filter=lfs diff=lfs merge=lfs -text
 reports/abneon-final-1128/rejected_R.csv filter=lfs diff=lfs merge=lfs -text
 reports/ib-raw-1129/*.gz filter=lfs diff=lfs merge=lfs -text

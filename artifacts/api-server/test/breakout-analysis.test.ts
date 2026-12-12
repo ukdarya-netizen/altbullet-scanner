@@ -735,7 +735,7 @@ test("Stealth does not re-arm a lower 4H shelf after a prior closed impulse abov
   assert.notEqual(structure.breakoutLevel, 0.0005);
 });
 
-test("experimental technical-only Stealth mode does not require flow or volume confirmation", () => {
+test("technical-only Stealth mode does not require flow or volume confirmation", () => {
   const structure = analyzeStealthStructure(buildFourHourQuietStructure());
   const fourHour = confirmStealthFourHourBreakout(
     structure,

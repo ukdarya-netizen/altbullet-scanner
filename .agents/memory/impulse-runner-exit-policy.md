@@ -3,6 +3,10 @@ name: Impulse Buy runner exit policy
 description: Impulse Buy runner exit policy and its accounting/lifecycle constraints.
 ---
 
+**Status display rule:** Show Core (80%) until `coreClosedAt` exists; only after that identify the active or closed component as Runner (20%).
+
+**Why:** A Core stop was shown as a closed Runner even though no Core-close or Runner lifecycle fields existed, obscuring which portion produced the outcome.
+
 New long Impulse Buy positions freeze a core/runner exit policy: the core follows standard management and closes at its confirmed trailing exit; after core close, the runner's emergency stop is breakeven at the immutable original entry, and a 30-percentage-point trailing gap activates after the total peak reaches +30%.
 
 **Why:** Production replay showed that replacing early protection for the entire position worsened the full cohort. Keeping the existing core exit while retaining a bounded 20% runner improved the unambiguous trailing-exit cohort. A later minute-candle replay of all eight runners with a closed core found that the two negative completed runners would have closed at breakeven, while none of the three positive completed or three still-open runners revisited entry after core close. The completed canonical runner sum would have improved from +221.32% to +239.32%. The cohort is small, so this supports downside protection rather than broad trailing retuning. A production race once let core close overtake a claimed first target, so the lower milestone arrived much later; runner close also repeatedly failed because a computed SQL status was inferred as text instead of the database enum.

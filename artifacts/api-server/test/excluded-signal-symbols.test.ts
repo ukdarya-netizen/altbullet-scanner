@@ -1,13 +1,16 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
+  ANALYSIS_BLOCKED_SYMBOLS,
   EXCLUDED_SIGNAL_SYMBOLS,
+  isAnalysisBlockedSymbol,
   isSignalSymbolExcluded,
+  isStatisticsExcludedSymbol,
   normalizeSignalSymbol,
 } from "../src/lib/excluded-signal-symbols.js";
 import { isClosedTradeOutcome } from "../src/lib/raw-pnl.js";
 
-test("BTC (own bot since 2026-11-13), ETH, BNB, SOL, DOGE, ETC and BCH are excluded from new trading signals", () => {
+test("policy-excluded symbols, MARSCOIN and APE cannot create signals", () => {
   assert.deepEqual(EXCLUDED_SIGNAL_SYMBOLS, [
     "BTC-USDT",
     "ETH-USDT",
@@ -17,6 +20,8 @@ test("BTC (own bot since 2026-11-13), ETH, BNB, SOL, DOGE, ETC and BCH are exclu
     "ETC-USDT",
     "BCH-USDT",
     "NCSKECHO2USD-USDT",
+    "MARSCOIN-USDT",
+    "APE-USDT",
   ]);
   assert.equal(isSignalSymbolExcluded("ethusdt"), true);
   assert.equal(isSignalSymbolExcluded("BNB-USDT"), true);
@@ -26,6 +31,15 @@ test("BTC (own bot since 2026-11-13), ETH, BNB, SOL, DOGE, ETC and BCH are exclu
   assert.equal(isSignalSymbolExcluded("BCH-USDT"), true);
   assert.equal(isSignalSymbolExcluded("BTC-USDT"), true);
   assert.equal(isSignalSymbolExcluded("btcusdt"), true);
+  assert.equal(isSignalSymbolExcluded("marscoin"), true);
+  assert.equal(isSignalSymbolExcluded("APEUSDT"), true);
+  assert.equal(isStatisticsExcludedSymbol("MARSCOIN"), true);
+  assert.equal(isStatisticsExcludedSymbol("ape-usdt"), true);
+  assert.equal(isStatisticsExcludedSymbol("APE2-USDT"), false);
+  assert.equal(isAnalysisBlockedSymbol("MARSCOIN-USDT"), true);
+  assert.equal(isAnalysisBlockedSymbol("APEUSDT"), true);
+  assert.ok(ANALYSIS_BLOCKED_SYMBOLS.includes("MARSCOIN-USDT"));
+  assert.ok(ANALYSIS_BLOCKED_SYMBOLS.includes("APE-USDT"));
 });
 
 test("signal symbols are normalized without broad ticker matching", () => {

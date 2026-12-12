@@ -12,10 +12,10 @@ import {
 } from "../src/lib/pattern-labels.js";
 import { buildCanonicalSignalFirePrice } from "../src/lib/scanner-patterns.js";
 
-test("marks Stealth Breakout as being in testing mode", () => {
+test("uses the Stealth Breakout name without a testing marker", () => {
   assert.equal(
     STEALTH_BREAKOUT_TELEGRAM_NAME,
-    "🔵 Stealth Breakout 🧪 тестовый режим — Пробой узкого ренджа",
+    "🔵 Stealth Breakout — Пробой узкого ренджа",
   );
 });
 
@@ -48,14 +48,14 @@ test("treats Neon Support Bounce as a full pattern with its standalone name", ()
 test("treats Impulse Buy as a finalized pattern", () => {
   assert.equal(
     IMPULSE_BUY_TELEGRAM_NAME,
-    "⚡ Импульсная покупка — 3 часовые свечи подряд на ярком объёме",
+    "⚡ Импульсная покупка — закрытый 30m импульс с подтверждённым объёмом",
   );
 });
 
-test("uses a blue label for Stealth Breakout", () => {
+test("uses a blue Stealth Breakout label without a testing marker", () => {
   assert.equal(
     getPatternTgLabel("stealth_breakout"),
-    "🔵 Stealth Breakout 🧪 тестовый режим — Пробой узкого ренджа",
+    "🔵 Stealth Breakout — Пробой узкого ренджа",
   );
 });
 

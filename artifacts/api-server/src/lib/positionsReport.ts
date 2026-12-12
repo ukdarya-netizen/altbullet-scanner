@@ -14,6 +14,10 @@ import {
 } from "./raw-pnl.js";
 import { formatOpenPositionLines } from "./watcher-formatters.js";
 import { telegramReportPlainText } from "./telegram-html.js";
+import {
+  isStatisticsExcludedSymbol,
+  statisticsSymbolIncludedSql,
+} from "./excluded-signal-symbols.js";
 
 export { sumRawNetPnlPercent } from "./raw-pnl.js";
 export type { RawPnlRow } from "./raw-pnl.js";
@@ -149,7 +153,11 @@ export function formatClosedTradeSections(rows: readonly TrackedSignal[]): strin
   const lines: string[] = [];
   for (const sec of CLOSED_SECTIONS) {
     const group = rows
-      .filter((s) => sec.statuses.includes(s.status))
+      .filter(
+        (s) =>
+          !isStatisticsExcludedSymbol(s.symbol) &&
+          sec.statuses.includes(s.status),
+      )
       .sort(
         (a, b) =>
           (normalizeClosedPnlPercent(b.status, b.pnlPercent, b.sentimentKey) ?? 0) -
@@ -235,6 +243,7 @@ export async function buildDailyReport(): Promise<string> {
     .where(
       and(
         gte(trackedSignalsTable.closedAt, since),
+        statisticsSymbolIncludedSql(trackedSignalsTable.symbol),
         inArray(trackedSignalsTable.status, [
           "profit",
           "bu_stop",
@@ -267,9 +276,12 @@ export async function buildDailyReport(): Promise<string> {
 
 /** Watcher daily report body (scheduled 22:00 Samara): closed positions of the Samara day only. */
 export function formatDailyClosedReport(closedRows: readonly TrackedSignal[], dateLabel: string): string[] {
+  const visibleRows = closedRows.filter(
+    (row) => !isStatisticsExcludedSymbol(row.symbol),
+  );
   const lines: string[] = [`📊 <b>DAILY REPORT — AltBullet Watcher</b>`, `<i>${dateLabel}</i>`, ``];
-  if (closedRows.length === 0) lines.push(`Закрытых сделок за этот период нет.`, ``);
-  else lines.push(...formatClosedTradeSections(closedRows));
+  if (visibleRows.length === 0) lines.push(`Закрытых сделок за этот период нет.`, ``);
+  else lines.push(...formatClosedTradeSections(visibleRows));
   return lines;
 }
 
@@ -302,6 +314,7 @@ export function formatPeriodReport(
   },
 ): string {
   const closed = rows.filter((s) =>
+    !isStatisticsExcludedSymbol(s.symbol) &&
     (PERIOD_CLOSED_STATUSES as readonly string[]).includes(s.status),
   );
   const lines: string[] = [
@@ -392,6 +405,7 @@ export async function loadClosedInPeriod(
       and(
         gte(trackedSignalsTable.closedAt, start),
         lt(trackedSignalsTable.closedAt, end),
+        statisticsSymbolIncludedSql(trackedSignalsTable.symbol),
         inArray(trackedSignalsTable.status, [...PERIOD_CLOSED_STATUSES]),
       ),
     );
@@ -416,7 +430,12 @@ export async function buildPositionsStatusText(): Promise<string> {
   let allOpen = await db
     .select()
     .from(trackedSignalsTable)
-    .where(inArray(trackedSignalsTable.status, ["active", "in_run"]));
+    .where(
+      and(
+        inArray(trackedSignalsTable.status, ["active", "in_run"]),
+        statisticsSymbolIncludedSql(trackedSignalsTable.symbol),
+      ),
+    );
 
   logger.info(
     {
@@ -435,7 +454,12 @@ export async function buildPositionsStatusText(): Promise<string> {
     allOpen = await db
       .select()
       .from(trackedSignalsTable)
-      .where(inArray(trackedSignalsTable.status, ["active", "in_run"]));
+      .where(
+        and(
+          inArray(trackedSignalsTable.status, ["active", "in_run"]),
+          statisticsSymbolIncludedSql(trackedSignalsTable.symbol),
+        ),
+      );
     logger.info(
       {
         count: allOpen.length,

@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { db, signalsTable, trackedSignalsTable } from "@workspace/db";
 import { ACTIVE_PATTERN_KEYS } from "../lib/dead-patterns.js";
+import { statisticsSymbolIncludedSql } from "../lib/excluded-signal-symbols.js";
 import { desc, eq, gte, sql, and, inArray } from "drizzle-orm";
 import { getTableColumns } from "drizzle-orm";
 import { getCached, setCached } from "../lib/routeCache.js";
@@ -40,6 +41,7 @@ router.get("/signals", async (req, res) => {
     }
 
     const conditions: ReturnType<typeof eq>[] = [];
+    conditions.push(statisticsSymbolIncludedSql(signalsTable.symbol) as any);
 
     if (type && type !== "all") {
       conditions.push(
@@ -227,6 +229,7 @@ router.get("/signals/summary", async (req, res) => {
 
     const trackerCondition = and(
       inArray(trackedSignalsTable.sentimentKey, ACTIVE_PATTERN_KEYS),
+      statisticsSymbolIncludedSql(trackedSignalsTable.symbol),
       sql`${trackedSignalsTable.status} <> 'reclassified'`,
     );
 
@@ -308,7 +311,12 @@ router.get("/signals/:id", async (req, res) => {
     const [signal] = await db
       .select()
       .from(signalsTable)
-      .where(eq(signalsTable.id, id))
+      .where(
+        and(
+          eq(signalsTable.id, id),
+          statisticsSymbolIncludedSql(signalsTable.symbol),
+        ),
+      )
       .limit(1);
 
     if (!signal) {
