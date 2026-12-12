@@ -72,7 +72,7 @@ import {
 } from "./coinglass_oi.js";
 import { evaluateAbneonOi15mGate } from "./abneon-oi15m-gate.js";
 import { white4hPriceCandidate, white4hPriceVerdict, white4hColour, ABNEON_WHITE4H_VERSION, ABNEON_WHITE4H_MAX_FUT_TAKER_NET_PCT } from "./abneon-white-4h.js";
-import { reclaimPriceCandidates, reclaimIsFirstWhite, reclaimStop, ABNEON_RECLAIM4H_VERSION } from "./abneon-reclaim-4h.js";
+import { reclaimPriceCandidates, reclaimIsFirstWhite, reclaimStop, reclaimOiVerdict, ABNEON_RECLAIM4H_VERSION } from "./abneon-reclaim-4h.js";
 import { evaluateAbneonMoneyGate, loadAbneonMoneyReadings, loadAbneonVsaAllTimeframes, type AbneonMoneyGate } from "./abneon-money-gate.js";
 import { isBingxExclusive, isBinanceSpotListed } from "./coinglass_listings.js";
 import {
@@ -1885,6 +1885,15 @@ async function runAbneonFastLaneShadow(now = Date.now()): Promise<void> {
                 for (const r of rc) {
                   const chk = reclaimIsFirstWhite(r, closed4h, colourAt);
                   if (chk.pass) {
+                    const rcOi = reclaimOiVerdict({
+                      oi30m: await getCoinglassOiHistory30m(symbol, 60).catch(() => null),
+                      candles4h: closed4h,
+                      closeAt: r.closeAt,
+                    });
+                    if (!rcOi.pass) {
+                      logger.info({ symbol, reason: rcOi.reason, oi24Pct: rcOi.oi24Pct, price24Pct: rcOi.price24Pct }, "ABNeon fast lane: reclaim rejected by the OI rule");
+                      break;
+                    }
                     fire("reclaim", r.closeAt - 3_600_000, { entryClose: r.candle.close, zone: r.zone, sweepLow: r.sweepLow, stopPrice: reclaimStop(r.candle.close, r.sweepLow) });
                     if (ABNEON_FAST_LANE_FIRE) {
                       await fireAbneonFastLane({
@@ -1911,6 +1920,8 @@ async function runAbneonFastLaneShadow(now = Date.now()): Promise<void> {
                           colour: chk.colour,
                           earlierBrightTime: chk.earlierBright,
                           stopPrice: reclaimStop(r.candle.close, r.sweepLow),
+                          oi24Pct: rcOi.oi24Pct,
+                          price24Pct: rcOi.price24Pct,
                         },
                         closeAt,
                       }).catch((err) => logger.error({ err, symbol }, "ABNeon fast lane fire threw"));
@@ -8380,6 +8391,17 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
               stopPrice: reclaimStop(r.candle.close, r.sweepLow),
             };
             if (chk.pass) {
+              // Owner 2026-12-12: OI 24h ≥ +20%, except OI ≥ +30% with the price within ±10% (abneon-reclaim-4h.ts).
+              const rcOi = reclaimOiVerdict({
+                oi30m: await getCoinglassOiHistory30m(symbol, 60).catch(() => null),
+                candles4h: closed4h,
+                closeAt: r.closeAt,
+              });
+              Object.assign(rcEvidence, { oi24Pct: rcOi.oi24Pct, price24Pct: rcOi.price24Pct });
+              if (!rcOi.pass) {
+                _abneonV4Verdict = { reason: rcOi.reason!, kind: "rejected", evidence: rcEvidence };
+                break;
+              }
               const rcTrigger = r.closeAt - 3_600_000;
               if (_neonRuleEntryEvidence.size > 500) _neonRuleEntryEvidence.clear();
               _neonRuleEntryEvidence.set(`${symbol}:${rcTrigger}`, rcEvidence);

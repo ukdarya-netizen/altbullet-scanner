@@ -31,7 +31,7 @@ export const PDB_CATALOG: PdbPatternDef[] = [
   },
   {
     key: "neon_support_bounce",
-    rule: "Вход 1: отскок — белая (Lucy's VSA) зелёная 4ч свеча, минимум в дневной зоне поддержки, закрытие над зоной, тело больше 3% и не больше 10%, тейкеры фьючерсов на этой свече продают или в нуле. Вход 2: возврат в зону после закрытия 4ч свечи под зоной — первая яркая зелёная 4ч свеча обратно в зоне, и она белая.",
+    rule: "Вход 1: отскок — белая (Lucy's VSA) зелёная 4ч свеча, минимум в дневной зоне поддержки, закрытие над зоной, тело больше 3% и не больше 10%, тейкеры фьючерсов на этой свече продают или в нуле. Вход 2: возврат в зону после закрытия 4ч свечи под зоной — первая яркая зелёная 4ч свеча обратно в зоне, и она белая; OI CoinGlass за сутки ≥ +20%, кроме OI ≥ +30% при цене за сутки в пределах ±10% (с 12.12). Выдача — быстрый цикл через ~40 с после закрытия 4ч (с 12.12), скан — запасной.",
     stages: [
       {
         title: "Вход 1 — 4ч свеча отскока от дневной зоны",
@@ -43,7 +43,7 @@ export const PDB_CATALOG: PdbPatternDef[] = [
       },
       {
         title: "Вход 2 — возврат в зону, объём Lucy's VSA 4ч",
-        reasons: [r("abneon_reclaim_volume_unavailable"), r("abneon_reclaim_not_first_bright"), r("abneon_reclaim_not_white")],
+        reasons: [r("abneon_reclaim_volume_unavailable"), r("abneon_reclaim_not_first_bright"), r("abneon_reclaim_not_white"), r("abneon_reclaim_oi24_below_20pct"), r("abneon_reclaim_oi_up_price_flat"), r("abneon_reclaim_oi_unavailable")],
       },
       {
         title: "Перед входом",

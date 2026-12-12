@@ -17,6 +17,45 @@ export const ABNEON_RECLAIM4H_VERSION = "abneon-reclaim-4h-v2";
 export const ABNEON_RECLAIM_WINDOW_BARS = 12;
 export const ABNEON_RECLAIM_MAX_STOP_PCT = 15;
 const H4 = 4 * 60 * 60_000;
+
+/**
+ * Owner 2026-12-12 (DOOD #4175): new money must have come in — aggregated OI (CoinGlass) at the entry candle close
+ * ≥ +20% vs 24 h earlier, except OI ≥ +30% with the price within ±10% over the same 24 h (positions piled in, the
+ * price did not move — the late longs get flushed). History 01.01–08.12.2026, close-under reclaims (393): all
+ * +1.12% a trade; OI ≥ 20% 194 trades +2.69%; both rules 167 trades +3.65% (Jan–Jun +1.65 / Jul–Dec +5.33),
+ * 9/12 months; the excluded «OI up, price flat» 27 trades −3.27%. No OI data = no entry.
+ */
+export const ABNEON_RECLAIM_MIN_OI24_PCT = 20;
+export const ABNEON_RECLAIM_FLAT_OI24_PCT = 30;
+export const ABNEON_RECLAIM_FLAT_PRICE24_PCT = 10;
+export function reclaimOiVerdict(input: {
+  oi30m: readonly { time: number; close: number }[] | null;
+  candles4h: readonly Candle[];
+  closeAt: number;
+}): { pass: boolean; reason: string | null; oi24Pct: number | null; price24Pct: number | null } {
+  const n = input.candles4h.length;
+  const last = input.candles4h[n - 1];
+  const prev = input.candles4h[n - 7];
+  const price24Pct =
+    last && prev && prev.time + 24 * 3_600_000 === last.time && prev.close > 0 ? (last.close / prev.close - 1) * 100 : null;
+  const at = (t: number) => {
+    let v: { time: number; close: number } | null = null;
+    for (const r of input.oi30m ?? []) if (r.time <= t) v = r;
+    return v;
+  };
+  const nowBar = at(input.closeAt - 30 * 60_000);
+  const dayBar = at(input.closeAt - 30 * 60_000 - 24 * 3_600_000);
+  const oi24Pct =
+    nowBar && dayBar && nowBar.time >= input.closeAt - 90 * 60_000 && dayBar.time >= input.closeAt - 25 * 3_600_000 && dayBar.close > 0
+      ? (nowBar.close / dayBar.close - 1) * 100
+      : null;
+  const r = (v: number | null) => (v == null ? null : Math.round(v * 100) / 100);
+  if (oi24Pct == null || price24Pct == null) return { pass: false, reason: "abneon_reclaim_oi_unavailable", oi24Pct: r(oi24Pct), price24Pct: r(price24Pct) };
+  if (oi24Pct < ABNEON_RECLAIM_MIN_OI24_PCT) return { pass: false, reason: "abneon_reclaim_oi24_below_20pct", oi24Pct: r(oi24Pct), price24Pct: r(price24Pct) };
+  if (oi24Pct >= ABNEON_RECLAIM_FLAT_OI24_PCT && Math.abs(price24Pct) < ABNEON_RECLAIM_FLAT_PRICE24_PCT)
+    return { pass: false, reason: "abneon_reclaim_oi_up_price_flat", oi24Pct: r(oi24Pct), price24Pct: r(price24Pct) };
+  return { pass: true, reason: null, oi24Pct: r(oi24Pct), price24Pct: r(price24Pct) };
+}
 const FRESH_MS = 60 * 60_000;
 const BRIGHT = new Set(["W", "M", "O"]);
 
