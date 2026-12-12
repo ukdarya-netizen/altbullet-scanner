@@ -163,7 +163,7 @@ export function buildSignalManagementLine(
   if (sentimentKey === "neon_support_bounce") {
     return `🛡 <b>Сопровождение:</b> БУ с +${beActivation}% · трейлинг с +${exitProfile.trailingActivation}% на ${exitProfile.trailingGap} п.п. ниже пика · отмена, если 4H закроется под уровнем`;
   }
-  // Owner 2026-12-11: IB («импульс в пампе») — the LC exit, no core take.
+  // Owner 2026-12-12: IB («импульс в пампе») — B.U. +5%, trailing from +10% at 5 p.p., 4 days; no core take.
   if (sentimentKey === "impulse_buy") {
     return `🛡 <b>Сопровождение:</b> БУ с +${beActivation}% · трейлинг с +${exitProfile.trailingActivation}% на ${exitProfile.trailingGap} п.п. ниже пика · максимум 4 дня`;
   }

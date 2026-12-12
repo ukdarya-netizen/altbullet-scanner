@@ -639,8 +639,9 @@ function nextStepAfterBu(t: TrackedSignal): string {
     return `⏳ Дальше стоп идёт за ценой на 1R ниже пика`;
   }
   const exitProfile = getExitProfile(t.sentimentKey, t.symbol);
-  // Owner 2026-11-26 / 2026-11-29: IB core (50%) is taken at +10%.
-  if (t.sentimentKey === "impulse_buy") {
+  // Owner 2026-11-26 / 2026-11-29: IB core (50%) is taken at +10% — only positions opened on the runner policy
+  // (since 2026-12-11 new IB have no core/runner; 2026-12-12 exit: B.U. +5%, trailing from +10% at 5 p.p.).
+  if (t.sentimentKey === "impulse_buy" && isImpulseRunnerPolicy(t.policyVersion)) {
     return `⏳ На +10% фиксация ${Math.round(IMPULSE_RUNNER_CORE_WEIGHT * 100)}% позиции, остаток ${Math.round(IMPULSE_RUNNER_RUNNER_WEIGHT * 100)}% — стоп в Б/У`;
   }
   return hasNoProfitStopPromotion(t.sentimentKey)
@@ -679,18 +680,25 @@ export function msgFirstTarget(
           `ℹ️ Уровень сопровождения, не подтверждение частичного исполнения`,
         ]
       : [
-          ...(t.sentimentKey === "impulse_buy"
-            ? // Owner 2026-11-26 / 2026-11-29: IB core (50%) is taken at +10%; the runner (50%) stays.
+          ...(t.sentimentKey === "impulse_buy" && isImpulseRunnerPolicy(t.policyVersion)
+            ? // Owner 2026-11-26 / 2026-11-29: IB core (50%) is taken at +10%; the runner (50%) stays (runner-policy positions only).
               [
                 `✂️ Фиксируй ${Math.round(IMPULSE_RUNNER_CORE_WEIGHT * 100)}% позиции`,
                 `⏳ Остаток ${Math.round(IMPULSE_RUNNER_RUNNER_WEIGHT * 100)}%: стоп в Б/У, трейлинг с +${IMPULSE_RUNNER_TRAILING_ACTIVATION_PCT}% на ${IMPULSE_RUNNER_TRAILING_GAP_PCT} п.п. ниже пика, максимум 5 дней`,
               ]
             : [
-                ...(t.sentimentKey === "neon_support_bounce" ? [] : [`✂️ Фиксируй 20-25%`]),
+                // Owner 2026-12-12: IB has no partial take — at +10% the trailing (5 p.p.) starts.
+                ...(t.sentimentKey === "neon_support_bounce" || t.sentimentKey === "impulse_buy"
+                  ? []
+                  : [`✂️ Фиксируй 20-25%`]),
                 fmtPositionProtectionLine(t, {
                   milestone: exitProfile.firstTarget,
                 }),
-                `⏳ Следующий уровень: +${exitProfile.trailingActivation}% (трейлинг)`,
+                // Owner 2026-12-12: IB trailing starts at +10% (= first target) — say it is on now.
+                t.sentimentKey === "impulse_buy" &&
+                exitProfile.trailingActivation <= exitProfile.firstTarget
+                  ? `📈 Трейлинг включён: стоп на ${exitProfile.trailingGap} п.п. ниже пика, только поднимается`
+                  : `⏳ Следующий уровень: +${exitProfile.trailingActivation}% (трейлинг)`,
               ]),
         ],
     health,

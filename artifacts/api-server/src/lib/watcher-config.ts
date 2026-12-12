@@ -126,6 +126,13 @@ const STEALTH_EXIT_PROFILE: ExitProfile = {
   trailingGap: 10,
 };
 
+// Owner 2026-12-12: IB «импульс в пампе» — trailing from +10% at 5 p.p. under the peak (B.U. +5%, stop −10%, 4 days).
+const IMPULSE_BUY_EXIT_PROFILE: ExitProfile = {
+  firstTarget: 10,
+  trailingActivation: 10,
+  trailingGap: 5,
+};
+
 const BITCOIN_EXIT_PROFILE: ExitProfile = {
   firstTarget: 1,
   trailingActivation: 2,
@@ -141,6 +148,7 @@ export function getExitProfile(
   if (sentimentKey === "whale_watch") return WHALE_WATCH_EXIT_PROFILE;
   if (sentimentKey === "neon_support_bounce") return NEON_SUPPORT_EXIT_PROFILE;
   if (sentimentKey === "stealth_breakout") return STEALTH_EXIT_PROFILE;
+  if (sentimentKey === "impulse_buy") return IMPULSE_BUY_EXIT_PROFILE;
   return DEFAULT_EXIT_PROFILE;
 }
 
@@ -262,9 +270,11 @@ export function getBuStopMilestone(
   if (sentimentKey === "liquidation_cascade") {
     return 8;
   }
-  // Owner 2026-12-11: Impulse Buy («импульс в пампе») — the LC exit: B.U. at +8%, trailing from +15% at 10 p.p.
+  // Owner 2026-12-12: Impulse Buy («импульс в пампе») — B.U. at +5%, trailing from +10% at 5 p.p., 4 days
+  // (was the LC exit +8 / +15 / 10). History 15.12.2025–09.12.2026, gap-aware fills: 313 trades +4.96% vs 300 +4.53%,
+  // 13/13 months vs 12/13, worst month +4.6 vs −25.3, stops 30% vs 36%.
   if (sentimentKey === "impulse_buy") {
-    return 8;
+    return 5;
   }
   return PARTIAL_TARGET;
 }

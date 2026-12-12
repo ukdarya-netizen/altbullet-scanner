@@ -67,7 +67,7 @@ export const RELAY_PATTERN_RULES = Object.fromEntries(
         trailingExitAction: "close_remaining_position",
         maxWatchDays: getMaxWatchDays(key),
         expiryExitPrice: "observed_market_quote",
-        // Owner 2026-12-11: IB has no core take / runner any more — managed as LC (B.U. +8%, trailing +15% / 10 p.p.).
+        // Owner 2026-12-11: IB has no runner any more. Owner 2026-12-12: IB exit B.U. +5%, trailing +10% / 5 p.p.
       },
     ];
   }),
