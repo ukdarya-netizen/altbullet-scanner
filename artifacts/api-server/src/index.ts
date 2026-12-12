@@ -108,7 +108,6 @@ import { runIbV2MonthNeutralClose } from "./lib/ib-v2-month-neutral-close.js";
 import { runLcWhiteHourNeutralClose } from "./lib/lc-white-month-neutral-close.js";
 import { runDataArchive } from "./lib/data-archive.js";
 import { runStealthV2MonthNeutralClose } from "./lib/stealth-v2-month-neutral-close.js";
-import { runStealthV3MonthNeutralClose } from "./lib/stealth-v3-month-neutral-close.js";
 import { runAbneonMoneyMonthNeutralClose } from "./lib/abneon-money-month-neutral-close.js";
 import { runAbneonV4MonthNeutralClose } from "./lib/abneon-v4-month-neutral-close.js";
 import { restoreGrvtZestAfterMonthVolumeClose } from "./lib/abneon-month-volume-restore.js";
@@ -6077,11 +6076,6 @@ app.listen(port, async (err) => {
         .then(() => runStealthV2MonthNeutralClose())
         .then((r) => logger.info(r, "Stealth v2 month neutral close reviewed"))
         .catch((err) => logger.error({ err }, "Stealth v2 month neutral close failed"))
-        // Owner 2026-12-12: Stealth v3 (retest of the level, rise ≥60% over 7 days, CMF) → December old-detection
-        // Stealth leave the statistics, open old-detection Stealth closed neutrally; once (marker). v3 rows untouched.
-        .then(() => runStealthV3MonthNeutralClose())
-        .then((r) => logger.info(r, "Stealth v3 month neutral close reviewed"))
-        .catch((err) => logger.error({ err }, "Stealth v3 month neutral close failed"))
         // Owner 2026-12-05: ABNeon money gate (6 of 7) → December ABNeon and open ABNeon that fail it leave the
         // statistics / close neutrally; once (marker).
         .then(() => runAbneonMoneyMonthNeutralClose())
