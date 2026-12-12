@@ -643,6 +643,8 @@ const NEON_RECHECK_TRIES = 3;
 let stealthNeonLevelRunning = false;
 let stealthNeonLevelTimer: NodeJS.Timeout | null = null;
 const STEALTH_NEON_LEVEL_DISCOVERY_LEASE = "stealth-neon-level-discovery";
+// Owner 2026-12-12: the ABNeon symbols of the last full scan — the universe of the ABNeon fast lane.
+let abneonFastLaneUniverse: string[] = [];
 
 /**
  * Owner 2026-11-06: the scanner's «Range» tab lists candidates for the ABNeon resistance breakout:
@@ -1544,6 +1546,133 @@ async function fireStealthNeonLevelDirect(): Promise<void> {
     stealthNeonDirectRunning = false;
   }
 }
+/**
+ * Owner 2026-12-12 (DOOD 12:00 → 12:13 Dubai): ABNeon is decided inside the main scan, after ~6.5 min of loading data
+ * for every coin, so an ABNeon signal comes 7–8 min after the 4H close. Step 1 of moving it out: this fast lane runs
+ * 40 s after every 4H close on the ABNeon symbols of the last scan and evaluates the two live ABNeon entries exactly as
+ * the scan does (white 4H bounce at a daily zone + futures takers ≤ limit; reclaim — first white 4H back into the zone
+ * after a close under it). SHADOW: it only logs «would fire» with the time; the scan still fires every ABNeon signal.
+ * Compare with the scan's «NEON SUPPORT BOUNCE: qualified ABNeon event — direct fire» (same triggerCandleTime).
+ * Not covered here (checked by the scan at fire time): level broken / flow block / one active per coin.
+ */
+const ABNEON_FAST_LANE_SHADOW = true;
+const ABNEON_FAST_LANE_DELAY_MS = 40_000;
+const ABNEON_FAST_LANE_H4_MS = 4 * 3_600_000;
+let abneonFastLaneLastClose = 0;
+let abneonFastLaneRunning = false;
+async function runAbneonFastLaneShadow(now = Date.now()): Promise<void> {
+  if (!ABNEON_FAST_LANE_SHADOW || abneonFastLaneRunning) return;
+  const closeAt = Math.floor(now / ABNEON_FAST_LANE_H4_MS) * ABNEON_FAST_LANE_H4_MS;
+  if (closeAt <= abneonFastLaneLastClose) return;
+  if (now < closeAt + ABNEON_FAST_LANE_DELAY_MS || now > closeAt + 30 * 60_000) return;
+  const symbols = [...abneonFastLaneUniverse];
+  if (symbols.length === 0) return; // no full scan since the restart yet
+  abneonFastLaneLastClose = closeAt;
+  abneonFastLaneRunning = true;
+  const startedAt = Date.now();
+  let evaluated = 0;
+  let failed = 0;
+  let notClosed = 0;
+  const hits: Array<{ symbol: string; kind: string; minutesAfterClose: number }> = [];
+  try {
+    const queue = [...symbols];
+    await Promise.all(
+      Array.from({ length: 8 }, async () => {
+        for (let symbol = queue.shift(); symbol; symbol = queue.shift()) {
+          try {
+            const rows = await getKlines(symbol, "4h", KLINE_4H_LOOKBACK);
+            const closed4h = normalizeClosedBreakoutCandles(rows);
+            const last = closed4h[closed4h.length - 1];
+            if (!last || last.time + ABNEON_FAST_LANE_H4_MS !== closeAt) {
+              notClosed++;
+              continue;
+            }
+            evaluated++;
+            const zoneDays = await abneonZoneDays(symbol);
+            const fire = (kind: string, triggerCandleTime: number, evidence: Record<string, unknown>) => {
+              const minutesAfterClose = Math.round((Date.now() - closeAt) / 6_000) / 10;
+              hits.push({ symbol, kind, minutesAfterClose });
+              logger.info(
+                { symbol, kind, candle4hAt: new Date(last.time).toISOString(), triggerCandleTime, minutesAfterClose, ...evidence },
+                "🟣 ABNeon fast lane (shadow): would fire",
+              );
+            };
+            // Entry 1 — the scan's white 4H bounce (same functions, same order).
+            const w4Zones = computeSupportZones(zoneDays);
+            const w4 = white4hPriceCandidate(closed4h, w4Zones, Date.now());
+            let fired = false;
+            if (w4) {
+              const [w4Fut, w4Spot] = await Promise.all([
+                getAggFuturesVolumeByInterval(symbol, "4h", LUCY_LONG_BARS + 6).catch(() => null),
+                getAggSpotVolumeByInterval(symbol, "4h", LUCY_LONG_BARS + 6).catch(() => null),
+              ]);
+              const colour = white4hColour(w4.candle.time, w4Fut, w4Spot);
+              if (colour === "W") {
+                const tk = await getAggFuturesTakerHistory(symbol, 6, { interval: "4h", priority: "high" }).catch(() => null);
+                const bar = tk?.find((r) => (r.time < 1e12 ? r.time * 1000 : r.time) === w4.candle.time) ?? null;
+                const tot = bar ? bar.buy + bar.sell : 0;
+                const net = bar && tot > 0 ? Math.round(((bar.buy - bar.sell) / tot) * 10000) / 100 : null;
+                if (net != null && net <= ABNEON_WHITE4H_MAX_FUT_TAKER_NET_PCT) {
+                  fired = true;
+                  fire("white_4h_bounce", w4.closeAt - 3_600_000, { entryClose: w4.candle.close, zone: w4.zone, bodyPct: Math.round(w4.bodyPct * 100) / 100, futTakerNetPct: net });
+                }
+              }
+            }
+            // Entry 2 — the scan's reclaim (only when entry 1 did not qualify, as in the scan).
+            if (!fired) {
+              const zoneCache = new Map<number, ReturnType<typeof computeSupportZones>>();
+              const rc = reclaimPriceCandidates(
+                closed4h,
+                (t) => {
+                  const day = Math.floor(t / 86_400_000) * 86_400_000;
+                  let zs = zoneCache.get(day);
+                  if (!zs) {
+                    zs = computeSupportZones(zoneDays.filter((d) => d.time < day));
+                    zoneCache.set(day, zs);
+                  }
+                  return zs;
+                },
+                Date.now(),
+              );
+              if (rc.length) {
+                const [rcFut, rcSpot] = await Promise.all([
+                  getAggFuturesVolumeByInterval(symbol, "4h", LUCY_LONG_BARS + 20).catch(() => null),
+                  getAggSpotVolumeByInterval(symbol, "4h", LUCY_LONG_BARS + 20).catch(() => null),
+                ]);
+                const colourAt = (t: number) => white4hColour(t, rcFut, rcSpot);
+                for (const r of rc) {
+                  const chk = reclaimIsFirstWhite(r, closed4h, colourAt);
+                  if (chk.pass) {
+                    fire("reclaim", r.closeAt - 3_600_000, { entryClose: r.candle.close, zone: r.zone, sweepLow: r.sweepLow, stopPrice: reclaimStop(r.candle.close, r.sweepLow) });
+                    break;
+                  }
+                }
+              }
+            }
+          } catch (err) {
+            failed++;
+            logger.debug({ err, symbol }, "ABNeon fast lane (shadow): symbol failed");
+          }
+        }
+      }),
+    );
+  } finally {
+    abneonFastLaneRunning = false;
+  }
+  logger.info(
+    {
+      candle4hCloseAt: new Date(closeAt).toISOString(),
+      symbols: symbols.length,
+      evaluated,
+      notClosed,
+      failed,
+      durationSec: Math.round((Date.now() - startedAt) / 1000),
+      minutesAfterClose: Math.round((Date.now() - closeAt) / 6_000) / 10,
+      wouldFire: hits,
+    },
+    "ABNeon fast lane (shadow): 4H cycle done",
+  );
+}
 const STEALTH_FH_HOUR_MS = 60 * 60_000;
 const stealthFreshHighQueue = new Map<
   string,
@@ -1552,6 +1681,7 @@ const stealthFreshHighQueue = new Map<
 let stealthFreshHighLastHour = 0;
 let stealthFreshHighRunning = false;
 let stealthFreshHighTimer: NodeJS.Timeout | null = null;
+let abneonFastLaneTimer: NodeJS.Timeout | null = null;
 
 /** Evaluates the last closed 1H candle of every BingX USDT perpetual once. */
 async function runStealthFreshHighHour(now = Date.now()): Promise<void> {
@@ -6816,6 +6946,7 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
     .filter((ticker): ticker is (typeof usdtTickers)[number] =>
       Boolean(ticker),
     );
+  abneonFastLaneUniverse = neonUniverseTickers.map((ticker) => ticker.symbol);
   // The normal scan list is intentionally smaller than the Stealth pool.
   // Explicitly carry these reviewed observations into the symbol loop; a
   // pool entry alone does not cause 4H/1H evaluation.
@@ -17544,6 +17675,14 @@ export async function startScanner(): Promise<void> {
     }, 30_000);
     stealthNeonLevelTimer.unref();
   }
+  if (ABNEON_FAST_LANE_SHADOW && !abneonFastLaneTimer) {
+    abneonFastLaneTimer = setInterval(() => {
+      void runAbneonFastLaneShadow(Date.now()).catch((error) => {
+        logger.warn({ err: error }, "ABNeon fast lane (shadow) failed");
+      });
+    }, 15_000);
+    abneonFastLaneTimer.unref();
+  }
   if (STEALTH_FH_LIVE && !stealthFreshHighTimer) {
     stealthFreshHighTimer = setInterval(() => {
       void runStealthFreshHighHour();
@@ -17787,6 +17926,10 @@ export async function stopScanner(): Promise<void> {
   if (stealthFreshHighTimer) {
     clearInterval(stealthFreshHighTimer);
     stealthFreshHighTimer = null;
+  }
+  if (abneonFastLaneTimer) {
+    clearInterval(abneonFastLaneTimer);
+    abneonFastLaneTimer = null;
   }
   if (stealthNeonLevelTimer) {
     clearInterval(stealthNeonLevelTimer);
