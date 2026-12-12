@@ -22,6 +22,12 @@ import {
   IMPULSE_RUNNER_TRAILING_ACTIVATION_PCT,
   IMPULSE_RUNNER_TRAILING_GAP_PCT,
   isImpulseRunnerPolicy,
+  isStealthRunnerPolicy,
+  runnerPolicyParams,
+  stealthRunnerTakePrice,
+  STEALTH_RUNNER_CORE_WEIGHT,
+  STEALTH_RUNNER_TRAILING_ACTIVATION_PCT,
+  STEALTH_RUNNER_TRAILING_GAP_PCT,
 } from "./impulse-runner-policy.js";
 
 export function fmtImpulseRunnerPolicyLine(signal: {
@@ -30,6 +36,10 @@ export function fmtImpulseRunnerPolicyLine(signal: {
   entryPolicyVersion?: string | null;
 }): string {
   if (!isImpulseRunnerPolicy(signal.policyVersion)) return "";
+  // Owner 2026-12-12: Stealth v3 — the position plan in plain text (no HTML).
+  if (isStealthRunnerPolicy(signal.policyVersion)) {
+    return `✂️ Тейк ${Math.round(STEALTH_RUNNER_CORE_WEIGHT * 100)}% позиции по цене тейка · остаток: стоп в Б/У, трейлинг с +${STEALTH_RUNNER_TRAILING_ACTIVATION_PCT}% на ${STEALTH_RUNNER_TRAILING_GAP_PCT} п.п. ниже пика · максимум 7 дней`;
+  }
   return [
     `🧊 <b>Exit policy ${IMPULSE_RUNNER_POLICY_VERSION}</b>`,
     `Core (${Math.round(IMPULSE_RUNNER_CORE_WEIGHT * 100)}%) фиксируется на +10%, runner (${Math.round(IMPULSE_RUNNER_RUNNER_WEIGHT * 100)}%) продолжает движение.`,
@@ -798,6 +808,20 @@ export function msgImpulseRunnerCoreClose(
   coreTake = false,
 ): string {
   const dur = hoursAndDays(t.detectedAt);
+  // Owner 2026-12-12: Stealth v3 — 50% taken at the take price (½ impulse); the rest at B.U. with its own trailing.
+  if (isStealthRunnerPolicy(t.policyVersion)) {
+    return buildPositionUpdate(t, {
+      event: `🎯 ТЕЙК ${Math.round(STEALTH_RUNNER_CORE_WEIGHT * 100)}% ВЗЯТ`,
+      price: `${fmtP(t.entryPrice)} → ${fmtP(corePrice)} (${fmtPct(corePnl)}) | ${dur.str}`,
+      context: [
+        `✂️ Зафиксировано ${Math.round(STEALTH_RUNNER_CORE_WEIGHT * 100)}% позиции: ${fmtPct(corePnl)}`,
+        `🛡 Остаток ${Math.round((1 - STEALTH_RUNNER_CORE_WEIGHT) * 100)}%: стоп в Б/У ${fmtP(t.originalEntryPrice ?? t.entryPrice)}, трейлинг с +${STEALTH_RUNNER_TRAILING_ACTIVATION_PCT}% на ${STEALTH_RUNNER_TRAILING_GAP_PCT} п.п. ниже пика, максимум 7 дней с входа`,
+        `📈 Пик позиции: ${fmtPct(peakPnl)}`,
+      ],
+      health,
+      tags: lifecycleTags(t, "#stealth #take50"),
+    });
+  }
   return buildPositionUpdate(t, {
     showRunnerPolicy: true,
     // Owner 2026-11-26 / 2026-11-29: the IB core (50%) is taken at +10%.
@@ -832,7 +856,27 @@ export function msgImpulseRunnerFinalClose(
   const dur = hoursAndDays(t.detectedAt);
   const runnerEntryPrice = t.originalEntryPrice ?? t.entryPrice;
   // Owner 2026-12-09 (CAP #4166): the whole position result — core and runner by their weights.
-  const totalPnl = IMPULSE_RUNNER_CORE_WEIGHT * corePnl + (1 - IMPULSE_RUNNER_CORE_WEIGHT) * runnerPnl;
+  const coreWeight = runnerPolicyParams(t.policyVersion).coreWeight;
+  const totalPnl = coreWeight * corePnl + (1 - coreWeight) * runnerPnl;
+  // Owner 2026-12-12: Stealth v3 runner close — its own wording (7 days, weighted result).
+  if (isStealthRunnerPolicy(t.policyVersion)) {
+    return buildPositionClosed(t, {
+      event:
+        closeNote === "age_expired"
+          ? "⏳ STEALTH: 7 ДНЕЙ — ОСТАТОК ЗАКРЫТ"
+          : runnerPnl > 0.05
+            ? "🟢 STEALTH: ОСТАТОК ЗАКРЫТ ПО ТРЕЙЛИНГУ"
+            : "🔵 STEALTH: ОСТАТОК ЗАКРЫТ В Б/У",
+      price: `${fmtP(runnerEntryPrice)} → ${fmtP(runnerPrice)} (${fmtPct(runnerPnl)}) | ${dur.str}`,
+      context: [
+        `✂️ Тейк ${Math.round(coreWeight * 100)}%: ${fmtP(corePrice)} (${fmtPct(corePnl)}) · остаток ${Math.round((1 - coreWeight) * 100)}%: ${fmtP(runnerPrice)} (${fmtPct(runnerPnl)})`,
+        `💰 Итог позиции: ${fmtPct(totalPnl)}`,
+        ...(peakPnl != null && Number.isFinite(peakPnl) ? [`📈 Пик позиции: ${fmtPct(peakPnl)}`] : []),
+      ],
+      health,
+      tags: lifecycleTags(t, `#stealth #${finalStatus}`),
+    });
+  }
   return buildPositionClosed(t, {
     event:
       finalStatus === "expired"
@@ -1012,6 +1056,21 @@ export function msgPreTargetMilestone(
     : milestone < 8
       ? 8
       : getBuStopMilestone(t.sentimentKey, t.symbol);
+  // Owner 2026-12-12: Stealth v3 has no B.U. before its 50% take — the notice names the take instead.
+  const stealthTake = isStealthRunnerPolicy(t.policyVersion) ? stealthRunnerTakePrice(t.decisionMetrics) : null;
+  if (stealthTake != null) {
+    return buildPositionUpdate(t, {
+      event: `📈 ПОЗИЦИЯ В ПРОФИТЕ +${milestone}%`,
+      price: `${fmtP(t.entryPrice)} → ${fmtP(currentPrice)} (${fmtPct(pnl)}) | ${dur.str}`,
+      context: [
+        `🎯 Тейк ${Math.round(STEALTH_RUNNER_CORE_WEIGHT * 100)}% позиции: ${fmtP(stealthTake)} (${fmtPct(((stealthTake - t.entryPrice) / t.entryPrice) * 100)})`,
+        `🛡 До тейка стоп без изменений, Б/У нет`,
+      ],
+      health,
+      liqCtx,
+      tags: lifecycleTags(t, `#target_${milestone}`),
+    });
+  }
   return buildPositionUpdate(t, {
     event: isBitcoin
       ? `₿ BTC: уровень +${milestone}%`

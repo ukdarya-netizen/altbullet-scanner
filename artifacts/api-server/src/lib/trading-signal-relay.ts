@@ -49,10 +49,22 @@ export const RELAY_PATTERN_RULES = Object.fromEntries(
         },
         firstTargetPct: exit.firstTarget,
         // Owner 2026-11-26: IB closes its core at the first target (+10%); core 50% since 2026-11-29 (was 80%).
+        // Owner 2026-12-12: Stealth v3 closes 50% at a per-signal price (exitRules.coreTakePrice, set per signal).
         firstTargetAction:
-          key === "impulse_buy"
-            ? "close_core_fraction"
-            : "milestone_not_full_close",
+          key === "stealth_breakout"
+            ? "close_core_fraction_at_price"
+            : key === "impulse_buy"
+              ? "close_core_fraction"
+              : "milestone_not_full_close",
+        ...(key === "stealth_breakout"
+          ? {
+              coreFraction: 0.5,
+              runnerBreakevenAtCoreTake: true,
+              runnerTrailingActivationPct: 50,
+              runnerTrailingGapPercentagePoints: 30,
+              noBreakevenBeforeCoreTake: true,
+            }
+          : {}),
         breakevenAtPct: getBuStopMilestone(key),
         breakevenStopGainPct: 0,
         breakevenIncludesFees: false,
@@ -210,6 +222,10 @@ export const CAPTURE_CONFIRMED_SIGNALS_SQL = `
          'exitRules', CASE
            WHEN replace(upper(s.symbol), '-', '') = 'BTCUSDT'
              THEN $7::jsonb -> s.sentiment_key
+           -- Owner 2026-12-12: Stealth v3 — the per-signal 50% take price (½ impulse).
+           WHEN s.sentiment_key = 'stealth_breakout'
+             THEN ($3::jsonb -> s.sentiment_key)
+               || jsonb_build_object('coreTakePrice', t.decision_metrics -> 'stealthV3' -> 'takePrice')
            ELSE $3::jsonb -> s.sentiment_key
          END
         )
@@ -365,9 +381,14 @@ export function hasCompleteTradePlan(
     // Owner 2026-11-26: altcoin IB closes its core at the first target (rules built above); since that
     // change every IB failed this check and was quarantined as incomplete_trade_plan (fixed 2026-11-29).
     rules.firstTargetAction ===
-      (payload.patternId === "impulse_buy" && !isBitcoin
-        ? "close_core_fraction"
-        : "milestone_not_full_close") &&
+      (payload.patternId === "stealth_breakout" && !isBitcoin
+        ? "close_core_fraction_at_price"
+        : payload.patternId === "impulse_buy" && !isBitcoin
+          ? "close_core_fraction"
+          : "milestone_not_full_close") &&
+    (payload.patternId !== "stealth_breakout" ||
+      isBitcoin ||
+      (Number.isFinite(Number(rules.coreTakePrice)) && Number(rules.coreTakePrice) > entry)) &&
     rules.priceMoveBasis === "unleveraged_percent_from_actual_entry_fill" &&
     rules.trailingGapBasis === "percentage_points_of_entry_pnl" &&
     rules.trailingExitAction === "close_remaining_position" &&

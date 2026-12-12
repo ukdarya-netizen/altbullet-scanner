@@ -405,6 +405,9 @@ import {
   IMPULSE_RUNNER_CORE_TAKE_PCT,
   IMPULSE_RUNNER_MAX_AGE_MS,
   IMPULSE_RUNNER_POLICY_VERSION,
+  STEALTH_RUNNER_POLICY_VERSION,
+  isStealthRunnerPolicy,
+  stealthRunnerTakePrice,
   isImpulseRunnerFiveDaysOld,
   impulseRunnerAccountingCorrectionEventKey,
   impulseRunnerPnlPercent,
@@ -2250,7 +2253,7 @@ async function processImpulseRunnerMilestone(
         .where(
           sql`${trackedSignalsTable.id} = ${tracked.id}
             AND ${trackedSignalsTable.status} = 'in_run'
-            AND ${trackedSignalsTable.policyVersion} = ${IMPULSE_RUNNER_POLICY_VERSION}
+            AND ${trackedSignalsTable.policyVersion} = ${tracked.policyVersion}
             AND ${trackedSignalsTable.coreClosedAt} IS NOT NULL
             AND ${trackedSignalsTable.runnerState} = 'open'
             AND ${trackedSignalsTable.pendingMilestone} IS NULL
@@ -5152,6 +5155,7 @@ export async function runStartupReset(): Promise<void> {
         currentPrice,
       );
       const runnerStop = resolveImpulseRunnerTrailingStopPrice({
+        policyVersion: tracked.policyVersion,
         entryPrice: runnerEntryPrice,
         peakPrice: runnerPeak,
         persistedTrailingStopLevel: tracked.runnerTrailingStopLevel,
@@ -5203,7 +5207,7 @@ export async function runStartupReset(): Promise<void> {
         resetCount++;
         continue;
       }
-      if (isImpulseRunnerFiveDaysOld(tracked.detectedAt, startupObservedAt)) {
+      if (isImpulseRunnerFiveDaysOld(tracked.detectedAt, startupObservedAt, tracked.policyVersion)) {
         await closeImpulseRunnerFinalPosition({
           tracked,
           exitPrice: currentPrice,
@@ -5220,6 +5224,7 @@ export async function runStartupReset(): Promise<void> {
         peakPrice: durableRunnerPeak,
         persistedStopLossPct: tracked.stopLossPct,
         entryPolicyVersion: tracked.entryPolicyVersion,
+        policyVersion: tracked.policyVersion,
         persistedTrailingStopLevel: durableRunnerStop,
       });
       const runnerHit = runnerDecision.hit;
@@ -6614,12 +6619,13 @@ async function closeImpulseRunnerCorePosition(input: {
     tracked.runnerPeakPrice ?? runnerEntryPrice,
   );
   const runnerTrailingStop = resolveImpulseRunnerTrailingStopPrice({
+    policyVersion: tracked.policyVersion,
     entryPrice: runnerEntryPrice,
     peakPrice: runnerPeakPrice,
     persistedTrailingStopLevel: tracked.runnerTrailingStopLevel,
   });
   const closedAt = new Date();
-  const eventKey = `position:${tracked.id}:${IMPULSE_RUNNER_POLICY_VERSION}:core_close`;
+  const eventKey = `position:${tracked.id}:${tracked.policyVersion ?? IMPULSE_RUNNER_POLICY_VERSION}:core_close`;
   let persistedCorePrice = corePrice;
   let persistedCorePnl = corePnl;
   let persistedPeakPnl = peakPnl;
@@ -6654,7 +6660,7 @@ async function closeImpulseRunnerCorePosition(input: {
       }
       const claimed = await claimImpulseRunnerCoreClose(tx, {
         trackedSignalId: tracked.id,
-        policyVersion: IMPULSE_RUNNER_POLICY_VERSION,
+        policyVersion: tracked.policyVersion ?? IMPULSE_RUNNER_POLICY_VERSION,
         eventKey,
         trailingStop: input.trailingStop,
         peakPrice: input.peakPrice,
@@ -6706,7 +6712,7 @@ async function reconcileImpulseRunnerCoreCloseDeliveries(): Promise<void> {
     .select()
     .from(trackedSignalsTable)
     .where(
-      sql`${trackedSignalsTable.policyVersion} = ${IMPULSE_RUNNER_POLICY_VERSION}
+      sql`${trackedSignalsTable.policyVersion} IN (${IMPULSE_RUNNER_POLICY_VERSION}, ${STEALTH_RUNNER_POLICY_VERSION})
         AND ${trackedSignalsTable.coreClosedAt} IS NOT NULL
         AND ${trackedSignalsTable.coreExitPrice} IS NOT NULL
         AND ${trackedSignalsTable.corePnlPercent} IS NOT NULL
@@ -6869,7 +6875,7 @@ async function closeImpulseRunnerFinalPosition(input: {
   );
   const closedAt = new Date();
   const eventKey =
-    `position:${tracked.id}:${IMPULSE_RUNNER_POLICY_VERSION}:runner_close` +
+    `position:${tracked.id}:${tracked.policyVersion ?? IMPULSE_RUNNER_POLICY_VERSION}:runner_close` +
     (input.exitReason === "age_expired" ? ":age_expired" : "");
   const health = await _fetchSignalHealth(
     tracked.symbol,
@@ -6919,7 +6925,7 @@ async function closeImpulseRunnerFinalPosition(input: {
       }
       const persisted = await claimImpulseRunnerFinalClose(tx, {
         trackedSignalId: tracked.id,
-        policyVersion: IMPULSE_RUNNER_POLICY_VERSION,
+        policyVersion: tracked.policyVersion ?? IMPULSE_RUNNER_POLICY_VERSION,
         exitPrice: input.exitPrice,
         runnerPeakPrice,
         eventKey,
@@ -8837,12 +8843,13 @@ async function runInRunFastCycle(
         const runnerEntryPrice =
           tracked.originalEntryPrice ?? tracked.entryPrice;
         const runnerTrailingStop = resolveImpulseRunnerTrailingStopPrice({
+          policyVersion: tracked.policyVersion,
           entryPrice: runnerEntryPrice,
           peakPrice: runnerPeak,
           persistedTrailingStopLevel: tracked.runnerTrailingStopLevel,
         });
         if (
-          isImpulseRunnerFiveDaysOld(tracked.detectedAt, fastPriceObservedAt)
+          isImpulseRunnerFiveDaysOld(tracked.detectedAt, fastPriceObservedAt, tracked.policyVersion)
         ) {
           const closed = await closeImpulseRunnerFinalPosition({
             tracked,
@@ -8859,6 +8866,7 @@ async function runInRunFastCycle(
           peakPrice: runnerPeak,
           persistedStopLossPct: tracked.stopLossPct,
           entryPolicyVersion: tracked.entryPolicyVersion,
+          policyVersion: tracked.policyVersion,
           persistedTrailingStopLevel:
             runnerTrailingStop ?? tracked.runnerTrailingStopLevel,
         });
@@ -8972,6 +8980,32 @@ async function runInRunFastCycle(
           coreTake: true,
         });
         if (closed) continue;
+      }
+
+      // ── STEALTH v3: 50% TAKE AT ½ IMPULSE ───────────────────────────────────
+      // Owner 2026-12-12 (stealth-v3.ts): the core (50%) is taken at the per-signal take price straight from
+      // «active» (no B.U. or first target before it); the runner (50%) then moves to B.U. and trails from +50% at
+      // 30 p.p. (Stealth runner policy). Settles exactly at the take price. Waits for a pending milestone delivery.
+      if (
+        isStealthRunnerPolicy(tracked.policyVersion) &&
+        (tracked.status === "active" || tracked.status === "in_run") &&
+        tracked.coreClosedAt == null &&
+        tracked.pendingMilestone == null
+      ) {
+        const stealthTake = stealthRunnerTakePrice(tracked.decisionMetrics);
+        if (stealthTake != null && stealthTake > tracked.entryPrice && newPeak >= stealthTake) {
+          const closed = await closeImpulseRunnerCorePosition({
+            tracked,
+            currentPrice,
+            peakPrice: newPeak,
+            trailingStop: stealthTake,
+            exitProfile,
+            observedAt: new Date(),
+            priceSource: "fast_cycle",
+            coreTake: true,
+          });
+          if (closed) continue;
+        }
       }
 
       // ── HARD TRAILING EXIT ───────────────────────────────────────────────────
@@ -14334,7 +14368,7 @@ async function reconcileCloseTrajectorySnapshots(): Promise<void> {
           normalizeClosedPnlPercent(r.status, r.pnlPercent, r.sentimentKey) ??
           0;
         const peakEntryPrice =
-          r.policyVersion === IMPULSE_RUNNER_POLICY_VERSION
+          isImpulseRunnerPolicy(r.policyVersion)
             ? r.originalEntryPrice
             : r.entryPrice;
         const peakPct =
@@ -19066,6 +19100,7 @@ async function handleRealtimeTrailingPrice(
               const runnerEntryPrice =
                 fresh.originalEntryPrice ?? fresh.entryPrice;
               const runnerStop = resolveImpulseRunnerTrailingStopPrice({
+                policyVersion: fresh.policyVersion,
                 entryPrice: runnerEntryPrice,
                 peakPrice: runnerPeak,
                 persistedTrailingStopLevel: fresh.runnerTrailingStopLevel,
@@ -19076,6 +19111,7 @@ async function handleRealtimeTrailingPrice(
                 peakPrice: runnerPeak,
                 persistedStopLossPct: fresh.stopLossPct,
                 entryPolicyVersion: fresh.entryPolicyVersion,
+                policyVersion: fresh.policyVersion,
                 persistedTrailingStopLevel:
                   runnerStop ?? fresh.runnerTrailingStopLevel,
               });
@@ -19519,6 +19555,7 @@ function syncRealtimeTrailingCandidates(
     const peakPnl = computePnl(tracked, peakPrice);
     const calculatedTrailingStop = isImpulseRunnerCoreClosed(tracked)
       ? resolveImpulseRunnerTrailingStopPrice({
+          policyVersion: tracked.policyVersion,
           entryPrice: tracked.originalEntryPrice ?? tracked.entryPrice,
           peakPrice: Math.max(
             peakPrice,

@@ -190,6 +190,16 @@ export const REJECT_LABELS: Record<string, string> = {
   flow_observed_spot_cvd_negative: "ABNeon: CVD спота отрицательный (только запись)",
   flow_observed_spot_cvd_unknown: "ABNeon: нет CVD спота (только запись)",
   neon_claim_lost_or_stealth_precedence: "ABNeon: по монете уже сработал Stealth",
+  // Stealth (v3, owner 2026-12-12)
+  stealth_v3_rise7d_below_60: "Stealth: монета выросла за 7 дней меньше чем на 60%",
+  stealth_v3_history_unavailable: "Stealth: нет истории 4ч свечей за 7 дней",
+  stealth_v3_waiting_retest: "Stealth: пробой есть, ждём возврата цены к уровню (до 48 ч)",
+  stealth_v3_closed_under_zone: "Stealth: до ретеста 1ч свеча закрылась под зоной — ложный пробой",
+  stealth_v3_no_retest_48h: "Stealth: цена не вернулась к уровню за 48 ч",
+  stealth_v3_cmf_below_0_15: "Stealth: на ретесте CMF 4ч не выше 0,15 — нет притока денег",
+  stealth_v3_cmf_volume_unavailable: "Stealth: нет агрегированного объёма 4ч для CMF — ждём данных",
+  stealth_v3_take_not_above_entry: "Stealth: цена тейка не выше цены входа",
+  stealth_v3_old_detection_retired: "Stealth: пробой старой детекции снят (с 12.12 — v3)",
   // Stealth (v2)
   stealth_v2_no_4h_close_above_zone: "Stealth: 4ч-свеча не закрылась над дневной зоной",
   stealth_v2_zone_single_pivot: "Stealth: пробита зона с одним пивотом (нужно ≥2)",

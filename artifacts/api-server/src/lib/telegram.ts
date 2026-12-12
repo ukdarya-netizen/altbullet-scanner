@@ -132,8 +132,19 @@ export function buildSignalManagementLine(
     stealthDetectionMethod?: string | null;
     stopPct?: number | null;
   },
+  /** Owner 2026-12-12: Stealth v3 per-signal take (½ impulse). */
+  stealthV3?: { takePrice: number; takePct: number } | null,
 ): string {
   const isBitcoin = symbol === "BTC-USDT" || symbol === "BTCUSDT";
+  // Owner 2026-12-12 (Stealth v3): stop −15% until the take; 50% at the take price; the rest at B.U., trailing from
+  // +50% at 30 p.p. under the peak; 7 days.
+  if (sentimentKey === "stealth_breakout" && !isBitcoin) {
+    const take =
+      stealthV3 && Number.isFinite(stealthV3.takePrice) && stealthV3.takePrice > 0
+        ? `тейк 50% позиции $${stealthV3.takePrice.toPrecision(6)} (+${stealthV3.takePct.toFixed(1)}%)`
+        : "тейк 50% позиции по цене тейка";
+    return `🛡 Сопровождение: ${take} · до тейка Б/У нет · после тейка остаток: стоп в Б/У, трейлинг с +50% на 30 п.п. ниже пика · максимум 7 дней`;
+  }
   if (
     sentimentKey === "stealth_breakout" &&
     (freshHigh?.stealthDetectionMethod === "fresh_24h_high_breakout" ||
@@ -1353,6 +1364,11 @@ export function formatLucyVsaLine(v: AlphaResult["lucyVsa"]): string {
  */
 async function resolveLucyVsa(s: AlphaResult): Promise<NonNullable<AlphaResult["lucyVsa"]>> {
   const dm = ((s as unknown as { decisionMetrics?: Record<string, any> }).decisionMetrics ?? {}) as Record<string, any>;
+  // Owner 2026-12-12: Stealth v3 — the 4H breakout candle's colour.
+  if (s.sentimentKey === "stealth_breakout" && dm.stealthV3) {
+    const c = dm.stealthV3.lucy4hColour;
+    return { tf: "4h", colour: typeof c === "string" && /^[WMOAYNG]$/.test(c) ? c : null };
+  }
   if (s.sentimentKey === "stealth_breakout" && dm.stealthNeonLevel) {
     // Owner 2026-12-05: «W» there means "hour pair confirmed", not the 4H candle colour — show the 1H pair instead
     // (one letter = the last-white-hour detection, owner 2026-12-09).
@@ -1466,7 +1482,7 @@ export function formatAlphaSignal(
 
   // Длительность отработки (от → до; LC — реальные данные n=44; остальные — оценка)
   const _PATTERN_DURATION: Record<string, string> = {
-    stealth_breakout: "от 2ч до 10ч",
+    stealth_breakout: "до 7 дней",
     price_led_momentum: "от 3ч до 14ч",
     impulse_buy: "до 4 дней",
     balanced_grind: "от 5ч до 18ч",
@@ -1563,10 +1579,20 @@ export function formatAlphaSignal(
   } else {
     stopLine = `🛑 <b>Стоп:</b> $${fmtPrice(s.price * (1 - _patternStopPct / 100))} (−${_patternStopPct}%)`;
   }
-  const managementLine = buildSignalManagementLine(s.sentimentKey, s.symbol, {
-    stealthDetectionMethod: s.stealthDetectionMethod,
-    stopPct: hasPersistedStop ? policy.stopLossPct : null,
-  });
+  const _v3dm = ((s as unknown as { decisionMetrics?: Record<string, any> }).decisionMetrics ?? {}).stealthV3 as
+    | { takePrice?: number; takePct?: number }
+    | undefined;
+  const managementLine = buildSignalManagementLine(
+    s.sentimentKey,
+    s.symbol,
+    {
+      stealthDetectionMethod: s.stealthDetectionMethod,
+      stopPct: hasPersistedStop ? policy.stopLossPct : null,
+    },
+    _v3dm && Number.isFinite(Number(_v3dm.takePrice)) && Number.isFinite(Number(_v3dm.takePct))
+      ? { takePrice: Number(_v3dm.takePrice), takePct: Number(_v3dm.takePct) }
+      : null,
+  );
   const impulseRunnerLine = fmtImpulseRunnerPolicyLine({
     sentimentKey: s.sentimentKey,
     policyVersion:
@@ -1776,10 +1802,17 @@ export function formatCompactAlphaSignal(
         ? s.liqStopPrice
         : s.price * (1 - stopPct / 100);
   const protectionLine = `🛑 <b>Стоп:</b> $${_formatCompactPrice(stopPrice)} (−${Math.abs(stopPct).toFixed(1)}%)`;
-  const managementLine = buildSignalManagementLine(s.sentimentKey, s.symbol, {
-    stealthDetectionMethod: s.stealthDetectionMethod,
-    stopPct,
-  });
+  const _v3dmB = ((s as unknown as { decisionMetrics?: Record<string, any> }).decisionMetrics ?? {}).stealthV3 as
+    | { takePrice?: number; takePct?: number }
+    | undefined;
+  const managementLine = buildSignalManagementLine(
+    s.sentimentKey,
+    s.symbol,
+    { stealthDetectionMethod: s.stealthDetectionMethod, stopPct },
+    _v3dmB && Number.isFinite(Number(_v3dmB.takePrice)) && Number.isFinite(Number(_v3dmB.takePct))
+      ? { takePrice: Number(_v3dmB.takePrice), takePct: Number(_v3dmB.takePct) }
+      : null,
+  );
   const impulseRunnerLine = fmtImpulseRunnerPolicyLine({
     sentimentKey: s.sentimentKey,
     policyVersion:

@@ -14,6 +14,20 @@ export type StealthNeonLevelQueueEvent = NeonLevelBreakout & {
   volumeColour: string | null;
   /** Owner 2026-12-05: Lucy colours of the two 1H candles that confirmed the breakout, e.g. "OM" (Telegram line). */
   hourPair?: string | null;
+  /**
+   * Owner 2026-12-12 (stealth-v3.ts): v3 breakout waiting for the retest of the level. Such events never become
+   * «readyToFire» through the volume path; the Stealth cycle fires them itself when the price returns to the level.
+   */
+  v3?: {
+    version: string;
+    rise7dPct: number;
+    takePrice: number;
+    impulseLow: number;
+    /** Set when the retest happened (the cycle then fires right away). */
+    retestAt?: number | null;
+    retestPrice?: number | null;
+    cmf?: number | null;
+  } | null;
 };
 
 export type PersistedStealthNeonLevelEvent = {
@@ -242,6 +256,26 @@ export async function listReadyStealthNeonLevelEvents(
       AND status = 'queued'
       AND live_eligible = true
       AND volume_evidence #>> '{volumeCheckState,readyToFire}' = 'true'
+      AND COALESCE(jsonb_typeof(volume_evidence #> '{stealthNeonLevelEvent,v3}'), 'null') <> 'object'
+    ORDER BY trigger_candle_at ASC NULLS FIRST, id ASC
+    LIMIT ${boundedLimit}
+  `);
+  return (result.rows as QueueRow[]).map(fromRow);
+}
+
+/** Owner 2026-12-12: v3 breakouts still waiting for the retest of the level (not fired, not blocked). */
+export async function listAwaitingStealthV3Events(
+  limit = 200,
+): Promise<PersistedStealthNeonLevelEvent[]> {
+  const boundedLimit = Math.max(1, Math.min(500, Math.floor(limit)));
+  const result = await db.execute(sql`
+    SELECT ${RETURNING_QUEUE_COLUMNS}
+    FROM stealth_abneon_shadow_candidates
+    WHERE detection_method IN ('neon_level_4h_breakout', 'neon_level_1d_breakout')
+      AND status = 'queued'
+      AND live_eligible = true
+      AND volume_evidence #> '{stealthNeonLevelEvent,v3}' IS NOT NULL
+      AND jsonb_typeof(volume_evidence #> '{stealthNeonLevelEvent,v3}') = 'object'
     ORDER BY trigger_candle_at ASC NULLS FIRST, id ASC
     LIMIT ${boundedLimit}
   `);
@@ -263,6 +297,7 @@ export async function listDueStealthNeonLevelVolumeChecks(
         volume_evidence #>> '{volumeCheckState,readyToFire}',
         'false'
       ) <> 'true'
+      AND COALESCE(jsonb_typeof(volume_evidence #> '{stealthNeonLevelEvent,v3}'), 'null') <> 'object'
       AND CASE
         WHEN volume_evidence #>> '{volumeCheckState,nextVolumeCheckAtMs}' ~ '^[0-9]+$'
           THEN (volume_evidence #>> '{volumeCheckState,nextVolumeCheckAtMs}')::bigint
@@ -359,4 +394,26 @@ export function stealthNeonLevelEventCloseAt(
   event: Pick<StealthNeonLevelQueueEvent, "tf" | "candleTime">,
 ): number {
   return event.candleTime + (event.tf === "4h" ? H4_MS : DAY_MS);
+}
+
+/**
+ * Owner 2026-12-12: Stealth v3 replaces the 1H-pair detection. Queued breakouts of the old detection (no v3 block)
+ * are retired instead of firing on the old rules. Returns the number of rows closed.
+ */
+export async function retireNonV3QueuedStealthEvents(): Promise<number> {
+  const result = await db.execute(sql`
+    UPDATE stealth_abneon_shadow_candidates
+    SET status = 'blocked',
+        terminal_reason = 'stealth_v3_old_detection_retired',
+        live_eligible = false,
+        fire_claim_owner = NULL,
+        fire_claim_token = NULL,
+        fire_claim_expires_at = NULL,
+        updated_at = now()
+    WHERE detection_method IN ('neon_level_4h_breakout', 'neon_level_1d_breakout')
+      AND status = 'queued'
+      AND COALESCE(jsonb_typeof(volume_evidence #> '{stealthNeonLevelEvent,v3}'), 'null') <> 'object'
+    RETURNING id
+  `);
+  return result.rows.length;
 }

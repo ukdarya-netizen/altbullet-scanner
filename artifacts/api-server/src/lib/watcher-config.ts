@@ -120,10 +120,14 @@ const NEON_SUPPORT_EXIT_PROFILE: ExitProfile = {
 // closes at +8 ran on (AGT +50%, EVAA +134%, LISTA +62%, BIGTIME +24%).
 // Owner 2026-11-29 (own exit study, 15m BingX candles): trailing gap 10 p.p. (was 20) — current-rule Stealth (20):
 // +94% vs +18%, both halves better (+41 / +54 vs +2 / +16); 52 breakouts ≥ 12%: +92% vs −34%.
+// Owner 2026-12-12 (Stealth v3, stealth-v3.ts): Stealth is managed by the Stealth runner policy (impulse-runner-policy.ts
+// STEALTH_RUNNER_POLICY_VERSION): stop −15%, 50% take at the per-signal price (½ impulse), the runner at B.U. after the
+// take and trailing from +50% at 30 p.p., 7 days. The ordinary first target / trailing never act on a Stealth row before
+// the take (unreachable values below); the runner's +50 / 30 lives in the runner policy.
 const STEALTH_EXIT_PROFILE: ExitProfile = {
-  firstTarget: 10,
-  trailingActivation: 20,
-  trailingGap: 10,
+  firstTarget: 100000,
+  trailingActivation: 100000,
+  trailingGap: 30,
 };
 
 // Owner 2026-12-12: IB «импульс в пампе» — trailing from +10% at 5 p.p. under the peak (B.U. +5%, stop −10%, 4 days).
@@ -156,9 +160,13 @@ export function getExitProfile(
 // Owner 2026-10-12: PLM срок возвращён к общему (4 дня); 11.10 было 1 день.
 export const PLM_MAX_WATCH_DAYS = 4;
 
+// Owner 2026-12-12: a Stealth v3 position lives 7 days.
+export const STEALTH_MAX_WATCH_DAYS = 7;
+
 export function getMaxWatchDays(
   sentimentKey: string | null | undefined,
 ): number {
+  if (sentimentKey === "stealth_breakout") return STEALTH_MAX_WATCH_DAYS;
   return sentimentKey === "price_led_momentum"
     ? PLM_MAX_WATCH_DAYS
     : MAX_WATCH_DAYS;
@@ -197,7 +205,8 @@ export const SPLIT_LIMIT_PCT = 5; // % ниже первого входа
 // НЕ ужесточать сверх документированного без данных.
 export const PATTERN_MAX_STOP: Record<string, number> = {
   // Owner decision 2026-10-07: Stealth Breakout stop is exactly 8% (was global 10%).
-  stealth_breakout: 8,
+  // Owner 2026-12-12 (Stealth v3): −15% from the entry on the retest.
+  stealth_breakout: 15,
   // Новая калибровка: PLM/BG оставлены на 10%, IB использует 8%.
   price_led_momentum: 10,
   // Owner 2026-11-27: IB stop −10% (was 8%). Final IB review, 45 live IB: −10% kept ARIA #3995 (−8.5% wick, then +51%)
@@ -264,7 +273,11 @@ export function getBuStopMilestone(
   // (174 signals on the live candle rule: +844% vs +795% current).
   // Owner 2026-11-11 / 2026-11-13: Neon Support B.U. only at +10% (a +8% B.U. was hit by wicks before INIT +154%).
   // Owner 2026-11-27: Stealth B.U. only at +10% too (same as ABNeon).
-  if (sentimentKey === "neon_support_bounce" || sentimentKey === "stealth_breakout") {
+  // Owner 2026-12-12 (Stealth v3): no B.U. before the 50% take — the runner goes to B.U. at the take (runner policy).
+  if (sentimentKey === "stealth_breakout") {
+    return 100000;
+  }
+  if (sentimentKey === "neon_support_bounce") {
     return 10;
   }
   if (sentimentKey === "liquidation_cascade") {

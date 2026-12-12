@@ -1,4 +1,18 @@
 export const IMPULSE_RUNNER_POLICY_VERSION = "impulse_runner_v1" as const;
+/**
+ * Owner 2026-12-12 (Stealth v3, history 01.01–30.11.2026, 210 trades): Stealth uses the core / runner machinery —
+ * 50% of the position is taken at a per-signal price (½ of the 7-day impulse above the broken level, stored in
+ * decision_metrics.stealthV3.takePrice), the other 50% (runner) moves to B.U. at that take and trails from +50% at
+ * 30 p.p. under the peak; the whole position lives at most 7 days. Before the take: stop −15%, no B.U.
+ * Canonical P&L of a Stealth runner row is the weighted position: 50% core + 50% runner (unlike the legacy IB runner,
+ * whose canonical P&L is the runner alone).
+ */
+export const STEALTH_RUNNER_POLICY_VERSION = "stealth_runner_v1" as const;
+export type RunnerPolicyVersion = typeof IMPULSE_RUNNER_POLICY_VERSION | typeof STEALTH_RUNNER_POLICY_VERSION;
+export const STEALTH_RUNNER_CORE_WEIGHT = 0.5;
+export const STEALTH_RUNNER_TRAILING_ACTIVATION_PCT = 50;
+export const STEALTH_RUNNER_TRAILING_GAP_PCT = 30;
+export const STEALTH_RUNNER_MAX_AGE_MS = 7 * 24 * 60 * 60_000;
 export const IMPULSE_RUNNER_NEW_ENTRY_POLICY_VERSION =
   "single_entry_v1" as const;
 // Owner 2026-11-29 (own exit study on 54 November IB, 15m BingX candles): the core is 50% (was 80%) — +252% vs
@@ -17,14 +31,51 @@ export const IMPULSE_RUNNER_NEW_EMERGENCY_STOP_PCT = 0;
 // and the runner trailing from +20% at 20 p.p. (was +30% / 30) — Jul–Sep −73% vs −139%, Oct–Dec +87% vs +24%.
 export const IMPULSE_RUNNER_TRAILING_ACTIVATION_PCT = 20;
 export const IMPULSE_RUNNER_TRAILING_GAP_PCT = 20;
+export type RunnerPolicyParams = {
+  coreWeight: number;
+  trailingActivationPct: number;
+  trailingGapPct: number;
+  maxAgeMs: number;
+  /** true: canonical P&L = coreWeight × core + (1 − coreWeight) × runner (Stealth); false: runner alone (legacy IB). */
+  weightedCanonical: boolean;
+};
+export function runnerPolicyParams(policyVersion: string | null | undefined): RunnerPolicyParams {
+  if (policyVersion === STEALTH_RUNNER_POLICY_VERSION) {
+    return {
+      coreWeight: STEALTH_RUNNER_CORE_WEIGHT,
+      trailingActivationPct: STEALTH_RUNNER_TRAILING_ACTIVATION_PCT,
+      trailingGapPct: STEALTH_RUNNER_TRAILING_GAP_PCT,
+      maxAgeMs: STEALTH_RUNNER_MAX_AGE_MS,
+      weightedCanonical: true,
+    };
+  }
+  return {
+    coreWeight: IMPULSE_RUNNER_CORE_WEIGHT,
+    trailingActivationPct: IMPULSE_RUNNER_TRAILING_ACTIVATION_PCT,
+    trailingGapPct: IMPULSE_RUNNER_TRAILING_GAP_PCT,
+    maxAgeMs: 5 * 24 * 60 * 60_000,
+    weightedCanonical: false,
+  };
+}
+
+/** Stealth v3 take price (½ impulse) persisted at the fire in decision_metrics.stealthV3.takePrice; null if absent. */
+export function stealthRunnerTakePrice(decisionMetrics: unknown): number | null {
+  if (!decisionMetrics || typeof decisionMetrics !== "object") return null;
+  const v3 = (decisionMetrics as Record<string, unknown>).stealthV3;
+  if (!v3 || typeof v3 !== "object") return null;
+  const take = Number((v3 as Record<string, unknown>).takePrice);
+  return Number.isFinite(take) && take > 0 ? take : null;
+}
+
 export const IMPULSE_RUNNER_ACCOUNTING_CORRECTION_VERSION =
   "canonical_accounting_v1" as const;
 export const BR_RUNNER_CORRECTION_KEY = "br-1688-runner-close-v2";
 
 export function impulseRunnerAccountingCorrectionEventKey(
   trackedSignalId: number,
+  policyVersion: string | null | undefined = IMPULSE_RUNNER_POLICY_VERSION,
 ): string {
-  return `position:${trackedSignalId}:${IMPULSE_RUNNER_POLICY_VERSION}:runner_close_correction:${IMPULSE_RUNNER_ACCOUNTING_CORRECTION_VERSION}`;
+  return `position:${trackedSignalId}:${policyVersion ?? IMPULSE_RUNNER_POLICY_VERSION}:runner_close_correction:${IMPULSE_RUNNER_ACCOUNTING_CORRECTION_VERSION}`;
 }
 
 // One-time production recovery for the BR runner whose durable peak reached
@@ -148,28 +199,36 @@ export function nextSequentialMilestone(
 export function selectImpulseRunnerPolicy(input: {
   sentimentKey: string | null | undefined;
   isShort?: boolean | null;
-}): typeof IMPULSE_RUNNER_POLICY_VERSION | null {
+}): RunnerPolicyVersion | null {
   // Owner 2026-12-11: new IB («импульс в пампе») uses the LC exit — no core take / runner. Open runner rows keep their
   // persisted policy_version and their own management.
-  void input;
+  // Owner 2026-12-12: new Stealth (v3) opens on the Stealth runner policy (50% take at ½ impulse + runner).
+  if (input.sentimentKey === "stealth_breakout" && input.isShort !== true) return STEALTH_RUNNER_POLICY_VERSION;
   return null;
 }
 
+/** Any core / runner policy (legacy IB runner or Stealth v3 runner). */
 export function isImpulseRunnerPolicy(
   policyVersion: string | null | undefined,
-): policyVersion is typeof IMPULSE_RUNNER_POLICY_VERSION {
-  return policyVersion === IMPULSE_RUNNER_POLICY_VERSION;
+): policyVersion is RunnerPolicyVersion {
+  return policyVersion === IMPULSE_RUNNER_POLICY_VERSION || policyVersion === STEALTH_RUNNER_POLICY_VERSION;
+}
+
+export function isStealthRunnerPolicy(policyVersion: string | null | undefined): boolean {
+  return policyVersion === STEALTH_RUNNER_POLICY_VERSION;
 }
 
 export const IMPULSE_RUNNER_MAX_AGE_MS = 5 * 24 * 60 * 60_000;
 
+/** The position reached its lifetime (IB runner 5 days; Stealth runner 7 days since the fire). */
 export function isImpulseRunnerFiveDaysOld(
   originalOpenedAt: Date,
   observedAt: Date,
+  policyVersion?: string | null,
 ): boolean {
   return (
     observedAt.getTime() - originalOpenedAt.getTime() >=
-    IMPULSE_RUNNER_MAX_AGE_MS
+    runnerPolicyParams(policyVersion).maxAgeMs
   );
 }
 
@@ -208,7 +267,9 @@ export function resolveImpulseRunnerTrailingStopPrice(input: {
   entryPrice: number;
   peakPrice: number;
   persistedTrailingStopLevel?: number | null;
+  policyVersion?: string | null;
 }): number | null {
+  const params = runnerPolicyParams(input.policyVersion);
   if (
     !Number.isFinite(input.entryPrice) ||
     input.entryPrice <= 0 ||
@@ -219,9 +280,9 @@ export function resolveImpulseRunnerTrailingStopPrice(input: {
   }
   const peakPnl =
     ((input.peakPrice - input.entryPrice) / input.entryPrice) * 100;
-  if (peakPnl < IMPULSE_RUNNER_TRAILING_ACTIVATION_PCT) return null;
+  if (peakPnl < params.trailingActivationPct) return null;
   const calculated =
-    input.entryPrice * (1 + (peakPnl - IMPULSE_RUNNER_TRAILING_GAP_PCT) / 100);
+    input.entryPrice * (1 + (peakPnl - params.trailingGapPct) / 100);
   return Math.max(calculated, input.persistedTrailingStopLevel ?? 0);
 }
 
@@ -232,6 +293,7 @@ export function resolveImpulseRunnerExitDecision(input: {
   persistedStopLossPct?: number | null;
   persistedTrailingStopLevel?: number | null;
   entryPolicyVersion?: string | null;
+  policyVersion?: string | null;
 }): {
   hit: boolean;
   exitPrice: number | null;
@@ -246,6 +308,7 @@ export function resolveImpulseRunnerExitDecision(input: {
     entryPrice: input.entryPrice,
     peakPrice: input.peakPrice,
     persistedTrailingStopLevel: input.persistedTrailingStopLevel,
+    policyVersion: input.policyVersion,
   });
   if (trailingStop != null && input.currentPrice <= trailingStop) {
     return {
@@ -286,6 +349,8 @@ export function resolveImpulseRunnerCanonicalAccounting(input: {
   peakPrice: number | null | undefined;
   runnerPeakPrice: number | null | undefined;
   persistedTrailingStopLevel?: number | null | undefined;
+  policyVersion?: string | null;
+  corePnlPercent?: number | null;
 }): {
   runnerExitPrice: number;
   trailingStopLevel: number | null;
@@ -323,9 +388,16 @@ export function resolveImpulseRunnerCanonicalAccounting(input: {
       Number.isFinite(persistedStop) && persistedStop > 0
         ? persistedStop
         : null,
+    policyVersion: input.policyVersion,
   });
   const correctedExit = Math.max(exit, trailingStopLevel ?? exit);
-  const pnlPercent = impulseRunnerPnlPercent(entry, correctedExit);
+  const runnerPnl = impulseRunnerPnlPercent(entry, correctedExit);
+  const params = runnerPolicyParams(input.policyVersion);
+  const core = Number(input.corePnlPercent);
+  const pnlPercent =
+    params.weightedCanonical && Number.isFinite(core)
+      ? params.coreWeight * core + (1 - params.coreWeight) * runnerPnl
+      : runnerPnl;
   return {
     runnerExitPrice: correctedExit,
     trailingStopLevel,

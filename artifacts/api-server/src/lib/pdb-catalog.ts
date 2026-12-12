@@ -69,32 +69,36 @@ export const PDB_CATALOG: PdbPatternDef[] = [
   },
   {
     key: "stealth_breakout",
-    rule: "4ч свеча закрылась над верхом дневной зоны (зона ≥2 пивотов, была сопротивлением), верхняя тень <55% (с 09.12, было <50%); внутри неё две зелёные 1ч свечи подряд с ярким объёмом Lucy's VSA, вторая белая или фиолетовая, и последний час свечи тоже яркий.",
+    rule: "С 12.12 (v3): 4ч свеча закрылась над верхом дневной зоны ABNeon, которая была сопротивлением (любое число пивотов); монета выросла за 7 дней на 60% и больше (закрытие свечи пробоя к закрытию 42 свечи 4ч назад). Вход не на пробое: до 48 ч ждём возврата цены к уровню (≤ верх зоны +1%), тогда проверяем CMF(20) 4ч по агрегированному объёму CoinGlass (фьючерсы + спот) > 0,15 и выдаём сигнал по текущей цене. Закрытие 1ч под зоной до ретеста — отмена; нет ретеста за 48 ч — сигнала нет. Выход: стоп −15%, до тейка Б/У нет; 50% позиции в тейк = верх зоны + ½ импульса за 7 дней; остаток — Б/У, трейлинг с +50% на 30 п.п., 7 дней. Пара 1ч свечей, тень и пивоты ≥2 больше не проверяются.",
     stages: [
       {
         title: "Пробой дневной зоны на закрытии 4ч",
         reasons: [
           r("stealth_v2_no_4h_close_above_zone"),
-          r("stealth_v2_zone_single_pivot"),
           r("stealth_neon_level_zone_was_support"),
-          r("stealth_neon_level_upper_wick_50pct"),
         ],
       },
       {
-        title: "Объём Lucy's VSA — пара 1ч внутри свечи пробоя",
+        title: "Сильное движение: рост за 7 дней ≥60%",
+        reasons: [r("stealth_v3_rise7d_below_60"), r("stealth_v3_history_unavailable")],
+      },
+      {
+        title: "Ретест уровня (до 48 ч)",
         reasons: [
-          p("stealth_v2_hour_pair_not_bright", "deferred"),
-          p("stealth_v2_last_hour_not_bright", "deferred"),
-          p("stealth_neon_level_volume_not_bright_after_"),
-          r("stealth_neon_level_event_expired_before_volume"),
-          r("stealth_v2_passed_waiting_fire", "deferred"),
+          r("stealth_v3_waiting_retest", "deferred"),
+          r("stealth_v3_closed_under_zone"),
+          r("stealth_v3_no_retest_48h"),
         ],
+      },
+      {
+        title: "Деньги на ретесте: CMF 4ч",
+        reasons: [r("stealth_v3_cmf_below_0_15"), r("stealth_v3_cmf_volume_unavailable", "deferred")],
       },
       {
         title: "Перед входом",
         reasons: [
-          r("stealth_neon_level_event_expired_before_fire"),
           r("stealth_neon_level_active_stealth_duplicate"),
+          r("stealth_v3_take_not_above_entry"),
           r("confirmed_fire_duplicate_or_post_pump"),
         ],
       },
@@ -102,18 +106,10 @@ export const PDB_CATALOG: PdbPatternDef[] = [
         title: "Технические",
         reasons: [
           p("stealth_neon_level_symbol_scan_error", "deferred"),
-          p("stealth_neon_level_initial_volume_read_error", "deferred"),
-          p("stealth_neon_level_volume_read_error", "deferred"),
           p("stealth_neon_level_scan_retry_expired_after_24h"),
           r("stealth_neon_level_queue_payload_invalid"),
-          p("stealth_neon_level_duplicate_check_error"),
-          p("stealth_neon_level_fire_exception"),
-          r("stealth_neon_level_telegram_enqueue_failed"),
-          r("stealth_neon_level_fire_state_transition_failed"),
-          r("confirmed_fire_stealth_final_transition_failed"),
+          r("stealth_v3_old_detection_retired"),
           r("confirmed_fire_signal_persist_failed"),
-          r("confirmed_fire_retryable_error"),
-          r("confirmed_fire_unhandled_error"),
         ],
       },
     ],
