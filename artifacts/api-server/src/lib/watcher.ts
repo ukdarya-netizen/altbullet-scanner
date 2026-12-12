@@ -15734,17 +15734,17 @@ export function startWatcher(): void {
         lcPsRunning = false;
       }
     }
+    // Owner 2026-12-12: no delays in any signal — the capitulation part no longer waits for the main scan (it waited
+    // up to ~15 min); it reuses the candles of the pump part and asks CoinGlass only for its few price candidates.
     if (!lcPsRunning && lcPsDoneHour !== hourEnd && inWindow) {
-      if (!(await deferWhileScannerActive("lc-hourly"))) {
-        lcPsRunning = true;
-        try {
-          await runLcCapitulationCycle(hourEnd, "crash");
-          lcPsDoneHour = hourEnd;
-        } catch (err) {
-          logger.error({ err }, "LC capitulation cycle error");
-        } finally {
-          lcPsRunning = false;
-        }
+      lcPsRunning = true;
+      try {
+        await runLcCapitulationCycle(hourEnd, "crash");
+        lcPsDoneHour = hourEnd;
+      } catch (err) {
+        logger.error({ err }, "LC capitulation cycle error");
+      } finally {
+        lcPsRunning = false;
       }
     }
     // Waiting events (+2% confirmation) are checked every minute, also while the main scan runs.

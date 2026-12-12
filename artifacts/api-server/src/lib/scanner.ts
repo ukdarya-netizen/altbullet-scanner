@@ -1556,6 +1556,222 @@ async function fireStealthNeonLevelDirect(): Promise<void> {
  * Not covered here (checked by the scan at fire time): level broken / flow block / one active per coin.
  */
 const ABNEON_FAST_LANE_SHADOW = true;
+/**
+ * Owner 2026-12-12 step 2: the fast lane FIRES the ABNeon signal itself (no waiting for the scan). The event is
+ * persisted as the scan persists it (stealth_abneon_shadow_candidates, status qualified), claimed with the same claim,
+ * fired (signal + tracker + Telegram) and marked fired — so the scan, which only takes events that are still
+ * «qualified», never fires it a second time; the 30-min broadcast window key is the scan's too. If the fast lane fails
+ * at any step the claim is released and the scan fires the event as before. Same stop as the scan: bounce −15%
+ * (abneonStop), reclaim under the sweep low −1% (≤15%); same level-broken check (price < level bottom −0.5%).
+ * Switch: ABNEON_FAST_LANE_FIRE = false — only the shadow log, the scan fires.
+ */
+const ABNEON_FAST_LANE_FIRE = true;
+const ABNEON_FAST_LANE_OWNER = "abneon-fast-lane";
+async function fireAbneonFastLane(input: {
+  symbol: string;
+  kind: "white_4h_bounce" | "reclaim";
+  reason: string;
+  frozenLevel: number;
+  armCandleTime: number;
+  triggerCandleTime: number;
+  levelBottom: number;
+  zoneTop: number;
+  sweepLow: number | null;
+  entryClose: number;
+  ruleEntry: Record<string, unknown>;
+  closeAt: number;
+}): Promise<boolean> {
+  const { symbol } = input;
+  const support = {
+    method: "abneon_support_bounce",
+    status: "qualified",
+    reason: input.reason,
+    frozenLevel: input.frozenLevel,
+    armCandleTime: input.armCandleTime,
+    triggerCandleTime: input.triggerCandleTime,
+    volumeEvidence: { triggerVolume: null, baselineVolume: null, ratio: null },
+    evidence: input.kind === "reclaim" ? { reclaim4h: input.ruleEntry } : { white4h: input.ruleEntry },
+  } as unknown as Parameters<typeof persistStealthAbneonShadow>[0]["result"];
+  const persisted = await persistStealthAbneonShadow({ symbol, result: support, observedAt: Date.now() });
+  if (!persisted || persisted.status !== "qualified" || !persisted.liveEligible || persisted.triggerCandleTime !== input.triggerCandleTime) {
+    logger.info({ symbol, status: persisted?.status ?? null, liveEligible: persisted?.liveEligible ?? null }, "ABNeon fast lane: event not fireable (already fired / not live-eligible) — left to the scan");
+    return false;
+  }
+  const entryPrice = await getFreshPrice(symbol, input.entryClose);
+  if (!(entryPrice > 0)) return false;
+  if (entryPrice < input.levelBottom * 0.995) {
+    logger.info({ symbol, entryPrice, levelBottom: input.levelBottom }, "ABNeon fast lane: support broken before entry — left to the scan");
+    return false;
+  }
+  const stopPrice =
+    input.kind === "reclaim" && input.sweepLow != null
+      ? (reclaimStop(entryPrice, input.sweepLow) ?? abneonStop(entryPrice))
+      : abneonStop(entryPrice);
+  if (stopPrice == null || !(stopPrice > 0) || !(entryPrice * 0.997 > stopPrice)) {
+    logger.info({ symbol, entryPrice, stopPrice }, "ABNeon fast lane: stop not below entry — left to the scan");
+    return false;
+  }
+  const claim = await claimAbneonSupportBounceForFire({
+    symbol,
+    frozenLevel: input.frozenLevel,
+    armCandleTime: input.armCandleTime,
+    triggerCandleTime: input.triggerCandleTime,
+    owner: ABNEON_FAST_LANE_OWNER,
+  });
+  if (claim === null) {
+    logger.info({ symbol }, "ABNeon fast lane: claim lost (the scan holds it)");
+    return false;
+  }
+  const claimRef = { ...claim, owner: ABNEON_FAST_LANE_OWNER };
+  const release = async (reason: string) => {
+    await releaseAbneonSupportBounceClaim({ ...claimRef, reason }).catch(() => false);
+  };
+  try {
+    const [moneyReadings, vsaAll, mcapData, fsVol] = await Promise.all([
+      loadAbneonMoneyReadings({ symbol, price: entryPrice, prescan: prescanTracker.get(symbol) ?? null }).catch(() => null),
+      loadAbneonVsaAllTimeframes(symbol).catch(() => null),
+      fetchMarketCap(symbol).catch(() => null),
+      getFsVolume(symbol, { priority: "critical" }).catch(() => null),
+    ]);
+    const moneyGate = moneyReadings ? evaluateAbneonMoneyGate(moneyReadings) : null;
+    const resistances = resistancesAbove(computeSupportZones(abneonZoneDaysCache.get(symbol)?.candles ?? []), input.zoneTop);
+    const decisionMetrics = {
+      neonLevel: {
+        bottom: input.levelBottom,
+        top: input.zoneTop,
+        lowBounce: false,
+        resistances,
+        rule: ABNEON_RULE_VERSION,
+        ruleEntry: input.ruleEntry,
+        moneyGate,
+        oi15mGate: null,
+        vsaAllTimeframes: vsaAll,
+        firedBy: "abneon_fast_lane",
+        minutesAfterClose: Math.round((Date.now() - input.closeAt) / 6_000) / 10,
+      },
+    };
+    const oiRow = getCoinsMarketsOiRow(symbol, 30 * 60_000);
+    const marketCapUsd = mcapData?.mcap ?? null;
+    const spotVol24h = fsVol?.spotVolUsd24h ?? null;
+    const pr = (v: number | null | undefined) => (v == null || !Number.isFinite(v) ? "—" : v.toPrecision(6));
+    const traderAction =
+      input.kind === "reclaim"
+        ? `LONG (возврат в зону ABNeon ${pr(input.levelBottom)}–${pr(input.zoneTop)} после закрытия 4H под ней, первая белая 4H обратно; стоп под минимумом пролива −1%)`
+        : `LONG (отскок от зоны ABNeon ${pr(input.levelBottom)}–${pr(input.zoneTop)} на белой 4H, тейкеры фьючерсов продают; стоп −15% от входа)`;
+    const bwKey = `${symbol}:${Math.floor(Date.now() / (30 * 60 * 1000))}`;
+    const rows = await dbWriteStrict("signals/abneon-fast-lane-insert", () =>
+      db
+        .insert(signalsTable)
+        .values({
+          symbol,
+          type: "alpha",
+          value: 0,
+          threshold: 0,
+          price: entryPrice,
+          priceChangePercent: 0,
+          volume24h: 0,
+          avgVolume: 0,
+          openInterest: oiRow?.oiUsd ?? null,
+          oiChangePercent: oiRow?.oiChange30m ?? null,
+          tradingViewUrl: `https://www.tradingview.com/chart/?symbol=BINGX:${symbol.replace("-", "")}.P`,
+          sentiment: "Neon Support Bounce",
+          sentimentKey: "neon_support_bounce",
+          alphaScore: 0,
+          isContinuing: false,
+          cumulativeOiChange: null,
+          broadcastWindowKey: bwKey,
+          telegramAlertQueued: false,
+          altBulletSnapshotRequestedAt: new Date(),
+          detectedAt: new Date(input.closeAt),
+        } as typeof signalsTable.$inferInsert)
+        .onConflictDoNothing()
+        .returning(),
+    );
+    if (rows.length === 0) {
+      await terminalizeAbneonSupportBounceClaim({ ...claimRef, reason: "broadcast_window_duplicate_fast_lane" }).catch(() => false);
+      logger.info({ symbol, windowKey: bwKey }, "ABNeon fast lane: broadcast window conflict — duplicate suppressed");
+      return false;
+    }
+    const inserted = rows[0]!;
+    const tracked = await trackSignal({
+      symbol,
+      signalId: inserted.id,
+      fixedStopPrice: stopPrice,
+      signalType: "alpha",
+      sentiment: "Neon Support Bounce",
+      sentimentKey: "neon_support_bounce",
+      stealthDetectionMethod: null,
+      allowConcurrentOtherPatternSameSymbol: false,
+      alphaScore: 0,
+      entrySource: "scan:neon_support_bounce:v1",
+      entryPrice,
+      decisionMetrics,
+      entryOi: oiRow?.oiUsd && oiRow.oiUsd > 0 ? oiRow.oiUsd : null,
+      marketCapUsd,
+      entryOi30m: prescanTracker.get(symbol)?.lastOi30m ?? oiRow?.oiChange30m ?? null,
+      entryOi1h: prescanTracker.get(symbol)?.lastOi1h ?? oiRow?.oiChange1h ?? null,
+      entryOi4h: prescanTracker.get(symbol)?.lastOi4h ?? oiRow?.oiChange4h ?? null,
+      entrySpotVol24h: spotVol24h,
+      entrySpotMcapPct: spotVol24h !== null && marketCapUsd ? (spotVol24h / marketCapUsd) * 100 : null,
+    } as Parameters<typeof trackSignal>[0]);
+    if (tracked === false || tracked === "skip") {
+      await discardUntrackedSignal(inserted.id, tracked === "skip" ? "duplicate_or_post_pump" : "tracker_persist_failed");
+      if (tracked === "skip") await terminalizeAbneonSupportBounceClaim({ ...claimRef, reason: "fast_lane_tracker_skip" }).catch(() => false);
+      else await release("fast_lane_tracker_persist_failed");
+      return false;
+    }
+    await markAbneonSupportBounceConsumed({ ...claimRef, reason: `signal:${inserted.id}:fast_lane` }).catch(() => false);
+    const alpha = {
+      symbol,
+      grade: "alpha",
+      price: entryPrice,
+      priceChange30m: 0,
+      currentVolume: 0,
+      avgVolume: 0,
+      volumeMultiplier: 0,
+      oiChangePercent: oiRow?.oiChange30m ?? 0,
+      openInterest: oiRow?.oiUsd ?? null,
+      cmcRank: null,
+      cmcSource: null,
+      cmcAvailable: false,
+      liquidationsUsd: null,
+      liquidationsMultiple: null,
+      coinglassAvailable: true,
+      sentiment: "Neon Support Bounce",
+      sentimentKey: "neon_support_bounce",
+      traderAction,
+      alphaScore: 0,
+      isContinuing: false,
+      cumulativeOiChange: 0,
+      tradingViewUrl: `https://www.tradingview.com/chart/?symbol=BINGX:${symbol.replace("-", "")}.P`,
+      bingxUrl: `https://bingx.com/en/perpetual/${symbol.replace("-USDT", "")}-USDT/`,
+      decisionMetrics,
+      spotVol24h,
+      marketCapUsd,
+      entryOb: consumeObAtFire(symbol),
+      signalId: inserted.id,
+    } as unknown as Parameters<typeof broadcastBatchAlert>[0][number];
+    const enqueued = await broadcastBatchAlert([alpha], { eventKey: `signal:${inserted.id}` });
+    scheduleAltBulletIndicatorSnapshot({ signalId: inserted.id, symbol, sentimentKey: "neon_support_bounce" });
+    if (enqueued <= 0) {
+      logger.error({ symbol, signalId: inserted.id }, "ABNeon fast lane: Telegram enqueue returned zero");
+      return true;
+    }
+    await dbWriteStrict("signals/alert-queued", () =>
+      db.update(signalsTable).set({ telegramAlertQueued: true }).where(eq(signalsTable.id, inserted.id)),
+    );
+    logger.info(
+      { symbol, kind: input.kind, entryPrice, stopPrice, signalId: inserted.id, minutesAfterClose: Math.round((Date.now() - input.closeAt) / 6_000) / 10 },
+      "✅ ABNeon fast lane fire",
+    );
+    return true;
+  } catch (err) {
+    await release("fast_lane_error");
+    logger.error({ err, symbol }, "ABNeon fast lane fire failed; the claim is released, the scan will fire it");
+    return false;
+  }
+}
+
 const ABNEON_FAST_LANE_DELAY_MS = 40_000;
 const ABNEON_FAST_LANE_H4_MS = 4 * 3_600_000;
 let abneonFastLaneLastClose = 0;
@@ -1594,7 +1810,7 @@ async function runAbneonFastLaneShadow(now = Date.now()): Promise<void> {
               hits.push({ symbol, kind, minutesAfterClose });
               logger.info(
                 { symbol, kind, candle4hAt: new Date(last.time).toISOString(), triggerCandleTime, minutesAfterClose, ...evidence },
-                "🟣 ABNeon fast lane (shadow): would fire",
+                "🟣 ABNeon fast lane: qualified",
               );
             };
             // Entry 1 — the scan's white 4H bounce (same functions, same order).
@@ -1615,6 +1831,32 @@ async function runAbneonFastLaneShadow(now = Date.now()): Promise<void> {
                 if (net != null && net <= ABNEON_WHITE4H_MAX_FUT_TAKER_NET_PCT) {
                   fired = true;
                   fire("white_4h_bounce", w4.closeAt - 3_600_000, { entryClose: w4.candle.close, zone: w4.zone, bodyPct: Math.round(w4.bodyPct * 100) / 100, futTakerNetPct: net });
+                  if (ABNEON_FAST_LANE_FIRE) {
+                    await fireAbneonFastLane({
+                      symbol,
+                      kind: "white_4h_bounce",
+                      reason: "white_4h_at_support",
+                      frozenLevel: w4.zone.top,
+                      armCandleTime: w4.candle.time,
+                      triggerCandleTime: w4.closeAt - 3_600_000,
+                      levelBottom: w4.zone.bottom,
+                      zoneTop: w4.zone.top,
+                      sweepLow: null,
+                      entryClose: w4.candle.close,
+                      ruleEntry: {
+                        version: ABNEON_WHITE4H_VERSION,
+                        zone: w4.zone,
+                        candleTime: w4.candle.time,
+                        closeAt: w4.closeAt,
+                        entryClose: w4.candle.close,
+                        bodyPct: Math.round(w4.bodyPct * 100) / 100,
+                        lowerWickPct: Math.round(w4.lowerWickPct),
+                        colour,
+                        futTakerNetPct: net,
+                      },
+                      closeAt,
+                    }).catch((err) => logger.error({ err, symbol }, "ABNeon fast lane fire threw"));
+                  }
                 }
               }
             }
@@ -1644,6 +1886,35 @@ async function runAbneonFastLaneShadow(now = Date.now()): Promise<void> {
                   const chk = reclaimIsFirstWhite(r, closed4h, colourAt);
                   if (chk.pass) {
                     fire("reclaim", r.closeAt - 3_600_000, { entryClose: r.candle.close, zone: r.zone, sweepLow: r.sweepLow, stopPrice: reclaimStop(r.candle.close, r.sweepLow) });
+                    if (ABNEON_FAST_LANE_FIRE) {
+                      await fireAbneonFastLane({
+                        symbol,
+                        kind: "reclaim",
+                        reason: "reclaim_white_4h",
+                        frozenLevel: r.zone.top,
+                        armCandleTime: r.candle.time,
+                        triggerCandleTime: r.closeAt - 3_600_000,
+                        levelBottom: r.sweepLow,
+                        zoneTop: r.zone.top,
+                        sweepLow: r.sweepLow,
+                        entryClose: r.candle.close,
+                        ruleEntry: {
+                          version: ABNEON_RECLAIM4H_VERSION,
+                          entryKind: "reclaim",
+                          zone: r.zone,
+                          sweepTime: r.sweepTime,
+                          sweepType: r.sweepType,
+                          sweepLow: r.sweepLow,
+                          candleTime: r.candle.time,
+                          closeAt: r.closeAt,
+                          entryClose: r.candle.close,
+                          colour: chk.colour,
+                          earlierBrightTime: chk.earlierBright,
+                          stopPrice: reclaimStop(r.candle.close, r.sweepLow),
+                        },
+                        closeAt,
+                      }).catch((err) => logger.error({ err, symbol }, "ABNeon fast lane fire threw"));
+                    }
                     break;
                   }
                 }
