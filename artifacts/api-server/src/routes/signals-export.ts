@@ -9,6 +9,7 @@
 import { Router, type IRouter } from "express";
 import { pool } from "@workspace/db";
 import { requireAdminToken } from "../middleware/adminAuth.js";
+import { STATISTICS_EXCLUDED_SYMBOLS } from "../lib/excluded-signal-symbols.js";
 import { entryReadingsCoverage } from "../lib/entry-readings.js";
 import { exitSimJob, exitSimSummary, runStealthExitSim, EXIT_VARIANTS } from "../lib/stealth-exit-sim.js";
 
@@ -46,7 +47,16 @@ router.get("/signals-export", requireAdminToken, async (req, res) => {
     if (have.has("signal_entry_extras")) { sel.push("x.metrics AS ex"); joins.push("LEFT JOIN signal_entry_extras x ON x.tracked_signal_id = t.id"); }
     const { rows } = await pool.query(
       `SELECT ${sel.join(", ")} FROM tracked_signals t ${joins.join(" ")}
-       WHERE t.detected_at > now() - ($1::int * interval '1 day') ORDER BY t.detected_at DESC`, [days]);
+       WHERE t.detected_at > now() - ($1::int * interval '1 day')
+         AND upper(replace(t.symbol, '-', '')) <> ALL($2::text[])
+       ORDER BY t.detected_at DESC`,
+      [
+        days,
+        STATISTICS_EXCLUDED_SYMBOLS.map((symbol) =>
+          symbol.replaceAll("-", ""),
+        ),
+      ],
+    );
     const flat = rows.map((r) => {
       const o: Record<string, unknown> = {};
       const entry = Number(r.entry_price), peak = Number(r.peak_price);
