@@ -72,6 +72,10 @@ import { reclassifyReviewedOpenLiqCascadeSpikes } from "./lib/liq-cascade-open-r
 import { moveReviewedNoObLcToWait } from "./lib/lc-no-ob-wait-migration.js";
 import { neutralizeReviewedBalancedGrindDashboardSignals } from "./lib/balanced-grind-dashboard-close.js";
 import { neutralizeReviewedImpulseBuySignals } from "./lib/impulse-buy-filter-neutral-close.js";
+import {
+  neutralizeOwnerRequestedDecemberIbStopLosses,
+  neutralizeOwnerRequestedOpenImpulseBuys,
+} from "./lib/ib-owner-neutral-close.js";
 import { neutralizeIbWyckoffSignals } from "./lib/ib-wyckoff-neutral-close.js";
 import { neutralizeIbPrice24hRejects } from "./lib/ib-p24h-neutral-close.js";
 import { neutralizeIbCrowdRejects } from "./lib/ib-crowd-neutral-close.js";
@@ -5857,6 +5861,28 @@ app.listen(port, async (err) => {
       );
     } catch (err) {
       logger.error({ err }, "Reviewed Impulse Buy neutral close failed");
+    }
+    try {
+      const ownerIbClose = await neutralizeOwnerRequestedOpenImpulseBuys();
+      logger.info(
+        ownerIbClose,
+        "Owner-requested open IB signals reclassified neutrally",
+      );
+    } catch (err) {
+      logger.error({ err }, "Owner-requested open IB neutral close failed");
+    }
+    try {
+      const decemberIbStopLosses =
+        await neutralizeOwnerRequestedDecemberIbStopLosses();
+      logger.info(
+        decemberIbStopLosses,
+        "Owner-requested December IB stop losses reclassified neutrally",
+      );
+    } catch (err) {
+      logger.error(
+        { err },
+        "Owner-requested December IB stop-loss neutralization failed",
+      );
     }
     try {
       const plmClosed = await neutralizePlmP24hSignals();
