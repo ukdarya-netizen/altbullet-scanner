@@ -532,18 +532,19 @@ alertcondition(smc_choch_up,   title = 'SMC CHoCH Up',   message = 'SMC: CHoCH U
 alertcondition(smc_choch_down, title = 'SMC CHoCH Down', message = 'SMC: CHoCH DOWN on {{exchange}}:{{ticker}} - {{interval}}')
 
 //              ╔════════════════════════════════╗              //
-//              ║   ABNeon — SUPPORT ZONES (1D)  ║              //
+//              ║  ABNeon — SUPPORT ZONES (TF)   ║              //
 //              ╚════════════════════════════════╝              //
 // Same zone algorithm as the server detector (stealth-abneon-detectors.ts,
-// computeSupportZones): DAILY closed candles only, on any chart timeframe.
-// Pivots length 3 (daily), 600-bar lookback, ATR(14) Wilder bins 0.35, gap 1.2 ATR,
+// computeSupportZones): closed candles of the zone timeframe, on any chart timeframe.
+// Owner 2026-12-12: zone timeframe is a setting — 1D (default, same as the bot), 1W, 3D or 4H.
+// Pivots length 3 (1D / 3D / 1W) or 6 (4H), 600-bar lookback, ATR(14) Wilder bins 0.35, gap 1.2 ATR,
 // up to 6 zones. Touch tolerance for bounce checks: +-1%.
 // Far zones (beyond the set distance from price) are not drawn, so they do not squash
 // the chart; they are listed in a small table instead and still used by the alerts.
 
 var string group_abn = '════════ ABNeon ════════'
 abn_show      = input.bool(true, 'Show ABNeon zones', group = group_abn)
-abn_tf        = 'D'
+abn_tf        = input.timeframe('D', 'Zone timeframe', options = ['240', 'D', '3D', 'W'], group = group_abn, tooltip = '1D = same zones as the bot. 1W = weekly levels. The zone timeframe must not be lower than the chart timeframe.')
 abn_sup_color = input.color(color.new(#00ffaa, 80), 'Zone below price', group = group_abn)
 abn_res_color = input.color(color.new(#ff0000, 80), 'Zone above price', group = group_abn)
 abn_show_tol  = input.bool(true, 'Show +-1% touch band', group = group_abn)
@@ -551,7 +552,7 @@ abn_show_mid  = input.bool(true, 'Show dashed midline in zones', group = group_a
 abn_show_far  = input.bool(false, 'Draw far zones too', group = group_abn, tooltip = 'Off: zones farther from price than the distance below are not drawn (they squash the chart) and are listed in a table instead.')
 abn_far_pct   = input.float(30.0, 'Far zone distance, %', minval = 5.0, maxval = 200.0, step = 5.0, group = group_abn)
 abn_far_table = input.bool(true, 'List far zones in a table', group = group_abn)
-abn_piv       = 3
+abn_piv       = abn_tf == '240' ? 6 : 3
 
 f_abn_zones(int piv) =>
     var array<int>   pv_bar = array.new_int(0)
