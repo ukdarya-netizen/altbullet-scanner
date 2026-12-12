@@ -12,7 +12,6 @@ import { impulseWyckoffCheck } from "./entry-readings.js";
 import { getGlobalAccountRatio } from "./coinglass_global_ratio.js";
 import { ibSignalCandleVsa } from "./ib-signal-candle-vsa.js";
 import { scheduleCandleFlowLog } from "./candle-flow-metrics.js";
-import { welkinEmptyBeforeBreakout } from "./entry-volume-colors.js";
 import { calcStealthScore } from "./stealth-score.js";
 import { registerProcessHealthSource } from "./process-health.js";
 import {
@@ -347,13 +346,6 @@ import {
 import {
   STEALTH_RANGE_4H_METHOD,
   STEALTH_RANGE_1H_METHOD,
-  H4_MS as STEALTH_R4H_H4_MS,
-  H1_MS as STEALTH_R1H_H1_MS,
-  evaluateRange4hBreakout,
-  evaluateRange1hBreakout,
-  lastClosed4hStart,
-  lastClosed1hStart,
-  type Range4hDecision,
 } from "./stealth-range-4h.js";
 import {
   mergeCandles,
@@ -405,226 +397,7 @@ import {
 // armed-zone block in the Neon evaluation).
 /** Owner 2026-12-04: the old 30m Impulse Buy path is off (no fire, no CoinGlass volume reads); see ib-vsa-seq.ts. */
 const IMPULSE_BUY_LEGACY_30M_FIRE = false as boolean;
-const NEON_15M_CONFIRMATION_LIVE = false;
 const STEALTH_LEGACY_DETECTION_LIVE = false as boolean;
-// Owner 2026-11-06: the Range breakout Stealth is retired (no difference between good and bad
-// signals). Stealth now fires on Neon resistance breakouts (stealth-neon-level-breakout.ts).
-const STEALTH_R4H_LIVE = false as boolean;
-// Owner 2026-10-29: the range breakout runs on 1H (narrow range, decisive
-// close); "4h" keeps the 4H volume variant available.
-const STEALTH_RANGE_TF = "1h" as "1h" | "4h";
-const STEALTH_RANGE_CANDLE_MS =
-  STEALTH_RANGE_TF === "1h" ? STEALTH_R1H_H1_MS : STEALTH_R4H_H4_MS;
-const STEALTH_RANGE_METHOD =
-  STEALTH_RANGE_TF === "1h" ? STEALTH_RANGE_1H_METHOD : STEALTH_RANGE_4H_METHOD;
-type Range4hEvent = Range4hDecision & {
-  symbol: string;
-  detectedAt: number;
-  takerNetUsd: number | null;
-  spotCvd4h: boolean | null;
-  quoteVolume24h: number | null;
-};
-const stealthRange4hQueue = new Map<string, Range4hEvent>();
-let stealthRange4hLastCandle = 0;
-let stealthRange4hRunning = false;
-let stealthRange4hTimer: NodeJS.Timeout | null = null;
-
-/**
- * Evaluates the last closed 4H candle of every BingX USDT perpetual once
- * (45 s after the close). Structure first (public 4H candles); aggregated
- * volume, takers and spot CVD are fetched only for structural breakouts.
- */
-async function runStealthRange4h(now = Date.now()): Promise<void> {
-  if (!STEALTH_R4H_LIVE || stealthRange4hRunning) return;
-  const candleStart =
-    STEALTH_RANGE_TF === "1h" ? lastClosed1hStart(now) : lastClosed4hStart(now);
-  const closeAt = candleStart + STEALTH_RANGE_CANDLE_MS;
-  if (candleStart <= stealthRange4hLastCandle) return;
-  if (now < closeAt + STEALTH_FH_SCAN_DELAY_MS) return;
-  if (now > closeAt + STEALTH_FH_EVENT_TTL_MS) {
-    stealthRange4hLastCandle = candleStart;
-    return;
-  }
-  stealthRange4hRunning = true;
-  const stats: Record<string, number> = { symbols: 0, errors: 0 };
-  const passes: string[] = [];
-  try {
-    const tickers = await getFutureTickers();
-    const symbols = tickers
-      // Crypto only: NCSK/NCCO/... stock, commodity and index contracts and
-      // excluded symbols never enter (35% of the study's trades were such).
-      .filter(
-        (t) =>
-          t.symbol.endsWith("-USDT") &&
-          t.symbol !== "BTC-USDT" &&
-          !isAnalysisBlockedSymbol(t.symbol) &&
-          !isSignalSymbolExcluded(t.symbol),
-      )
-      .map((t) => ({ symbol: t.symbol, qv: Number.parseFloat(t.quoteVolume) }));
-    if (symbols.length === 0) throw new Error("no BingX tickers");
-    stats.symbols = symbols.length;
-    const count = (k: string) => {
-      stats[k] = (stats[k] ?? 0) + 1;
-    };
-    let next = 0;
-    const worker = async () => {
-      while (next < symbols.length) {
-        const { symbol, qv } = symbols[next++]!;
-        try {
-          const rows =
-            STEALTH_RANGE_TF === "1h"
-              ? await getKlines(
-                  symbol,
-                  "1h",
-                  1000,
-                  candleStart - 999 * STEALTH_R1H_H1_MS,
-                  closeAt - 1,
-                )
-              : await getKlines(
-                  symbol,
-                  "4h",
-                  400,
-                  candleStart - 399 * STEALTH_R4H_H4_MS,
-                  closeAt - 1,
-                );
-          const candles = rows
-            .map((k) => ({
-              time: Number(k.time),
-              open: Number(k.open),
-              high: Number(k.high),
-              low: Number(k.low),
-              close: Number(k.close),
-              volume: Number(k.volume),
-            }))
-            .filter(
-              (c) =>
-                Number.isFinite(c.time) && c.time <= candleStart && c.close > 0,
-            )
-            .sort((a, b) => a.time - b.time);
-          if (candles.at(-1)?.time !== candleStart) {
-            count("stealth_r4h_candle_missing");
-            continue;
-          }
-          let decision: Range4hDecision;
-          if (STEALTH_RANGE_TF === "1h") {
-            decision = evaluateRange1hBreakout(candles);
-          } else {
-            // Structure without volume first: only breakouts cost CoinGlass calls.
-            const structural = evaluateRange4hBreakout(candles, null);
-            if (structural.reason !== "stealth_r4h_volume_unknown") {
-              count(structural.reason);
-              continue;
-            }
-            const volumes = await getAggFuturesVolumeByInterval(
-              symbol,
-              "4h",
-              21,
-            ).catch(() => null);
-            decision = evaluateRange4hBreakout(candles, volumes);
-          }
-          if (!decision.pass) {
-            count(decision.reason);
-            continue;
-          }
-          // Owner 2026-11-05: no Stealth when the 3 hourly bars before the breakout candle are all
-          // grey on the owner's «Welkin VSA» (BingX volume below its 20-bar SMA and < 1.25× the
-          // previous bar). 1–4.11: 42 such breakouts → 2 reached +10%, 23 stopped. Missing data → pass.
-          if (STEALTH_RANGE_TF === "1h" && welkinEmptyBeforeBreakout(candles, candleStart)) {
-            count("stealth_r1h_welkin_empty_3h");
-            _symRej(
-              symbol,
-              "stealth_breakout",
-              "stealth_r1h_welkin_empty_3h",
-              null,
-              decision.volRatio,
-              null,
-              null,
-              "rejected",
-              { rangeTop: decision.rangeTop },
-            );
-            continue;
-          }
-          const [takerBars, spot] = await Promise.all([
-            getAggFuturesTakerHistory(symbol, 24).catch(() => null),
-            getSpotCvdAndVolume(symbol, { bypassCache: true }).catch(
-              () => null,
-            ),
-          ]);
-          const takerNetUsd = reactionTakerNetUsd(
-            takerBars,
-            candleStart,
-            Date.now(),
-            STEALTH_RANGE_CANDLE_MS,
-          );
-          // Spot CVD over the breakout candle's timeframe (1h or 4h).
-          const spotCvd4h = spot?.cvd.available
-            ? STEALTH_RANGE_TF === "1h"
-              ? spot.cvd.cvd1h
-              : spot.cvd.cvd4h
-            : null;
-          const flow = evaluateNeonFlowGate({
-            takerNetUsd,
-            spotCvd1h: spotCvd4h,
-          });
-          // Owner 2026-11-01: shadow mode without filters. The 1H breakout
-          // fires on the closed candle; flow values are only recorded.
-          if (STEALTH_RANGE_TF !== "1h" && !flow.pass) {
-            count(`stealth_r4h_flow_${flow.reason}`);
-            _symRej(
-              symbol,
-              "stealth_breakout",
-              `stealth_r4h_flow_${flow.reason}`,
-              null,
-              decision.volRatio,
-              null,
-              null,
-              "rejected",
-              {
-                rangeTop: decision.rangeTop,
-                volRatio: decision.volRatio,
-                takerNetUsd,
-                spotCvd4h,
-              },
-            );
-            continue;
-          }
-          count("stealth_r4h_pass");
-          passes.push(symbol);
-          stealthRange4hQueue.set(`${symbol}:${candleStart}`, {
-            ...decision,
-            symbol,
-            detectedAt: Date.now(),
-            takerNetUsd,
-            spotCvd4h,
-            quoteVolume24h: Number.isFinite(qv) ? qv : null,
-          });
-        } catch {
-          stats.errors++;
-        }
-      }
-    };
-    await Promise.all(Array.from({ length: 6 }, () => worker()));
-    stealthRange4hLastCandle = candleStart;
-    logger.info(
-      {
-        candle: new Date(candleStart).toISOString(),
-        stats,
-        passes,
-        durationMs: Date.now() - now,
-      },
-      `Stealth ${STEALTH_RANGE_TF.toUpperCase()} Range breakout scan done`,
-    );
-  } catch (err) {
-    logger.warn(
-      { err, candle: new Date(candleStart).toISOString() },
-      "Stealth 4H Range breakout scan failed; retrying",
-    );
-  } finally {
-    stealthRange4hRunning = false;
-  }
-}
-/** A fresh-high event older than this after its candle close is not fired. */
-const STEALTH_FH_EVENT_TTL_MS = 30 * 60_000;
 
 // ── Stealth = ABNeon resistance breakout on closed 4H / 1D (owner 2026-11-06) ──────────────────────
 // Own timer, own candle cache: the main scan cycle is not touched and does not get longer.
@@ -7774,28 +7547,6 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
           volumed1h = closed1h.map((c) => ({
             ...c,
             volumeUsd: aggVol.get(c.time),
-          }));
-          support = runSupport(volumed1h);
-        }
-      }
-      // Owner 2026-10-22: an armed zone was also confirmed on a closed 15m
-      // candle. Owner 2026-10-29: OFF — confirmation on the closed 1H candle
-      // only (100-day backtest, 4H zones, sweep k3: +1.41% vs +0.76% per
-      // trade, peaks >=10% 29% vs 26%, better in Aug/Sep/Oct). The sweep
-      // (wick/short close below the zone with a return) stays.
-      if (
-        NEON_15M_CONFIRMATION_LIVE &&
-        arm != null &&
-        support.status === "armed"
-      ) {
-        const [raw15m, aggVol15m] = await Promise.all([
-          getKlines(symbol, "15m", 60).catch(() => null),
-          getAggFuturesVolumeByInterval(symbol, "15m", 60).catch(() => null),
-        ]);
-        if (raw15m && aggVol15m) {
-          closed15m = normalizeClosedBreakoutCandles(raw15m).map((c) => ({
-            ...c,
-            volumeUsd: aggVol15m.get(c.time),
           }));
           support = runSupport(volumed1h);
         }
@@ -16516,133 +16267,6 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
     }
     await new Promise((r) => setTimeout(r, 10));
   };
-  // ── Stealth 4H Range breakout (owner 2026-10-29) ──────────────────────────
-  // Events from the 4H scan fire in the first batch of the next cycle.
-  // Entry = live price; stop = range top - 1%; R exit in the watcher.
-  if (STEALTH_R4H_LIVE && stealthRange4hQueue.size > 0) {
-    const _r4Now = Date.now();
-    const _r4Events = [...stealthRange4hQueue.entries()];
-    stealthRange4hQueue.clear();
-    for (const [, ev] of _r4Events) {
-      const closeAt = ev.candleTime + STEALTH_RANGE_CANDLE_MS;
-      if (_r4Now - closeAt > STEALTH_FH_EVENT_TTL_MS) {
-        _symRej(
-          ev.symbol,
-          "stealth_breakout",
-          "stealth_r4h_event_expired_before_fire",
-          null,
-          ev.volRatio,
-          null,
-          null,
-          "blocked",
-        );
-        continue;
-      }
-      try {
-        const already = await db
-          .select({ id: trackedSignalsTable.id })
-          .from(trackedSignalsTable)
-          .where(
-            and(
-              eq(trackedSignalsTable.symbol, ev.symbol),
-              eq(trackedSignalsTable.sentimentKey, "stealth_breakout"),
-              gte(trackedSignalsTable.detectedAt, new Date(closeAt)),
-            ),
-          )
-          .limit(1);
-        if (already.length > 0) continue;
-      } catch (err) {
-        logger.warn(
-          { err, symbol: ev.symbol },
-          "Stealth 4H duplicate check failed; event re-queued",
-        );
-        stealthRange4hQueue.set(`${ev.symbol}:${ev.candleTime}`, ev);
-        continue;
-      }
-      const fmt = (v: number | null, d = 2) =>
-        v === null || !Number.isFinite(v) ? "—" : v.toFixed(d);
-      const _r4Oi = coinglassOIMap.get(ev.symbol) ?? null;
-      candidates.push({
-        symbol: ev.symbol,
-        price: ev.close,
-        priceChange30m: 0,
-        price1hChange: null,
-        price3hChange: 0,
-        price4hChange: 0,
-        price24hChange: 0,
-        currentVolume: 0,
-        avgVolume: 0,
-        volumeMultiplier: ev.volRatio ?? 0,
-        oiChangePercent: _r4Oi?.oiChange30m ?? 0,
-        oiChange1h: _r4Oi?.oiChange1h ?? null,
-        oiChange4h: _r4Oi?.oiChange4h ?? null,
-        oiChange24h: _r4Oi?.oiChange24h ?? null,
-        openInterest: _r4Oi?.oiUsd ?? 0,
-        sentiment: {
-          key: "stealth_breakout",
-          label: "Stealth Breakout",
-          traderAction:
-            STEALTH_RANGE_TF === "1h"
-              ? `LONG (пробой узкого ренджа на закрытой 1H-свече; верх ${ev.rangeTop?.toPrecision(6) ?? "—"}; стоп ${ev.stopPrice?.toPrecision(6) ?? "—"} (−8% от закрытия); при +1R стоп в Б/У, дальше трейлинг 1R от пика; максимум 72ч)`
-              : `LONG (пробой 4H-ренджа на закрытой 4H-свече; верх ренджа ${ev.rangeTop?.toPrecision(6) ?? "—"}; объём ×${fmt(ev.volRatio, 1)} (все биржи); тейкеры и спот в покупке; стоп ${ev.stopPrice?.toPrecision(6) ?? "—"} (верх −1%); при +1R стоп в Б/У, дальше трейлинг 1R от пика; максимум 72ч)`,
-          oiFalling: false,
-        },
-        coinglassOI: _r4Oi ?? {
-          available: false,
-          timedOut: false,
-          source: "coinglass",
-          oiUsd: 0,
-          oiChange30m: null,
-          prevOi30m: null,
-          oiChange1h: null,
-          oiChange4h: null,
-          oiChange24h: null,
-          bingxOiChange30m: null,
-          cgVolUsd: null,
-          positiveCandles6h: null,
-          oiConsecutiveUp: null,
-          oi4hConsecFromOhlc: null,
-        },
-        oiTriggerTf:
-          STEALTH_RANGE_TF === "1h" ? "stealth_range_1h" : "stealth_range_4h",
-        isRepeatSignal: false,
-        isConfirmedFire: true,
-        stealthDetectionMethod: STEALTH_RANGE_METHOD,
-        isScalpOnly: false,
-        futVolMult: ev.volRatio ?? 0,
-        spotVol24h: getSpotPoolEntry(ev.symbol)?.spotVol24h ?? null,
-        futVol24hUsd: ev.quoteVolume24h ?? 0,
-        decisionMetrics: {
-          stealthRange4h: {
-            version:
-              STEALTH_RANGE_TF === "1h"
-                ? "stealth-range-1h-v1"
-                : "stealth-range-4h-v1",
-            candleOpenAt: new Date(ev.candleTime).toISOString(),
-            candleClose: ev.close,
-            rangeTop: ev.rangeTop,
-            rangeBottom: ev.rangeBottom,
-            rangeHours: ev.rangeHours,
-            volRatio: ev.volRatio,
-            takerNetUsd: ev.takerNetUsd,
-            spotCvd4h: ev.spotCvd4h,
-            stopPrice: ev.stopPrice,
-            riskPctAtClose: ev.riskPct,
-            detectedAt: new Date(ev.detectedAt).toISOString(),
-          },
-        },
-      });
-      logger.info(
-        {
-          symbol: ev.symbol,
-          close: ev.close,
-          stop: ev.stopPrice,
-          volRatio: ev.volRatio,
-        },
-        "STEALTH 4H Range breakout candidate queued for confirmed fire",
-      );
-    }
-  }
   let _priorityTickerCount = 0;
   while (
     _priorityTickerCount < usdtTickers.length &&
@@ -17346,12 +16970,6 @@ async function scheduledScan() {
 export async function startScanner(): Promise<void> {
   if (state.running) return;
   state.running = true;
-  if (STEALTH_R4H_LIVE && !stealthRange4hTimer) {
-    stealthRange4hTimer = setInterval(() => {
-      void runStealthRange4h();
-    }, 30_000);
-    stealthRange4hTimer.unref();
-  }
   if (STEALTH_NEON_LEVEL_LIVE && !stealthNeonLevelTimer) {
     stealthNeonLevelTimer = setInterval(() => {
       void withSchedulerLease(
@@ -17610,10 +17228,6 @@ export async function startScanner(): Promise<void> {
 
 export async function stopScanner(): Promise<void> {
   state.running = false;
-  if (stealthRange4hTimer) {
-    clearInterval(stealthRange4hTimer);
-    stealthRange4hTimer = null;
-  }
   if (abneonFastLaneTimer) {
     clearInterval(abneonFastLaneTimer);
     abneonFastLaneTimer = null;
