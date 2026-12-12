@@ -640,8 +640,13 @@ f_abn_zones(int piv) =>
             array.push(pv_bar, bar_index - cb)
             array.push(pv_px, cl)
     // Owner 2026-12-12 (EVAA): median log true range of the last 100 closed bars — base for the % zones
+    // (closed bars before the current one, up to 100 — fewer on a short history, like the bot)
     float trL = math.max(math.log(high) - math.log(low), math.max(math.abs(math.log(high) - math.log(close[1])), math.abs(math.log(low) - math.log(close[1]))))
-    float medTrL = ta.percentile_nearest_rank(trL, 100, 51)[1]
+    var float[] trBuf = array.new_float(0)
+    if not na(trL[1])
+        array.push(trBuf, trL[1])
+        if array.size(trBuf) > 100
+            array.shift(trBuf)
     var float[] tops = array.new_float(12, na)
     var float[] bots = array.new_float(12, na)
     var float[] cnts = array.new_float(12, na)
@@ -676,31 +681,49 @@ f_abn_zones(int piv) =>
                 array.set(bots, k, b_)
                 array.set(cnts, k, array.get(zc, i))
                 k += 1
-        if anyWide and not na(medTrL) and medTrL > 0
+        float medTrL = na
+        if anyWide and array.size(trBuf) > 0
+            float[] srt = array.copy(trBuf)
+            array.sort(srt, order.ascending)
+            medTrL := array.get(srt, int(math.floor(array.size(srt) / 2)))
+        bool narrowOk = anyWide and not na(medTrL) and medTrL > 0
+        // no % base (bot: same) — keep the original wide zones
+        if anyWide and not narrowOk
+            for i = 0 to math.max(nz - 1, 0)
+                if nz == 0
+                    break
+                float t_ = array.get(zt, i)
+                float b_ = array.get(zb, i)
+                if (b_ <= 0 or (t_ / b_ - 1) * 100 > 20) and k < 12
+                    array.set(tops, k, t_)
+                    array.set(bots, k, b_)
+                    array.set(cnts, k, array.get(zc, i))
+                    k += 1
+        if narrowOk
             float[] prL = array.new_float(0)
             for i = 0 to math.max(array.size(pr) - 1, 0)
                 if array.size(pr) == 0
                     break
                 array.push(prL, math.log(array.get(pr, i)))
-            [nt, nbt, nc] = f_abn_build(prL, medTrL, 0.0)
-            int nn = array.size(nt)
-            for j = 0 to math.max(nn - 1, 0)
-                if nn == 0
+            [abNt, abNb, abNc] = f_abn_build(prL, medTrL, 0.0)
+            int abNn = array.size(abNt)
+            for j = 0 to math.max(abNn - 1, 0)
+                if abNn == 0
                     break
-                float t2 = math.exp(array.get(nt, j))
-                float b2 = math.exp(array.get(nbt, j))
+                float abT = math.exp(array.get(abNt, j))
+                float abB = math.exp(array.get(abNb, j))
                 bool inWide = false
                 for i = 0 to math.max(nz - 1, 0)
                     if nz == 0
                         break
                     float t_ = array.get(zt, i)
                     float b_ = array.get(zb, i)
-                    if (b_ <= 0 or (t_ / b_ - 1) * 100 > 20) and t2 >= b_ and b2 <= t_
+                    if (b_ <= 0 or (t_ / b_ - 1) * 100 > 20) and abT >= b_ and abB <= t_
                         inWide := true
                 if inWide and k < 12
-                    array.set(tops, k, t2)
-                    array.set(bots, k, b2)
-                    array.set(cnts, k, array.get(nc, j))
+                    array.set(tops, k, abT)
+                    array.set(bots, k, abB)
+                    array.set(cnts, k, array.get(abNc, j))
                     k += 1
     [array.get(tops, 0), array.get(tops, 1), array.get(tops, 2), array.get(tops, 3), array.get(tops, 4), array.get(tops, 5),
      array.get(tops, 6), array.get(tops, 7), array.get(tops, 8), array.get(tops, 9), array.get(tops, 10), array.get(tops, 11),
