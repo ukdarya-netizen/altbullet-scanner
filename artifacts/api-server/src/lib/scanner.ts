@@ -394,6 +394,7 @@ import {
 import {
   STEALTH_V3_MIN_CMF,
   STEALTH_V3_MIN_RISE7D_PCT,
+  STEALTH_V3_MIN_TAKE_PCT,
   STEALTH_V3_RETEST_PCT,
   STEALTH_V3_RETEST_WINDOW_MS,
   STEALTH_V3_STOP_PCT,
@@ -1631,7 +1632,8 @@ async function fireStealthV3(input: {
   lucy4h: string | null;
 }): Promise<void> {
   const { queued, ev, entryPrice, cmf } = input;
-  const v3 = ev.v3!;
+  // Owner 2026-12-12: the take is at least +10% from the entry (½ impulse when farther).
+  const v3 = { ...ev.v3!, takePrice: Math.max(ev.v3!.takePrice, entryPrice * (1 + STEALTH_V3_MIN_TAKE_PCT / 100)) };
   const stopPrice = entryPrice * (1 - STEALTH_V3_STOP_PCT / 100);
   const takePct = ((v3.takePrice - entryPrice) / entryPrice) * 100;
   if (!(entryPrice > 0) || !(v3.takePrice > entryPrice)) {

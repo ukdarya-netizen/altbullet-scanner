@@ -35,6 +35,8 @@ export const STEALTH_V3_RETEST_PCT = 1;
 export const STEALTH_V3_RETEST_WINDOW_MS = 48 * 60 * 60_000;
 export const STEALTH_V3_STOP_PCT = 15;
 export const STEALTH_V3_TAKE_SHARE = 0.5;
+/** Owner 2026-12-12: the take is never closer than +10% from the entry (none was on history: closest +12.5%). */
+export const STEALTH_V3_MIN_TAKE_PCT = 10;
 
 const H4 = 4 * 60 * 60_000;
 
