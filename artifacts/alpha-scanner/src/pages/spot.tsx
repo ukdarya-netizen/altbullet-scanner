@@ -29,6 +29,8 @@ type Row = {
   change7d: number | null;
   btc24h: number | null;
   money: { obRatio?: number | null } | null;
+  under_ath: number | null;
+  body_pct: number | null;
 };
 type Resp = { trackDays: number; variants: { key: string; label: string }[]; rows: Row[] };
 
@@ -42,6 +44,8 @@ const EXIT_LABELS: [string, string][] = [
   ["tp15_sl10", "Тейк +15 / стоп −10"],
   ["tp20_sl10", "Тейк +20 / стоп −10"],
   ["trail50_30_sl15", "Трейлинг +50/30, стоп −15"],
+  ["tp100_sl30_14d", "Тейк +100 / стоп −30, 14 дней"],
+  ["tp150_sl30_14d", "Тейк +150 / стоп −30, 14 дней"],
 ];
 
 const dubai = (v: string | number | null | undefined) =>
@@ -70,7 +74,8 @@ function peakPct(r: Row): number | null {
 
 export default function SpotPage() {
   const [status, setStatus] = useState<"open" | "done" | "all">("open");
-  const [variant, setVariant] = useState<string>("all");
+  // Owner 2026-12-13: «пробой у максимума» is the live spot pattern — shown by default.
+  const [variant, setVariant] = useState<string>("ath_breakout");
   const [data, setData] = useState<Resp | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [open, setOpen] = useState<number | null>(null);
@@ -144,7 +149,7 @@ export default function SpotPage() {
       <div>
         <h1 className="text-lg font-semibold">Спот — теневая запись</h1>
         <p className="text-xs text-muted-foreground">
-          Связки Lucy's VSA на 4ч, только запись: без сообщений и без торговли. Вход по закрытию свечи, сопровождение{" "}
+          Пробой у максимума (с 13.12; связки Lucy's VSA на 4ч остановлены, их записи — история). Только запись: без сообщений и без торговли. Вход по закрытию 4ч свечи, сопровождение{" "}
           {data?.trackDays ?? 90} дней, снимок метрик каждые 4 часа. Время — Дубай.
         </p>
       </div>
@@ -164,7 +169,7 @@ export default function SpotPage() {
           onClick={() => setVariant("all")}
           className={`rounded border px-2 py-1 ${variant === "all" ? "border-primary text-primary" : "border-border text-muted-foreground"}`}
         >
-          Все связки
+          Все
         </button>
         {(data?.variants ?? []).map((v) => (
           <button
@@ -219,13 +224,17 @@ export default function SpotPage() {
             <tr>
               <th className="px-2 py-1 text-left">Монета</th>
               <th className="px-2 py-1 text-left">Вход (закрытие 4ч)</th>
-              <th className="px-2 py-1 text-left">Связки</th>
+              <th className="px-2 py-1 text-left">Паттерн</th>
               <th className="px-2 py-1 text-left">Цвета</th>
               <th className="px-2 py-1 text-right">Цена входа</th>
               <th className="px-2 py-1 text-right">Сейчас</th>
               <th className="px-2 py-1 text-right">Пик</th>
               <th className="px-2 py-1 text-right">Дней до пика</th>
               <th className="px-2 py-1 text-right">Мин. до пика</th>
+              <th className="px-2 py-1 text-right">До ATH</th>
+              <th className="px-2 py-1 text-right">Тело 4ч</th>
+              <th className="px-2 py-1 text-right">+100/−30 14д</th>
+              <th className="px-2 py-1 text-right">+150/−30 14д</th>
               <th className="px-2 py-1 text-right">Свеча ≥10%</th>
               <th className="px-2 py-1 text-right">+20/−10</th>
               <th className="px-2 py-1 text-right">Трейл 50/30</th>
@@ -255,7 +264,9 @@ export default function SpotPage() {
                     <td className={`px-2 py-1 text-right font-mono ${tone(pk)}`}>{pct(pk)}</td>
                     <td className="px-2 py-1 text-right font-mono">{daysToPeak == null ? "—" : daysToPeak.toFixed(1)}</td>
                     <td className={`px-2 py-1 text-right font-mono ${tone(mbp)}`}>{pct(mbp)}</td>
-                    {["redBright10_noStop", "tp20_sl10", "trail50_30_sl15"].map((k) => (
+                    <td className={`px-2 py-1 text-right font-mono ${tone(n(r.under_ath))}`}>{pct(n(r.under_ath))}</td>
+                    <td className="px-2 py-1 text-right font-mono">{pct(n(r.body_pct))}</td>
+                    {["tp100_sl30_14d", "tp150_sl30_14d", "redBright10_noStop", "tp20_sl10", "trail50_30_sl15"].map((k) => (
                       <td key={k} className={`px-2 py-1 text-right font-mono ${tone(ex(k)?.pct)}`}>
                         {ex(k) ? `${pct(ex(k)!.pct)}${ex(k)!.open ? " ·" : ""}` : "—"}
                       </td>
@@ -273,7 +284,7 @@ export default function SpotPage() {
                   </tr>
                   {open === r.id && (
                     <tr className="border-t border-border/40 bg-muted/10">
-                      <td colSpan={17} className="whitespace-normal px-2 py-2">
+                      <td colSpan={21} className="whitespace-normal px-2 py-2">
                         <Detail row={r} detail={detail[r.id]} />
                       </td>
                     </tr>

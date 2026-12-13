@@ -15,6 +15,14 @@
  * candle itself, from the closed 15m bars of CoinGlass (entry_metrics.entryCandleTakers, spot and futures); the old
  * spotTakerNetBuyPct / futuresTakerNetBuyPct15m were the first minutes of the next, still forming 15m bar (AVAAI −100%).
  * Records without entryCandleTakers get them on the next tracking.
+ *
+ * Owner 2026-12-13: the VSA-sequence detection is stopped (its records stay and are still followed to the end); new
+ * records come only from the «пробой у максимума» pattern (SPOT_ATH_VERSION): a closed 4H candle breaks a daily zone that
+ * was resistance (bottom above the last closed UTC day's close, the Stealth rule, neonLevelCrossing4h), its body
+ * (close / open − 1) is ≥ 15%, and the close is no more than 20% under the all-time high of the BingX daily candles
+ * (closed days before the previous UTC day, > 30 of them). Entry = the 4H close. One record per symbol per 14 days.
+ * Outcomes add stop −30% with take +100% / +150% within 14 days (tp100_sl30_14d, tp150_sl30_14d). History
+ * 01.01–30.11.2026: 54 trades, +20.4% / +25.9% per trade, both halves positive, 9 of 11 months.
  */
 import { db } from "@workspace/db";
 import { sql } from "drizzle-orm";
@@ -25,6 +33,7 @@ import { getAggSpotVolumeByInterval, getSpotTakerFlow, getAggSpotTakerHistory } 
 import { white4hColour } from "./abneon-white-4h.js";
 import { LUCY_LONG_BARS } from "./abneon-volume-gate.js";
 import { computeSupportZones } from "./stealth-abneon-detectors.js";
+import { neonLevelCrossing4h } from "./stealth-neon-level-breakout.js";
 import { isAnalysisBlockedSymbol } from "./excluded-signal-symbols.js";
 import { loadAbneonMoneyReadings, loadAbneonVsaAllTimeframes } from "./abneon-money-gate.js";
 import { getCoinglassOI } from "./coinglass_oi.js";
@@ -38,6 +47,20 @@ import { getSpotNetflowEntry } from "./spot-netflow-cache.js";
 import { lastSettledCandleFlow } from "./candle-flow-metrics.js";
 
 export const SPOT_SHADOW_VERSION = "spot-shadow-v1";
+/** Owner 2026-12-13: «пробой у максимума» (the only detection that writes new records). */
+export const SPOT_ATH_VERSION = "spot-ath-breakout-v1";
+export const SPOT_ATH_KEY = "ath_breakout";
+export const SPOT_ATH_LABEL = "Пробой у максимума";
+const SPOT_ATH_MIN_BODY_PCT = 15;
+const SPOT_ATH_MAX_UNDER_ATH_PCT = 20;
+const SPOT_ATH_MIN_ATH_DAYS = 30;
+const SPOT_ATH_DEDUPE_DAYS = 14;
+const SPOT_ATH_EXIT_DAYS = 14;
+/** BingX daily candles for the all-time high (BingX limit) and the zones (as the bot: last 700 closed days). */
+const SPOT_ATH_DAILY_BARS = 1440;
+const SPOT_ATH_ZONE_DAYS = 700;
+/** First 4H candle (open time) of the «пробой у максимума» record: missed closes are caught up from here, never earlier. */
+export const SPOT_ATH_START = Date.UTC(2026, 11, 13, 0);
 const H = 3_600_000;
 const H4 = 4 * H;
 const D1 = 24 * H;
@@ -48,8 +71,6 @@ const BRIGHT = new Set(["W", "M", "O"]);
 const CONCURRENCY = 3;
 const TIMEOUT_MS = 12_000;
 const M15 = 15 * 60_000;
-/** First 4H candle (open time) of the shadow: missed closes are caught up from here, never earlier. */
-export const SPOT_SHADOW_START = Date.UTC(2026, 11, 6, 4);
 /** Missed closes are caught up at most this far back. */
 const CATCHUP_MAX_CANDLES = 42;
 /** A cycle that has not finished in this time is treated as hung and a new one may start. */
@@ -65,15 +86,15 @@ const toC = (k: BingXKline): C => ({
   volume: Number(k.volume),
 });
 
-/** The 7 sequences (last candle = index 2 of the last three closed 4H candles). */
-export const SPOT_SHADOW_VARIANTS: { key: string; label: string; test: (c: string[], g: boolean[]) => boolean }[] = [
-  { key: "g3_last_w", label: "3 ярких зелёных, последняя белая", test: (c, g) => [0, 1, 2].every((i) => BRIGHT.has(c[i]!) && g[i]) && c[2] === "W" },
-  { key: "g3", label: "3 ярких зелёных", test: (c, g) => [0, 1, 2].every((i) => BRIGHT.has(c[i]!) && g[i]) },
-  { key: "g2_second_w", label: "2 ярких зелёных, вторая белая", test: (c, g) => [1, 2].every((i) => BRIGHT.has(c[i]!) && g[i]) && c[2] === "W" },
-  { key: "g2", label: "2 ярких зелёных", test: (c, g) => [1, 2].every((i) => BRIGHT.has(c[i]!) && g[i]) },
-  { key: "rw_g", label: "белая красная → зелёная", test: (c, g) => c[1] === "W" && !g[1] && g[2]! },
-  { key: "rb_gb", label: "яркая красная → яркая зелёная", test: (c, g) => BRIGHT.has(c[1]!) && !g[1] && BRIGHT.has(c[2]!) && g[2]! },
-  { key: "rb2_g", label: "2 ярких красных → зелёная", test: (c, g) => BRIGHT.has(c[0]!) && !g[0] && BRIGHT.has(c[1]!) && !g[1] && g[2]! },
+/** Labels of the 7 VSA sequences of the stopped detection (owner 2026-12-13) — for the old records only. */
+export const SPOT_SHADOW_VARIANTS: { key: string; label: string }[] = [
+  { key: "g3_last_w", label: "3 ярких зелёных, последняя белая" },
+  { key: "g3", label: "3 ярких зелёных" },
+  { key: "g2_second_w", label: "2 ярких зелёных, вторая белая" },
+  { key: "g2", label: "2 ярких зелёных" },
+  { key: "rw_g", label: "белая красная → зелёная" },
+  { key: "rb_gb", label: "яркая красная → яркая зелёная" },
+  { key: "rb2_g", label: "2 ярких красных → зелёная" },
 ];
 
 let schemaReady = false;
@@ -256,10 +277,11 @@ let running = false;
 let runningSince = 0;
 
 /**
- * Checks the given closed 4H candles (open times, ascending) for every symbol. Only `liveCandleAt` gets the live
- * metrics; the others are a catch-up (entry_metrics.backfilled = true). Returns the number of new records.
+ * Owner 2026-12-13 «пробой у максимума»: checks the given closed 4H candles (open times, ascending) for every symbol.
+ * Only `liveCandleAt` gets the live metrics; the others are a catch-up (entry_metrics.backfilled = true). Returns the
+ * number of new records.
  */
-async function detect(
+async function detectAth(
   now: number,
   candleAts: number[],
   liveCandleAt: number | null,
@@ -271,61 +293,79 @@ async function detect(
     .filter((s) => s.endsWith("-USDT") && !isAnalysisBlockedSymbol(s));
   const tickerBy = new Map(tickers.map((t) => [t.symbol, t]));
   const earliest = Math.min(...candleAts);
-  const bars = Math.min(1000, Math.ceil((now - earliest) / H4) + 40);
+  // neonLevelCrossing4h needs ≥ 60 4H candles up to the breakout candle.
+  const bars = Math.min(1000, Math.ceil((now - earliest) / H4) + 80);
   let inserted = 0;
   await pool(symbols, CONCURRENCY, async (symbol) => {
     const cs = await closed4h(symbol, bars, now);
+    // Cheap first filter on the 4H candle itself: green, body ≥ 15%.
     const candidates = candleAts
       .map((at) => cs.findIndex((c) => c.time === at))
-      .filter((i) => i >= 3 && cs[i]!.close > cs[i]!.open); // every sequence ends on a green candle
+      .filter((i) => i >= 60 && (cs[i]!.close / cs[i]!.open - 1) * 100 >= SPOT_ATH_MIN_BODY_PCT);
     if (!candidates.length) return;
-    const colourAt = await colourSeries(symbol, bars, now);
-    let dailyAll: C[] | null = null;
-    const loadDaily = async (): Promise<C[]> => {
-      if (!dailyAll) {
-        const k: BingXKline[] | null = await withTimeout(getKlines(symbol, "1d", 602));
-        dailyAll = (k ?? []).map(toC).sort((x, y) => x.time - y.time);
-      }
-      return dailyAll;
-    };
+    const dailyRows: C[] =
+      ((await withTimeout(getKlines(symbol, "1d", SPOT_ATH_DAILY_BARS), 20_000)) ?? []).map(toC).sort((a, b) => a.time - b.time);
+    let colourAt: ((t: number) => string | null) | null = null;
     for (const idx of candidates) {
       const last = cs[idx]!;
       const candleAt = last.time;
+      const closeAt = candleAt + H4;
       const live = candleAt === liveCandleAt;
-      const upto = cs.slice(0, idx + 1);
-      const three = upto.slice(-3);
-      const colours = three.map((c) => colourAt(c.time) ?? "");
-      const greens = three.map((c) => c.close > c.open);
-      const variants = SPOT_SHADOW_VARIANTS.filter((v) => v.test(colours, greens)).map((v) => v.key);
-      if (!variants.length) continue;
       const entry = last.close;
-      const refNow = candleAt + H4;
-      const seqLen = variants.some((v) => v === "g3" || v === "g3_last_w" || v === "rb2_g") ? 3 : 2;
-      const seqLow = Math.min(...upto.slice(-seqLen).map((c) => c.low));
-      const [liveMetrics, takers, dailyRows] = await Promise.all([
+      const bodyPct = (last.close / last.open - 1) * 100;
+      // All-time high: BingX daily candles that opened before the previous UTC day (history check identical).
+      const athDays = dailyRows.filter((d) => d.time < candleAt - D1);
+      if (athDays.length <= SPOT_ATH_MIN_ATH_DAYS) continue;
+      let ath = athDays[0]!;
+      for (const d of athDays) if (d.high > ath.high) ath = d;
+      const underAthPct = (entry / ath.high - 1) * 100;
+      if (underAthPct < -SPOT_ATH_MAX_UNDER_ATH_PCT) continue;
+      // Daily zones as the bot sees them when this 4H candle closed; the zone must have been resistance.
+      const daily = dailyRows.filter((d) => d.time + D1 <= closeAt).slice(-SPOT_ATH_ZONE_DAYS);
+      const zones = daily.length >= 30 ? computeSupportZones(daily) : [];
+      const prevDay = [...daily].reverse().find((d) => d.time + D1 <= candleAt) ?? null;
+      const prevDayClose = prevDay ? prevDay.close : null;
+      const upto = cs.slice(0, idx + 1);
+      const cross = neonLevelCrossing4h(upto, candleAt, zones, prevDayClose);
+      if (!cross) continue;
+      // One record per symbol per 14 days.
+      const dup = (await db.execute(sql`
+        SELECT 1 FROM spot_shadow_signals
+        WHERE version = ${SPOT_ATH_VERSION} AND symbol = ${symbol}
+          AND candle_at > ${new Date(candleAt - SPOT_ATH_DEDUPE_DAYS * D1)} AND candle_at <> ${new Date(candleAt)}
+        LIMIT 1
+      `)) as unknown as { rows: unknown[] };
+      if (dup.rows.length) continue;
+      colourAt ??= await colourSeries(symbol, bars, now);
+      const colour = colourAt(candleAt);
+      const [liveMetrics, takers] = await Promise.all([
         live ? collectSpotMetrics(symbol, entry) : Promise.resolve({ at: new Date().toISOString(), price: entry, backfilled: true }),
         entryCandleTakers(symbol, candleAt, now),
-        loadDaily(),
       ]);
       const metrics = { ...liveMetrics, entryCandleTakers: takers };
-      const daily = dailyRows.filter((c) => c.time + D1 <= refNow);
-      const zones = daily.length >= 30 ? computeSupportZones(daily.slice(-600)) : [];
-      const below = zones.filter((z) => z.top <= entry).sort((a, b) => b.top - a.top)[0] ?? null;
-      const above = zones.filter((z) => z.bottom > entry).sort((a, b) => a.bottom - b.bottom)[0] ?? null;
-      const inside = zones.find((z) => z.bottom <= entry && entry <= z.top) ?? null;
-      const chg = (n: number) => {
-        const ref = daily.length > n ? daily[daily.length - 1 - n]!.close : null;
+      const chg = (nDays: number) => {
+        const ref = daily.length > nDays ? daily[daily.length - 1 - nDays]!.close : null;
         return ref ? Math.round((entry / ref - 1) * 10000) / 100 : null;
       };
       const t = live ? tickerBy.get(symbol) : undefined;
       const context = {
-        candles4h: upto.slice(-30).map((c) => ({ ...c, colour: colourAt(c.time) })),
+        pattern: SPOT_ATH_KEY,
+        bodyPct: Math.round(bodyPct * 100) / 100,
+        allTimeHigh: ath.high,
+        allTimeHighDay: new Date(ath.time).toISOString(),
+        underAthPct: Math.round(underAthPct * 100) / 100,
+        athHistoryDays: athDays.length,
+        level: cross.level,
+        crossed: cross.crossed,
+        nextResistance: cross.nextResistance,
+        prevDayClose,
+        prev4hClose: cross.prevClose,
+        lucy4hColour: colour,
+        stopPrice: entry * 0.7,
+        take100Price: entry * 2,
+        take150Price: entry * 2.5,
+        candles4h: upto.slice(-30).map((c) => ({ ...c, colour: colourAt!(c.time) })),
         zones,
-        zoneInside: inside,
-        zoneBelow: below,
-        zoneAbove: above,
-        distToZoneBelowTopPct: below ? Math.round((entry / below.top - 1) * 10000) / 100 : null,
-        distToZoneAboveBottomPct: above ? Math.round((above.bottom / entry - 1) * 10000) / 100 : null,
         change1dPct: chg(1),
         change7dPct: chg(7),
         change30dPct: chg(30),
@@ -334,16 +374,15 @@ async function detect(
         ticker24hQuoteVolume: t ? Number(t.quoteVolume) : null,
         btcPrice: live ? btc.price : null,
         btc24hChangePct: live ? btc.change24h : null,
-        seqLen,
         backfilled: !live,
       };
       const r = await db.execute(sql`
         INSERT INTO spot_shadow_signals (version, symbol, candle_at, variants, colours, entry_price, seq_low, entry_metrics, context,
           last_price, last_at, peak_price, peak_at, min_price, min_at, updated_at)
-        VALUES (${SPOT_SHADOW_VERSION}, ${symbol}, ${new Date(candleAt)}, ${sql.raw(`ARRAY[${variants.map((v) => `'${v}'`).join(",")}]::text[]`)},
-          ${three.map((c, i) => `${colours[i] || "?"}${greens[i] ? "+" : "-"}`).join(" ")}, ${entry}, ${seqLow},
+        VALUES (${SPOT_ATH_VERSION}, ${symbol}, ${new Date(candleAt)}, ${sql.raw(`ARRAY['${SPOT_ATH_KEY}']::text[]`)},
+          ${`${colour || "?"}+`}, ${entry}, ${null},
           ${JSON.stringify(metrics)}::jsonb, ${JSON.stringify(context)}::jsonb,
-          ${entry}, ${new Date(refNow)}, ${entry}, ${new Date(refNow)}, ${entry}, ${new Date(refNow)}, now())
+          ${entry}, ${new Date(closeAt)}, ${entry}, ${new Date(closeAt)}, ${entry}, ${new Date(closeAt)}, now())
         ON CONFLICT (symbol, candle_at) DO NOTHING
         RETURNING id
       `);
@@ -364,6 +403,8 @@ export function spotShadowOutcome(
   seqLow: number | null,
   after: readonly C[],
   colourAt: (t: number) => string | null,
+  /** Open time of the entry 4H candle — needed for the 14-day exits of «пробой у максимума». */
+  candleAt?: number,
 ): {
   last: C | null;
   peak: { price: number; at: number };
@@ -420,6 +461,21 @@ export function spotShadowOutcome(
     }
     return openExit();
   };
+  // Owner 2026-12-13 («пробой у максимума»): stop −sl% / take +tp% within `days` after the entry, else the close of
+  // the last 4H candle of the window. Stop first when both are inside one candle (as in the history run).
+  const tpslWindow = (tp: number, sl: number, days: number): Exit => {
+    if (candleAt == null) return openExit();
+    const endAt = candleAt + H4 + days * D1;
+    let lastIn: C | null = null;
+    for (const c of after) {
+      if (c.time >= endAt) break;
+      lastIn = c;
+      if (c.low <= entry * (1 - sl / 100)) return { pct: -sl, at: c.time, how: "stop" };
+      if (c.high >= entry * (1 + tp / 100)) return { pct: tp, at: c.time, how: "take" };
+    }
+    if (lastIn && lastIn.time + H4 >= endAt) return { pct: pct(lastIn.close), at: lastIn.time, how: "time" };
+    return openExit();
+  };
   const isBright = (c: string | null) => c != null && BRIGHT.has(c);
   const exits: Record<string, Exit> = {
     hold: openExit(),
@@ -430,6 +486,8 @@ export function spotShadowOutcome(
     tp15_sl10: tpsl(15, 10),
     tp20_sl10: tpsl(20, 10),
     trail50_30_sl15: trail(50, 30, 15),
+    tp100_sl30_14d: tpslWindow(100, 30, SPOT_ATH_EXIT_DAYS),
+    tp150_sl30_14d: tpslWindow(150, 30, SPOT_ATH_EXIT_DAYS),
   };
   return { last, peak, min, minBeforePeak, firsts, exits };
 }
@@ -463,7 +521,7 @@ async function track(now: number, slotAt: number): Promise<{ updated: number; sn
       const candleAt = new Date(r.candle_at).getTime();
       const end = candleAt + SPOT_SHADOW_TRACK_DAYS * D1;
       const after = cs.filter((c) => c.time > candleAt && c.time < end);
-      const o = spotShadowOutcome(Number(r.entry_price), r.seq_low == null ? null : Number(r.seq_low), after, colourAt);
+      const o = spotShadowOutcome(Number(r.entry_price), r.seq_low == null ? null : Number(r.seq_low), after, colourAt, candleAt);
       const done = now >= end;
       await db.execute(sql`
         UPDATE spot_shadow_signals SET
@@ -520,24 +578,25 @@ export async function runSpotShadowCycle(): Promise<void> {
     if (now - (candleAt + H4) < DETECT_DELAY_MS) return;
     if (lastDetectedCandle !== candleAt) {
       const pending: number[] = [];
-      for (let at = Math.max(SPOT_SHADOW_START, candleAt - (CATCHUP_MAX_CANDLES - 1) * H4); at <= candleAt; at += H4) {
-        if (!(await markerDone(`spot_shadow:${new Date(at).toISOString()}`))) pending.push(at);
+      // Owner 2026-12-13: only «пробой у максимума» writes new records (own markers `spot_ath:<candle ISO>`).
+      for (let at = Math.max(SPOT_ATH_START, candleAt - (CATCHUP_MAX_CANDLES - 1) * H4); at <= candleAt; at += H4) {
+        if (!(await markerDone(`spot_ath:${new Date(at).toISOString()}`))) pending.push(at);
       }
       if (pending.length) {
         const tickers: Awaited<ReturnType<typeof getFutureTickers>> = await getFutureTickers().catch(() => []);
         const b = tickers.find((t) => t.symbol === "BTC-USDT");
         // Live metrics only while the close is fresh (within the first 4 hours).
         const liveAt = pending.includes(candleAt) && now - (candleAt + H4) < H4 ? candleAt : null;
-        const n = await detect(now, pending, liveAt, {
+        const n = await detectAth(now, pending, liveAt, {
           price: b ? Number(b.lastPrice) : null,
           change24h: b ? Number(b.priceChangePercent) : null,
         });
         for (const at of pending) {
-          await db.execute(sql`INSERT INTO neon_recalc_markers (name) VALUES (${`spot_shadow:${new Date(at).toISOString()}`}) ON CONFLICT (name) DO NOTHING`);
+          await db.execute(sql`INSERT INTO neon_recalc_markers (name) VALUES (${`spot_ath:${new Date(at).toISOString()}`}) ON CONFLICT (name) DO NOTHING`);
         }
         logger.info(
           { candles: pending.map((at) => new Date(at).toISOString()), live: liveAt != null, inserted: n },
-          "spot shadow: detection done",
+          "spot shadow: «пробой у максимума» detection done",
         );
       }
       lastDetectedCandle = candleAt;
