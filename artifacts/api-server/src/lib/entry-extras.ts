@@ -35,6 +35,9 @@ const H1 = 3_600_000;
 const M30 = 30 * 60_000;
 const M15 = 15 * 60_000;
 const BACKFILL_DAYS = 60;
+/** Owner 2026-12-13: the restore pass retries only signals of the last 14 days — older ones without data (no
+ * CoinGlass volume / too little history) never succeed and were retried on every start; coverage stays 60 days. */
+const RESTORE_DAYS = 14;
 const RANGE_BARS = 320;
 const RETRY_TEMP_MS = 30 * 60_000;
 const RETRY_AFTER_MS = 6 * H1;
@@ -286,7 +289,7 @@ export async function recordEntryExtras(t: SignalRef, priority: "high" | "low" =
   }
 }
 
-/** One pass: Impulse Buy and Stealth signals of the last 60 days without extras, last 30 days first. */
+/** One pass: signals of the last RESTORE_DAYS (14) days without extras, newest first. */
 /** Last error of a whole pass (e.g. SQL) — shown on «Аналитика» so a stuck pass is visible. */
 let lastPassError: string | null = null;
 export async function runEntryExtrasBackfillCycle(limit = 40, gapMs = 2_000, priority: "high" | "low" = "low") {
@@ -312,7 +315,7 @@ async function extrasPass(limit: number, gapMs: number, priority: "high" | "low"
        AND t.detected_at < now() - interval '5 minutes'
        AND (x.tracked_signal_id IS NULL OR NOT (x.metrics ? 'candle')) AND NOT (t.id = ANY($3::int[]))
      ORDER BY t.detected_at > now() - interval '30 days' DESC, t.detected_at DESC
-     LIMIT $4`, [[...EXTRAS_KEYS], BACKFILL_DAYS, cooling, limit]);
+     LIMIT $4`, [[...EXTRAS_KEYS], RESTORE_DAYS, cooling, limit]);
   let tried = 0, written = 0, failed = 0;
   for (const r of rows) {
     tried++;

@@ -24,6 +24,9 @@ export const ENTRY_READING_KEYS = ["impulse_buy", "stealth_breakout", "neon_supp
 const H1 = 3_600_000;
 const LOOKBACK_BARS = 120;
 const BACKFILL_DAYS = 60;
+/** Owner 2026-12-13: the restore pass retries only signals of the last 14 days — older ones without data (no
+ * CoinGlass volume / too little history) never succeed and were retried on every start; coverage stays 60 days. */
+const RESTORE_DAYS = 14;
 const RETRY_AFTER_MS = 6 * H1;
 /** CoinGlass not answering is temporary: retry sooner. */
 const RETRY_NO_VOLUME_MS = 30 * 60_000;
@@ -171,7 +174,7 @@ export async function recordEntryReadings(t: SignalRef, opts: { priority?: "high
   }
 }
 
-/** One restore pass: signals of the last 60 days missing a reading, newest first, one at a time. */
+/** One restore pass: signals of the last RESTORE_DAYS (14) days missing a reading, newest first, one at a time. */
 export async function runEntryReadingsBackfillCycle(limit = 40, gapMs = 2_000, priority: "high" | "low" = "low"): Promise<{ tried: number; written: number; failed: number }> {
   await ensureEntryReadingTables();
   // Signals still waiting for their retry are left out in SQL, so they never block the rest.
@@ -190,7 +193,7 @@ export async function runEntryReadingsBackfillCycle(limit = 40, gapMs = 2_000, p
        AND NOT (t.id = ANY($3::int[]))
      ORDER BY CASE WHEN t.sentiment_key IN ('impulse_buy', 'stealth_breakout') THEN 0 ELSE 1 END,
               t.detected_at > now() - interval '30 days' DESC, t.detected_at DESC
-     LIMIT $4`, [[...ENTRY_READING_KEYS], BACKFILL_DAYS, cooling, limit]);
+     LIMIT $4`, [[...ENTRY_READING_KEYS], RESTORE_DAYS, cooling, limit]);
   let tried = 0, written = 0, failed = 0;
   for (const r of rows) {
     tried += 1;
