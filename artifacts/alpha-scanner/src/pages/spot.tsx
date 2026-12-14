@@ -39,7 +39,7 @@ const EXIT_LABELS: [string, string][] = [
   ["hold", "Держать"],
   ["redBright10_noStop", "Красная яркая 4ч в плюсе ≥10%, без стопа"],
   ["redWhite20_noStop", "Красная белая 4ч в плюсе ≥20%, без стопа"],
-  ["redBright10_seqLowStop", "Красная яркая ≥10%, стоп под минимумом связки"],
+  ["redBright10_seqLowStop", "Красная яркая ≥10%, стоп под минимумом связки (недельный уровень — под зоной)"],
   ["redBright10_stop15", "Красная яркая ≥10%, стоп −15%"],
   ["tp15_sl10", "Тейк +15 / стоп −10"],
   ["tp20_sl10", "Тейк +20 / стоп −10"],
@@ -47,6 +47,13 @@ const EXIT_LABELS: [string, string][] = [
   ["tp100_sl30_14d", "Тейк +100 / стоп −30, 14 дней"],
   ["tp150_sl30_14d", "Тейк +150 / стоп −30, 14 дней"],
 ];
+
+// Owner 2026-12-14: the two live spot detections, each with its own tag (like the timeframe tags of the signals).
+const LIVE_KEYS = ["ath_breakout", "weekly_level"];
+const TAG_STYLE: Record<string, string> = {
+  ath_breakout: "border-amber-500/60 text-amber-300",
+  weekly_level: "border-sky-500/60 text-sky-300",
+};
 
 const dubai = (v: string | number | null | undefined) =>
   v == null
@@ -74,8 +81,8 @@ function peakPct(r: Row): number | null {
 
 export default function SpotPage() {
   const [status, setStatus] = useState<"open" | "done" | "all">("open");
-  // Owner 2026-12-13: «пробой у максимума» is the live spot pattern — shown by default.
-  const [variant, setVariant] = useState<string>("ath_breakout");
+  // Owner 2026-12-14: both live detections by default; each row carries its detection tag.
+  const [variant, setVariant] = useState<string>("live");
   const [data, setData] = useState<Resp | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [open, setOpen] = useState<number | null>(null);
@@ -94,7 +101,10 @@ export default function SpotPage() {
   }, [status]);
 
   const rows = useMemo(
-    () => (data?.rows ?? []).filter((r) => variant === "all" || r.variants.includes(variant)),
+    () =>
+      (data?.rows ?? []).filter((r) =>
+        variant === "all" ? true : variant === "live" ? r.variants.some((v) => LIVE_KEYS.includes(v)) : r.variants.includes(variant),
+      ),
     [data, variant],
   );
   const label = (k: string) => data?.variants.find((v) => v.key === k)?.label ?? k;
@@ -149,7 +159,7 @@ export default function SpotPage() {
       <div>
         <h1 className="text-lg font-semibold">Спот — теневая запись</h1>
         <p className="text-xs text-muted-foreground">
-          Пробой у максимума (с 13.12; связки Lucy's VSA на 4ч остановлены, их записи — история). Только запись: без сообщений и без торговли. Вход по закрытию 4ч свечи, сопровождение{" "}
+          Две детекции: «Пробой у максимума» (с 13.12) и «Недельный уровень» (с 14.12); связки Lucy's VSA на 4ч остановлены, их записи — история. Только запись: без сообщений и без торговли. Вход по закрытию 4ч свечи, сопровождение{" "}
           {data?.trackDays ?? 90} дней, снимок метрик каждые 4 часа. Время — Дубай.
         </p>
       </div>
@@ -170,6 +180,12 @@ export default function SpotPage() {
           className={`rounded border px-2 py-1 ${variant === "all" ? "border-primary text-primary" : "border-border text-muted-foreground"}`}
         >
           Все
+        </button>
+        <button
+          onClick={() => setVariant("live")}
+          className={`rounded border px-2 py-1 ${variant === "live" ? "border-primary text-primary" : "border-border text-muted-foreground"}`}
+        >
+          Обе живые детекции
         </button>
         {(data?.variants ?? []).map((v) => (
           <button
@@ -257,7 +273,16 @@ export default function SpotPage() {
                   <tr onClick={() => toggle(r.id)} className="cursor-pointer border-t border-border/40 hover:bg-muted/20">
                     <td className="px-2 py-1 font-medium">{r.symbol.replace("-USDT", "")}</td>
                     <td className="px-2 py-1">{dubai(entryAt)}</td>
-                    <td className="px-2 py-1">{r.variants.map(label).join("; ")}</td>
+                    <td className="px-2 py-1">
+                      {r.variants.map((v) => (
+                        <span
+                          key={v}
+                          className={`mr-1 rounded border px-1.5 py-0.5 text-[10px] ${TAG_STYLE[v] ?? "border-border text-muted-foreground"}`}
+                        >
+                          {label(v)}
+                        </span>
+                      ))}
+                    </td>
                     <td className="px-2 py-1 font-mono">{r.colours ?? "—"}</td>
                     <td className="px-2 py-1 text-right font-mono">{price(r.entry_price)}</td>
                     <td className={`px-2 py-1 text-right font-mono ${tone(cur(r))}`}>{pct(cur(r))}</td>

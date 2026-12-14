@@ -3,7 +3,7 @@ import { db } from "@workspace/db";
 import { sql } from "drizzle-orm";
 import { logger } from "../lib/logger.js";
 import { requireDashboardOwner } from "../middleware/dashboardAccess.js";
-import { ensureSpotShadowSchema, SPOT_SHADOW_VARIANTS, SPOT_SHADOW_TRACK_DAYS, SPOT_ATH_KEY, SPOT_ATH_LABEL } from "../lib/spot-shadow.js";
+import { ensureSpotShadowSchema, SPOT_SHADOW_VARIANTS, SPOT_SHADOW_TRACK_DAYS, SPOT_ATH_KEY, SPOT_ATH_LABEL, SPOT_WEEKLY_KEY, SPOT_WEEKLY_LABEL } from "../lib/spot-shadow.js";
 
 const router = Router();
 
@@ -35,10 +35,10 @@ router.get("/spot-shadow", requireDashboardOwner, async (req, res) => {
       ORDER BY candle_at DESC, symbol
       LIMIT ${limit}
     `)) as unknown as { rows: Record<string, unknown>[] };
-    // Owner 2026-12-13: «пробой у максимума» first (the only live detection); the VSA sequences are history.
+    // Owner 2026-12-13/14: the live detections first («пробой у максимума», «недельный уровень»); the VSA sequences are history.
     res.json({
       trackDays: SPOT_SHADOW_TRACK_DAYS,
-      variants: [{ key: SPOT_ATH_KEY, label: SPOT_ATH_LABEL }, ...SPOT_SHADOW_VARIANTS.map((v) => ({ key: v.key, label: `${v.label} (история)` }))],
+      variants: [{ key: SPOT_ATH_KEY, label: SPOT_ATH_LABEL }, { key: SPOT_WEEKLY_KEY, label: SPOT_WEEKLY_LABEL }, ...SPOT_SHADOW_VARIANTS.map((v) => ({ key: v.key, label: `${v.label} (история)` }))],
       rows: r.rows,
     });
   } catch (err) {

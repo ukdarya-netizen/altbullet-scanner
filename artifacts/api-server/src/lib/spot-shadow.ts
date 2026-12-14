@@ -23,6 +23,9 @@
  * (closed days before the previous UTC day, > 30 of them). Entry = the 4H close. One record per symbol per 14 days.
  * Outcomes add stop −30% with take +100% / +150% within 14 days (tp100_sl30_14d, tp150_sl30_14d). History
  * 01.01–30.11.2026: 54 trades, +20.4% / +25.9% per trade, both halves positive, 9 of 11 months.
+ * Owner 2026-12-14: second detection «недельный уровень» (SPOT_WEEKLY_VERSION, detectWeeklyFor) — a green 4H candle
+ * at a weekly support zone after price came from above; same markers, same outcomes. Not checked on history (the
+ * owner wants it recorded); an earlier weekly-level study showed no edge. seq_low = the weekly zone bottom.
  */
 import { db } from "@workspace/db";
 import { sql } from "drizzle-orm";
@@ -59,6 +62,15 @@ const SPOT_ATH_EXIT_DAYS = 14;
 /** BingX daily candles for the all-time high (BingX limit) and the zones (as the bot: last 700 closed days). */
 const SPOT_ATH_DAILY_BARS = 1440;
 const SPOT_ATH_ZONE_DAYS = 700;
+/** Owner 2026-12-14: second spot detection «недельный уровень» — a buy at a weekly support zone (record only). */
+export const SPOT_WEEKLY_VERSION = "spot-weekly-level-v1";
+export const SPOT_WEEKLY_KEY = "weekly_level";
+export const SPOT_WEEKLY_LABEL = "Недельный уровень";
+const SPOT_WEEKLY_MIN_WEEKS = 20;
+/** The entry close may be at most this far above the zone top (an entry at the level, not mid-move). */
+const SPOT_WEEKLY_MAX_ABOVE_TOP_PCT = 5;
+/** «Came from above»: one of the previous 6 closed 4H candles (24 h) closed above the zone top. */
+const SPOT_WEEKLY_FROM_ABOVE_BARS = 6;
 /** First 4H candle (open time) of the «пробой у максимума» record: missed closes are caught up from here, never earlier. */
 export const SPOT_ATH_START = Date.UTC(2026, 11, 13, 0);
 const H = 3_600_000;
@@ -281,6 +293,136 @@ let runningSince = 0;
  * Only `liveCandleAt` gets the live metrics; the others are a catch-up (entry_metrics.backfilled = true). Returns the
  * number of new records.
  */
+const W1 = 7 * D1;
+/** BingX daily candles (up to 1440), refreshed once per closed UTC day per symbol (spot detections share it). */
+const dailyCache = new Map<string, { lastClosedDay: number; rows: C[] }>();
+async function dailyCached(symbol: string, now: number): Promise<C[]> {
+  const lastClosedDay = Math.floor(now / D1) * D1 - D1;
+  const hit = dailyCache.get(symbol);
+  if (hit && hit.lastClosedDay >= lastClosedDay) return hit.rows;
+  const rows = ((await withTimeout(getKlines(symbol, "1d", SPOT_ATH_DAILY_BARS), 20_000)) ?? []).map(toC).sort((a, b) => a.time - b.time);
+  if (rows.length) dailyCache.set(symbol, { lastClosedDay, rows });
+  return rows.length ? rows : (hit?.rows ?? []);
+}
+
+/** Weekly candles (Monday 00:00 UTC, as BingX / TradingView) built from daily candles; only weeks closed by `upTo`. */
+function weeklyFromDaily(daily: readonly C[], upTo: number): C[] {
+  const out: C[] = [];
+  for (const d of daily) {
+    const dow = (new Date(d.time).getUTCDay() + 6) % 7; // Monday = 0
+    const ws = d.time - dow * D1;
+    if (ws + W1 > upTo) break;
+    const w = out.at(-1);
+    if (w && w.time === ws) {
+      w.high = Math.max(w.high, d.high);
+      w.low = Math.min(w.low, d.low);
+      w.close = d.close;
+      w.volume += d.volume;
+    } else out.push({ time: ws, open: d.open, high: d.high, low: d.low, close: d.close, volume: d.volume });
+  }
+  return out;
+}
+
+/**
+ * Owner 2026-12-14 «недельный уровень»: closed 4H candle `idx` is green, touched a weekly support zone (low ≤ top) and
+ * closed in it or just above it (bottom ≤ close ≤ top + 5%), and price came from above (one of the previous 6 4H
+ * closes was above the zone top). Zones: computeSupportZones on the weekly candles closed before the 4H candle
+ * (≥ 20 weeks), as the daily ABNeon zones. One record per symbol per 14 days. Returns the number of new records.
+ */
+async function detectWeeklyFor(
+  symbol: string,
+  cs: readonly C[],
+  candleAts: number[],
+  liveCandleAt: number | null,
+  now: number,
+  ticker: { priceChangePercent?: string; quoteVolume?: string } | undefined,
+  btc: { price: number | null; change24h: number | null },
+  bars: number,
+): Promise<number> {
+  const idxs = candleAts
+    .map((at) => cs.findIndex((c) => c.time === at))
+    .filter((i) => i >= SPOT_WEEKLY_FROM_ABOVE_BARS && cs[i]!.close > cs[i]!.open);
+  if (!idxs.length) return 0;
+  const dailyRows = await dailyCached(symbol, now);
+  let inserted = 0;
+  let colourAt: ((t: number) => string | null) | null = null;
+  for (const idx of idxs) {
+    const last = cs[idx]!;
+    const candleAt = last.time;
+    const closeAt = candleAt + H4;
+    const weeks = weeklyFromDaily(dailyRows, candleAt);
+    if (weeks.length < SPOT_WEEKLY_MIN_WEEKS) continue;
+    const zones = computeSupportZones(weeks);
+    const prevMaxClose = Math.max(...cs.slice(idx - SPOT_WEEKLY_FROM_ABOVE_BARS, idx).map((c) => c.close));
+    const zone =
+      zones
+        .filter(
+          (z) =>
+            last.low <= z.top &&
+            last.close >= z.bottom &&
+            last.close <= z.top * (1 + SPOT_WEEKLY_MAX_ABOVE_TOP_PCT / 100) &&
+            prevMaxClose > z.top,
+        )
+        .sort((a, b) => b.top - a.top)[0] ?? null;
+    if (!zone) continue;
+    const dup = (await db.execute(sql`
+      SELECT 1 FROM spot_shadow_signals
+      WHERE version = ${SPOT_WEEKLY_VERSION} AND symbol = ${symbol}
+        AND candle_at > ${new Date(candleAt - SPOT_ATH_DEDUPE_DAYS * D1)} AND candle_at <> ${new Date(candleAt)}
+      LIMIT 1
+    `)) as unknown as { rows: unknown[] };
+    if (dup.rows.length) continue;
+    const live = candleAt === liveCandleAt;
+    const entry = last.close;
+    colourAt ??= await colourSeries(symbol, bars, now);
+    const colour = colourAt(candleAt);
+    const [liveMetrics, takers] = await Promise.all([
+      live ? collectSpotMetrics(symbol, entry) : Promise.resolve({ at: new Date().toISOString(), price: entry, backfilled: true }),
+      entryCandleTakers(symbol, candleAt, now),
+    ]);
+    const daily = dailyRows.filter((d) => d.time + D1 <= closeAt);
+    const chg = (nDays: number) => {
+      const ref = daily.length > nDays ? daily[daily.length - 1 - nDays]!.close : null;
+      return ref ? Math.round((entry / ref - 1) * 10000) / 100 : null;
+    };
+    const above = zones.filter((z) => z.bottom > zone.top).sort((a, b) => a.bottom - b.bottom)[0] ?? null;
+    const context = {
+      pattern: SPOT_WEEKLY_KEY,
+      weeklyZone: zone,
+      weeklyZones: zones,
+      weeksOfHistory: weeks.length,
+      nextWeeklyResistance: above,
+      distToNextWeeklyResistancePct: above ? Math.round((above.bottom / entry - 1) * 10000) / 100 : null,
+      entryAboveZoneTopPct: Math.round((entry / zone.top - 1) * 10000) / 100,
+      touchLowVsZoneTopPct: Math.round((last.low / zone.top - 1) * 10000) / 100,
+      prev24hMaxClose: prevMaxClose,
+      lucy4hColour: colour,
+      candles4h: cs.slice(Math.max(0, idx - 29), idx + 1).map((c) => ({ ...c, colour: colourAt!(c.time) })),
+      change1dPct: chg(1),
+      change7dPct: chg(7),
+      change30dPct: chg(30),
+      dailyHistoryDays: daily.length,
+      ticker24hChangePct: live && ticker ? Number(ticker.priceChangePercent) : null,
+      ticker24hQuoteVolume: live && ticker ? Number(ticker.quoteVolume) : null,
+      btcPrice: live ? btc.price : null,
+      btc24hChangePct: live ? btc.change24h : null,
+      backfilled: !live,
+    };
+    const r = await db.execute(sql`
+      INSERT INTO spot_shadow_signals (version, symbol, candle_at, variants, colours, entry_price, seq_low, entry_metrics, context,
+        last_price, last_at, peak_price, peak_at, min_price, min_at, updated_at)
+      VALUES (${SPOT_WEEKLY_VERSION}, ${symbol}, ${new Date(candleAt)}, ${sql.raw(`ARRAY['${SPOT_WEEKLY_KEY}']::text[]`)},
+        ${`${colour || "?"}+`}, ${entry}, ${zone.bottom},
+        ${JSON.stringify({ ...liveMetrics, entryCandleTakers: takers })}::jsonb, ${JSON.stringify(context)}::jsonb,
+        ${entry}, ${new Date(closeAt)}, ${entry}, ${new Date(closeAt)}, ${entry}, ${new Date(closeAt)}, now())
+      ON CONFLICT (symbol, candle_at) DO NOTHING
+      RETURNING id
+    `);
+    if ((r as unknown as { rows?: unknown[] }).rows?.length) inserted++;
+  }
+  return inserted;
+}
+
 async function detectAth(
   now: number,
   candleAts: number[],
@@ -298,13 +440,17 @@ async function detectAth(
   let inserted = 0;
   await pool(symbols, CONCURRENCY, async (symbol) => {
     const cs = await closed4h(symbol, bars, now);
+    // Owner 2026-12-14: the second spot detection «недельный уровень» runs on the same 4H candles.
+    inserted += await detectWeeklyFor(symbol, cs, candleAts, liveCandleAt, now, tickerBy.get(symbol), btc, bars).catch((err) => {
+      logger.warn({ err, symbol }, "spot shadow: weekly level check failed (non-critical)");
+      return 0;
+    });
     // Cheap first filter on the 4H candle itself: green, body ≥ 15%.
     const candidates = candleAts
       .map((at) => cs.findIndex((c) => c.time === at))
       .filter((i) => i >= 60 && (cs[i]!.close / cs[i]!.open - 1) * 100 >= SPOT_ATH_MIN_BODY_PCT);
     if (!candidates.length) return;
-    const dailyRows: C[] =
-      ((await withTimeout(getKlines(symbol, "1d", SPOT_ATH_DAILY_BARS), 20_000)) ?? []).map(toC).sort((a, b) => a.time - b.time);
+    const dailyRows: C[] = await dailyCached(symbol, now);
     let colourAt: ((t: number) => string | null) | null = null;
     for (const idx of candidates) {
       const last = cs[idx]!;
@@ -596,7 +742,7 @@ export async function runSpotShadowCycle(): Promise<void> {
         }
         logger.info(
           { candles: pending.map((at) => new Date(at).toISOString()), live: liveAt != null, inserted: n },
-          "spot shadow: «пробой у максимума» detection done",
+          "spot shadow: «пробой у максимума» + «недельный уровень» detection done",
         );
       }
       lastDetectedCandle = candleAt;
