@@ -1,0 +1,5 @@
+source,symbol,endpoint,interval,reason
+coinglass,TRUTH-USDT,spot/aggregated-taker-buy-sell-volume/history,1h,code 0; API returned an empty data array; no values fabricated
+coinglass,TRUTH-USDT,spot/aggregated-taker-buy-sell-volume/history,15m,code 0; API returned an empty data array; no values fabricated
+coinglass,TRUTH-USDT,spot/aggregated-taker-buy-sell-volume/history,4h,code 0; API returned an empty data array; no values fabricated
+coinglass,TRUTH-USDT,spot/aggregated-taker-buy-sell-volume/history,1d,code 0; API returned an empty data array; no values fabricated
