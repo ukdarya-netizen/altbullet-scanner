@@ -3,24 +3,11 @@ import { usesBingxVolume } from "./bingx-volume-fallback.js";
 import { STEALTH_MIN_ZONE_PIVOTS, STEALTH_MAX_UPPER_WICK_PCT, upperWickPct } from "./stealth-hour-pair.js";
 import { ABNEON_ARM_WINDOW_H, ABNEON_LOW_BOUNCE_LIVE, ABNEON_RULE_VERSION, entryReadings, resistancesAbove, ruleEntryOnArm } from "./abneon-rule-entry.js";
 import { abneonStop, findLowBounce, lowBouncePriceCandidate } from "./abneon-low-bounce.js";
-import {
-  getStealthOi4hAtBreakout,
-  stealthOi4hPasses,
-  stealth1hVolumeRatioPasses,
-} from "./stealth-oi-breakout-filter.js";
 import { impulseWyckoffCheck } from "./entry-readings.js";
 import { getGlobalAccountRatio } from "./coinglass_global_ratio.js";
 import { ibSignalCandleVsa } from "./ib-signal-candle-vsa.js";
 import { scheduleCandleFlowLog } from "./candle-flow-metrics.js";
-import { calcStealthScore } from "./stealth-score.js";
 import { registerProcessHealthSource } from "./process-health.js";
-import {
-  STEALTH_FIRE_WINDOW_MS,
-  evaluateBreakoutQuality,
-  recordStealthCutoff,
-  recordStealthVerdict,
-} from "./stealth-verdict-journal.js";
-import { getKlinesWithDeepHistory } from "./auto-range-deep-history.js";
 import { AsyncLocalStorage } from "node:async_hooks";
 import {
   reportAggregatedOiCoverage,
@@ -53,7 +40,7 @@ import {
   reconcileDeliveredSignalsMissingTracker,
 } from "./watcher.js";
 import { getTrendingRank } from "./trending.js";
-import { bingxKlineCodec, packedToClosedCandles } from "./auto-range-packed.js";
+import { bingxKlineCodec, } from "./auto-range-packed.js";
 import { getLiquidations } from "./liquidations.js";
 import {
   batchGetCoinglassOI,
@@ -74,11 +61,6 @@ import { white4hPriceCandidate, white4hPriceVerdict, white4hColour, ABNEON_WHITE
 import { reclaimPriceCandidates, reclaimIsFirstWhite, reclaimStop, reclaimOiVerdict, ABNEON_RECLAIM4H_VERSION } from "./abneon-reclaim-4h.js";
 import { evaluateAbneonMoneyGate, loadAbneonMoneyReadings, loadAbneonVsaAllTimeframes, type AbneonMoneyGate } from "./abneon-money-gate.js";
 import { isBingxExclusive, isBinanceSpotListed } from "./coinglass_listings.js";
-import {
-  getSpotMarketStatus,
-  isConfirmedBingxOnly,
-} from "./coinglass-exchanges.js";
-import { applyCgAlias } from "./cg-symbol-alias.js";
 import {
   aggregatedVolume24hUsd,
   drainCoinsMarketsLoadStats,
@@ -178,10 +160,7 @@ import {
   AUTO_RANGE_HISTORY_MIN_CLOSED_CANDLES,
   AUTO_RANGE_HISTORY_SUCCESSFUL_SHORT_RETRY_MS,
   AUTO_RANGE_HISTORY_TRANSIENT_RETRY_MS,
-  AUTO_RANGE_HISTORY_WARMUP_BUDGET_MS,
   AutoRangeHistoryQueue,
-  createAutoRangeHistoryScope,
-  serializeAutoRangeHistoryError,
 } from "./auto-range-history.js";
 import { resolveScannerLiveness } from "./scanner-startup-recovery.js";
 import {
@@ -210,70 +189,30 @@ import {
 import { marketCycleLeaseContext } from "./marketCycleContext.js";
 import { DurableTelemetryQueue } from "./telemetryQueue.js";
 import {
-  analyzeStealthStructure,
-  analyzeStealthContinuationShelf,
   claimStealthTechnicalKlineFallback,
-  confirmStealthOneHourBreakout,
   normalizeClosedBreakoutCandles,
-  refineStealthBreakoutEntry,
-  type BreakoutEvidence,
 } from "./breakout-analysis.js";
-import {
-  autoRangeIdentityFromResult,
-  calculateStealthAtr,
-  isLiveStealthBreakoutSource,
-  sameStealthAutoRangeInstance,
-  type StealthBreakoutParticipationTelemetry,
-} from "./stealth-breakout-armed.js";
 import {
   isAnalysisBlockedSymbol,
   isSignalSymbolExcluded,
 } from "./excluded-signal-symbols.js";
 import {} from "./stealth-wider-range-veto.js";
-import { recheckFrozenOneHourRange } from "./stealth-range-recheck.js";
-import { checkStealthLevelOnSrv2 } from "./stealth-srv2-level-check.js";
 import {
-  checkStealthCandleGate,
-  applyStealthLiveVolumeRule,
-  checkStealthVolumeGate,
   observeSignalCandleVolume,
   type CandleVolumeObservation,
 } from "./stealth-volume-gate.js";
 import {
-  detectAutoRangePine,
-  detectAutoRangePine1h,
-  anchoredAutoRangeWindow,
   type AutoRangePineResult,
 } from "./auto-range-pine.js";
 import {
-  buildAutoRangeLifecycleKey,
-  selectAutoRangeVenueConfirmation,
-} from "./auto-range-venue-confirmation.js";
-import {
-  AUTO_RANGE_EXTERNAL_VENUES,
-  AUTO_RANGE_VENUE_HISTORY_CONCURRENCY,
-  AUTO_RANGE_VENUE_HISTORY_FETCHES_PER_CYCLE,
-  autoRangeVenueHistoryQueue,
-  fetchAutoRangeVenueHistory,
-} from "./auto-range-venue-history.js";
-import type { LcObVenue } from "./lc-ob-wait.js";
-import {
   claimStealthArmForFire,
-  evaluateDurableStealthArm,
   listActiveAutoRange4hArms,
-  listSecondaryOneHourArmSymbols,
   markStealthArmConsumed,
-  recordStealthQualifiedBlocker,
   markStealthArmFired,
-  persistStealthAutoRangeConfirmingVenues,
   sweepExpiredStealthArmClaims,
   closeStaleQualifiedStealthArms,
-  STALE_FIRE_WINDOW_REASON,
-  terminalizeDisabledAutoRangeArms,
-  recordStealthDecisionMetrics,
 } from "./stealth-breakout-armed-store.js";
 import { scheduleAltBulletIndicatorSnapshot } from "./altbullet-indicator.js";
-import { buildStealthAbneonArmSnapshotSafely } from "./stealth-abneon-arm-snapshot.js";
 import {
   ABNEON_TOUCH_FROM_BELOW_REASON,
   computeSupportZones,
@@ -307,9 +246,7 @@ import {
   buildStealthScanPool,
   selectStealthRangeScanCandidates,
   shouldContinueAfterStealthEvaluation,
-  evaluateRangeLifecycleOnce,
   shouldSkipForNegativeShortOiWithout24h,
-  canDeliverQualifiedRangeArm,
 } from "./stealth-scan-pool.js";
 import {
   buildNeonUniverse,
@@ -396,7 +333,6 @@ import {
 // armed-zone block in the Neon evaluation).
 /** Owner 2026-12-04: the old 30m Impulse Buy path is off (no fire, no CoinGlass volume reads); see ib-vsa-seq.ts. */
 const IMPULSE_BUY_LEGACY_30M_FIRE = false as boolean;
-const STEALTH_LEGACY_DETECTION_LIVE = false as boolean;
 
 // ── Stealth = ABNeon resistance breakout on closed 4H / 1D (owner 2026-11-06) ──────────────────────
 // Own timer, own candle cache: the main scan cycle is not touched and does not get longer.
@@ -1575,28 +1511,13 @@ async function runAbneonFastLaneShadow(now = Date.now()): Promise<void> {
   );
 }
 let abneonFastLaneTimer: NodeJS.Timeout | null = null;
-
-const STEALTH_QUIET_ZONE_4H_EXPERIMENT_VERSION =
-  "quiet-zone-4h-breakout-v1" as const;
-
-// Range Breakout fires on a closed 4H Pine breakout (two closed 1H holding
-// candles) or on a closed 1H Pine breakout (closed-30m refinement).
-// Owner decision 2026-10-10: 4H Range Breakout removed; only 1H creates trades.
-const AUTO_RANGE_LIVE_ENABLED = false;
-// Owner 2026-11-06: Range is not tracked anywhere any more (no history warm-up, no arms).
-const AUTO_RANGE_1H_LIVE_ENABLED = false;
 type AutoRangeTimeframe = "1h" | "4h";
-const autoRangeEnabled = (timeframe: AutoRangeTimeframe) =>
-  timeframe === "1h" ? AUTO_RANGE_1H_LIVE_ENABLED : AUTO_RANGE_LIVE_ENABLED;
 const autoRangeCacheKey = (symbol: string, timeframe: AutoRangeTimeframe) =>
   `${timeframe}:${symbol}`;
 const AUTO_RANGE_MIN_CLOSED_CANDLES = AUTO_RANGE_HISTORY_MIN_CLOSED_CANDLES;
 // 1H state depends on the replay start. Owner 2026-10-18: replay N=2000 bars
 // (weekly-anchored start, so 2000..2168 bars) instead of the former 600.
 const AUTO_RANGE_1H_REPLAY_WINDOW = resolveAutoRange1hReplayWindow();
-
-/** Armed symbols missing from the BingX universe are closed only after this grace. */
-const ARM_SYMBOL_MISSING_GRACE_MS = 48 * 60 * 60 * 1000;
 const armSymbolMissingSince = new Map<string, number>();
 
 /** Last full Neon telemetry snapshot per candidate (far-from-zone ones hourly). */
@@ -1631,9 +1552,6 @@ const neonDailyKlinesCache = new Map<
   string,
   { fetchedAt: number; rows: BingXKline[] }
 >();
-let autoRangeDisabledArmsSwept = false;
-
-let autoRangeScanCursor = 0;
 // A 2000-bar replay per symbol is heavy; the result only changes when a new
 // closed 1H candle arrives or the weekly-anchored window start moves.
 const oneHourRangeReplayMemo = new Map<
@@ -1715,39 +1633,6 @@ export function autoRangeHistoryCoverage(symbols: readonly string[]) {
 
 /** PLM retired from live trading; rows and history stay in the database. */
 const PLM_LIVE_ENABLED = false as boolean;
-function mergeAutoRangeHistory(
-  symbol: string,
-  incoming: readonly BingXKline[],
-  timeframe: AutoRangeTimeframe = "4h",
-): void {
-  const key = autoRangeCacheKey(symbol, timeframe);
-  autoRangeHistoryQueue.merge(key, incoming);
-}
-
-function scheduleAutoRangeHistoryFetch(
-  symbol: string,
-  priority = 0,
-  timeframe: AutoRangeTimeframe = "4h",
-): void {
-  if (!autoRangeEnabled(timeframe)) return;
-  const key = autoRangeCacheKey(symbol, timeframe);
-  autoRangeHistoryQueue.enqueue(key, priority);
-}
-
-function getAutoRangeClosedCandles(
-  symbol: string,
-  timeframe: AutoRangeTimeframe = "4h",
-): ReturnType<typeof normalizeClosedBreakoutCandles> {
-  const key = autoRangeCacheKey(symbol, timeframe);
-  // Partial prefetch candles give a different (wrong) Range; wait for the
-  // completed full-history fetch.
-  if (!autoRangeHistoryQueue.isHistoryReady(key)) return [];
-  const packed = autoRangeHistoryQueue.getPackedRows(key);
-  if (packed) return packedToClosedCandles(packed);
-  return normalizeClosedBreakoutCandles(
-    autoRangeHistoryQueue.getCandles(key) ?? [],
-  );
-}
 
 // ── Concurrency helper ──────────────────────────────────────────────────────
 // Runs fn on each item with at most `concurrency` items in-flight at once.
@@ -3857,70 +3742,6 @@ const signalHistory = new Map<string, SymbolSignalState>();
 let scanTimer: ReturnType<typeof setTimeout> | null = null;
 
 let lastScanHeartbeatTimer: ReturnType<typeof setInterval> | null = null;
-let autoRangeBackgroundWarmupTimer: ReturnType<typeof setInterval> | null =
-  null;
-let autoRangeBackgroundWarmupRunning = false;
-
-/**
- * Drains the Auto Range history queue between scans. The in-scan warmup is
- * capped per 30-minute scan, which left most symbols without 4H history.
- * Shares the same queue (running-key guard prevents duplicate fetches).
- */
-async function runAutoRangeBackgroundWarmup(): Promise<void> {
-  if (autoRangeBackgroundWarmupRunning) return;
-  if (!AUTO_RANGE_LIVE_ENABLED && !AUTO_RANGE_1H_LIVE_ENABLED) return;
-  if (autoRangeHistoryQueue.queueSize === 0) return;
-  autoRangeBackgroundWarmupRunning = true;
-  const controller = new AbortController();
-  const timer = setTimeout(
-    () => controller.abort(new Error("Auto Range background warmup deadline")),
-    40_000,
-  );
-  try {
-    const stats = await autoRangeHistoryQueue.fetchBatch({
-      signal: controller.signal,
-      fetchHistory: (key, limit) => {
-        if (controller.signal.aborted) throw controller.signal.reason;
-        const timeframe: AutoRangeTimeframe = key.startsWith("1h:")
-          ? "1h"
-          : "4h";
-        return getKlinesWithDeepHistory(
-          key.slice(3),
-          timeframe,
-          limit,
-          AUTO_RANGE_MIN_CLOSED_CANDLES,
-          (candles) => normalizeClosedBreakoutCandles(candles).length,
-          { strictPayload: true },
-        );
-      },
-    });
-    if (stats.attempted > 0) {
-      logger.info(
-        {
-          attempted: stats.attempted,
-          succeeded: stats.succeeded,
-          shortHistory: stats.shortHistory,
-          failed: stats.failed,
-          cancelled: stats.cancelled,
-          queuedRemaining: stats.queuedRemaining,
-          replayWindow: AUTO_RANGE_1H_REPLAY_WINDOW,
-          ...autoRangeHistoryQueue.cacheStats(),
-          rssMb: Math.round(process.memoryUsage().rss / 1048576),
-          heapMb: Math.round(process.memoryUsage().heapUsed / 1048576),
-        },
-        "Auto Range background history warmup",
-      );
-    }
-  } catch (error) {
-    logger.warn(
-      { error: serializeAutoRangeHistoryError(error) },
-      "Auto Range background history warmup failed",
-    );
-  } finally {
-    clearTimeout(timer);
-    autoRangeBackgroundWarmupRunning = false;
-  }
-}
 let activeScanAbortController: AbortController | null = null;
 const scannerRecoveryScheduler = new ScannerRecoveryScheduler();
 const scannerCycleSettlementFence = new ScannerCycleSettlementFence();
@@ -4434,282 +4255,12 @@ async function performScan(lease: MarketCycleLeaseContext): Promise<{
   }
 }
 
-type OneHourRangeArmInput = {
-  symbol: string;
-  slot: "primary" | "secondary";
-  structure: BreakoutEvidence;
-  fourHourCandles: ReturnType<typeof normalizeClosedBreakoutCandles>;
-  oneHourCandles: ReturnType<typeof normalizeClosedBreakoutCandles>;
-  refinementCandles: ReturnType<typeof normalizeClosedBreakoutCandles>;
-  evaluatedAt: number;
-  allowCreate: boolean;
-  legacyBreakoutLevel: number | null;
-  participationTelemetry?: StealthBreakoutParticipationTelemetry;
-  identity: ReturnType<typeof autoRangeIdentityFromResult>;
-  result: AutoRangePineResult;
-  fastVolumePass: boolean;
-  prefetchedVolumes?: {
-    "1h"?: ReadonlyMap<number, number> | null;
-    "4h"?: ReadonlyMap<number, number> | null;
-  };
-  marketCapUsd?: number | null;
-};
-
-/** One call site for every 1H Range arm evaluation (main loop and early pass). */
-async function evaluateOneHourRangeArm(input: OneHourRangeArmInput) {
-  return evaluateDurableStealthArm({
-    symbol: input.symbol,
-    structure: input.structure,
-    breakoutCandles4h: input.fourHourCandles,
-    breakoutCandles1h: input.oneHourCandles,
-    refinementCandles: input.refinementCandles,
-    evaluatedAt: input.evaluatedAt,
-    allowCreate: input.allowCreate,
-    levelSource: "auto_range_1h",
-    legacyBreakoutLevel: input.legacyBreakoutLevel,
-    experimentVersion: "auto-range-pine-v1-1h",
-    technicalMode: "auto_range_1h",
-    atr: calculateStealthAtr(input.oneHourCandles) ?? undefined,
-    participationTelemetry: input.participationTelemetry,
-    autoRangeIdentity: input.identity,
-    autoRangeBreakoutEvent: input.result.latestUpsideBreakout,
-    autoRangeStatus: input.result.status,
-    fastVolumePass: input.fastVolumePass,
-    marketCapUsd:
-      input.marketCapUsd !== undefined
-        ? input.marketCapUsd
-        : (await fetchMarketCap(input.symbol).catch(() => null))?.mcap,
-    prefetchedVolumes: input.prefetchedVolumes,
-    armSlot: input.slot,
-  });
-}
-
-/** Replay-window 1H Range detection shared by the scan loop and the early arm pass. */
-function detectOneHourRangeMemoized(
-  symbol: string,
-  candles: ReturnType<typeof getAutoRangeClosedCandles>,
-): AutoRangePineResult {
-  const window = anchoredAutoRangeWindow(
-    candles,
-    60 * 60 * 1000,
-    AUTO_RANGE_1H_REPLAY_WINDOW,
-  );
-  const memo = oneHourRangeReplayMemo.get(symbol);
-  if (
-    memo &&
-    memo.lastTime === window.at(-1)?.time &&
-    memo.firstTime === window[0]?.time &&
-    memo.length === window.length
-  )
-    return memo.result;
-  const result = detectAutoRangePine1h(
-    window.map((candle) => ({ ...candle, closed: true })),
-  );
-  if (window.length > 0)
-    oneHourRangeReplayMemo.set(symbol, {
-      lastTime: window[window.length - 1]!.time,
-      firstTime: window[0]!.time,
-      length: window.length,
-      result,
-    });
-  return result;
-}
-
-// No 30m candle can have closed after the breakout inside this window, so an
-// empty 30m refinement is the true state, not missing data.
-const EARLY_ARM_PASS_MAX_AGE_MS = 25 * 60 * 1000;
-const EARLY_ARM_PASS_BUDGET_MS = 120_000;
-const EARLY_ARM_PASS_CONCURRENCY = 6;
-
-/**
- * Runs right after the 1H candle closes, before the slow prefetch phases:
- * armed 1H Range arms get their breakout/qualification check immediately
- * (owner 2026-10-19: qualification within minutes of the close, not 13-17).
- * It only qualifies/closes existing arms (never creates) and does not fire;
- * the fire path stays in the main loop. No participation telemetry is written
- * here (the OI/CVD prefetch has not run) and no "unavailable" record is made;
- * on any missing data the arm is left untouched for the main loop.
- */
-async function runEarlyOneHourArmPass(
-  lease: { throwIfLost: (what: string) => void },
-  cycleStartMs: number,
-): Promise<Record<string, unknown>> {
-  const now = Date.now();
-  const hourStart = Math.floor(now / 3_600_000) * 3_600_000;
-  if (
-    !AUTO_RANGE_1H_LIVE_ENABLED ||
-    now - hourStart > EARLY_ARM_PASS_MAX_AGE_MS
-  ) {
-    return { skipped: true };
-  }
-  const rows = await db.execute(sql`
-    SELECT symbol,
-           bool_or(COALESCE(decision_json ->> 'armSlot', 'primary') = 'secondary') AS has_secondary
-    FROM stealth_breakout_armed_setups
-    WHERE level_source = 'auto_range_1h' AND status = 'armed'
-    GROUP BY symbol
-  `);
-  const targets = rows.rows as Array<{
-    symbol: string;
-    has_secondary: boolean;
-  }>;
-  const deadline = Date.now() + EARLY_ARM_PASS_BUDGET_MS;
-  const emptyStructure = analyzeStealthStructure([]);
-  let evaluated = 0;
-  let qualified = 0;
-  let failed = 0;
-  let earlySkippedNoData = 0;
-  let earlyBudgetNotRun = 0;
-  let earlyKlinesShort = 0;
-  let earlyCandleStale = 0;
-  let earlyNoBreakout = 0;
-  let earlyBreakoutOlder = 0;
-  let earlyBreakoutThisHour = 0;
-  const qualifiedSymbols: string[] = [];
-  await runConcurrent(targets, EARLY_ARM_PASS_CONCURRENCY, async (target) => {
-    if (Date.now() > deadline) {
-      earlyBudgetNotRun++;
-      return;
-    }
-    lease.throwIfLost("early 1H arm pass");
-    const symbol = target.symbol;
-    try {
-      const fresh = await getKlines(symbol, "1h", KLINE_1H_LOOKBACK);
-      // Candle fetch failed or is short: the arm stays untouched for the
-      // main loop. No decision is made on stale in-memory history.
-      if (fresh.length < 2) {
-        earlyKlinesShort++;
-        return;
-      }
-      mergeAutoRangeHistory(symbol, fresh, "1h");
-      const candles = getAutoRangeClosedCandles(symbol, "1h");
-      const last = candles.at(-1);
-      if (
-        !last ||
-        last.time !== hourStart - 3_600_000 ||
-        candles.length < AUTO_RANGE_MIN_CLOSED_CANDLES
-      ) {
-        earlyCandleStale++;
-        return;
-      }
-      const result = detectOneHourRangeMemoized(symbol, candles);
-      const event = result.latestUpsideBreakout;
-      // Older breakouts need real 30m hold data: leave them to the main loop.
-      if (event && event.breakoutCloseTime < hourStart) {
-        earlyBreakoutOlder++;
-        return;
-      }
-      if (event) earlyBreakoutThisHour++;
-      else earlyNoBreakout++;
-      // One CoinGlass volume request per symbol; the same map is handed to the
-      // arm evaluation so it is not requested a second time.
-      const [volumes, mcap] = await Promise.all([
-        getAggFuturesVolumeByInterval(
-          symbol,
-          "1h",
-          Math.min(4500, candles.length + 5),
-        ).catch(() => null),
-        event
-          ? fetchMarketCap(symbol).catch(() => null)
-          : Promise.resolve(null),
-      ]);
-      const earlyVolumes = volumes ?? null;
-      if (event) {
-        // Observed breakout-candle volume and market cap are recorded with the
-        // decision. If CoinGlass/CoinGecko did not answer, do not write an
-        // "unavailable" decision: leave the arm to the main loop.
-        const eventCandle = candles.find(
-          (candle) => candle.time + 3_600_000 === event.breakoutCloseTime,
-        );
-        if (
-          !volumes ||
-          !eventCandle ||
-          !(volumes.get(eventCandle.time) !== undefined) ||
-          !mcap?.mcap
-        ) {
-          earlySkippedNoData++;
-          return;
-        }
-      }
-      const earlyMcap = mcap?.mcap ?? null;
-      const identity = autoRangeIdentityFromResult(result, last.time, "1h");
-      const capturedAt = Date.now();
-      const slots: Array<"primary" | "secondary"> = target.has_secondary
-        ? ["primary", "secondary"]
-        : ["primary"];
-      for (const slot of slots) {
-        const outcome = await evaluateOneHourRangeArm({
-          symbol,
-          slot,
-          structure: emptyStructure,
-          fourHourCandles: [],
-          oneHourCandles: candles,
-          refinementCandles: [],
-          evaluatedAt: capturedAt,
-          allowCreate: false,
-          legacyBreakoutLevel: null,
-          identity,
-          result,
-          fastVolumePass: false,
-          // Volume already fetched above is reused; with no breakout event no
-          // volume evidence is needed, so nothing is requested again.
-          prefetchedVolumes: { "1h": earlyVolumes },
-          marketCapUsd: event ? earlyMcap : undefined,
-        });
-        if (outcome.status === "qualified") {
-          qualified++;
-          qualifiedSymbols.push(symbol);
-        }
-      }
-      evaluated++;
-    } catch (err) {
-      failed++;
-      logger.warn({ err, symbol }, "Early 1H arm check failed");
-    }
-  });
-  return {
-    armedSymbols: targets.length,
-    evaluated,
-    qualified,
-    failed,
-    skippedNoData: earlySkippedNoData,
-    budgetNotRun: earlyBudgetNotRun,
-    klinesShort: earlyKlinesShort,
-    candleNotLatest: earlyCandleStale,
-    noBreakout: earlyNoBreakout,
-    breakoutOlderThanHour: earlyBreakoutOlder,
-    breakoutThisHour: earlyBreakoutThisHour,
-    qualifiedSymbols,
-    startOffsetMs: now - cycleStartMs,
-    elapsedMs: Date.now() - now,
-  };
-}
-
 async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
   signalsFound: number;
   marketsScanned: number;
   durationMs: number;
 }> {
   lease.throwIfLost("scanner start");
-  if (!autoRangeDisabledArmsSwept) {
-    try {
-      const invalidated = AUTO_RANGE_1H_LIVE_ENABLED
-        ? 0
-        : await terminalizeDisabledAutoRangeArms("auto_range_1h");
-      autoRangeDisabledArmsSwept = true;
-      if (invalidated > 0) {
-        logger.warn(
-          { invalidated },
-          "Invalidated pending 1H Auto Range arms after retirement",
-        );
-      }
-    } catch (error) {
-      logger.warn(
-        { error },
-        "Could not terminalize disabled 1H Auto Range arms; live qualification remains gated",
-      );
-    }
-  }
   const startTime = Date.now();
   cycleStepSink = { startMs: startTime, steps: [] };
   setScannerPhase("previous-tail-drain");
@@ -5140,16 +4691,9 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
   // бил тревогу. При срабатывании — пустая OI map; prescan-stale fallback ниже
   // (~строки 2280-2319) восстановит OI из prescanTracker (данные прошлого цикла).
   const PHASE0_TIMEOUT_MS = 4 * 60 * 1000; // 4 мин
-  const _earlyArmPass = await runEarlyOneHourArmPass(lease, startTime).catch(
-    (err) => {
-      logger.warn({ err }, "Early 1H arm pass failed");
-      return { error: String(err) } as Record<string, unknown>;
-    },
-  );
   setScannerPhase("phase-0-external-prefetch");
   const _phase0StartMs = Date.now();
   const _cycleMetricPhases: Record<string, unknown> = {
-    earlyArmPass: _earlyArmPass,
     phase0StartOffsetMs: _phase0StartMs - startTime,
   };
   const phase0Abort = new AbortController();
@@ -6509,34 +6053,6 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
     ReturnType<typeof listActiveAutoRange4hArms>
   >["arms"] = [];
   let activeRangeArmTotal = 0;
-  let secondaryOneHourArmSymbols = new Set<string>();
-  if (AUTO_RANGE_1H_LIVE_ENABLED) {
-    try {
-      markCycleStep("secondary-arm-symbols");
-      secondaryOneHourArmSymbols = await listSecondaryOneHourArmSymbols();
-    } catch (err) {
-      logger.warn({ err }, "Secondary 1H Range arm list unavailable");
-    }
-  }
-  if (AUTO_RANGE_LIVE_ENABLED || AUTO_RANGE_1H_LIVE_ENABLED) {
-    try {
-      // Every armed arm of a live timeframe is visited each cycle: paging 50
-      // per cycle delayed 1H breakout checks by hours for out-of-top symbols.
-      const activeRangeArmPage = await listActiveAutoRange4hArms(
-        1000,
-        autoRangeScanCursor,
-        [
-          ...(AUTO_RANGE_LIVE_ENABLED ? (["auto_range_4h"] as const) : []),
-          ...(AUTO_RANGE_1H_LIVE_ENABLED ? (["auto_range_1h"] as const) : []),
-        ],
-      );
-      activeRangeArms = activeRangeArmPage.arms;
-      activeRangeArmTotal = activeRangeArmPage.totalCount;
-      autoRangeScanCursor = activeRangeArmPage.nextCursor;
-    } catch (err) {
-      logger.warn({ err }, "Active 4H Range arm scan candidates unavailable");
-    }
-  }
   const activeRangeArmSymbols = new Set(
     activeRangeArms.map((arm) => arm.symbol),
   );
@@ -6784,11 +6300,6 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
     attempts: 0,
   };
   const MAX_TECHNICAL_KLINE_FALLBACKS = 24;
-  const ARM_HISTORY_REFRESH_PER_CYCLE = 60;
-  let armHistoryRefreshes = 0;
-  const autoRangeWatchlistSymbols = new Set(
-    watchlistTickers.map((ticker) => ticker.symbol),
-  );
   {
     setScannerPhase("phase-1-prefetch");
     const _prefetchStart = Date.now();
@@ -6807,110 +6318,6 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
       technicalFallbackState.prefetchTimedOut = true;
       prefetchAbort.abort(new Error("Phase 1 prefetch deadline exceeded"));
     }, MAX_PREFETCH_MS);
-
-    if (AUTO_RANGE_LIVE_ENABLED || AUTO_RANGE_1H_LIVE_ENABLED) {
-      try {
-        const persistedRangeArms = await db.execute(sql`
-          SELECT DISTINCT symbol, level_source
-          FROM stealth_breakout_armed_setups
-          WHERE level_source IN ('auto_range_4h', 'auto_range_1h')
-            AND status IN ('armed', 'qualified', 'firing')
-        `);
-        // Arms on symbols that left the live BingX universe (offline /
-        // delisted / non-crypto) have no klines: scheduling them made the
-        // same ~14 symbols fail every warmup cycle.
-        const liveBingxSymbols = new Set<string>(allBingxSymbols);
-        // Armed (never qualified) arms on blocked or delisted symbols can no
-        // longer be evaluated and would stay "armed" forever. Close them
-        // explicitly (the DB trigger journals the transition).
-        if (liveBingxSymbols.size >= 300) {
-          const deadSymbols = [
-            ...new Set(
-              (persistedRangeArms.rows as Array<{ symbol: string }>).map(
-                (row) => row.symbol,
-              ),
-            ),
-          ].filter((symbol) => {
-            if (isAnalysisBlockedSymbol(symbol)) return true;
-            if (liveBingxSymbols.has(symbol)) {
-              armSymbolMissingSince.delete(symbol);
-              return false;
-            }
-            // Owner 2026-10-20: a short BingX offline window or ticker change
-            // must not drop an armed symbol. Close only after the symbol has
-            // been absent from every cycle for the full grace period.
-            const missingSince =
-              armSymbolMissingSince.get(symbol) ?? Date.now();
-            armSymbolMissingSince.set(symbol, missingSince);
-            return Date.now() - missingSince >= ARM_SYMBOL_MISSING_GRACE_MS;
-          });
-          if (deadSymbols.length > 0) {
-            const closed = await db.execute(sql`
-              UPDATE stealth_breakout_armed_setups
-              SET status = 'invalidated',
-                  terminal_reason = 'symbol_not_tradable_or_blocked',
-                  decision_at = now(),
-                  updated_at = now()
-              WHERE level_source IN ('auto_range_4h', 'auto_range_1h')
-                AND status = 'armed'
-                AND symbol IN (${sql.join(
-                  deadSymbols.map((symbol) => sql`${symbol}`),
-                  sql`, `,
-                )})
-            `);
-            logger.info(
-              { symbols: deadSymbols.length, arms: closed.rowCount ?? 0 },
-              "Closed armed Auto Range arms on blocked or delisted symbols",
-            );
-          }
-        }
-        for (const row of persistedRangeArms.rows as Array<{
-          symbol: string;
-          level_source: string;
-        }>) {
-          if (
-            isAnalysisBlockedSymbol(row.symbol) ||
-            !liveBingxSymbols.has(row.symbol)
-          )
-            continue;
-          scheduleAutoRangeHistoryFetch(
-            row.symbol,
-            3,
-            row.level_source === "auto_range_1h" ? "1h" : "4h",
-          );
-        }
-      } catch (error) {
-        logger.warn(
-          { error },
-          "Unable to prioritize persisted Auto Range arms for history warmup",
-        );
-      }
-      // Broad market symbols are background work. Current watchlist/scan
-      // candidates below promote their entries; active durable arms rank first.
-      for (const symbol of allBingxSymbols) {
-        scheduleAutoRangeHistoryFetch(symbol, 0);
-        // 1H history is the fast path (SAND-type breakouts): rank it above 4H.
-        scheduleAutoRangeHistoryFetch(symbol, 1, "1h");
-      }
-      for (const symbol of prescanTracker.keys()) {
-        scheduleAutoRangeHistoryFetch(symbol, 1);
-        scheduleAutoRangeHistoryFetch(symbol, 2, "1h");
-      }
-      const rangeHistorySymbols = new Set([
-        ...activeRangeArmSymbols,
-        ...rangeOnlyLoopSymbols,
-      ]);
-      for (const symbol of rangeHistorySymbols) {
-        const priority = activeRangeArmSymbols.has(symbol)
-          ? 3
-          : autoRangeWatchlistSymbols.has(symbol)
-            ? 2
-            : 1;
-        for (const venue of AUTO_RANGE_EXTERNAL_VENUES) {
-          autoRangeVenueHistoryQueue.enqueue(symbol, venue, priority);
-        }
-      }
-    }
 
     const prefetchWork = marketCycleLeaseContext.run(
       { ...lease, signal: prefetchSignal },
@@ -6951,27 +6358,12 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
               }
               if (oneHour.status === "fulfilled" && oneHour.value.length >= 2) {
                 klines1hPrefetch.set(ticker.symbol, oneHour.value);
-                if (AUTO_RANGE_1H_LIVE_ENABLED) {
-                  mergeAutoRangeHistory(ticker.symbol, oneHour.value, "1h");
-                  scheduleAutoRangeHistoryFetch(
-                    ticker.symbol,
-                    autoRangeWatchlistSymbols.has(ticker.symbol) ? 2 : 1,
-                    "1h",
-                  );
-                }
               }
               if (
                 fourHour.status === "fulfilled" &&
                 fourHour.value.length >= 10
               ) {
                 klines4hPrefetch.set(ticker.symbol, fourHour.value);
-                if (AUTO_RANGE_LIVE_ENABLED) {
-                  mergeAutoRangeHistory(ticker.symbol, fourHour.value);
-                  scheduleAutoRangeHistoryFetch(
-                    ticker.symbol,
-                    autoRangeWatchlistSymbols.has(ticker.symbol) ? 2 : 1,
-                  );
-                }
               }
             },
             prefetchSignal,
@@ -7046,20 +6438,12 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
               }
               if (oneHour.status === "fulfilled" && oneHour.value.length >= 2) {
                 neonKlines1hPrefetch.set(ticker.symbol, oneHour.value);
-                if (AUTO_RANGE_1H_LIVE_ENABLED) {
-                  mergeAutoRangeHistory(ticker.symbol, oneHour.value, "1h");
-                  scheduleAutoRangeHistoryFetch(ticker.symbol, 1, "1h");
-                }
               }
               if (
                 fourHour.status === "fulfilled" &&
                 fourHour.value.length >= 10
               ) {
                 neonKlines4hPrefetch.set(ticker.symbol, fourHour.value);
-                if (AUTO_RANGE_LIVE_ENABLED) {
-                  mergeAutoRangeHistory(ticker.symbol, fourHour.value);
-                  scheduleAutoRangeHistoryFetch(ticker.symbol, 1);
-                }
               }
             },
             prefetchSignal,
@@ -7068,154 +6452,6 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
     );
     markCycleStep("await-prefetch-work");
     await prefetchWork.finally(() => clearTimeout(prefetchDeadlineTimer));
-    if (AUTO_RANGE_LIVE_ENABLED || AUTO_RANGE_1H_LIVE_ENABLED) {
-      const historyScope = createAutoRangeHistoryScope(
-        lease.signal,
-        AUTO_RANGE_HISTORY_WARMUP_BUDGET_MS,
-      );
-      const bingxHistoryWarmup = marketCycleLeaseContext.run(
-        { ...lease, signal: historyScope.signal },
-        () =>
-          autoRangeHistoryQueue.fetchBatch({
-            signal: historyScope.signal,
-            fetchHistory: (key, limit) => {
-              if (historyScope.signal.aborted) {
-                throw historyScope.signal.reason;
-              }
-              assertMarketCycleLeaseOwnership(
-                "Auto Range history warmup request",
-              );
-              const timeframe: AutoRangeTimeframe = key.startsWith("1h:")
-                ? "1h"
-                : "4h";
-              const symbol = key.slice(3);
-              return getKlinesWithDeepHistory(
-                symbol,
-                timeframe,
-                limit,
-                AUTO_RANGE_MIN_CLOSED_CANDLES,
-                (candles) => normalizeClosedBreakoutCandles(candles).length,
-                { strictPayload: true },
-              );
-            },
-          }),
-      );
-      void bingxHistoryWarmup
-        .then((historyStats) => {
-          for (const attempt of historyStats.attempts) {
-            const timeframe: AutoRangeTimeframe = attempt.key.startsWith("1h:")
-              ? "1h"
-              : "4h";
-            const symbol = attempt.key.slice(3);
-            if (attempt.status === "short_history") {
-              logger.warn(
-                {
-                  symbol,
-                  timeframe,
-                  rows: attempt.rows,
-                  closedCandles: attempt.closedCandles,
-                },
-                "Auto Range history response confirmed fewer than 900 closed candles; retry is deferred for six hours",
-              );
-            } else if (
-              attempt.status === "cancelled" ||
-              attempt.status === "failed"
-            ) {
-              logger.warn(
-                {
-                  symbol,
-                  timeframe,
-                  error: serializeAutoRangeHistoryError(attempt.error),
-                  cancelled: attempt.status === "cancelled",
-                },
-                attempt.status === "cancelled"
-                  ? "Auto Range history fetch cancelled; retained for a later scan"
-                  : "Auto Range history fetch failed; retained for a short retry",
-              );
-            }
-          }
-          if (historyStats.selected > 0 || historyStats.queuedRemaining > 0) {
-            logger.info(
-              {
-                attempted: historyStats.attempted,
-                succeeded: historyStats.succeeded,
-                shortHistory: historyStats.shortHistory,
-                cancelled: historyStats.cancelled,
-                failed: historyStats.failed,
-                deferred: historyStats.deferred,
-                queuedSymbolsRemaining: historyStats.queuedRemaining,
-                fetchBudgetPerCycle: AUTO_RANGE_HISTORY_FETCHES_PER_CYCLE,
-                estimatedWarmupCyclesRemaining: Math.ceil(
-                  historyStats.queuedRemaining /
-                    AUTO_RANGE_HISTORY_FETCHES_PER_CYCLE,
-                ),
-                deadlineExceeded: historyScope.deadlineExceeded,
-              },
-              "Auto Range history warmup running in the background without extending the scanner cycle",
-            );
-          }
-        })
-        .catch((error) => {
-          logger.warn(
-            { error: serializeAutoRangeHistoryError(error) },
-            "Auto Range history warmup failed without blocking the scanner cycle",
-          );
-        })
-        .finally(() => historyScope.dispose());
-
-      const venueHistoryScope = createAutoRangeHistoryScope(
-        lease.signal,
-        AUTO_RANGE_HISTORY_WARMUP_BUDGET_MS,
-      );
-      const venueHistoryWarmup = marketCycleLeaseContext.run(
-        { ...lease, signal: venueHistoryScope.signal },
-        () =>
-          autoRangeVenueHistoryQueue.fetchBatch({
-            signal: venueHistoryScope.signal,
-            fetchHistory: (symbol, venue, now, signal) => {
-              if (signal.aborted) throw signal.reason;
-              assertMarketCycleLeaseOwnership(
-                "Auto Range venue history warmup request",
-              );
-              return fetchAutoRangeVenueHistory(symbol, venue, now, signal);
-            },
-          }),
-      );
-      void venueHistoryWarmup
-        .then((historyStats) => {
-          for (const attempt of historyStats.attempts) {
-            if (attempt.status === "failed" || attempt.status === "unknown") {
-              logger.warn(
-                {
-                  symbol: attempt.symbol,
-                  venue: attempt.venue,
-                  status: attempt.status,
-                  reason: attempt.reason,
-                },
-                "Auto Range venue history is unknown for this exchange; other venues remain eligible",
-              );
-            }
-          }
-          if (historyStats.attempted > 0 || historyStats.queuedRemaining > 0) {
-            logger.info(
-              {
-                ...historyStats,
-                fetchBudgetPerCycle: AUTO_RANGE_VENUE_HISTORY_FETCHES_PER_CYCLE,
-                maxVenueConcurrency: AUTO_RANGE_VENUE_HISTORY_CONCURRENCY,
-                deadlineExceeded: venueHistoryScope.deadlineExceeded,
-              },
-              "Independent Auto Range venue history warmup progress",
-            );
-          }
-        })
-        .catch((error) => {
-          logger.warn(
-            { error: serializeAutoRangeHistoryError(error) },
-            "Independent Auto Range venue history warmup failed without blocking the scanner cycle",
-          );
-        })
-        .finally(() => venueHistoryScope.dispose());
-    }
     lease.throwIfLost("phase 1 prefetch");
 
     const prefetchMs = Date.now() - _prefetchStart;
@@ -7288,21 +6524,9 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
     ]);
     if (missing1h && oneHour.length >= 2) {
       klines1hPrefetch.set(symbol, oneHour);
-      if (AUTO_RANGE_1H_LIVE_ENABLED) {
-        mergeAutoRangeHistory(symbol, oneHour, "1h");
-        scheduleAutoRangeHistoryFetch(
-          symbol,
-          watchlistSet.has(symbol) ? 2 : 1,
-          "1h",
-        );
-      }
     }
     if (missing4h && fourHour.length >= 10) {
       klines4hPrefetch.set(symbol, fourHour);
-      if (AUTO_RANGE_LIVE_ENABLED) {
-        mergeAutoRangeHistory(symbol, fourHour);
-        scheduleAutoRangeHistoryFetch(symbol, watchlistSet.has(symbol) ? 2 : 1);
-      }
     }
 
     logger.info(
@@ -10177,418 +9401,8 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
                   ])
                 : await getKlines(symbol, "30m", 49));
 
-            const _peStealthBrk = prescanTracker.get(symbol);
             await tryTechnicalKlineFallback(symbol);
-            const _sbFourHourCandles = normalizeClosedBreakoutCandles(
-              klines4hPrefetch.get(symbol) ?? [],
-            );
-            const _sbOneHourCandles = normalizeClosedBreakoutCandles(
-              klines1hPrefetch.get(symbol) ?? [],
-            );
-            if (klines.length < 10 && !isRangeLifecycleCandidate) {
-              _symRej(
-                symbol,
-                "gate",
-                "insufficient_30m_klines",
-                null,
-                null,
-                null,
-                null,
-              );
-              break symbolBlock;
-            }
-            // An active 1H arm is only released by a breakout candle that is in
-            // the in-memory history. Symbols outside this cycle's prefetch kept a
-            // stale history (FOLKS: breakout closed 01:00 UTC, first seen 06:05),
-            // so refresh once per cycle when the newest closed candle is old.
-            if (
-              AUTO_RANGE_1H_LIVE_ENABLED &&
-              activeRangeArmSymbols.has(symbol) &&
-              armHistoryRefreshes < ARM_HISTORY_REFRESH_PER_CYCLE
-            ) {
-              const _latestClosedOpen =
-                Math.floor(Date.now() / 3_600_000) * 3_600_000 - 3_600_000;
-              const _lastInMemory = getAutoRangeClosedCandles(symbol, "1h").at(
-                -1,
-              )?.time;
-              if (
-                _lastInMemory === undefined ||
-                _lastInMemory < _latestClosedOpen
-              ) {
-                armHistoryRefreshes++;
-                try {
-                  const fresh = await getKlines(
-                    symbol,
-                    "1h",
-                    KLINE_1H_LOOKBACK,
-                  );
-                  if (fresh.length >= 2) {
-                    mergeAutoRangeHistory(symbol, fresh, "1h");
-                  }
-                } catch (err) {
-                  logger.warn(
-                    { err, symbol },
-                    "Active 1H arm history refresh failed; arm evaluates on stored candles",
-                  );
-                }
-              }
-            }
-            const _sbAutoRangeFourHourCandles = AUTO_RANGE_LIVE_ENABLED
-              ? getAutoRangeClosedCandles(symbol)
-              : [];
-            const _sbAutoRangeOneHourCandles = AUTO_RANGE_1H_LIVE_ENABLED
-              ? getAutoRangeClosedCandles(symbol, "1h")
-              : [];
-            const _sbAutoRangeResult: AutoRangePineResult =
-              AUTO_RANGE_LIVE_ENABLED
-                ? detectAutoRangePine(
-                    _sbAutoRangeFourHourCandles.length >=
-                      AUTO_RANGE_MIN_CLOSED_CANDLES
-                      ? _sbAutoRangeFourHourCandles
-                      : [],
-                  )
-                : {
-                    status: "unknown",
-                    reason:
-                      "Auto Range live qualification is disabled pending parity validation",
-                    activeConfirmedRange: null,
-                    latestUpsideBreakout: null,
-                  };
-            const _sbAutoRangeCandleCutoff =
-              _sbAutoRangeFourHourCandles.at(-1)?.time ?? null;
-            const _sbAutoRangeIdentity =
-              _sbAutoRangeCandleCutoff === null
-                ? null
-                : autoRangeIdentityFromResult(
-                    _sbAutoRangeResult,
-                    _sbAutoRangeCandleCutoff,
-                  );
-            const _sbAutoRangeOneHourLast = _sbAutoRangeOneHourCandles.at(-1);
-            const _sbAutoRangeOneHourFresh =
-              _sbAutoRangeOneHourLast !== undefined &&
-              _sbAutoRangeOneHourLast.time + 60 * 60 * 1000 <= Date.now() &&
-              Date.now() - (_sbAutoRangeOneHourLast.time + 60 * 60 * 1000) <
-                2 * 60 * 60 * 1000;
-            const _sbAutoRangeOneHourResult: AutoRangePineResult =
-              AUTO_RANGE_1H_LIVE_ENABLED &&
-              _sbAutoRangeOneHourFresh &&
-              _sbAutoRangeOneHourCandles.length >= AUTO_RANGE_MIN_CLOSED_CANDLES
-                ? detectOneHourRangeMemoized(symbol, _sbAutoRangeOneHourCandles)
-                : {
-                    status: "unknown",
-                    reason:
-                      "Auto Range 1H needs fresh, continuous closed-candle history",
-                    activeConfirmedRange: null,
-                    latestUpsideBreakout: null,
-                  };
-            const _sbAutoRangeOneHourIdentity =
-              _sbAutoRangeOneHourLast === undefined
-                ? null
-                : autoRangeIdentityFromResult(
-                    _sbAutoRangeOneHourResult,
-                    _sbAutoRangeOneHourLast.time,
-                    "1h",
-                  );
-            const _sbStructure = analyzeStealthStructure(_sbFourHourCandles);
-            const _sbContinuationShelf =
-              analyzeStealthContinuationShelf(_sbOneHourCandles);
-            const _sbThirtyMinuteCandles =
-              normalizeClosedBreakoutCandles(klines);
-            const _sbEvaluatedAt = Date.now();
-            const _sbAtr = calculateStealthAtr(_sbFourHourCandles);
-            const _sbAutoRangeStructure: BreakoutEvidence =
-              _sbAutoRangeIdentity === null
-                ? _sbStructure
-                : {
-                    status: "approaching",
-                    kind: "horizontal",
-                    breakoutSource: "horizontal",
-                    timeframe: "4h",
-                    score: 0,
-                    quietZone: true,
-                    breakoutLevel: _sbAutoRangeIdentity.upper,
-                    distanceFromLevelPct:
-                      _sbAutoRangeFourHourCandles.at(-1)?.close === undefined
-                        ? null
-                        : ((_sbAutoRangeFourHourCandles.at(-1)!.close -
-                            _sbAutoRangeIdentity.upper) /
-                            _sbAutoRangeIdentity.upper) *
-                          100,
-                    barsSinceBreakout: null,
-                    touches: 2,
-                    roomToResistancePct: null,
-                    breakoutTolerance: null,
-                    breakoutZone: {
-                      lower: _sbAutoRangeIdentity.lower,
-                      upper: _sbAutoRangeIdentity.upper,
-                    },
-                    lifecycle: null,
-                    reasons: [
-                      "Active confirmed Auto Range Pine range frozen before upside break",
-                    ],
-                    pivots: [],
-                    levels: [
-                      {
-                        price: _sbAutoRangeIdentity.upper,
-                        touches: 2,
-                      },
-                    ],
-                    trendline: null,
-                    retestZone: null,
-                  };
-            const _sbAutoRangeOneHourStructure: BreakoutEvidence =
-              _sbAutoRangeOneHourIdentity === null
-                ? _sbStructure
-                : {
-                    ..._sbStructure,
-                    status: "approaching",
-                    kind: "horizontal",
-                    breakoutSource: "horizontal",
-                    timeframe: "1h",
-                    score: 0,
-                    quietZone: true,
-                    breakoutLevel: _sbAutoRangeOneHourIdentity.upper,
-                    distanceFromLevelPct:
-                      _sbAutoRangeOneHourLast === undefined
-                        ? null
-                        : ((_sbAutoRangeOneHourLast.close -
-                            _sbAutoRangeOneHourIdentity.upper) /
-                            _sbAutoRangeOneHourIdentity.upper) *
-                          100,
-                    barsSinceBreakout: null,
-                    touches: 2,
-                    roomToResistancePct: null,
-                    breakoutTolerance: null,
-                    breakoutZone: {
-                      lower: _sbAutoRangeOneHourIdentity.lower,
-                      upper: _sbAutoRangeOneHourIdentity.upper,
-                    },
-                    lifecycle: null,
-                    reasons: [
-                      "Active confirmed Auto Range 1H range before a closed upside break",
-                    ],
-                    pivots: [],
-                    levels: [
-                      {
-                        price: _sbAutoRangeOneHourIdentity.upper,
-                        touches: 2,
-                      },
-                    ],
-                    trendline: null,
-                    retestZone: null,
-                  };
-            type AutoRangeVenueCandidate = {
-              venue: LcObVenue;
-              result: AutoRangePineResult;
-              identity: ReturnType<typeof autoRangeIdentityFromResult>;
-              fourHourCandles: ReturnType<
-                typeof normalizeClosedBreakoutCandles
-              >;
-              oneHourCandles: ReturnType<typeof normalizeClosedBreakoutCandles>;
-              structure: BreakoutEvidence;
-            };
-            const _sbAutoRangeVenueCandidates: AutoRangeVenueCandidate[] = [
-              {
-                venue: "bingx",
-                result: _sbAutoRangeResult,
-                identity: _sbAutoRangeIdentity,
-                fourHourCandles: _sbAutoRangeFourHourCandles,
-                oneHourCandles: _sbOneHourCandles,
-                structure: _sbAutoRangeStructure,
-              },
-            ];
-            for (const venue of AUTO_RANGE_EXTERNAL_VENUES) {
-              if (!isRangeLifecycleCandidate) continue;
-              const historyRecord = autoRangeVenueHistoryQueue.get(
-                symbol,
-                venue,
-              );
-              if (
-                historyRecord?.status !== "ready" ||
-                historyRecord.history.fourHour.length <
-                  AUTO_RANGE_MIN_CLOSED_CANDLES ||
-                historyRecord.history.oneHour.length < 2
-              ) {
-                continue;
-              }
-              const venueNow = _sbEvaluatedAt;
-              const venueLastFourHour = historyRecord.history.fourHour.at(-1);
-              const venueLastOneHour = historyRecord.history.oneHour.at(-1);
-              if (
-                !venueLastFourHour ||
-                !venueLastOneHour ||
-                venueLastFourHour.time + 4 * 60 * 60_000 > venueNow ||
-                venueNow - (venueLastFourHour.time + 4 * 60 * 60_000) >=
-                  8 * 60 * 60_000 ||
-                venueLastOneHour.time + 60 * 60_000 > venueNow ||
-                venueNow - (venueLastOneHour.time + 60 * 60_000) >=
-                  2 * 60 * 60_000
-              ) {
-                continue;
-              }
-              const venueFourHourCandles = historyRecord.history.fourHour;
-              const venueOneHourCandles = historyRecord.history.oneHour;
-              const venuePineCandles = venueFourHourCandles.map((candle) => ({
-                time: candle.time,
-                open: candle.open,
-                high: candle.high,
-                low: candle.low,
-                close: candle.close,
-                closed: true,
-              }));
-              const venueResult = detectAutoRangePine(venuePineCandles);
-              const venueCutoff = venueFourHourCandles.at(-1)?.time ?? null;
-              const venueIdentity =
-                venueCutoff === null
-                  ? null
-                  : autoRangeIdentityFromResult(
-                      venueResult,
-                      venueCutoff,
-                      "4h",
-                      venue,
-                    );
-              const venueLastCandle = venueFourHourCandles.at(-1);
-              const venueStructure: BreakoutEvidence =
-                venueIdentity === null
-                  ? _sbStructure
-                  : {
-                      ..._sbStructure,
-                      status: "approaching",
-                      kind: "horizontal",
-                      breakoutSource: "horizontal",
-                      timeframe: "4h",
-                      score: 0,
-                      quietZone: true,
-                      breakoutLevel: venueIdentity.upper,
-                      distanceFromLevelPct:
-                        venueLastCandle === undefined
-                          ? null
-                          : ((venueLastCandle.close - venueIdentity.upper) /
-                              venueIdentity.upper) *
-                            100,
-                      barsSinceBreakout: null,
-                      touches: 2,
-                      roomToResistancePct: null,
-                      breakoutTolerance: null,
-                      breakoutZone: {
-                        lower: venueIdentity.lower,
-                        upper: venueIdentity.upper,
-                      },
-                      lifecycle: null,
-                      reasons: [
-                        `Active confirmed Auto Range Pine range from ${venue}`,
-                      ],
-                      pivots: [],
-                      levels: [{ price: venueIdentity.upper, touches: 2 }],
-                      trendline: null,
-                      retestZone: null,
-                    };
-              _sbAutoRangeVenueCandidates.push({
-                venue,
-                result: venueResult,
-                identity: venueIdentity,
-                fourHourCandles: venueFourHourCandles,
-                oneHourCandles: venueOneHourCandles,
-                structure: venueStructure,
-              });
-            }
-            const _sbEarlyCgOI = coinglassOIMap.get(symbol);
-            const _sbEarlyOiValue =
-              _sbEarlyCgOI?.oiChange30m ?? _peStealthBrk?.lastOi30m ?? null;
-            const _sbEarlyParticipationTelemetry = {
-              capturedAt: _sbEvaluatedAt,
-              oi: {
-                value: _sbEarlyOiValue,
-                source: _sbEarlyCgOI?.available
-                  ? "coinglass_scan_prefetch"
-                  : "prescan_tracker",
-                available:
-                  typeof _sbEarlyOiValue === "number" &&
-                  Number.isFinite(_sbEarlyOiValue),
-              },
-              cvd: {
-                value: {
-                  cvd15m: _peStealthBrk?.lastCvd15m ?? null,
-                  cvd30m: _peStealthBrk?.lastCvd30m ?? null,
-                  cvd1h: _peStealthBrk?.lastCvd1h ?? null,
-                  cvd4h: _peStealthBrk?.lastCvd4h ?? null,
-                },
-                source: "prescan_tracker",
-                available: [
-                  _peStealthBrk?.lastCvd15m,
-                  _peStealthBrk?.lastCvd30m,
-                  _peStealthBrk?.lastCvd1h,
-                  _peStealthBrk?.lastCvd4h,
-                ].some((value) => typeof value === "boolean"),
-              },
-              spotTaker: {
-                value: null,
-                source: "not_requested_before_range_lifecycle",
-                available: false,
-              },
-            };
-            const evaluateAutoRange4hLifecycle = (
-              candidate: AutoRangeVenueCandidate,
-              participationTelemetry: StealthBreakoutParticipationTelemetry,
-            ) =>
-              evaluateDurableStealthArm({
-                symbol,
-                structure: candidate.structure,
-                breakoutCandles4h: candidate.fourHourCandles,
-                breakoutCandles1h: candidate.oneHourCandles,
-                refinementCandles: _sbThirtyMinuteCandles,
-                evaluatedAt: _sbEvaluatedAt,
-                allowCreate:
-                  isLiveStealthBreakoutSource("auto_range_4h") &&
-                  candidate.identity !== null,
-                levelSource: "auto_range_4h",
-                legacyBreakoutLevel: candidate.structure.breakoutLevel,
-                experimentVersion: "auto-range-pine-v1",
-                technicalMode: "auto_range_4h",
-                atr:
-                  calculateStealthAtr(candidate.fourHourCandles) ??
-                  _sbAtr ??
-                  undefined,
-                participationTelemetry,
-                autoRangeIdentity: candidate.identity,
-                autoRangeBreakoutEvent: candidate.result.latestUpsideBreakout
-                  ? {
-                      ...candidate.result.latestUpsideBreakout,
-                      venue: candidate.venue,
-                    }
-                  : null,
-                autoRangeStatus: candidate.result.status,
-              });
-            const _sbRangeArmedEarlyByVenue = new Map<
-              LcObVenue,
-              Awaited<ReturnType<typeof evaluateAutoRange4hLifecycle>>
-            >();
-            await Promise.all(
-              _sbAutoRangeVenueCandidates.map(async (candidate) => {
-                const result = await evaluateRangeLifecycleOnce({
-                  selected:
-                    isRangeLifecycleCandidate && AUTO_RANGE_LIVE_ENABLED,
-                  priorResult: null,
-                  evaluate: () =>
-                    evaluateAutoRange4hLifecycle(
-                      candidate,
-                      _sbEarlyParticipationTelemetry,
-                    ),
-                });
-                if (result !== null) {
-                  _sbRangeArmedEarlyByVenue.set(candidate.venue, result);
-                }
-              }),
-            );
-            const _sbRangeArmedEarly =
-              _sbRangeArmedEarlyByVenue.get("bingx") ?? null;
             if (klines.length < 10) {
-              if (isRangeLifecycleCandidate && !klinesPrefetch.has(symbol)) {
-                logger.warn(
-                  { symbol },
-                  "Range lifecycle evaluated without 30m refinement candles after prefetch miss",
-                );
-              }
               _symRej(
                 symbol,
                 "gate",
@@ -10600,26 +9414,6 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
               );
               break symbolBlock;
             }
-            // Stealth has one lifecycle; no separate pattern bypass exists.
-            // Structural Stealth candidates must reach the closed-30m technical
-            // evaluator. This bypass applies only to Stealth structure; all
-            // non-Stealth patterns retain their participation/liquidity gates.
-            const _sbShelfIsValid =
-              _sbContinuationShelf.quietZone &&
-              _sbContinuationShelf.breakoutLevel !== null;
-            let isStealthTechnicalFire =
-              isRangeOnlySupplemental ||
-              (_sbStructure.quietZone && _sbStructure.breakoutLevel !== null) ||
-              _sbShelfIsValid ||
-              _sbAutoRangeIdentity !== null ||
-              _sbAutoRangeResult.latestUpsideBreakout !== null ||
-              _sbAutoRangeVenueCandidates.some(
-                (candidate) =>
-                  candidate.identity !== null ||
-                  candidate.result.latestUpsideBreakout !== null,
-              ) ||
-              _sbAutoRangeOneHourIdentity !== null ||
-              _sbAutoRangeOneHourResult.latestUpsideBreakout !== null;
             const preSpotEntry = getSpotPoolEntry(symbol);
             // Owner rule 2026-10-18: no aggregate (spot 24h or market cap), no
             // signal. No optimistic pass for missing pool entries.
@@ -10627,7 +9421,6 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
             // aggregated touch volume); these general gates had cut the owner's bounces (EDGEX, INIT, PIEVERSE…).
             // Owner 2026-12-08: coins on BingX volume (no CoinGlass data) are exempt as well.
             if (
-              !isStealthTechnicalFire &&
               !_isQueuedNeonSupportBounce &&
               !usesBingxVolume(symbol) &&
               (!preSpotEntry ||
@@ -10649,7 +9442,6 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
               break symbolBlock;
             }
             if (
-              !isStealthTechnicalFire &&
               !_isQueuedNeonSupportBounce &&
               preSpotEntry &&
               preSpotEntry.spotVol24h !== null &&
@@ -10729,7 +9521,7 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
                 ? _histVols.reduce((s, v) => s + v, 0) / 20
                 : 0;
 
-            if (!avgVol && !isStealthTechnicalFire && !_isQueuedNeonSupportBounce) {
+            if (!avgVol && !_isQueuedNeonSupportBounce) {
               _symRej(
                 symbol,
                 "gate",
@@ -11559,7 +10351,6 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
             if (
               coinglassOIMap.get(symbol)?.historyMissing === true &&
               !_isQueuedNeonSupportBounce &&
-              !isStealthTechnicalFire &&
               !isPriceLedMomentum &&
               !shouldBypassImpulseBuyCommonGate(
                 _impulseLiveDecision,
@@ -11579,7 +10370,6 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
             }
             if (
               !_isQueuedNeonSupportBounce &&
-              !isStealthTechnicalFire &&
               !isPriceLedMomentum &&
               !shouldBypassImpulseBuyCommonGate(
                 _impulseLiveDecision,
@@ -11752,7 +10542,6 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
             // A) CoinGlass вернул 24h OI < -15% → шорты закрывались весь день → памп отыгран.
             if (
               !_isQueuedNeonSupportBounce &&
-              !isStealthTechnicalFire &&
               !isPriceLedMomentum &&
               !shouldBypassImpulseBuyCommonGate(
                 _impulseLiveDecision,
@@ -12060,789 +10849,6 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
             // где фьюч-объём тихий но спот уже активен.
             if (spotVolMult !== null && spotVolMult >= 1.3) isVolTrend = true;
 
-            // ── STEALTH BREAKOUT: frozen 4H Range → closed 4H breakout → 1H holds ─
-            // Resistance and continuation shelves remain historical audit only.
-            // ABNeon and market participation remain observational telemetry.
-            const _sbParticipationTelemetry = {
-              capturedAt: _sbEvaluatedAt,
-              oi: {
-                value:
-                  typeof oi30m === "number" && Number.isFinite(oi30m)
-                    ? oi30m
-                    : null,
-                source: "scanner_oi30m",
-                available: typeof oi30m === "number" && Number.isFinite(oi30m),
-              },
-              cvd: {
-                value: {
-                  cvd15m: _peStealthBrk?.lastCvd15m ?? null,
-                  cvd30m: _peStealthBrk?.lastCvd30m ?? null,
-                  cvd1h: _peStealthBrk?.lastCvd1h ?? null,
-                  cvd4h: _peStealthBrk?.lastCvd4h ?? null,
-                },
-                source: "prescan_tracker",
-                available: [
-                  _peStealthBrk?.lastCvd15m,
-                  _peStealthBrk?.lastCvd30m,
-                  _peStealthBrk?.lastCvd1h,
-                  _peStealthBrk?.lastCvd4h,
-                ].some((value) => typeof value === "boolean"),
-              },
-              spotTaker: {
-                value:
-                  _spotTaker?.available === true
-                    ? (_spotTaker.netBuyPct ?? null)
-                    : null,
-                source: "spot_taker",
-                available:
-                  _spotTaker?.available === true &&
-                  typeof _spotTaker.netBuyPct === "number" &&
-                  Number.isFinite(_spotTaker.netBuyPct),
-              },
-            };
-            // Shadow-only evidence.  This snapshot is immutable provenance for
-            // a newly-created normal quiet-zone arm; it cannot affect the
-            // selected level, allowCreate, eligibility, exits, or Telegram.
-            const _sbAbneonSnapshot = buildStealthAbneonArmSnapshotSafely({
-              frozenStealthLevel: _sbStructure.breakoutLevel,
-              candles4h: _sbFourHourCandles,
-              candles1h: _sbOneHourCandles,
-              capturedAt: _sbEvaluatedAt,
-            });
-            const _sbLegacyArm = {
-              structure: _sbStructure,
-              allowCreate: isLiveStealthBreakoutSource("stealth_legacy"),
-              levelSource: "stealth_legacy" as const,
-              legacyBreakoutLevel: _sbStructure.breakoutLevel,
-              experimentVersion: STEALTH_QUIET_ZONE_4H_EXPERIMENT_VERSION,
-            };
-            // Retired resistance methods keep their existing ARMED audit and
-            // historical entry metrics, but cannot create another setup.
-            const _sbUseContinuationShelf =
-              isLiveStealthBreakoutSource("continuation_shelf");
-            // Fast path (owner 2026-10-11): 1H Range breakout candle with spot OR
-            // aggregated futures volume >= 10x its 20-bar mean qualifies without
-            // the 30m hold. Only fresh events (<= 90 min after the close) are
-            // checked, so CoinGlass load stays bounded.
-            let _sbFastVolumePass = false;
-            const _sbFastEvent = AUTO_RANGE_1H_LIVE_ENABLED
-              ? _sbAutoRangeOneHourResult.latestUpsideBreakout
-              : null;
-            if (
-              _sbFastEvent &&
-              _sbFastEvent.breakoutCloseTime <= _sbEvaluatedAt &&
-              _sbEvaluatedAt - _sbFastEvent.breakoutCloseTime <= 90 * 60_000
-            ) {
-              try {
-                const _sbFastVol = await checkStealthVolumeGate(
-                  symbol,
-                  _sbFastEvent.breakoutCloseTime - 60 * 60_000,
-                  "1h",
-                );
-                _sbFastVolumePass =
-                  (_sbFastVol.futuresRatio ?? 0) >= 10 ||
-                  (_sbFastVol.spotRatio ?? 0) >= 10;
-                if (_sbFastVolumePass) {
-                  logger.info(
-                    {
-                      symbol,
-                      futuresRatio: _sbFastVol.futuresRatio,
-                      spotRatio: _sbFastVol.spotRatio,
-                    },
-                    "Stealth 1H Range fast volume path (>=10x)",
-                  );
-                }
-              } catch (err) {
-                logger.debug(
-                  { err, symbol },
-                  "Stealth fast volume path unavailable",
-                );
-              }
-            }
-            // One aggregated-volume request per interval for all arm evaluations
-            // of this symbol (legacy, shelf, 1H primary and secondary).
-            const _sbVolumeCandles1h = Math.max(
-              _sbOneHourCandles.length,
-              _sbAutoRangeOneHourCandles.length,
-            );
-            const [_sbPrefetchVol1h, _sbPrefetchVol4h] = await Promise.all([
-              _sbVolumeCandles1h > 0
-                ? getAggFuturesVolumeByInterval(
-                    symbol,
-                    "1h",
-                    Math.min(4500, _sbVolumeCandles1h + 5),
-                  ).catch(() => null)
-                : Promise.resolve(null),
-              _sbFourHourCandles.length > 0
-                ? getAggFuturesVolumeByInterval(
-                    symbol,
-                    "4h",
-                    Math.min(4500, _sbFourHourCandles.length + 5),
-                  ).catch(() => null)
-                : Promise.resolve(null),
-            ]);
-            const _sbPrefetchedVolumes = {
-              "1h": _sbPrefetchVol1h,
-              "4h": _sbPrefetchVol4h,
-            };
-            const [_sbLegacyArmed, _sbShelfArmed, _sbRangeOneHourPrimary] =
-              await Promise.all([
-                evaluateDurableStealthArm({
-                  symbol,
-                  structure: _sbLegacyArm.structure,
-                  breakoutCandles4h: _sbFourHourCandles,
-                  breakoutCandles1h: _sbOneHourCandles,
-                  refinementCandles: _sbThirtyMinuteCandles,
-                  abneonSnapshot: _sbAbneonSnapshot,
-                  evaluatedAt: _sbEvaluatedAt,
-                  allowCreate:
-                    !isRangeOnlySupplemental && _sbLegacyArm.allowCreate,
-                  levelSource: _sbLegacyArm.levelSource,
-                  legacyBreakoutLevel: _sbLegacyArm.legacyBreakoutLevel,
-                  experimentVersion: _sbLegacyArm.experimentVersion,
-                  technicalMode: "closed_1h_30m",
-                  atr: _sbAtr ?? undefined,
-                  participationTelemetry: _sbParticipationTelemetry,
-                  prefetchedVolumes: _sbPrefetchedVolumes,
-                }),
-                evaluateDurableStealthArm({
-                  symbol,
-                  structure: _sbContinuationShelf,
-                  breakoutCandles4h: _sbFourHourCandles,
-                  breakoutCandles1h: _sbOneHourCandles,
-                  refinementCandles: _sbThirtyMinuteCandles,
-                  evaluatedAt: _sbEvaluatedAt,
-                  allowCreate:
-                    !isRangeOnlySupplemental && _sbUseContinuationShelf,
-                  levelSource: "continuation_shelf",
-                  legacyBreakoutLevel: _sbLegacyArm.legacyBreakoutLevel,
-                  experimentVersion: STEALTH_QUIET_ZONE_4H_EXPERIMENT_VERSION,
-                  technicalMode: "closed_1h_30m",
-                  atr: _sbAtr ?? undefined,
-                  participationTelemetry: _sbParticipationTelemetry,
-                  prefetchedVolumes: _sbPrefetchedVolumes,
-                }),
-                AUTO_RANGE_1H_LIVE_ENABLED
-                  ? evaluateOneHourRangeArm({
-                      symbol,
-                      slot: "primary",
-                      structure: _sbAutoRangeOneHourStructure,
-                      fourHourCandles: _sbFourHourCandles,
-                      oneHourCandles: _sbAutoRangeOneHourCandles,
-                      refinementCandles: _sbThirtyMinuteCandles,
-                      evaluatedAt: _sbEvaluatedAt,
-                      allowCreate: _sbAutoRangeOneHourIdentity !== null,
-                      legacyBreakoutLevel: _sbLegacyArm.legacyBreakoutLevel,
-                      participationTelemetry: _sbParticipationTelemetry,
-                      identity: _sbAutoRangeOneHourIdentity,
-                      result: _sbAutoRangeOneHourResult,
-                      fastVolumePass: _sbFastVolumePass,
-                      prefetchedVolumes: _sbPrefetchedVolumes,
-                    })
-                  : Promise.resolve({
-                      status: "not_armed" as const,
-                      reason: "creation_blocked" as const,
-                    }),
-              ]);
-            // Second live arm (owner 2026-10-19): the detector shows a confirmed
-            // range that differs from the primary arm's range. The primary stays
-            // under its own rule (17.10); the new range gets its own arm.
-            // Maximum two live arms per symbol.
-            let _sbRangeOneHourSecondary: Awaited<
-              ReturnType<typeof evaluateOneHourRangeArm>
-            > | null = null;
-            if (AUTO_RANGE_1H_LIVE_ENABLED) {
-              const _sbPrimaryIdentity =
-                "arm" in _sbRangeOneHourPrimary
-                  ? _sbRangeOneHourPrimary.arm.autoRangeIdentity
-                  : undefined;
-              const _sbNeedsSecondary =
-                _sbAutoRangeOneHourIdentity !== null &&
-                _sbAutoRangeOneHourResult.status === "ready" &&
-                _sbPrimaryIdentity !== undefined &&
-                _sbPrimaryIdentity !== null &&
-                !sameStealthAutoRangeInstance(
-                  _sbPrimaryIdentity,
-                  _sbAutoRangeOneHourIdentity,
-                );
-              if (_sbNeedsSecondary || secondaryOneHourArmSymbols.has(symbol)) {
-                _sbRangeOneHourSecondary = await evaluateOneHourRangeArm({
-                  symbol,
-                  slot: "secondary",
-                  structure: _sbAutoRangeOneHourStructure,
-                  fourHourCandles: _sbFourHourCandles,
-                  oneHourCandles: _sbAutoRangeOneHourCandles,
-                  refinementCandles: _sbThirtyMinuteCandles,
-                  evaluatedAt: _sbEvaluatedAt,
-                  allowCreate: _sbNeedsSecondary,
-                  legacyBreakoutLevel: _sbLegacyArm.legacyBreakoutLevel,
-                  participationTelemetry: _sbParticipationTelemetry,
-                  identity: _sbAutoRangeOneHourIdentity,
-                  result: _sbAutoRangeOneHourResult,
-                  fastVolumePass: _sbFastVolumePass,
-                  prefetchedVolumes: _sbPrefetchedVolumes,
-                });
-              }
-            }
-            // The fire pipeline consumes one 1H result: the primary, unless only
-            // the secondary arm has a confirmed breakout.
-            const _sbRangeOneHourArmed =
-              _sbRangeOneHourPrimary.status !== "qualified" &&
-              _sbRangeOneHourSecondary?.status === "qualified"
-                ? _sbRangeOneHourSecondary
-                : _sbRangeOneHourPrimary;
-            const _sbQualifiedVenueConfirmation =
-              selectAutoRangeVenueConfirmation(
-                _sbAutoRangeVenueCandidates.flatMap((candidate) => {
-                  const armed = _sbRangeArmedEarlyByVenue.get(candidate.venue);
-                  if (
-                    armed?.status !== "qualified" ||
-                    armed.decision.status !== "qualified" ||
-                    !armed.arm.autoRangeIdentity
-                  ) {
-                    return [];
-                  }
-                  return [
-                    {
-                      status: "confirmed" as const,
-                      venue: candidate.venue,
-                      symbol,
-                      upper: armed.arm.autoRangeIdentity.upper,
-                      lower: armed.arm.autoRangeIdentity.lower,
-                      breakoutCloseTime: armed.decision.firstCrossAt,
-                      previouslyConfirmedVenues:
-                        armed.arm.autoRangeIdentity.confirmingVenues,
-                    },
-                  ];
-                }),
-              );
-            if (_sbQualifiedVenueConfirmation) {
-              const confirmingArmIds = _sbAutoRangeVenueCandidates.flatMap(
-                (candidate) => {
-                  const armed = _sbRangeArmedEarlyByVenue.get(candidate.venue);
-                  if (
-                    armed?.status !== "qualified" ||
-                    armed.decision.status !== "qualified" ||
-                    !armed.arm.autoRangeIdentity
-                  ) {
-                    return [];
-                  }
-                  const key = buildAutoRangeLifecycleKey(symbol, {
-                    upper: armed.arm.autoRangeIdentity.upper,
-                    lower: armed.arm.autoRangeIdentity.lower,
-                    breakoutCloseTime: armed.decision.firstCrossAt,
-                  });
-                  return key === _sbQualifiedVenueConfirmation.lifecycleKey
-                    ? [armed.armId]
-                    : [];
-                },
-              );
-              try {
-                await persistStealthAutoRangeConfirmingVenues({
-                  armIds: confirmingArmIds,
-                  venues: _sbQualifiedVenueConfirmation.confirmingVenues,
-                });
-              } catch (error) {
-                logger.warn(
-                  {
-                    symbol,
-                    venues: _sbQualifiedVenueConfirmation.confirmingVenues,
-                    error,
-                  },
-                  "Unable to persist immutable Range venue provenance on arms",
-                );
-              }
-            }
-            const _sbSelectedRangeVenue =
-              _sbQualifiedVenueConfirmation?.selectedVenue ??
-              _sbAutoRangeVenueCandidates.find((candidate) =>
-                _sbRangeArmedEarlyByVenue.has(candidate.venue),
-              )?.venue ??
-              "bingx";
-            const _sbRangeArmedResult =
-              _sbRangeArmedEarlyByVenue.get(_sbSelectedRangeVenue) ??
-              (_sbSelectedRangeVenue === "bingx" ? _sbRangeArmedEarly : null);
-            const _sbRangeArmed = _sbRangeArmedResult ?? {
-              status: "not_armed" as const,
-              reason: "creation_blocked" as const,
-            };
-            // Historical resistance arms still advance their audit/expiry above,
-            // but only the frozen 4H Range arm may become a new signal.
-            // The live 1H Range arm must be consumed too: it is created and
-            // advanced above, so ignoring its result leaves qualified arms to
-            // expire unclaimed.
-            const _sbWinner =
-              AUTO_RANGE_1H_LIVE_ENABLED &&
-              _sbRangeOneHourArmed.status === "qualified"
-                ? _sbRangeOneHourArmed
-                : AUTO_RANGE_LIVE_ENABLED &&
-                    _sbRangeArmed.status === "qualified"
-                  ? _sbRangeArmed
-                  : null;
-            const _sbDeduplicatedArmIds: number[] = [];
-            if (_sbWinner) {
-              for (const other of [_sbRangeOneHourArmed, _sbRangeArmed]) {
-                if (
-                  other.status === "qualified" &&
-                  other.armId !== _sbWinner.armId
-                ) {
-                  _sbDeduplicatedArmIds.push(other.armId);
-                }
-              }
-            }
-            const _sbArmed =
-              _sbWinner ??
-              (_sbRangeOneHourArmed.status !== "not_armed" &&
-              _sbRangeOneHourArmed.status !== "terminal_structure" &&
-              (_sbRangeArmed.status === "not_armed" ||
-                _sbRangeArmed.status === "terminal_structure")
-                ? _sbRangeOneHourArmed
-                : _sbRangeArmed);
-            const _sbSelectedRangeCandidate =
-              _sbAutoRangeVenueCandidates.find(
-                (candidate) => candidate.venue === _sbSelectedRangeVenue,
-              ) ?? null;
-            const _sbEvaluationStructure =
-              "arm" in _sbArmed &&
-              _sbArmed.arm.levelSource === "continuation_shelf"
-                ? _sbContinuationShelf
-                : "arm" in _sbArmed &&
-                    _sbArmed.arm.levelSource === "auto_range_1h"
-                  ? _sbAutoRangeOneHourStructure
-                  : "arm" in _sbArmed &&
-                      _sbArmed.arm.levelSource === "auto_range_4h"
-                    ? (_sbSelectedRangeCandidate?.structure ??
-                      _sbAutoRangeStructure)
-                    : _sbStructure;
-            const _sbFrozenLevel =
-              "arm" in _sbArmed
-                ? _sbArmed.arm.breakoutLevel
-                : _sbEvaluationStructure.breakoutLevel;
-            const _sbOneHour = confirmStealthOneHourBreakout(
-              { breakoutLevel: _sbFrozenLevel },
-              _sbArmed.status !== "not_armed" &&
-                "arm" in _sbArmed &&
-                _sbArmed.arm.levelSource === "auto_range_4h"
-                ? (_sbSelectedRangeCandidate?.oneHourCandles ??
-                    _sbOneHourCandles)
-                : _sbOneHourCandles,
-            );
-            const _sbThirtyMinute = refineStealthBreakoutEntry(
-              { breakoutLevel: _sbFrozenLevel },
-              _sbThirtyMinuteCandles,
-            );
-            const _sbCvd15m = _peStealthBrk?.lastCvd15m ?? null;
-            const _sbCvd30m = _peStealthBrk?.lastCvd30m ?? null;
-            const _sbCvd1h = _peStealthBrk?.lastCvd1h ?? null;
-            const _sbCvd4h = _peStealthBrk?.lastCvd4h ?? null;
-            const _sbSpotTakerNetBuy =
-              _spotTaker?.available === true
-                ? (_spotTaker.netBuyPct ?? null)
-                : null;
-            const _sbCvdPositive = [
-              _sbCvd15m,
-              _sbCvd30m,
-              _sbCvd1h,
-              _sbCvd4h,
-            ].some((value) => value === true);
-            // Technical-only mode: keep these flow values for logs
-            // and later calibration, but do not use them as a firing gate.
-            const _sbFlow = {
-              oi: oi30m !== null && oi30m > 0,
-              cvd: _sbCvdPositive,
-              spotTaker: _sbSpotTakerNetBuy !== null && _sbSpotTakerNetBuy > 0,
-            };
-            const _sbFlowConfirmations = [
-              _sbFlow.oi ? "oi30m" : null,
-              _sbFlow.cvd ? "cvd" : null,
-              _sbFlow.spotTaker ? "spot_taker" : null,
-            ].filter((value): value is string => value !== null);
-            // Reaching this point means the scanner's participation, OI, and
-            // price-risk gates have not rejected the symbol.
-            // Owner 2026-10-17 (BROCCOLIF3B): a qualified arm must not fire on a
-            // breakout whose trigger candle closed hours ago (fired 35h late).
-            const _sbTriggerAt =
-              _sbArmed.status === "qualified" &&
-              "confirmation" in _sbArmed.decision
-                ? (_sbArmed.decision.confirmation.triggerCandle?.time ?? null)
-                : null;
-            const _sbBreakoutStale =
-              _sbTriggerAt !== null &&
-              Date.now() - (_sbTriggerAt + 60 * 60 * 1000) >
-                STEALTH_FIRE_WINDOW_MS;
-            const _sbPreVolumeFire =
-              !_sbBreakoutStale &&
-              _sbArmed.status === "qualified" &&
-              canDeliverQualifiedRangeArm(_sbArmed, true) &&
-              isLiveStealthBreakoutSource(_sbArmed.arm.levelSource);
-            // Breakout-candle gate (CoinGlass aggregated): futures >=2x, spot >=2x, bullish.
-            // Missing data blocks the entry.
-            const _sbVolumeGateBase = _sbPreVolumeFire
-              ? await checkStealthCandleGate(
-                  symbol,
-                  _sbArmed.status === "qualified" &&
-                    "confirmation" in _sbArmed.decision
-                    ? (_sbArmed.decision.confirmation.triggerCandle?.time ??
-                        null)
-                    : null,
-                  _sbArmed.status === "qualified" &&
-                    _sbArmed.arm.levelSource === "auto_range_4h"
-                    ? "4h"
-                    : "1h",
-                  _sbArmed.status === "qualified"
-                    ? (_sbArmed.arm.autoRangeIdentity ?? null)
-                    : null,
-                )
-              : null;
-            // Momentum filter (owner 2026-10-10): a crossing whose 24h move is
-            // already >=4% passes even when the candle body is below the impulse
-            // threshold. The OI30m >= +0.04% condition was dropped the same day:
-            // on 309 replayed 1H crossings (28 reached +10% first, 57 hit -8%
-            // first) "body>=5 OR p24h>=4" caught 15/28 winners with 14 losses vs
-            // 9/28 and 12 losses with the OI condition; OI was also unknown for
-            // a third of crossings. Unavailable data or a
-            // non-bullish candle never passes this way.
-            const _sbMomentumCtx =
-              _pdbCtx.value !== null && _pdbCtx.value.symbol === symbol
-                ? _pdbCtx.value
-                : null;
-            const _sbMomentumPass =
-              _sbVolumeGateBase !== null &&
-              !_sbVolumeGateBase.pass &&
-              _sbVolumeGateBase.reason !== "candle_not_bullish" &&
-              _sbVolumeGateBase.reason !== "unavailable" &&
-              _sbVolumeGateBase.reason !== "futures_volume_unavailable" &&
-              _sbVolumeGateBase.reason !== "spot_volume_unavailable" &&
-              _sbMomentumCtx?.price24h != null &&
-              _sbMomentumCtx.price24h >= 4;
-            const _sbVolumeGateCandle =
-              _sbVolumeGateBase !== null && _sbMomentumPass
-                ? {
-                    ..._sbVolumeGateBase,
-                    pass: true,
-                    reason: "momentum_filter_pass" as const,
-                  }
-                : _sbVolumeGateBase;
-            // Owner 2026-10-15: aggregated futures AND spot volume >= 1x.
-            const _sbLiveVolume =
-              _sbVolumeGateCandle?.pass === true &&
-              _sbArmed.status === "qualified" &&
-              "confirmation" in _sbArmed.decision &&
-              _sbArmed.decision.confirmation.triggerCandle?.time != null
-                ? await checkStealthVolumeGate(
-                    symbol,
-                    _sbArmed.decision.confirmation.triggerCandle.time,
-                    _sbArmed.arm.levelSource === "auto_range_4h" ? "4h" : "1h",
-                    Date.now(),
-                    true,
-                  )
-                : null;
-            const _sbVolumeGate =
-              _sbVolumeGateCandle !== null && _sbLiveVolume !== null
-                ? applyStealthLiveVolumeRule(
-                    _sbVolumeGateCandle,
-                    _sbLiveVolume,
-                    getSpotMarketStatus(
-                      applyCgAlias(symbol.split("-")[0]!.toUpperCase()),
-                    ) === "absent",
-                  )
-                : _sbVolumeGateCandle;
-            if (_sbPreVolumeFire && _sbArmed.status === "qualified") {
-              const _sbPe = prescanTracker.get(symbol);
-              const _sbCtx =
-                _pdbCtx.value !== null && _pdbCtx.value.symbol === symbol
-                  ? _pdbCtx.value
-                  : null;
-              void dbWriteBestEffort("stealth/decision-metrics", () =>
-                recordStealthDecisionMetrics({
-                  armId: _sbArmed.armId,
-                  symbol,
-                  levelSource: _sbArmed.arm.levelSource,
-                  triggerCandleAt:
-                    "confirmation" in _sbArmed.decision
-                      ? (_sbArmed.decision.confirmation.triggerCandle?.time ??
-                        null)
-                      : null,
-                  outcome: _sbVolumeGate?.pass ? "gate_pass" : "gate_fail",
-                  metrics: {
-                    oi30m: oi30m ?? null,
-                    oi1h: _sbPe?.lastOi1h ?? null,
-                    oi4h: _sbPe?.lastOi4h ?? null,
-                    cvd15m: _sbCvd15m,
-                    cvd30m: _sbCvd30m,
-                    cvd1h: _sbCvd1h,
-                    cvd4h: _sbCvd4h,
-                    spotTakerNetBuyPct: _sbSpotTakerNetBuy,
-                    whaleIndex: _sbPe?.lastWhaleIndex ?? null,
-                    volMult: _sbCtx?.volMult ?? null,
-                    price24h: _sbCtx?.price24h ?? null,
-                    entryPrice: _sbCtx?.entryPrice ?? null,
-                    frozenLevel: _sbArmed.arm.breakoutLevel,
-                    volumeGate: _sbVolumeGate,
-                  },
-                }),
-              );
-            }
-            if (_sbVolumeGate && !_sbVolumeGate.pass) {
-              logger.info(
-                {
-                  symbol,
-                  futuresRatio: _sbVolumeGate.futuresRatio,
-                  spotRatio: _sbVolumeGate.spotRatio,
-                  reason: _sbVolumeGate.reason,
-                  bodyPct: _sbVolumeGate.bodyPct,
-                  source: _sbVolumeGate.source,
-                  diagnostics: _sbVolumeGate.diagnostics,
-                },
-                "Stealth breakout held: breakout candle failed body / range-width / bullish rule",
-              );
-            }
-            // Owner order 2026-10-15: the wider-active-range veto is removed.
-            // Independent re-check (owner order 2026-10-07, SAND): the frozen 1H
-            // range must be the one a fresh Pine replay actually shows.
-            const _sbRangeRecheck =
-              _sbPreVolumeFire &&
-              _sbVolumeGate?.pass === true &&
-              _sbArmed.status === "qualified" &&
-              _sbArmed.arm.levelSource === "auto_range_1h" &&
-              _sbArmed.arm.autoRangeIdentity
-                ? await recheckFrozenOneHourRange(
-                    symbol,
-                    _sbArmed.arm.autoRangeIdentity,
-                  )
-                : null;
-            // Owner decision 2026-10-10: replay is path-dependent. Only a replay
-            // that shows a DIFFERENT range blocks; no-breakout/unavailable replay
-            // no longer kills a qualified breakout of the frozen level.
-            if (_sbRangeRecheck && !_sbRangeRecheck.ok) {
-              logger.warn(
-                {
-                  symbol,
-                  reason: _sbRangeRecheck.reason,
-                  detail: _sbRangeRecheck.detail,
-                },
-                "Stealth breakout held: frozen 1H range not confirmed by fresh replay",
-              );
-            }
-            // Owner 2026-10-15 (AT): the broken level must coincide with an
-            // SRv2 zone (1% tolerance); a line inside a larger range is not a
-            // breakout level.
-            const _sbSrv2 =
-              _sbPreVolumeFire &&
-              _sbVolumeGate?.pass === true &&
-              _sbArmed.status === "qualified"
-                ? await checkStealthLevelOnSrv2(
-                    symbol,
-                    _sbArmed.arm.breakoutLevel,
-                    _sbArmed.arm.levelSource === "auto_range_4h" ? "4h" : "1h",
-                  )
-                : null;
-            if (_sbSrv2 && !_sbSrv2.ok) {
-              logger.warn(
-                { symbol, reason: _sbSrv2.reason, detail: _sbSrv2.detail },
-                "Stealth breakout held: level not on an SRv2 zone",
-              );
-            }
-            // A breakout whose live price is back below the frozen level is not
-            // a breakout (PARTI 2026-10-13: entered 2.7% below the level; 73% of
-            // below-level 60d entries were later closed neutral as false).
-            const _sbLivePrice = Number.parseFloat(ticker.lastPrice);
-            const _sbPriceBelowFrozenLevel =
-              _sbArmed.status === "qualified" &&
-              Number.isFinite(_sbLivePrice) &&
-              _sbLivePrice > 0 &&
-              _sbLivePrice < _sbArmed.arm.breakoutLevel;
-            // Owner 2026-10-18: 1H breakout candle must close >=1% above the range
-            // top with body >= 1 ATR14. Missing data fails open and is journaled.
-            const _sbQuality =
-              _sbPreVolumeFire &&
-              _sbVolumeGate?.pass === true &&
-              _sbArmed.status === "qualified" &&
-              _sbArmed.arm.levelSource === "auto_range_1h"
-                ? evaluateBreakoutQuality(
-                    _sbOneHourCandles,
-                    _sbTriggerAt,
-                    _sbArmed.arm.autoRangeIdentity?.upper ?? null,
-                  )
-                : null;
-            const _sbFilterBlocked = _sbQuality?.pass === false;
-            // Owner 2026-10-22: spot CVD 4h > 0 is a mandatory Stealth entry
-            // condition (unknown CVD blocks; the arm stays qualified and is
-            // re-evaluated next cycle).
-            // Owner 2026-10-22: CVD4h > 0 removed (no edge in 3 time folds).
-            // Replaced by aggregated OI 1h at the breakout candle close > 1.28%;
-            // unknown OI blocks and the qualified arm is re-evaluated later.
-            // Owner 2026-10-22: Range height (top-bottom)/bottom must exceed 4.5%;
-            // narrow ranges almost never give a working breakout. Unknown
-            // bounds block (arm stays qualified).
-            const _sbRangeIdentity =
-              _sbArmed.status === "qualified"
-                ? (_sbArmed.arm.autoRangeIdentity ?? null)
-                : null;
-            const _sbRangeHeightPct =
-              _sbRangeIdentity &&
-              _sbRangeIdentity.lower > 0 &&
-              _sbRangeIdentity.upper > _sbRangeIdentity.lower
-                ? ((_sbRangeIdentity.upper - _sbRangeIdentity.lower) /
-                    _sbRangeIdentity.lower) *
-                  100
-                : null;
-            // Owner 2026-10-23: height gate replaced by OI 4h > 4.6% and
-            // 1H volume ratio > 1.01x (height stays telemetry only).
-            const _sbOneHourVolumeRatio =
-              _sbArmed.status === "qualified" &&
-              "oneHourVolume" in _sbArmed.decision
-                ? (_sbArmed.decision.oneHourVolume?.ratio ?? null)
-                : null;
-            const _sbVolRatioBlocked = !stealth1hVolumeRatioPasses(
-              _sbOneHourVolumeRatio,
-            );
-            const _sbOi4hAtBreakout =
-              _sbPreVolumeFire &&
-              _sbVolumeGate?.pass === true &&
-              !_sbFilterBlocked &&
-              !_sbVolRatioBlocked &&
-              _sbArmed.status === "qualified"
-                ? await getStealthOi4hAtBreakout(
-                    symbol,
-                    "firstCrossAt" in _sbArmed.decision &&
-                      typeof _sbArmed.decision.firstCrossAt === "number"
-                      ? _sbArmed.decision.firstCrossAt
-                      : (_sbTriggerAt ?? 0) + 60 * 60 * 1000,
-                  )
-                : null;
-            const _sbOiBlocked = !stealthOi4hPasses(_sbOi4hAtBreakout);
-            const isStealthBreakout =
-              STEALTH_LEGACY_DETECTION_LIVE &&
-              _sbPreVolumeFire &&
-              (_sbVolumeGate?.pass ?? false) &&
-              !_sbFilterBlocked &&
-              !_sbOiBlocked &&
-              !_sbVolRatioBlocked &&
-              // Owner decision 2026-10-13: a fresh-replay range mismatch no
-              // longer blocks (it blocked BATON +35% and AIOT +15%); the recheck
-              // result is recorded with the decision metrics instead.
-              !_sbPriceBelowFrozenLevel;
-            // Owner 2026-10-17 (AGT): SRv2 level check is observation-only.
-            isStealthTechnicalFire =
-              isStealthTechnicalFire || isStealthBreakout;
-            const _sbDecisionMetrics =
-              _sbArmed.status === "qualified" &&
-              _sbArmed.decision.status === "qualified"
-                ? (() => {
-                    const confirmationTimes =
-                      _sbArmed.decision.refinement.confirmationCandleTimes;
-                    const confirmationAt =
-                      _sbArmed.decision.refinement.confirmationAt;
-                    const entryCandleTime =
-                      confirmationTimes[confirmationTimes.length - 1] ?? null;
-                    const entryCandle =
-                      entryCandleTime === null
-                        ? null
-                        : (_sbThirtyMinuteCandles.find(
-                            (candle) => candle.time === entryCandleTime,
-                          ) ?? null);
-                    const _sbWidthDiag = _sbVolumeGate?.diagnostics
-                      ?.find((d) => d.startsWith("range_width_pct:"))
-                      ?.split(":")[1];
-                    const _sbScore = calcStealthScore({
-                      confirmDistPct:
-                        _sbArmed.decision.refinement.distanceFromLevelPct,
-                      oneHourVolumeRatio:
-                        "oneHourVolume" in _sbArmed.decision
-                          ? (_sbArmed.decision.oneHourVolume?.ratio ?? null)
-                          : null,
-                      rangeWidthPct:
-                        _sbWidthDiag !== undefined
-                          ? Number(_sbWidthDiag)
-                          : null,
-                      gateBodyPct: _sbVolumeGate?.bodyPct ?? null,
-                      futVolMult: _sbVolumeGate?.futuresRatio ?? null,
-                      spotVolMult: _sbVolumeGate?.spotRatio ?? null,
-                      p24h: price24hChange,
-                      oi4h: _peStealthBrk?.lastOi4h ?? null,
-                      cvd4h:
-                        _sbCvd4h === null || _sbCvd4h === undefined
-                          ? null
-                          : _sbCvd4h
-                            ? 1
-                            : 0,
-                    });
-                    return {
-                      stealthScore: _sbScore,
-                      stealthOi4hAtBreakout: _sbOi4hAtBreakout,
-                      stealthOneHourVolumeRatio: _sbOneHourVolumeRatio,
-                      stealthRangeHeightPct: _sbRangeHeightPct,
-                      stealthVolumeGate: _sbVolumeGate,
-                      stealthRangeRecheck: _sbRangeRecheck
-                        ? _sbRangeRecheck.ok
-                          ? { ok: true }
-                          : {
-                              ok: false,
-                              reason: _sbRangeRecheck.reason,
-                              detail: _sbRangeRecheck.detail,
-                            }
-                        : null,
-                      stealthWindowShadow: {
-                        version: "stealth-30m-hold-v1",
-                        frozenLevel: _sbArmed.arm.breakoutLevel,
-                        firstCrossAt: _sbArmed.decision.firstCrossAt,
-                        confirmationAt,
-                        hypotheticalEntryAt: confirmationAt,
-                        confirmationCandleTimes: confirmationTimes,
-                        hypotheticalEntryPrice: entryCandle?.close ?? null,
-                        stopCandidatesPct: [6, 8, 10],
-                        sameCandlePolicy: "stop_first",
-                        evaluationSource: "pattern_backfill_candles_15m",
-                      },
-                    };
-                  })()
-                : undefined;
-            const _sbArmForDiagnostics =
-              "arm" in _sbArmed ? _sbArmed.arm : null;
-            const _sbStealthDecisionMetrics = {
-              armStatus: _sbArmed.status,
-              armReason:
-                "waitingReason" in _sbArmed
-                  ? _sbArmed.waitingReason
-                  : "reason" in _sbArmed
-                    ? _sbArmed.reason
-                    : null,
-              armId: "armId" in _sbArmed ? _sbArmed.armId : null,
-              levelSource: _sbArmForDiagnostics?.levelSource ?? null,
-              frozenLevel: _sbArmForDiagnostics?.breakoutLevel ?? null,
-              structureStatus: _sbStructure.status,
-              structureReason:
-                "reason" in _sbStructure ? _sbStructure.reason : null,
-              hasQuietZone: Boolean(_sbStructure.quietZone),
-              breakout4hStatus: _sbOneHour.status,
-              refinement30mStatus: _sbThirtyMinute.status,
-              triggerCandleAt: _sbTriggerAt,
-              preVolumeFire: _sbPreVolumeFire,
-              volumeGate: _sbVolumeGate,
-              breakoutQuality: _sbQuality,
-              oi4hAtBreakout: _sbOi4hAtBreakout,
-              oi4hGatePassed: !_sbOiBlocked,
-              oneHourVolumeRatio: _sbOneHourVolumeRatio,
-              oneHourVolumeGatePassed: !_sbVolRatioBlocked,
-              rangeRecheck: _sbRangeRecheck,
-              srv2Observation: _sbSrv2,
-              livePrice: Number.isFinite(_sbLivePrice) ? _sbLivePrice : null,
-              livePriceBelowFrozenLevel: _sbPriceBelowFrozenLevel,
-              passedFireDecision: isStealthBreakout,
-              decisionMetrics: _sbDecisionMetrics ?? null,
-            };
-            const _sbContext = _pdbCtx.value;
-            if (_sbContext?.symbol === symbol) {
-              _pdbCtx.value = Object.freeze({
-                ..._sbContext,
-                patternDecisionMetrics: {
-                  ...(_sbContext.patternDecisionMetrics ?? {}),
-                  stealth_breakout: _sbStealthDecisionMetrics,
-                },
-              });
-            }
-
             // ── PRICE LED MOMENTUM (Архетип C): spot-led momentum ─────────────────────
             // Цена уже движется вверх, а spot-flow и CVD подтверждают импульс.
             // OI и Whale Index сохраняются в entry-метриках, но не являются gate.
@@ -12868,8 +10874,6 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
             // pre-check и почему не прошёл. _pdbPass ставится в точке реального срабатывания.
             // _symRej пишет per-symbol reject reason для scan_reject_log (аудит "почему не поймали X").
             {
-              // Используем prescanTracker.get() напрямую вместо _pe1 — _pe1 объявлен ниже по коду (TDZ).
-              const _prcCycles = prescanTracker.get(symbol)?.cycleCount ?? 0;
               _pdbCheck("neon_support_bounce");
               if (_neonSupportBounceEvent !== null) {
                 _pdbPass("neon_support_bounce");
@@ -12933,366 +10937,12 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
                 });
               }
 
-              // stealth_breakout — quiet zone → fresh technical breakout (Архетип E)
-              _pdbCheck("stealth_breakout");
-              if (isStealthBreakout) {
-                _pdbPass("stealth_breakout");
-                if (_sbArmed.status === "qualified") {
-                  void dbWriteBestEffort("stealth/verdict", () =>
-                    recordStealthVerdict({
-                      armId: _sbArmed.armId,
-                      symbol,
-                      levelSource: _sbArmed.arm.levelSource,
-                      verdict: "fire_candidate",
-                      reason: "all_gates_passed",
-                      details: {
-                        triggerTime: _sbTriggerAt,
-                        level: _sbArmed.arm.breakoutLevel,
-                        livePrice: _sbLivePrice,
-                        quality: _sbQuality,
-                      },
-                    }),
-                  );
-                }
-              } else if (_sbVolumeGate && !_sbVolumeGate.pass) {
-                // Arm stays qualified; volume may arrive on a later cycle.
-                const _sbRejectCode =
-                  _sbVolumeGate.reason === "stealth_spot_volume_unavailable"
-                    ? "stealth_spot_volume_unavailable"
-                    : "breakout_candle_not_impulse";
-                // Record the actual measured ratios first (dedup keeps this row).
-                {
-                  const ctx = _pdbCtx.value;
-                  const same =
-                    ctx !== null && ctx.symbol === symbol ? ctx : null;
-                  _symRej(
-                    symbol,
-                    "stealth_breakout",
-                    _sbRejectCode,
-                    same?.oi30m ?? null,
-                    same?.volMult ?? null,
-                    same?.price24h ?? null,
-                    same?.prescanCycles ?? null,
-                    "deferred",
-                    {
-                      stealthVolumeGate: {
-                        futuresRatio: _sbVolumeGate.futuresRatio,
-                        spotRatio: _sbVolumeGate.spotRatio,
-                        bodyPct: _sbVolumeGate.bodyPct,
-                        gateReason: _sbVolumeGate.reason,
-                        source: _sbVolumeGate.source,
-                        diagnostics: _sbVolumeGate.diagnostics ?? null,
-                        triggerTime: _sbVolumeGate.triggerTime,
-                        // After applyStealthLiveVolumeRule these are the
-                        // futures/spot VOLUME-RATIO thresholds (not body/width).
-                        minFuturesVolumeRatio: _sbVolumeGate.futuresThreshold,
-                        minSpotVolumeRatio: _sbVolumeGate.spotThreshold,
-                      },
-                    },
-                    same?.entryPrice ?? null,
-                  );
-                }
-                if (_sbArmed.status === "qualified") {
-                  void dbWriteBestEffort("stealth/last-blocker", () =>
-                    recordStealthQualifiedBlocker(
-                      _sbArmed.armId,
-                      `${_sbRejectCode}:${_sbVolumeGate.reason}`,
-                    ),
-                  );
-                  void dbWriteBestEffort("stealth/verdict", () =>
-                    recordStealthVerdict({
-                      armId: _sbArmed.armId,
-                      symbol,
-                      levelSource: _sbArmed.arm.levelSource,
-                      verdict: "rejected",
-                      reason: `${_sbRejectCode}:${_sbVolumeGate.reason}`,
-                      details: {
-                        triggerTime: _sbVolumeGate.triggerTime,
-                        bodyPct: _sbVolumeGate.bodyPct,
-                        futuresRatio: _sbVolumeGate.futuresRatio,
-                        spotRatio: _sbVolumeGate.spotRatio,
-                        source: _sbVolumeGate.source,
-                        missing: _sbVolumeGate.diagnostics ?? null,
-                      },
-                    }),
-                  );
-                }
-                _pdbReject("stealth_breakout", _sbRejectCode, {
-                  decisionKind: "deferred",
-                });
-              } else if (_sbArmed.status === "qualified") {
-                // Persist the exact blocker; a generic "paused" hid why a
-                // qualified breakout was not delivered.
-                const _sbPausedReason = _sbBreakoutStale
-                  ? STALE_FIRE_WINDOW_REASON
-                  : !_sbPreVolumeFire
-                    ? "qualified_fire_gate_closed"
-                    : _sbFilterBlocked
-                      ? "filter_dist_body"
-                      : _sbVolRatioBlocked
-                        ? _sbOneHourVolumeRatio === null
-                          ? "volume_ratio_unavailable"
-                          : "volume_ratio_below_1_01"
-                        : _sbOiBlocked
-                          ? _sbOi4hAtBreakout === null
-                            ? "oi4h_unavailable"
-                            : "oi4h_below_4_6"
-                          : _sbPriceBelowFrozenLevel
-                            ? "breakout_rejected_below_level"
-                            : _sbRangeRecheck && !_sbRangeRecheck.ok
-                              ? `qualified_range_recheck_blocked:${_sbRangeRecheck.reason}`
-                              : "armed_qualified_paused";
-                const _sbPausedKind =
-                  _sbPausedReason === "qualified_fire_gate_closed" ||
-                  _sbPausedReason === "volume_ratio_unavailable" ||
-                  _sbPausedReason === "oi4h_unavailable" ||
-                  _sbPausedReason === "breakout_rejected_below_level" ||
-                  _sbPausedReason === "armed_qualified_paused"
-                    ? "deferred"
-                    : "rejected";
-                {
-                  const ctx = _pdbCtx.value;
-                  const same =
-                    ctx !== null && ctx.symbol === symbol ? ctx : null;
-                  _symRej(
-                    symbol,
-                    "stealth_breakout",
-                    _sbPausedReason,
-                    same?.oi30m ?? null,
-                    same?.volMult ?? null,
-                    same?.price24h ?? null,
-                    same?.prescanCycles ?? null,
-                    _sbPausedKind,
-                    {
-                      stealthQualifiedBlock: {
-                        reason: _sbPausedReason,
-                        preVolumeFire: _sbPreVolumeFire,
-                        recheck: _sbRangeRecheck
-                          ? _sbRangeRecheck.ok
-                            ? { ok: true }
-                            : {
-                                ok: false,
-                                reason: _sbRangeRecheck.reason,
-                                detail: _sbRangeRecheck.detail,
-                              }
-                          : null,
-                      },
-                    },
-                    same?.entryPrice ?? null,
-                  );
-                }
-                _pdbReject("stealth_breakout", _sbPausedReason, {
-                  decisionKind: _sbPausedKind,
-                });
-                await dbWriteBestEffort("stealth/last-blocker", () =>
-                  recordStealthQualifiedBlocker(
-                    _sbArmed.armId,
-                    _sbPausedReason,
-                  ),
-                );
-                // Owner order 2026-10-15: live price back below the frozen level
-                // only holds the entry this cycle. The breakout already closed
-                // above the level, so the arm stays qualified (until its retry
-                // window ends) and can still fire when price returns above it.
-                void dbWriteBestEffort("stealth/verdict", () =>
-                  recordStealthVerdict({
-                    armId: _sbArmed.armId,
-                    symbol,
-                    levelSource: _sbArmed.arm.levelSource,
-                    verdict: "held",
-                    reason: _sbPausedReason,
-                    details: {
-                      triggerTime: _sbTriggerAt,
-                      level: _sbArmed.arm.breakoutLevel,
-                      livePrice: _sbLivePrice,
-                      quality: _sbQuality,
-                      preVolumeFire: _sbPreVolumeFire,
-                    },
-                  }),
-                );
-                if (_sbBreakoutStale || _sbFilterBlocked) {
-                  const _sbCutReason = _sbFilterBlocked
-                    ? "filter_dist_body"
-                    : "stale_fire_window";
-                  await dbWriteBestEffort("stealth/cutoff-shadow", () =>
-                    recordStealthCutoff({
-                      armId: _sbArmed.armId,
-                      symbol,
-                      levelSource: _sbArmed.arm.levelSource,
-                      reason: _sbCutReason,
-                      triggerTime: _sbTriggerAt,
-                      level: _sbArmed.arm.breakoutLevel,
-                      details: {
-                        distPct: _sbQuality?.distPct ?? null,
-                        bodyAtr: _sbQuality?.bodyAtr ?? null,
-                      },
-                    }),
-                  );
-                  await consumeStealthArmLogged(
-                    _sbArmed.armId,
-                    _sbFilterBlocked
-                      ? "qualified_filter_dist_body"
-                      : STALE_FIRE_WINDOW_REASON,
-                    symbol,
-                  );
-                } else if (
-                  !_sbPriceBelowFrozenLevel &&
-                  // Owner 2026-10-23: unavailable OI/volume keeps the arm
-                  // qualified and is re-checked next cycle.
-                  !(_sbVolRatioBlocked && _sbOneHourVolumeRatio === null) &&
-                  !(
-                    !_sbVolRatioBlocked &&
-                    _sbOiBlocked &&
-                    _sbOi4hAtBreakout === null
-                  )
-                ) {
-                  await consumeStealthArmLogged(
-                    _sbArmed.armId,
-                    "qualified_live_fire_paused",
-                    symbol,
-                  );
-                }
-              } else if (_sbArmed.status === "armed") {
-                // The reason is the arm's real waiting state, tagged with the
-                // level source so 1H and 4H arms are never confused in the log.
-                const _sbWaitSource =
-                  "arm" in _sbArmed ? _sbArmed.arm.levelSource : "unknown";
-                _pdbReject(
-                  "stealth_breakout",
-                  `armed_${_sbArmed.waitingReason}:${_sbWaitSource}`,
-                  { decisionKind: "deferred" },
-                );
-              } else if (_sbArmed.status === "in_flight") {
-                _pdbReject("stealth_breakout", "armed_fire_in_flight", {
-                  decisionKind: "deferred",
-                });
-              } else if (_sbArmed.status === "invalidated") {
-                _pdbReject(
-                  "stealth_breakout",
-                  `armed_invalidated_${_sbArmed.decision.reason}`,
-                );
-              } else if (_sbArmed.status === "expired") {
-                _pdbReject("stealth_breakout", "armed_expired");
-              } else if (_sbArmed.status === "terminal_structure") {
-                _pdbReject("stealth_breakout", "armed_structure_consumed");
-              } else if (_sbArmed.status === "not_armed") {
-                const reason =
-                  AUTO_RANGE_1H_LIVE_ENABLED &&
-                  _sbAutoRangeOneHourIdentity !== null &&
-                  _sbRangeOneHourArmed.status === "not_armed"
-                    ? `range_1h_${_sbRangeOneHourArmed.reason}`
-                    : _sbAutoRangeOneHourCandles.length <
-                        AUTO_RANGE_MIN_CLOSED_CANDLES
-                      ? `range_1h_insufficient_history_${autoRangeHistoryQueue.describeHistoryState(autoRangeCacheKey(symbol, "1h"))}`
-                      : !_sbAutoRangeOneHourFresh
-                        ? "range_1h_candles_not_fresh"
-                        : _sbAutoRangeOneHourResult.status === "unknown"
-                          ? "range_1h_replay_unknown"
-                          : _sbAutoRangeOneHourIdentity === null
-                            ? "range_1h_no_confirmed_range"
-                            : `range_1h_${_sbArmed.reason}`;
-                const decisionKind =
-                  reason.includes("insufficient_history") ||
-                  reason.endsWith("_candles_not_fresh") ||
-                  reason.endsWith("_replay_unknown")
-                    ? "deferred"
-                    : "rejected";
-                _pdbReject("stealth_breakout", reason, { decisionKind });
-                _symRej(
-                  symbol,
-                  "stealth_breakout",
-                  reason,
-                  oi30m ?? null,
-                  volMult,
-                  price24hChange,
-                  _prcCycles,
-                  decisionKind,
-                );
-              } else if (_sbStructure.status === "insufficient_data") {
-                _pdbReject(
-                  "stealth_breakout",
-                  "structure_4h_insufficient_data",
-                  { decisionKind: "deferred" },
-                );
-                _symRej(
-                  symbol,
-                  "stealth_breakout",
-                  "structure_4h_insufficient_data",
-                  oi30m ?? null,
-                  volMult,
-                  price24hChange,
-                  _prcCycles,
-                );
-              } else if (!_sbStructure.quietZone) {
-                _pdbReject("stealth_breakout", "structure_4h_no_quiet_zone");
-                _symRej(
-                  symbol,
-                  "stealth_breakout",
-                  "structure_4h_no_quiet_zone",
-                  oi30m ?? null,
-                  volMult,
-                  price24hChange,
-                  _prcCycles,
-                );
-              } else if (_sbOneHour.status !== "fresh_breakout") {
-                _pdbReject(
-                  "stealth_breakout",
-                  `breakout_4h_${_sbArmed.status === "qualified" ? "qualified" : _sbOneHour.status}`,
-                );
-                _symRej(
-                  symbol,
-                  "stealth_breakout",
-                  `breakout_4h_${_sbArmed.status === "qualified" ? "qualified" : _sbOneHour.status}`,
-                  oi30m ?? null,
-                  volMult,
-                  price24hChange,
-                  _prcCycles,
-                );
-              } else if (_sbThirtyMinute.status !== "near_level") {
-                const decisionKind =
-                  /pending|waiting|awaiting/i.test(_sbThirtyMinute.status)
-                    ? "deferred"
-                    : "rejected";
-                _pdbReject(
-                  "stealth_breakout",
-                  `refinement_30m_${_sbThirtyMinute.status}`,
-                  { decisionKind },
-                );
-                _symRej(
-                  symbol,
-                  "stealth_breakout",
-                  `refinement_30m_${_sbThirtyMinute.status}`,
-                  oi30m ?? null,
-                  volMult,
-                  price24hChange,
-                  _prcCycles,
-                  decisionKind,
-                );
-              } else {
-                _pdbReject(
-                  "stealth_breakout",
-                  "stealth_unclassified_decision_state",
-                  { decisionKind: "blocked" },
-                );
-                _symRej(
-                  symbol,
-                  "stealth_breakout",
-                  "stealth_unclassified_decision_state",
-                  oi30m ?? null,
-                  volMult,
-                  price24hChange,
-                  _prcCycles,
-                  "blocked",
-                );
-              }
             }
 
             if (
               !anyOiPass &&
               !tSteady &&
               !isCgFallbackConfirming &&
-              !isStealthBreakout &&
-              !isStealthTechnicalFire &&
               !isPriceLedMomentum &&
               !_neonSupportBounceEvent &&
               !shouldBypassImpulseBuyCommonGate(
@@ -13516,7 +11166,6 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
 
             if (
               !_isQueuedNeonSupportBounce &&
-              !isStealthTechnicalFire &&
               !isPriceLedMomentum &&
               !shouldBypassImpulseBuyCommonGate(
                 _impulseLiveDecision,
@@ -13572,7 +11221,6 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
             // ── FILTER: Exit pump — объём в 4x+ раз больше OI = поздний сброс, не органика ──
             if (
               !_isQueuedNeonSupportBounce &&
-              !isStealthTechnicalFire &&
               !isPriceLedMomentum &&
               !shouldBypassImpulseBuyCommonGate(
                 _impulseLiveDecision,
@@ -13711,8 +11359,6 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
             // Архетипные паттерны имеют собственные низкие порогу объёма (≥0.5x / ≥0.8x / нет требования).
             // Они никогда не дойдут до рядков 4918+ если их не вывести из этого блока.
             const _isArchetypeBypass =
-              isStealthBreakout ||
-              isStealthTechnicalFire ||
               _isQueuedNeonSupportBounce ||
               isPriceLedMomentum ||
               shouldBypassImpulseBuyCommonGate(
@@ -13898,7 +11544,6 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
             const staleRefIdx = klines.length - 1 - STALE_LOOKBACK;
             if (
               !_isQueuedNeonSupportBounce &&
-              !isStealthTechnicalFire &&
               staleRefIdx >= 0
             ) {
               const staleRefClose = parseFloat(klines[staleRefIdx].close) || 0;
@@ -13966,7 +11611,6 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
                 _pgLast > 0 &&
                 _pgLast <= _pgFirst * 1.005 &&
                 !_isQueuedNeonSupportBounce &&
-                !isStealthTechnicalFire &&
                 !isHiddenAccumLikely &&
                 !_likelyDipAccum &&
                 !_isHighOiLongAccum &&
@@ -14493,104 +12137,6 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
               );
             }
 
-            // ── STEALTH BREAKOUT: closed 4H Range breakout + two closed 1H holds ──
-            if (!det && isStealthBreakout) {
-              const _sbDecision =
-                _sbArmed.status === "qualified" &&
-                "confirmation" in _sbArmed.decision &&
-                "refinement" in _sbArmed.decision
-                  ? _sbArmed.decision
-                  : null;
-              const _sbArm =
-                "arm" in _sbArmed && _sbArmed.arm ? _sbArmed.arm : null;
-              const _sbLevel =
-                _sbArm?.breakoutLevel.toPrecision(6) ??
-                _sbDecision?.confirmation.breakoutLevel?.toPrecision(6) ??
-                "—";
-              const _sbModeText =
-                _sbArm?.levelSource === "auto_range_1h"
-                  ? "Range Breakout 1H"
-                  : _sbArm?.levelSource === "auto_range_4h"
-                    ? "Range Breakout 4H"
-                    : _sbArm?.levelSource === "continuation_shelf"
-                      ? "Resistance Breakout"
-                      : "legacy Stealth ARMED";
-              const _sbBreakoutText =
-                _sbArm?.levelSource === "auto_range_1h"
-                  ? "пробой Range на закрытой 1H свече и удержание на 30m"
-                  : _sbArm?.levelSource === "auto_range_4h"
-                    ? "пробой Range на закрытой 4H свече и удержание на 1H"
-                    : "пробой сопротивления на закрытой 1H свече и удержание на 30m";
-              det = {
-                passes: true,
-                oiChangePercent: oi30m ?? 0,
-                openInterest: 0,
-                sentiment: {
-                  key: "stealth_breakout",
-                  label: "Stealth Breakout",
-                  traderAction: `LONG (${_sbModeText} — ${_sbBreakoutText}; уровень ${_sbLevel}; ${_sbDecision?.refinement.timeframe ?? "30m"}: ${_sbDecision?.refinement.status ?? "—"}; дополнительные flow-индикаторы — только наблюдение: ${_sbFlowConfirmations.join(", ") || "нет"} — подтверждённая структура, стоп -10%)`,
-                  oiFalling: false,
-                },
-              };
-              (det as any).__isConfirmedFire = true;
-              (det as any).__stealthArmId = _sbArmed.armId;
-              (det as any).__stealthLevelSource = _sbArm?.levelSource;
-              (det as any).__stealthEntryPath =
-                (_sbDecision as { entryPath?: string } | null)?.entryPath ??
-                null;
-              (det as any).__stealthVolumeUnconfirmed =
-                _sbVolumeGate?.reason === "volume_unconfirmed";
-              (det as any).__stealthNoSpotMarket =
-                _sbVolumeGate?.noSpotMarket === true;
-              (det as any).__stealthBingxOnly =
-                _sbVolumeGate?.noSpotMarket === true &&
-                isConfirmedBingxOnly(
-                  applyCgAlias(symbol.split("-")[0]!.toUpperCase()),
-                );
-              (det as any).__stealthDedupArmIds = _sbDeduplicatedArmIds;
-              if (_sbArm?.levelSource === "auto_range_4h" && _sbDecision) {
-                const venue = _sbArm.autoRangeIdentity?.venue ?? "bingx";
-                (det as any).__stealthRangeConfirmingVenues =
-                  _sbQualifiedVenueConfirmation?.confirmingVenues ?? [venue];
-                (det as any).__stealthRangeLifecycleKey =
-                  _sbQualifiedVenueConfirmation?.lifecycleKey ??
-                  buildAutoRangeLifecycleKey(symbol, {
-                    upper:
-                      _sbArm.autoRangeIdentity?.upper ?? _sbArm.breakoutLevel,
-                    lower:
-                      _sbArm.autoRangeIdentity?.lower ?? _sbArm.breakoutLevel,
-                    breakoutCloseTime: _sbDecision.firstCrossAt,
-                  });
-              }
-              logger.info(
-                {
-                  symbol,
-                  structure4hStatus: _sbEvaluationStructure.status,
-                  structure4hKind: _sbEvaluationStructure.kind,
-                  breakout4hStatus: _sbDecision?.confirmation.status,
-                  breakout4hLevel: _sbDecision?.confirmation.breakoutLevel,
-                  hold1hStatus: _sbDecision?.refinement.status,
-                  hold1hDistancePct:
-                    _sbDecision?.refinement.distanceFromLevelPct,
-                  levelSource: _sbArm?.levelSource ?? "unknown",
-                  experimentVersion: _sbArm?.experimentVersion ?? null,
-                  legacyStealthLevel: _sbArm?.legacyBreakoutLevel ?? null,
-                  breakoutReasons: [
-                    ..._sbEvaluationStructure.reasons,
-                    ...(_sbDecision?.confirmation.reasons ?? []),
-                    ...(_sbDecision?.refinement.reasons ?? []),
-                  ],
-                  technicalOnly: true,
-                  flowConfirmations: _sbFlowConfirmations,
-                  oi30m: oi30m?.toFixed(2) ?? "null",
-                  cvd4h: _sbCvd4h,
-                  cvd1h: _sbCvd1h,
-                  spotTakerNetBuy: _sbSpotTakerNetBuy?.toFixed(1) ?? "null",
-                  p24h: price24hChange.toFixed(1),
-                },
-                "🔵 STEALTH BREAKOUT (E): frozen 4H Range + closed 4H breakout + two closed 1H holds",
-              );
-            }
             // Neon Support Bounce is intentionally a separate sentiment key.
             // It can only be created from the qualified ABNeon detector event;
             // no POC state, inferred support, or OI fallback may promote it.
@@ -14942,7 +12488,6 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
             // — это явный пост-памп дамп, входить опасно.
             if (
               !_isQueuedNeonSupportBounce &&
-              !isStealthTechnicalFire &&
               !isPriceLedMomentum &&
               !shouldBypassImpulseBuyCommonGate(
                 _impulseLiveDecision,
@@ -16003,9 +13548,7 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
               futTakerNetBuyPct: _impulseFutTakerNetBuyPct,
               decisionMetrics: isPriceLedMomentum
                 ? _plmDecisionMetrics
-                : isStealthBreakout
-                  ? _sbDecisionMetrics
-                  : det!.sentiment.key === "neon_support_bounce" && _neonSupportBounceEvent
+                : det!.sentiment.key === "neon_support_bounce" && _neonSupportBounceEvent
                     ? {
                         // Owner 2026-11-11: the level for the ABNeon stop and the 4H-close cancel.
                         neonLevel: {
@@ -17069,12 +14612,6 @@ export async function startScanner(): Promise<void> {
   // Основная запись fire-and-forget внутри скана падает при Neon pool saturation.
   // Этот таймер работает независимо — status endpoint на Worker B видит свежее время.
   // Также пишет scannerScanStartedAt чтобы Worker B мог вывести isScanning кросс-процессно.
-  if (autoRangeBackgroundWarmupTimer)
-    clearInterval(autoRangeBackgroundWarmupTimer);
-  autoRangeBackgroundWarmupTimer = setInterval(
-    () => void runAutoRangeBackgroundWarmup(),
-    45_000,
-  );
   if (lastScanHeartbeatTimer) clearInterval(lastScanHeartbeatTimer);
   lastScanHeartbeatTimer = setInterval(
     () => {
@@ -17133,10 +14670,6 @@ export async function stopScanner(): Promise<void> {
     scanTimer = null;
   }
   scannerRecoveryScheduler.cancelPending();
-  if (autoRangeBackgroundWarmupTimer) {
-    clearInterval(autoRangeBackgroundWarmupTimer);
-    autoRangeBackgroundWarmupTimer = null;
-  }
   if (lastScanHeartbeatTimer) {
     clearInterval(lastScanHeartbeatTimer);
     lastScanHeartbeatTimer = null;
