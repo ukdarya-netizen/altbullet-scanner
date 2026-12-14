@@ -58,7 +58,7 @@ import {
 } from "./coinglass_oi.js";
 import { evaluateAbneonOi15mGate } from "./abneon-oi15m-gate.js";
 import { white4hPriceCandidate, white4hPriceVerdict, white4hColour, ABNEON_WHITE4H_VERSION, ABNEON_WHITE4H_MAX_FUT_TAKER_NET_PCT } from "./abneon-white-4h.js";
-import { reclaimPriceCandidates, reclaimIsFirstWhite, reclaimStop, reclaimOiVerdict, ABNEON_RECLAIM4H_VERSION } from "./abneon-reclaim-4h.js";
+import { reclaimPriceCandidates, reclaimIsFirstWhite, reclaimStop, reclaimOiVerdict, reclaimResistanceVerdict, ABNEON_RECLAIM4H_VERSION } from "./abneon-reclaim-4h.js";
 import { evaluateAbneonMoneyGate, loadAbneonMoneyReadings, loadAbneonVsaAllTimeframes, type AbneonMoneyGate } from "./abneon-money-gate.js";
 import { isBingxExclusive, isBinanceSpotListed } from "./coinglass_listings.js";
 import {
@@ -1418,19 +1418,16 @@ async function runAbneonFastLaneShadow(now = Date.now()): Promise<void> {
             // Entry 2 — the scan's reclaim (only when entry 1 did not qualify, as in the scan).
             if (!fired) {
               const zoneCache = new Map<number, ReturnType<typeof computeSupportZones>>();
-              const rc = reclaimPriceCandidates(
-                closed4h,
-                (t) => {
-                  const day = Math.floor(t / 86_400_000) * 86_400_000;
-                  let zs = zoneCache.get(day);
-                  if (!zs) {
-                    zs = computeSupportZones(zoneDays.filter((d) => d.time < day));
-                    zoneCache.set(day, zs);
-                  }
-                  return zs;
-                },
-                Date.now(),
-              );
+              const zonesAt = (t: number) => {
+                const day = Math.floor(t / 86_400_000) * 86_400_000;
+                let zs = zoneCache.get(day);
+                if (!zs) {
+                  zs = computeSupportZones(zoneDays.filter((d) => d.time < day));
+                  zoneCache.set(day, zs);
+                }
+                return zs;
+              };
+              const rc = reclaimPriceCandidates(closed4h, zonesAt, Date.now());
               if (rc.length) {
                 const [rcFut, rcSpot] = await Promise.all([
                   getAggFuturesVolumeByInterval(symbol, "4h", LUCY_LONG_BARS + 20).catch(() => null),
@@ -1447,6 +1444,12 @@ async function runAbneonFastLaneShadow(now = Date.now()): Promise<void> {
                     });
                     if (!rcOi.pass) {
                       logger.info({ symbol, reason: rcOi.reason, oi24Pct: rcOi.oi24Pct, price24Pct: rcOi.price24Pct }, "ABNeon fast lane: reclaim rejected by the OI rule");
+                      break;
+                    }
+                    // Owner 2026-12-14: a bounce, not a breakout — no close above a resistance zone (abneon-reclaim-4h.ts).
+                    const rcRes = reclaimResistanceVerdict(r, zonesAt(r.candle.time));
+                    if (!rcRes.pass) {
+                      logger.info({ symbol, reason: "abneon_reclaim_breakout_through_resistance", entryClose: r.candle.close, zone: r.zone, crossed: rcRes.crossed }, "ABNeon fast lane: reclaim rejected — the candle broke out through a resistance");
                       break;
                     }
                     fire("reclaim", r.closeAt - 3_600_000, { entryClose: r.candle.close, zone: r.zone, sweepLow: r.sweepLow, stopPrice: reclaimStop(r.candle.close, r.sweepLow) });
@@ -6989,19 +6992,16 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
       // breakdown, on the first bright green 4H close back at or above the bottom, and that candle is white.
       if (support.status !== "qualified") {
         const _rcZoneCache = new Map<number, ReturnType<typeof computeSupportZones>>();
-        const _rc = reclaimPriceCandidates(
-          closed4h,
-          (t) => {
-            const day = Math.floor(t / 86_400_000) * 86_400_000;
-            let zs = _rcZoneCache.get(day);
-            if (!zs) {
-              zs = computeSupportZones(zoneDays.filter((d) => d.time < day));
-              _rcZoneCache.set(day, zs);
-            }
-            return zs;
-          },
-          Date.now(),
-        );
+        const _rcZonesAt = (t: number) => {
+          const day = Math.floor(t / 86_400_000) * 86_400_000;
+          let zs = _rcZoneCache.get(day);
+          if (!zs) {
+            zs = computeSupportZones(zoneDays.filter((d) => d.time < day));
+            _rcZoneCache.set(day, zs);
+          }
+          return zs;
+        };
+        const _rc = reclaimPriceCandidates(closed4h, _rcZonesAt, Date.now());
         if (_rc.length) {
           const [rcFut, rcSpot] = await Promise.all([
             getAggFuturesVolumeByInterval(symbol, "4h", LUCY_LONG_BARS + 20).catch(() => null),
@@ -7034,6 +7034,13 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
               Object.assign(rcEvidence, { oi24Pct: rcOi.oi24Pct, price24Pct: rcOi.price24Pct });
               if (!rcOi.pass) {
                 _abneonV4Verdict = { reason: rcOi.reason!, kind: "rejected", evidence: rcEvidence };
+                break;
+              }
+              // Owner 2026-12-14 (MIRANETWORK #4179): a bounce, not a breakout — no close above a resistance zone.
+              const rcRes = reclaimResistanceVerdict(r, _rcZonesAt(r.candle.time));
+              Object.assign(rcEvidence, { crossedResistances: rcRes.crossed });
+              if (!rcRes.pass) {
+                _abneonV4Verdict = { reason: "abneon_reclaim_breakout_through_resistance", kind: "rejected", evidence: rcEvidence };
                 break;
               }
               const rcTrigger = r.closeAt - 3_600_000;

@@ -13,7 +13,7 @@
  */
 import type { SupportZone } from "./stealth-abneon-detectors.js";
 
-export const ABNEON_RECLAIM4H_VERSION = "abneon-reclaim-4h-v2";
+export const ABNEON_RECLAIM4H_VERSION = "abneon-reclaim-4h-v3";
 export const ABNEON_RECLAIM_WINDOW_BARS = 12;
 export const ABNEON_RECLAIM_MAX_STOP_PCT = 15;
 const H4 = 4 * 60 * 60_000;
@@ -131,6 +131,24 @@ export function reclaimIsFirstWhite(
     if (cl && BRIGHT.has(cl) && x.close > x.open && x.close >= r.zone.bottom) return { pass: false, colour, earlierBright: t };
   }
   return { pass: colour === "W", colour, earlierBright: null };
+}
+
+/**
+ * Owner 2026-12-14 (MIRANETWORK #4179): the pattern is a bounce, not a breakout. The entry candle must not close above
+ * any daily ABNeon zone that sits above the support zone (a resistance); such a candle broke out (MIRA crossed two
+ * resistances and closed inside a third, +57% over the support). `zones` are the daily zones of the entry candle's day.
+ * History 01.01–09.12.2026 (live reclaim rule with the OI filter, stop under the sweep low, ABNeon exit): all 170 trades
+ * +3.50% a trade vs +2.23% for a random entry (same coin ±15 days, same stop/exit); without closes above a resistance
+ * 144 trades +4.12% (Jan–Jun +2.30 / Jul–Dec +5.61) vs random +0.97%; the 26 breakouts +0.08%, half of them stops.
+ */
+export function reclaimResistanceVerdict(
+  r: Pick<ReclaimPrice, "candle" | "zone">,
+  zones: readonly { bottom: number; top: number }[],
+): { pass: boolean; crossed: { bottom: number; top: number }[] } {
+  const crossed = zones
+    .filter((z) => z.bottom > r.zone.top && r.candle.close > z.top)
+    .map((z) => ({ bottom: z.bottom, top: z.top }));
+  return { pass: crossed.length === 0, crossed };
 }
 
 /** Stop under the sweep low −1%, at most 15% under the entry; null when it would not sit below the entry. */
