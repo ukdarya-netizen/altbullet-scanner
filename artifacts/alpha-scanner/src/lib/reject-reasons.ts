@@ -243,6 +243,8 @@ export const REJECT_LABELS: Record<string, string> = {
   lc_cap_market_not_capitulating: "Капитуляция: рынок не выносит — меньше 10 монет с ликвидациями лонгов за час",
   lc_cap_takers_unavailable: "Капитуляция: нет тейкеров фьючерсов CoinGlass за час",
   lc_cap_spot_share_high: "Капитуляция: доля спота в объёме часа больше 3%",
+  lc_cap_candle_not_bright: "Капитуляция: свеча детекции не яркая по Lucy's VSA 1ч (нужна белая, фиолетовая или оранжевая)",
+  lc_cap_lucy_colour_unavailable: "Капитуляция: нет цвета Lucy's VSA 1ч для свечи детекции (нет данных — нет сигнала)",
   lc_cap_waiting_confirmation: "Капитуляция: ждём подтверждения +2% (до 24 ч)",
   lc_cap_fell_10pct_before_confirmation: "Капитуляция: цена упала на 10% раньше подтверждения — отмена",
   lc_cap_no_confirmation_24h: "Капитуляция: за 24 ч цена не дала +2% — отмена",

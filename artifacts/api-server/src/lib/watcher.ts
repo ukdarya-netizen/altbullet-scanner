@@ -31,6 +31,7 @@ import {
   lcCapCascRange,
   lcCapFinalKey,
   lcCapLucyColour,
+  LC_CAP_BRIGHT_COLOURS,
   lcCapPendingFrom,
   lcCapPriceCheck,
   lcCapWatchKey,
@@ -17099,6 +17100,14 @@ async function runLcCapitulationCycle(hourEnd: number, part: "pump" | "crash" = 
         lcCapDecision(key, symbol, "rejected", `lc_cap_${reason}`, last.close, metrics);
         continue;
       }
+      // Owner 2026-12-14: candle X must be bright on Lucy's VSA 1H (white / purple / orange); no colour = no signal.
+      const capVol = await loadIbSeqVolumes(symbol, "1h").catch(() => null);
+      const capColour = capVol ? lcCapLucyColour(capVol, X) : null;
+      metrics.lucy1hColourCode = capColour;
+      if (!capColour || !LC_CAP_BRIGHT_COLOURS.has(capColour)) {
+        lcCapDecision(key, symbol, "rejected", capColour ? "lc_cap_candle_not_bright" : "lc_cap_lucy_colour_unavailable", last.close, metrics);
+        continue;
+      }
       lcCapPending.set(symbol, lcCapPendingFrom(symbol, X, last.close, metrics));
       lcCapDecision(lcCapWatchKey(symbol, X), symbol, "watching", "lc_cap_waiting_confirmation", last.close, metrics);
       watching++;
@@ -17322,6 +17331,11 @@ async function fireLcCapitulation(
   const vol = await loadIbSeqVolumes(symbol, "1h").catch(() => null);
   const colourCode = vol ? lcCapLucyColour(vol, p.signalCandle) : null;
   const colourRu = colourCode ? (LUCY_COLOUR_RU[colourCode] ?? null) : null;
+  // Owner 2026-12-14: events waiting from before the bright-candle rule (or restored after a restart) are checked here too.
+  if (!colourCode || !LC_CAP_BRIGHT_COLOURS.has(colourCode)) {
+    lcCapDecision(key, symbol, "rejected", colourCode ? "lc_cap_candle_not_bright" : "lc_cap_lucy_colour_unavailable", entryPrice, { ...p.metrics, lucy1hColourCode: colourCode });
+    return;
+  }
   const m = p.metrics as { longLiqPctMcap?: number; drop24Pct?: number; rangePct?: number; marketCapUsdAtX?: number; longLiqUsd?: number };
   const metrics = { ...p.metrics, confirmation: { signalPrice: p.signalPrice, triggerPrice: p.triggerPrice, entryPrice, waitHours }, lucy1hColour: colourRu };
   const alphaResult: AlphaResult = {

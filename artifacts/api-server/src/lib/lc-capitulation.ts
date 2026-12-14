@@ -18,7 +18,11 @@ import type { IbSeqCandle } from "./ib-vsa-seq.js";
  *   4) the market capitulates with it: in hour X at least 10 coins (BingX USDT futures, without BTC and blocked coins,
  *      this coin included) had long liquidations ≥ 0.01% of their cap and a range of X or X−1 ≥ 3%;
  *   5) spot is a small part of the hour: spot taker volume of X ≤ 3% of futures + spot taker volume (CoinGlass
- *      aggregated; futures required, a coin without spot data counts as 0 spot).
+ *      aggregated; futures required, a coin without spot data counts as 0 spot);
+ *   6) owner 2026-12-14 (POWER #4177 stop vs TRUTH #4178 +24.7%): candle X is BRIGHT on Lucy's VSA 1H — white, purple
+ *      or orange (aggregated futures + spot, as her indicator); no colour = no signal. History 01.01–30.11.2026, LC exit
+ *      on the close of X: bright 155 trades +4.88% per trade (Jan–Jun +5.81, Jul–Nov +4.25), not bright 380 trades
+ *      +2.35% (+1.88 / +2.62), stops 41% in both.
  * Then the signal waits up to 24 h for confirmation: entry (market) once the price reaches +2% from the close of X;
  * the event is dropped if the price first falls to −10% from the close of X, or after 24 h.
  * Exit = the LC exit from the entry (stop −10%, B.U. from +8%, trailing from +15% at 10 p.p., 4 days).
@@ -46,6 +50,8 @@ export const LC_CAP_CONFIRM_HOURS = 24;
 /** 1H candles the check needs: X−23 … X (24-hour high) — X−1 is inside. */
 export const LC_CAP_CANDLES_1H = 24;
 export const LC_CAP_SOURCE = "lc_capitulation";
+/** Owner 2026-12-14: Lucy's VSA 1H colours of candle X that pass (white, purple, orange). */
+export const LC_CAP_BRIGHT_COLOURS: ReadonlySet<string> = new Set(["W", "M", "O"]);
 
 const H1 = 3_600_000;
 const ms = (t: number) => (t < 1e12 ? t * 1000 : t);
