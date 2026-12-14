@@ -1,0 +1,7 @@
+source,symbol,endpoint,interval,reason
+coinglass,FLOAT-USDT,vsa_spot_volume,15m,CoinGlass response returned 0 rows; missing volume remains missing (no fabricated values).
+coinglass,FLOAT-USDT,vsa_spot_volume,1h,CoinGlass response returned 0 rows; missing volume remains missing (no fabricated values).
+coinglass,FLOAT-USDT,vsa_spot_volume,4h,CoinGlass response returned 0 rows; missing volume remains missing (no fabricated values).
+coinglass,FLOAT-USDT,vsa_spot_volume,1d,CoinGlass response returned 0 rows; missing volume remains missing (no fabricated values).
+coinglass,FLOAT-USDT,spot/aggregated-taker-buy-sell-volume/history,1h,CoinGlass returned code 0 with 0 data rows; raw data is empty (no fabricated values).
+coinglass,FLOAT-USDT,futures/liquidation/aggregated-history,1h,CoinGlass returned code 0 with 0 data rows; raw data is empty (no fabricated values).

@@ -1,0 +1,1687 @@
+{
+  "export_started_at": "2026-12-14T13:01:49.244Z",
+  "window_start_utc": "2026-12-01T00:00:00.000Z",
+  "symbols": [
+    "POWER-USDT",
+    "FLOAT-USDT",
+    "TAIKO-USDT",
+    "EDEN-USDT"
+  ],
+  "cg_aliases_used": {
+    "POWER-USDT": "POWER",
+    "FLOAT-USDT": "FLOAT",
+    "TAIKO-USDT": "TAIKO",
+    "EDEN-USDT": "EDEN"
+  },
+  "futures_exchange_list": [
+    "ApeX Omni",
+    "Aster",
+    "Binance",
+    "BingX",
+    "Bitfinex",
+    "Bitget",
+    "Bitunix",
+    "Bybit",
+    "CME",
+    "Crypto.com",
+    "Deribit",
+    "Drift",
+    "dYdX",
+    "EdgeX",
+    "Extended",
+    "Gate",
+    "Hotcoin",
+    "HTX",
+    "Hyperliquid",
+    "Kraken",
+    "KuCoin",
+    "LBank",
+    "Lighter",
+    "MEXC",
+    "OKX",
+    "Paradex",
+    "tradeXYZ",
+    "WhiteBIT"
+  ],
+  "spot_exchange_list": [
+    "Binance",
+    "Bitfinex",
+    "Bitget",
+    "Bybit",
+    "Coinbase",
+    "Crypto.com",
+    "Gate",
+    "Kraken",
+    "OKX",
+    "Upbit"
+  ],
+  "bingx_rows": {
+    "1h": 6288,
+    "4h": 1574,
+    "1d": 1410
+  },
+  "coinglass_rows": {
+    "market_1h": 5868,
+    "vsa_aggregate_volumes": 15155
+  },
+  "request_stats": [
+    {
+      "provider": "bingx",
+      "symbol": "POWER-USDT",
+      "interval": "1h",
+      "startTime": 1790899200000,
+      "endTime": 1797253309244,
+      "limit": 1440,
+      "httpStatus": 200,
+      "code": 0,
+      "rowCount": 1000,
+      "error": null
+    },
+    {
+      "provider": "bingx",
+      "symbol": "FLOAT-USDT",
+      "interval": "1h",
+      "startTime": 1790899200000,
+      "endTime": 1797253309244,
+      "limit": 1440,
+      "httpStatus": 200,
+      "code": 0,
+      "rowCount": 990,
+      "error": null
+    },
+    {
+      "provider": "bingx",
+      "symbol": "TAIKO-USDT",
+      "interval": "1h",
+      "startTime": 1790899200000,
+      "endTime": 1797253309244,
+      "limit": 1440,
+      "httpStatus": 200,
+      "code": 0,
+      "rowCount": 1000,
+      "error": null
+    },
+    {
+      "provider": "bingx",
+      "symbol": "EDEN-USDT",
+      "interval": "1h",
+      "startTime": 1790899200000,
+      "endTime": 1797253309244,
+      "limit": 1440,
+      "httpStatus": 200,
+      "code": 100410,
+      "rowCount": 0,
+      "error": "请稍后重试"
+    },
+    {
+      "provider": "bingx",
+      "symbol": "POWER-USDT",
+      "interval": "4h",
+      "startTime": 1790899200000,
+      "endTime": 1797253309244,
+      "limit": 1440,
+      "httpStatus": 200,
+      "code": 0,
+      "rowCount": 442,
+      "error": null
+    },
+    {
+      "provider": "bingx",
+      "symbol": "FLOAT-USDT",
+      "interval": "4h",
+      "startTime": 1790899200000,
+      "endTime": 1797253309244,
+      "limit": 1440,
+      "httpStatus": 200,
+      "code": 0,
+      "rowCount": 248,
+      "error": null
+    },
+    {
+      "provider": "bingx",
+      "symbol": "TAIKO-USDT",
+      "interval": "4h",
+      "startTime": 1790899200000,
+      "endTime": 1797253309244,
+      "limit": 1440,
+      "httpStatus": 200,
+      "code": 0,
+      "rowCount": 442,
+      "error": null
+    },
+    {
+      "provider": "bingx",
+      "symbol": "EDEN-USDT",
+      "interval": "4h",
+      "startTime": 1790899200000,
+      "endTime": 1797253309244,
+      "limit": 1440,
+      "httpStatus": 200,
+      "code": 109425,
+      "rowCount": 0,
+      "error": "EDEN-USDT not exist, please verify it in api: /openApi/swap/v2/quote/contracts"
+    },
+    {
+      "provider": "bingx",
+      "symbol": "POWER-USDT",
+      "interval": "1d",
+      "endTime": 1797253309244,
+      "limit": 1440,
+      "httpStatus": 200,
+      "code": 0,
+      "rowCount": 375,
+      "error": null
+    },
+    {
+      "provider": "bingx",
+      "symbol": "FLOAT-USDT",
+      "interval": "1d",
+      "endTime": 1797253309244,
+      "limit": 1440,
+      "httpStatus": 200,
+      "code": 0,
+      "rowCount": 42,
+      "error": null
+    },
+    {
+      "provider": "bingx",
+      "symbol": "TAIKO-USDT",
+      "interval": "1d",
+      "endTime": 1797253309244,
+      "limit": 1440,
+      "httpStatus": 200,
+      "code": 0,
+      "rowCount": 552,
+      "error": null
+    },
+    {
+      "provider": "bingx",
+      "symbol": "EDEN-USDT",
+      "interval": "1d",
+      "endTime": 1797253309244,
+      "limit": 1440,
+      "httpStatus": 200,
+      "code": 109425,
+      "rowCount": 0,
+      "error": "EDEN-USDT not exist, please verify it in api: /openApi/swap/v2/quote/contracts"
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "futures/supported-exchange-pairs",
+      "params": {},
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "0",
+      "rowCount": 0,
+      "error": null
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "spot/supported-exchange-pairs",
+      "params": {},
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "0",
+      "rowCount": 0,
+      "error": null
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "futures/open-interest/aggregated-history",
+      "params": {
+        "symbol": "POWER",
+        "interval": "1h",
+        "limit": 4500
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "0",
+      "rowCount": 4499,
+      "error": null
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "futures/aggregated-taker-buy-sell-volume/history",
+      "params": {
+        "symbol": "POWER",
+        "interval": "1h",
+        "limit": 4500,
+        "exchange_list": "ApeX Omni,Aster,Binance,BingX,Bitfinex,Bitget,Bitunix,Bybit,CME,Coinbase,Crypto.com,Deribit,Drift,EdgeX,Extended,Gate,HTX,Hyperliquid,Kraken,KuCoin,LBank,Lighter,MEXC,OKX,Paradex,WhiteBIT,dYdX,tradeXYZ"
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "0",
+      "rowCount": 4500,
+      "error": null
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "spot/aggregated-taker-buy-sell-volume/history",
+      "params": {
+        "symbol": "POWER",
+        "interval": "1h",
+        "limit": 4500,
+        "exchange_list": "Binance,Bitfinex,Bitget,Bybit,Coinbase,Crypto.com,Gate,Kraken,OKX,Upbit"
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "0",
+      "rowCount": 4500,
+      "error": null
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "futures/liquidation/aggregated-history",
+      "params": {
+        "symbol": "POWER",
+        "interval": "1h",
+        "limit": 4500,
+        "exchange_list": "ApeX Omni,Aster,Binance,BingX,Bitfinex,Bitget,Bitunix,Bybit,CME,Coinbase,Crypto.com,Deribit,Drift,EdgeX,Extended,Gate,HTX,Hyperliquid,Kraken,KuCoin,LBank,Lighter,MEXC,OKX,Paradex,WhiteBIT,dYdX,tradeXYZ"
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "0",
+      "rowCount": 4500,
+      "error": null
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "futures/funding-rate/oi-weight-history",
+      "params": {
+        "symbol": "POWER",
+        "interval": "1h",
+        "limit": 4500
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "0",
+      "rowCount": 4500,
+      "error": null
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "futures/aggregated-taker-buy-sell-volume/history",
+      "params": {
+        "symbol": "POWER",
+        "interval": "15m",
+        "limit": 4500,
+        "exchange_list": "ApeX Omni,Aster,Binance,BingX,Bitfinex,Bitget,Bitunix,Bybit,CME,Coinbase,Crypto.com,Deribit,Drift,EdgeX,Extended,Gate,HTX,Hyperliquid,Kraken,KuCoin,LBank,Lighter,MEXC,OKX,Paradex,WhiteBIT,dYdX,tradeXYZ"
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "0",
+      "rowCount": 4500,
+      "error": null
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "spot/aggregated-taker-buy-sell-volume/history",
+      "params": {
+        "symbol": "POWER",
+        "interval": "15m",
+        "limit": 4500,
+        "exchange_list": "Binance,Bitfinex,Bitget,Bybit,Coinbase,Crypto.com,Gate,Kraken,OKX,Upbit"
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "0",
+      "rowCount": 4500,
+      "error": null
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "futures/aggregated-taker-buy-sell-volume/history",
+      "params": {
+        "symbol": "POWER",
+        "interval": "1h",
+        "limit": 4500,
+        "exchange_list": "ApeX Omni,Aster,Binance,BingX,Bitfinex,Bitget,Bitunix,Bybit,CME,Coinbase,Crypto.com,Deribit,Drift,EdgeX,Extended,Gate,HTX,Hyperliquid,Kraken,KuCoin,LBank,Lighter,MEXC,OKX,Paradex,WhiteBIT,dYdX,tradeXYZ"
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "0",
+      "rowCount": 4500,
+      "error": null
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "spot/aggregated-taker-buy-sell-volume/history",
+      "params": {
+        "symbol": "POWER",
+        "interval": "1h",
+        "limit": 4500,
+        "exchange_list": "Binance,Bitfinex,Bitget,Bybit,Coinbase,Crypto.com,Gate,Kraken,OKX,Upbit"
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "0",
+      "rowCount": 4500,
+      "error": null
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "futures/aggregated-taker-buy-sell-volume/history",
+      "params": {
+        "symbol": "POWER",
+        "interval": "4h",
+        "limit": 4500,
+        "exchange_list": "ApeX Omni,Aster,Binance,BingX,Bitfinex,Bitget,Bitunix,Bybit,CME,Coinbase,Crypto.com,Deribit,Drift,EdgeX,Extended,Gate,HTX,Hyperliquid,Kraken,KuCoin,LBank,Lighter,MEXC,OKX,Paradex,WhiteBIT,dYdX,tradeXYZ"
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "0",
+      "rowCount": 2160,
+      "error": null
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "spot/aggregated-taker-buy-sell-volume/history",
+      "params": {
+        "symbol": "POWER",
+        "interval": "4h",
+        "limit": 4500,
+        "exchange_list": "Binance,Bitfinex,Bitget,Bybit,Coinbase,Crypto.com,Gate,Kraken,OKX,Upbit"
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "0",
+      "rowCount": 2160,
+      "error": null
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "futures/aggregated-taker-buy-sell-volume/history",
+      "params": {
+        "symbol": "POWER",
+        "interval": "1d",
+        "limit": 4500,
+        "exchange_list": "ApeX Omni,Aster,Binance,BingX,Bitfinex,Bitget,Bitunix,Bybit,CME,Coinbase,Crypto.com,Deribit,Drift,EdgeX,Extended,Gate,HTX,Hyperliquid,Kraken,KuCoin,LBank,Lighter,MEXC,OKX,Paradex,WhiteBIT,dYdX,tradeXYZ"
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "0",
+      "rowCount": 4500,
+      "error": null
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "spot/aggregated-taker-buy-sell-volume/history",
+      "params": {
+        "symbol": "POWER",
+        "interval": "1d",
+        "limit": 4500,
+        "exchange_list": "Binance,Bitfinex,Bitget,Bybit,Coinbase,Crypto.com,Gate,Kraken,OKX,Upbit"
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "0",
+      "rowCount": 4500,
+      "error": null
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "futures/open-interest/aggregated-history",
+      "params": {
+        "symbol": "FLOAT",
+        "interval": "1h",
+        "limit": 4500
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "0",
+      "rowCount": 990,
+      "error": null
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "futures/aggregated-taker-buy-sell-volume/history",
+      "params": {
+        "symbol": "FLOAT",
+        "interval": "1h",
+        "limit": 4500,
+        "exchange_list": "ApeX Omni,Aster,Binance,BingX,Bitfinex,Bitget,Bitunix,Bybit,CME,Coinbase,Crypto.com,Deribit,Drift,EdgeX,Extended,Gate,HTX,Hyperliquid,Kraken,KuCoin,LBank,Lighter,MEXC,OKX,Paradex,WhiteBIT,dYdX,tradeXYZ"
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "0",
+      "rowCount": 4500,
+      "error": null
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "spot/aggregated-taker-buy-sell-volume/history",
+      "params": {
+        "symbol": "FLOAT",
+        "interval": "1h",
+        "limit": 4500,
+        "exchange_list": "Binance,Bitfinex,Bitget,Bybit,Coinbase,Crypto.com,Gate,Kraken,OKX,Upbit"
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "0",
+      "rowCount": 0,
+      "error": null
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "futures/liquidation/aggregated-history",
+      "params": {
+        "symbol": "FLOAT",
+        "interval": "1h",
+        "limit": 4500,
+        "exchange_list": "ApeX Omni,Aster,Binance,BingX,Bitfinex,Bitget,Bitunix,Bybit,CME,Coinbase,Crypto.com,Deribit,Drift,EdgeX,Extended,Gate,HTX,Hyperliquid,Kraken,KuCoin,LBank,Lighter,MEXC,OKX,Paradex,WhiteBIT,dYdX,tradeXYZ"
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "0",
+      "rowCount": 0,
+      "error": null
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "futures/funding-rate/oi-weight-history",
+      "params": {
+        "symbol": "FLOAT",
+        "interval": "1h",
+        "limit": 4500
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "0",
+      "rowCount": 990,
+      "error": null
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "futures/aggregated-taker-buy-sell-volume/history",
+      "params": {
+        "symbol": "FLOAT",
+        "interval": "15m",
+        "limit": 4500,
+        "exchange_list": "ApeX Omni,Aster,Binance,BingX,Bitfinex,Bitget,Bitunix,Bybit,CME,Coinbase,Crypto.com,Deribit,Drift,EdgeX,Extended,Gate,HTX,Hyperliquid,Kraken,KuCoin,LBank,Lighter,MEXC,OKX,Paradex,WhiteBIT,dYdX,tradeXYZ"
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "0",
+      "rowCount": 4500,
+      "error": null
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "spot/aggregated-taker-buy-sell-volume/history",
+      "params": {
+        "symbol": "FLOAT",
+        "interval": "15m",
+        "limit": 4500,
+        "exchange_list": "Binance,Bitfinex,Bitget,Bybit,Coinbase,Crypto.com,Gate,Kraken,OKX,Upbit"
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "0",
+      "rowCount": 0,
+      "error": null
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "futures/aggregated-taker-buy-sell-volume/history",
+      "params": {
+        "symbol": "FLOAT",
+        "interval": "1h",
+        "limit": 4500,
+        "exchange_list": "ApeX Omni,Aster,Binance,BingX,Bitfinex,Bitget,Bitunix,Bybit,CME,Coinbase,Crypto.com,Deribit,Drift,EdgeX,Extended,Gate,HTX,Hyperliquid,Kraken,KuCoin,LBank,Lighter,MEXC,OKX,Paradex,WhiteBIT,dYdX,tradeXYZ"
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "0",
+      "rowCount": 4500,
+      "error": null
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "spot/aggregated-taker-buy-sell-volume/history",
+      "params": {
+        "symbol": "FLOAT",
+        "interval": "1h",
+        "limit": 4500,
+        "exchange_list": "Binance,Bitfinex,Bitget,Bybit,Coinbase,Crypto.com,Gate,Kraken,OKX,Upbit"
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "0",
+      "rowCount": 0,
+      "error": null
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "futures/aggregated-taker-buy-sell-volume/history",
+      "params": {
+        "symbol": "FLOAT",
+        "interval": "4h",
+        "limit": 4500,
+        "exchange_list": "ApeX Omni,Aster,Binance,BingX,Bitfinex,Bitget,Bitunix,Bybit,CME,Coinbase,Crypto.com,Deribit,Drift,EdgeX,Extended,Gate,HTX,Hyperliquid,Kraken,KuCoin,LBank,Lighter,MEXC,OKX,Paradex,WhiteBIT,dYdX,tradeXYZ"
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "0",
+      "rowCount": 2160,
+      "error": null
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "spot/aggregated-taker-buy-sell-volume/history",
+      "params": {
+        "symbol": "FLOAT",
+        "interval": "4h",
+        "limit": 4500,
+        "exchange_list": "Binance,Bitfinex,Bitget,Bybit,Coinbase,Crypto.com,Gate,Kraken,OKX,Upbit"
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "0",
+      "rowCount": 0,
+      "error": null
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "futures/aggregated-taker-buy-sell-volume/history",
+      "params": {
+        "symbol": "FLOAT",
+        "interval": "1d",
+        "limit": 4500,
+        "exchange_list": "ApeX Omni,Aster,Binance,BingX,Bitfinex,Bitget,Bitunix,Bybit,CME,Coinbase,Crypto.com,Deribit,Drift,EdgeX,Extended,Gate,HTX,Hyperliquid,Kraken,KuCoin,LBank,Lighter,MEXC,OKX,Paradex,WhiteBIT,dYdX,tradeXYZ"
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "0",
+      "rowCount": 4500,
+      "error": null
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "spot/aggregated-taker-buy-sell-volume/history",
+      "params": {
+        "symbol": "FLOAT",
+        "interval": "1d",
+        "limit": 4500,
+        "exchange_list": "Binance,Bitfinex,Bitget,Bybit,Coinbase,Crypto.com,Gate,Kraken,OKX,Upbit"
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "0",
+      "rowCount": 0,
+      "error": null
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "futures/open-interest/aggregated-history",
+      "params": {
+        "symbol": "TAIKO",
+        "interval": "1h",
+        "limit": 4500
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "0",
+      "rowCount": 4500,
+      "error": null
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "futures/aggregated-taker-buy-sell-volume/history",
+      "params": {
+        "symbol": "TAIKO",
+        "interval": "1h",
+        "limit": 4500,
+        "exchange_list": "ApeX Omni,Aster,Binance,BingX,Bitfinex,Bitget,Bitunix,Bybit,CME,Coinbase,Crypto.com,Deribit,Drift,EdgeX,Extended,Gate,HTX,Hyperliquid,Kraken,KuCoin,LBank,Lighter,MEXC,OKX,Paradex,WhiteBIT,dYdX,tradeXYZ"
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "0",
+      "rowCount": 4500,
+      "error": null
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "spot/aggregated-taker-buy-sell-volume/history",
+      "params": {
+        "symbol": "TAIKO",
+        "interval": "1h",
+        "limit": 4500,
+        "exchange_list": "Binance,Bitfinex,Bitget,Bybit,Coinbase,Crypto.com,Gate,Kraken,OKX,Upbit"
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "429",
+      "rowCount": 0,
+      "error": "Too Many Requests"
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "futures/liquidation/aggregated-history",
+      "params": {
+        "symbol": "TAIKO",
+        "interval": "1h",
+        "limit": 4500,
+        "exchange_list": "ApeX Omni,Aster,Binance,BingX,Bitfinex,Bitget,Bitunix,Bybit,CME,Coinbase,Crypto.com,Deribit,Drift,EdgeX,Extended,Gate,HTX,Hyperliquid,Kraken,KuCoin,LBank,Lighter,MEXC,OKX,Paradex,WhiteBIT,dYdX,tradeXYZ"
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "429",
+      "rowCount": 0,
+      "error": "Too Many Requests"
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "futures/funding-rate/oi-weight-history",
+      "params": {
+        "symbol": "TAIKO",
+        "interval": "1h",
+        "limit": 4500
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "429",
+      "rowCount": 0,
+      "error": "Too Many Requests"
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "futures/aggregated-taker-buy-sell-volume/history",
+      "params": {
+        "symbol": "TAIKO",
+        "interval": "15m",
+        "limit": 4500,
+        "exchange_list": "ApeX Omni,Aster,Binance,BingX,Bitfinex,Bitget,Bitunix,Bybit,CME,Coinbase,Crypto.com,Deribit,Drift,EdgeX,Extended,Gate,HTX,Hyperliquid,Kraken,KuCoin,LBank,Lighter,MEXC,OKX,Paradex,WhiteBIT,dYdX,tradeXYZ"
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "429",
+      "rowCount": 0,
+      "error": "Too Many Requests"
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "spot/aggregated-taker-buy-sell-volume/history",
+      "params": {
+        "symbol": "TAIKO",
+        "interval": "15m",
+        "limit": 4500,
+        "exchange_list": "Binance,Bitfinex,Bitget,Bybit,Coinbase,Crypto.com,Gate,Kraken,OKX,Upbit"
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "0",
+      "rowCount": 4500,
+      "error": null
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "futures/aggregated-taker-buy-sell-volume/history",
+      "params": {
+        "symbol": "TAIKO",
+        "interval": "1h",
+        "limit": 4500,
+        "exchange_list": "ApeX Omni,Aster,Binance,BingX,Bitfinex,Bitget,Bitunix,Bybit,CME,Coinbase,Crypto.com,Deribit,Drift,EdgeX,Extended,Gate,HTX,Hyperliquid,Kraken,KuCoin,LBank,Lighter,MEXC,OKX,Paradex,WhiteBIT,dYdX,tradeXYZ"
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "0",
+      "rowCount": 4500,
+      "error": null
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "spot/aggregated-taker-buy-sell-volume/history",
+      "params": {
+        "symbol": "TAIKO",
+        "interval": "1h",
+        "limit": 4500,
+        "exchange_list": "Binance,Bitfinex,Bitget,Bybit,Coinbase,Crypto.com,Gate,Kraken,OKX,Upbit"
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "0",
+      "rowCount": 4500,
+      "error": null
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "futures/aggregated-taker-buy-sell-volume/history",
+      "params": {
+        "symbol": "TAIKO",
+        "interval": "4h",
+        "limit": 4500,
+        "exchange_list": "ApeX Omni,Aster,Binance,BingX,Bitfinex,Bitget,Bitunix,Bybit,CME,Coinbase,Crypto.com,Deribit,Drift,EdgeX,Extended,Gate,HTX,Hyperliquid,Kraken,KuCoin,LBank,Lighter,MEXC,OKX,Paradex,WhiteBIT,dYdX,tradeXYZ"
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "0",
+      "rowCount": 2160,
+      "error": null
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "spot/aggregated-taker-buy-sell-volume/history",
+      "params": {
+        "symbol": "TAIKO",
+        "interval": "4h",
+        "limit": 4500,
+        "exchange_list": "Binance,Bitfinex,Bitget,Bybit,Coinbase,Crypto.com,Gate,Kraken,OKX,Upbit"
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "0",
+      "rowCount": 2160,
+      "error": null
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "futures/aggregated-taker-buy-sell-volume/history",
+      "params": {
+        "symbol": "TAIKO",
+        "interval": "1d",
+        "limit": 4500,
+        "exchange_list": "ApeX Omni,Aster,Binance,BingX,Bitfinex,Bitget,Bitunix,Bybit,CME,Coinbase,Crypto.com,Deribit,Drift,EdgeX,Extended,Gate,HTX,Hyperliquid,Kraken,KuCoin,LBank,Lighter,MEXC,OKX,Paradex,WhiteBIT,dYdX,tradeXYZ"
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "0",
+      "rowCount": 4500,
+      "error": null
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "spot/aggregated-taker-buy-sell-volume/history",
+      "params": {
+        "symbol": "TAIKO",
+        "interval": "1d",
+        "limit": 4500,
+        "exchange_list": "Binance,Bitfinex,Bitget,Bybit,Coinbase,Crypto.com,Gate,Kraken,OKX,Upbit"
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "0",
+      "rowCount": 4500,
+      "error": null
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "futures/open-interest/aggregated-history",
+      "params": {
+        "symbol": "EDEN",
+        "interval": "1h",
+        "limit": 4500
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "0",
+      "rowCount": 4500,
+      "error": null
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "futures/aggregated-taker-buy-sell-volume/history",
+      "params": {
+        "symbol": "EDEN",
+        "interval": "1h",
+        "limit": 4500,
+        "exchange_list": "ApeX Omni,Aster,Binance,BingX,Bitfinex,Bitget,Bitunix,Bybit,CME,Coinbase,Crypto.com,Deribit,Drift,EdgeX,Extended,Gate,HTX,Hyperliquid,Kraken,KuCoin,LBank,Lighter,MEXC,OKX,Paradex,WhiteBIT,dYdX,tradeXYZ"
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "0",
+      "rowCount": 4500,
+      "error": null
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "spot/aggregated-taker-buy-sell-volume/history",
+      "params": {
+        "symbol": "EDEN",
+        "interval": "1h",
+        "limit": 4500,
+        "exchange_list": "Binance,Bitfinex,Bitget,Bybit,Coinbase,Crypto.com,Gate,Kraken,OKX,Upbit"
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "0",
+      "rowCount": 4500,
+      "error": null
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "futures/liquidation/aggregated-history",
+      "params": {
+        "symbol": "EDEN",
+        "interval": "1h",
+        "limit": 4500,
+        "exchange_list": "ApeX Omni,Aster,Binance,BingX,Bitfinex,Bitget,Bitunix,Bybit,CME,Coinbase,Crypto.com,Deribit,Drift,EdgeX,Extended,Gate,HTX,Hyperliquid,Kraken,KuCoin,LBank,Lighter,MEXC,OKX,Paradex,WhiteBIT,dYdX,tradeXYZ"
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "429",
+      "rowCount": 0,
+      "error": "Too Many Requests"
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "futures/funding-rate/oi-weight-history",
+      "params": {
+        "symbol": "EDEN",
+        "interval": "1h",
+        "limit": 4500
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "429",
+      "rowCount": 0,
+      "error": "Too Many Requests"
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "futures/aggregated-taker-buy-sell-volume/history",
+      "params": {
+        "symbol": "EDEN",
+        "interval": "15m",
+        "limit": 4500,
+        "exchange_list": "ApeX Omni,Aster,Binance,BingX,Bitfinex,Bitget,Bitunix,Bybit,CME,Coinbase,Crypto.com,Deribit,Drift,EdgeX,Extended,Gate,HTX,Hyperliquid,Kraken,KuCoin,LBank,Lighter,MEXC,OKX,Paradex,WhiteBIT,dYdX,tradeXYZ"
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "429",
+      "rowCount": 0,
+      "error": "Too Many Requests"
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "spot/aggregated-taker-buy-sell-volume/history",
+      "params": {
+        "symbol": "EDEN",
+        "interval": "15m",
+        "limit": 4500,
+        "exchange_list": "Binance,Bitfinex,Bitget,Bybit,Coinbase,Crypto.com,Gate,Kraken,OKX,Upbit"
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "429",
+      "rowCount": 0,
+      "error": "Too Many Requests"
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "futures/aggregated-taker-buy-sell-volume/history",
+      "params": {
+        "symbol": "EDEN",
+        "interval": "1h",
+        "limit": 4500,
+        "exchange_list": "ApeX Omni,Aster,Binance,BingX,Bitfinex,Bitget,Bitunix,Bybit,CME,Coinbase,Crypto.com,Deribit,Drift,EdgeX,Extended,Gate,HTX,Hyperliquid,Kraken,KuCoin,LBank,Lighter,MEXC,OKX,Paradex,WhiteBIT,dYdX,tradeXYZ"
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "429",
+      "rowCount": 0,
+      "error": "Too Many Requests"
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "spot/aggregated-taker-buy-sell-volume/history",
+      "params": {
+        "symbol": "EDEN",
+        "interval": "1h",
+        "limit": 4500,
+        "exchange_list": "Binance,Bitfinex,Bitget,Bybit,Coinbase,Crypto.com,Gate,Kraken,OKX,Upbit"
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "429",
+      "rowCount": 0,
+      "error": "Too Many Requests"
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "futures/aggregated-taker-buy-sell-volume/history",
+      "params": {
+        "symbol": "EDEN",
+        "interval": "4h",
+        "limit": 4500,
+        "exchange_list": "ApeX Omni,Aster,Binance,BingX,Bitfinex,Bitget,Bitunix,Bybit,CME,Coinbase,Crypto.com,Deribit,Drift,EdgeX,Extended,Gate,HTX,Hyperliquid,Kraken,KuCoin,LBank,Lighter,MEXC,OKX,Paradex,WhiteBIT,dYdX,tradeXYZ"
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "429",
+      "rowCount": 0,
+      "error": "Too Many Requests"
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "spot/aggregated-taker-buy-sell-volume/history",
+      "params": {
+        "symbol": "EDEN",
+        "interval": "4h",
+        "limit": 4500,
+        "exchange_list": "Binance,Bitfinex,Bitget,Bybit,Coinbase,Crypto.com,Gate,Kraken,OKX,Upbit"
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "429",
+      "rowCount": 0,
+      "error": "Too Many Requests"
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "futures/aggregated-taker-buy-sell-volume/history",
+      "params": {
+        "symbol": "EDEN",
+        "interval": "1d",
+        "limit": 4500,
+        "exchange_list": "ApeX Omni,Aster,Binance,BingX,Bitfinex,Bitget,Bitunix,Bybit,CME,Coinbase,Crypto.com,Deribit,Drift,EdgeX,Extended,Gate,HTX,Hyperliquid,Kraken,KuCoin,LBank,Lighter,MEXC,OKX,Paradex,WhiteBIT,dYdX,tradeXYZ"
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "429",
+      "rowCount": 0,
+      "error": "Too Many Requests"
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "spot/aggregated-taker-buy-sell-volume/history",
+      "params": {
+        "symbol": "EDEN",
+        "interval": "1d",
+        "limit": 4500,
+        "exchange_list": "Binance,Bitfinex,Bitget,Bybit,Coinbase,Crypto.com,Gate,Kraken,OKX,Upbit"
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "429",
+      "rowCount": 0,
+      "error": "Too Many Requests"
+    },
+    {
+      "provider": "bingx",
+      "symbol": "POWER-USDT",
+      "interval": "1h",
+      "endTime": 1797253546338,
+      "limit": 1000,
+      "httpStatus": 200,
+      "code": 0,
+      "rowCount": 999,
+      "error": null
+    },
+    {
+      "provider": "bingx",
+      "symbol": "FLOAT-USDT",
+      "interval": "1h",
+      "endTime": 1797253546338,
+      "limit": 1000,
+      "httpStatus": 200,
+      "code": 0,
+      "rowCount": 990,
+      "error": null
+    },
+    {
+      "provider": "bingx",
+      "symbol": "TAIKO-USDT",
+      "interval": "1h",
+      "endTime": 1797253546338,
+      "limit": 1000,
+      "httpStatus": 200,
+      "code": 0,
+      "rowCount": 999,
+      "error": null
+    },
+    {
+      "provider": "bingx",
+      "symbol": "OPENEDEN-USDT",
+      "interval": "1h",
+      "endTime": 1797253546338,
+      "limit": 1000,
+      "httpStatus": 200,
+      "code": 0,
+      "rowCount": 999,
+      "error": null
+    },
+    {
+      "provider": "bingx",
+      "symbol": "POWER-USDT",
+      "interval": "4h",
+      "endTime": 1797253546338,
+      "limit": 1000,
+      "httpStatus": 200,
+      "code": 0,
+      "rowCount": 999,
+      "error": null
+    },
+    {
+      "provider": "bingx",
+      "symbol": "FLOAT-USDT",
+      "interval": "4h",
+      "endTime": 1797253546338,
+      "limit": 1000,
+      "httpStatus": 200,
+      "code": 0,
+      "rowCount": 248,
+      "error": null
+    },
+    {
+      "provider": "bingx",
+      "symbol": "TAIKO-USDT",
+      "interval": "4h",
+      "endTime": 1797253546338,
+      "limit": 1000,
+      "httpStatus": 200,
+      "code": 0,
+      "rowCount": 999,
+      "error": null
+    },
+    {
+      "provider": "bingx",
+      "symbol": "OPENEDEN-USDT",
+      "interval": "4h",
+      "endTime": 1797253546338,
+      "limit": 1000,
+      "httpStatus": 200,
+      "code": 0,
+      "rowCount": 999,
+      "error": null
+    },
+    {
+      "provider": "bingx",
+      "symbol": "POWER-USDT",
+      "interval": "1d",
+      "endTime": 1797253546338,
+      "limit": 1000,
+      "httpStatus": 200,
+      "code": 0,
+      "rowCount": 375,
+      "error": null
+    },
+    {
+      "provider": "bingx",
+      "symbol": "FLOAT-USDT",
+      "interval": "1d",
+      "endTime": 1797253546338,
+      "limit": 1000,
+      "httpStatus": 200,
+      "code": 0,
+      "rowCount": 42,
+      "error": null
+    },
+    {
+      "provider": "bingx",
+      "symbol": "TAIKO-USDT",
+      "interval": "1d",
+      "endTime": 1797253546338,
+      "limit": 1000,
+      "httpStatus": 200,
+      "code": 0,
+      "rowCount": 552,
+      "error": null
+    },
+    {
+      "provider": "bingx",
+      "symbol": "OPENEDEN-USDT",
+      "interval": "1d",
+      "endTime": 1797253546338,
+      "limit": 1000,
+      "httpStatus": 200,
+      "code": 0,
+      "rowCount": 441,
+      "error": null
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "spot/aggregated-taker-buy-sell-volume/history",
+      "params": {
+        "symbol": "TAIKO",
+        "interval": "1h",
+        "limit": 4500,
+        "exchange_list": "Binance,Bitfinex,Bitget,Bybit,Coinbase,Crypto.com,Gate,Kraken,OKX,Upbit"
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "0",
+      "rowCount": 4500,
+      "error": null
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "futures/liquidation/aggregated-history",
+      "params": {
+        "symbol": "TAIKO",
+        "interval": "1h",
+        "limit": 4500,
+        "exchange_list": "ApeX Omni,Aster,Binance,BingX,Bitfinex,Bitget,Bitunix,Bybit,CME,Coinbase,Crypto.com,Deribit,Drift,EdgeX,Extended,Gate,HTX,Hyperliquid,Kraken,KuCoin,LBank,Lighter,MEXC,OKX,Paradex,WhiteBIT,dYdX,tradeXYZ"
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "0",
+      "rowCount": 4500,
+      "error": null
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "futures/funding-rate/oi-weight-history",
+      "params": {
+        "symbol": "TAIKO",
+        "interval": "1h",
+        "limit": 4500
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "0",
+      "rowCount": 4500,
+      "error": null
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "futures/aggregated-taker-buy-sell-volume/history",
+      "params": {
+        "symbol": "TAIKO",
+        "interval": "15m",
+        "limit": 4500,
+        "exchange_list": "ApeX Omni,Aster,Binance,BingX,Bitfinex,Bitget,Bitunix,Bybit,CME,Coinbase,Crypto.com,Deribit,Drift,EdgeX,Extended,Gate,HTX,Hyperliquid,Kraken,KuCoin,LBank,Lighter,MEXC,OKX,Paradex,WhiteBIT,dYdX,tradeXYZ"
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "0",
+      "rowCount": 4500,
+      "error": null
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "futures/liquidation/aggregated-history",
+      "params": {
+        "symbol": "EDEN",
+        "interval": "1h",
+        "limit": 4500,
+        "exchange_list": "ApeX Omni,Aster,Binance,BingX,Bitfinex,Bitget,Bitunix,Bybit,CME,Coinbase,Crypto.com,Deribit,Drift,EdgeX,Extended,Gate,HTX,Hyperliquid,Kraken,KuCoin,LBank,Lighter,MEXC,OKX,Paradex,WhiteBIT,dYdX,tradeXYZ"
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "0",
+      "rowCount": 4500,
+      "error": null
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "futures/funding-rate/oi-weight-history",
+      "params": {
+        "symbol": "EDEN",
+        "interval": "1h",
+        "limit": 4500
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "0",
+      "rowCount": 4500,
+      "error": null
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "futures/aggregated-taker-buy-sell-volume/history",
+      "params": {
+        "symbol": "EDEN",
+        "interval": "15m",
+        "limit": 4500,
+        "exchange_list": "ApeX Omni,Aster,Binance,BingX,Bitfinex,Bitget,Bitunix,Bybit,CME,Coinbase,Crypto.com,Deribit,Drift,EdgeX,Extended,Gate,HTX,Hyperliquid,Kraken,KuCoin,LBank,Lighter,MEXC,OKX,Paradex,WhiteBIT,dYdX,tradeXYZ"
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "0",
+      "rowCount": 4500,
+      "error": null
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "spot/aggregated-taker-buy-sell-volume/history",
+      "params": {
+        "symbol": "EDEN",
+        "interval": "15m",
+        "limit": 4500,
+        "exchange_list": "Binance,Bitfinex,Bitget,Bybit,Coinbase,Crypto.com,Gate,Kraken,OKX,Upbit"
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "0",
+      "rowCount": 4500,
+      "error": null
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "futures/aggregated-taker-buy-sell-volume/history",
+      "params": {
+        "symbol": "EDEN",
+        "interval": "1h",
+        "limit": 4500,
+        "exchange_list": "ApeX Omni,Aster,Binance,BingX,Bitfinex,Bitget,Bitunix,Bybit,CME,Coinbase,Crypto.com,Deribit,Drift,EdgeX,Extended,Gate,HTX,Hyperliquid,Kraken,KuCoin,LBank,Lighter,MEXC,OKX,Paradex,WhiteBIT,dYdX,tradeXYZ"
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "0",
+      "rowCount": 4500,
+      "error": null
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "spot/aggregated-taker-buy-sell-volume/history",
+      "params": {
+        "symbol": "EDEN",
+        "interval": "1h",
+        "limit": 4500,
+        "exchange_list": "Binance,Bitfinex,Bitget,Bybit,Coinbase,Crypto.com,Gate,Kraken,OKX,Upbit"
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "0",
+      "rowCount": 4500,
+      "error": null
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "futures/aggregated-taker-buy-sell-volume/history",
+      "params": {
+        "symbol": "EDEN",
+        "interval": "4h",
+        "limit": 4500,
+        "exchange_list": "ApeX Omni,Aster,Binance,BingX,Bitfinex,Bitget,Bitunix,Bybit,CME,Coinbase,Crypto.com,Deribit,Drift,EdgeX,Extended,Gate,HTX,Hyperliquid,Kraken,KuCoin,LBank,Lighter,MEXC,OKX,Paradex,WhiteBIT,dYdX,tradeXYZ"
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "0",
+      "rowCount": 2160,
+      "error": null
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "spot/aggregated-taker-buy-sell-volume/history",
+      "params": {
+        "symbol": "EDEN",
+        "interval": "4h",
+        "limit": 4500,
+        "exchange_list": "Binance,Bitfinex,Bitget,Bybit,Coinbase,Crypto.com,Gate,Kraken,OKX,Upbit"
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "0",
+      "rowCount": 2160,
+      "error": null
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "futures/aggregated-taker-buy-sell-volume/history",
+      "params": {
+        "symbol": "EDEN",
+        "interval": "1d",
+        "limit": 4500,
+        "exchange_list": "ApeX Omni,Aster,Binance,BingX,Bitfinex,Bitget,Bitunix,Bybit,CME,Coinbase,Crypto.com,Deribit,Drift,EdgeX,Extended,Gate,HTX,Hyperliquid,Kraken,KuCoin,LBank,Lighter,MEXC,OKX,Paradex,WhiteBIT,dYdX,tradeXYZ"
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "0",
+      "rowCount": 4500,
+      "error": null
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "spot/aggregated-taker-buy-sell-volume/history",
+      "params": {
+        "symbol": "EDEN",
+        "interval": "1d",
+        "limit": 4500,
+        "exchange_list": "Binance,Bitfinex,Bitget,Bybit,Coinbase,Crypto.com,Gate,Kraken,OKX,Upbit"
+      },
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "0",
+      "rowCount": 4500,
+      "error": null
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "futures/supported-exchange-pairs",
+      "params": {},
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "0",
+      "rowCount": 0,
+      "error": null
+    },
+    {
+      "provider": "coinglass",
+      "endpoint": "spot/supported-exchange-pairs",
+      "params": {},
+      "attempt": 1,
+      "httpStatus": 200,
+      "code": "0",
+      "rowCount": 0,
+      "error": null
+    },
+    {
+      "provider": "bingx",
+      "symbol": "POWER-USDT",
+      "interval": "1h",
+      "endTime": 1797253700019,
+      "limit": 1000,
+      "rows": 999
+    },
+    {
+      "provider": "bingx",
+      "symbol": "POWER-USDT",
+      "interval": "1h",
+      "endTime": 1793660399999,
+      "limit": 1000,
+      "rows": 1000
+    },
+    {
+      "provider": "bingx",
+      "symbol": "FLOAT-USDT",
+      "interval": "1h",
+      "endTime": 1797253700019,
+      "limit": 1000,
+      "rows": 990
+    },
+    {
+      "provider": "bingx",
+      "symbol": "FLOAT-USDT",
+      "interval": "1h",
+      "endTime": 1793692799999,
+      "limit": 1000,
+      "rows": 1
+    },
+    {
+      "provider": "bingx",
+      "symbol": "TAIKO-USDT",
+      "interval": "1h",
+      "endTime": 1797253700019,
+      "limit": 1000,
+      "rows": 999
+    },
+    {
+      "provider": "bingx",
+      "symbol": "TAIKO-USDT",
+      "interval": "1h",
+      "endTime": 1793660399999,
+      "limit": 1000,
+      "rows": 1000
+    },
+    {
+      "provider": "bingx",
+      "symbol": "OPENEDEN-USDT",
+      "interval": "1h",
+      "endTime": 1797253700019,
+      "limit": 1000,
+      "rows": 999
+    },
+    {
+      "provider": "bingx",
+      "symbol": "OPENEDEN-USDT",
+      "interval": "1h",
+      "endTime": 1793660399999,
+      "limit": 1000,
+      "rows": 1000
+    },
+    {
+      "provider": "bingx",
+      "symbol": "POWER-USDT",
+      "interval": "4h",
+      "endTime": 1797253700019,
+      "limit": 1000,
+      "rows": 999
+    },
+    {
+      "provider": "bingx",
+      "symbol": "FLOAT-USDT",
+      "interval": "4h",
+      "endTime": 1797253700019,
+      "limit": 1000,
+      "rows": 248
+    },
+    {
+      "provider": "bingx",
+      "symbol": "FLOAT-USDT",
+      "interval": "4h",
+      "endTime": 1793692799999,
+      "limit": 1000,
+      "rows": 1
+    },
+    {
+      "provider": "bingx",
+      "symbol": "TAIKO-USDT",
+      "interval": "4h",
+      "endTime": 1797253700019,
+      "limit": 1000,
+      "rows": 999
+    },
+    {
+      "provider": "bingx",
+      "symbol": "OPENEDEN-USDT",
+      "interval": "4h",
+      "endTime": 1797253700019,
+      "limit": 1000,
+      "rows": 999
+    },
+    {
+      "provider": "bingx",
+      "symbol": "POWER-USDT",
+      "interval": "1d",
+      "endTime": 1797253700019,
+      "limit": 1000,
+      "rows": 375
+    },
+    {
+      "provider": "bingx",
+      "symbol": "POWER-USDT",
+      "interval": "1d",
+      "endTime": 1764892799999,
+      "limit": 1000,
+      "rows": 1
+    },
+    {
+      "provider": "bingx",
+      "symbol": "FLOAT-USDT",
+      "interval": "1d",
+      "endTime": 1797253700019,
+      "limit": 1000,
+      "rows": 42
+    },
+    {
+      "provider": "bingx",
+      "symbol": "FLOAT-USDT",
+      "interval": "1d",
+      "endTime": 1793663999999,
+      "limit": 1000,
+      "rows": 1
+    },
+    {
+      "provider": "bingx",
+      "symbol": "TAIKO-USDT",
+      "interval": "1d",
+      "endTime": 1797253700019,
+      "limit": 1000,
+      "rows": 552
+    },
+    {
+      "provider": "bingx",
+      "symbol": "TAIKO-USDT",
+      "interval": "1d",
+      "endTime": 1749599999999,
+      "limit": 1000,
+      "rows": 1
+    },
+    {
+      "provider": "bingx",
+      "symbol": "OPENEDEN-USDT",
+      "interval": "1d",
+      "endTime": 1797253700019,
+      "limit": 1000,
+      "rows": 441
+    },
+    {
+      "provider": "bingx",
+      "symbol": "OPENEDEN-USDT",
+      "interval": "1d",
+      "endTime": 1759190399999,
+      "limit": 1000,
+      "rows": 1
+    }
+  ],
+  "errors": [],
+  "final_data_cutoff_utc": "2026-12-14T13:10:47.301Z",
+  "bingx_symbols": {
+    "POWER": "POWER-USDT",
+    "FLOAT": "FLOAT-USDT",
+    "TAIKO": "TAIKO-USDT",
+    "EDEN": "OPENEDEN-USDT"
+  },
+  "bingx_by_symbol": {
+    "1h": {
+      "EDEN-USDT": {
+        "bingx_symbol": "OPENEDEN-USDT",
+        "rows": 1766,
+        "first": "2026-10-02T00:00:00.000Z",
+        "last": "2026-12-14T13:00:00.000Z"
+      },
+      "FLOAT-USDT": {
+        "bingx_symbol": "FLOAT-USDT",
+        "rows": 990,
+        "first": "2026-11-03T08:00:00.000Z",
+        "last": "2026-12-14T13:00:00.000Z"
+      },
+      "POWER-USDT": {
+        "bingx_symbol": "POWER-USDT",
+        "rows": 1766,
+        "first": "2026-10-02T00:00:00.000Z",
+        "last": "2026-12-14T13:00:00.000Z"
+      },
+      "TAIKO-USDT": {
+        "bingx_symbol": "TAIKO-USDT",
+        "rows": 1766,
+        "first": "2026-10-02T00:00:00.000Z",
+        "last": "2026-12-14T13:00:00.000Z"
+      }
+    },
+    "4h": {
+      "EDEN-USDT": {
+        "bingx_symbol": "OPENEDEN-USDT",
+        "rows": 442,
+        "first": "2026-10-02T00:00:00.000Z",
+        "last": "2026-12-14T12:00:00.000Z"
+      },
+      "FLOAT-USDT": {
+        "bingx_symbol": "FLOAT-USDT",
+        "rows": 248,
+        "first": "2026-11-03T08:00:00.000Z",
+        "last": "2026-12-14T12:00:00.000Z"
+      },
+      "POWER-USDT": {
+        "bingx_symbol": "POWER-USDT",
+        "rows": 442,
+        "first": "2026-10-02T00:00:00.000Z",
+        "last": "2026-12-14T12:00:00.000Z"
+      },
+      "TAIKO-USDT": {
+        "bingx_symbol": "TAIKO-USDT",
+        "rows": 442,
+        "first": "2026-10-02T00:00:00.000Z",
+        "last": "2026-12-14T12:00:00.000Z"
+      }
+    },
+    "1d": {
+      "EDEN-USDT": {
+        "bingx_symbol": "OPENEDEN-USDT",
+        "rows": 441,
+        "first": "2025-09-30T00:00:00.000Z",
+        "last": "2026-12-14T00:00:00.000Z"
+      },
+      "FLOAT-USDT": {
+        "bingx_symbol": "FLOAT-USDT",
+        "rows": 42,
+        "first": "2026-11-03T00:00:00.000Z",
+        "last": "2026-12-14T00:00:00.000Z"
+      },
+      "POWER-USDT": {
+        "bingx_symbol": "POWER-USDT",
+        "rows": 375,
+        "first": "2025-12-05T00:00:00.000Z",
+        "last": "2026-12-14T00:00:00.000Z"
+      },
+      "TAIKO-USDT": {
+        "bingx_symbol": "TAIKO-USDT",
+        "rows": 552,
+        "first": "2025-06-11T00:00:00.000Z",
+        "last": "2026-12-14T00:00:00.000Z"
+      }
+    }
+  },
+  "derived_files": {
+    "lucy_vsa_colors_rows": 6876,
+    "abneon_daily_zone_rows": 312,
+    "abneon_daily_zone_sets": 56,
+    "stealth_v3_4h_metrics_rows": 243,
+    "coinglass_empty_responses": 6
+  },
+  "coinglass_raw_rows": {
+    "market_1h": 5868,
+    "vsa_aggregate_volumes": 15155
+  },
+  "production_db_count_snapshot_utc": "2026-12-14T13:06:12.079862Z",
+  "production_db_row_counts": {
+    "tracked_signals": 2,
+    "stealth_hourly_snapshots": 36,
+    "neon_snapshots": 0,
+    "vsa_entry_metrics": 2,
+    "wyckoff_entry_metrics": 2,
+    "scan_reject_log": 639,
+    "pattern_decision_snapshots": 1201,
+    "missed_signals_log": 102,
+    "stealth_abneon_shadow_candidates": 36,
+    "stealth_abneon_shadow_evaluations": 357,
+    "spot_shadow_signals": 5,
+    "spot_shadow_snapshots": 15,
+    "liq_cascade_candidate_observations": 1280,
+    "liq_cascade_watch": 4
+  },
+  "production_zero_row_checks": [
+    {
+      "table": "stealth_breakout_observations",
+      "rows": 0
+    },
+    {
+      "table": "stealth_arm_verdict_log",
+      "rows": 0
+    },
+    {
+      "table": "stealth_breakout_armed_setups",
+      "rows": 0
+    },
+    {
+      "table": "stealth_breakout_candle_snapshots",
+      "rows": 0
+    },
+    {
+      "table": "stealth_breakout_decision_metrics",
+      "rows": 0
+    },
+    {
+      "table": "stealth_continuation_shelf_events",
+      "rows": 0
+    },
+    {
+      "table": "stealth_cutoff_shadow",
+      "rows": 0
+    },
+    {
+      "table": "abneon_gate_review",
+      "rows": 0
+    },
+    {
+      "table": "abneon_lucy_level_review",
+      "rows": 0
+    },
+    {
+      "table": "abneon_month_volume_review",
+      "rows": 0
+    }
+  ]
+}
