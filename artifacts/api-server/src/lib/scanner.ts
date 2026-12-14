@@ -333,7 +333,6 @@ import {
   SPOT_TAKER_SELL_DOMINANCE,
   SPOT_TAKER_HEAVY_SELL,
 } from "./scanner-patterns.js";
-import { getLcScanDecisionForSymbol } from "./liq-cascade-watcher.js";
 import { PDB_LIVE_PATTERN_KEYS, pdbCatalogCode } from "./pdb-catalog.js";
 import {
   prescanTelemetryOutboxStore,
@@ -2742,11 +2741,6 @@ function recordImpulseBuyShadowCandidate(input: {
   })();
 }
 
-// Owner 2026-12-06: Impulse Buy (1H Lucy's VSA cycle), Stealth v2 (4H-close level scan) and ABNeon (its own evaluation)
-// write their verdicts where they are decided — no gap markers for them from this loop.
-const LIVE_PATTERNS_FOR_REJECT_GAPS: readonly string[] = [
-  "liquidation_cascade",
-];
 
 // Decision-event batches whose scan_reject_log rows are already committed but
 // whose pattern_decision_snapshots write failed. Retried without re-inserting
@@ -2774,101 +2768,14 @@ async function persistSymRejectLogOnce(): Promise<void> {
     // The application pool has server/client query limits. Waiting for this
     // insert to settle is safe and avoids an orphan query after the caller has
     // moved on to a new scanner cycle.
-    // Visible gaps: every scanned symbol must show a decision for every live
-    // pattern. When a pattern left no reason (and the symbol was not stopped by
-    // an early gate that explains why no pattern ran), write an explicit marker
-    // instead of silence. Markers go only to scan_reject_log, never to the
-    // permanent decision-event store, so gaps can be found and closed.
-    const gapRows: Array<(typeof rows)[number]> = [];
-    {
-      const bySymbol = new Map<
-        string,
-        {
-          patterns: Set<string>;
-          first: (typeof rows)[number];
-          rows: Array<(typeof rows)[number]>;
-        }
-      >();
-      for (const row of rows) {
-        const key = `${row.cycleAt.getTime()}\u0000${row.symbol}`;
-        const entry = bySymbol.get(key);
-        if (entry) {
-          entry.patterns.add(row.pattern);
-          entry.rows.push(row);
-        } else {
-          bySymbol.set(key, {
-            patterns: new Set([row.pattern]),
-            first: row,
-            rows: [row],
-          });
-        }
-      }
-      for (const { patterns, first, rows: symbolRows } of bySymbol.values()) {
-        const globalGate = symbolRows.find((row) => row.pattern === "gate");
-        for (const pattern of LIVE_PATTERNS_FOR_REJECT_GAPS) {
-          if (patterns.has(pattern)) continue;
-          const lcState =
-            pattern === "liquidation_cascade"
-              ? getLcScanDecisionForSymbol(first.symbol)
-              : null;
-          if (lcState?.fired) continue;
-          const activeStealthRangeArm =
-            globalGate?.reason === "exhaustedPump" &&
-            globalGate.decisionMetrics?.activeRangeArm === true;
-          const globalGateBlocksPattern =
-            globalGate !== undefined &&
-            (globalGate.reason !== "exhaustedPump" ||
-              !activeStealthRangeArm ||
-              pattern !== "stealth_breakout");
-          const reason = lcState
-            ? lcState.reason
-            : globalGateBlocksPattern
-              ? `blocked_by_global_gate:${globalGate.reason}`
-              : "pattern_decision_not_recorded";
-          gapRows.push({
-            cycleAt: first.cycleAt,
-            symbol: first.symbol,
-            pattern,
-            reason,
-            oi30m: first.oi30m,
-            volMult: first.volMult,
-            price24h: first.price24h,
-            prescanCycles: first.prescanCycles,
-            decisionKind: lcState?.decisionKind ?? "blocked",
-            decisionMetrics: lcState
-              ? {
-                  liquidationCascade: lcState.decisionMetrics,
-                }
-              : globalGateBlocksPattern
-                ? {
-                    blockedBeforePatternEvaluation: true,
-                    globalGate: {
-                      reason: globalGate.reason,
-                      metrics: globalGate.decisionMetrics ?? null,
-                    },
-                  }
-                : {
-                    diagnosticStatus: "pattern_decision_record_missing",
-                    globalGate: globalGate
-                      ? {
-                          reason: globalGate.reason,
-                          decisionMetrics: globalGate.decisionMetrics ?? null,
-                          terminal: false,
-                        }
-                      : null,
-                  },
-            decisionEntryPrice: null,
-            zoneBottom: null,
-            zoneTop: null,
-          });
-        }
-      }
-    }
+    // Owner 2026-12-14: no gap markers any more. The last pattern that got them was Liquidation Cascade from the retired
+    // 15m watcher (every coin was logged as lc_watcher_not_initialized each cycle); LC «капитуляция» records its own
+    // decisions in its hourly cycle, like IB, Stealth and ABNeon.
     if (rows.length > 0) {
       await db
         .insert(scanRejectLogTable)
         .values(
-          [...rows, ...gapRows].map(
+          rows.map(
             ({ decisionEntryPrice: _decisionEntryPrice, ...row }) => row,
           ),
         );
@@ -14990,30 +14897,8 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
                       : "oi_low";
                 }
               }
-              const _noMatchReason = !canEvaluateNonStealth
-                ? "pattern_evaluation_not_scheduled_in_supplemental_scan"
-                : "no_live_pattern_matched";
-              for (const _pattern of LIVE_PATTERNS_FOR_REJECT_GAPS) {
-                _symRej(
-                  symbol,
-                  _pattern,
-                  _noMatchReason,
-                  oi30m ?? null,
-                  volMult,
-                  price24hChange,
-                  prescanTracker.get(symbol)?.cycleCount ?? null,
-                  canEvaluateNonStealth ? "rejected" : "deferred",
-                  {
-                    patternEvaluation: {
-                      scheduled: canEvaluateNonStealth,
-                      stealthRangeOnlySupplemental: isRangeOnlySupplemental,
-                      anyOiPass,
-                      coinglassOiAvailable: cgOI?.available === true,
-                      patternKeyDetected: det?.sentiment.key ?? null,
-                    },
-                  },
-                );
-              }
+              // Owner 2026-12-14: no «no_live_pattern_matched» rows for LC any more — the main scan does not evaluate LC
+              // (LC «капитуляция» runs in its own hourly cycle and records its own decisions).
               break symbolBlock;
             }
             // Паттерн найден — сбрасываем причину пропуска
