@@ -13,7 +13,7 @@
  */
 import type { SupportZone } from "./stealth-abneon-detectors.js";
 
-export const ABNEON_RECLAIM4H_VERSION = "abneon-reclaim-4h-v3";
+export const ABNEON_RECLAIM4H_VERSION = "abneon-reclaim-4h-v4";
 export const ABNEON_RECLAIM_WINDOW_BARS = 12;
 export const ABNEON_RECLAIM_MAX_STOP_PCT = 15;
 const H4 = 4 * 60 * 60_000;
@@ -149,6 +149,22 @@ export function reclaimResistanceVerdict(
     .filter((z) => z.bottom > r.zone.top && r.candle.close > z.top)
     .map((z) => ({ bottom: z.bottom, top: z.top }));
   return { pass: crossed.length === 0, crossed };
+}
+
+/**
+ * Owner 2026-12-15 (ARK #4181): a return INTO the zone — the entry candle closes at or under the top of its own support
+ * zone. ARK closed at 0.1458 over the zone 0.1085–0.1194 (+22%): the price broke out of the zone, it did not return into
+ * it. History 01.01–09.12.2026 (live reclaim rule with the OI filter and without closes above a resistance, 144 trades,
+ * stop under the sweep low, ABNeon exit, random control = every green 4H candle of the same day with the same exit):
+ * close inside the zone 24 trades, WR 62%, +8.48% a trade vs random +0.22% (diff +8.26 [+0.36; +15.87]),
+ * Jan–Jun +14.61 (7) / Jul–Dec +5.95 (17); close above the zone 120 trades, WR 49%, +3.01% vs +0.56 (diff +3.13
+ * [−0.34; +6.80]). Checked before the OI read.
+ */
+export function reclaimInsideZoneVerdict(
+  r: Pick<ReclaimPrice, "candle" | "zone">,
+): { pass: boolean; abovePct: number } {
+  const abovePct = Math.round((r.candle.close / r.zone.top - 1) * 10000) / 100;
+  return { pass: r.candle.close <= r.zone.top, abovePct };
 }
 
 /** Stop under the sweep low −1%, at most 15% under the entry; null when it would not sit below the entry. */

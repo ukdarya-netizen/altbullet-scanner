@@ -43,7 +43,7 @@ export const PDB_CATALOG: PdbPatternDef[] = [
       },
       {
         title: "Вход 2 — возврат в зону, объём Lucy's VSA 4ч",
-        reasons: [r("abneon_reclaim_volume_unavailable"), r("abneon_reclaim_not_first_bright"), r("abneon_reclaim_not_white"), r("abneon_reclaim_oi24_below_20pct"), r("abneon_reclaim_oi_up_price_flat"), r("abneon_reclaim_oi_unavailable"), r("abneon_reclaim_breakout_through_resistance")],
+        reasons: [r("abneon_reclaim_volume_unavailable"), r("abneon_reclaim_not_first_bright"), r("abneon_reclaim_not_white"), r("abneon_reclaim_oi24_below_20pct"), r("abneon_reclaim_oi_up_price_flat"), r("abneon_reclaim_oi_unavailable"), r("abneon_reclaim_breakout_through_resistance"), r("abneon_reclaim_close_above_zone")],
       },
       {
         title: "Перед входом",

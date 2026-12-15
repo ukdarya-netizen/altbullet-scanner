@@ -58,7 +58,7 @@ import {
 } from "./coinglass_oi.js";
 import { evaluateAbneonOi15mGate } from "./abneon-oi15m-gate.js";
 import { white4hPriceCandidate, white4hPriceVerdict, white4hColour, ABNEON_WHITE4H_VERSION, ABNEON_WHITE4H_MAX_FUT_TAKER_NET_PCT } from "./abneon-white-4h.js";
-import { reclaimPriceCandidates, reclaimIsFirstWhite, reclaimStop, reclaimOiVerdict, reclaimResistanceVerdict, ABNEON_RECLAIM4H_VERSION } from "./abneon-reclaim-4h.js";
+import { reclaimPriceCandidates, reclaimIsFirstWhite, reclaimStop, reclaimOiVerdict, reclaimResistanceVerdict, reclaimInsideZoneVerdict, ABNEON_RECLAIM4H_VERSION } from "./abneon-reclaim-4h.js";
 import { evaluateAbneonMoneyGate, loadAbneonMoneyReadings, loadAbneonVsaAllTimeframes, type AbneonMoneyGate } from "./abneon-money-gate.js";
 import { isBingxExclusive, isBinanceSpotListed } from "./coinglass_listings.js";
 import {
@@ -1470,6 +1470,12 @@ async function runAbneonFastLaneShadow(now = Date.now()): Promise<void> {
                 for (const r of rc) {
                   const chk = reclaimIsFirstWhite(r, closed4h, colourAt);
                   if (chk.pass) {
+                    // Owner 2026-12-15 (ARK #4181): a return into the zone — no close above the zone top (abneon-reclaim-4h.ts).
+                    const rcIn = reclaimInsideZoneVerdict(r);
+                    if (!rcIn.pass) {
+                      logger.info({ symbol, reason: "abneon_reclaim_close_above_zone", entryClose: r.candle.close, zone: r.zone, abovePct: rcIn.abovePct }, "ABNeon fast lane: reclaim rejected — the candle closed above its zone (a breakout, not a return)");
+                      break;
+                    }
                     const rcOiAt = (oi30m: { time: number; close: number }[] | null) =>
                       reclaimOiVerdict({ oi30m, candles4h: closed4h, closeAt: r.closeAt });
                     const rcOi30m = await fastLaneRead(
@@ -7062,6 +7068,13 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
               stopPrice: reclaimStop(r.candle.close, r.sweepLow),
             };
             if (chk.pass) {
+              // Owner 2026-12-15 (ARK #4181): a return into the zone — no close above the zone top (abneon-reclaim-4h.ts).
+              const rcIn = reclaimInsideZoneVerdict(r);
+              Object.assign(rcEvidence, { abovePct: rcIn.abovePct });
+              if (!rcIn.pass) {
+                _abneonV4Verdict = { reason: "abneon_reclaim_close_above_zone", kind: "rejected", evidence: rcEvidence };
+                break;
+              }
               // Owner 2026-12-12: OI 24h ≥ +20%, except OI ≥ +30% with the price within ±10% (abneon-reclaim-4h.ts).
               const rcOi = reclaimOiVerdict({
                 oi30m: await getCoinglassOiHistory30m(symbol, 60).catch(() => null),
