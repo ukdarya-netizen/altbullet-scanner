@@ -471,12 +471,14 @@ export async function getCoinglassOi15mChange(
 export async function getCoinglassOiHistory30m(
   symbol: string,
   limit: number,
+  /** Owner 2026-12-15 (ARK #4181): the ABNeon fast lane reads at the 4H close with "critical" priority. */
+  priority: CoinglassPriority = "normal",
 ): Promise<{ time: number; close: number }[] | null> {
   const apiKey = getNextCgKey();
   if (!apiKey) return null;
   for (const cgSym of cgSymbolCandidates(toBaseSymbol(symbol))) {
     const attempt = await runWithoutMemo(() =>
-      fetchOiOhlcHistory(cgSym, apiKey, undefined, "normal", "30m", limit),
+      fetchOiOhlcHistory(cgSym, apiKey, undefined, priority, "30m", limit),
     ).catch((): FetchOiHistoryResult => ({ candles: null, timedOut: false, retryable: false, reason: "transport" }));
     if (!attempt.candles) continue;
     return [...attempt.candles]

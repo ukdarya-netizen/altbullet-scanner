@@ -1329,6 +1329,32 @@ async function fireAbneonFastLane(input: {
 
 const ABNEON_FAST_LANE_DELAY_MS = 40_000;
 const ABNEON_FAST_LANE_H4_MS = 4 * 3_600_000;
+/**
+ * Owner 2026-12-15 (ARK #4181): at the 4H close CoinGlass times out / answers 429, and a one-shot read made the
+ * fast lane drop a qualified reclaim ("abneon_reclaim_oi_unavailable") — the signal came 35 min later from the
+ * main scan at a worse price. A CoinGlass reading the fast lane cannot decide without is now re-read:
+ * up to 3 attempts, 15 s apart, before the candidate is dropped.
+ */
+const ABNEON_FAST_LANE_READ_ATTEMPTS = 3;
+const ABNEON_FAST_LANE_READ_PAUSE_MS = 15_000;
+async function fastLaneRead<T>(
+  symbol: string,
+  what: string,
+  read: () => Promise<T | null>,
+  usable: (v: T | null) => boolean,
+): Promise<T | null> {
+  let v: T | null = null;
+  for (let attempt = 1; attempt <= ABNEON_FAST_LANE_READ_ATTEMPTS; attempt++) {
+    v = await read().catch(() => null);
+    if (usable(v)) {
+      if (attempt > 1) logger.info({ symbol, what, attempt }, "ABNeon fast lane: CoinGlass reading obtained on retry");
+      return v;
+    }
+    if (attempt < ABNEON_FAST_LANE_READ_ATTEMPTS) await new Promise((r) => setTimeout(r, ABNEON_FAST_LANE_READ_PAUSE_MS));
+  }
+  logger.warn({ symbol, what, attempts: ABNEON_FAST_LANE_READ_ATTEMPTS }, "ABNeon fast lane: CoinGlass reading unavailable after retries");
+  return v;
+}
 let abneonFastLaneLastClose = 0;
 let abneonFastLaneRunning = false;
 async function runAbneonFastLaneShadow(now = Date.now()): Promise<void> {
@@ -1379,8 +1405,15 @@ async function runAbneonFastLaneShadow(now = Date.now()): Promise<void> {
               ]);
               const colour = white4hColour(w4.candle.time, w4Fut, w4Spot);
               if (colour === "W") {
-                const tk = await getAggFuturesTakerHistory(symbol, 6, { interval: "4h", priority: "high" }).catch(() => null);
-                const bar = tk?.find((r) => (r.time < 1e12 ? r.time * 1000 : r.time) === w4.candle.time) ?? null;
+                const tkBar = (rows: { time: number; buy: number; sell: number }[] | null) =>
+                  rows?.find((r) => (r.time < 1e12 ? r.time * 1000 : r.time) === w4.candle.time) ?? null;
+                const tk = await fastLaneRead(
+                  symbol,
+                  "white4h_futures_takers",
+                  () => getAggFuturesTakerHistory(symbol, 6, { interval: "4h", priority: "critical" }),
+                  (rows) => tkBar(rows) != null,
+                );
+                const bar = tkBar(tk);
                 const tot = bar ? bar.buy + bar.sell : 0;
                 const net = bar && tot > 0 ? Math.round(((bar.buy - bar.sell) / tot) * 10000) / 100 : null;
                 if (net != null && net <= ABNEON_WHITE4H_MAX_FUT_TAKER_NET_PCT) {
@@ -1437,11 +1470,15 @@ async function runAbneonFastLaneShadow(now = Date.now()): Promise<void> {
                 for (const r of rc) {
                   const chk = reclaimIsFirstWhite(r, closed4h, colourAt);
                   if (chk.pass) {
-                    const rcOi = reclaimOiVerdict({
-                      oi30m: await getCoinglassOiHistory30m(symbol, 60).catch(() => null),
-                      candles4h: closed4h,
-                      closeAt: r.closeAt,
-                    });
+                    const rcOiAt = (oi30m: { time: number; close: number }[] | null) =>
+                      reclaimOiVerdict({ oi30m, candles4h: closed4h, closeAt: r.closeAt });
+                    const rcOi30m = await fastLaneRead(
+                      symbol,
+                      "reclaim_oi30m",
+                      () => getCoinglassOiHistory30m(symbol, 60, "critical"),
+                      (oi30m) => rcOiAt(oi30m).reason !== "abneon_reclaim_oi_unavailable",
+                    );
+                    const rcOi = rcOiAt(rcOi30m);
                     if (!rcOi.pass) {
                       logger.info({ symbol, reason: rcOi.reason, oi24Pct: rcOi.oi24Pct, price24Pct: rcOi.price24Pct }, "ABNeon fast lane: reclaim rejected by the OI rule");
                       break;
