@@ -57,7 +57,7 @@ import {
   type CoinglassOIResult,
 } from "./coinglass_oi.js";
 import { evaluateAbneonOi15mGate } from "./abneon-oi15m-gate.js";
-import { white4hPriceCandidate, white4hPriceVerdict, white4hColour, ABNEON_WHITE4H_VERSION, ABNEON_WHITE4H_MAX_FUT_TAKER_NET_PCT } from "./abneon-white-4h.js";
+import { white4hPriceCandidate, white4hPriceVerdict, white4hColour, ABNEON_WHITE4H_VERSION, ABNEON_WHITE4H_MAX_FUT_TAKER_NET_PCT, oi14dShadow, ABNEON_OI14D_SHADOW_BARS } from "./abneon-white-4h.js";
 import { reclaimPriceCandidates, reclaimIsFirstWhite, reclaimStop, reclaimOiVerdict, reclaimResistanceVerdict, reclaimInsideZoneVerdict, ABNEON_RECLAIM4H_VERSION } from "./abneon-reclaim-4h.js";
 import { evaluateAbneonMoneyGate, loadAbneonMoneyReadings, loadAbneonVsaAllTimeframes, type AbneonMoneyGate } from "./abneon-money-gate.js";
 import { isBingxExclusive, isBinanceSpotListed } from "./coinglass_listings.js";
@@ -1407,12 +1407,17 @@ async function runAbneonFastLaneShadow(now = Date.now()): Promise<void> {
               if (colour === "W") {
                 const tkBar = (rows: { time: number; buy: number; sell: number }[] | null) =>
                   rows?.find((r) => (r.time < 1e12 ? r.time * 1000 : r.time) === w4.candle.time) ?? null;
-                const tk = await fastLaneRead(
-                  symbol,
-                  "white4h_futures_takers",
-                  () => getAggFuturesTakerHistory(symbol, 6, { interval: "4h", priority: "critical" }),
-                  (rows) => tkBar(rows) != null,
-                );
+                // Shadow (owner 2026-12-16): OI over 14 days, read in parallel with the takers — record only.
+                const [tk, w4Oi] = await Promise.all([
+                  fastLaneRead(
+                    symbol,
+                    "white4h_futures_takers",
+                    () => getAggFuturesTakerHistory(symbol, 6, { interval: "4h", priority: "critical" }),
+                    (rows) => tkBar(rows) != null,
+                  ),
+                  getCoinglassOiHistory30m(symbol, ABNEON_OI14D_SHADOW_BARS, "high").catch(() => null),
+                ]);
+                const w4Oi14 = oi14dShadow(w4Oi, w4.closeAt);
                 const bar = tkBar(tk);
                 const tot = bar ? bar.buy + bar.sell : 0;
                 const net = bar && tot > 0 ? Math.round(((bar.buy - bar.sell) / tot) * 10000) / 100 : null;
@@ -1441,6 +1446,7 @@ async function runAbneonFastLaneShadow(now = Date.now()): Promise<void> {
                         lowerWickPct: Math.round(w4.lowerWickPct),
                         colour,
                         futTakerNetPct: net,
+                        ...w4Oi14,
                       },
                       closeAt,
                     }).catch((err) => logger.error({ err, symbol }, "ABNeon fast lane fire threw"));
@@ -6996,10 +7002,17 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
             lowerWickPct: Math.round(_w4.lowerWickPct),
             colour: w4Colour,
             futTakerNetPct: null as number | null,
+            oi14dPct: null as number | null,
+            oi14dPass: null as boolean | null,
           };
           // Owner 2026-12-09: the bounce candle's aggregated futures takers must be net sellers or flat (absorption).
           if (w4Colour === "W") {
-            const w4Takers = await getAggFuturesTakerHistory(symbol, 6, { interval: "4h", priority: "high" }).catch(() => null);
+            // Shadow (owner 2026-12-16): OI over 14 days, read in parallel with the takers — record only.
+            const [w4Takers, w4Oi] = await Promise.all([
+              getAggFuturesTakerHistory(symbol, 6, { interval: "4h", priority: "high" }).catch(() => null),
+              getCoinglassOiHistory30m(symbol, ABNEON_OI14D_SHADOW_BARS).catch(() => null),
+            ]);
+            Object.assign(w4Evidence, oi14dShadow(w4Oi, _w4.closeAt));
             const w4Bar = w4Takers?.find((r) => (r.time < 1e12 ? r.time * 1000 : r.time) === _w4.candle.time) ?? null;
             const w4Tot = w4Bar ? w4Bar.buy + w4Bar.sell : 0;
             if (w4Bar && w4Tot > 0) w4Evidence.futTakerNetPct = Math.round(((w4Bar.buy - w4Bar.sell) / w4Tot) * 10000) / 100;

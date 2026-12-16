@@ -136,3 +136,32 @@ export function white4hPriceVerdict(
     },
   };
 }
+
+/**
+ * SHADOW, record only (owner 2026-12-16): open interest over the 14 days before the white bounce. Trading is unchanged.
+ * History 2026 (white 4H bounces with body 3–10% at a support level — bot zones, old daily lows, weekly lows, VAL 180d —
+ * 297 trades, ABNeon exit, random control = every green 4H candle of the same day): OI over 14 days up — 141 trades,
+ * WR 54%, +5.04% a trade vs control +0.70 (diff +4.34 [+1.28; +7.59]), 7/7 months, without the 10 best +1.76%;
+ * OI flat or down with spot takers selling — 103 trades, WR 32%, +0.33%. The colour data is mostly Jul–Dec.
+ * oi14dPct = OI (CoinGlass aggregated, 30m) at the bounce close vs 14 days earlier, %; null when unavailable.
+ */
+export const ABNEON_OI14D_SHADOW_BARS = 700;
+export function oi14dShadow(
+  oi30m: { time: number; close: number }[] | null,
+  closeAt: number,
+): { oi14dPct: number | null; oi14dPass: boolean | null } {
+  if (!oi30m || oi30m.length < 2) return { oi14dPct: null, oi14dPass: null };
+  const at = (t: number) => {
+    let v: number | null = null;
+    for (const r of oi30m) {
+      if (r.time + 30 * 60_000 <= t) v = r.close;
+      else break;
+    }
+    return v;
+  };
+  const now = at(closeAt);
+  const then = at(closeAt - 14 * 24 * 3_600_000);
+  if (now == null || then == null || then <= 0 || oi30m[0].time > closeAt - 14 * 24 * 3_600_000) return { oi14dPct: null, oi14dPass: null };
+  const pct = Math.round((now / then - 1) * 10000) / 100;
+  return { oi14dPct: pct, oi14dPass: pct > 0 };
+}
