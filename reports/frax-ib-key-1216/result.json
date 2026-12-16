@@ -1,0 +1,29 @@
+{
+  "signals": {
+    "sql": "SELECT id, symbol, sentiment_key, broadcast_window_key, price, detected_at FROM signals WHERE broadcast_window_key LIKE 'ibpump1h:FRAX-USDT:%' OR (symbol='FRAX-USDT' AND detected_at >= '2026-12-15 20:00+00' AND detected_at < '2026-12-16 06:00+00') ORDER BY detected_at;",
+    "rowCount": 2,
+    "rows": [
+      {
+        "id": 25507,
+        "symbol": "FRAX-USDT",
+        "sentiment_key": "impulse_buy",
+        "broadcast_window_key": "ibpump1h:FRAX-USDT:1797375600000",
+        "price": 0.3128,
+        "detected_at": "2026-12-16 01:07:29.126"
+      },
+      {
+        "id": 25510,
+        "symbol": "FRAX-USDT",
+        "sentiment_key": "stealth_breakout",
+        "broadcast_window_key": "FRAX-USDT:stealth-neon-level:1455879",
+        "price": 0.2771,
+        "detected_at": "2026-12-16 04:21:50.109"
+      }
+    ]
+  },
+  "tracked_signals": {
+    "sql": "SELECT id, symbol, signal_id, sentiment_key, entry_source, entry_price, status, created_at FROM tracked_signals WHERE symbol='FRAX-USDT' AND created_at >= '2026-12-15 20:00+00' ORDER BY created_at;",
+    "rowCount": 0,
+    "rows": []
+  }
+}
