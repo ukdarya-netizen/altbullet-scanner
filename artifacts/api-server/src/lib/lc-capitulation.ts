@@ -25,7 +25,8 @@ import type { IbSeqCandle } from "./ib-vsa-seq.js";
  *      +2.35% (+1.88 / +2.62), stops 41% in both.
  * Then the signal waits up to 24 h for confirmation: entry (market) once the price reaches +2% from the close of X;
  * the event is dropped if the price first falls to −10% from the close of X, or after 24 h.
- * Exit = the LC exit from the entry (stop −10%, B.U. from +8%, trailing from +15% at 10 p.p., 4 days).
+ * Exit = the LC exit from the entry (stop −15% since 2026-12-16 — PATTERN_MAX_STOP in watcher-config.ts; was −10%;
+ * B.U. from +8%, trailing from +15% at 10 p.p., 4 days). The −10% pending cancel before the +2% confirmation is unchanged.
  * One position per coin (trackSignal same-symbol guard); one waiting event per coin.
  *
  * Study (owner 2026-12-11; 15.12.2025–09.12.2026, 1H BingX + CoinGlass liquidations / takers, non-overlapping per coin,

@@ -220,7 +220,11 @@ export const PATTERN_MAX_STOP: Record<string, number> = {
   balanced_grind: 10,
   // Owner decision 2026-10-10: Liquidation Cascade stop is back to exactly 10%
   // (was 8% from 2026-10-01; AIN was stopped at -8% and rebounded).
-  liquidation_cascade: 10,
+  // Owner 2026-12-16 (POWER #4177 stopped at −10%, then −25% low and +18% over the entry): −15%. History 2026, LC
+  // capitulation with a bright X candle, 111 trades, same B.U. +8% / trailing 15/10 / 96 h: −10% WR 46%, stops 35%,
+  // +7.33% a trade (+7.28 / +7.42); −15% WR 53%, stops 19%, +8.82% (+8.69 / +9.05), 12/12 months, without the 10
+  // best +3.77% (vs +2.18%); −20% +8.75%; −25% +9.25% at 2.5× the loss per stop.
+  liquidation_cascade: 15,
 };
 
 /** Максимальная глубина стопа для паттерна (положительное число, % от входа). */

@@ -2416,7 +2416,7 @@ async function computeLiqStopFields(
 
   // liquidation_cascade: heatmap кластеры часто дают -7...-8% стоп, который
   // выносится волатильностью самого каскада (45% стопов = ложные, цена отскочила
-  // 10-33% после выхода). Всегда используем паттерн-стоп (-10%).
+  // 10-33% после выхода). Всегда используем паттерн-стоп (−15% с 16.12.2026, PATTERN_MAX_STOP).
   // Тейки из heatmap сохраняем если доступны.
   if (sentimentKey === "liquidation_cascade") {
     const fixedStopPrice =

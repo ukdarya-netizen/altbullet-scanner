@@ -34,7 +34,7 @@
   - OI 30m > **1.5%** или null (fail-open)
   - **CVD 4h не false (27.07.2026, fail-open):** CG доступен + cvd4h=false → блок. ДАННЫЕ: 79% отменённых сигналов (27/34 с данными) имели cvd4h=false; null/unavailable → проходит
   - CVD 30m не false (fail-open)
-- Выход: **прямой сигнал**, стоп **−10%** (PATTERN_MAX_STOP)
+- Выход: **прямой сигнал**, стоп **−15%** (PATTERN_MAX_STOP, с 16.12.2026; было −10%)
 
 > 📊 Бэктест 90д: в сборе (88 закрытых на 27.07; A=14, B=11, C=19, D=44 — 50% cancel)
 
@@ -207,7 +207,7 @@ PDB: `price_led_momentum` — p24h_range / p3h_low / oi30m_high / oi4h_high / sn
 | 🩷 neon_support_bounce        | прямой            | −8%  | —   | —       | —   | —        | в сборе     |
 | 💫 price_led_momentum         | прямой            | −8%  | —   | —       | —   | —        | в сборе     |
 | 🐋🎯 whale_alert              | прямой            | −8%  | —   | —       | —   | —        | —           |
-| 💥🔄 liquidation_cascade      | прямой            | −10% | —   | —       | —   | —        | в сборе     |
+| 💥🔄 liquidation_cascade      | прямой            | −15% | —   | —       | —   | —        | в сборе     |
 
 > `whale_alert`: **whale-профиль** (8% / 12% / 7%); глобальный STOP_LOSS = −10%.
 > 🔬 **Archetype bonus** (STEP 5b) применяется поверх любого паттерна — влияет на alphaScore, не на выход.
@@ -226,7 +226,7 @@ PDB: `price_led_momentum` — p24h_range / p3h_low / oi30m_high / oi4h_high / sn
 | `whale_alert`              | **−8%**               | **−4%** (не ставить стоп ближе шума) |
 | `price_led_momentum`       | **−8%**               | —                                    |
 | `neon_support_bounce`      | **−8%**               | —                                    |
-| `liquidation_cascade`      | **−10%**              | —                                    |
+| `liquidation_cascade`      | **−15%**              | —                                    |
 | Все остальные              | **−10%** (глобальный) | —                                    |
 
 **No-touch stop** (стоп не срабатывает в первые N часов после входа):
