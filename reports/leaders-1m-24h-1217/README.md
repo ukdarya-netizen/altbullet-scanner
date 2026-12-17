@@ -2,7 +2,7 @@
 
 - Branch: https://github.com/ukdarya-netizen/altbullet-scanner/tree/leaders-1m-24h-1217/reports/leaders-1m-24h-1217
 - Source branch: https://github.com/ukdarya-netizen/altbullet-scanner/tree/leaders-1m-1217/reports/leaders-1m-1217
-- Last README update: 2026-12-17T17:17:39.262Z
+- Last README update: 2026-12-17T17:23:37.542Z
 - Timezone: UTC. For each event, the requested range is `[event − 24h, event + 1h)`; each API request uses the half-open `start_time`/`end_time` range in milliseconds.
 - Source pairs: reused the saved raw `supported_exchange_pairs` responses; no new pair lookup and no production database query.
 - Saved pair-list SHA-256: `89aebe64bcc2`. Every listed instrument is queried independently; the response header and raw body are retained, with only the secret header redacted as [REDACTED].
@@ -26,8 +26,9 @@
 | OPENEDEN | 1 | 2026-12-14T22:12:00Z | 2026-12-13T22:12:00Z | 2026-12-14T23:12:00Z | 11 | 4 | 225 | 2.93 MiB | `openeden.jsonl.gz` | `c8edde7075c9` |
 | FRAX | 1 | 2026-12-15T07:01:00Z | 2026-12-14T07:01:00Z | 2026-12-15T08:01:00Z | 11 | 4 | 231 | 1.85 MiB | `frax.jsonl.gz` | `d161676a759f` |
 | ARK | 1 | 2026-12-15T13:54:00Z | 2026-12-14T13:54:00Z | 2026-12-15T14:54:00Z | 14 | 4 | 272 | 2.40 MiB | `ark.jsonl.gz` | `70c346aa644e` |
+| POWER | 1 | 2026-12-15T14:36:00Z | 2026-12-14T14:36:00Z | 2026-12-15T15:36:00Z | 11 | 4 | 224 | 2.61 MiB | `power.jsonl.gz` | `ecb0261da480` |
 
-Pending in requested order: POWER, BASED, CLO, SENT, AGENC, B2, AEON, NOT.
+Pending in requested order: BASED, CLO, SENT, AGENC, B2, AEON, NOT.
 
 ## Per-series results
 
@@ -953,6 +954,118 @@ Pending in requested order: POWER, BASED, CLO, SENT, AGENC, B2, AEON, NOT.
 | ARK | 1 | spot | Upbit | ARK-KRW | orderbook_ask_bids | range=2 | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
 | ARK | 1 | spot | Upbit | ARK-KRW | orderbook_ask_bids | range=5 | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
 | ARK | 1 | spot | Upbit | ARK-KRW | orderbook_ask_bids | range=10 | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| POWER | 1 | futures | Aster | POWERUSDT | price_ohlc | — | 2026-12-14T14:36:00Z | 2026-12-15T15:35:00Z | 1500 | 0 | 0 | 0 | 0 |
+| POWER | 1 | futures | Aster | POWERUSDT | open_interest_ohlc_usd | — | 2026-12-14T14:36:00Z | 2026-12-15T15:35:00Z | 1500 | 0 | 0 | 0 | 0 |
+| POWER | 1 | futures | Aster | POWERUSDT | liquidation_usd | — | 2026-12-14T14:36:00Z | 2026-12-15T15:35:00Z | 1500 | 0 | 0 | 0 | 0 |
+| POWER | 1 | futures | Aster | POWERUSDT | taker_buy_sell_usd | — | 2026-12-14T14:36:00Z | 2026-12-15T15:35:00Z | 1500 | 0 | 0 | 0 | 0 |
+| POWER | 1 | futures | Aster | POWERUSDT | orderbook_ask_bids | range=1 | 2026-12-14T14:38:00Z | 2026-12-15T15:35:00Z | 1497 | 2 | 0 | 0 | 0 |
+| POWER | 1 | futures | Aster | POWERUSDT | orderbook_ask_bids | range=2 | 2026-12-14T14:38:00Z | 2026-12-15T15:35:00Z | 1497 | 2 | 0 | 0 | 0 |
+| POWER | 1 | futures | Aster | POWERUSDT | orderbook_ask_bids | range=5 | 2026-12-14T14:38:00Z | 2026-12-15T15:35:00Z | 1497 | 2 | 0 | 0 | 0 |
+| POWER | 1 | futures | Aster | POWERUSDT | orderbook_ask_bids | range=10 | 2026-12-14T14:38:00Z | 2026-12-15T15:35:00Z | 1497 | 2 | 0 | 0 | 0 |
+| POWER | 1 | futures | Binance | POWERUSDT | price_ohlc | — | 2026-12-14T14:36:00Z | 2026-12-15T15:35:00Z | 1500 | 0 | 0 | 0 | 0 |
+| POWER | 1 | futures | Binance | POWERUSDT | open_interest_ohlc_usd | — | 2026-12-14T14:36:00Z | 2026-12-15T15:35:00Z | 1500 | 0 | 0 | 0 | 0 |
+| POWER | 1 | futures | Binance | POWERUSDT | liquidation_usd | — | 2026-12-14T14:36:00Z | 2026-12-15T15:35:00Z | 1500 | 0 | 0 | 0 | 0 |
+| POWER | 1 | futures | Binance | POWERUSDT | taker_buy_sell_usd | — | 2026-12-14T14:36:00Z | 2026-12-15T15:35:00Z | 1500 | 0 | 0 | 0 | 0 |
+| POWER | 1 | futures | Binance | POWERUSDT | orderbook_ask_bids | range=1 | 2026-12-14T14:36:00Z | 2026-12-15T15:35:00Z | 1500 | 0 | 0 | 0 | 0 |
+| POWER | 1 | futures | Binance | POWERUSDT | orderbook_ask_bids | range=2 | 2026-12-14T14:38:00Z | 2026-12-15T15:35:00Z | 1497 | 2 | 0 | 0 | 0 |
+| POWER | 1 | futures | Binance | POWERUSDT | orderbook_ask_bids | range=5 | 2026-12-14T14:38:00Z | 2026-12-15T15:35:00Z | 1497 | 2 | 0 | 0 | 0 |
+| POWER | 1 | futures | Binance | POWERUSDT | orderbook_ask_bids | range=10 | 2026-12-14T14:36:00Z | 2026-12-15T15:35:00Z | 1500 | 0 | 0 | 0 | 0 |
+| POWER | 1 | futures | BingX | POWER-USDT | price_ohlc | — | 2026-12-14T14:36:00Z | 2026-12-15T15:35:00Z | 1500 | 0 | 0 | 0 | 0 |
+| POWER | 1 | futures | BingX | POWER-USDT | open_interest_ohlc_usd | — | 2026-12-14T14:36:00Z | 2026-12-15T15:35:00Z | 1500 | 0 | 0 | 0 | 0 |
+| POWER | 1 | futures | BingX | POWER-USDT | liquidation_usd | — | 2026-12-14T14:36:00Z | 2026-12-15T15:35:00Z | 1500 | 0 | 0 | 0 | 0 |
+| POWER | 1 | futures | BingX | POWER-USDT | taker_buy_sell_usd | — | 2026-12-14T14:36:00Z | 2026-12-15T15:35:00Z | 1500 | 0 | 0 | 0 | 0 |
+| POWER | 1 | futures | BingX | POWER-USDT | orderbook_ask_bids | range=1 | 2026-12-14T14:38:00Z | 2026-12-15T15:35:00Z | 1497 | 2 | 0 | 0 | 0 |
+| POWER | 1 | futures | BingX | POWER-USDT | orderbook_ask_bids | range=2 | 2026-12-14T14:38:00Z | 2026-12-15T15:35:00Z | 1497 | 2 | 0 | 0 | 0 |
+| POWER | 1 | futures | BingX | POWER-USDT | orderbook_ask_bids | range=5 | 2026-12-14T14:38:00Z | 2026-12-15T15:35:00Z | 1497 | 2 | 0 | 0 | 0 |
+| POWER | 1 | futures | BingX | POWER-USDT | orderbook_ask_bids | range=10 | 2026-12-14T14:38:00Z | 2026-12-15T15:35:00Z | 1497 | 2 | 0 | 0 | 0 |
+| POWER | 1 | futures | Bitget | POWERUSDT_UMCBL | price_ohlc | — | 2026-12-14T14:36:00Z | 2026-12-15T15:35:00Z | 1500 | 0 | 0 | 0 | 0 |
+| POWER | 1 | futures | Bitget | POWERUSDT_UMCBL | open_interest_ohlc_usd | — | 2026-12-14T14:36:00Z | 2026-12-15T15:35:00Z | 1500 | 0 | 0 | 0 | 0 |
+| POWER | 1 | futures | Bitget | POWERUSDT_UMCBL | liquidation_usd | — | 2026-12-14T14:36:00Z | 2026-12-15T15:35:00Z | 1500 | 0 | 0 | 0 | 0 |
+| POWER | 1 | futures | Bitget | POWERUSDT_UMCBL | taker_buy_sell_usd | — | 2026-12-14T14:36:00Z | 2026-12-15T15:35:00Z | 1500 | 0 | 0 | 0 | 0 |
+| POWER | 1 | futures | Bitget | POWERUSDT_UMCBL | orderbook_ask_bids | range=1 | 2026-12-14T14:38:00Z | 2026-12-15T15:35:00Z | 1497 | 2 | 0 | 0 | 0 |
+| POWER | 1 | futures | Bitget | POWERUSDT_UMCBL | orderbook_ask_bids | range=2 | 2026-12-14T14:38:00Z | 2026-12-15T15:35:00Z | 1497 | 2 | 0 | 0 | 0 |
+| POWER | 1 | futures | Bitget | POWERUSDT_UMCBL | orderbook_ask_bids | range=5 | 2026-12-14T14:38:00Z | 2026-12-15T15:35:00Z | 1497 | 2 | 0 | 0 | 0 |
+| POWER | 1 | futures | Bitget | POWERUSDT_UMCBL | orderbook_ask_bids | range=10 | 2026-12-14T14:38:00Z | 2026-12-15T15:35:00Z | 1497 | 2 | 0 | 0 | 0 |
+| POWER | 1 | futures | Bitunix | POWERUSDT | price_ohlc | — | 2026-12-14T14:36:00Z | 2026-12-15T15:35:00Z | 1500 | 0 | 0 | 0 | 0 |
+| POWER | 1 | futures | Bitunix | POWERUSDT | open_interest_ohlc_usd | — | 2026-12-14T14:36:00Z | 2026-12-15T15:35:00Z | 1500 | 0 | 0 | 0 | 0 |
+| POWER | 1 | futures | Bitunix | POWERUSDT | liquidation_usd | — | 2026-12-14T14:36:00Z | 2026-12-15T15:35:00Z | 1500 | 0 | 0 | 0 | 0 |
+| POWER | 1 | futures | Bitunix | POWERUSDT | taker_buy_sell_usd | — | 2026-12-14T14:36:00Z | 2026-12-15T15:35:00Z | 1500 | 0 | 0 | 0 | 0 |
+| POWER | 1 | futures | Bitunix | POWERUSDT | orderbook_ask_bids | range=1 | 2026-12-14T14:38:00Z | 2026-12-15T15:35:00Z | 1497 | 2 | 0 | 0 | 0 |
+| POWER | 1 | futures | Bitunix | POWERUSDT | orderbook_ask_bids | range=2 | 2026-12-14T14:38:00Z | 2026-12-15T15:35:00Z | 1497 | 2 | 0 | 0 | 0 |
+| POWER | 1 | futures | Bitunix | POWERUSDT | orderbook_ask_bids | range=5 | 2026-12-14T14:38:00Z | 2026-12-15T15:35:00Z | 1497 | 2 | 0 | 0 | 0 |
+| POWER | 1 | futures | Bitunix | POWERUSDT | orderbook_ask_bids | range=10 | 2026-12-14T14:38:00Z | 2026-12-15T15:35:00Z | 1497 | 2 | 0 | 0 | 0 |
+| POWER | 1 | futures | Bybit | POWERUSDT | price_ohlc | — | 2026-12-14T14:36:00Z | 2026-12-15T15:35:00Z | 1500 | 0 | 0 | 0 | 0 |
+| POWER | 1 | futures | Bybit | POWERUSDT | open_interest_ohlc_usd | — | 2026-12-14T14:36:00Z | 2026-12-15T15:35:00Z | 1500 | 0 | 0 | 0 | 0 |
+| POWER | 1 | futures | Bybit | POWERUSDT | liquidation_usd | — | 2026-12-14T14:36:00Z | 2026-12-15T15:35:00Z | 1500 | 0 | 0 | 0 | 0 |
+| POWER | 1 | futures | Bybit | POWERUSDT | taker_buy_sell_usd | — | 2026-12-14T14:36:00Z | 2026-12-15T15:35:00Z | 1500 | 0 | 0 | 0 | 0 |
+| POWER | 1 | futures | Bybit | POWERUSDT | orderbook_ask_bids | range=1 | 2026-12-14T14:36:00Z | 2026-12-15T15:35:00Z | 1500 | 0 | 0 | 0 | 0 |
+| POWER | 1 | futures | Bybit | POWERUSDT | orderbook_ask_bids | range=2 | 2026-12-14T14:38:00Z | 2026-12-15T15:35:00Z | 1497 | 2 | 0 | 0 | 0 |
+| POWER | 1 | futures | Bybit | POWERUSDT | orderbook_ask_bids | range=5 | 2026-12-14T14:38:00Z | 2026-12-15T15:35:00Z | 1497 | 2 | 0 | 0 | 0 |
+| POWER | 1 | futures | Bybit | POWERUSDT | orderbook_ask_bids | range=10 | 2026-12-14T14:38:00Z | 2026-12-15T15:35:00Z | 1497 | 2 | 0 | 0 | 0 |
+| POWER | 1 | futures | Gate | POWER_USDT | price_ohlc | — | 2026-12-14T14:36:00Z | 2026-12-15T15:35:00Z | 1500 | 0 | 0 | 0 | 0 |
+| POWER | 1 | futures | Gate | POWER_USDT | open_interest_ohlc_usd | — | 2026-12-14T14:36:00Z | 2026-12-15T15:35:00Z | 1500 | 0 | 0 | 0 | 0 |
+| POWER | 1 | futures | Gate | POWER_USDT | liquidation_usd | — | 2026-12-14T14:36:00Z | 2026-12-15T15:35:00Z | 1500 | 0 | 0 | 0 | 0 |
+| POWER | 1 | futures | Gate | POWER_USDT | taker_buy_sell_usd | — | 2026-12-14T14:36:00Z | 2026-12-15T15:35:00Z | 1500 | 0 | 0 | 0 | 0 |
+| POWER | 1 | futures | Gate | POWER_USDT | orderbook_ask_bids | range=1 | 2026-12-14T14:38:00Z | 2026-12-15T15:35:00Z | 1497 | 2 | 0 | 0 | 0 |
+| POWER | 1 | futures | Gate | POWER_USDT | orderbook_ask_bids | range=2 | 2026-12-14T14:38:00Z | 2026-12-15T15:35:00Z | 1497 | 2 | 0 | 0 | 0 |
+| POWER | 1 | futures | Gate | POWER_USDT | orderbook_ask_bids | range=5 | 2026-12-14T14:38:00Z | 2026-12-15T15:35:00Z | 1497 | 2 | 0 | 0 | 0 |
+| POWER | 1 | futures | Gate | POWER_USDT | orderbook_ask_bids | range=10 | 2026-12-14T14:38:00Z | 2026-12-15T15:35:00Z | 1497 | 2 | 0 | 0 | 0 |
+| POWER | 1 | futures | Hotcoin | POWERUSDT | price_ohlc | — | 2026-12-14T14:36:00Z | 2026-12-15T15:35:00Z | 1500 | 0 | 0 | 0 | 0 |
+| POWER | 1 | futures | Hotcoin | POWERUSDT | open_interest_ohlc_usd | — | 2026-12-14T14:36:00Z | 2026-12-15T15:35:00Z | 1500 | 0 | 0 | 0 | 0 |
+| POWER | 1 | futures | Hotcoin | POWERUSDT | liquidation_usd | — | 2026-12-14T14:36:00Z | 2026-12-15T15:35:00Z | 1500 | 0 | 0 | 0 | 0 |
+| POWER | 1 | futures | Hotcoin | POWERUSDT | taker_buy_sell_usd | — | 2026-12-14T14:36:00Z | 2026-12-15T15:35:00Z | 1500 | 0 | 0 | 0 | 0 |
+| POWER | 1 | futures | Hotcoin | POWERUSDT | orderbook_ask_bids | range=1 | — | — | 0 | no data | 2 | 0 | 0 |
+| POWER | 1 | futures | Hotcoin | POWERUSDT | orderbook_ask_bids | range=2 | — | — | 0 | no data | 2 | 0 | 0 |
+| POWER | 1 | futures | Hotcoin | POWERUSDT | orderbook_ask_bids | range=5 | — | — | 0 | no data | 2 | 0 | 0 |
+| POWER | 1 | futures | Hotcoin | POWERUSDT | orderbook_ask_bids | range=10 | — | — | 0 | no data | 2 | 0 | 0 |
+| POWER | 1 | futures | KuCoin | POWERUSDTM | price_ohlc | — | 2026-12-14T14:36:00Z | 2026-12-15T15:35:00Z | 1500 | 0 | 0 | 0 | 0 |
+| POWER | 1 | futures | KuCoin | POWERUSDTM | open_interest_ohlc_usd | — | 2026-12-14T14:36:00Z | 2026-12-15T15:35:00Z | 1500 | 0 | 0 | 0 | 0 |
+| POWER | 1 | futures | KuCoin | POWERUSDTM | liquidation_usd | — | 2026-12-14T14:36:00Z | 2026-12-15T15:35:00Z | 1500 | 0 | 0 | 0 | 0 |
+| POWER | 1 | futures | KuCoin | POWERUSDTM | taker_buy_sell_usd | — | 2026-12-14T14:36:00Z | 2026-12-15T15:35:00Z | 1500 | 0 | 0 | 0 | 0 |
+| POWER | 1 | futures | KuCoin | POWERUSDTM | orderbook_ask_bids | range=1 | 2026-12-14T14:36:00Z | 2026-12-15T15:35:00Z | 1500 | 0 | 0 | 0 | 0 |
+| POWER | 1 | futures | KuCoin | POWERUSDTM | orderbook_ask_bids | range=2 | 2026-12-14T14:38:00Z | 2026-12-15T15:35:00Z | 1497 | 2 | 0 | 0 | 0 |
+| POWER | 1 | futures | KuCoin | POWERUSDTM | orderbook_ask_bids | range=5 | 2026-12-14T14:38:00Z | 2026-12-15T15:35:00Z | 1497 | 2 | 0 | 0 | 0 |
+| POWER | 1 | futures | KuCoin | POWERUSDTM | orderbook_ask_bids | range=10 | 2026-12-14T14:38:00Z | 2026-12-15T15:35:00Z | 1497 | 2 | 0 | 0 | 0 |
+| POWER | 1 | futures | LBank | POWERUSDT | price_ohlc | — | 2026-12-14T14:36:00Z | 2026-12-15T07:15:00Z | 1000 | 0 | 1 | 0 | 0 |
+| POWER | 1 | futures | LBank | POWERUSDT | open_interest_ohlc_usd | — | 2026-12-14T14:36:00Z | 2026-12-15T15:35:00Z | 1500 | 0 | 0 | 0 | 0 |
+| POWER | 1 | futures | LBank | POWERUSDT | liquidation_usd | — | 2026-12-14T14:36:00Z | 2026-12-15T15:35:00Z | 1500 | 0 | 0 | 0 | 0 |
+| POWER | 1 | futures | LBank | POWERUSDT | taker_buy_sell_usd | — | 2026-12-14T14:36:00Z | 2026-12-15T15:35:00Z | 1500 | 0 | 0 | 0 | 0 |
+| POWER | 1 | futures | LBank | POWERUSDT | orderbook_ask_bids | range=1 | 2026-12-14T14:38:00Z | 2026-12-15T15:35:00Z | 1497 | 2 | 0 | 0 | 0 |
+| POWER | 1 | futures | LBank | POWERUSDT | orderbook_ask_bids | range=2 | 2026-12-14T14:38:00Z | 2026-12-15T15:35:00Z | 1497 | 2 | 0 | 0 | 0 |
+| POWER | 1 | futures | LBank | POWERUSDT | orderbook_ask_bids | range=5 | 2026-12-14T14:38:00Z | 2026-12-15T15:35:00Z | 1497 | 2 | 0 | 0 | 0 |
+| POWER | 1 | futures | LBank | POWERUSDT | orderbook_ask_bids | range=10 | 2026-12-14T14:38:00Z | 2026-12-15T15:35:00Z | 1497 | 2 | 0 | 0 | 0 |
+| POWER | 1 | futures | MEXC | POWER_USDT | price_ohlc | — | 2026-12-14T14:36:00Z | 2026-12-15T15:35:00Z | 1500 | 0 | 0 | 0 | 0 |
+| POWER | 1 | futures | MEXC | POWER_USDT | open_interest_ohlc_usd | — | 2026-12-14T14:36:00Z | 2026-12-15T15:35:00Z | 1500 | 0 | 0 | 0 | 0 |
+| POWER | 1 | futures | MEXC | POWER_USDT | liquidation_usd | — | 2026-12-14T14:36:00Z | 2026-12-15T15:35:00Z | 1500 | 0 | 0 | 0 | 0 |
+| POWER | 1 | futures | MEXC | POWER_USDT | taker_buy_sell_usd | — | 2026-12-14T14:36:00Z | 2026-12-15T15:35:00Z | 1500 | 0 | 0 | 0 | 0 |
+| POWER | 1 | futures | MEXC | POWER_USDT | orderbook_ask_bids | range=1 | 2026-12-14T14:38:00Z | 2026-12-15T15:35:00Z | 1497 | 2 | 0 | 0 | 0 |
+| POWER | 1 | futures | MEXC | POWER_USDT | orderbook_ask_bids | range=2 | 2026-12-14T14:38:00Z | 2026-12-15T15:35:00Z | 1497 | 2 | 0 | 0 | 0 |
+| POWER | 1 | futures | MEXC | POWER_USDT | orderbook_ask_bids | range=5 | 2026-12-14T14:38:00Z | 2026-12-15T15:35:00Z | 1497 | 2 | 0 | 0 | 0 |
+| POWER | 1 | futures | MEXC | POWER_USDT | orderbook_ask_bids | range=10 | 2026-12-14T14:38:00Z | 2026-12-15T15:35:00Z | 1497 | 2 | 0 | 0 | 0 |
+| POWER | 1 | spot | Binance Alpha | POWER_USDT | price_ohlc | — | 2026-12-14T14:36:00Z | 2026-12-15T15:35:00Z | 1500 | 0 | 0 | 0 | 0 |
+| POWER | 1 | spot | Binance Alpha | POWER_USDT | taker_buy_sell_usd | — | 2026-12-14T14:36:00Z | 2026-12-15T15:35:00Z | 1408 | 0 | 0 | 0 | 0 |
+| POWER | 1 | spot | Binance Alpha | POWER_USDT | orderbook_ask_bids | range=1 | — | — | 0 | no data | 2 | 0 | 0 |
+| POWER | 1 | spot | Binance Alpha | POWER_USDT | orderbook_ask_bids | range=2 | — | — | 0 | no data | 2 | 0 | 0 |
+| POWER | 1 | spot | Binance Alpha | POWER_USDT | orderbook_ask_bids | range=5 | — | — | 0 | no data | 2 | 0 | 0 |
+| POWER | 1 | spot | Binance Alpha | POWER_USDT | orderbook_ask_bids | range=10 | — | — | 0 | no data | 2 | 0 | 0 |
+| POWER | 1 | spot | Binance Alpha | POWER_USDC | price_ohlc | — | 2026-12-14T14:36:00Z | 2026-12-15T15:35:00Z | 1500 | 0 | 0 | 0 | 0 |
+| POWER | 1 | spot | Binance Alpha | POWER_USDC | taker_buy_sell_usd | — | 2026-12-14T14:38:00Z | 2026-12-15T15:33:00Z | 448 | 2 | 0 | 0 | 0 |
+| POWER | 1 | spot | Binance Alpha | POWER_USDC | orderbook_ask_bids | range=1 | — | — | 0 | no data | 2 | 0 | 0 |
+| POWER | 1 | spot | Binance Alpha | POWER_USDC | orderbook_ask_bids | range=2 | — | — | 0 | no data | 2 | 0 | 0 |
+| POWER | 1 | spot | Binance Alpha | POWER_USDC | orderbook_ask_bids | range=5 | — | — | 0 | no data | 2 | 0 | 0 |
+| POWER | 1 | spot | Binance Alpha | POWER_USDC | orderbook_ask_bids | range=10 | — | — | 0 | no data | 2 | 0 | 0 |
+| POWER | 1 | spot | Bitget | POWERUSDT | price_ohlc | — | 2026-12-14T14:36:00Z | 2026-12-15T15:35:00Z | 1500 | 0 | 0 | 0 | 0 |
+| POWER | 1 | spot | Bitget | POWERUSDT | taker_buy_sell_usd | — | 2026-12-14T14:36:00Z | 2026-12-15T15:35:00Z | 1363 | 0 | 0 | 0 | 0 |
+| POWER | 1 | spot | Bitget | POWERUSDT | orderbook_ask_bids | range=1 | 2026-12-14T14:37:00Z | 2026-12-15T15:35:00Z | 1498 | 1 | 0 | 0 | 0 |
+| POWER | 1 | spot | Bitget | POWERUSDT | orderbook_ask_bids | range=2 | 2026-12-14T14:37:00Z | 2026-12-15T15:35:00Z | 1498 | 1 | 0 | 0 | 0 |
+| POWER | 1 | spot | Bitget | POWERUSDT | orderbook_ask_bids | range=5 | 2026-12-14T14:37:00Z | 2026-12-15T15:35:00Z | 1498 | 1 | 0 | 0 | 0 |
+| POWER | 1 | spot | Bitget | POWERUSDT | orderbook_ask_bids | range=10 | 2026-12-14T14:37:00Z | 2026-12-15T15:35:00Z | 1498 | 1 | 0 | 0 | 0 |
+| POWER | 1 | spot | Gate | POWER_USDT | price_ohlc | — | 2026-12-14T14:36:00Z | 2026-12-15T15:35:00Z | 1500 | 0 | 0 | 0 | 0 |
+| POWER | 1 | spot | Gate | POWER_USDT | taker_buy_sell_usd | — | 2026-12-14T14:36:00Z | 2026-12-15T15:35:00Z | 1353 | 0 | 0 | 0 | 0 |
+| POWER | 1 | spot | Gate | POWER_USDT | orderbook_ask_bids | range=1 | 2026-12-14T14:37:00Z | 2026-12-15T15:35:00Z | 1498 | 1 | 0 | 0 | 0 |
+| POWER | 1 | spot | Gate | POWER_USDT | orderbook_ask_bids | range=2 | 2026-12-14T14:37:00Z | 2026-12-15T15:35:00Z | 1498 | 1 | 0 | 0 | 0 |
+| POWER | 1 | spot | Gate | POWER_USDT | orderbook_ask_bids | range=5 | 2026-12-14T14:37:00Z | 2026-12-15T15:35:00Z | 1498 | 1 | 0 | 0 | 0 |
+| POWER | 1 | spot | Gate | POWER_USDT | orderbook_ask_bids | range=10 | 2026-12-14T14:37:00Z | 2026-12-15T15:35:00Z | 1498 | 1 | 0 | 0 | 0 |
 
 ## Unsupported markets
 
