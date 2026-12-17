@@ -2,23 +2,24 @@
 
 - Branch: https://github.replit.internal/ukdarya-netizen/altbullet-scanner/tree/leaders-1m-1217/reports/leaders-1m-1217
 - Snapshot started: 2026-12-17T14:20:56.873187+00:00
-- Last update: 2026-12-17T14:33:17Z
+- Last update: 2026-12-17T14:33:28Z
 - Timezone: UTC; each requested window starts 3 hours before the supplied signal time and ends 1 hour after it (end exclusive).
 - Source: saved CoinGlass `supported-exchange-pairs` responses, reused without an extra lookup; raw responses are in `supported_exchange_pairs_raw.jsonl.gz`.
-- For each coin and market, one preferred instrument is used per supported exchange: futures prefer non-expiring then USDT/USDC/USD; spot prefers USDT/USDC/USD. Project aliases are applied from `cg-symbol-alias.ts` (OPENEDEN → EDEN).
+- For each coin and market, every instrument in the saved supported-exchange-pairs list is queried separately; no supported pair is intentionally discarded. Project aliases are applied from `cg-symbol-alias.ts` (OPENEDEN → EDEN).
 - Interval: 1m for ask-bids-history and per-exchange taker-buy-sell-volume. Large-limit-order-history has no interval parameter; queried by state 2 and 3 over the same window.
 - CoinGlass `api-key-max-limit` observed: 300 requests/min; requests were paced at about 109/min, with retry-after/backoff for 429.
 - Secret request headers are recorded as `[REDACTED]`; response bodies are retained as raw text in JSONL.GZ.
 
 ## Coins completed and windows
 
-| Coin | Signal time (UTC) | Window start | Window end | Exchanges futures | Exchanges spot | Raw API rows | File | SHA-256 (12) |
-|---|---|---|---|---:|---:|---:|---|---|
-| MONTRA | 2026-12-11T19:15:00Z | 2026-12-11 16:15:00 UTC | 2026-12-11 20:15:00 UTC | 3 | 0 | 19 | `montra.jsonl.gz` | `319d9300be94` |
-| VRAX | 2026-12-12T16:30:00Z | 2026-12-12 13:30:00 UTC | 2026-12-12 17:30:00 UTC | 1 | 0 | 7 | `vrax.jsonl.gz` | `62065775f336` |
-| NAIWA | 2026-12-12T19:30:00Z | 2026-12-12 16:30:00 UTC | 2026-12-12 20:30:00 UTC | 2 | 0 | 14 | `naiwa.jsonl.gz` | `638babd3c2fd` |
-| FLOAT | 2026-12-13T21:45:00Z | 2026-12-13 18:45:00 UTC | 2026-12-13 22:45:00 UTC | 2 | 0 | 13 | `float.jsonl.gz` | `333eb5b40697` |
-| OPENEDEN | 2026-12-14T22:00:00Z | 2026-12-14 19:00:00 UTC | 2026-12-14 23:00:00 UTC | 11 | 4 | 105 | `openeden.jsonl.gz` | `82a1c22d98c7` |
+| Coin | Signal time (UTC) | Window start | Window end | Exchanges futures | Futures pairs | Exchanges spot | Spot pairs | API response records | File | SHA-256 (12) |
+|---|---|---|---|---:|---:|---:|---:|---:|---|---|
+| MONTRA | 2026-12-11T19:15:00Z | 2026-12-11 16:15:00 UTC | 2026-12-11 20:15:00 UTC | 3 | 3 | 0 | 0 | 19 | `montra.jsonl.gz` | `319d9300be94` |
+| VRAX | 2026-12-12T16:30:00Z | 2026-12-12 13:30:00 UTC | 2026-12-12 17:30:00 UTC | 1 | 1 | 0 | 0 | 7 | `vrax.jsonl.gz` | `62065775f336` |
+| NAIWA | 2026-12-12T19:30:00Z | 2026-12-12 16:30:00 UTC | 2026-12-12 20:30:00 UTC | 2 | 2 | 0 | 0 | 14 | `naiwa.jsonl.gz` | `638babd3c2fd` |
+| FLOAT | 2026-12-13T21:45:00Z | 2026-12-13 18:45:00 UTC | 2026-12-13 22:45:00 UTC | 2 | 2 | 0 | 0 | 13 | `float.jsonl.gz` | `333eb5b40697` |
+| OPENEDEN | 2026-12-14T22:00:00Z | 2026-12-14 19:00:00 UTC | 2026-12-14 23:00:00 UTC | 11 | 11 | 4 | 4 | 105 | `openeden.jsonl.gz` | `82a1c22d98c7` |
+| BROK | 2026-12-15T01:00:00Z | 2026-12-14 22:00:00 UTC | 2026-12-15 02:00:00 UTC | 2 | 2 | 0 | 0 | 12 | `brok.jsonl.gz` | `aba74691ae9b` |
 
 ## Per-series results
 
@@ -143,6 +144,17 @@
 | OPENEDEN | futures | WhiteBIT | EDEN_PERP | taker | — | 2026-12-14 19:00:00 UTC | 2026-12-14 22:59:00 UTC | 240 | 0 | 0 |
 | OPENEDEN | futures | WhiteBIT | EDEN_PERP | large_limit | state=2 | — | — | 0 | 1 | 0 |
 | OPENEDEN | futures | WhiteBIT | EDEN_PERP | large_limit | state=3 | 2026-12-14 19:35:54 UTC | 2026-12-14 22:29:18 UTC | 7 | 1 | 0 |
+| BROK | futures | BingX | BROK-USDT | orderbook | range=1 | 2026-12-14 22:12:00 UTC | 2026-12-15 01:59:00 UTC | 228 | 1 | 0 |
+| BROK | futures | BingX | BROK-USDT | orderbook | range=2 | 2026-12-14 22:12:00 UTC | 2026-12-15 01:59:00 UTC | 228 | 1 | 0 |
+| BROK | futures | BingX | BROK-USDT | taker | — | — | — | 0 | 1 | 0 |
+| BROK | futures | BingX | BROK-USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| BROK | futures | BingX | BROK-USDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| BROK | futures | MEXC | BROK_USDT | orderbook | range=1 | — | — | 0 | 1 | 0 |
+| BROK | futures | MEXC | BROK_USDT | orderbook | range=2 | — | — | 0 | 1 | 0 |
+| BROK | futures | MEXC | BROK_USDT | taker | — | — | — | 0 | 1 | 0 |
+| BROK | futures | MEXC | BROK_USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| BROK | futures | MEXC | BROK_USDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| BROK | spot | none | — | not_supported | — | — | — | 0 | 0 | 0 |
 
 No requested window start required adjustment to the rolling API cutoff.
 
@@ -150,6 +162,7 @@ No requested window start required adjustment to the rolling API cutoff.
 
 | File | Bytes | SHA-256 (12) |
 |---|---:|---|
+| `brok.jsonl.gz` | 10047 | `aba74691ae9b` |
 | `float.jsonl.gz` | 37639 | `333eb5b40697` |
 | `montra.jsonl.gz` | 16969 | `319d9300be94` |
 | `naiwa.jsonl.gz` | 21468 | `638babd3c2fd` |
