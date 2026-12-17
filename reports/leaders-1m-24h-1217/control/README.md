@@ -53,13 +53,13 @@ Four-hour exclusion uses the maximum next-four-hour hourly high relative to the 
 | CHIP | CHIP-USDT | USD.AI | chip-2 | $35,164,039 | 6.36% | 2026-12-15T02:00:00.000Z | 2026-12-16T04:00:00.000Z | 17 | 8 | 478 | 5.01 MiB | `chip.jsonl.gz` | `d849c7e5f9a0` |
 | W | W-USDT | Wormhole | wormhole | $48,612,583 | 4.00% | 2026-12-14T19:00:00.000Z | 2026-12-15T21:00:00.000Z | 19 | 10 | 624 | 7.61 MiB | `w.jsonl.gz` | `b6b9b7b5d951` |
 | C | C-USDT | Chainbase | chainbase | $7,987,860 | 5.42% | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | 10 | 3 | 225 | 2.28 MiB | `c.jsonl.gz` | `cf28f110153a` |
-| SOMI | SOMI-USDT | Somnia | somnia | $25,199,075 | 7.83% | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | pending | pending | pending | pending | pending | pending |
+| SOMI | SOMI-USDT | Somnia | somnia | $25,199,075 | 7.83% | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | 12 | 7 | 347 | 3.91 MiB | `somi.jsonl.gz` | `da36fdf954f9` |
 | ASTR | ASTR-USDT | Astar | astar | $31,332,724 | 3.49% | 2026-12-14T02:00:00.000Z | 2026-12-15T04:00:00.000Z | pending | pending | pending | pending | pending | pending |
 | QTUM | QTUM-USDT | Qtum | qtum | $60,346,720 | 2.95% | 2026-12-16T12:00:00.000Z | 2026-12-17T14:00:00.000Z | pending | pending | pending | pending | pending | pending |
 | ZEREBRO | ZEREBRO-USDT | Zerebro | zerebro | $24,609,134 | 9.21% | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | pending | pending | pending | pending | pending | pending |
 | RIF | RIF-USDT | Rootstock Infrastructure Framework | rif-token | $37,893,173 | 12.10% | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | pending | pending | pending | pending | pending | pending |
 
-Pending in random selection order: SOMI, ASTR, QTUM, ZEREBRO, RIF.
+Pending in random selection order: ASTR, QTUM, ZEREBRO, RIF.
 
 ## Per-series results
 
@@ -2721,3 +2721,179 @@ Pending in random selection order: SOMI, ASTR, QTUM, ZEREBRO, RIF.
 | C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | spot | Gate | C_USDT | orderbook_ask_bids | range=10 | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
 | C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | spot | Gate | C_USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
 | C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | spot | Gate | C_USDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | ApeX Omni | SOMIUSDT | price_ohlc | — | 2026-12-15T22:01:00Z | 2026-12-16T23:59:00Z | 1559 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | ApeX Omni | SOMIUSDT | open_interest_ohlc_usd | — | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | ApeX Omni | SOMIUSDT | liquidation_usd | — | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | ApeX Omni | SOMIUSDT | taker_buy_sell_usd | — | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | ApeX Omni | SOMIUSDT | orderbook_ask_bids | range=1 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | ApeX Omni | SOMIUSDT | orderbook_ask_bids | range=2 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | ApeX Omni | SOMIUSDT | orderbook_ask_bids | range=5 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | ApeX Omni | SOMIUSDT | orderbook_ask_bids | range=10 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | ApeX Omni | SOMIUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | ApeX Omni | SOMIUSDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | Aster | SOMIUSDT | price_ohlc | — | 2026-12-15T22:07:00Z | 2026-12-16T23:59:00Z | 1542 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | Aster | SOMIUSDT | open_interest_ohlc_usd | — | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | Aster | SOMIUSDT | liquidation_usd | — | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | Aster | SOMIUSDT | taker_buy_sell_usd | — | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | Aster | SOMIUSDT | orderbook_ask_bids | range=1 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | Aster | SOMIUSDT | orderbook_ask_bids | range=2 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | Aster | SOMIUSDT | orderbook_ask_bids | range=5 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | Aster | SOMIUSDT | orderbook_ask_bids | range=10 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | Aster | SOMIUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | Aster | SOMIUSDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | Binance | SOMIUSDT | price_ohlc | — | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | Binance | SOMIUSDT | open_interest_ohlc_usd | — | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | Binance | SOMIUSDT | liquidation_usd | — | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | Binance | SOMIUSDT | taker_buy_sell_usd | — | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | Binance | SOMIUSDT | orderbook_ask_bids | range=1 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | Binance | SOMIUSDT | orderbook_ask_bids | range=2 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | Binance | SOMIUSDT | orderbook_ask_bids | range=5 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | Binance | SOMIUSDT | orderbook_ask_bids | range=10 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | Binance | SOMIUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | Binance | SOMIUSDT | large_limit_order_history | state=3 | 2026-12-16T05:54:19Z | 2026-12-16T05:54:19Z | 1 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | BingX | SOMI-USDT | price_ohlc | — | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | BingX | SOMI-USDT | open_interest_ohlc_usd | — | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | BingX | SOMI-USDT | liquidation_usd | — | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | BingX | SOMI-USDT | taker_buy_sell_usd | — | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | BingX | SOMI-USDT | orderbook_ask_bids | range=1 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | BingX | SOMI-USDT | orderbook_ask_bids | range=2 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | BingX | SOMI-USDT | orderbook_ask_bids | range=5 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | BingX | SOMI-USDT | orderbook_ask_bids | range=10 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | BingX | SOMI-USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | BingX | SOMI-USDT | large_limit_order_history | state=3 | 2026-12-15T22:00:53Z | 2026-12-16T23:58:34Z | 2896 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | Bitget | SOMIUSDT_UMCBL | price_ohlc | — | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1559 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | Bitget | SOMIUSDT_UMCBL | open_interest_ohlc_usd | — | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | Bitget | SOMIUSDT_UMCBL | liquidation_usd | — | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | Bitget | SOMIUSDT_UMCBL | taker_buy_sell_usd | — | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | Bitget | SOMIUSDT_UMCBL | orderbook_ask_bids | range=1 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | Bitget | SOMIUSDT_UMCBL | orderbook_ask_bids | range=2 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | Bitget | SOMIUSDT_UMCBL | orderbook_ask_bids | range=5 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | Bitget | SOMIUSDT_UMCBL | orderbook_ask_bids | range=10 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | Bitget | SOMIUSDT_UMCBL | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | Bitget | SOMIUSDT_UMCBL | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | Bitunix | SOMIUSDT | price_ohlc | — | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | Bitunix | SOMIUSDT | open_interest_ohlc_usd | — | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | Bitunix | SOMIUSDT | liquidation_usd | — | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | Bitunix | SOMIUSDT | taker_buy_sell_usd | — | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | Bitunix | SOMIUSDT | orderbook_ask_bids | range=1 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | Bitunix | SOMIUSDT | orderbook_ask_bids | range=2 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | Bitunix | SOMIUSDT | orderbook_ask_bids | range=5 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | Bitunix | SOMIUSDT | orderbook_ask_bids | range=10 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | Bitunix | SOMIUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | Bitunix | SOMIUSDT | large_limit_order_history | state=3 | 2026-12-15T22:00:21Z | 2026-12-16T16:51:58Z | 7620 | 2 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | Bybit | SOMIUSDT | price_ohlc | — | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | Bybit | SOMIUSDT | open_interest_ohlc_usd | — | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | Bybit | SOMIUSDT | liquidation_usd | — | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | Bybit | SOMIUSDT | taker_buy_sell_usd | — | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | Bybit | SOMIUSDT | orderbook_ask_bids | range=1 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | Bybit | SOMIUSDT | orderbook_ask_bids | range=2 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | Bybit | SOMIUSDT | orderbook_ask_bids | range=5 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | Bybit | SOMIUSDT | orderbook_ask_bids | range=10 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | Bybit | SOMIUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | Bybit | SOMIUSDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | Gate | SOMI_USDT | price_ohlc | — | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | Gate | SOMI_USDT | open_interest_ohlc_usd | — | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | Gate | SOMI_USDT | liquidation_usd | — | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | Gate | SOMI_USDT | taker_buy_sell_usd | — | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | Gate | SOMI_USDT | orderbook_ask_bids | range=1 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1558 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | Gate | SOMI_USDT | orderbook_ask_bids | range=2 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1558 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | Gate | SOMI_USDT | orderbook_ask_bids | range=5 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1558 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | Gate | SOMI_USDT | orderbook_ask_bids | range=10 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1558 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | Gate | SOMI_USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | Gate | SOMI_USDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | KuCoin | SOMIUSDTM | price_ohlc | — | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | KuCoin | SOMIUSDTM | open_interest_ohlc_usd | — | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | KuCoin | SOMIUSDTM | liquidation_usd | — | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | KuCoin | SOMIUSDTM | taker_buy_sell_usd | — | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | KuCoin | SOMIUSDTM | orderbook_ask_bids | range=1 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | KuCoin | SOMIUSDTM | orderbook_ask_bids | range=2 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | KuCoin | SOMIUSDTM | orderbook_ask_bids | range=5 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | KuCoin | SOMIUSDTM | orderbook_ask_bids | range=10 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | KuCoin | SOMIUSDTM | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | KuCoin | SOMIUSDTM | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | LBank | SOMIUSDT | price_ohlc | — | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | LBank | SOMIUSDT | open_interest_ohlc_usd | — | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | LBank | SOMIUSDT | liquidation_usd | — | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | LBank | SOMIUSDT | taker_buy_sell_usd | — | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | LBank | SOMIUSDT | orderbook_ask_bids | range=1 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | LBank | SOMIUSDT | orderbook_ask_bids | range=2 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | LBank | SOMIUSDT | orderbook_ask_bids | range=5 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | LBank | SOMIUSDT | orderbook_ask_bids | range=10 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | LBank | SOMIUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | LBank | SOMIUSDT | large_limit_order_history | state=3 | 2026-12-15T22:03:44Z | 2026-12-16T23:54:35Z | 1405 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | MEXC | SOMI_USDT | price_ohlc | — | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | MEXC | SOMI_USDT | open_interest_ohlc_usd | — | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | MEXC | SOMI_USDT | liquidation_usd | — | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | MEXC | SOMI_USDT | taker_buy_sell_usd | — | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | MEXC | SOMI_USDT | orderbook_ask_bids | range=1 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | MEXC | SOMI_USDT | orderbook_ask_bids | range=2 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | MEXC | SOMI_USDT | orderbook_ask_bids | range=5 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | MEXC | SOMI_USDT | orderbook_ask_bids | range=10 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | MEXC | SOMI_USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | MEXC | SOMI_USDT | large_limit_order_history | state=3 | 2026-12-15T22:05:54Z | 2026-12-16T02:58:40Z | 21 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | WhiteBIT | SOMI_PERP | price_ohlc | — | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | WhiteBIT | SOMI_PERP | open_interest_ohlc_usd | — | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | WhiteBIT | SOMI_PERP | liquidation_usd | — | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | WhiteBIT | SOMI_PERP | taker_buy_sell_usd | — | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | WhiteBIT | SOMI_PERP | orderbook_ask_bids | range=1 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1556 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | WhiteBIT | SOMI_PERP | orderbook_ask_bids | range=2 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1556 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | WhiteBIT | SOMI_PERP | orderbook_ask_bids | range=5 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1556 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | WhiteBIT | SOMI_PERP | orderbook_ask_bids | range=10 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1556 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | WhiteBIT | SOMI_PERP | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | futures | WhiteBIT | SOMI_PERP | large_limit_order_history | state=3 | 2026-12-15T23:41:11Z | 2026-12-16T11:13:45Z | 5 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | spot | Binance | SOMIUSDT | price_ohlc | — | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | spot | Binance | SOMIUSDT | taker_buy_sell_usd | — | 2026-12-15T22:00:00Z | 2026-12-16T23:53:00Z | 1019 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | spot | Binance | SOMIUSDT | orderbook_ask_bids | range=1 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | spot | Binance | SOMIUSDT | orderbook_ask_bids | range=2 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | spot | Binance | SOMIUSDT | orderbook_ask_bids | range=5 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | spot | Binance | SOMIUSDT | orderbook_ask_bids | range=10 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | spot | Binance | SOMIUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | spot | Binance | SOMIUSDT | large_limit_order_history | state=3 | 2026-12-15T22:00:45Z | 2026-12-16T22:34:34Z | 43 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | spot | Bitget | SOMIUSDT | price_ohlc | — | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | spot | Bitget | SOMIUSDT | taker_buy_sell_usd | — | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 918 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | spot | Bitget | SOMIUSDT | orderbook_ask_bids | range=1 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | spot | Bitget | SOMIUSDT | orderbook_ask_bids | range=2 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | spot | Bitget | SOMIUSDT | orderbook_ask_bids | range=5 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | spot | Bitget | SOMIUSDT | orderbook_ask_bids | range=10 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | spot | Bitget | SOMIUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | spot | Bitget | SOMIUSDT | large_limit_order_history | state=3 | 2026-12-16T01:30:22Z | 2026-12-16T15:46:52Z | 9 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | spot | Bybit | SOMIUSDT | price_ohlc | — | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | spot | Bybit | SOMIUSDT | taker_buy_sell_usd | — | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 568 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | spot | Bybit | SOMIUSDT | orderbook_ask_bids | range=1 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | spot | Bybit | SOMIUSDT | orderbook_ask_bids | range=2 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | spot | Bybit | SOMIUSDT | orderbook_ask_bids | range=5 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | spot | Bybit | SOMIUSDT | orderbook_ask_bids | range=10 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | spot | Bybit | SOMIUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | spot | Bybit | SOMIUSDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | spot | Gate | SOMI_USDT | price_ohlc | — | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | spot | Gate | SOMI_USDT | taker_buy_sell_usd | — | 2026-12-15T22:00:00Z | 2026-12-16T23:55:00Z | 314 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | spot | Gate | SOMI_USDT | orderbook_ask_bids | range=1 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | spot | Gate | SOMI_USDT | orderbook_ask_bids | range=2 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | spot | Gate | SOMI_USDT | orderbook_ask_bids | range=5 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | spot | Gate | SOMI_USDT | orderbook_ask_bids | range=10 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | spot | Gate | SOMI_USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | spot | Gate | SOMI_USDT | large_limit_order_history | state=3 | 2026-12-16T04:21:23Z | 2026-12-16T04:21:23Z | 2 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | spot | Kraken | SOMI/USD | price_ohlc | — | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | spot | Kraken | SOMI/USD | taker_buy_sell_usd | — | 2026-12-15T22:10:00Z | 2026-12-16T22:18:00Z | 110 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | spot | Kraken | SOMI/USD | orderbook_ask_bids | range=1 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | spot | Kraken | SOMI/USD | orderbook_ask_bids | range=2 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | spot | Kraken | SOMI/USD | orderbook_ask_bids | range=5 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | spot | Kraken | SOMI/USD | orderbook_ask_bids | range=10 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | spot | Kraken | SOMI/USD | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | spot | Kraken | SOMI/USD | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | spot | Upbit | SOMI-KRW | price_ohlc | — | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | spot | Upbit | SOMI-KRW | taker_buy_sell_usd | — | 2026-12-15T22:00:00Z | 2026-12-16T23:58:00Z | 335 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | spot | Upbit | SOMI-KRW | orderbook_ask_bids | range=1 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | spot | Upbit | SOMI-KRW | orderbook_ask_bids | range=2 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | spot | Upbit | SOMI-KRW | orderbook_ask_bids | range=5 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | spot | Upbit | SOMI-KRW | orderbook_ask_bids | range=10 | 2026-12-15T22:00:00Z | 2026-12-16T23:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | spot | Upbit | SOMI-KRW | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | spot | Upbit | SOMI-KRW | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | spot | Upbit | SOMI-USDT | price_ohlc | — | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | spot | Upbit | SOMI-USDT | taker_buy_sell_usd | — | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | spot | Upbit | SOMI-USDT | orderbook_ask_bids | range=1 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | spot | Upbit | SOMI-USDT | orderbook_ask_bids | range=2 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | spot | Upbit | SOMI-USDT | orderbook_ask_bids | range=5 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | spot | Upbit | SOMI-USDT | orderbook_ask_bids | range=10 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | spot | Upbit | SOMI-USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SOMI | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | spot | Upbit | SOMI-USDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
