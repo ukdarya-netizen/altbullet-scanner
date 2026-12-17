@@ -49,7 +49,7 @@ Four-hour exclusion uses the maximum next-four-hour hourly high relative to the 
 | ORDI | ORDI-USDT | ORDI | ordinals | $47,737,135 | 3.46% | 2026-12-13T07:00:00.000Z | 2026-12-14T09:00:00.000Z | 22 | 6 | 580 | 6.47 MiB | `ordi.jsonl.gz` | `045f0fde1267` |
 | ELSA | ELSA-USDT | HeyElsa | elsa | $35,155,644 | 9.18% | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | 10 | 6 | 268 | 2.88 MiB | `elsa.jsonl.gz` | `b88e74fe3f87` |
 | FIDA | FIDA-USDT | Bonfida | bonfida | $10,940,930 | 5.28% | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | 10 | 5 | 260 | 2.84 MiB | `fida.jsonl.gz` | `cd941fec56b5` |
-| SLX | SLX-USDT | Solstice | solstice | $11,801,502 | 5.33% | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | pending | pending | pending | pending | pending | pending |
+| SLX | SLX-USDT | Solstice | solstice | $11,801,502 | 5.33% | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | 12 | 9 | 347 | 3.42 MiB | `slx.jsonl.gz` | `e517f9ce31a1` |
 | CHIP | CHIP-USDT | USD.AI | chip-2 | $35,164,039 | 6.36% | 2026-12-15T02:00:00.000Z | 2026-12-16T04:00:00.000Z | pending | pending | pending | pending | pending | pending |
 | W | W-USDT | Wormhole | wormhole | $48,612,583 | 4.00% | 2026-12-14T19:00:00.000Z | 2026-12-15T21:00:00.000Z | pending | pending | pending | pending | pending | pending |
 | C | C-USDT | Chainbase | chainbase | $7,987,860 | 5.42% | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | pending | pending | pending | pending | pending | pending |
@@ -59,7 +59,7 @@ Four-hour exclusion uses the maximum next-four-hour hourly high relative to the 
 | ZEREBRO | ZEREBRO-USDT | Zerebro | zerebro | $24,609,134 | 9.21% | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | pending | pending | pending | pending | pending | pending |
 | RIF | RIF-USDT | Rootstock Infrastructure Framework | rif-token | $37,893,173 | 12.10% | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | pending | pending | pending | pending | pending | pending |
 
-Pending in random selection order: SLX, CHIP, W, C, SOMI, ASTR, QTUM, ZEREBRO, RIF.
+Pending in random selection order: CHIP, W, C, SOMI, ASTR, QTUM, ZEREBRO, RIF.
 
 ## Per-series results
 
@@ -1901,3 +1901,195 @@ Pending in random selection order: SLX, CHIP, W, C, SOMI, ASTR, QTUM, ZEREBRO, R
 | FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | spot | Kraken | FIDA/USD | orderbook_ask_bids | range=10 | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
 | FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | spot | Kraken | FIDA/USD | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
 | FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | spot | Kraken | FIDA/USD | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Aster | SLXUSDT | price_ohlc | — | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Aster | SLXUSDT | open_interest_ohlc_usd | — | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Aster | SLXUSDT | liquidation_usd | — | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Aster | SLXUSDT | taker_buy_sell_usd | — | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Aster | SLXUSDT | orderbook_ask_bids | range=1 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Aster | SLXUSDT | orderbook_ask_bids | range=2 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Aster | SLXUSDT | orderbook_ask_bids | range=5 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Aster | SLXUSDT | orderbook_ask_bids | range=10 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Aster | SLXUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Aster | SLXUSDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Binance | SLXUSDT | price_ohlc | — | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Binance | SLXUSDT | open_interest_ohlc_usd | — | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Binance | SLXUSDT | liquidation_usd | — | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Binance | SLXUSDT | taker_buy_sell_usd | — | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Binance | SLXUSDT | orderbook_ask_bids | range=1 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Binance | SLXUSDT | orderbook_ask_bids | range=2 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Binance | SLXUSDT | orderbook_ask_bids | range=5 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Binance | SLXUSDT | orderbook_ask_bids | range=10 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Binance | SLXUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Binance | SLXUSDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | BingX | SLX-USDT | price_ohlc | — | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | BingX | SLX-USDT | open_interest_ohlc_usd | — | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | BingX | SLX-USDT | liquidation_usd | — | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | BingX | SLX-USDT | taker_buy_sell_usd | — | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | BingX | SLX-USDT | orderbook_ask_bids | range=1 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | BingX | SLX-USDT | orderbook_ask_bids | range=2 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | BingX | SLX-USDT | orderbook_ask_bids | range=5 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | BingX | SLX-USDT | orderbook_ask_bids | range=10 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | BingX | SLX-USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | BingX | SLX-USDT | large_limit_order_history | state=3 | 2026-12-12T11:01:40Z | 2026-12-13T12:58:50Z | 2577 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Bitget | SLXUSDT_UMCBL | price_ohlc | — | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1546 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Bitget | SLXUSDT_UMCBL | open_interest_ohlc_usd | — | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Bitget | SLXUSDT_UMCBL | liquidation_usd | — | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Bitget | SLXUSDT_UMCBL | taker_buy_sell_usd | — | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Bitget | SLXUSDT_UMCBL | orderbook_ask_bids | range=1 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Bitget | SLXUSDT_UMCBL | orderbook_ask_bids | range=2 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Bitget | SLXUSDT_UMCBL | orderbook_ask_bids | range=5 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Bitget | SLXUSDT_UMCBL | orderbook_ask_bids | range=10 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Bitget | SLXUSDT_UMCBL | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Bitget | SLXUSDT_UMCBL | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Bitunix | SLXUSDT | price_ohlc | — | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Bitunix | SLXUSDT | open_interest_ohlc_usd | — | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Bitunix | SLXUSDT | liquidation_usd | — | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Bitunix | SLXUSDT | taker_buy_sell_usd | — | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Bitunix | SLXUSDT | orderbook_ask_bids | range=1 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Bitunix | SLXUSDT | orderbook_ask_bids | range=2 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Bitunix | SLXUSDT | orderbook_ask_bids | range=5 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Bitunix | SLXUSDT | orderbook_ask_bids | range=10 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Bitunix | SLXUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Bitunix | SLXUSDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Bybit | SLXUSDT | price_ohlc | — | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Bybit | SLXUSDT | open_interest_ohlc_usd | — | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Bybit | SLXUSDT | liquidation_usd | — | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Bybit | SLXUSDT | taker_buy_sell_usd | — | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Bybit | SLXUSDT | orderbook_ask_bids | range=1 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Bybit | SLXUSDT | orderbook_ask_bids | range=2 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Bybit | SLXUSDT | orderbook_ask_bids | range=5 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Bybit | SLXUSDT | orderbook_ask_bids | range=10 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Bybit | SLXUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Bybit | SLXUSDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Gate | SLX_USDT | price_ohlc | — | 2026-12-12T11:01:00Z | 2026-12-13T12:59:00Z | 1558 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Gate | SLX_USDT | open_interest_ohlc_usd | — | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Gate | SLX_USDT | liquidation_usd | — | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Gate | SLX_USDT | taker_buy_sell_usd | — | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Gate | SLX_USDT | orderbook_ask_bids | range=1 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Gate | SLX_USDT | orderbook_ask_bids | range=2 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Gate | SLX_USDT | orderbook_ask_bids | range=5 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Gate | SLX_USDT | orderbook_ask_bids | range=10 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Gate | SLX_USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Gate | SLX_USDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Hotcoin | SLXUSDT | price_ohlc | — | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Hotcoin | SLXUSDT | open_interest_ohlc_usd | — | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Hotcoin | SLXUSDT | liquidation_usd | — | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Hotcoin | SLXUSDT | taker_buy_sell_usd | — | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Hotcoin | SLXUSDT | orderbook_ask_bids | range=1 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Hotcoin | SLXUSDT | orderbook_ask_bids | range=2 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Hotcoin | SLXUSDT | orderbook_ask_bids | range=5 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Hotcoin | SLXUSDT | orderbook_ask_bids | range=10 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Hotcoin | SLXUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | Hotcoin | SLXUSDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | KuCoin | SLXUSDTM | price_ohlc | — | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | KuCoin | SLXUSDTM | open_interest_ohlc_usd | — | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | KuCoin | SLXUSDTM | liquidation_usd | — | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | KuCoin | SLXUSDTM | taker_buy_sell_usd | — | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | KuCoin | SLXUSDTM | orderbook_ask_bids | range=1 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | KuCoin | SLXUSDTM | orderbook_ask_bids | range=2 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | KuCoin | SLXUSDTM | orderbook_ask_bids | range=5 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | KuCoin | SLXUSDTM | orderbook_ask_bids | range=10 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | KuCoin | SLXUSDTM | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | KuCoin | SLXUSDTM | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | LBank | SLXUSDT | price_ohlc | — | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | LBank | SLXUSDT | open_interest_ohlc_usd | — | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | LBank | SLXUSDT | liquidation_usd | — | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | LBank | SLXUSDT | taker_buy_sell_usd | — | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | LBank | SLXUSDT | orderbook_ask_bids | range=1 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | LBank | SLXUSDT | orderbook_ask_bids | range=2 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | LBank | SLXUSDT | orderbook_ask_bids | range=5 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | LBank | SLXUSDT | orderbook_ask_bids | range=10 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | LBank | SLXUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | LBank | SLXUSDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | MEXC | SLX_USDT | price_ohlc | — | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | MEXC | SLX_USDT | open_interest_ohlc_usd | — | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | MEXC | SLX_USDT | liquidation_usd | — | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | MEXC | SLX_USDT | taker_buy_sell_usd | — | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | MEXC | SLX_USDT | orderbook_ask_bids | range=1 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | MEXC | SLX_USDT | orderbook_ask_bids | range=2 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | MEXC | SLX_USDT | orderbook_ask_bids | range=5 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | MEXC | SLX_USDT | orderbook_ask_bids | range=10 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | MEXC | SLX_USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | MEXC | SLX_USDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | OKX | SLX-USDT-SWAP | price_ohlc | — | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | OKX | SLX-USDT-SWAP | open_interest_ohlc_usd | — | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | OKX | SLX-USDT-SWAP | liquidation_usd | — | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | OKX | SLX-USDT-SWAP | taker_buy_sell_usd | — | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | OKX | SLX-USDT-SWAP | orderbook_ask_bids | range=1 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | OKX | SLX-USDT-SWAP | orderbook_ask_bids | range=2 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | OKX | SLX-USDT-SWAP | orderbook_ask_bids | range=5 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | OKX | SLX-USDT-SWAP | orderbook_ask_bids | range=10 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | OKX | SLX-USDT-SWAP | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | futures | OKX | SLX-USDT-SWAP | large_limit_order_history | state=3 | 2026-12-13T06:26:17Z | 2026-12-13T06:26:17Z | 1 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Binance Alpha | SLX_USDC | price_ohlc | — | 2026-12-12T13:00:00Z | 2026-12-13T03:39:00Z | 880 | 1 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Binance Alpha | SLX_USDC | taker_buy_sell_usd | — | 2026-12-12T13:00:00Z | 2026-12-12T13:00:00Z | 1 | 1 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Binance Alpha | SLX_USDC | orderbook_ask_bids | range=1 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Binance Alpha | SLX_USDC | orderbook_ask_bids | range=2 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Binance Alpha | SLX_USDC | orderbook_ask_bids | range=5 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Binance Alpha | SLX_USDC | orderbook_ask_bids | range=10 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Binance Alpha | SLX_USDC | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Binance Alpha | SLX_USDC | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Binance Alpha | SLX_USDT | price_ohlc | — | 2026-12-12T11:14:00Z | 2026-12-13T12:59:00Z | 1534 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Binance Alpha | SLX_USDT | taker_buy_sell_usd | — | 2026-12-12T11:14:00Z | 2026-12-13T12:56:00Z | 98 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Binance Alpha | SLX_USDT | orderbook_ask_bids | range=1 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Binance Alpha | SLX_USDT | orderbook_ask_bids | range=2 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Binance Alpha | SLX_USDT | orderbook_ask_bids | range=5 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Binance Alpha | SLX_USDT | orderbook_ask_bids | range=10 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Binance Alpha | SLX_USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Binance Alpha | SLX_USDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Bitget | SLXUSDT | price_ohlc | — | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1548 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Bitget | SLXUSDT | taker_buy_sell_usd | — | 2026-12-12T11:00:00Z | 2026-12-13T12:57:00Z | 311 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Bitget | SLXUSDT | orderbook_ask_bids | range=1 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Bitget | SLXUSDT | orderbook_ask_bids | range=2 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Bitget | SLXUSDT | orderbook_ask_bids | range=5 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Bitget | SLXUSDT | orderbook_ask_bids | range=10 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Bitget | SLXUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Bitget | SLXUSDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Bybit | SLXUSDT | price_ohlc | — | 2026-12-12T11:01:00Z | 2026-12-13T12:59:00Z | 1547 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Bybit | SLXUSDT | taker_buy_sell_usd | — | 2026-12-12T11:01:00Z | 2026-12-13T12:57:00Z | 189 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Bybit | SLXUSDT | orderbook_ask_bids | range=1 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Bybit | SLXUSDT | orderbook_ask_bids | range=2 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Bybit | SLXUSDT | orderbook_ask_bids | range=5 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Bybit | SLXUSDT | orderbook_ask_bids | range=10 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Bybit | SLXUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Bybit | SLXUSDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Gate | SLX_USDT | price_ohlc | — | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1548 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Gate | SLX_USDT | taker_buy_sell_usd | — | 2026-12-12T11:03:00Z | 2026-12-13T12:57:00Z | 149 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Gate | SLX_USDT | orderbook_ask_bids | range=1 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Gate | SLX_USDT | orderbook_ask_bids | range=2 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Gate | SLX_USDT | orderbook_ask_bids | range=5 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Gate | SLX_USDT | orderbook_ask_bids | range=10 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Gate | SLX_USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Gate | SLX_USDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Kraken | SLX/USD | price_ohlc | — | 2026-12-12T11:03:00Z | 2026-12-13T12:59:00Z | 1557 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Kraken | SLX/USD | taker_buy_sell_usd | — | 2026-12-12T11:03:00Z | 2026-12-13T12:56:00Z | 208 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Kraken | SLX/USD | orderbook_ask_bids | range=1 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Kraken | SLX/USD | orderbook_ask_bids | range=2 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Kraken | SLX/USD | orderbook_ask_bids | range=5 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Kraken | SLX/USD | orderbook_ask_bids | range=10 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Kraken | SLX/USD | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Kraken | SLX/USD | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | OKX | SLX-USDT | price_ohlc | — | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1548 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | OKX | SLX-USDT | taker_buy_sell_usd | — | 2026-12-12T11:00:00Z | 2026-12-13T12:57:00Z | 463 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | OKX | SLX-USDT | orderbook_ask_bids | range=1 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | OKX | SLX-USDT | orderbook_ask_bids | range=2 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | OKX | SLX-USDT | orderbook_ask_bids | range=5 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | OKX | SLX-USDT | orderbook_ask_bids | range=10 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | OKX | SLX-USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | OKX | SLX-USDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Upbit | SLX-KRW | price_ohlc | — | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1559 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Upbit | SLX-KRW | taker_buy_sell_usd | — | 2026-12-12T11:00:00Z | 2026-12-13T12:57:00Z | 511 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Upbit | SLX-KRW | orderbook_ask_bids | range=1 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Upbit | SLX-KRW | orderbook_ask_bids | range=2 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Upbit | SLX-KRW | orderbook_ask_bids | range=5 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Upbit | SLX-KRW | orderbook_ask_bids | range=10 | 2026-12-12T11:00:00Z | 2026-12-13T12:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Upbit | SLX-KRW | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Upbit | SLX-KRW | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Upbit | SLX-USDT | price_ohlc | — | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Upbit | SLX-USDT | taker_buy_sell_usd | — | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Upbit | SLX-USDT | orderbook_ask_bids | range=1 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Upbit | SLX-USDT | orderbook_ask_bids | range=2 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Upbit | SLX-USDT | orderbook_ask_bids | range=5 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Upbit | SLX-USDT | orderbook_ask_bids | range=10 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Upbit | SLX-USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| SLX | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | spot | Upbit | SLX-USDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
