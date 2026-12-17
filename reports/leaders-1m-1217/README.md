@@ -1018,3 +1018,104 @@ No requested window start required adjustment to the rolling API cutoff.
 | `vrax.jsonl.gz` | 11979 | `62065775f336` |
 
 Raw body is preserved in each JSONL record; summary columns are derived from those bodies. An empty reply counts as a successful API response with an empty `data` array. Rows with `not_supported` mean the supported-pairs list had no instrument for that market, so no request was sent.
+
+## Addendum: requested CoinGlass windows
+
+The following windows were added separately. Each uses every instrument listed for the exchange in the saved `supported-exchange-pairs` responses. Request and response bodies are preserved in JSONL.GZ; API-key request headers are `[REDACTED]`. End time is exclusive.
+
+| Coin | Signal UTC | Interval | Window start UTC | Window end UTC | Spot exchanges/pairs | Futures exchanges/pairs | Raw response records | File | SHA-256 (12) |
+|---|---|---|---|---|---:|---:|---:|---|---|
+| MIRANETWORK | 2026-12-14T04:30:00Z | 1m | 2026-12-14 00:30:00 UTC | 2026-12-14 06:30:00 UTC | 5/6 | 10/10 | 89 | `miranetwork-20261214-0430z.jsonl.gz` | `588088058afd` |
+
+### Per-series results
+
+| Coin | Signal UTC | Market | Exchange | Instrument | Interval | Dataset | Range/state | First point UTC | Last point UTC | Points | Empty replies | Retries | API errors |
+|---|---|---|---|---|---|---|---|---|---|---:|---:|---:|---:|
+| MIRANETWORK | 2026-12-14T04:30:00Z | spot | Binance | MIRAUSDT | 1m | orderbook | range=1 | 2026-12-14 00:30:00 UTC | 2026-12-14 06:29:00 UTC | 360 | 0 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | spot | Binance | MIRAUSDT | 1m | orderbook | range=2 | 2026-12-14 00:30:00 UTC | 2026-12-14 06:29:00 UTC | 360 | 0 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | spot | Binance | MIRAUSDT | 1m | taker | — | 2026-12-14 00:31:00 UTC | 2026-12-14 06:29:00 UTC | 267 | 0 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | spot | Binance | MIRAUSDT | 1m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | spot | Binance | MIRAUSDT | 1m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | spot | Bitget | MIRAUSDT | 1m | orderbook | range=1 | 2026-12-14 00:30:00 UTC | 2026-12-14 06:29:00 UTC | 360 | 0 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | spot | Bitget | MIRAUSDT | 1m | orderbook | range=2 | 2026-12-14 00:30:00 UTC | 2026-12-14 06:29:00 UTC | 360 | 0 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | spot | Bitget | MIRAUSDT | 1m | taker | — | 2026-12-14 00:31:00 UTC | 2026-12-14 06:29:00 UTC | 136 | 0 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | spot | Bitget | MIRAUSDT | 1m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | spot | Bitget | MIRAUSDT | 1m | large_limit | state=3 | 2026-12-14 06:10:28 UTC | 2026-12-14 06:10:28 UTC | 1 | 1 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | spot | Gate | MIRA_USDT | 1m | orderbook | range=1 | 2026-12-14 00:30:00 UTC | 2026-12-14 06:29:00 UTC | 360 | 0 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | spot | Gate | MIRA_USDT | 1m | orderbook | range=2 | 2026-12-14 00:30:00 UTC | 2026-12-14 06:29:00 UTC | 360 | 0 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | spot | Gate | MIRA_USDT | 1m | taker | — | 2026-12-14 00:35:00 UTC | 2026-12-14 06:29:00 UTC | 79 | 1 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | spot | Gate | MIRA_USDT | 1m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | spot | Gate | MIRA_USDT | 1m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | spot | Kraken | MIRA/USD | 1m | orderbook | range=1 | 2026-12-14 00:30:00 UTC | 2026-12-14 06:29:00 UTC | 360 | 0 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | spot | Kraken | MIRA/USD | 1m | orderbook | range=2 | 2026-12-14 00:30:00 UTC | 2026-12-14 06:29:00 UTC | 360 | 0 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | spot | Kraken | MIRA/USD | 1m | taker | — | 2026-12-14 00:31:00 UTC | 2026-12-14 06:28:00 UTC | 50 | 0 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | spot | Kraken | MIRA/USD | 1m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | spot | Kraken | MIRA/USD | 1m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | spot | Upbit | MIRA-KRW | 1m | orderbook | range=1 | 2026-12-14 00:30:00 UTC | 2026-12-14 06:29:00 UTC | 360 | 0 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | spot | Upbit | MIRA-KRW | 1m | orderbook | range=2 | 2026-12-14 00:30:00 UTC | 2026-12-14 06:29:00 UTC | 360 | 0 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | spot | Upbit | MIRA-KRW | 1m | taker | — | 2026-12-14 00:30:00 UTC | 2026-12-14 06:29:00 UTC | 254 | 0 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | spot | Upbit | MIRA-KRW | 1m | large_limit | state=2 | 2026-12-14 05:47:16 UTC | 2026-12-14 05:47:16 UTC | 1 | 1 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | spot | Upbit | MIRA-KRW | 1m | large_limit | state=3 | 2026-12-14 05:46:36 UTC | 2026-12-14 05:59:40 UTC | 3 | 1 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | spot | Upbit | MIRA-USDT | 1m | orderbook | range=1 | — | — | 0 | 1 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | spot | Upbit | MIRA-USDT | 1m | orderbook | range=2 | — | — | 0 | 1 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | spot | Upbit | MIRA-USDT | 1m | taker | — | — | — | 0 | 1 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | spot | Upbit | MIRA-USDT | 1m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | spot | Upbit | MIRA-USDT | 1m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | futures | Binance | MIRAUSDT | 1m | orderbook | range=1 | 2026-12-14 00:30:00 UTC | 2026-12-14 06:29:00 UTC | 360 | 0 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | futures | Binance | MIRAUSDT | 1m | orderbook | range=2 | 2026-12-14 00:30:00 UTC | 2026-12-14 06:29:00 UTC | 360 | 0 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | futures | Binance | MIRAUSDT | 1m | taker | — | 2026-12-14 00:30:00 UTC | 2026-12-14 06:29:00 UTC | 360 | 0 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | futures | Binance | MIRAUSDT | 1m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | futures | Binance | MIRAUSDT | 1m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | futures | Bitget | MIRAUSDT_UMCBL | 1m | orderbook | range=1 | 2026-12-14 00:30:00 UTC | 2026-12-14 06:29:00 UTC | 360 | 0 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | futures | Bitget | MIRAUSDT_UMCBL | 1m | orderbook | range=2 | 2026-12-14 00:30:00 UTC | 2026-12-14 06:29:00 UTC | 360 | 0 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | futures | Bitget | MIRAUSDT_UMCBL | 1m | taker | — | 2026-12-14 00:32:00 UTC | 2026-12-14 06:29:00 UTC | 118 | 1 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | futures | Bitget | MIRAUSDT_UMCBL | 1m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | futures | Bitget | MIRAUSDT_UMCBL | 1m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | futures | Bitunix | MIRAUSDT | 1m | orderbook | range=1 | 2026-12-14 00:30:00 UTC | 2026-12-14 06:29:00 UTC | 360 | 0 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | futures | Bitunix | MIRAUSDT | 1m | orderbook | range=2 | 2026-12-14 00:30:00 UTC | 2026-12-14 06:29:00 UTC | 360 | 0 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | futures | Bitunix | MIRAUSDT | 1m | taker | — | 2026-12-14 00:30:00 UTC | 2026-12-14 06:29:00 UTC | 360 | 0 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | futures | Bitunix | MIRAUSDT | 1m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | futures | Bitunix | MIRAUSDT | 1m | large_limit | state=3 | 2026-12-14 00:30:12 UTC | 2026-12-14 06:17:20 UTC | 398 | 0 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | futures | Bybit | MIRAUSDT | 1m | orderbook | range=1 | 2026-12-14 00:30:00 UTC | 2026-12-14 06:29:00 UTC | 360 | 0 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | futures | Bybit | MIRAUSDT | 1m | orderbook | range=2 | 2026-12-14 00:30:00 UTC | 2026-12-14 06:29:00 UTC | 360 | 0 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | futures | Bybit | MIRAUSDT | 1m | taker | — | 2026-12-14 00:30:00 UTC | 2026-12-14 06:29:00 UTC | 273 | 0 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | futures | Bybit | MIRAUSDT | 1m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | futures | Bybit | MIRAUSDT | 1m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | futures | Gate | MIRA_USDT | 1m | orderbook | range=1 | 2026-12-14 00:30:00 UTC | 2026-12-14 06:29:00 UTC | 360 | 0 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | futures | Gate | MIRA_USDT | 1m | orderbook | range=2 | 2026-12-14 00:30:00 UTC | 2026-12-14 06:29:00 UTC | 360 | 0 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | futures | Gate | MIRA_USDT | 1m | taker | — | 2026-12-14 00:35:00 UTC | 2026-12-14 06:28:00 UTC | 119 | 1 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | futures | Gate | MIRA_USDT | 1m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | futures | Gate | MIRA_USDT | 1m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | futures | Hotcoin | MIRAUSDT | 1m | orderbook | range=1 | — | — | 0 | 1 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | futures | Hotcoin | MIRAUSDT | 1m | orderbook | range=2 | — | — | 0 | 1 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | futures | Hotcoin | MIRAUSDT | 1m | taker | — | — | — | 0 | 1 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | futures | Hotcoin | MIRAUSDT | 1m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | futures | Hotcoin | MIRAUSDT | 1m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | futures | KuCoin | MIRAUSDTM | 1m | orderbook | range=1 | 2026-12-14 00:30:00 UTC | 2026-12-14 06:29:00 UTC | 360 | 0 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | futures | KuCoin | MIRAUSDTM | 1m | orderbook | range=2 | 2026-12-14 00:30:00 UTC | 2026-12-14 06:29:00 UTC | 360 | 0 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | futures | KuCoin | MIRAUSDTM | 1m | taker | — | 2026-12-14 00:30:00 UTC | 2026-12-14 06:29:00 UTC | 351 | 0 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | futures | KuCoin | MIRAUSDTM | 1m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | futures | KuCoin | MIRAUSDTM | 1m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | futures | LBank | MIRAUSDT | 1m | orderbook | range=1 | 2026-12-14 00:30:00 UTC | 2026-12-14 06:29:00 UTC | 360 | 0 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | futures | LBank | MIRAUSDT | 1m | orderbook | range=2 | 2026-12-14 00:30:00 UTC | 2026-12-14 06:29:00 UTC | 360 | 0 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | futures | LBank | MIRAUSDT | 1m | taker | — | — | — | 0 | 1 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | futures | LBank | MIRAUSDT | 1m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | futures | LBank | MIRAUSDT | 1m | large_limit | state=3 | 2026-12-14 01:36:55 UTC | 2026-12-14 05:50:32 UTC | 8 | 1 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | futures | MEXC | MIRA_USDT | 1m | orderbook | range=1 | 2026-12-14 00:30:00 UTC | 2026-12-14 06:29:00 UTC | 360 | 0 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | futures | MEXC | MIRA_USDT | 1m | orderbook | range=2 | 2026-12-14 00:30:00 UTC | 2026-12-14 06:29:00 UTC | 360 | 0 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | futures | MEXC | MIRA_USDT | 1m | taker | — | 2026-12-14 00:30:00 UTC | 2026-12-14 06:29:00 UTC | 360 | 0 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | futures | MEXC | MIRA_USDT | 1m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | futures | MEXC | MIRA_USDT | 1m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | futures | WhiteBIT | MIRA_PERP | 1m | orderbook | range=1 | 2026-12-14 00:30:00 UTC | 2026-12-14 06:29:00 UTC | 360 | 0 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | futures | WhiteBIT | MIRA_PERP | 1m | orderbook | range=2 | 2026-12-14 00:30:00 UTC | 2026-12-14 06:29:00 UTC | 360 | 0 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | futures | WhiteBIT | MIRA_PERP | 1m | taker | — | 2026-12-14 00:30:00 UTC | 2026-12-14 06:29:00 UTC | 360 | 0 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | futures | WhiteBIT | MIRA_PERP | 1m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| MIRANETWORK | 2026-12-14T04:30:00Z | futures | WhiteBIT | MIRA_PERP | 1m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+
+No requested window required a start-time cutoff adjustment.
+
+### New files and hashes
+
+| File | Bytes | SHA-256 (12) |
+|---|---:|---|
+| `miranetwork-20261214-0430z.jsonl.gz` | 743106 | `588088058afd` |
