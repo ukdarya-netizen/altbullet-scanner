@@ -47,7 +47,7 @@ Four-hour exclusion uses the maximum next-four-hour hourly high relative to the 
 | ILV | ILV-USDT | Illuvium | illuvium | $16,576,011 | 4.15% | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | 10 | 6 | 269 | 2.80 MiB | `ilv.jsonl.gz` | `7bc5a244a634` |
 | YGG | YGG-USDT | Yield Guild Games | yield-guild-games | $17,004,819 | 3.55% | 2026-12-15T03:00:00.000Z | 2026-12-16T05:00:00.000Z | 14 | 7 | 387 | 4.14 MiB | `ygg.jsonl.gz` | `923e29ef2029` |
 | ORDI | ORDI-USDT | ORDI | ordinals | $47,737,135 | 3.46% | 2026-12-13T07:00:00.000Z | 2026-12-14T09:00:00.000Z | 22 | 6 | 580 | 6.47 MiB | `ordi.jsonl.gz` | `045f0fde1267` |
-| ELSA | ELSA-USDT | HeyElsa | elsa | $35,155,644 | 9.18% | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | pending | pending | pending | pending | pending | pending |
+| ELSA | ELSA-USDT | HeyElsa | elsa | $35,155,644 | 9.18% | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | 10 | 6 | 268 | 2.88 MiB | `elsa.jsonl.gz` | `b88e74fe3f87` |
 | FIDA | FIDA-USDT | Bonfida | bonfida | $10,940,930 | 5.28% | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | pending | pending | pending | pending | pending | pending |
 | SLX | SLX-USDT | Solstice | solstice | $11,801,502 | 5.33% | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | pending | pending | pending | pending | pending | pending |
 | CHIP | CHIP-USDT | USD.AI | chip-2 | $35,164,039 | 6.36% | 2026-12-15T02:00:00.000Z | 2026-12-16T04:00:00.000Z | pending | pending | pending | pending | pending | pending |
@@ -59,7 +59,7 @@ Four-hour exclusion uses the maximum next-four-hour hourly high relative to the 
 | ZEREBRO | ZEREBRO-USDT | Zerebro | zerebro | $24,609,134 | 9.21% | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | pending | pending | pending | pending | pending | pending |
 | RIF | RIF-USDT | Rootstock Infrastructure Framework | rif-token | $37,893,173 | 12.10% | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | pending | pending | pending | pending | pending | pending |
 
-Pending in random selection order: ELSA, FIDA, SLX, CHIP, W, C, SOMI, ASTR, QTUM, ZEREBRO, RIF.
+Pending in random selection order: FIDA, SLX, CHIP, W, C, SOMI, ASTR, QTUM, ZEREBRO, RIF.
 
 ## Per-series results
 
@@ -1613,3 +1613,151 @@ Pending in random selection order: ELSA, FIDA, SLX, CHIP, W, C, SOMI, ASTR, QTUM
 | ORDI | 2026-12-13T07:00:00.000Z | 2026-12-14T09:00:00.000Z | spot | OKX | ORDI-USDT | orderbook_ask_bids | range=10 | 2026-12-13T07:00:00Z | 2026-12-14T08:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
 | ORDI | 2026-12-13T07:00:00.000Z | 2026-12-14T09:00:00.000Z | spot | OKX | ORDI-USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
 | ORDI | 2026-12-13T07:00:00.000Z | 2026-12-14T09:00:00.000Z | spot | OKX | ORDI-USDT | large_limit_order_history | state=3 | 2026-12-14T06:15:21Z | 2026-12-14T08:59:52Z | 3 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | Aster | ELSAUSDT | price_ohlc | — | 2026-12-12T23:05:00Z | 2026-12-13T20:59:00Z | 1246 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | Aster | ELSAUSDT | open_interest_ohlc_usd | — | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | Aster | ELSAUSDT | liquidation_usd | — | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | Aster | ELSAUSDT | taker_buy_sell_usd | — | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | Aster | ELSAUSDT | orderbook_ask_bids | range=1 | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | Aster | ELSAUSDT | orderbook_ask_bids | range=2 | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | Aster | ELSAUSDT | orderbook_ask_bids | range=5 | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | Aster | ELSAUSDT | orderbook_ask_bids | range=10 | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | Aster | ELSAUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | Aster | ELSAUSDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | Binance | ELSAUSDT | price_ohlc | — | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | Binance | ELSAUSDT | open_interest_ohlc_usd | — | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | Binance | ELSAUSDT | liquidation_usd | — | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | Binance | ELSAUSDT | taker_buy_sell_usd | — | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | Binance | ELSAUSDT | orderbook_ask_bids | range=1 | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | Binance | ELSAUSDT | orderbook_ask_bids | range=2 | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | Binance | ELSAUSDT | orderbook_ask_bids | range=5 | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | Binance | ELSAUSDT | orderbook_ask_bids | range=10 | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | Binance | ELSAUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | Binance | ELSAUSDT | large_limit_order_history | state=3 | 2026-12-13T08:48:37Z | 2026-12-13T08:48:37Z | 1 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | BingX | ELSA-USDT | price_ohlc | — | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | BingX | ELSA-USDT | open_interest_ohlc_usd | — | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | BingX | ELSA-USDT | liquidation_usd | — | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | BingX | ELSA-USDT | taker_buy_sell_usd | — | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | BingX | ELSA-USDT | orderbook_ask_bids | range=1 | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | BingX | ELSA-USDT | orderbook_ask_bids | range=2 | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | BingX | ELSA-USDT | orderbook_ask_bids | range=5 | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | BingX | ELSA-USDT | orderbook_ask_bids | range=10 | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | BingX | ELSA-USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | BingX | ELSA-USDT | large_limit_order_history | state=3 | 2026-12-12T19:02:43Z | 2026-12-13T20:58:58Z | 136 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | Bitget | ELSAUSDT_UMCBL | price_ohlc | — | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | Bitget | ELSAUSDT_UMCBL | open_interest_ohlc_usd | — | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | Bitget | ELSAUSDT_UMCBL | liquidation_usd | — | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | Bitget | ELSAUSDT_UMCBL | taker_buy_sell_usd | — | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | Bitget | ELSAUSDT_UMCBL | orderbook_ask_bids | range=1 | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | Bitget | ELSAUSDT_UMCBL | orderbook_ask_bids | range=2 | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | Bitget | ELSAUSDT_UMCBL | orderbook_ask_bids | range=5 | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | Bitget | ELSAUSDT_UMCBL | orderbook_ask_bids | range=10 | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | Bitget | ELSAUSDT_UMCBL | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | Bitget | ELSAUSDT_UMCBL | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | Bitunix | ELSAUSDT | price_ohlc | — | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | Bitunix | ELSAUSDT | open_interest_ohlc_usd | — | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | Bitunix | ELSAUSDT | liquidation_usd | — | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | Bitunix | ELSAUSDT | taker_buy_sell_usd | — | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 1 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | Bitunix | ELSAUSDT | orderbook_ask_bids | range=1 | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 1 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | Bitunix | ELSAUSDT | orderbook_ask_bids | range=2 | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | Bitunix | ELSAUSDT | orderbook_ask_bids | range=5 | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | Bitunix | ELSAUSDT | orderbook_ask_bids | range=10 | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | Bitunix | ELSAUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 2 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | Bitunix | ELSAUSDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | Bybit | ELSAUSDT | price_ohlc | — | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | Bybit | ELSAUSDT | open_interest_ohlc_usd | — | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | Bybit | ELSAUSDT | liquidation_usd | — | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | Bybit | ELSAUSDT | taker_buy_sell_usd | — | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | Bybit | ELSAUSDT | orderbook_ask_bids | range=1 | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | Bybit | ELSAUSDT | orderbook_ask_bids | range=2 | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | Bybit | ELSAUSDT | orderbook_ask_bids | range=5 | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | Bybit | ELSAUSDT | orderbook_ask_bids | range=10 | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | Bybit | ELSAUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | Bybit | ELSAUSDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | Gate | ELSA_USDT | price_ohlc | — | 2026-12-12T19:10:00Z | 2026-12-13T20:59:00Z | 1550 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | Gate | ELSA_USDT | open_interest_ohlc_usd | — | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | Gate | ELSA_USDT | liquidation_usd | — | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | Gate | ELSA_USDT | taker_buy_sell_usd | — | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | Gate | ELSA_USDT | orderbook_ask_bids | range=1 | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | Gate | ELSA_USDT | orderbook_ask_bids | range=2 | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | Gate | ELSA_USDT | orderbook_ask_bids | range=5 | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | Gate | ELSA_USDT | orderbook_ask_bids | range=10 | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | Gate | ELSA_USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | Gate | ELSA_USDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | KuCoin | ELSAUSDTM | price_ohlc | — | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | KuCoin | ELSAUSDTM | open_interest_ohlc_usd | — | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | KuCoin | ELSAUSDTM | liquidation_usd | — | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | KuCoin | ELSAUSDTM | taker_buy_sell_usd | — | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | KuCoin | ELSAUSDTM | orderbook_ask_bids | range=1 | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | KuCoin | ELSAUSDTM | orderbook_ask_bids | range=2 | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | KuCoin | ELSAUSDTM | orderbook_ask_bids | range=5 | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | KuCoin | ELSAUSDTM | orderbook_ask_bids | range=10 | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | KuCoin | ELSAUSDTM | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | KuCoin | ELSAUSDTM | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | LBank | ELSAUSDT | price_ohlc | — | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | LBank | ELSAUSDT | open_interest_ohlc_usd | — | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | LBank | ELSAUSDT | liquidation_usd | — | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | LBank | ELSAUSDT | taker_buy_sell_usd | — | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | LBank | ELSAUSDT | orderbook_ask_bids | range=1 | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | LBank | ELSAUSDT | orderbook_ask_bids | range=2 | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | LBank | ELSAUSDT | orderbook_ask_bids | range=5 | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | LBank | ELSAUSDT | orderbook_ask_bids | range=10 | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | LBank | ELSAUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | LBank | ELSAUSDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | MEXC | ELSA_USDT | price_ohlc | — | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | MEXC | ELSA_USDT | open_interest_ohlc_usd | — | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | MEXC | ELSA_USDT | liquidation_usd | — | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | MEXC | ELSA_USDT | taker_buy_sell_usd | — | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | MEXC | ELSA_USDT | orderbook_ask_bids | range=1 | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | MEXC | ELSA_USDT | orderbook_ask_bids | range=2 | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | MEXC | ELSA_USDT | orderbook_ask_bids | range=5 | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | MEXC | ELSA_USDT | orderbook_ask_bids | range=10 | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | MEXC | ELSA_USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | futures | MEXC | ELSA_USDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | spot | Binance Alpha | ELSA_USDC | price_ohlc | — | 2026-12-12T19:36:00Z | 2026-12-13T20:59:00Z | 1510 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | spot | Binance Alpha | ELSA_USDC | taker_buy_sell_usd | — | 2026-12-12T19:36:00Z | 2026-12-13T20:07:00Z | 35 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | spot | Binance Alpha | ELSA_USDC | orderbook_ask_bids | range=1 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | spot | Binance Alpha | ELSA_USDC | orderbook_ask_bids | range=2 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | spot | Binance Alpha | ELSA_USDC | orderbook_ask_bids | range=5 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | spot | Binance Alpha | ELSA_USDC | orderbook_ask_bids | range=10 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | spot | Binance Alpha | ELSA_USDC | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | spot | Binance Alpha | ELSA_USDC | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | spot | Bybit | ELSAUSDT | price_ohlc | — | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | spot | Bybit | ELSAUSDT | taker_buy_sell_usd | — | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1292 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | spot | Bybit | ELSAUSDT | orderbook_ask_bids | range=1 | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | spot | Bybit | ELSAUSDT | orderbook_ask_bids | range=2 | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | spot | Bybit | ELSAUSDT | orderbook_ask_bids | range=5 | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | spot | Bybit | ELSAUSDT | orderbook_ask_bids | range=10 | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | spot | Bybit | ELSAUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | spot | Bybit | ELSAUSDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | spot | Coinbase | ELSA-USD | price_ohlc | — | 2026-12-12T19:01:00Z | 2026-12-13T20:59:00Z | 1559 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | spot | Coinbase | ELSA-USD | taker_buy_sell_usd | — | 2026-12-12T19:01:00Z | 2026-12-13T20:55:00Z | 436 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | spot | Coinbase | ELSA-USD | orderbook_ask_bids | range=1 | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | spot | Coinbase | ELSA-USD | orderbook_ask_bids | range=2 | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | spot | Coinbase | ELSA-USD | orderbook_ask_bids | range=5 | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | spot | Coinbase | ELSA-USD | orderbook_ask_bids | range=10 | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | spot | Coinbase | ELSA-USD | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | spot | Coinbase | ELSA-USD | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | spot | Gate | ELSA_USDT | price_ohlc | — | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | spot | Gate | ELSA_USDT | taker_buy_sell_usd | — | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1187 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | spot | Gate | ELSA_USDT | orderbook_ask_bids | range=1 | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | spot | Gate | ELSA_USDT | orderbook_ask_bids | range=2 | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | spot | Gate | ELSA_USDT | orderbook_ask_bids | range=5 | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | spot | Gate | ELSA_USDT | orderbook_ask_bids | range=10 | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | spot | Gate | ELSA_USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | spot | Gate | ELSA_USDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | spot | Upbit | ELSA-KRW | price_ohlc | — | 2026-12-12T19:05:00Z | 2026-12-13T20:59:00Z | 1555 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | spot | Upbit | ELSA-KRW | taker_buy_sell_usd | — | 2026-12-12T19:05:00Z | 2026-12-13T20:48:00Z | 613 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | spot | Upbit | ELSA-KRW | orderbook_ask_bids | range=1 | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | spot | Upbit | ELSA-KRW | orderbook_ask_bids | range=2 | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | spot | Upbit | ELSA-KRW | orderbook_ask_bids | range=5 | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | spot | Upbit | ELSA-KRW | orderbook_ask_bids | range=10 | 2026-12-12T19:00:00Z | 2026-12-13T20:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | spot | Upbit | ELSA-KRW | large_limit_order_history | state=2 | 2026-12-13T00:01:31Z | 2026-12-13T04:04:15Z | 4 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | spot | Upbit | ELSA-KRW | large_limit_order_history | state=3 | 2026-12-12T20:28:29Z | 2026-12-13T13:15:36Z | 17 | 0 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | spot | Upbit | ELSA-USDT | price_ohlc | — | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | spot | Upbit | ELSA-USDT | taker_buy_sell_usd | — | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | spot | Upbit | ELSA-USDT | orderbook_ask_bids | range=1 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | spot | Upbit | ELSA-USDT | orderbook_ask_bids | range=2 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | spot | Upbit | ELSA-USDT | orderbook_ask_bids | range=5 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | spot | Upbit | ELSA-USDT | orderbook_ask_bids | range=10 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | spot | Upbit | ELSA-USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | spot | Upbit | ELSA-USDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
