@@ -2,7 +2,7 @@
 
 - Branch: https://github.com/ukdarya-netizen/altbullet-scanner/tree/leaders-1m-1217/reports/leaders-1m-1217
 - Snapshot started: 2026-12-17T14:20:56.873187+00:00
-- Last update: 2026-12-17T14:43:15Z
+- Last update: 2026-12-17T14:45:11Z
 - Timezone: UTC; each requested window starts 3 hours before the supplied signal time and ends 1 hour after it (end exclusive).
 - Source: saved CoinGlass `supported-exchange-pairs` responses, reused without an extra lookup; raw responses are in `supported_exchange_pairs_raw.jsonl.gz`.
 - GATO and ICEBERG are intentionally omitted as requested because their data is no longer available.
@@ -30,6 +30,7 @@
 | AGENC | 2026-12-16T12:15:00Z | 2026-12-16 09:15:00 UTC | 2026-12-16 13:15:00 UTC | 2 | 2 | 0 | 0 | 13 | `agenc.jsonl.gz` | `a20f8bd5c899` |
 | B2 | 2026-12-16T15:30:00Z | 2026-12-16 12:30:00 UTC | 2026-12-16 16:30:00 UTC | 11 | 11 | 4 | 5 | 89 | `b2.jsonl.gz` | `23ab20890b17` |
 | AEON | 2026-12-16T21:45:00Z | 2026-12-16 18:45:00 UTC | 2026-12-16 22:45:00 UTC | 9 | 9 | 5 | 6 | 83 | `aeon.jsonl.gz` | `025288b54cf1` |
+| NOT | 2026-12-17T02:30:00Z | 2026-12-16 23:30:00 UTC | 2026-12-17 03:30:00 UTC | 16 | 18 | 8 | 10 | 177 | `not.jsonl.gz` | `8f3b37d3e50a` |
 
 ## Per-series results
 
@@ -851,6 +852,146 @@
 | AEON | futures | OKX | AEON-USDT-SWAP | taker | — | 2026-12-16 18:45:00 UTC | 2026-12-16 22:44:00 UTC | 226 | 0 | 0 |
 | AEON | futures | OKX | AEON-USDT-SWAP | large_limit | state=2 | — | — | 0 | 1 | 0 |
 | AEON | futures | OKX | AEON-USDT-SWAP | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| NOT | spot | Binance | NOTUSDT | orderbook | range=1 | 2026-12-16 23:30:00 UTC | 2026-12-17 03:29:00 UTC | 240 | 0 | 0 |
+| NOT | spot | Binance | NOTUSDT | orderbook | range=2 | 2026-12-16 23:30:00 UTC | 2026-12-17 03:29:00 UTC | 240 | 0 | 0 |
+| NOT | spot | Binance | NOTUSDT | taker | — | 2026-12-16 23:41:00 UTC | 2026-12-17 03:29:00 UTC | 108 | 1 | 0 |
+| NOT | spot | Binance | NOTUSDT | large_limit | state=2 | 2026-12-17 02:31:33 UTC | 2026-12-17 03:27:54 UTC | 13 | 1 | 0 |
+| NOT | spot | Binance | NOTUSDT | large_limit | state=3 | 2026-12-17 02:30:18 UTC | 2026-12-17 03:28:45 UTC | 29 | 1 | 0 |
+| NOT | spot | Bitget | NOTUSDT | orderbook | range=1 | 2026-12-16 23:30:00 UTC | 2026-12-17 03:29:00 UTC | 240 | 0 | 0 |
+| NOT | spot | Bitget | NOTUSDT | orderbook | range=2 | 2026-12-16 23:30:00 UTC | 2026-12-17 03:29:00 UTC | 240 | 0 | 0 |
+| NOT | spot | Bitget | NOTUSDT | taker | — | 2026-12-16 23:32:00 UTC | 2026-12-17 03:29:00 UTC | 96 | 1 | 0 |
+| NOT | spot | Bitget | NOTUSDT | large_limit | state=2 | 2026-12-17 02:40:12 UTC | 2026-12-17 02:40:12 UTC | 1 | 1 | 0 |
+| NOT | spot | Bitget | NOTUSDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| NOT | spot | Bybit | NOTUSDT | orderbook | range=1 | 2026-12-16 23:30:00 UTC | 2026-12-17 03:29:00 UTC | 240 | 0 | 0 |
+| NOT | spot | Bybit | NOTUSDT | orderbook | range=2 | 2026-12-16 23:30:00 UTC | 2026-12-17 03:29:00 UTC | 240 | 0 | 0 |
+| NOT | spot | Bybit | NOTUSDT | taker | — | 2026-12-16 23:39:00 UTC | 2026-12-17 03:29:00 UTC | 91 | 1 | 0 |
+| NOT | spot | Bybit | NOTUSDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| NOT | spot | Bybit | NOTUSDT | large_limit | state=3 | 2026-12-17 02:30:17 UTC | 2026-12-17 02:30:41 UTC | 5 | 1 | 0 |
+| NOT | spot | Crypto.com | NOT_USDT | orderbook | range=1 | 2026-12-16 23:30:00 UTC | 2026-12-17 03:29:00 UTC | 240 | 0 | 0 |
+| NOT | spot | Crypto.com | NOT_USDT | orderbook | range=2 | 2026-12-16 23:30:00 UTC | 2026-12-17 03:29:00 UTC | 240 | 0 | 0 |
+| NOT | spot | Crypto.com | NOT_USDT | taker | — | — | — | 0 | 1 | 0 |
+| NOT | spot | Crypto.com | NOT_USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| NOT | spot | Crypto.com | NOT_USDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| NOT | spot | Crypto.com | NOT_USD | orderbook | range=1 | 2026-12-16 23:30:00 UTC | 2026-12-17 03:29:00 UTC | 240 | 0 | 0 |
+| NOT | spot | Crypto.com | NOT_USD | orderbook | range=2 | 2026-12-16 23:30:00 UTC | 2026-12-17 03:29:00 UTC | 240 | 0 | 0 |
+| NOT | spot | Crypto.com | NOT_USD | taker | — | 2026-12-17 02:30:00 UTC | 2026-12-17 03:29:00 UTC | 24 | 1 | 0 |
+| NOT | spot | Crypto.com | NOT_USD | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| NOT | spot | Crypto.com | NOT_USD | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| NOT | spot | Gate | NOT_USDT | orderbook | range=1 | 2026-12-16 23:30:00 UTC | 2026-12-17 03:29:00 UTC | 240 | 0 | 0 |
+| NOT | spot | Gate | NOT_USDT | orderbook | range=2 | 2026-12-16 23:30:00 UTC | 2026-12-17 03:29:00 UTC | 240 | 0 | 0 |
+| NOT | spot | Gate | NOT_USDT | taker | — | 2026-12-16 23:59:00 UTC | 2026-12-17 03:29:00 UTC | 69 | 1 | 0 |
+| NOT | spot | Gate | NOT_USDT | large_limit | state=2 | 2026-12-17 02:40:12 UTC | 2026-12-17 02:40:12 UTC | 1 | 1 | 0 |
+| NOT | spot | Gate | NOT_USDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| NOT | spot | Kraken | NOT/USD | orderbook | range=1 | 2026-12-16 23:30:00 UTC | 2026-12-17 03:29:00 UTC | 240 | 0 | 0 |
+| NOT | spot | Kraken | NOT/USD | orderbook | range=2 | 2026-12-16 23:30:00 UTC | 2026-12-17 03:29:00 UTC | 240 | 0 | 0 |
+| NOT | spot | Kraken | NOT/USD | taker | — | 2026-12-16 23:56:00 UTC | 2026-12-17 03:29:00 UTC | 58 | 1 | 0 |
+| NOT | spot | Kraken | NOT/USD | large_limit | state=2 | 2026-12-17 02:30:18 UTC | 2026-12-17 02:30:18 UTC | 1 | 1 | 0 |
+| NOT | spot | Kraken | NOT/USD | large_limit | state=3 | 2026-12-17 02:52:49 UTC | 2026-12-17 02:52:49 UTC | 1 | 1 | 0 |
+| NOT | spot | OKX | NOT-USDT | orderbook | range=1 | 2026-12-16 23:30:00 UTC | 2026-12-17 03:29:00 UTC | 240 | 0 | 0 |
+| NOT | spot | OKX | NOT-USDT | orderbook | range=2 | 2026-12-16 23:30:00 UTC | 2026-12-17 03:29:00 UTC | 240 | 0 | 0 |
+| NOT | spot | OKX | NOT-USDT | taker | — | 2026-12-16 23:30:00 UTC | 2026-12-17 03:29:00 UTC | 103 | 0 | 0 |
+| NOT | spot | OKX | NOT-USDT | large_limit | state=2 | 2026-12-17 02:31:17 UTC | 2026-12-17 03:11:14 UTC | 3 | 1 | 0 |
+| NOT | spot | OKX | NOT-USDT | large_limit | state=3 | 2026-12-17 02:30:42 UTC | 2026-12-17 02:30:42 UTC | 1 | 1 | 0 |
+| NOT | spot | Upbit | NOT-USDT | orderbook | range=1 | — | — | 0 | 1 | 0 |
+| NOT | spot | Upbit | NOT-USDT | orderbook | range=2 | — | — | 0 | 1 | 0 |
+| NOT | spot | Upbit | NOT-USDT | taker | — | — | — | 0 | 1 | 0 |
+| NOT | spot | Upbit | NOT-USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| NOT | spot | Upbit | NOT-USDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| NOT | spot | Upbit | NOT-KRW | orderbook | range=1 | — | — | 0 | 1 | 0 |
+| NOT | spot | Upbit | NOT-KRW | orderbook | range=2 | — | — | 0 | 1 | 0 |
+| NOT | spot | Upbit | NOT-KRW | taker | — | — | — | 0 | 1 | 0 |
+| NOT | spot | Upbit | NOT-KRW | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| NOT | spot | Upbit | NOT-KRW | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| NOT | futures | Aster | NOTUSDT | orderbook | range=1 | 2026-12-16 23:30:00 UTC | 2026-12-17 03:29:00 UTC | 240 | 0 | 0 |
+| NOT | futures | Aster | NOTUSDT | orderbook | range=2 | 2026-12-16 23:30:00 UTC | 2026-12-17 03:29:00 UTC | 240 | 0 | 0 |
+| NOT | futures | Aster | NOTUSDT | taker | — | 2026-12-17 02:30:00 UTC | 2026-12-17 03:29:00 UTC | 60 | 1 | 0 |
+| NOT | futures | Aster | NOTUSDT | large_limit | state=2 | — | — | 0 | 1 | 3 |
+| NOT | futures | Aster | NOTUSDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| NOT | futures | Binance | NOTUSDT | orderbook | range=1 | 2026-12-16 23:30:00 UTC | 2026-12-17 03:29:00 UTC | 240 | 0 | 0 |
+| NOT | futures | Binance | NOTUSDT | orderbook | range=2 | 2026-12-16 23:30:00 UTC | 2026-12-17 03:29:00 UTC | 240 | 0 | 0 |
+| NOT | futures | Binance | NOTUSDT | taker | — | 2026-12-16 23:31:00 UTC | 2026-12-17 03:29:00 UTC | 232 | 0 | 0 |
+| NOT | futures | Binance | NOTUSDT | large_limit | state=2 | 2026-12-17 02:43:09 UTC | 2026-12-17 02:43:09 UTC | 1 | 1 | 0 |
+| NOT | futures | Binance | NOTUSDT | large_limit | state=3 | 2026-12-17 01:45:49 UTC | 2026-12-17 03:29:34 UTC | 18 | 1 | 0 |
+| NOT | futures | BingX | NOT-USDT | orderbook | range=1 | 2026-12-16 23:30:00 UTC | 2026-12-17 03:29:00 UTC | 240 | 0 | 0 |
+| NOT | futures | BingX | NOT-USDT | orderbook | range=2 | 2026-12-16 23:30:00 UTC | 2026-12-17 03:29:00 UTC | 240 | 0 | 0 |
+| NOT | futures | BingX | NOT-USDT | taker | — | 2026-12-16 23:30:00 UTC | 2026-12-17 03:29:00 UTC | 240 | 0 | 0 |
+| NOT | futures | BingX | NOT-USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| NOT | futures | BingX | NOT-USDT | large_limit | state=3 | 2026-12-16 23:30:20 UTC | 2026-12-17 03:29:38 UTC | 257 | 0 | 0 |
+| NOT | futures | BingX | NOT-USDC | orderbook | range=1 | — | — | 0 | 1 | 0 |
+| NOT | futures | BingX | NOT-USDC | orderbook | range=2 | — | — | 0 | 1 | 0 |
+| NOT | futures | BingX | NOT-USDC | taker | — | 2026-12-16 23:30:00 UTC | 2026-12-17 03:29:00 UTC | 240 | 0 | 0 |
+| NOT | futures | BingX | NOT-USDC | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| NOT | futures | BingX | NOT-USDC | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| NOT | futures | Bitget | NOTUSDT_UMCBL | orderbook | range=1 | 2026-12-16 23:30:00 UTC | 2026-12-17 03:29:00 UTC | 240 | 0 | 0 |
+| NOT | futures | Bitget | NOTUSDT_UMCBL | orderbook | range=2 | 2026-12-16 23:30:00 UTC | 2026-12-17 03:29:00 UTC | 240 | 0 | 0 |
+| NOT | futures | Bitget | NOTUSDT_UMCBL | taker | — | 2026-12-16 23:41:00 UTC | 2026-12-17 03:29:00 UTC | 85 | 1 | 0 |
+| NOT | futures | Bitget | NOTUSDT_UMCBL | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| NOT | futures | Bitget | NOTUSDT_UMCBL | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| NOT | futures | Bitunix | NOTUSDT | orderbook | range=1 | 2026-12-16 23:30:00 UTC | 2026-12-17 03:29:00 UTC | 240 | 0 | 0 |
+| NOT | futures | Bitunix | NOTUSDT | orderbook | range=2 | 2026-12-16 23:30:00 UTC | 2026-12-17 03:29:00 UTC | 240 | 0 | 0 |
+| NOT | futures | Bitunix | NOTUSDT | taker | — | 2026-12-16 23:30:00 UTC | 2026-12-17 03:29:00 UTC | 240 | 0 | 0 |
+| NOT | futures | Bitunix | NOTUSDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| NOT | futures | Bitunix | NOTUSDT | large_limit | state=3 | 2026-12-16 23:35:12 UTC | 2026-12-17 02:28:22 UTC | 29 | 1 | 0 |
+| NOT | futures | Bybit | NOTUSDT | orderbook | range=1 | 2026-12-16 23:30:00 UTC | 2026-12-17 03:29:00 UTC | 240 | 0 | 0 |
+| NOT | futures | Bybit | NOTUSDT | orderbook | range=2 | 2026-12-16 23:30:00 UTC | 2026-12-17 03:29:00 UTC | 240 | 0 | 0 |
+| NOT | futures | Bybit | NOTUSDT | taker | — | 2026-12-16 23:31:00 UTC | 2026-12-17 03:29:00 UTC | 217 | 0 | 0 |
+| NOT | futures | Bybit | NOTUSDT | large_limit | state=2 | 2026-12-17 03:25:07 UTC | 2026-12-17 03:25:07 UTC | 1 | 1 | 0 |
+| NOT | futures | Bybit | NOTUSDT | large_limit | state=3 | 2026-12-17 02:40:39 UTC | 2026-12-17 03:07:08 UTC | 3 | 1 | 0 |
+| NOT | futures | Bybit | NOTPERP | orderbook | range=1 | 2026-12-16 23:30:00 UTC | 2026-12-17 03:29:00 UTC | 240 | 0 | 0 |
+| NOT | futures | Bybit | NOTPERP | orderbook | range=2 | 2026-12-16 23:30:00 UTC | 2026-12-17 03:29:00 UTC | 240 | 0 | 0 |
+| NOT | futures | Bybit | NOTPERP | taker | — | 2026-12-16 23:44:00 UTC | 2026-12-17 03:29:00 UTC | 64 | 1 | 0 |
+| NOT | futures | Bybit | NOTPERP | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| NOT | futures | Bybit | NOTPERP | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| NOT | futures | Crypto.com | NOTUSD-PERP | orderbook | range=1 | — | — | 0 | 1 | 0 |
+| NOT | futures | Crypto.com | NOTUSD-PERP | orderbook | range=2 | — | — | 0 | 1 | 0 |
+| NOT | futures | Crypto.com | NOTUSD-PERP | taker | — | — | — | 0 | 1 | 0 |
+| NOT | futures | Crypto.com | NOTUSD-PERP | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| NOT | futures | Crypto.com | NOTUSD-PERP | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| NOT | futures | Gate | NOT_USDT | orderbook | range=1 | 2026-12-16 23:30:00 UTC | 2026-12-17 03:29:00 UTC | 240 | 0 | 0 |
+| NOT | futures | Gate | NOT_USDT | orderbook | range=2 | 2026-12-16 23:30:00 UTC | 2026-12-17 03:29:00 UTC | 240 | 0 | 0 |
+| NOT | futures | Gate | NOT_USDT | taker | — | 2026-12-16 23:56:00 UTC | 2026-12-17 03:29:00 UTC | 70 | 1 | 0 |
+| NOT | futures | Gate | NOT_USDT | large_limit | state=2 | 2026-12-17 02:36:44 UTC | 2026-12-17 02:36:44 UTC | 1 | 1 | 0 |
+| NOT | futures | Gate | NOT_USDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| NOT | futures | Hotcoin | NOTUSDT | orderbook | range=1 | — | — | 0 | 1 | 0 |
+| NOT | futures | Hotcoin | NOTUSDT | orderbook | range=2 | — | — | 0 | 1 | 0 |
+| NOT | futures | Hotcoin | NOTUSDT | taker | — | 2026-12-16 23:31:00 UTC | 2026-12-17 03:29:00 UTC | 231 | 0 | 0 |
+| NOT | futures | Hotcoin | NOTUSDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| NOT | futures | Hotcoin | NOTUSDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| NOT | futures | Hyperliquid | NOT-USD | orderbook | range=1 | 2026-12-16 23:30:00 UTC | 2026-12-17 03:29:00 UTC | 240 | 0 | 0 |
+| NOT | futures | Hyperliquid | NOT-USD | orderbook | range=2 | 2026-12-16 23:30:00 UTC | 2026-12-17 03:29:00 UTC | 240 | 0 | 0 |
+| NOT | futures | Hyperliquid | NOT-USD | taker | — | 2026-12-16 23:30:00 UTC | 2026-12-17 03:29:00 UTC | 90 | 0 | 0 |
+| NOT | futures | Hyperliquid | NOT-USD | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| NOT | futures | Hyperliquid | NOT-USD | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| NOT | futures | Kraken | PF_NOTUSD | orderbook | range=1 | — | — | 0 | 1 | 0 |
+| NOT | futures | Kraken | PF_NOTUSD | orderbook | range=2 | — | — | 0 | 1 | 0 |
+| NOT | futures | Kraken | PF_NOTUSD | taker | — | 2026-12-17 02:23:00 UTC | 2026-12-17 03:29:00 UTC | 36 | 1 | 0 |
+| NOT | futures | Kraken | PF_NOTUSD | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| NOT | futures | Kraken | PF_NOTUSD | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| NOT | futures | KuCoin | NOTUSDTM | orderbook | range=1 | 2026-12-16 23:30:00 UTC | 2026-12-17 03:29:00 UTC | 240 | 0 | 0 |
+| NOT | futures | KuCoin | NOTUSDTM | orderbook | range=2 | 2026-12-17 01:55:00 UTC | 2026-12-17 03:29:00 UTC | 95 | 1 | 0 |
+| NOT | futures | KuCoin | NOTUSDTM | taker | — | 2026-12-16 23:55:00 UTC | 2026-12-17 03:29:00 UTC | 69 | 1 | 0 |
+| NOT | futures | KuCoin | NOTUSDTM | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| NOT | futures | KuCoin | NOTUSDTM | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| NOT | futures | LBank | NOTUSDT | orderbook | range=1 | 2026-12-16 23:30:00 UTC | 2026-12-17 03:29:00 UTC | 240 | 0 | 0 |
+| NOT | futures | LBank | NOTUSDT | orderbook | range=2 | 2026-12-16 23:30:00 UTC | 2026-12-17 03:29:00 UTC | 240 | 0 | 0 |
+| NOT | futures | LBank | NOTUSDT | taker | — | 2026-12-16 23:30:00 UTC | 2026-12-17 03:29:00 UTC | 230 | 0 | 0 |
+| NOT | futures | LBank | NOTUSDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| NOT | futures | LBank | NOTUSDT | large_limit | state=3 | 2026-12-16 23:30:55 UTC | 2026-12-17 02:41:18 UTC | 190 | 0 | 0 |
+| NOT | futures | MEXC | NOT_USDT | orderbook | range=1 | 2026-12-16 23:30:00 UTC | 2026-12-17 03:29:00 UTC | 240 | 0 | 0 |
+| NOT | futures | MEXC | NOT_USDT | orderbook | range=2 | 2026-12-16 23:30:00 UTC | 2026-12-17 03:29:00 UTC | 240 | 0 | 0 |
+| NOT | futures | MEXC | NOT_USDT | taker | — | 2026-12-16 23:30:00 UTC | 2026-12-17 03:29:00 UTC | 240 | 0 | 0 |
+| NOT | futures | MEXC | NOT_USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| NOT | futures | MEXC | NOT_USDT | large_limit | state=3 | 2026-12-16 23:45:32 UTC | 2026-12-17 02:55:29 UTC | 25 | 1 | 0 |
+| NOT | futures | OKX | NOT-USDT-SWAP | orderbook | range=1 | 2026-12-16 23:30:00 UTC | 2026-12-17 03:29:00 UTC | 240 | 0 | 0 |
+| NOT | futures | OKX | NOT-USDT-SWAP | orderbook | range=2 | 2026-12-16 23:30:00 UTC | 2026-12-17 03:29:00 UTC | 240 | 0 | 0 |
+| NOT | futures | OKX | NOT-USDT-SWAP | taker | — | 2026-12-16 23:30:00 UTC | 2026-12-17 03:29:00 UTC | 223 | 0 | 1 |
+| NOT | futures | OKX | NOT-USDT-SWAP | large_limit | state=2 | 2026-12-17 02:44:33 UTC | 2026-12-17 02:44:33 UTC | 1 | 1 | 0 |
+| NOT | futures | OKX | NOT-USDT-SWAP | large_limit | state=3 | 2026-12-17 02:31:48 UTC | 2026-12-17 02:31:48 UTC | 1 | 1 | 0 |
+| NOT | futures | WhiteBIT | NOT_PERP | orderbook | range=1 | 2026-12-16 23:30:00 UTC | 2026-12-17 03:29:00 UTC | 240 | 0 | 0 |
+| NOT | futures | WhiteBIT | NOT_PERP | orderbook | range=2 | 2026-12-16 23:30:00 UTC | 2026-12-17 03:29:00 UTC | 240 | 0 | 0 |
+| NOT | futures | WhiteBIT | NOT_PERP | taker | — | 2026-12-16 23:30:00 UTC | 2026-12-17 03:29:00 UTC | 225 | 0 | 0 |
+| NOT | futures | WhiteBIT | NOT_PERP | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| NOT | futures | WhiteBIT | NOT_PERP | large_limit | state=3 | 2026-12-17 02:43:48 UTC | 2026-12-17 02:53:15 UTC | 3 | 1 | 0 |
 
 No requested window start required adjustment to the rolling API cutoff.
 
@@ -869,6 +1010,7 @@ No requested window start required adjustment to the rolling API cutoff.
 | `frax.jsonl.gz` | 292215 | `4db059848449` |
 | `montra.jsonl.gz` | 16969 | `319d9300be94` |
 | `naiwa.jsonl.gz` | 21468 | `638babd3c2fd` |
+| `not.jsonl.gz` | 721346 | `8f3b37d3e50a` |
 | `openeden.jsonl.gz` | 1461981 | `82a1c22d98c7` |
 | `power.jsonl.gz` | 336507 | `c00c669660b8` |
 | `sent.jsonl.gz` | 1478252 | `4c101b44ce51` |
