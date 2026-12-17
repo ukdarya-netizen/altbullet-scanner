@@ -2,7 +2,7 @@
 
 - Branch: https://github.com/ukdarya-netizen/altbullet-scanner/tree/leaders-1m-24h-1217/reports/leaders-1m-24h-1217
 - Source branch: https://github.com/ukdarya-netizen/altbullet-scanner/tree/leaders-1m-1217/reports/leaders-1m-1217
-- Last README update: 2026-12-17T17:53:32.668Z
+- Last README update: 2026-12-17T17:59:39.457Z
 - Timezone: UTC. For each event, the requested range is `[event − 24h, event + 1h)`; each API request uses the half-open `start_time`/`end_time` range in milliseconds.
 - Source pairs: reused the saved raw `supported_exchange_pairs` responses; no new pair lookup and no production database query.
 - Saved pair-list SHA-256: `89aebe64bcc2`. Every listed instrument is queried independently; the response header and raw body are retained, with only the secret header redacted as [REDACTED].
@@ -31,8 +31,9 @@
 | CLO | 1 | 2026-12-16T03:01:00Z | 2026-12-15T03:01:00Z | 2026-12-16T04:01:00Z | 9 | 2 | 170 | 1.50 MiB | `clo.jsonl.gz` | `2ebb2451726d` |
 | SENT | 1 | 2026-12-16T10:47:00Z | 2026-12-15T10:47:00Z | 2026-12-16T11:47:00Z | 14 | 10 | 344 | 4.11 MiB | `sent.jsonl.gz` | `690a154e9d2c` |
 | AGENC | 1 | 2026-12-16T12:15:00Z | 2026-12-15T12:15:00Z | 2026-12-16T13:15:00Z | 2 | 0 | 32 | 0.16 MiB | `agenc.jsonl.gz` | `07e8c627663c` |
+| B2 | 1 | 2026-12-16T15:30:00Z | 2026-12-15T15:30:00Z | 2026-12-16T16:30:00Z | 11 | 5 | 236 | 2.24 MiB | `b2.jsonl.gz` | `bd8f33a11450` |
 
-Pending in requested order: B2, AEON, NOT.
+Pending in requested order: AEON, NOT.
 
 ## Per-series results
 
@@ -1498,6 +1499,124 @@ Pending in requested order: B2, AEON, NOT.
 | AGENC | 1 | futures | MEXC | AGENC_USDT | orderbook_ask_bids | range=2 | — | — | 0 | no data | 2 | 0 | 0 |
 | AGENC | 1 | futures | MEXC | AGENC_USDT | orderbook_ask_bids | range=5 | — | — | 0 | no data | 2 | 0 | 0 |
 | AGENC | 1 | futures | MEXC | AGENC_USDT | orderbook_ask_bids | range=10 | — | — | 0 | no data | 2 | 0 | 0 |
+| B2 | 1 | futures | Aster | B2USDT | price_ohlc | — | 2026-12-15T15:44:00Z | 2026-12-16T16:29:00Z | 1147 | 14 | 0 | 0 | 0 |
+| B2 | 1 | futures | Aster | B2USDT | open_interest_ohlc_usd | — | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 1500 | 0 | 0 | 0 | 0 |
+| B2 | 1 | futures | Aster | B2USDT | liquidation_usd | — | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 1500 | 0 | 0 | 0 | 0 |
+| B2 | 1 | futures | Aster | B2USDT | taker_buy_sell_usd | — | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 1500 | 0 | 0 | 0 | 0 |
+| B2 | 1 | futures | Aster | B2USDT | orderbook_ask_bids | range=1 | 2026-12-15T15:31:00Z | 2026-12-16T16:29:00Z | 1499 | 1 | 0 | 0 | 0 |
+| B2 | 1 | futures | Aster | B2USDT | orderbook_ask_bids | range=2 | 2026-12-15T15:31:00Z | 2026-12-16T16:29:00Z | 1499 | 1 | 0 | 0 | 0 |
+| B2 | 1 | futures | Aster | B2USDT | orderbook_ask_bids | range=5 | 2026-12-15T15:31:00Z | 2026-12-16T16:29:00Z | 1499 | 1 | 0 | 0 | 0 |
+| B2 | 1 | futures | Aster | B2USDT | orderbook_ask_bids | range=10 | 2026-12-15T15:31:00Z | 2026-12-16T16:29:00Z | 1499 | 1 | 0 | 0 | 0 |
+| B2 | 1 | futures | Binance | B2USDT | price_ohlc | — | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 1500 | 0 | 0 | 0 | 0 |
+| B2 | 1 | futures | Binance | B2USDT | open_interest_ohlc_usd | — | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 1500 | 0 | 0 | 0 | 0 |
+| B2 | 1 | futures | Binance | B2USDT | liquidation_usd | — | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 1500 | 0 | 0 | 0 | 0 |
+| B2 | 1 | futures | Binance | B2USDT | taker_buy_sell_usd | — | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 1500 | 0 | 0 | 0 | 0 |
+| B2 | 1 | futures | Binance | B2USDT | orderbook_ask_bids | range=1 | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 1500 | 0 | 0 | 0 | 0 |
+| B2 | 1 | futures | Binance | B2USDT | orderbook_ask_bids | range=2 | 2026-12-15T15:31:00Z | 2026-12-16T16:29:00Z | 1499 | 1 | 0 | 0 | 0 |
+| B2 | 1 | futures | Binance | B2USDT | orderbook_ask_bids | range=5 | 2026-12-15T15:31:00Z | 2026-12-16T16:29:00Z | 1499 | 1 | 0 | 0 | 0 |
+| B2 | 1 | futures | Binance | B2USDT | orderbook_ask_bids | range=10 | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 1500 | 0 | 0 | 0 | 0 |
+| B2 | 1 | futures | BingX | B2-USDT | price_ohlc | — | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 1500 | 0 | 0 | 0 | 0 |
+| B2 | 1 | futures | BingX | B2-USDT | open_interest_ohlc_usd | — | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 1500 | 0 | 0 | 0 | 0 |
+| B2 | 1 | futures | BingX | B2-USDT | liquidation_usd | — | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 1500 | 0 | 0 | 0 | 0 |
+| B2 | 1 | futures | BingX | B2-USDT | taker_buy_sell_usd | — | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 1500 | 0 | 0 | 0 | 0 |
+| B2 | 1 | futures | BingX | B2-USDT | orderbook_ask_bids | range=1 | 2026-12-15T15:31:00Z | 2026-12-16T16:29:00Z | 1499 | 1 | 0 | 0 | 0 |
+| B2 | 1 | futures | BingX | B2-USDT | orderbook_ask_bids | range=2 | 2026-12-15T15:31:00Z | 2026-12-16T16:29:00Z | 1499 | 1 | 0 | 0 | 0 |
+| B2 | 1 | futures | BingX | B2-USDT | orderbook_ask_bids | range=5 | 2026-12-15T15:31:00Z | 2026-12-16T16:29:00Z | 1499 | 1 | 0 | 0 | 0 |
+| B2 | 1 | futures | BingX | B2-USDT | orderbook_ask_bids | range=10 | 2026-12-15T15:31:00Z | 2026-12-16T16:29:00Z | 1499 | 1 | 0 | 0 | 0 |
+| B2 | 1 | futures | Bitget | B2USDT_UMCBL | price_ohlc | — | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 1499 | 0 | 0 | 0 | 0 |
+| B2 | 1 | futures | Bitget | B2USDT_UMCBL | open_interest_ohlc_usd | — | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 1500 | 0 | 0 | 0 | 0 |
+| B2 | 1 | futures | Bitget | B2USDT_UMCBL | liquidation_usd | — | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 1500 | 0 | 0 | 0 | 0 |
+| B2 | 1 | futures | Bitget | B2USDT_UMCBL | taker_buy_sell_usd | — | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 1500 | 0 | 0 | 0 | 0 |
+| B2 | 1 | futures | Bitget | B2USDT_UMCBL | orderbook_ask_bids | range=1 | 2026-12-15T15:31:00Z | 2026-12-16T16:29:00Z | 1499 | 1 | 0 | 0 | 0 |
+| B2 | 1 | futures | Bitget | B2USDT_UMCBL | orderbook_ask_bids | range=2 | 2026-12-15T15:31:00Z | 2026-12-16T16:29:00Z | 1499 | 1 | 0 | 0 | 0 |
+| B2 | 1 | futures | Bitget | B2USDT_UMCBL | orderbook_ask_bids | range=5 | 2026-12-15T15:31:00Z | 2026-12-16T16:29:00Z | 1499 | 1 | 0 | 0 | 0 |
+| B2 | 1 | futures | Bitget | B2USDT_UMCBL | orderbook_ask_bids | range=10 | 2026-12-15T15:31:00Z | 2026-12-16T16:29:00Z | 1499 | 1 | 0 | 0 | 0 |
+| B2 | 1 | futures | Bitunix | B2USDT | price_ohlc | — | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 1500 | 0 | 0 | 0 | 0 |
+| B2 | 1 | futures | Bitunix | B2USDT | open_interest_ohlc_usd | — | — | — | 0 | no data | 2 | 0 | 0 |
+| B2 | 1 | futures | Bitunix | B2USDT | liquidation_usd | — | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 1500 | 0 | 0 | 0 | 0 |
+| B2 | 1 | futures | Bitunix | B2USDT | taker_buy_sell_usd | — | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 1500 | 0 | 0 | 0 | 0 |
+| B2 | 1 | futures | Bitunix | B2USDT | orderbook_ask_bids | range=1 | 2026-12-15T15:31:00Z | 2026-12-16T16:29:00Z | 1499 | 1 | 0 | 0 | 0 |
+| B2 | 1 | futures | Bitunix | B2USDT | orderbook_ask_bids | range=2 | 2026-12-15T15:31:00Z | 2026-12-16T16:29:00Z | 1499 | 1 | 0 | 0 | 0 |
+| B2 | 1 | futures | Bitunix | B2USDT | orderbook_ask_bids | range=5 | 2026-12-15T15:31:00Z | 2026-12-16T16:29:00Z | 1499 | 1 | 0 | 0 | 0 |
+| B2 | 1 | futures | Bitunix | B2USDT | orderbook_ask_bids | range=10 | 2026-12-15T15:31:00Z | 2026-12-16T16:29:00Z | 1499 | 1 | 0 | 0 | 0 |
+| B2 | 1 | futures | Bybit | B2USDT | price_ohlc | — | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 1500 | 0 | 0 | 0 | 0 |
+| B2 | 1 | futures | Bybit | B2USDT | open_interest_ohlc_usd | — | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 1500 | 0 | 0 | 0 | 0 |
+| B2 | 1 | futures | Bybit | B2USDT | liquidation_usd | — | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 1500 | 0 | 0 | 0 | 0 |
+| B2 | 1 | futures | Bybit | B2USDT | taker_buy_sell_usd | — | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 1500 | 0 | 0 | 0 | 0 |
+| B2 | 1 | futures | Bybit | B2USDT | orderbook_ask_bids | range=1 | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 1500 | 0 | 0 | 0 | 0 |
+| B2 | 1 | futures | Bybit | B2USDT | orderbook_ask_bids | range=2 | 2026-12-15T15:31:00Z | 2026-12-16T16:29:00Z | 1499 | 1 | 0 | 0 | 0 |
+| B2 | 1 | futures | Bybit | B2USDT | orderbook_ask_bids | range=5 | 2026-12-15T15:31:00Z | 2026-12-16T16:29:00Z | 1499 | 1 | 0 | 0 | 0 |
+| B2 | 1 | futures | Bybit | B2USDT | orderbook_ask_bids | range=10 | 2026-12-15T15:31:00Z | 2026-12-16T16:29:00Z | 1499 | 1 | 0 | 0 | 0 |
+| B2 | 1 | futures | Gate | B2_USDT | price_ohlc | — | 2026-12-15T15:36:00Z | 2026-12-16T16:29:00Z | 1487 | 6 | 0 | 0 | 0 |
+| B2 | 1 | futures | Gate | B2_USDT | open_interest_ohlc_usd | — | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 1500 | 0 | 0 | 0 | 0 |
+| B2 | 1 | futures | Gate | B2_USDT | liquidation_usd | — | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 1500 | 0 | 0 | 0 | 0 |
+| B2 | 1 | futures | Gate | B2_USDT | taker_buy_sell_usd | — | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 1500 | 0 | 0 | 0 | 0 |
+| B2 | 1 | futures | Gate | B2_USDT | orderbook_ask_bids | range=1 | 2026-12-15T15:31:00Z | 2026-12-16T16:29:00Z | 1499 | 1 | 0 | 0 | 0 |
+| B2 | 1 | futures | Gate | B2_USDT | orderbook_ask_bids | range=2 | 2026-12-15T15:31:00Z | 2026-12-16T16:29:00Z | 1499 | 1 | 0 | 0 | 0 |
+| B2 | 1 | futures | Gate | B2_USDT | orderbook_ask_bids | range=5 | 2026-12-15T15:31:00Z | 2026-12-16T16:29:00Z | 1499 | 1 | 0 | 0 | 0 |
+| B2 | 1 | futures | Gate | B2_USDT | orderbook_ask_bids | range=10 | 2026-12-15T15:31:00Z | 2026-12-16T16:29:00Z | 1499 | 1 | 0 | 0 | 0 |
+| B2 | 1 | futures | Hotcoin | B2USDT | price_ohlc | — | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 1500 | 0 | 0 | 0 | 0 |
+| B2 | 1 | futures | Hotcoin | B2USDT | open_interest_ohlc_usd | — | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 1500 | 0 | 0 | 0 | 0 |
+| B2 | 1 | futures | Hotcoin | B2USDT | liquidation_usd | — | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 1500 | 0 | 0 | 0 | 0 |
+| B2 | 1 | futures | Hotcoin | B2USDT | taker_buy_sell_usd | — | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 1500 | 0 | 0 | 0 | 0 |
+| B2 | 1 | futures | Hotcoin | B2USDT | orderbook_ask_bids | range=1 | — | — | 0 | no data | 2 | 0 | 0 |
+| B2 | 1 | futures | Hotcoin | B2USDT | orderbook_ask_bids | range=2 | — | — | 0 | no data | 2 | 0 | 0 |
+| B2 | 1 | futures | Hotcoin | B2USDT | orderbook_ask_bids | range=5 | — | — | 0 | no data | 2 | 0 | 0 |
+| B2 | 1 | futures | Hotcoin | B2USDT | orderbook_ask_bids | range=10 | — | — | 0 | no data | 2 | 0 | 0 |
+| B2 | 1 | futures | KuCoin | B2USDTM | price_ohlc | — | 2026-12-15T16:49:00Z | 2026-12-16T16:29:00Z | 1399 | 79 | 0 | 0 | 0 |
+| B2 | 1 | futures | KuCoin | B2USDTM | open_interest_ohlc_usd | — | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 1500 | 0 | 0 | 0 | 0 |
+| B2 | 1 | futures | KuCoin | B2USDTM | liquidation_usd | — | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 1500 | 0 | 0 | 0 | 0 |
+| B2 | 1 | futures | KuCoin | B2USDTM | taker_buy_sell_usd | — | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 1500 | 0 | 0 | 0 | 0 |
+| B2 | 1 | futures | KuCoin | B2USDTM | orderbook_ask_bids | range=1 | 2026-12-15T17:12:00Z | 2026-12-16T16:29:00Z | 1123 | 102 | 0 | 0 | 0 |
+| B2 | 1 | futures | KuCoin | B2USDTM | orderbook_ask_bids | range=2 | 2026-12-15T17:12:00Z | 2026-12-16T16:29:00Z | 1123 | 102 | 0 | 0 | 0 |
+| B2 | 1 | futures | KuCoin | B2USDTM | orderbook_ask_bids | range=5 | 2026-12-15T17:12:00Z | 2026-12-16T16:29:00Z | 1123 | 102 | 0 | 0 | 0 |
+| B2 | 1 | futures | KuCoin | B2USDTM | orderbook_ask_bids | range=10 | 2026-12-15T17:12:00Z | 2026-12-16T16:29:00Z | 1123 | 102 | 0 | 0 | 0 |
+| B2 | 1 | futures | LBank | B2USDT | price_ohlc | — | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 1500 | 0 | 0 | 0 | 0 |
+| B2 | 1 | futures | LBank | B2USDT | open_interest_ohlc_usd | — | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 1500 | 0 | 0 | 0 | 0 |
+| B2 | 1 | futures | LBank | B2USDT | liquidation_usd | — | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 1500 | 0 | 0 | 0 | 0 |
+| B2 | 1 | futures | LBank | B2USDT | taker_buy_sell_usd | — | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 1500 | 0 | 0 | 0 | 0 |
+| B2 | 1 | futures | LBank | B2USDT | orderbook_ask_bids | range=1 | 2026-12-15T15:31:00Z | 2026-12-16T16:29:00Z | 1499 | 1 | 0 | 0 | 0 |
+| B2 | 1 | futures | LBank | B2USDT | orderbook_ask_bids | range=2 | 2026-12-15T15:31:00Z | 2026-12-16T16:29:00Z | 1499 | 1 | 0 | 0 | 0 |
+| B2 | 1 | futures | LBank | B2USDT | orderbook_ask_bids | range=5 | 2026-12-15T15:31:00Z | 2026-12-16T16:29:00Z | 1499 | 1 | 0 | 0 | 0 |
+| B2 | 1 | futures | LBank | B2USDT | orderbook_ask_bids | range=10 | 2026-12-15T15:31:00Z | 2026-12-16T16:29:00Z | 1499 | 1 | 0 | 0 | 0 |
+| B2 | 1 | futures | MEXC | B2_USDT | price_ohlc | — | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 1500 | 0 | 0 | 0 | 0 |
+| B2 | 1 | futures | MEXC | B2_USDT | open_interest_ohlc_usd | — | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 1500 | 0 | 0 | 0 | 0 |
+| B2 | 1 | futures | MEXC | B2_USDT | liquidation_usd | — | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 1500 | 0 | 0 | 0 | 0 |
+| B2 | 1 | futures | MEXC | B2_USDT | taker_buy_sell_usd | — | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 1500 | 0 | 0 | 0 | 0 |
+| B2 | 1 | futures | MEXC | B2_USDT | orderbook_ask_bids | range=1 | 2026-12-15T15:31:00Z | 2026-12-16T16:29:00Z | 1499 | 1 | 0 | 0 | 0 |
+| B2 | 1 | futures | MEXC | B2_USDT | orderbook_ask_bids | range=2 | 2026-12-15T15:31:00Z | 2026-12-16T16:29:00Z | 1499 | 1 | 0 | 0 | 0 |
+| B2 | 1 | futures | MEXC | B2_USDT | orderbook_ask_bids | range=5 | 2026-12-15T15:31:00Z | 2026-12-16T16:29:00Z | 1499 | 1 | 0 | 0 | 0 |
+| B2 | 1 | futures | MEXC | B2_USDT | orderbook_ask_bids | range=10 | 2026-12-15T15:31:00Z | 2026-12-16T16:29:00Z | 1499 | 1 | 0 | 0 | 0 |
+| B2 | 1 | spot | Binance Alpha | B2_USDT | price_ohlc | — | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 1500 | 0 | 0 | 0 | 0 |
+| B2 | 1 | spot | Binance Alpha | B2_USDT | taker_buy_sell_usd | — | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 1441 | 0 | 0 | 0 | 0 |
+| B2 | 1 | spot | Binance Alpha | B2_USDT | orderbook_ask_bids | range=1 | — | — | 0 | no data | 2 | 0 | 0 |
+| B2 | 1 | spot | Binance Alpha | B2_USDT | orderbook_ask_bids | range=2 | — | — | 0 | no data | 2 | 0 | 0 |
+| B2 | 1 | spot | Binance Alpha | B2_USDT | orderbook_ask_bids | range=5 | — | — | 0 | no data | 2 | 0 | 0 |
+| B2 | 1 | spot | Binance Alpha | B2_USDT | orderbook_ask_bids | range=10 | — | — | 0 | no data | 2 | 0 | 0 |
+| B2 | 1 | spot | Binance Alpha | B2_USDC | price_ohlc | — | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 1500 | 0 | 0 | 0 | 0 |
+| B2 | 1 | spot | Binance Alpha | B2_USDC | taker_buy_sell_usd | — | 2026-12-15T15:40:00Z | 2026-12-16T16:29:00Z | 358 | 10 | 0 | 0 | 0 |
+| B2 | 1 | spot | Binance Alpha | B2_USDC | orderbook_ask_bids | range=1 | — | — | 0 | no data | 2 | 0 | 0 |
+| B2 | 1 | spot | Binance Alpha | B2_USDC | orderbook_ask_bids | range=2 | — | — | 0 | no data | 2 | 0 | 0 |
+| B2 | 1 | spot | Binance Alpha | B2_USDC | orderbook_ask_bids | range=5 | — | — | 0 | no data | 2 | 0 | 0 |
+| B2 | 1 | spot | Binance Alpha | B2_USDC | orderbook_ask_bids | range=10 | — | — | 0 | no data | 2 | 0 | 0 |
+| B2 | 1 | spot | Bitget | B2USDT | price_ohlc | — | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 1500 | 0 | 0 | 0 | 0 |
+| B2 | 1 | spot | Bitget | B2USDT | taker_buy_sell_usd | — | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 558 | 0 | 0 | 0 | 0 |
+| B2 | 1 | spot | Bitget | B2USDT | orderbook_ask_bids | range=1 | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 1500 | 0 | 0 | 0 | 0 |
+| B2 | 1 | spot | Bitget | B2USDT | orderbook_ask_bids | range=2 | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 1500 | 0 | 0 | 0 | 0 |
+| B2 | 1 | spot | Bitget | B2USDT | orderbook_ask_bids | range=5 | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 1500 | 0 | 0 | 0 | 0 |
+| B2 | 1 | spot | Bitget | B2USDT | orderbook_ask_bids | range=10 | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 1500 | 0 | 0 | 0 | 0 |
+| B2 | 1 | spot | Gate | B2_USDT | price_ohlc | — | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 1500 | 0 | 0 | 0 | 0 |
+| B2 | 1 | spot | Gate | B2_USDT | taker_buy_sell_usd | — | 2026-12-15T15:36:00Z | 2026-12-16T16:29:00Z | 278 | 6 | 0 | 0 | 0 |
+| B2 | 1 | spot | Gate | B2_USDT | orderbook_ask_bids | range=1 | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 1500 | 0 | 0 | 0 | 0 |
+| B2 | 1 | spot | Gate | B2_USDT | orderbook_ask_bids | range=2 | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 1500 | 0 | 0 | 0 | 0 |
+| B2 | 1 | spot | Gate | B2_USDT | orderbook_ask_bids | range=5 | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 1500 | 0 | 0 | 0 | 0 |
+| B2 | 1 | spot | Gate | B2_USDT | orderbook_ask_bids | range=10 | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 1500 | 0 | 0 | 0 | 0 |
+| B2 | 1 | spot | Kraken | B2/USD | price_ohlc | — | 2026-12-15T15:41:00Z | 2026-12-16T16:29:00Z | 1489 | 11 | 0 | 0 | 0 |
+| B2 | 1 | spot | Kraken | B2/USD | taker_buy_sell_usd | — | 2026-12-15T15:41:00Z | 2026-12-16T16:25:00Z | 71 | 11 | 0 | 0 | 0 |
+| B2 | 1 | spot | Kraken | B2/USD | orderbook_ask_bids | range=1 | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 1500 | 0 | 0 | 0 | 0 |
+| B2 | 1 | spot | Kraken | B2/USD | orderbook_ask_bids | range=2 | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 1500 | 0 | 0 | 0 | 0 |
+| B2 | 1 | spot | Kraken | B2/USD | orderbook_ask_bids | range=5 | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 1500 | 0 | 0 | 0 | 0 |
+| B2 | 1 | spot | Kraken | B2/USD | orderbook_ask_bids | range=10 | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 1500 | 0 | 0 | 0 | 0 |
 
 ## Unsupported markets
 
