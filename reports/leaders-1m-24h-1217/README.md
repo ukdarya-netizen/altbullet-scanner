@@ -2,7 +2,7 @@
 
 - Branch: https://github.com/ukdarya-netizen/altbullet-scanner/tree/leaders-1m-24h-1217/reports/leaders-1m-24h-1217
 - Source branch: https://github.com/ukdarya-netizen/altbullet-scanner/tree/leaders-1m-1217/reports/leaders-1m-1217
-- Last README update: 2026-12-17T16:49:31.291Z
+- Last README update: 2026-12-17T16:56:30.269Z
 - Timezone: UTC. For each event, the requested range is `[event − 24h, event + 1h)`; each API request uses the half-open `start_time`/`end_time` range in milliseconds.
 - Source pairs: reused the saved raw `supported_exchange_pairs` responses; no new pair lookup and no production database query.
 - Saved pair-list SHA-256: `89aebe64bcc2`. Every listed instrument is queried independently; the response header and raw body are retained, with only the secret header redacted as [REDACTED].
@@ -23,8 +23,9 @@
 | TAIKO | 1 | 2026-12-13T21:55:00Z | 2026-12-12T21:55:00Z | 2026-12-13T22:55:00Z | 10 | 7 | 244 | 2.52 MiB | `taiko.jsonl.gz` | `32d983132239` |
 | MIRANETWORK | 1 | 2026-12-14T00:35:00Z | 2026-12-13T00:35:00Z | 2026-12-14T01:35:00Z | 10 | 6 | 239 | 5.38 MiB | `miranetwork.jsonl.gz` | `5a8c8c4796ce` |
 | MIRANETWORK | 2 | 2026-12-14T14:14:00Z | 2026-12-13T14:14:00Z | 2026-12-14T15:14:00Z | 10 | 6 | 232 | 5.38 MiB | `miranetwork.jsonl.gz` | `5a8c8c4796ce` |
+| OPENEDEN | 1 | 2026-12-14T22:12:00Z | 2026-12-13T22:12:00Z | 2026-12-14T23:12:00Z | 11 | 4 | 225 | 2.93 MiB | `openeden.jsonl.gz` | `c8edde7075c9` |
 
-Pending in requested order: OPENEDEN, FRAX, ARK, POWER, BASED, CLO, SENT, AGENC, B2, AEON, NOT.
+Pending in requested order: FRAX, ARK, POWER, BASED, CLO, SENT, AGENC, B2, AEON, NOT.
 
 ## Per-series results
 
@@ -590,6 +591,118 @@ Pending in requested order: OPENEDEN, FRAX, ARK, POWER, BASED, CLO, SENT, AGENC,
 | MIRANETWORK | 2 | spot | Upbit | MIRA-KRW | orderbook_ask_bids | range=2 | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
 | MIRANETWORK | 2 | spot | Upbit | MIRA-KRW | orderbook_ask_bids | range=5 | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
 | MIRANETWORK | 2 | spot | Upbit | MIRA-KRW | orderbook_ask_bids | range=10 | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | Aster | EDENUSDT | price_ohlc | — | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | Aster | EDENUSDT | open_interest_ohlc_usd | — | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | Aster | EDENUSDT | liquidation_usd | — | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | Aster | EDENUSDT | taker_buy_sell_usd | — | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | Aster | EDENUSDT | orderbook_ask_bids | range=1 | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1499 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | Aster | EDENUSDT | orderbook_ask_bids | range=2 | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1499 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | Aster | EDENUSDT | orderbook_ask_bids | range=5 | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1499 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | Aster | EDENUSDT | orderbook_ask_bids | range=10 | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1499 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | Binance | EDENUSDT | price_ohlc | — | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | Binance | EDENUSDT | open_interest_ohlc_usd | — | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | Binance | EDENUSDT | liquidation_usd | — | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | Binance | EDENUSDT | taker_buy_sell_usd | — | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | Binance | EDENUSDT | orderbook_ask_bids | range=1 | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | Binance | EDENUSDT | orderbook_ask_bids | range=2 | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1499 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | Binance | EDENUSDT | orderbook_ask_bids | range=5 | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1499 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | Binance | EDENUSDT | orderbook_ask_bids | range=10 | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | Bitunix | EDENUSDT | price_ohlc | — | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | Bitunix | EDENUSDT | open_interest_ohlc_usd | — | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | Bitunix | EDENUSDT | liquidation_usd | — | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | Bitunix | EDENUSDT | taker_buy_sell_usd | — | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | Bitunix | EDENUSDT | orderbook_ask_bids | range=1 | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1499 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | Bitunix | EDENUSDT | orderbook_ask_bids | range=2 | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1499 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | Bitunix | EDENUSDT | orderbook_ask_bids | range=5 | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1499 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | Bitunix | EDENUSDT | orderbook_ask_bids | range=10 | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1499 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | Bybit | EDENUSDT | price_ohlc | — | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | Bybit | EDENUSDT | open_interest_ohlc_usd | — | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | Bybit | EDENUSDT | liquidation_usd | — | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | Bybit | EDENUSDT | taker_buy_sell_usd | — | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | Bybit | EDENUSDT | orderbook_ask_bids | range=1 | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | Bybit | EDENUSDT | orderbook_ask_bids | range=2 | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1499 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | Bybit | EDENUSDT | orderbook_ask_bids | range=5 | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1499 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | Bybit | EDENUSDT | orderbook_ask_bids | range=10 | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1499 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | Gate | EDEN_USDT | price_ohlc | — | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | Gate | EDEN_USDT | open_interest_ohlc_usd | — | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | Gate | EDEN_USDT | liquidation_usd | — | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | Gate | EDEN_USDT | taker_buy_sell_usd | — | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | Gate | EDEN_USDT | orderbook_ask_bids | range=1 | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1499 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | Gate | EDEN_USDT | orderbook_ask_bids | range=2 | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1499 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | Gate | EDEN_USDT | orderbook_ask_bids | range=5 | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1499 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | Gate | EDEN_USDT | orderbook_ask_bids | range=10 | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1499 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | Hotcoin | EDENUSDT | price_ohlc | — | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | Hotcoin | EDENUSDT | open_interest_ohlc_usd | — | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | Hotcoin | EDENUSDT | liquidation_usd | — | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | Hotcoin | EDENUSDT | taker_buy_sell_usd | — | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | Hotcoin | EDENUSDT | orderbook_ask_bids | range=1 | — | — | 0 | no data | 2 | 0 | 1 |
+| OPENEDEN | 1 | futures | Hotcoin | EDENUSDT | orderbook_ask_bids | range=2 | — | — | 0 | no data | 2 | 0 | 0 |
+| OPENEDEN | 1 | futures | Hotcoin | EDENUSDT | orderbook_ask_bids | range=5 | — | — | 0 | no data | 2 | 0 | 0 |
+| OPENEDEN | 1 | futures | Hotcoin | EDENUSDT | orderbook_ask_bids | range=10 | — | — | 0 | no data | 2 | 0 | 0 |
+| OPENEDEN | 1 | futures | KuCoin | EDENUSDTM | price_ohlc | — | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | KuCoin | EDENUSDTM | open_interest_ohlc_usd | — | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | KuCoin | EDENUSDTM | liquidation_usd | — | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | KuCoin | EDENUSDTM | taker_buy_sell_usd | — | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | KuCoin | EDENUSDTM | orderbook_ask_bids | range=1 | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | KuCoin | EDENUSDTM | orderbook_ask_bids | range=2 | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1499 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | KuCoin | EDENUSDTM | orderbook_ask_bids | range=5 | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1499 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | KuCoin | EDENUSDTM | orderbook_ask_bids | range=10 | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1499 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | LBank | EDENUSDT | price_ohlc | — | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | LBank | EDENUSDT | open_interest_ohlc_usd | — | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | LBank | EDENUSDT | liquidation_usd | — | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | LBank | EDENUSDT | taker_buy_sell_usd | — | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | LBank | EDENUSDT | orderbook_ask_bids | range=1 | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1499 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | LBank | EDENUSDT | orderbook_ask_bids | range=2 | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1499 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | LBank | EDENUSDT | orderbook_ask_bids | range=5 | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1499 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | LBank | EDENUSDT | orderbook_ask_bids | range=10 | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1499 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | MEXC | EDEN_USDT | price_ohlc | — | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | MEXC | EDEN_USDT | open_interest_ohlc_usd | — | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | MEXC | EDEN_USDT | liquidation_usd | — | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | MEXC | EDEN_USDT | taker_buy_sell_usd | — | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | MEXC | EDEN_USDT | orderbook_ask_bids | range=1 | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1499 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | MEXC | EDEN_USDT | orderbook_ask_bids | range=2 | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1499 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | MEXC | EDEN_USDT | orderbook_ask_bids | range=5 | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1499 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | MEXC | EDEN_USDT | orderbook_ask_bids | range=10 | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1499 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | OKX | EDEN-USDT-SWAP | price_ohlc | — | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | OKX | EDEN-USDT-SWAP | open_interest_ohlc_usd | — | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | OKX | EDEN-USDT-SWAP | liquidation_usd | — | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | OKX | EDEN-USDT-SWAP | taker_buy_sell_usd | — | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | OKX | EDEN-USDT-SWAP | orderbook_ask_bids | range=1 | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | OKX | EDEN-USDT-SWAP | orderbook_ask_bids | range=2 | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1499 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | OKX | EDEN-USDT-SWAP | orderbook_ask_bids | range=5 | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1499 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | OKX | EDEN-USDT-SWAP | orderbook_ask_bids | range=10 | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1499 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | WhiteBIT | EDEN_PERP | price_ohlc | — | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | WhiteBIT | EDEN_PERP | open_interest_ohlc_usd | — | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | WhiteBIT | EDEN_PERP | liquidation_usd | — | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | WhiteBIT | EDEN_PERP | taker_buy_sell_usd | — | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | WhiteBIT | EDEN_PERP | orderbook_ask_bids | range=1 | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1487 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | WhiteBIT | EDEN_PERP | orderbook_ask_bids | range=2 | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1487 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | WhiteBIT | EDEN_PERP | orderbook_ask_bids | range=5 | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1487 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | futures | WhiteBIT | EDEN_PERP | orderbook_ask_bids | range=10 | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1487 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | spot | Binance | EDENUSDT | price_ohlc | — | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | spot | Binance | EDENUSDT | taker_buy_sell_usd | — | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | spot | Binance | EDENUSDT | orderbook_ask_bids | range=1 | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | spot | Binance | EDENUSDT | orderbook_ask_bids | range=2 | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | spot | Binance | EDENUSDT | orderbook_ask_bids | range=5 | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | spot | Binance | EDENUSDT | orderbook_ask_bids | range=10 | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | spot | Bitget | EDENUSDT | price_ohlc | — | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | spot | Bitget | EDENUSDT | taker_buy_sell_usd | — | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1361 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | spot | Bitget | EDENUSDT | orderbook_ask_bids | range=1 | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | spot | Bitget | EDENUSDT | orderbook_ask_bids | range=2 | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | spot | Bitget | EDENUSDT | orderbook_ask_bids | range=5 | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | spot | Bitget | EDENUSDT | orderbook_ask_bids | range=10 | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | spot | Gate | EDEN_USDT | price_ohlc | — | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | spot | Gate | EDEN_USDT | taker_buy_sell_usd | — | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | spot | Gate | EDEN_USDT | orderbook_ask_bids | range=1 | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | spot | Gate | EDEN_USDT | orderbook_ask_bids | range=2 | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | spot | Gate | EDEN_USDT | orderbook_ask_bids | range=5 | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | spot | Gate | EDEN_USDT | orderbook_ask_bids | range=10 | 2026-12-13T22:12:00Z | 2026-12-14T23:11:00Z | 1500 | 0 | 0 | 0 | 0 |
+| OPENEDEN | 1 | spot | Upbit | EDEN-USDT | price_ohlc | — | — | — | 0 | no data | 2 | 0 | 0 |
+| OPENEDEN | 1 | spot | Upbit | EDEN-USDT | taker_buy_sell_usd | — | — | — | 0 | no data | 2 | 0 | 0 |
+| OPENEDEN | 1 | spot | Upbit | EDEN-USDT | orderbook_ask_bids | range=1 | — | — | 0 | no data | 2 | 0 | 0 |
+| OPENEDEN | 1 | spot | Upbit | EDEN-USDT | orderbook_ask_bids | range=2 | — | — | 0 | no data | 2 | 0 | 0 |
+| OPENEDEN | 1 | spot | Upbit | EDEN-USDT | orderbook_ask_bids | range=5 | — | — | 0 | no data | 2 | 0 | 0 |
+| OPENEDEN | 1 | spot | Upbit | EDEN-USDT | orderbook_ask_bids | range=10 | — | — | 0 | no data | 2 | 0 | 0 |
 
 ## Unsupported markets
 
