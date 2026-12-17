@@ -2,7 +2,7 @@
 
 - Branch: https://github.com/ukdarya-netizen/altbullet-scanner/tree/leaders-1m-24h-1217/reports/leaders-1m-24h-1217
 - Source branch: https://github.com/ukdarya-netizen/altbullet-scanner/tree/leaders-1m-1217/reports/leaders-1m-1217
-- Last README update: 2026-12-17T17:10:29.185Z
+- Last README update: 2026-12-17T17:17:39.262Z
 - Timezone: UTC. For each event, the requested range is `[event − 24h, event + 1h)`; each API request uses the half-open `start_time`/`end_time` range in milliseconds.
 - Source pairs: reused the saved raw `supported_exchange_pairs` responses; no new pair lookup and no production database query.
 - Saved pair-list SHA-256: `89aebe64bcc2`. Every listed instrument is queried independently; the response header and raw body are retained, with only the secret header redacted as [REDACTED].
@@ -25,8 +25,9 @@
 | MIRANETWORK | 2 | 2026-12-14T14:14:00Z | 2026-12-13T14:14:00Z | 2026-12-14T15:14:00Z | 10 | 6 | 232 | 5.38 MiB | `miranetwork.jsonl.gz` | `5a8c8c4796ce` |
 | OPENEDEN | 1 | 2026-12-14T22:12:00Z | 2026-12-13T22:12:00Z | 2026-12-14T23:12:00Z | 11 | 4 | 225 | 2.93 MiB | `openeden.jsonl.gz` | `c8edde7075c9` |
 | FRAX | 1 | 2026-12-15T07:01:00Z | 2026-12-14T07:01:00Z | 2026-12-15T08:01:00Z | 11 | 4 | 231 | 1.85 MiB | `frax.jsonl.gz` | `d161676a759f` |
+| ARK | 1 | 2026-12-15T13:54:00Z | 2026-12-14T13:54:00Z | 2026-12-15T14:54:00Z | 14 | 4 | 272 | 2.40 MiB | `ark.jsonl.gz` | `70c346aa644e` |
 
-Pending in requested order: ARK, POWER, BASED, CLO, SENT, AGENC, B2, AEON, NOT.
+Pending in requested order: POWER, BASED, CLO, SENT, AGENC, B2, AEON, NOT.
 
 ## Per-series results
 
@@ -816,6 +817,142 @@ Pending in requested order: ARK, POWER, BASED, CLO, SENT, AGENC, B2, AEON, NOT.
 | FRAX | 1 | spot | Gate | FRAX_USDT | orderbook_ask_bids | range=2 | 2026-12-14T07:02:00Z | 2026-12-15T08:00:00Z | 1499 | 1 | 0 | 0 | 0 |
 | FRAX | 1 | spot | Gate | FRAX_USDT | orderbook_ask_bids | range=5 | 2026-12-14T07:02:00Z | 2026-12-15T08:00:00Z | 1499 | 1 | 0 | 0 | 0 |
 | FRAX | 1 | spot | Gate | FRAX_USDT | orderbook_ask_bids | range=10 | 2026-12-14T07:02:00Z | 2026-12-15T08:00:00Z | 1499 | 1 | 0 | 0 | 0 |
+| ARK | 1 | futures | Aster | ARKUSDT | price_ohlc | — | — | — | 0 | no data | 2 | 0 | 0 |
+| ARK | 1 | futures | Aster | ARKUSDT | open_interest_ohlc_usd | — | — | — | 0 | no data | 2 | 0 | 0 |
+| ARK | 1 | futures | Aster | ARKUSDT | liquidation_usd | — | 2026-12-15T13:40:00Z | 2026-12-15T14:53:00Z | 74 | 1426 | 1 | 0 | 0 |
+| ARK | 1 | futures | Aster | ARKUSDT | taker_buy_sell_usd | — | 2026-12-15T13:40:00Z | 2026-12-15T14:53:00Z | 74 | 1426 | 1 | 0 | 0 |
+| ARK | 1 | futures | Aster | ARKUSDT | orderbook_ask_bids | range=1 | — | — | 0 | no data | 2 | 0 | 0 |
+| ARK | 1 | futures | Aster | ARKUSDT | orderbook_ask_bids | range=2 | — | — | 0 | no data | 2 | 0 | 0 |
+| ARK | 1 | futures | Aster | ARKUSDT | orderbook_ask_bids | range=5 | — | — | 0 | no data | 2 | 0 | 0 |
+| ARK | 1 | futures | Aster | ARKUSDT | orderbook_ask_bids | range=10 | — | — | 0 | no data | 2 | 0 | 0 |
+| ARK | 1 | futures | Binance | ARKUSDT | price_ohlc | — | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | Binance | ARKUSDT | open_interest_ohlc_usd | — | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | Binance | ARKUSDT | liquidation_usd | — | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | Binance | ARKUSDT | taker_buy_sell_usd | — | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | Binance | ARKUSDT | orderbook_ask_bids | range=1 | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | Binance | ARKUSDT | orderbook_ask_bids | range=2 | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | Binance | ARKUSDT | orderbook_ask_bids | range=5 | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | Binance | ARKUSDT | orderbook_ask_bids | range=10 | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | BingX | ARK-USDT | price_ohlc | — | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | BingX | ARK-USDT | open_interest_ohlc_usd | — | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | BingX | ARK-USDT | liquidation_usd | — | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | BingX | ARK-USDT | taker_buy_sell_usd | — | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | BingX | ARK-USDT | orderbook_ask_bids | range=1 | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | BingX | ARK-USDT | orderbook_ask_bids | range=2 | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | BingX | ARK-USDT | orderbook_ask_bids | range=5 | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | BingX | ARK-USDT | orderbook_ask_bids | range=10 | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | Bitget | ARKUSDT_UMCBL | price_ohlc | — | 2026-12-14T14:06:00Z | 2026-12-15T14:53:00Z | 1488 | 12 | 0 | 0 | 0 |
+| ARK | 1 | futures | Bitget | ARKUSDT_UMCBL | open_interest_ohlc_usd | — | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | Bitget | ARKUSDT_UMCBL | liquidation_usd | — | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | Bitget | ARKUSDT_UMCBL | taker_buy_sell_usd | — | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | Bitget | ARKUSDT_UMCBL | orderbook_ask_bids | range=1 | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | Bitget | ARKUSDT_UMCBL | orderbook_ask_bids | range=2 | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | Bitget | ARKUSDT_UMCBL | orderbook_ask_bids | range=5 | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | Bitget | ARKUSDT_UMCBL | orderbook_ask_bids | range=10 | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | Bitunix | ARKUSDT | price_ohlc | — | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | Bitunix | ARKUSDT | open_interest_ohlc_usd | — | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | Bitunix | ARKUSDT | liquidation_usd | — | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | Bitunix | ARKUSDT | taker_buy_sell_usd | — | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | Bitunix | ARKUSDT | orderbook_ask_bids | range=1 | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | Bitunix | ARKUSDT | orderbook_ask_bids | range=2 | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | Bitunix | ARKUSDT | orderbook_ask_bids | range=5 | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | Bitunix | ARKUSDT | orderbook_ask_bids | range=10 | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | Bybit | ARKUSDT | price_ohlc | — | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | Bybit | ARKUSDT | open_interest_ohlc_usd | — | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | Bybit | ARKUSDT | liquidation_usd | — | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | Bybit | ARKUSDT | taker_buy_sell_usd | — | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | Bybit | ARKUSDT | orderbook_ask_bids | range=1 | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | Bybit | ARKUSDT | orderbook_ask_bids | range=2 | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1497 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | Bybit | ARKUSDT | orderbook_ask_bids | range=5 | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1497 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | Bybit | ARKUSDT | orderbook_ask_bids | range=10 | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1497 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | Crypto.com | ARKUSD-PERP | price_ohlc | — | — | — | 0 | no data | 2 | 0 | 0 |
+| ARK | 1 | futures | Crypto.com | ARKUSD-PERP | open_interest_ohlc_usd | — | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | Crypto.com | ARKUSD-PERP | liquidation_usd | — | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | Crypto.com | ARKUSD-PERP | taker_buy_sell_usd | — | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | Crypto.com | ARKUSD-PERP | orderbook_ask_bids | range=1 | — | — | 0 | no data | 2 | 0 | 0 |
+| ARK | 1 | futures | Crypto.com | ARKUSD-PERP | orderbook_ask_bids | range=2 | — | — | 0 | no data | 2 | 0 | 0 |
+| ARK | 1 | futures | Crypto.com | ARKUSD-PERP | orderbook_ask_bids | range=5 | — | — | 0 | no data | 2 | 0 | 0 |
+| ARK | 1 | futures | Crypto.com | ARKUSD-PERP | orderbook_ask_bids | range=10 | — | — | 0 | no data | 2 | 0 | 0 |
+| ARK | 1 | futures | Gate | ARK_USDT | price_ohlc | — | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | Gate | ARK_USDT | open_interest_ohlc_usd | — | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | Gate | ARK_USDT | liquidation_usd | — | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | Gate | ARK_USDT | taker_buy_sell_usd | — | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | Gate | ARK_USDT | orderbook_ask_bids | range=1 | 2026-12-14T13:56:00Z | 2026-12-15T14:53:00Z | 1498 | 2 | 0 | 0 | 0 |
+| ARK | 1 | futures | Gate | ARK_USDT | orderbook_ask_bids | range=2 | 2026-12-14T13:56:00Z | 2026-12-15T14:53:00Z | 1498 | 2 | 0 | 0 | 0 |
+| ARK | 1 | futures | Gate | ARK_USDT | orderbook_ask_bids | range=5 | 2026-12-14T13:56:00Z | 2026-12-15T14:53:00Z | 1498 | 2 | 0 | 0 | 0 |
+| ARK | 1 | futures | Gate | ARK_USDT | orderbook_ask_bids | range=10 | 2026-12-14T13:56:00Z | 2026-12-15T14:53:00Z | 1498 | 2 | 0 | 0 | 0 |
+| ARK | 1 | futures | Hotcoin | ARKUSDT | price_ohlc | — | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | Hotcoin | ARKUSDT | open_interest_ohlc_usd | — | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | Hotcoin | ARKUSDT | liquidation_usd | — | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | Hotcoin | ARKUSDT | taker_buy_sell_usd | — | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | Hotcoin | ARKUSDT | orderbook_ask_bids | range=1 | — | — | 0 | no data | 2 | 0 | 0 |
+| ARK | 1 | futures | Hotcoin | ARKUSDT | orderbook_ask_bids | range=2 | — | — | 0 | no data | 2 | 0 | 0 |
+| ARK | 1 | futures | Hotcoin | ARKUSDT | orderbook_ask_bids | range=5 | — | — | 0 | no data | 2 | 0 | 0 |
+| ARK | 1 | futures | Hotcoin | ARKUSDT | orderbook_ask_bids | range=10 | — | — | 0 | no data | 2 | 0 | 0 |
+| ARK | 1 | futures | Hyperliquid | ARK-USD | price_ohlc | — | — | — | 0 | no data | 2 | 0 | 0 |
+| ARK | 1 | futures | Hyperliquid | ARK-USD | open_interest_ohlc_usd | — | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | Hyperliquid | ARK-USD | liquidation_usd | — | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | Hyperliquid | ARK-USD | taker_buy_sell_usd | — | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | Hyperliquid | ARK-USD | orderbook_ask_bids | range=1 | — | — | 0 | no data | 2 | 0 | 0 |
+| ARK | 1 | futures | Hyperliquid | ARK-USD | orderbook_ask_bids | range=2 | — | — | 0 | no data | 2 | 0 | 0 |
+| ARK | 1 | futures | Hyperliquid | ARK-USD | orderbook_ask_bids | range=5 | — | — | 0 | no data | 2 | 0 | 0 |
+| ARK | 1 | futures | Hyperliquid | ARK-USD | orderbook_ask_bids | range=10 | — | — | 0 | no data | 2 | 0 | 0 |
+| ARK | 1 | futures | KuCoin | ARKUSDTM | price_ohlc | — | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1499 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | KuCoin | ARKUSDTM | open_interest_ohlc_usd | — | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | KuCoin | ARKUSDTM | liquidation_usd | — | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | KuCoin | ARKUSDTM | taker_buy_sell_usd | — | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | KuCoin | ARKUSDTM | orderbook_ask_bids | range=1 | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | KuCoin | ARKUSDTM | orderbook_ask_bids | range=2 | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | KuCoin | ARKUSDTM | orderbook_ask_bids | range=5 | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | KuCoin | ARKUSDTM | orderbook_ask_bids | range=10 | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | LBank | ARKUSDT | price_ohlc | — | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | LBank | ARKUSDT | open_interest_ohlc_usd | — | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | LBank | ARKUSDT | liquidation_usd | — | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | LBank | ARKUSDT | taker_buy_sell_usd | — | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | LBank | ARKUSDT | orderbook_ask_bids | range=1 | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | LBank | ARKUSDT | orderbook_ask_bids | range=2 | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | LBank | ARKUSDT | orderbook_ask_bids | range=5 | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | LBank | ARKUSDT | orderbook_ask_bids | range=10 | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | MEXC | ARK_USDT | price_ohlc | — | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | MEXC | ARK_USDT | open_interest_ohlc_usd | — | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | MEXC | ARK_USDT | liquidation_usd | — | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | MEXC | ARK_USDT | taker_buy_sell_usd | — | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | MEXC | ARK_USDT | orderbook_ask_bids | range=1 | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | MEXC | ARK_USDT | orderbook_ask_bids | range=2 | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | MEXC | ARK_USDT | orderbook_ask_bids | range=5 | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | MEXC | ARK_USDT | orderbook_ask_bids | range=10 | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | WhiteBIT | ARK_PERP | price_ohlc | — | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | WhiteBIT | ARK_PERP | open_interest_ohlc_usd | — | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | WhiteBIT | ARK_PERP | liquidation_usd | — | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | WhiteBIT | ARK_PERP | taker_buy_sell_usd | — | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | WhiteBIT | ARK_PERP | orderbook_ask_bids | range=1 | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | WhiteBIT | ARK_PERP | orderbook_ask_bids | range=2 | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | WhiteBIT | ARK_PERP | orderbook_ask_bids | range=5 | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | futures | WhiteBIT | ARK_PERP | orderbook_ask_bids | range=10 | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | spot | Binance | ARKUSDT | price_ohlc | — | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | spot | Binance | ARKUSDT | taker_buy_sell_usd | — | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 699 | 0 | 0 | 0 | 0 |
+| ARK | 1 | spot | Binance | ARKUSDT | orderbook_ask_bids | range=1 | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | spot | Binance | ARKUSDT | orderbook_ask_bids | range=2 | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | spot | Binance | ARKUSDT | orderbook_ask_bids | range=5 | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | spot | Binance | ARKUSDT | orderbook_ask_bids | range=10 | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | spot | Crypto.com | ARK_USD | price_ohlc | — | — | — | 0 | no data | 2 | 0 | 0 |
+| ARK | 1 | spot | Crypto.com | ARK_USD | taker_buy_sell_usd | — | — | — | 0 | no data | 2 | 0 | 0 |
+| ARK | 1 | spot | Crypto.com | ARK_USD | orderbook_ask_bids | range=1 | 2026-12-15T12:49:00Z | 2026-12-15T14:53:00Z | 125 | 1375 | 1 | 0 | 0 |
+| ARK | 1 | spot | Crypto.com | ARK_USD | orderbook_ask_bids | range=2 | 2026-12-15T12:49:00Z | 2026-12-15T14:53:00Z | 125 | 1375 | 1 | 0 | 0 |
+| ARK | 1 | spot | Crypto.com | ARK_USD | orderbook_ask_bids | range=5 | 2026-12-15T12:49:00Z | 2026-12-15T14:53:00Z | 125 | 1375 | 1 | 0 | 0 |
+| ARK | 1 | spot | Crypto.com | ARK_USD | orderbook_ask_bids | range=10 | 2026-12-15T12:49:00Z | 2026-12-15T14:53:00Z | 125 | 1375 | 1 | 0 | 0 |
+| ARK | 1 | spot | Gate | ARK_USDT | price_ohlc | — | 2026-12-14T13:59:00Z | 2026-12-15T14:53:00Z | 1460 | 5 | 0 | 0 | 0 |
+| ARK | 1 | spot | Gate | ARK_USDT | taker_buy_sell_usd | — | 2026-12-14T13:59:00Z | 2026-12-15T14:53:00Z | 217 | 5 | 0 | 0 | 0 |
+| ARK | 1 | spot | Gate | ARK_USDT | orderbook_ask_bids | range=1 | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | spot | Gate | ARK_USDT | orderbook_ask_bids | range=2 | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | spot | Gate | ARK_USDT | orderbook_ask_bids | range=5 | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | spot | Gate | ARK_USDT | orderbook_ask_bids | range=10 | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | spot | Upbit | ARK-KRW | price_ohlc | — | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | spot | Upbit | ARK-KRW | taker_buy_sell_usd | — | 2026-12-14T13:58:00Z | 2026-12-15T14:53:00Z | 612 | 4 | 0 | 0 | 0 |
+| ARK | 1 | spot | Upbit | ARK-KRW | orderbook_ask_bids | range=1 | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | spot | Upbit | ARK-KRW | orderbook_ask_bids | range=2 | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | spot | Upbit | ARK-KRW | orderbook_ask_bids | range=5 | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
+| ARK | 1 | spot | Upbit | ARK-KRW | orderbook_ask_bids | range=10 | 2026-12-14T13:54:00Z | 2026-12-15T14:53:00Z | 1500 | 0 | 0 | 0 | 0 |
 
 ## Unsupported markets
 
