@@ -2,7 +2,7 @@
 
 - Branch: https://github.com/ukdarya-netizen/altbullet-scanner/tree/leaders-1m-1217/reports/leaders-1m-1217
 - Snapshot started: 2026-12-17T14:20:56.873187+00:00
-- Last update: 2026-12-17T14:41:09Z
+- Last update: 2026-12-17T14:41:30Z
 - Timezone: UTC; each requested window starts 3 hours before the supplied signal time and ends 1 hour after it (end exclusive).
 - Source: saved CoinGlass `supported-exchange-pairs` responses, reused without an extra lookup; raw responses are in `supported_exchange_pairs_raw.jsonl.gz`.
 - GATO and ICEBERG are intentionally omitted as requested because their data is no longer available.
@@ -27,6 +27,7 @@
 | BASED | 2026-12-15T17:15:00Z | 2026-12-15 14:15:00 UTC | 2026-12-15 18:15:00 UTC | 15 | 15 | 5 | 6 | 112 | `based.jsonl.gz` | `5c1a5756c933` |
 | CLO | 2026-12-16T03:00:00Z | 2026-12-16 00:00:00 UTC | 2026-12-16 04:00:00 UTC | 9 | 9 | 1 | 2 | 59 | `clo.jsonl.gz` | `e1784a95c114` |
 | SENT | 2026-12-16T10:45:00Z | 2026-12-16 07:45:00 UTC | 2026-12-16 11:45:00 UTC | 14 | 14 | 9 | 10 | 143 | `sent.jsonl.gz` | `4c101b44ce51` |
+| AGENC | 2026-12-16T12:15:00Z | 2026-12-16 09:15:00 UTC | 2026-12-16 13:15:00 UTC | 2 | 2 | 0 | 0 | 13 | `agenc.jsonl.gz` | `a20f8bd5c899` |
 
 ## Per-series results
 
@@ -682,6 +683,17 @@
 | SENT | futures | WhiteBIT | SENT_PERP | taker | — | 2026-12-16 07:45:00 UTC | 2026-12-16 11:44:00 UTC | 240 | 0 | 0 |
 | SENT | futures | WhiteBIT | SENT_PERP | large_limit | state=2 | — | — | 0 | 1 | 0 |
 | SENT | futures | WhiteBIT | SENT_PERP | large_limit | state=3 | 2026-12-16 10:57:24 UTC | 2026-12-16 10:58:18 UTC | 2 | 1 | 0 |
+| AGENC | futures | BingX | AGENC-USDT | orderbook | range=1 | 2026-12-16 09:29:00 UTC | 2026-12-16 13:14:00 UTC | 226 | 1 | 0 |
+| AGENC | futures | BingX | AGENC-USDT | orderbook | range=2 | 2026-12-16 09:29:00 UTC | 2026-12-16 13:14:00 UTC | 226 | 1 | 0 |
+| AGENC | futures | BingX | AGENC-USDT | taker | — | 2026-12-16 09:15:00 UTC | 2026-12-16 13:14:00 UTC | 240 | 0 | 0 |
+| AGENC | futures | BingX | AGENC-USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| AGENC | futures | BingX | AGENC-USDT | large_limit | state=3 | 2026-12-16 09:56:25 UTC | 2026-12-16 13:14:40 UTC | 174 | 1 | 0 |
+| AGENC | futures | MEXC | AGENC_USDT | orderbook | range=1 | — | — | 0 | 1 | 0 |
+| AGENC | futures | MEXC | AGENC_USDT | orderbook | range=2 | — | — | 0 | 1 | 0 |
+| AGENC | futures | MEXC | AGENC_USDT | taker | — | — | — | 0 | 1 | 0 |
+| AGENC | futures | MEXC | AGENC_USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| AGENC | futures | MEXC | AGENC_USDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| AGENC | spot | none | — | not_supported | — | — | — | 0 | 0 | 0 |
 
 No requested window start required adjustment to the rolling API cutoff.
 
@@ -689,6 +701,7 @@ No requested window start required adjustment to the rolling API cutoff.
 
 | File | Bytes | SHA-256 (12) |
 |---|---:|---|
+| `agenc.jsonl.gz` | 45697 | `a20f8bd5c899` |
 | `ark.jsonl.gz` | 462412 | `02e5ab5e66b6` |
 | `based.jsonl.gz` | 454471 | `5c1a5756c933` |
 | `brok.jsonl.gz` | 10047 | `aba74691ae9b` |
