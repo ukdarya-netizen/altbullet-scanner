@@ -2,7 +2,7 @@
 
 - Branch: https://github.replit.internal/ukdarya-netizen/altbullet-scanner/tree/leaders-1m-1217/reports/leaders-1m-1217
 - Snapshot started: 2026-12-17T14:20:56.873187+00:00
-- Last update: 2026-12-17T14:26:33Z
+- Last update: 2026-12-17T14:27:05Z
 - Timezone: UTC; each requested window starts 3 hours before the supplied signal time and ends 1 hour after it (end exclusive).
 - Source: saved CoinGlass `supported-exchange-pairs` responses, reused without an extra lookup; raw responses are in `supported_exchange_pairs_raw.jsonl.gz`.
 - For each coin and market, one preferred instrument is used per supported exchange: futures prefer non-expiring then USDT/USDC/USD; spot prefers USDT/USDC/USD. Project aliases are applied from `cg-symbol-alias.ts` (OPENEDEN → EDEN).
@@ -20,13 +20,13 @@
 
 | Coin | Market | Exchange | Instrument | Dataset | Range/state | First point UTC | Last point UTC | Points | Empty replies | Retries |
 |---|---|---|---|---|---|---|---|---:|---:|---:|
-| MONTRA | futures | BingX | MONTRA-USDT | orderbook | range=1 | 2026-12-11 16:19:00 UTC | 2026-12-11 20:14:00 UTC | 236 | 1 | 1 |
-| MONTRA | futures | BingX | MONTRA-USDT | orderbook | range=2 | 2026-12-11 16:19:00 UTC | 2026-12-11 20:14:00 UTC | 236 | 1 | 1 |
+| MONTRA | futures | BingX | MONTRA-USDT | orderbook | range=1 | 2026-12-11 16:19:00 UTC | 2026-12-11 20:14:00 UTC | 236 | 1 | 0 |
+| MONTRA | futures | BingX | MONTRA-USDT | orderbook | range=2 | 2026-12-11 16:19:00 UTC | 2026-12-11 20:14:00 UTC | 236 | 1 | 0 |
 | MONTRA | futures | BingX | MONTRA-USDT | taker | — | — | — | 0 | 1 | 0 |
 | MONTRA | futures | BingX | MONTRA-USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
 | MONTRA | futures | BingX | MONTRA-USDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
-| MONTRA | futures | LBank | MONTRAUSDT | orderbook | range=1 | 2026-12-11 19:00:00 UTC | 2026-12-11 20:14:00 UTC | 75 | 1 | 1 |
-| MONTRA | futures | LBank | MONTRAUSDT | orderbook | range=2 | 2026-12-11 19:00:00 UTC | 2026-12-11 20:14:00 UTC | 75 | 1 | 1 |
+| MONTRA | futures | LBank | MONTRAUSDT | orderbook | range=1 | 2026-12-11 19:00:00 UTC | 2026-12-11 20:14:00 UTC | 75 | 1 | 0 |
+| MONTRA | futures | LBank | MONTRAUSDT | orderbook | range=2 | 2026-12-11 19:00:00 UTC | 2026-12-11 20:14:00 UTC | 75 | 1 | 0 |
 | MONTRA | futures | LBank | MONTRAUSDT | taker | — | — | — | 0 | 1 | 0 |
 | MONTRA | futures | LBank | MONTRAUSDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
 | MONTRA | futures | LBank | MONTRAUSDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
