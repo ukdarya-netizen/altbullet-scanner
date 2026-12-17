@@ -1022,15 +1022,16 @@ Raw body is preserved in each JSONL record; summary columns are derived from tho
 ## Addendum: requested CoinGlass windows
 
 - Addendum captured: 2026-12-17T14:49:52.115443+00:00
-- Latest update: 2026-12-17T14:52:50Z
+- Latest update: 2026-12-17T14:53:30Z
 
-The following windows were added separately. Each uses every instrument listed for the exchange in the saved `supported-exchange-pairs` responses. All requested base assets were found in the saved lists, so no extra supported-pairs API query was needed. Request and response bodies are preserved in JSONL.GZ; API-key request headers are `[REDACTED]`. End time is exclusive.
+The following windows were added separately. Each uses every instrument listed for the exchange in the saved `supported-exchange-pairs` responses. All requested base assets were found in the saved lists, so no extra supported-pairs API query was needed. Ask-bids and taker histories use the listed interval; large-limit history has no interval parameter and uses the same time window. Request and response bodies are preserved in JSONL.GZ; API-key request headers are `[REDACTED]`. End time is exclusive.
 
 | Coin | Signal UTC | Interval | Window start UTC | Window end UTC | Spot exchanges/pairs | Futures exchanges/pairs | Raw response records | File | SHA-256 (12) |
 |---|---|---|---|---|---:|---:|---:|---|---|
 | MIRANETWORK | 2026-12-14T04:30:00Z | 1m | 2026-12-14 00:30:00 UTC | 2026-12-14 06:30:00 UTC | 5/6 | 10/10 | 89 | `miranetwork-20261214-0430z.jsonl.gz` | `588088058afd` |
 | MIRANETWORK | 2026-12-14T13:30:00Z | 1m | 2026-12-14 09:30:00 UTC | 2026-12-14 15:30:00 UTC | 5/6 | 10/10 | 93 | `miranetwork-20261214-1330z.jsonl.gz` | `86aa3000cc88` |
 | TAIKO | 2026-12-13T23:30:00Z | 1m | 2026-12-13 19:30:00 UTC | 2026-12-14 01:30:00 UTC | 5/7 | 10/10 | 102 | `taiko-20261213-2330z.jsonl.gz` | `f3d529c4c938` |
+| AT | 2026-12-11T05:00:00Z | 5m | 2026-12-11 01:00:00 UTC | 2026-12-11 07:00:00 UTC | 2/2 | 10/10 | 66 | `at-20261211-0500z.jsonl.gz` | `72ff25182f58` |
 
 ### Per-series results
 
@@ -1281,6 +1282,66 @@ The following windows were added separately. Each uses every instrument listed f
 | TAIKO | 2026-12-13T23:30:00Z | futures | MEXC | TAIKO_USDT | 1m | taker | — | 2026-12-13 19:30:00 UTC | 2026-12-14 01:29:00 UTC | 360 | 0 | 0 | 0 |
 | TAIKO | 2026-12-13T23:30:00Z | futures | MEXC | TAIKO_USDT | 1m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
 | TAIKO | 2026-12-13T23:30:00Z | futures | MEXC | TAIKO_USDT | 1m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| AT | 2026-12-11T05:00:00Z | spot | Binance | ATUSDT | 5m | orderbook | range=1 | 2026-12-11 01:00:00 UTC | 2026-12-11 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| AT | 2026-12-11T05:00:00Z | spot | Binance | ATUSDT | 5m | orderbook | range=2 | 2026-12-11 01:00:00 UTC | 2026-12-11 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| AT | 2026-12-11T05:00:00Z | spot | Binance | ATUSDT | 5m | taker | — | 2026-12-11 01:00:00 UTC | 2026-12-11 06:55:00 UTC | 65 | 0 | 0 | 0 |
+| AT | 2026-12-11T05:00:00Z | spot | Binance | ATUSDT | 5m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| AT | 2026-12-11T05:00:00Z | spot | Binance | ATUSDT | 5m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| AT | 2026-12-11T05:00:00Z | spot | Gate | AT_USDT | 5m | orderbook | range=1 | 2026-12-11 01:00:00 UTC | 2026-12-11 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| AT | 2026-12-11T05:00:00Z | spot | Gate | AT_USDT | 5m | orderbook | range=2 | 2026-12-11 01:00:00 UTC | 2026-12-11 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| AT | 2026-12-11T05:00:00Z | spot | Gate | AT_USDT | 5m | taker | — | 2026-12-11 02:15:00 UTC | 2026-12-11 06:55:00 UTC | 18 | 1 | 0 | 0 |
+| AT | 2026-12-11T05:00:00Z | spot | Gate | AT_USDT | 5m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| AT | 2026-12-11T05:00:00Z | spot | Gate | AT_USDT | 5m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| AT | 2026-12-11T05:00:00Z | futures | Aster | ATUSDT | 5m | orderbook | range=1 | 2026-12-11 01:00:00 UTC | 2026-12-11 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| AT | 2026-12-11T05:00:00Z | futures | Aster | ATUSDT | 5m | orderbook | range=2 | 2026-12-11 01:00:00 UTC | 2026-12-11 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| AT | 2026-12-11T05:00:00Z | futures | Aster | ATUSDT | 5m | taker | — | 2026-12-11 01:35:00 UTC | 2026-12-11 06:55:00 UTC | 19 | 1 | 0 | 0 |
+| AT | 2026-12-11T05:00:00Z | futures | Aster | ATUSDT | 5m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| AT | 2026-12-11T05:00:00Z | futures | Aster | ATUSDT | 5m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| AT | 2026-12-11T05:00:00Z | futures | Binance | ATUSDT | 5m | orderbook | range=1 | 2026-12-11 01:00:00 UTC | 2026-12-11 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| AT | 2026-12-11T05:00:00Z | futures | Binance | ATUSDT | 5m | orderbook | range=2 | 2026-12-11 01:00:00 UTC | 2026-12-11 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| AT | 2026-12-11T05:00:00Z | futures | Binance | ATUSDT | 5m | taker | — | 2026-12-11 01:00:00 UTC | 2026-12-11 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| AT | 2026-12-11T05:00:00Z | futures | Binance | ATUSDT | 5m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| AT | 2026-12-11T05:00:00Z | futures | Binance | ATUSDT | 5m | large_limit | state=3 | 2026-12-11 06:18:43 UTC | 2026-12-11 06:34:22 UTC | 3 | 1 | 0 | 0 |
+| AT | 2026-12-11T05:00:00Z | futures | BingX | AT-USDT | 5m | orderbook | range=1 | 2026-12-11 01:00:00 UTC | 2026-12-11 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| AT | 2026-12-11T05:00:00Z | futures | BingX | AT-USDT | 5m | orderbook | range=2 | 2026-12-11 01:00:00 UTC | 2026-12-11 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| AT | 2026-12-11T05:00:00Z | futures | BingX | AT-USDT | 5m | taker | — | 2026-12-11 01:00:00 UTC | 2026-12-11 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| AT | 2026-12-11T05:00:00Z | futures | BingX | AT-USDT | 5m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| AT | 2026-12-11T05:00:00Z | futures | BingX | AT-USDT | 5m | large_limit | state=3 | 2026-12-11 01:03:38 UTC | 2026-12-11 06:59:28 UTC | 357 | 1 | 0 | 0 |
+| AT | 2026-12-11T05:00:00Z | futures | Bitget | ATUSDT_UMCBL | 5m | orderbook | range=1 | 2026-12-11 01:00:00 UTC | 2026-12-11 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| AT | 2026-12-11T05:00:00Z | futures | Bitget | ATUSDT_UMCBL | 5m | orderbook | range=2 | 2026-12-11 01:00:00 UTC | 2026-12-11 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| AT | 2026-12-11T05:00:00Z | futures | Bitget | ATUSDT_UMCBL | 5m | taker | — | 2026-12-11 01:00:00 UTC | 2026-12-11 06:55:00 UTC | 41 | 0 | 0 | 0 |
+| AT | 2026-12-11T05:00:00Z | futures | Bitget | ATUSDT_UMCBL | 5m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| AT | 2026-12-11T05:00:00Z | futures | Bitget | ATUSDT_UMCBL | 5m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| AT | 2026-12-11T05:00:00Z | futures | Bitunix | ATUSDT | 5m | orderbook | range=1 | 2026-12-11 01:00:00 UTC | 2026-12-11 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| AT | 2026-12-11T05:00:00Z | futures | Bitunix | ATUSDT | 5m | orderbook | range=2 | 2026-12-11 01:00:00 UTC | 2026-12-11 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| AT | 2026-12-11T05:00:00Z | futures | Bitunix | ATUSDT | 5m | taker | — | 2026-12-11 01:00:00 UTC | 2026-12-11 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| AT | 2026-12-11T05:00:00Z | futures | Bitunix | ATUSDT | 5m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| AT | 2026-12-11T05:00:00Z | futures | Bitunix | ATUSDT | 5m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| AT | 2026-12-11T05:00:00Z | futures | Bybit | ATUSDT | 5m | orderbook | range=1 | 2026-12-11 01:00:00 UTC | 2026-12-11 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| AT | 2026-12-11T05:00:00Z | futures | Bybit | ATUSDT | 5m | orderbook | range=2 | 2026-12-11 01:00:00 UTC | 2026-12-11 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| AT | 2026-12-11T05:00:00Z | futures | Bybit | ATUSDT | 5m | taker | — | 2026-12-11 01:00:00 UTC | 2026-12-11 06:55:00 UTC | 68 | 0 | 0 | 0 |
+| AT | 2026-12-11T05:00:00Z | futures | Bybit | ATUSDT | 5m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| AT | 2026-12-11T05:00:00Z | futures | Bybit | ATUSDT | 5m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| AT | 2026-12-11T05:00:00Z | futures | Gate | AT_USDT | 5m | orderbook | range=1 | 2026-12-11 01:00:00 UTC | 2026-12-11 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| AT | 2026-12-11T05:00:00Z | futures | Gate | AT_USDT | 5m | orderbook | range=2 | 2026-12-11 01:00:00 UTC | 2026-12-11 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| AT | 2026-12-11T05:00:00Z | futures | Gate | AT_USDT | 5m | taker | — | 2026-12-11 01:05:00 UTC | 2026-12-11 06:55:00 UTC | 47 | 1 | 0 | 0 |
+| AT | 2026-12-11T05:00:00Z | futures | Gate | AT_USDT | 5m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| AT | 2026-12-11T05:00:00Z | futures | Gate | AT_USDT | 5m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| AT | 2026-12-11T05:00:00Z | futures | KuCoin | ATUSDTM | 5m | orderbook | range=1 | 2026-12-11 01:00:00 UTC | 2026-12-11 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| AT | 2026-12-11T05:00:00Z | futures | KuCoin | ATUSDTM | 5m | orderbook | range=2 | 2026-12-11 01:00:00 UTC | 2026-12-11 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| AT | 2026-12-11T05:00:00Z | futures | KuCoin | ATUSDTM | 5m | taker | — | 2026-12-11 01:00:00 UTC | 2026-12-11 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| AT | 2026-12-11T05:00:00Z | futures | KuCoin | ATUSDTM | 5m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| AT | 2026-12-11T05:00:00Z | futures | KuCoin | ATUSDTM | 5m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| AT | 2026-12-11T05:00:00Z | futures | MEXC | AT_USDT | 5m | orderbook | range=1 | 2026-12-11 01:00:00 UTC | 2026-12-11 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| AT | 2026-12-11T05:00:00Z | futures | MEXC | AT_USDT | 5m | orderbook | range=2 | 2026-12-11 01:00:00 UTC | 2026-12-11 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| AT | 2026-12-11T05:00:00Z | futures | MEXC | AT_USDT | 5m | taker | — | 2026-12-11 01:00:00 UTC | 2026-12-11 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| AT | 2026-12-11T05:00:00Z | futures | MEXC | AT_USDT | 5m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| AT | 2026-12-11T05:00:00Z | futures | MEXC | AT_USDT | 5m | large_limit | state=3 | 2026-12-11 05:52:31 UTC | 2026-12-11 05:52:31 UTC | 1 | 1 | 0 | 0 |
+| AT | 2026-12-11T05:00:00Z | futures | OKX | AT-USDT-SWAP | 5m | orderbook | range=1 | 2026-12-11 01:00:00 UTC | 2026-12-11 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| AT | 2026-12-11T05:00:00Z | futures | OKX | AT-USDT-SWAP | 5m | orderbook | range=2 | 2026-12-11 01:00:00 UTC | 2026-12-11 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| AT | 2026-12-11T05:00:00Z | futures | OKX | AT-USDT-SWAP | 5m | taker | — | 2026-12-11 01:00:00 UTC | 2026-12-11 06:55:00 UTC | 59 | 0 | 0 | 0 |
+| AT | 2026-12-11T05:00:00Z | futures | OKX | AT-USDT-SWAP | 5m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| AT | 2026-12-11T05:00:00Z | futures | OKX | AT-USDT-SWAP | 5m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
 
 No requested window required a start-time cutoff adjustment.
 
@@ -1291,3 +1352,4 @@ No requested window required a start-time cutoff adjustment.
 | `miranetwork-20261214-0430z.jsonl.gz` | 743106 | `588088058afd` |
 | `miranetwork-20261214-1330z.jsonl.gz` | 968123 | `86aa3000cc88` |
 | `taiko-20261213-2330z.jsonl.gz` | 589925 | `f3d529c4c938` |
+| `at-20261211-0500z.jsonl.gz` | 160263 | `72ff25182f58` |
