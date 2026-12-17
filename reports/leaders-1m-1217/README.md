@@ -1394,13 +1394,14 @@ No requested window required a start-time cutoff adjustment.
 ## Addendum: DOOD, ZETA and GUA windows
 
 - Addendum captured: 2026-12-17T14:56:17.944724+00:00
-- Latest update: 2026-12-17T15:00:34Z
+- Latest update: 2026-12-17T15:04:06Z
 
 The following windows were added separately. Each uses every instrument listed for the exchange in the saved `supported-exchange-pairs` responses. Saved supported-pairs lists were reused; when a coin was absent, its market list response was archived in the same JSONL.GZ file. Ask-bids and taker histories use the listed interval; large-limit history has no interval parameter and uses the same time window. Request and response bodies are preserved in JSONL.GZ; API-key request headers are `[REDACTED]`. End time is exclusive.
 
 | Coin | Signal UTC | Interval | Window start UTC | Window end UTC | Spot exchanges/pairs | Futures exchanges/pairs | Raw response records | File | SHA-256 (12) |
 |---|---|---|---|---|---:|---:|---:|---|---|
 | DOOD | 2026-12-12T01:00:00Z | 1m | 2026-12-11 21:00:00 UTC | 2026-12-12 03:00:00 UTC | 7/9 | 14/14 | 126 | `dood-20261212-0100z.jsonl.gz` | `428b3381e45f` |
+| ZETA | 2026-12-07T05:00:00Z | 5m | 2026-12-07 01:00:00 UTC | 2026-12-07 07:00:00 UTC | 9/11 | 14/14 | 161 | `zeta-20261207-0500z.jsonl.gz` | `e8ae2436d66c` |
 
 ### 5m availability preflight
 
@@ -1528,6 +1529,131 @@ The following windows were added separately. Each uses every instrument listed f
 | DOOD | 2026-12-12T01:00:00Z | futures | WhiteBIT | DOOD_PERP | 1m | taker | — | 2026-12-11 21:00:00 UTC | 2026-12-12 02:59:00 UTC | 360 | 0 | 0 | 0 |
 | DOOD | 2026-12-12T01:00:00Z | futures | WhiteBIT | DOOD_PERP | 1m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
 | DOOD | 2026-12-12T01:00:00Z | futures | WhiteBIT | DOOD_PERP | 1m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | spot | Binance Alpha | ZETA_USDC | 5m | orderbook | range=1 | — | — | 0 | 1 | 3 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | spot | Binance Alpha | ZETA_USDC | 5m | orderbook | range=2 | — | — | 0 | 1 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | spot | Binance Alpha | ZETA_USDC | 5m | taker | — | — | — | 0 | 1 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | spot | Binance Alpha | ZETA_USDC | 5m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | spot | Binance Alpha | ZETA_USDC | 5m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | spot | Binance Alpha | ZETA_USDT | 5m | orderbook | range=1 | — | — | 0 | 1 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | spot | Binance Alpha | ZETA_USDT | 5m | orderbook | range=2 | — | — | 0 | 1 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | spot | Binance Alpha | ZETA_USDT | 5m | taker | — | — | — | 0 | 1 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | spot | Binance Alpha | ZETA_USDT | 5m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | spot | Binance Alpha | ZETA_USDT | 5m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | spot | Bitget | ZETAUSDT | 5m | orderbook | range=1 | 2026-12-07 01:00:00 UTC | 2026-12-07 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | spot | Bitget | ZETAUSDT | 5m | orderbook | range=2 | 2026-12-07 01:00:00 UTC | 2026-12-07 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | spot | Bitget | ZETAUSDT | 5m | taker | — | 2026-12-07 01:00:00 UTC | 2026-12-07 06:55:00 UTC | 56 | 0 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | spot | Bitget | ZETAUSDT | 5m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | spot | Bitget | ZETAUSDT | 5m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | spot | Bybit | ZETAUSDT | 5m | orderbook | range=1 | 2026-12-07 01:00:00 UTC | 2026-12-07 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | spot | Bybit | ZETAUSDT | 5m | orderbook | range=2 | 2026-12-07 01:00:00 UTC | 2026-12-07 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | spot | Bybit | ZETAUSDT | 5m | taker | — | 2026-12-07 01:00:00 UTC | 2026-12-07 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | spot | Bybit | ZETAUSDT | 5m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | spot | Bybit | ZETAUSDT | 5m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | spot | Coinbase | ZETA-USD | 5m | orderbook | range=1 | 2026-12-07 01:00:00 UTC | 2026-12-07 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | spot | Coinbase | ZETA-USD | 5m | orderbook | range=2 | 2026-12-07 01:00:00 UTC | 2026-12-07 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | spot | Coinbase | ZETA-USD | 5m | taker | — | 2026-12-07 01:00:00 UTC | 2026-12-07 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | spot | Coinbase | ZETA-USD | 5m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | spot | Coinbase | ZETA-USD | 5m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | spot | Crypto.com | ZETA_USD | 5m | orderbook | range=1 | 2026-12-07 01:00:00 UTC | 2026-12-07 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | spot | Crypto.com | ZETA_USD | 5m | orderbook | range=2 | 2026-12-07 01:00:00 UTC | 2026-12-07 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | spot | Crypto.com | ZETA_USD | 5m | taker | — | 2026-12-07 01:00:00 UTC | 2026-12-07 06:55:00 UTC | 39 | 0 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | spot | Crypto.com | ZETA_USD | 5m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | spot | Crypto.com | ZETA_USD | 5m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | spot | Gate | ZETA_USDT | 5m | orderbook | range=1 | 2026-12-07 01:00:00 UTC | 2026-12-07 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | spot | Gate | ZETA_USDT | 5m | orderbook | range=2 | 2026-12-07 01:00:00 UTC | 2026-12-07 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | spot | Gate | ZETA_USDT | 5m | taker | — | 2026-12-07 01:05:00 UTC | 2026-12-07 06:50:00 UTC | 66 | 1 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | spot | Gate | ZETA_USDT | 5m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | spot | Gate | ZETA_USDT | 5m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | spot | Kraken | ZETA/USD | 5m | orderbook | range=1 | 2026-12-07 01:00:00 UTC | 2026-12-07 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | spot | Kraken | ZETA/USD | 5m | orderbook | range=2 | 2026-12-07 01:00:00 UTC | 2026-12-07 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | spot | Kraken | ZETA/USD | 5m | taker | — | 2026-12-07 01:45:00 UTC | 2026-12-07 06:55:00 UTC | 34 | 1 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | spot | Kraken | ZETA/USD | 5m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | spot | Kraken | ZETA/USD | 5m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | spot | OKX | ZETA-USDT | 5m | orderbook | range=1 | 2026-12-07 01:00:00 UTC | 2026-12-07 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | spot | OKX | ZETA-USDT | 5m | orderbook | range=2 | 2026-12-07 01:00:00 UTC | 2026-12-07 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | spot | OKX | ZETA-USDT | 5m | taker | — | — | — | 0 | 1 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | spot | OKX | ZETA-USDT | 5m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | spot | OKX | ZETA-USDT | 5m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | spot | Upbit | ZETA-KRW | 5m | orderbook | range=1 | 2026-12-07 01:00:00 UTC | 2026-12-07 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | spot | Upbit | ZETA-KRW | 5m | orderbook | range=2 | 2026-12-07 01:00:00 UTC | 2026-12-07 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | spot | Upbit | ZETA-KRW | 5m | taker | — | 2026-12-07 01:00:00 UTC | 2026-12-07 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | spot | Upbit | ZETA-KRW | 5m | large_limit | state=2 | 2026-12-07 05:31:07 UTC | 2026-12-07 05:31:07 UTC | 1 | 1 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | spot | Upbit | ZETA-KRW | 5m | large_limit | state=3 | 2026-12-07 04:26:34 UTC | 2026-12-07 04:29:20 UTC | 2 | 1 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | spot | Upbit | ZETA-USDT | 5m | orderbook | range=1 | — | — | 0 | 1 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | spot | Upbit | ZETA-USDT | 5m | orderbook | range=2 | — | — | 0 | 1 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | spot | Upbit | ZETA-USDT | 5m | taker | — | — | — | 0 | 1 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | spot | Upbit | ZETA-USDT | 5m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | spot | Upbit | ZETA-USDT | 5m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | Binance | ZETAUSDT | 5m | orderbook | range=1 | 2026-12-07 01:00:00 UTC | 2026-12-07 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | Binance | ZETAUSDT | 5m | orderbook | range=2 | 2026-12-07 01:00:00 UTC | 2026-12-07 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | Binance | ZETAUSDT | 5m | taker | — | 2026-12-07 01:00:00 UTC | 2026-12-07 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | Binance | ZETAUSDT | 5m | large_limit | state=2 | 2026-12-07 05:10:59 UTC | 2026-12-07 05:10:59 UTC | 1 | 1 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | Binance | ZETAUSDT | 5m | large_limit | state=3 | 2026-12-07 05:07:17 UTC | 2026-12-07 06:42:51 UTC | 5 | 1 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | BingX | ZETA-USDT | 5m | orderbook | range=1 | 2026-12-07 01:00:00 UTC | 2026-12-07 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | BingX | ZETA-USDT | 5m | orderbook | range=2 | 2026-12-07 01:00:00 UTC | 2026-12-07 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | BingX | ZETA-USDT | 5m | taker | — | 2026-12-07 01:00:00 UTC | 2026-12-07 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | BingX | ZETA-USDT | 5m | large_limit | state=2 | — | — | 0 | 1 | 4 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | BingX | ZETA-USDT | 5m | large_limit | state=3 | 2026-12-07 01:00:06 UTC | 2026-12-07 06:59:49 UTC | 652 | 0 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | Bitget | ZETAUSDT_UMCBL | 5m | orderbook | range=1 | 2026-12-07 01:00:00 UTC | 2026-12-07 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | Bitget | ZETAUSDT_UMCBL | 5m | orderbook | range=2 | 2026-12-07 01:00:00 UTC | 2026-12-07 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | Bitget | ZETAUSDT_UMCBL | 5m | taker | — | 2026-12-07 01:00:00 UTC | 2026-12-07 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | Bitget | ZETAUSDT_UMCBL | 5m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | Bitget | ZETAUSDT_UMCBL | 5m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | Bitunix | ZETAUSDT | 5m | orderbook | range=1 | 2026-12-07 01:00:00 UTC | 2026-12-07 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | Bitunix | ZETAUSDT | 5m | orderbook | range=2 | 2026-12-07 01:00:00 UTC | 2026-12-07 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | Bitunix | ZETAUSDT | 5m | taker | — | 2026-12-07 01:00:00 UTC | 2026-12-07 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | Bitunix | ZETAUSDT | 5m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | Bitunix | ZETAUSDT | 5m | large_limit | state=3 | 2026-12-07 03:03:41 UTC | 2026-12-07 06:59:53 UTC | 399 | 0 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | Bybit | ZETAUSDT | 5m | orderbook | range=1 | 2026-12-07 01:00:00 UTC | 2026-12-07 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | Bybit | ZETAUSDT | 5m | orderbook | range=2 | 2026-12-07 01:00:00 UTC | 2026-12-07 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | Bybit | ZETAUSDT | 5m | taker | — | 2026-12-07 01:00:00 UTC | 2026-12-07 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | Bybit | ZETAUSDT | 5m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | Bybit | ZETAUSDT | 5m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | Crypto.com | ZETAUSD-PERP | 5m | orderbook | range=1 | — | — | 0 | 1 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | Crypto.com | ZETAUSD-PERP | 5m | orderbook | range=2 | — | — | 0 | 1 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | Crypto.com | ZETAUSD-PERP | 5m | taker | — | — | — | 0 | 1 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | Crypto.com | ZETAUSD-PERP | 5m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | Crypto.com | ZETAUSD-PERP | 5m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | Gate | ZETA_USDT | 5m | orderbook | range=1 | 2026-12-07 01:00:00 UTC | 2026-12-07 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | Gate | ZETA_USDT | 5m | orderbook | range=2 | 2026-12-07 01:00:00 UTC | 2026-12-07 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | Gate | ZETA_USDT | 5m | taker | — | 2026-12-07 01:00:00 UTC | 2026-12-07 06:55:00 UTC | 71 | 0 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | Gate | ZETA_USDT | 5m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | Gate | ZETA_USDT | 5m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | Hotcoin | ZETAUSDT | 5m | orderbook | range=1 | — | — | 0 | 1 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | Hotcoin | ZETAUSDT | 5m | orderbook | range=2 | — | — | 0 | 1 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | Hotcoin | ZETAUSDT | 5m | taker | — | 2026-12-07 01:00:00 UTC | 2026-12-07 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | Hotcoin | ZETAUSDT | 5m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | Hotcoin | ZETAUSDT | 5m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | Hyperliquid | ZETA-USD | 5m | orderbook | range=1 | 2026-12-07 01:00:00 UTC | 2026-12-07 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | Hyperliquid | ZETA-USD | 5m | orderbook | range=2 | 2026-12-07 01:00:00 UTC | 2026-12-07 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | Hyperliquid | ZETA-USD | 5m | taker | — | 2026-12-07 01:00:00 UTC | 2026-12-07 06:55:00 UTC | 72 | 0 | 4 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | Hyperliquid | ZETA-USD | 5m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | Hyperliquid | ZETA-USD | 5m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | KuCoin | ZETAUSDTM | 5m | orderbook | range=1 | 2026-12-07 01:00:00 UTC | 2026-12-07 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | KuCoin | ZETAUSDTM | 5m | orderbook | range=2 | 2026-12-07 01:00:00 UTC | 2026-12-07 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | KuCoin | ZETAUSDTM | 5m | taker | — | 2026-12-07 01:00:00 UTC | 2026-12-07 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | KuCoin | ZETAUSDTM | 5m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | KuCoin | ZETAUSDTM | 5m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | LBank | ZETAUSDT | 5m | orderbook | range=1 | 2026-12-07 01:00:00 UTC | 2026-12-07 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | LBank | ZETAUSDT | 5m | orderbook | range=2 | 2026-12-07 01:00:00 UTC | 2026-12-07 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | LBank | ZETAUSDT | 5m | taker | — | 2026-12-07 01:00:00 UTC | 2026-12-07 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | LBank | ZETAUSDT | 5m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | LBank | ZETAUSDT | 5m | large_limit | state=3 | 2026-12-07 01:00:15 UTC | 2026-12-07 06:59:56 UTC | 493 | 0 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | MEXC | ZETA_USDT | 5m | orderbook | range=1 | 2026-12-07 01:00:00 UTC | 2026-12-07 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | MEXC | ZETA_USDT | 5m | orderbook | range=2 | 2026-12-07 01:00:00 UTC | 2026-12-07 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | MEXC | ZETA_USDT | 5m | taker | — | 2026-12-07 01:00:00 UTC | 2026-12-07 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | MEXC | ZETA_USDT | 5m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | MEXC | ZETA_USDT | 5m | large_limit | state=3 | 2026-12-07 01:16:22 UTC | 2026-12-07 06:56:33 UTC | 6 | 1 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | OKX | ZETA-USDT-SWAP | 5m | orderbook | range=1 | 2026-12-07 01:00:00 UTC | 2026-12-07 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | OKX | ZETA-USDT-SWAP | 5m | orderbook | range=2 | 2026-12-07 01:00:00 UTC | 2026-12-07 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | OKX | ZETA-USDT-SWAP | 5m | taker | — | 2026-12-07 01:00:00 UTC | 2026-12-07 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | OKX | ZETA-USDT-SWAP | 5m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | OKX | ZETA-USDT-SWAP | 5m | large_limit | state=3 | 2026-12-07 04:53:11 UTC | 2026-12-07 04:53:11 UTC | 1 | 1 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | WhiteBIT | ZETA_PERP | 5m | orderbook | range=1 | 2026-12-07 01:00:00 UTC | 2026-12-07 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | WhiteBIT | ZETA_PERP | 5m | orderbook | range=2 | 2026-12-07 01:00:00 UTC | 2026-12-07 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | WhiteBIT | ZETA_PERP | 5m | taker | — | 2026-12-07 01:00:00 UTC | 2026-12-07 06:55:00 UTC | 72 | 0 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | WhiteBIT | ZETA_PERP | 5m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| ZETA | 2026-12-07T05:00:00Z | futures | WhiteBIT | ZETA_PERP | 5m | large_limit | state=3 | 2026-12-07 06:45:59 UTC | 2026-12-07 06:49:04 UTC | 2 | 1 | 0 | 0 |
 
 No requested window required a start-time cutoff adjustment.
 
@@ -1536,5 +1662,6 @@ No requested window required a start-time cutoff adjustment.
 | File | Bytes | SHA-256 (12) |
 |---|---:|---|
 | `dood-20261212-0100z.jsonl.gz` | 749621 | `428b3381e45f` |
+| `zeta-20261207-0500z.jsonl.gz` | 1369734 | `e8ae2436d66c` |
 | `zeta-earliest-5m-probe.jsonl.gz` | 6849 | `e420cbf52cb4` |
 | `gua-earliest-5m-probe.jsonl.gz` | 405552 | `c196ba4e39ce` |
