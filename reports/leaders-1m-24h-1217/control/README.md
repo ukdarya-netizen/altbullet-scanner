@@ -39,7 +39,7 @@ Four-hour exclusion uses the maximum next-four-hour hourly high relative to the 
 | Coin | BingX contract | CoinGecko name | CoinGecko ID | Market cap USD | Max 4h gain | Window start UTC | Window end UTC (exclusive) | Futures pairs | Spot pairs | Raw records | Size | File | SHA-256 (12) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | XNY | XNY-USDT | XnY | codatta | $13,796,226 | 8.01% | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | 8 | 4 | 290 | 2.25 MiB | `xny.jsonl.gz` | `6223494216d4` |
-| STAR | STAR-USDT | Starpower | starpower | $12,754,362 | 9.88% | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | pending | pending | pending | pending | pending | pending |
+| STAR | STAR-USDT | Starpower | starpower | $12,754,362 | 9.88% | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | 7 | 2 | 156 | 1.22 MiB | `star.jsonl.gz` | `54cc05b716cb` |
 | GPS | GPS-USDT | GoPlus Security | goplus-security | $41,940,859 | 9.18% | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | pending | pending | pending | pending | pending | pending |
 | SNX | SNX-USDT | Synthetix | havven | $67,205,988 | 3.88% | 2026-12-14T17:00:00.000Z | 2026-12-15T19:00:00.000Z | pending | pending | pending | pending | pending | pending |
 | STONK | STONK-USDT | STONK | stonk-3 | $45,401,569 | 11.38% | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | pending | pending | pending | pending | pending | pending |
@@ -59,7 +59,7 @@ Four-hour exclusion uses the maximum next-four-hour hourly high relative to the 
 | ZEREBRO | ZEREBRO-USDT | Zerebro | zerebro | $24,609,134 | 9.21% | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | pending | pending | pending | pending | pending | pending |
 | RIF | RIF-USDT | Rootstock Infrastructure Framework | rif-token | $37,893,173 | 12.10% | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | pending | pending | pending | pending | pending | pending |
 
-Pending in random selection order: STAR, GPS, SNX, STONK, ZETA, ILV, YGG, ORDI, ELSA, FIDA, SLX, CHIP, W, C, SOMI, ASTR, QTUM, ZEREBRO, RIF.
+Pending in random selection order: GPS, SNX, STONK, ZETA, ILV, YGG, ORDI, ELSA, FIDA, SLX, CHIP, W, C, SOMI, ASTR, QTUM, ZEREBRO, RIF.
 
 ## Per-series results
 
@@ -177,3 +177,89 @@ Pending in random selection order: STAR, GPS, SNX, STONK, ZETA, ILV, YGG, ORDI, 
 | XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | spot | Kraken | XNY/USD | orderbook_ask_bids | range=10 | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
 | XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | spot | Kraken | XNY/USD | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
 | XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | spot | Kraken | XNY/USD | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | Aster | STARUSDT | price_ohlc | — | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | Aster | STARUSDT | open_interest_ohlc_usd | — | 2026-12-16T02:00:00Z | 2026-12-17T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | Aster | STARUSDT | liquidation_usd | — | 2026-12-16T02:00:00Z | 2026-12-17T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | Aster | STARUSDT | taker_buy_sell_usd | — | 2026-12-16T02:00:00Z | 2026-12-17T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | Aster | STARUSDT | orderbook_ask_bids | range=1 | 2026-12-16T02:00:00Z | 2026-12-17T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | Aster | STARUSDT | orderbook_ask_bids | range=2 | 2026-12-16T02:00:00Z | 2026-12-17T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | Aster | STARUSDT | orderbook_ask_bids | range=5 | 2026-12-16T02:00:00Z | 2026-12-17T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | Aster | STARUSDT | orderbook_ask_bids | range=10 | 2026-12-16T02:00:00Z | 2026-12-17T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | Aster | STARUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | Aster | STARUSDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | Binance | STARUSDT | price_ohlc | — | 2026-12-16T02:00:00Z | 2026-12-17T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | Binance | STARUSDT | open_interest_ohlc_usd | — | 2026-12-16T02:00:00Z | 2026-12-17T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | Binance | STARUSDT | liquidation_usd | — | 2026-12-16T02:00:00Z | 2026-12-17T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | Binance | STARUSDT | taker_buy_sell_usd | — | 2026-12-16T02:00:00Z | 2026-12-17T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | Binance | STARUSDT | orderbook_ask_bids | range=1 | 2026-12-16T02:00:00Z | 2026-12-17T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | Binance | STARUSDT | orderbook_ask_bids | range=2 | 2026-12-16T02:00:00Z | 2026-12-17T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | Binance | STARUSDT | orderbook_ask_bids | range=5 | 2026-12-16T02:00:00Z | 2026-12-17T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | Binance | STARUSDT | orderbook_ask_bids | range=10 | 2026-12-16T02:00:00Z | 2026-12-17T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | Binance | STARUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | Binance | STARUSDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | BingX | STAR-USDT | price_ohlc | — | 2026-12-16T02:00:00Z | 2026-12-17T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | BingX | STAR-USDT | open_interest_ohlc_usd | — | 2026-12-16T02:00:00Z | 2026-12-17T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | BingX | STAR-USDT | liquidation_usd | — | 2026-12-16T02:00:00Z | 2026-12-17T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | BingX | STAR-USDT | taker_buy_sell_usd | — | 2026-12-16T02:00:00Z | 2026-12-17T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | BingX | STAR-USDT | orderbook_ask_bids | range=1 | 2026-12-16T02:00:00Z | 2026-12-17T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | BingX | STAR-USDT | orderbook_ask_bids | range=2 | 2026-12-16T02:00:00Z | 2026-12-17T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | BingX | STAR-USDT | orderbook_ask_bids | range=5 | 2026-12-16T02:00:00Z | 2026-12-17T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | BingX | STAR-USDT | orderbook_ask_bids | range=10 | 2026-12-16T02:00:00Z | 2026-12-17T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 1 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | BingX | STAR-USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | BingX | STAR-USDT | large_limit_order_history | state=3 | 2026-12-16T03:14:03Z | 2026-12-16T03:14:03Z | 1 | 0 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | Hotcoin | STARUSDT | price_ohlc | — | 2026-12-16T02:00:00Z | 2026-12-17T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | Hotcoin | STARUSDT | open_interest_ohlc_usd | — | 2026-12-16T02:00:00Z | 2026-12-17T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | Hotcoin | STARUSDT | liquidation_usd | — | 2026-12-16T02:00:00Z | 2026-12-17T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | Hotcoin | STARUSDT | taker_buy_sell_usd | — | 2026-12-16T02:00:00Z | 2026-12-17T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | Hotcoin | STARUSDT | orderbook_ask_bids | range=1 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | Hotcoin | STARUSDT | orderbook_ask_bids | range=2 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | Hotcoin | STARUSDT | orderbook_ask_bids | range=5 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | Hotcoin | STARUSDT | orderbook_ask_bids | range=10 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | Hotcoin | STARUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | Hotcoin | STARUSDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | KuCoin | STARUSDTM | price_ohlc | — | 2026-12-16T02:00:00Z | 2026-12-17T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | KuCoin | STARUSDTM | open_interest_ohlc_usd | — | 2026-12-16T02:00:00Z | 2026-12-17T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | KuCoin | STARUSDTM | liquidation_usd | — | 2026-12-16T02:00:00Z | 2026-12-17T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | KuCoin | STARUSDTM | taker_buy_sell_usd | — | 2026-12-16T02:00:00Z | 2026-12-17T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | KuCoin | STARUSDTM | orderbook_ask_bids | range=1 | 2026-12-16T02:00:00Z | 2026-12-17T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | KuCoin | STARUSDTM | orderbook_ask_bids | range=2 | 2026-12-16T02:00:00Z | 2026-12-17T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | KuCoin | STARUSDTM | orderbook_ask_bids | range=5 | 2026-12-16T02:00:00Z | 2026-12-17T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | KuCoin | STARUSDTM | orderbook_ask_bids | range=10 | 2026-12-16T02:00:00Z | 2026-12-17T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | KuCoin | STARUSDTM | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | KuCoin | STARUSDTM | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | LBank | STARUSDT | price_ohlc | — | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | LBank | STARUSDT | open_interest_ohlc_usd | — | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | LBank | STARUSDT | liquidation_usd | — | 2026-12-16T02:00:00Z | 2026-12-17T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | LBank | STARUSDT | taker_buy_sell_usd | — | 2026-12-16T02:00:00Z | 2026-12-17T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 1 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | LBank | STARUSDT | orderbook_ask_bids | range=1 | 2026-12-16T02:00:00Z | 2026-12-17T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | LBank | STARUSDT | orderbook_ask_bids | range=2 | 2026-12-16T02:00:00Z | 2026-12-17T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | LBank | STARUSDT | orderbook_ask_bids | range=5 | 2026-12-16T02:00:00Z | 2026-12-17T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | LBank | STARUSDT | orderbook_ask_bids | range=10 | 2026-12-16T02:00:00Z | 2026-12-17T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | LBank | STARUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | LBank | STARUSDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | MEXC | STAR_USDT | price_ohlc | — | 2026-12-16T02:00:00Z | 2026-12-17T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | MEXC | STAR_USDT | open_interest_ohlc_usd | — | 2026-12-16T02:00:00Z | 2026-12-17T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | MEXC | STAR_USDT | liquidation_usd | — | 2026-12-16T02:00:00Z | 2026-12-17T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | MEXC | STAR_USDT | taker_buy_sell_usd | — | 2026-12-16T02:00:00Z | 2026-12-17T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | MEXC | STAR_USDT | orderbook_ask_bids | range=1 | 2026-12-16T02:00:00Z | 2026-12-17T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | MEXC | STAR_USDT | orderbook_ask_bids | range=2 | 2026-12-16T02:00:00Z | 2026-12-17T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | MEXC | STAR_USDT | orderbook_ask_bids | range=5 | 2026-12-16T02:00:00Z | 2026-12-17T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | MEXC | STAR_USDT | orderbook_ask_bids | range=10 | 2026-12-16T02:00:00Z | 2026-12-17T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | MEXC | STAR_USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | futures | MEXC | STAR_USDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | spot | Binance Alpha | STAR_USDC | price_ohlc | — | 2026-12-16T03:24:00Z | 2026-12-17T03:59:00Z | 1476 | 0 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | spot | Binance Alpha | STAR_USDC | taker_buy_sell_usd | — | 2026-12-16T03:24:00Z | 2026-12-16T14:03:00Z | 8 | 1 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | spot | Binance Alpha | STAR_USDC | orderbook_ask_bids | range=1 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | spot | Binance Alpha | STAR_USDC | orderbook_ask_bids | range=2 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | spot | Binance Alpha | STAR_USDC | orderbook_ask_bids | range=5 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | spot | Binance Alpha | STAR_USDC | orderbook_ask_bids | range=10 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | spot | Binance Alpha | STAR_USDC | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | spot | Binance Alpha | STAR_USDC | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | spot | Binance Alpha | STAR_USDT | price_ohlc | — | 2026-12-16T02:00:00Z | 2026-12-17T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | spot | Binance Alpha | STAR_USDT | taker_buy_sell_usd | — | 2026-12-16T02:01:00Z | 2026-12-17T03:57:00Z | 240 | 0 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | spot | Binance Alpha | STAR_USDT | orderbook_ask_bids | range=1 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | spot | Binance Alpha | STAR_USDT | orderbook_ask_bids | range=2 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | spot | Binance Alpha | STAR_USDT | orderbook_ask_bids | range=5 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | spot | Binance Alpha | STAR_USDT | orderbook_ask_bids | range=10 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | spot | Binance Alpha | STAR_USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | spot | Binance Alpha | STAR_USDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
