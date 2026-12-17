@@ -2,7 +2,7 @@
 
 - Branch: https://github.com/ukdarya-netizen/altbullet-scanner/tree/leaders-1m-1217/reports/leaders-1m-1217
 - Snapshot started: 2026-12-17T14:20:56.873187+00:00
-- Last update: 2026-12-17T14:42:25Z
+- Last update: 2026-12-17T14:43:15Z
 - Timezone: UTC; each requested window starts 3 hours before the supplied signal time and ends 1 hour after it (end exclusive).
 - Source: saved CoinGlass `supported-exchange-pairs` responses, reused without an extra lookup; raw responses are in `supported_exchange_pairs_raw.jsonl.gz`.
 - GATO and ICEBERG are intentionally omitted as requested because their data is no longer available.
@@ -29,6 +29,7 @@
 | SENT | 2026-12-16T10:45:00Z | 2026-12-16 07:45:00 UTC | 2026-12-16 11:45:00 UTC | 14 | 14 | 9 | 10 | 143 | `sent.jsonl.gz` | `4c101b44ce51` |
 | AGENC | 2026-12-16T12:15:00Z | 2026-12-16 09:15:00 UTC | 2026-12-16 13:15:00 UTC | 2 | 2 | 0 | 0 | 13 | `agenc.jsonl.gz` | `a20f8bd5c899` |
 | B2 | 2026-12-16T15:30:00Z | 2026-12-16 12:30:00 UTC | 2026-12-16 16:30:00 UTC | 11 | 11 | 4 | 5 | 89 | `b2.jsonl.gz` | `23ab20890b17` |
+| AEON | 2026-12-16T21:45:00Z | 2026-12-16 18:45:00 UTC | 2026-12-16 22:45:00 UTC | 9 | 9 | 5 | 6 | 83 | `aeon.jsonl.gz` | `025288b54cf1` |
 
 ## Per-series results
 
@@ -775,6 +776,81 @@
 | B2 | futures | MEXC | B2_USDT | taker | — | 2026-12-16 12:30:00 UTC | 2026-12-16 16:29:00 UTC | 240 | 0 | 0 |
 | B2 | futures | MEXC | B2_USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
 | B2 | futures | MEXC | B2_USDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| AEON | spot | Binance Alpha | AEON_USDT | orderbook | range=1 | — | — | 0 | 1 | 0 |
+| AEON | spot | Binance Alpha | AEON_USDT | orderbook | range=2 | — | — | 0 | 1 | 0 |
+| AEON | spot | Binance Alpha | AEON_USDT | taker | — | 2026-12-16 20:40:00 UTC | 2026-12-16 22:16:00 UTC | 4 | 1 | 0 |
+| AEON | spot | Binance Alpha | AEON_USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| AEON | spot | Binance Alpha | AEON_USDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| AEON | spot | Binance Alpha | AEON_USDC | orderbook | range=1 | — | — | 0 | 1 | 0 |
+| AEON | spot | Binance Alpha | AEON_USDC | orderbook | range=2 | — | — | 0 | 1 | 0 |
+| AEON | spot | Binance Alpha | AEON_USDC | taker | — | — | — | 0 | 1 | 0 |
+| AEON | spot | Binance Alpha | AEON_USDC | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| AEON | spot | Binance Alpha | AEON_USDC | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| AEON | spot | Bitget | AEONUSDT | orderbook | range=1 | 2026-12-16 18:45:00 UTC | 2026-12-16 22:44:00 UTC | 240 | 0 | 0 |
+| AEON | spot | Bitget | AEONUSDT | orderbook | range=2 | 2026-12-16 18:45:00 UTC | 2026-12-16 22:44:00 UTC | 240 | 0 | 0 |
+| AEON | spot | Bitget | AEONUSDT | taker | — | 2026-12-16 18:48:00 UTC | 2026-12-16 22:44:00 UTC | 100 | 1 | 0 |
+| AEON | spot | Bitget | AEONUSDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| AEON | spot | Bitget | AEONUSDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| AEON | spot | Gate | AEON_USDT | orderbook | range=1 | 2026-12-16 18:45:00 UTC | 2026-12-16 22:44:00 UTC | 240 | 0 | 0 |
+| AEON | spot | Gate | AEON_USDT | orderbook | range=2 | 2026-12-16 18:45:00 UTC | 2026-12-16 22:44:00 UTC | 240 | 0 | 0 |
+| AEON | spot | Gate | AEON_USDT | taker | — | 2026-12-16 19:48:00 UTC | 2026-12-16 22:34:00 UTC | 33 | 1 | 0 |
+| AEON | spot | Gate | AEON_USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| AEON | spot | Gate | AEON_USDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| AEON | spot | OKX | AEON-USDT | orderbook | range=1 | 2026-12-16 18:45:00 UTC | 2026-12-16 22:44:00 UTC | 240 | 0 | 0 |
+| AEON | spot | OKX | AEON-USDT | orderbook | range=2 | 2026-12-16 18:45:00 UTC | 2026-12-16 22:44:00 UTC | 240 | 0 | 0 |
+| AEON | spot | OKX | AEON-USDT | taker | — | 2026-12-16 18:52:00 UTC | 2026-12-16 22:44:00 UTC | 90 | 1 | 0 |
+| AEON | spot | OKX | AEON-USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| AEON | spot | OKX | AEON-USDT | large_limit | state=3 | 2026-12-16 18:52:45 UTC | 2026-12-16 21:53:15 UTC | 5 | 1 | 0 |
+| AEON | spot | Upbit | AEON-USDT | orderbook | range=1 | — | — | 0 | 1 | 0 |
+| AEON | spot | Upbit | AEON-USDT | orderbook | range=2 | — | — | 0 | 1 | 0 |
+| AEON | spot | Upbit | AEON-USDT | taker | — | — | — | 0 | 1 | 0 |
+| AEON | spot | Upbit | AEON-USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| AEON | spot | Upbit | AEON-USDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| AEON | futures | Aster | AEONUSDT | orderbook | range=1 | 2026-12-16 18:45:00 UTC | 2026-12-16 22:44:00 UTC | 240 | 0 | 0 |
+| AEON | futures | Aster | AEONUSDT | orderbook | range=2 | 2026-12-16 18:45:00 UTC | 2026-12-16 22:44:00 UTC | 240 | 0 | 0 |
+| AEON | futures | Aster | AEONUSDT | taker | — | — | — | 0 | 1 | 0 |
+| AEON | futures | Aster | AEONUSDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| AEON | futures | Aster | AEONUSDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| AEON | futures | Bitget | AEONUSDT_UMCBL | orderbook | range=1 | 2026-12-16 18:45:00 UTC | 2026-12-16 22:44:00 UTC | 240 | 0 | 0 |
+| AEON | futures | Bitget | AEONUSDT_UMCBL | orderbook | range=2 | 2026-12-16 18:45:00 UTC | 2026-12-16 22:44:00 UTC | 240 | 0 | 0 |
+| AEON | futures | Bitget | AEONUSDT_UMCBL | taker | — | 2026-12-16 18:48:00 UTC | 2026-12-16 22:43:00 UTC | 117 | 1 | 0 |
+| AEON | futures | Bitget | AEONUSDT_UMCBL | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| AEON | futures | Bitget | AEONUSDT_UMCBL | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| AEON | futures | Bitunix | AEONUSDT | orderbook | range=1 | 2026-12-16 18:45:00 UTC | 2026-12-16 22:44:00 UTC | 240 | 0 | 0 |
+| AEON | futures | Bitunix | AEONUSDT | orderbook | range=2 | 2026-12-16 18:45:00 UTC | 2026-12-16 22:44:00 UTC | 240 | 0 | 0 |
+| AEON | futures | Bitunix | AEONUSDT | taker | — | 2026-12-16 18:45:00 UTC | 2026-12-16 22:44:00 UTC | 240 | 0 | 0 |
+| AEON | futures | Bitunix | AEONUSDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| AEON | futures | Bitunix | AEONUSDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| AEON | futures | Bybit | AEONUSDT | orderbook | range=1 | 2026-12-16 18:45:00 UTC | 2026-12-16 22:44:00 UTC | 240 | 0 | 0 |
+| AEON | futures | Bybit | AEONUSDT | orderbook | range=2 | 2026-12-16 18:45:00 UTC | 2026-12-16 22:44:00 UTC | 240 | 0 | 0 |
+| AEON | futures | Bybit | AEONUSDT | taker | — | 2026-12-16 18:45:00 UTC | 2026-12-16 22:44:00 UTC | 182 | 0 | 0 |
+| AEON | futures | Bybit | AEONUSDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| AEON | futures | Bybit | AEONUSDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| AEON | futures | Gate | AEON_USDT | orderbook | range=1 | 2026-12-16 18:45:00 UTC | 2026-12-16 22:44:00 UTC | 240 | 0 | 0 |
+| AEON | futures | Gate | AEON_USDT | orderbook | range=2 | 2026-12-16 18:45:00 UTC | 2026-12-16 22:44:00 UTC | 240 | 0 | 0 |
+| AEON | futures | Gate | AEON_USDT | taker | — | 2026-12-16 18:47:00 UTC | 2026-12-16 22:40:00 UTC | 82 | 1 | 0 |
+| AEON | futures | Gate | AEON_USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| AEON | futures | Gate | AEON_USDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| AEON | futures | Hotcoin | AEONUSDT | orderbook | range=1 | — | — | 0 | 1 | 0 |
+| AEON | futures | Hotcoin | AEONUSDT | orderbook | range=2 | — | — | 0 | 1 | 0 |
+| AEON | futures | Hotcoin | AEONUSDT | taker | — | 2026-12-16 18:45:00 UTC | 2026-12-16 22:44:00 UTC | 225 | 0 | 0 |
+| AEON | futures | Hotcoin | AEONUSDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| AEON | futures | Hotcoin | AEONUSDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| AEON | futures | KuCoin | AEONUSDTM | orderbook | range=1 | 2026-12-16 18:45:00 UTC | 2026-12-16 22:44:00 UTC | 240 | 0 | 0 |
+| AEON | futures | KuCoin | AEONUSDTM | orderbook | range=2 | 2026-12-16 18:45:00 UTC | 2026-12-16 22:44:00 UTC | 240 | 0 | 0 |
+| AEON | futures | KuCoin | AEONUSDTM | taker | — | 2026-12-16 18:45:00 UTC | 2026-12-16 22:44:00 UTC | 240 | 0 | 0 |
+| AEON | futures | KuCoin | AEONUSDTM | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| AEON | futures | KuCoin | AEONUSDTM | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| AEON | futures | LBank | AEONUSDT | orderbook | range=1 | 2026-12-16 18:45:00 UTC | 2026-12-16 22:44:00 UTC | 240 | 0 | 0 |
+| AEON | futures | LBank | AEONUSDT | orderbook | range=2 | 2026-12-16 18:45:00 UTC | 2026-12-16 22:44:00 UTC | 240 | 0 | 0 |
+| AEON | futures | LBank | AEONUSDT | taker | — | — | — | 0 | 1 | 0 |
+| AEON | futures | LBank | AEONUSDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| AEON | futures | LBank | AEONUSDT | large_limit | state=3 | 2026-12-16 18:58:28 UTC | 2026-12-16 22:44:22 UTC | 197 | 1 | 0 |
+| AEON | futures | OKX | AEON-USDT-SWAP | orderbook | range=1 | 2026-12-16 18:45:00 UTC | 2026-12-16 22:44:00 UTC | 240 | 0 | 0 |
+| AEON | futures | OKX | AEON-USDT-SWAP | orderbook | range=2 | 2026-12-16 18:45:00 UTC | 2026-12-16 22:44:00 UTC | 240 | 0 | 0 |
+| AEON | futures | OKX | AEON-USDT-SWAP | taker | — | 2026-12-16 18:45:00 UTC | 2026-12-16 22:44:00 UTC | 226 | 0 | 0 |
+| AEON | futures | OKX | AEON-USDT-SWAP | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| AEON | futures | OKX | AEON-USDT-SWAP | large_limit | state=3 | — | — | 0 | 1 | 0 |
 
 No requested window start required adjustment to the rolling API cutoff.
 
@@ -782,6 +858,7 @@ No requested window start required adjustment to the rolling API cutoff.
 
 | File | Bytes | SHA-256 (12) |
 |---|---:|---|
+| `aeon.jsonl.gz` | 280386 | `025288b54cf1` |
 | `agenc.jsonl.gz` | 45697 | `a20f8bd5c899` |
 | `ark.jsonl.gz` | 462412 | `02e5ab5e66b6` |
 | `b2.jsonl.gz` | 346678 | `23ab20890b17` |
