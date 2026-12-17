@@ -52,14 +52,14 @@ Four-hour exclusion uses the maximum next-four-hour hourly high relative to the 
 | SLX | SLX-USDT | Solstice | solstice | $11,801,502 | 5.33% | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | 12 | 9 | 347 | 3.42 MiB | `slx.jsonl.gz` | `e517f9ce31a1` |
 | CHIP | CHIP-USDT | USD.AI | chip-2 | $35,164,039 | 6.36% | 2026-12-15T02:00:00.000Z | 2026-12-16T04:00:00.000Z | 17 | 8 | 478 | 5.01 MiB | `chip.jsonl.gz` | `d849c7e5f9a0` |
 | W | W-USDT | Wormhole | wormhole | $48,612,583 | 4.00% | 2026-12-14T19:00:00.000Z | 2026-12-15T21:00:00.000Z | 19 | 10 | 624 | 7.61 MiB | `w.jsonl.gz` | `b6b9b7b5d951` |
-| C | C-USDT | Chainbase | chainbase | $7,987,860 | 5.42% | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | pending | pending | pending | pending | pending | pending |
+| C | C-USDT | Chainbase | chainbase | $7,987,860 | 5.42% | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | 10 | 3 | 225 | 2.28 MiB | `c.jsonl.gz` | `cf28f110153a` |
 | SOMI | SOMI-USDT | Somnia | somnia | $25,199,075 | 7.83% | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | pending | pending | pending | pending | pending | pending |
 | ASTR | ASTR-USDT | Astar | astar | $31,332,724 | 3.49% | 2026-12-14T02:00:00.000Z | 2026-12-15T04:00:00.000Z | pending | pending | pending | pending | pending | pending |
 | QTUM | QTUM-USDT | Qtum | qtum | $60,346,720 | 2.95% | 2026-12-16T12:00:00.000Z | 2026-12-17T14:00:00.000Z | pending | pending | pending | pending | pending | pending |
 | ZEREBRO | ZEREBRO-USDT | Zerebro | zerebro | $24,609,134 | 9.21% | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | pending | pending | pending | pending | pending | pending |
 | RIF | RIF-USDT | Rootstock Infrastructure Framework | rif-token | $37,893,173 | 12.10% | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | pending | pending | pending | pending | pending | pending |
 
-Pending in random selection order: C, SOMI, ASTR, QTUM, ZEREBRO, RIF.
+Pending in random selection order: SOMI, ASTR, QTUM, ZEREBRO, RIF.
 
 ## Per-series results
 
@@ -2597,3 +2597,127 @@ Pending in random selection order: C, SOMI, ASTR, QTUM, ZEREBRO, RIF.
 | W | 2026-12-14T19:00:00.000Z | 2026-12-15T21:00:00.000Z | spot | Upbit | W-USDT | orderbook_ask_bids | range=10 | 2026-12-15T08:57:00Z | 2026-12-15T11:39:00Z | 163 | 1 | 0 | 0 | 0 | 0 |
 | W | 2026-12-14T19:00:00.000Z | 2026-12-15T21:00:00.000Z | spot | Upbit | W-USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
 | W | 2026-12-14T19:00:00.000Z | 2026-12-15T21:00:00.000Z | spot | Upbit | W-USDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | Aster | CUSDT | price_ohlc | — | 2026-12-15T07:45:00Z | 2026-12-15T15:59:00Z | 495 | 1 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | Aster | CUSDT | open_interest_ohlc_usd | — | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | Aster | CUSDT | liquidation_usd | — | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | Aster | CUSDT | taker_buy_sell_usd | — | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | Aster | CUSDT | orderbook_ask_bids | range=1 | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | Aster | CUSDT | orderbook_ask_bids | range=2 | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | Aster | CUSDT | orderbook_ask_bids | range=5 | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | Aster | CUSDT | orderbook_ask_bids | range=10 | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | Aster | CUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | Aster | CUSDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 1 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | Binance | CUSDT | price_ohlc | — | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | Binance | CUSDT | open_interest_ohlc_usd | — | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | Binance | CUSDT | liquidation_usd | — | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | Binance | CUSDT | taker_buy_sell_usd | — | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | Binance | CUSDT | orderbook_ask_bids | range=1 | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | Binance | CUSDT | orderbook_ask_bids | range=2 | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | Binance | CUSDT | orderbook_ask_bids | range=5 | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 1 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | Binance | CUSDT | orderbook_ask_bids | range=10 | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | Binance | CUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | Binance | CUSDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | BingX | C-USDT | price_ohlc | — | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 1 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | BingX | C-USDT | open_interest_ohlc_usd | — | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | BingX | C-USDT | liquidation_usd | — | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | BingX | C-USDT | taker_buy_sell_usd | — | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | BingX | C-USDT | orderbook_ask_bids | range=1 | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | BingX | C-USDT | orderbook_ask_bids | range=2 | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | BingX | C-USDT | orderbook_ask_bids | range=5 | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | BingX | C-USDT | orderbook_ask_bids | range=10 | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | BingX | C-USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | BingX | C-USDT | large_limit_order_history | state=3 | 2026-12-14T14:04:33Z | 2026-12-15T15:59:06Z | 852 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | Bitget | CUSDT_UMCBL | price_ohlc | — | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1559 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | Bitget | CUSDT_UMCBL | open_interest_ohlc_usd | — | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | Bitget | CUSDT_UMCBL | liquidation_usd | — | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | Bitget | CUSDT_UMCBL | taker_buy_sell_usd | — | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | Bitget | CUSDT_UMCBL | orderbook_ask_bids | range=1 | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | Bitget | CUSDT_UMCBL | orderbook_ask_bids | range=2 | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | Bitget | CUSDT_UMCBL | orderbook_ask_bids | range=5 | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | Bitget | CUSDT_UMCBL | orderbook_ask_bids | range=10 | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | Bitget | CUSDT_UMCBL | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | Bitget | CUSDT_UMCBL | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | Bitunix | CUSDT | price_ohlc | — | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | Bitunix | CUSDT | open_interest_ohlc_usd | — | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | Bitunix | CUSDT | liquidation_usd | — | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | Bitunix | CUSDT | taker_buy_sell_usd | — | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | Bitunix | CUSDT | orderbook_ask_bids | range=1 | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | Bitunix | CUSDT | orderbook_ask_bids | range=2 | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | Bitunix | CUSDT | orderbook_ask_bids | range=5 | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | Bitunix | CUSDT | orderbook_ask_bids | range=10 | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | Bitunix | CUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | Bitunix | CUSDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | Bybit | CUSDT | price_ohlc | — | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1559 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | Bybit | CUSDT | open_interest_ohlc_usd | — | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | Bybit | CUSDT | liquidation_usd | — | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | Bybit | CUSDT | taker_buy_sell_usd | — | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | Bybit | CUSDT | orderbook_ask_bids | range=1 | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | Bybit | CUSDT | orderbook_ask_bids | range=2 | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | Bybit | CUSDT | orderbook_ask_bids | range=5 | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | Bybit | CUSDT | orderbook_ask_bids | range=10 | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | Bybit | CUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | Bybit | CUSDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | Gate | C_USDT | price_ohlc | — | 2026-12-14T14:17:00Z | 2026-12-15T15:59:00Z | 1532 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | Gate | C_USDT | open_interest_ohlc_usd | — | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | Gate | C_USDT | liquidation_usd | — | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | Gate | C_USDT | taker_buy_sell_usd | — | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | Gate | C_USDT | orderbook_ask_bids | range=1 | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | Gate | C_USDT | orderbook_ask_bids | range=2 | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | Gate | C_USDT | orderbook_ask_bids | range=5 | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | Gate | C_USDT | orderbook_ask_bids | range=10 | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | Gate | C_USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | Gate | C_USDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | KuCoin | CUSDTM | price_ohlc | — | 2026-12-14T14:10:00Z | 2026-12-15T15:59:00Z | 1476 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | KuCoin | CUSDTM | open_interest_ohlc_usd | — | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | KuCoin | CUSDTM | liquidation_usd | — | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | KuCoin | CUSDTM | taker_buy_sell_usd | — | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | KuCoin | CUSDTM | orderbook_ask_bids | range=1 | 2026-12-14T14:20:00Z | 2026-12-15T15:59:00Z | 1503 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | KuCoin | CUSDTM | orderbook_ask_bids | range=2 | 2026-12-14T14:20:00Z | 2026-12-15T15:59:00Z | 1503 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | KuCoin | CUSDTM | orderbook_ask_bids | range=5 | 2026-12-14T14:20:00Z | 2026-12-15T15:59:00Z | 1503 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | KuCoin | CUSDTM | orderbook_ask_bids | range=10 | 2026-12-14T14:20:00Z | 2026-12-15T15:59:00Z | 1503 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | KuCoin | CUSDTM | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | KuCoin | CUSDTM | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | LBank | CUSDT | price_ohlc | — | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | LBank | CUSDT | open_interest_ohlc_usd | — | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | LBank | CUSDT | liquidation_usd | — | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | LBank | CUSDT | taker_buy_sell_usd | — | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | LBank | CUSDT | orderbook_ask_bids | range=1 | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | LBank | CUSDT | orderbook_ask_bids | range=2 | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | LBank | CUSDT | orderbook_ask_bids | range=5 | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | LBank | CUSDT | orderbook_ask_bids | range=10 | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | LBank | CUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | LBank | CUSDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | MEXC | C_USDT | price_ohlc | — | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | MEXC | C_USDT | open_interest_ohlc_usd | — | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | MEXC | C_USDT | liquidation_usd | — | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | MEXC | C_USDT | taker_buy_sell_usd | — | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | MEXC | C_USDT | orderbook_ask_bids | range=1 | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | MEXC | C_USDT | orderbook_ask_bids | range=2 | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | MEXC | C_USDT | orderbook_ask_bids | range=5 | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | MEXC | C_USDT | orderbook_ask_bids | range=10 | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | MEXC | C_USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | futures | MEXC | C_USDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | spot | Binance | CUSDT | price_ohlc | — | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | spot | Binance | CUSDT | taker_buy_sell_usd | — | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 795 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | spot | Binance | CUSDT | orderbook_ask_bids | range=1 | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | spot | Binance | CUSDT | orderbook_ask_bids | range=2 | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | spot | Binance | CUSDT | orderbook_ask_bids | range=5 | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | spot | Binance | CUSDT | orderbook_ask_bids | range=10 | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | spot | Binance | CUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | spot | Binance | CUSDT | large_limit_order_history | state=3 | 2026-12-14T21:06:21Z | 2026-12-15T13:18:05Z | 5 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | spot | Bitget | CUSDT | price_ohlc | — | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1557 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | spot | Bitget | CUSDT | taker_buy_sell_usd | — | 2026-12-14T14:02:00Z | 2026-12-15T15:45:00Z | 72 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | spot | Bitget | CUSDT | orderbook_ask_bids | range=1 | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | spot | Bitget | CUSDT | orderbook_ask_bids | range=2 | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | spot | Bitget | CUSDT | orderbook_ask_bids | range=5 | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | spot | Bitget | CUSDT | orderbook_ask_bids | range=10 | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | spot | Bitget | CUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | spot | Bitget | CUSDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | spot | Gate | C_USDT | price_ohlc | — | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | spot | Gate | C_USDT | taker_buy_sell_usd | — | 2026-12-14T14:29:00Z | 2026-12-15T15:53:00Z | 217 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | spot | Gate | C_USDT | orderbook_ask_bids | range=1 | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | spot | Gate | C_USDT | orderbook_ask_bids | range=2 | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | spot | Gate | C_USDT | orderbook_ask_bids | range=5 | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | spot | Gate | C_USDT | orderbook_ask_bids | range=10 | 2026-12-14T14:00:00Z | 2026-12-15T15:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | spot | Gate | C_USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| C | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | spot | Gate | C_USDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
