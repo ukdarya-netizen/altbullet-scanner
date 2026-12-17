@@ -40,7 +40,7 @@ Four-hour exclusion uses the maximum next-four-hour hourly high relative to the 
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | XNY | XNY-USDT | XnY | codatta | $13,796,226 | 8.01% | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | 8 | 4 | 290 | 2.25 MiB | `xny.jsonl.gz` | `6223494216d4` |
 | STAR | STAR-USDT | Starpower | starpower | $12,754,362 | 9.88% | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | 7 | 2 | 156 | 1.22 MiB | `star.jsonl.gz` | `54cc05b716cb` |
-| GPS | GPS-USDT | GoPlus Security | goplus-security | $41,940,859 | 9.18% | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | pending | pending | pending | pending | pending | pending |
+| GPS | GPS-USDT | GoPlus Security | goplus-security | $41,940,859 | 9.18% | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | 14 | 4 | 337 | 3.65 MiB | `gps.jsonl.gz` | `9f0c51cb7c59` |
 | SNX | SNX-USDT | Synthetix | havven | $67,205,988 | 3.88% | 2026-12-14T17:00:00.000Z | 2026-12-15T19:00:00.000Z | pending | pending | pending | pending | pending | pending |
 | STONK | STONK-USDT | STONK | stonk-3 | $45,401,569 | 11.38% | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | pending | pending | pending | pending | pending | pending |
 | ZETA | ZETA-USDT | ZetaChain | zetachain | $39,542,753 | 8.04% | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | pending | pending | pending | pending | pending | pending |
@@ -59,7 +59,7 @@ Four-hour exclusion uses the maximum next-four-hour hourly high relative to the 
 | ZEREBRO | ZEREBRO-USDT | Zerebro | zerebro | $24,609,134 | 9.21% | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | pending | pending | pending | pending | pending | pending |
 | RIF | RIF-USDT | Rootstock Infrastructure Framework | rif-token | $37,893,173 | 12.10% | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | pending | pending | pending | pending | pending | pending |
 
-Pending in random selection order: GPS, SNX, STONK, ZETA, ILV, YGG, ORDI, ELSA, FIDA, SLX, CHIP, W, C, SOMI, ASTR, QTUM, ZEREBRO, RIF.
+Pending in random selection order: SNX, STONK, ZETA, ILV, YGG, ORDI, ELSA, FIDA, SLX, CHIP, W, C, SOMI, ASTR, QTUM, ZEREBRO, RIF.
 
 ## Per-series results
 
@@ -263,3 +263,175 @@ Pending in random selection order: GPS, SNX, STONK, ZETA, ILV, YGG, ORDI, ELSA, 
 | STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | spot | Binance Alpha | STAR_USDT | orderbook_ask_bids | range=10 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
 | STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | spot | Binance Alpha | STAR_USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
 | STAR | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | spot | Binance Alpha | STAR_USDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Aster | GPSUSDT | price_ohlc | — | 2026-12-12T02:32:00Z | 2026-12-13T03:59:00Z | 1422 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Aster | GPSUSDT | open_interest_ohlc_usd | — | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Aster | GPSUSDT | liquidation_usd | — | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Aster | GPSUSDT | taker_buy_sell_usd | — | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Aster | GPSUSDT | orderbook_ask_bids | range=1 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Aster | GPSUSDT | orderbook_ask_bids | range=2 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Aster | GPSUSDT | orderbook_ask_bids | range=5 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Aster | GPSUSDT | orderbook_ask_bids | range=10 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Aster | GPSUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Aster | GPSUSDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Binance | GPSUSDT | price_ohlc | — | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Binance | GPSUSDT | open_interest_ohlc_usd | — | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Binance | GPSUSDT | liquidation_usd | — | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Binance | GPSUSDT | taker_buy_sell_usd | — | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Binance | GPSUSDT | orderbook_ask_bids | range=1 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Binance | GPSUSDT | orderbook_ask_bids | range=2 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Binance | GPSUSDT | orderbook_ask_bids | range=5 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Binance | GPSUSDT | orderbook_ask_bids | range=10 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Binance | GPSUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Binance | GPSUSDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | BingX | GPS-USDT | price_ohlc | — | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | BingX | GPS-USDT | open_interest_ohlc_usd | — | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | BingX | GPS-USDT | liquidation_usd | — | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | BingX | GPS-USDT | taker_buy_sell_usd | — | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | BingX | GPS-USDT | orderbook_ask_bids | range=1 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | BingX | GPS-USDT | orderbook_ask_bids | range=2 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | BingX | GPS-USDT | orderbook_ask_bids | range=5 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | BingX | GPS-USDT | orderbook_ask_bids | range=10 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | BingX | GPS-USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | BingX | GPS-USDT | large_limit_order_history | state=3 | 2026-12-12T02:00:14Z | 2026-12-13T03:59:32Z | 6735 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Bitget | GPSUSDT_UMCBL | price_ohlc | — | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1551 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Bitget | GPSUSDT_UMCBL | open_interest_ohlc_usd | — | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Bitget | GPSUSDT_UMCBL | liquidation_usd | — | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Bitget | GPSUSDT_UMCBL | taker_buy_sell_usd | — | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Bitget | GPSUSDT_UMCBL | orderbook_ask_bids | range=1 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Bitget | GPSUSDT_UMCBL | orderbook_ask_bids | range=2 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Bitget | GPSUSDT_UMCBL | orderbook_ask_bids | range=5 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Bitget | GPSUSDT_UMCBL | orderbook_ask_bids | range=10 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Bitget | GPSUSDT_UMCBL | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Bitget | GPSUSDT_UMCBL | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Bitunix | GPSUSDT | price_ohlc | — | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Bitunix | GPSUSDT | open_interest_ohlc_usd | — | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Bitunix | GPSUSDT | liquidation_usd | — | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Bitunix | GPSUSDT | taker_buy_sell_usd | — | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Bitunix | GPSUSDT | orderbook_ask_bids | range=1 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Bitunix | GPSUSDT | orderbook_ask_bids | range=2 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Bitunix | GPSUSDT | orderbook_ask_bids | range=5 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Bitunix | GPSUSDT | orderbook_ask_bids | range=10 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Bitunix | GPSUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Bitunix | GPSUSDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Bybit | GPSUSDT | price_ohlc | — | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1559 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Bybit | GPSUSDT | open_interest_ohlc_usd | — | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Bybit | GPSUSDT | liquidation_usd | — | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Bybit | GPSUSDT | taker_buy_sell_usd | — | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Bybit | GPSUSDT | orderbook_ask_bids | range=1 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Bybit | GPSUSDT | orderbook_ask_bids | range=2 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Bybit | GPSUSDT | orderbook_ask_bids | range=5 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Bybit | GPSUSDT | orderbook_ask_bids | range=10 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Bybit | GPSUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Bybit | GPSUSDT | large_limit_order_history | state=3 | 2026-12-12T13:21:33Z | 2026-12-12T13:21:33Z | 1 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Extended | GPS-USD | price_ohlc | — | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Extended | GPS-USD | open_interest_ohlc_usd | — | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Extended | GPS-USD | liquidation_usd | — | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Extended | GPS-USD | taker_buy_sell_usd | — | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Extended | GPS-USD | orderbook_ask_bids | range=1 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Extended | GPS-USD | orderbook_ask_bids | range=2 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Extended | GPS-USD | orderbook_ask_bids | range=5 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Extended | GPS-USD | orderbook_ask_bids | range=10 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Extended | GPS-USD | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Extended | GPS-USD | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Gate | GPS_USDT | price_ohlc | — | 2026-12-12T02:07:00Z | 2026-12-13T03:59:00Z | 1548 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Gate | GPS_USDT | open_interest_ohlc_usd | — | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Gate | GPS_USDT | liquidation_usd | — | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Gate | GPS_USDT | taker_buy_sell_usd | — | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Gate | GPS_USDT | orderbook_ask_bids | range=1 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Gate | GPS_USDT | orderbook_ask_bids | range=2 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Gate | GPS_USDT | orderbook_ask_bids | range=5 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Gate | GPS_USDT | orderbook_ask_bids | range=10 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Gate | GPS_USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Gate | GPS_USDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Kraken | PF_GPSUSD | price_ohlc | — | 2026-12-12T04:22:00Z | 2026-12-13T03:59:00Z | 1270 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Kraken | PF_GPSUSD | open_interest_ohlc_usd | — | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Kraken | PF_GPSUSD | liquidation_usd | — | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Kraken | PF_GPSUSD | taker_buy_sell_usd | — | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Kraken | PF_GPSUSD | orderbook_ask_bids | range=1 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Kraken | PF_GPSUSD | orderbook_ask_bids | range=2 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Kraken | PF_GPSUSD | orderbook_ask_bids | range=5 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Kraken | PF_GPSUSD | orderbook_ask_bids | range=10 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Kraken | PF_GPSUSD | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | Kraken | PF_GPSUSD | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | KuCoin | GPSUSDTM | price_ohlc | — | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | KuCoin | GPSUSDTM | open_interest_ohlc_usd | — | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | KuCoin | GPSUSDTM | liquidation_usd | — | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | KuCoin | GPSUSDTM | taker_buy_sell_usd | — | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | KuCoin | GPSUSDTM | orderbook_ask_bids | range=1 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | KuCoin | GPSUSDTM | orderbook_ask_bids | range=2 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | KuCoin | GPSUSDTM | orderbook_ask_bids | range=5 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | KuCoin | GPSUSDTM | orderbook_ask_bids | range=10 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | KuCoin | GPSUSDTM | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | KuCoin | GPSUSDTM | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | LBank | GPSUSDT | price_ohlc | — | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | LBank | GPSUSDT | open_interest_ohlc_usd | — | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | LBank | GPSUSDT | liquidation_usd | — | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | LBank | GPSUSDT | taker_buy_sell_usd | — | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | LBank | GPSUSDT | orderbook_ask_bids | range=1 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | LBank | GPSUSDT | orderbook_ask_bids | range=2 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | LBank | GPSUSDT | orderbook_ask_bids | range=5 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | LBank | GPSUSDT | orderbook_ask_bids | range=10 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | LBank | GPSUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | LBank | GPSUSDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | MEXC | GPS_USDT | price_ohlc | — | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | MEXC | GPS_USDT | open_interest_ohlc_usd | — | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | MEXC | GPS_USDT | liquidation_usd | — | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | MEXC | GPS_USDT | taker_buy_sell_usd | — | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | MEXC | GPS_USDT | orderbook_ask_bids | range=1 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | MEXC | GPS_USDT | orderbook_ask_bids | range=2 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | MEXC | GPS_USDT | orderbook_ask_bids | range=5 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | MEXC | GPS_USDT | orderbook_ask_bids | range=10 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | MEXC | GPS_USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | MEXC | GPS_USDT | large_limit_order_history | state=3 | 2026-12-12T05:04:51Z | 2026-12-12T05:04:51Z | 2 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | OKX | GPS-USDT-SWAP | price_ohlc | — | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | OKX | GPS-USDT-SWAP | open_interest_ohlc_usd | — | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | OKX | GPS-USDT-SWAP | liquidation_usd | — | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | OKX | GPS-USDT-SWAP | taker_buy_sell_usd | — | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | OKX | GPS-USDT-SWAP | orderbook_ask_bids | range=1 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | OKX | GPS-USDT-SWAP | orderbook_ask_bids | range=2 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | OKX | GPS-USDT-SWAP | orderbook_ask_bids | range=5 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | OKX | GPS-USDT-SWAP | orderbook_ask_bids | range=10 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | OKX | GPS-USDT-SWAP | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | OKX | GPS-USDT-SWAP | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | WhiteBIT | GPS_PERP | price_ohlc | — | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | WhiteBIT | GPS_PERP | open_interest_ohlc_usd | — | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | WhiteBIT | GPS_PERP | liquidation_usd | — | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | WhiteBIT | GPS_PERP | taker_buy_sell_usd | — | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | WhiteBIT | GPS_PERP | orderbook_ask_bids | range=1 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | WhiteBIT | GPS_PERP | orderbook_ask_bids | range=2 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | WhiteBIT | GPS_PERP | orderbook_ask_bids | range=5 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | WhiteBIT | GPS_PERP | orderbook_ask_bids | range=10 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | WhiteBIT | GPS_PERP | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | futures | WhiteBIT | GPS_PERP | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | spot | Binance | GPSUSDT | price_ohlc | — | 2026-12-12T02:01:00Z | 2026-12-13T03:59:00Z | 1559 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | spot | Binance | GPSUSDT | taker_buy_sell_usd | — | 2026-12-12T02:01:00Z | 2026-12-13T03:59:00Z | 430 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | spot | Binance | GPSUSDT | orderbook_ask_bids | range=1 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | spot | Binance | GPSUSDT | orderbook_ask_bids | range=2 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | spot | Binance | GPSUSDT | orderbook_ask_bids | range=5 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | spot | Binance | GPSUSDT | orderbook_ask_bids | range=10 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | spot | Binance | GPSUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | spot | Binance | GPSUSDT | large_limit_order_history | state=3 | 2026-12-12T22:46:07Z | 2026-12-12T22:46:07Z | 1 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | spot | Bitget | GPSUSDT | price_ohlc | — | 2026-12-12T02:03:00Z | 2026-12-13T03:59:00Z | 1557 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | spot | Bitget | GPSUSDT | taker_buy_sell_usd | — | 2026-12-12T02:03:00Z | 2026-12-13T03:54:00Z | 114 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | spot | Bitget | GPSUSDT | orderbook_ask_bids | range=1 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | spot | Bitget | GPSUSDT | orderbook_ask_bids | range=2 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | spot | Bitget | GPSUSDT | orderbook_ask_bids | range=5 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | spot | Bitget | GPSUSDT | orderbook_ask_bids | range=10 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | spot | Bitget | GPSUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | spot | Bitget | GPSUSDT | large_limit_order_history | state=3 | 2026-12-12T14:24:28Z | 2026-12-12T14:24:28Z | 1 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | spot | Bybit | GPSUSDT | price_ohlc | — | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | spot | Bybit | GPSUSDT | taker_buy_sell_usd | — | 2026-12-12T02:01:00Z | 2026-12-13T03:59:00Z | 779 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | spot | Bybit | GPSUSDT | orderbook_ask_bids | range=1 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | spot | Bybit | GPSUSDT | orderbook_ask_bids | range=2 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | spot | Bybit | GPSUSDT | orderbook_ask_bids | range=5 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | spot | Bybit | GPSUSDT | orderbook_ask_bids | range=10 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | spot | Bybit | GPSUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | spot | Bybit | GPSUSDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | spot | Gate | GPS_USDT | price_ohlc | — | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | spot | Gate | GPS_USDT | taker_buy_sell_usd | — | 2026-12-12T02:01:00Z | 2026-12-13T03:59:00Z | 277 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | spot | Gate | GPS_USDT | orderbook_ask_bids | range=1 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | spot | Gate | GPS_USDT | orderbook_ask_bids | range=2 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | spot | Gate | GPS_USDT | orderbook_ask_bids | range=5 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | spot | Gate | GPS_USDT | orderbook_ask_bids | range=10 | 2026-12-12T02:00:00Z | 2026-12-13T03:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | spot | Gate | GPS_USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| GPS | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | spot | Gate | GPS_USDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
