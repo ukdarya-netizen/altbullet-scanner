@@ -2,7 +2,7 @@
 
 - Branch: https://github.replit.internal/ukdarya-netizen/altbullet-scanner/tree/leaders-1m-1217/reports/leaders-1m-1217
 - Snapshot started: 2026-12-17T14:20:56.873187+00:00
-- Last update: 2026-12-17T14:31:11Z
+- Last update: 2026-12-17T14:31:47Z
 - Timezone: UTC; each requested window starts 3 hours before the supplied signal time and ends 1 hour after it (end exclusive).
 - Source: saved CoinGlass `supported-exchange-pairs` responses, reused without an extra lookup; raw responses are in `supported_exchange_pairs_raw.jsonl.gz`.
 - For each coin and market, one preferred instrument is used per supported exchange: futures prefer non-expiring then USDT/USDC/USD; spot prefers USDT/USDC/USD. Project aliases are applied from `cg-symbol-alias.ts` (OPENEDEN → EDEN).
@@ -17,6 +17,7 @@
 | MONTRA | 2026-12-11T19:15:00Z | 2026-12-11 16:15:00 UTC | 2026-12-11 20:15:00 UTC | 3 | 0 | 19 | `montra.jsonl.gz` | `319d9300be94` |
 | VRAX | 2026-12-12T16:30:00Z | 2026-12-12 13:30:00 UTC | 2026-12-12 17:30:00 UTC | 1 | 0 | 7 | `vrax.jsonl.gz` | `62065775f336` |
 | NAIWA | 2026-12-12T19:30:00Z | 2026-12-12 16:30:00 UTC | 2026-12-12 20:30:00 UTC | 2 | 0 | 14 | `naiwa.jsonl.gz` | `638babd3c2fd` |
+| FLOAT | 2026-12-13T21:45:00Z | 2026-12-13 18:45:00 UTC | 2026-12-13 22:45:00 UTC | 2 | 0 | 13 | `float.jsonl.gz` | `333eb5b40697` |
 
 ## Per-series results
 
@@ -55,6 +56,17 @@
 | NAIWA | futures | MEXC | NAIWA_USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
 | NAIWA | futures | MEXC | NAIWA_USDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
 | NAIWA | spot | none | — | not_supported | — | — | — | 0 | 0 | 0 |
+| FLOAT | futures | BingX | FLOAT-USDT | orderbook | range=1 | 2026-12-13 18:45:00 UTC | 2026-12-13 22:44:00 UTC | 240 | 0 | 3 |
+| FLOAT | futures | BingX | FLOAT-USDT | orderbook | range=2 | 2026-12-13 18:45:00 UTC | 2026-12-13 22:44:00 UTC | 240 | 0 | 0 |
+| FLOAT | futures | BingX | FLOAT-USDT | taker | — | — | — | 0 | 1 | 0 |
+| FLOAT | futures | BingX | FLOAT-USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| FLOAT | futures | BingX | FLOAT-USDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| FLOAT | futures | MEXC | FLOAT_USDT | orderbook | range=1 | 2026-12-13 18:45:00 UTC | 2026-12-13 22:44:00 UTC | 240 | 0 | 0 |
+| FLOAT | futures | MEXC | FLOAT_USDT | orderbook | range=2 | 2026-12-13 18:45:00 UTC | 2026-12-13 22:44:00 UTC | 240 | 0 | 0 |
+| FLOAT | futures | MEXC | FLOAT_USDT | taker | — | 2026-12-13 18:45:00 UTC | 2026-12-13 22:44:00 UTC | 240 | 0 | 0 |
+| FLOAT | futures | MEXC | FLOAT_USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| FLOAT | futures | MEXC | FLOAT_USDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| FLOAT | spot | none | — | not_supported | — | — | — | 0 | 0 | 0 |
 
 No requested window start required adjustment to the rolling API cutoff.
 
@@ -62,6 +74,7 @@ No requested window start required adjustment to the rolling API cutoff.
 
 | File | Bytes | SHA-256 (12) |
 |---|---:|---|
+| `float.jsonl.gz` | 37639 | `333eb5b40697` |
 | `montra.jsonl.gz` | 16969 | `319d9300be94` |
 | `naiwa.jsonl.gz` | 21468 | `638babd3c2fd` |
 | `supported_exchange_pairs_raw.jsonl.gz` | 423065 | `89aebe64bcc2` |
