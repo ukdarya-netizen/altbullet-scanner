@@ -2,7 +2,7 @@
 
 - Branch: https://github.com/ukdarya-netizen/altbullet-scanner/tree/leaders-1m-24h-1217/reports/leaders-1m-24h-1217
 - Source branch: https://github.com/ukdarya-netizen/altbullet-scanner/tree/leaders-1m-1217/reports/leaders-1m-1217
-- Last README update: 2026-12-17T17:52:22.661Z
+- Last README update: 2026-12-17T17:53:32.668Z
 - Timezone: UTC. For each event, the requested range is `[event − 24h, event + 1h)`; each API request uses the half-open `start_time`/`end_time` range in milliseconds.
 - Source pairs: reused the saved raw `supported_exchange_pairs` responses; no new pair lookup and no production database query.
 - Saved pair-list SHA-256: `89aebe64bcc2`. Every listed instrument is queried independently; the response header and raw body are retained, with only the secret header redacted as [REDACTED].
@@ -30,8 +30,9 @@
 | BASED | 1 | 2026-12-15T17:07:00Z | 2026-12-14T17:07:00Z | 2026-12-15T18:07:00Z | 15 | 6 | 316 | 3.22 MiB | `based.jsonl.gz` | `f52c5646abb8` |
 | CLO | 1 | 2026-12-16T03:01:00Z | 2026-12-15T03:01:00Z | 2026-12-16T04:01:00Z | 9 | 2 | 170 | 1.50 MiB | `clo.jsonl.gz` | `2ebb2451726d` |
 | SENT | 1 | 2026-12-16T10:47:00Z | 2026-12-15T10:47:00Z | 2026-12-16T11:47:00Z | 14 | 10 | 344 | 4.11 MiB | `sent.jsonl.gz` | `690a154e9d2c` |
+| AGENC | 1 | 2026-12-16T12:15:00Z | 2026-12-15T12:15:00Z | 2026-12-16T13:15:00Z | 2 | 0 | 32 | 0.16 MiB | `agenc.jsonl.gz` | `07e8c627663c` |
 
-Pending in requested order: AGENC, B2, AEON, NOT.
+Pending in requested order: B2, AEON, NOT.
 
 ## Per-series results
 
@@ -1481,6 +1482,22 @@ Pending in requested order: AGENC, B2, AEON, NOT.
 | SENT | 1 | spot | Upbit | SENT-USDT | orderbook_ask_bids | range=2 | — | — | 0 | no data | 2 | 0 | 0 |
 | SENT | 1 | spot | Upbit | SENT-USDT | orderbook_ask_bids | range=5 | — | — | 0 | no data | 2 | 0 | 0 |
 | SENT | 1 | spot | Upbit | SENT-USDT | orderbook_ask_bids | range=10 | — | — | 0 | no data | 2 | 0 | 0 |
+| AGENC | 1 | futures | BingX | AGENC-USDT | price_ohlc | — | 2026-12-15T12:15:00Z | 2026-12-16T13:14:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AGENC | 1 | futures | BingX | AGENC-USDT | open_interest_ohlc_usd | — | 2026-12-15T12:15:00Z | 2026-12-16T13:14:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AGENC | 1 | futures | BingX | AGENC-USDT | liquidation_usd | — | 2026-12-15T12:15:00Z | 2026-12-16T13:14:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AGENC | 1 | futures | BingX | AGENC-USDT | taker_buy_sell_usd | — | 2026-12-15T12:15:00Z | 2026-12-16T13:14:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AGENC | 1 | futures | BingX | AGENC-USDT | orderbook_ask_bids | range=1 | 2026-12-15T12:29:00Z | 2026-12-16T13:14:00Z | 1483 | 14 | 0 | 0 | 0 |
+| AGENC | 1 | futures | BingX | AGENC-USDT | orderbook_ask_bids | range=2 | 2026-12-15T12:29:00Z | 2026-12-16T13:14:00Z | 1483 | 14 | 0 | 0 | 0 |
+| AGENC | 1 | futures | BingX | AGENC-USDT | orderbook_ask_bids | range=5 | 2026-12-15T12:29:00Z | 2026-12-16T13:14:00Z | 1483 | 14 | 0 | 0 | 0 |
+| AGENC | 1 | futures | BingX | AGENC-USDT | orderbook_ask_bids | range=10 | 2026-12-15T12:29:00Z | 2026-12-16T13:14:00Z | 1483 | 14 | 0 | 0 | 0 |
+| AGENC | 1 | futures | MEXC | AGENC_USDT | price_ohlc | — | — | — | 0 | no data | 2 | 0 | 0 |
+| AGENC | 1 | futures | MEXC | AGENC_USDT | open_interest_ohlc_usd | — | — | — | 0 | no data | 2 | 0 | 0 |
+| AGENC | 1 | futures | MEXC | AGENC_USDT | liquidation_usd | — | 2026-12-15T12:15:00Z | 2026-12-16T13:14:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AGENC | 1 | futures | MEXC | AGENC_USDT | taker_buy_sell_usd | — | 2026-12-15T12:15:00Z | 2026-12-16T13:14:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AGENC | 1 | futures | MEXC | AGENC_USDT | orderbook_ask_bids | range=1 | — | — | 0 | no data | 2 | 0 | 0 |
+| AGENC | 1 | futures | MEXC | AGENC_USDT | orderbook_ask_bids | range=2 | — | — | 0 | no data | 2 | 0 | 0 |
+| AGENC | 1 | futures | MEXC | AGENC_USDT | orderbook_ask_bids | range=5 | — | — | 0 | no data | 2 | 0 | 0 |
+| AGENC | 1 | futures | MEXC | AGENC_USDT | orderbook_ask_bids | range=10 | — | — | 0 | no data | 2 | 0 | 0 |
 
 ## Unsupported markets
 
