@@ -2,7 +2,7 @@
 
 - Branch: https://github.com/ukdarya-netizen/altbullet-scanner/tree/leaders-1m-1217/reports/leaders-1m-1217
 - Snapshot started: 2026-12-17T14:20:56.873187+00:00
-- Last update: 2026-12-17T14:41:30Z
+- Last update: 2026-12-17T14:42:25Z
 - Timezone: UTC; each requested window starts 3 hours before the supplied signal time and ends 1 hour after it (end exclusive).
 - Source: saved CoinGlass `supported-exchange-pairs` responses, reused without an extra lookup; raw responses are in `supported_exchange_pairs_raw.jsonl.gz`.
 - GATO and ICEBERG are intentionally omitted as requested because their data is no longer available.
@@ -28,6 +28,7 @@
 | CLO | 2026-12-16T03:00:00Z | 2026-12-16 00:00:00 UTC | 2026-12-16 04:00:00 UTC | 9 | 9 | 1 | 2 | 59 | `clo.jsonl.gz` | `e1784a95c114` |
 | SENT | 2026-12-16T10:45:00Z | 2026-12-16 07:45:00 UTC | 2026-12-16 11:45:00 UTC | 14 | 14 | 9 | 10 | 143 | `sent.jsonl.gz` | `4c101b44ce51` |
 | AGENC | 2026-12-16T12:15:00Z | 2026-12-16 09:15:00 UTC | 2026-12-16 13:15:00 UTC | 2 | 2 | 0 | 0 | 13 | `agenc.jsonl.gz` | `a20f8bd5c899` |
+| B2 | 2026-12-16T15:30:00Z | 2026-12-16 12:30:00 UTC | 2026-12-16 16:30:00 UTC | 11 | 11 | 4 | 5 | 89 | `b2.jsonl.gz` | `23ab20890b17` |
 
 ## Per-series results
 
@@ -694,6 +695,86 @@
 | AGENC | futures | MEXC | AGENC_USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
 | AGENC | futures | MEXC | AGENC_USDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
 | AGENC | spot | none | — | not_supported | — | — | — | 0 | 0 | 0 |
+| B2 | spot | Binance Alpha | B2_USDT | orderbook | range=1 | — | — | 0 | 1 | 0 |
+| B2 | spot | Binance Alpha | B2_USDT | orderbook | range=2 | — | — | 0 | 1 | 0 |
+| B2 | spot | Binance Alpha | B2_USDT | taker | — | 2026-12-16 12:30:00 UTC | 2026-12-16 16:29:00 UTC | 233 | 0 | 0 |
+| B2 | spot | Binance Alpha | B2_USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| B2 | spot | Binance Alpha | B2_USDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| B2 | spot | Binance Alpha | B2_USDC | orderbook | range=1 | — | — | 0 | 1 | 0 |
+| B2 | spot | Binance Alpha | B2_USDC | orderbook | range=2 | — | — | 0 | 1 | 0 |
+| B2 | spot | Binance Alpha | B2_USDC | taker | — | 2026-12-16 12:32:00 UTC | 2026-12-16 16:29:00 UTC | 98 | 1 | 0 |
+| B2 | spot | Binance Alpha | B2_USDC | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| B2 | spot | Binance Alpha | B2_USDC | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| B2 | spot | Bitget | B2USDT | orderbook | range=1 | 2026-12-16 12:30:00 UTC | 2026-12-16 16:29:00 UTC | 240 | 0 | 0 |
+| B2 | spot | Bitget | B2USDT | orderbook | range=2 | 2026-12-16 12:30:00 UTC | 2026-12-16 16:29:00 UTC | 240 | 0 | 0 |
+| B2 | spot | Bitget | B2USDT | taker | — | 2026-12-16 12:31:00 UTC | 2026-12-16 16:29:00 UTC | 130 | 0 | 0 |
+| B2 | spot | Bitget | B2USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| B2 | spot | Bitget | B2USDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| B2 | spot | Gate | B2_USDT | orderbook | range=1 | 2026-12-16 12:30:00 UTC | 2026-12-16 16:29:00 UTC | 240 | 0 | 0 |
+| B2 | spot | Gate | B2_USDT | orderbook | range=2 | 2026-12-16 12:30:00 UTC | 2026-12-16 16:29:00 UTC | 240 | 0 | 0 |
+| B2 | spot | Gate | B2_USDT | taker | — | 2026-12-16 12:30:00 UTC | 2026-12-16 16:29:00 UTC | 108 | 0 | 0 |
+| B2 | spot | Gate | B2_USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| B2 | spot | Gate | B2_USDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| B2 | spot | Kraken | B2/USD | orderbook | range=1 | 2026-12-16 12:30:00 UTC | 2026-12-16 16:29:00 UTC | 240 | 0 | 0 |
+| B2 | spot | Kraken | B2/USD | orderbook | range=2 | 2026-12-16 12:30:00 UTC | 2026-12-16 16:29:00 UTC | 240 | 0 | 0 |
+| B2 | spot | Kraken | B2/USD | taker | — | 2026-12-16 12:36:00 UTC | 2026-12-16 16:25:00 UTC | 18 | 1 | 0 |
+| B2 | spot | Kraken | B2/USD | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| B2 | spot | Kraken | B2/USD | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| B2 | futures | Aster | B2USDT | orderbook | range=1 | 2026-12-16 12:30:00 UTC | 2026-12-16 16:29:00 UTC | 240 | 0 | 0 |
+| B2 | futures | Aster | B2USDT | orderbook | range=2 | 2026-12-16 12:30:00 UTC | 2026-12-16 16:29:00 UTC | 240 | 0 | 0 |
+| B2 | futures | Aster | B2USDT | taker | — | 2026-12-16 13:49:00 UTC | 2026-12-16 16:20:00 UTC | 36 | 1 | 0 |
+| B2 | futures | Aster | B2USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| B2 | futures | Aster | B2USDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| B2 | futures | Binance | B2USDT | orderbook | range=1 | 2026-12-16 12:30:00 UTC | 2026-12-16 16:29:00 UTC | 240 | 0 | 0 |
+| B2 | futures | Binance | B2USDT | orderbook | range=2 | 2026-12-16 12:30:00 UTC | 2026-12-16 16:29:00 UTC | 240 | 0 | 0 |
+| B2 | futures | Binance | B2USDT | taker | — | 2026-12-16 12:30:00 UTC | 2026-12-16 16:29:00 UTC | 231 | 0 | 0 |
+| B2 | futures | Binance | B2USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| B2 | futures | Binance | B2USDT | large_limit | state=3 | 2026-12-16 16:21:53 UTC | 2026-12-16 16:21:53 UTC | 1 | 1 | 0 |
+| B2 | futures | BingX | B2-USDT | orderbook | range=1 | 2026-12-16 12:30:00 UTC | 2026-12-16 16:29:00 UTC | 240 | 0 | 0 |
+| B2 | futures | BingX | B2-USDT | orderbook | range=2 | 2026-12-16 12:30:00 UTC | 2026-12-16 16:29:00 UTC | 240 | 0 | 0 |
+| B2 | futures | BingX | B2-USDT | taker | — | 2026-12-16 12:30:00 UTC | 2026-12-16 16:29:00 UTC | 240 | 0 | 0 |
+| B2 | futures | BingX | B2-USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| B2 | futures | BingX | B2-USDT | large_limit | state=3 | 2026-12-16 12:30:15 UTC | 2026-12-16 16:29:43 UTC | 210 | 0 | 0 |
+| B2 | futures | Bitget | B2USDT_UMCBL | orderbook | range=1 | 2026-12-16 12:30:00 UTC | 2026-12-16 16:29:00 UTC | 240 | 0 | 0 |
+| B2 | futures | Bitget | B2USDT_UMCBL | orderbook | range=2 | 2026-12-16 12:30:00 UTC | 2026-12-16 16:29:00 UTC | 240 | 0 | 0 |
+| B2 | futures | Bitget | B2USDT_UMCBL | taker | — | 2026-12-16 12:31:00 UTC | 2026-12-16 16:29:00 UTC | 121 | 0 | 0 |
+| B2 | futures | Bitget | B2USDT_UMCBL | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| B2 | futures | Bitget | B2USDT_UMCBL | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| B2 | futures | Bitunix | B2USDT | orderbook | range=1 | 2026-12-16 12:30:00 UTC | 2026-12-16 16:29:00 UTC | 240 | 0 | 0 |
+| B2 | futures | Bitunix | B2USDT | orderbook | range=2 | 2026-12-16 12:30:00 UTC | 2026-12-16 16:29:00 UTC | 240 | 0 | 1 |
+| B2 | futures | Bitunix | B2USDT | taker | — | 2026-12-16 12:30:00 UTC | 2026-12-16 16:29:00 UTC | 240 | 0 | 0 |
+| B2 | futures | Bitunix | B2USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| B2 | futures | Bitunix | B2USDT | large_limit | state=3 | 2026-12-16 15:55:11 UTC | 2026-12-16 16:19:43 UTC | 12 | 1 | 0 |
+| B2 | futures | Bybit | B2USDT | orderbook | range=1 | 2026-12-16 12:30:00 UTC | 2026-12-16 16:29:00 UTC | 240 | 0 | 0 |
+| B2 | futures | Bybit | B2USDT | orderbook | range=2 | 2026-12-16 12:30:00 UTC | 2026-12-16 16:29:00 UTC | 240 | 0 | 0 |
+| B2 | futures | Bybit | B2USDT | taker | — | 2026-12-16 12:30:00 UTC | 2026-12-16 16:29:00 UTC | 191 | 0 | 0 |
+| B2 | futures | Bybit | B2USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| B2 | futures | Bybit | B2USDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| B2 | futures | Gate | B2_USDT | orderbook | range=1 | 2026-12-16 12:30:00 UTC | 2026-12-16 16:29:00 UTC | 240 | 0 | 0 |
+| B2 | futures | Gate | B2_USDT | orderbook | range=2 | 2026-12-16 12:30:00 UTC | 2026-12-16 16:29:00 UTC | 240 | 0 | 0 |
+| B2 | futures | Gate | B2_USDT | taker | — | 2026-12-16 12:30:00 UTC | 2026-12-16 16:29:00 UTC | 109 | 0 | 0 |
+| B2 | futures | Gate | B2_USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| B2 | futures | Gate | B2_USDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| B2 | futures | Hotcoin | B2USDT | orderbook | range=1 | — | — | 0 | 1 | 0 |
+| B2 | futures | Hotcoin | B2USDT | orderbook | range=2 | — | — | 0 | 1 | 0 |
+| B2 | futures | Hotcoin | B2USDT | taker | — | 2026-12-16 12:30:00 UTC | 2026-12-16 16:29:00 UTC | 229 | 0 | 0 |
+| B2 | futures | Hotcoin | B2USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| B2 | futures | Hotcoin | B2USDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| B2 | futures | KuCoin | B2USDTM | orderbook | range=1 | 2026-12-16 12:45:00 UTC | 2026-12-16 16:29:00 UTC | 225 | 1 | 0 |
+| B2 | futures | KuCoin | B2USDTM | orderbook | range=2 | 2026-12-16 12:45:00 UTC | 2026-12-16 16:29:00 UTC | 225 | 1 | 0 |
+| B2 | futures | KuCoin | B2USDTM | taker | — | 2026-12-16 12:36:00 UTC | 2026-12-16 16:20:00 UTC | 85 | 1 | 0 |
+| B2 | futures | KuCoin | B2USDTM | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| B2 | futures | KuCoin | B2USDTM | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| B2 | futures | LBank | B2USDT | orderbook | range=1 | 2026-12-16 12:30:00 UTC | 2026-12-16 16:29:00 UTC | 240 | 0 | 0 |
+| B2 | futures | LBank | B2USDT | orderbook | range=2 | 2026-12-16 12:30:00 UTC | 2026-12-16 16:29:00 UTC | 240 | 0 | 0 |
+| B2 | futures | LBank | B2USDT | taker | — | 2026-12-16 12:30:00 UTC | 2026-12-16 16:29:00 UTC | 235 | 0 | 0 |
+| B2 | futures | LBank | B2USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| B2 | futures | LBank | B2USDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| B2 | futures | MEXC | B2_USDT | orderbook | range=1 | 2026-12-16 12:30:00 UTC | 2026-12-16 16:29:00 UTC | 240 | 0 | 0 |
+| B2 | futures | MEXC | B2_USDT | orderbook | range=2 | 2026-12-16 12:30:00 UTC | 2026-12-16 16:29:00 UTC | 240 | 0 | 0 |
+| B2 | futures | MEXC | B2_USDT | taker | — | 2026-12-16 12:30:00 UTC | 2026-12-16 16:29:00 UTC | 240 | 0 | 0 |
+| B2 | futures | MEXC | B2_USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| B2 | futures | MEXC | B2_USDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
 
 No requested window start required adjustment to the rolling API cutoff.
 
@@ -703,6 +784,7 @@ No requested window start required adjustment to the rolling API cutoff.
 |---|---:|---|
 | `agenc.jsonl.gz` | 45697 | `a20f8bd5c899` |
 | `ark.jsonl.gz` | 462412 | `02e5ab5e66b6` |
+| `b2.jsonl.gz` | 346678 | `23ab20890b17` |
 | `based.jsonl.gz` | 454471 | `5c1a5756c933` |
 | `brok.jsonl.gz` | 10047 | `aba74691ae9b` |
 | `clo.jsonl.gz` | 201486 | `e1784a95c114` |
