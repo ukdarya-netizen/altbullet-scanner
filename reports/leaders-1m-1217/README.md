@@ -1394,13 +1394,20 @@ No requested window required a start-time cutoff adjustment.
 ## Addendum: DOOD, ZETA and GUA windows
 
 - Addendum captured: 2026-12-17T14:56:17.944724+00:00
-- Latest update: 2026-12-17T14:57:26Z
+- Latest update: 2026-12-17T15:00:34Z
 
 The following windows were added separately. Each uses every instrument listed for the exchange in the saved `supported-exchange-pairs` responses. Saved supported-pairs lists were reused; when a coin was absent, its market list response was archived in the same JSONL.GZ file. Ask-bids and taker histories use the listed interval; large-limit history has no interval parameter and uses the same time window. Request and response bodies are preserved in JSONL.GZ; API-key request headers are `[REDACTED]`. End time is exclusive.
 
 | Coin | Signal UTC | Interval | Window start UTC | Window end UTC | Spot exchanges/pairs | Futures exchanges/pairs | Raw response records | File | SHA-256 (12) |
 |---|---|---|---|---|---:|---:|---:|---|---|
 | DOOD | 2026-12-12T01:00:00Z | 1m | 2026-12-11 21:00:00 UTC | 2026-12-12 03:00:00 UTC | 7/9 | 14/14 | 126 | `dood-20261212-0100z.jsonl.gz` | `428b3381e45f` |
+
+### 5m availability preflight
+
+| Coin | Market / exchange / instrument | Requested start UTC | First returned point UTC | Points | HTTP / API code | File | SHA-256 (12) |
+|---|---|---|---|---:|---|---|---|
+| ZETA | futures / Binance / ZETAUSDT | 2026-12-07T01:00:00Z | 2026-12-07 01:00:00 UTC | 120 | 200 / 0 | `zeta-earliest-5m-probe.jsonl.gz` | `e420cbf52cb4` |
+| GUA | spot / Gate / GUA_USDT | 2026-11-24T12:00:00Z | 2026-11-24 13:00:00 UTC | 132 | 200 / 0 | `gua-earliest-5m-probe.jsonl.gz` | `c196ba4e39ce` |
 
 ### Per-series results
 
@@ -1529,3 +1536,5 @@ No requested window required a start-time cutoff adjustment.
 | File | Bytes | SHA-256 (12) |
 |---|---:|---|
 | `dood-20261212-0100z.jsonl.gz` | 749621 | `428b3381e45f` |
+| `zeta-earliest-5m-probe.jsonl.gz` | 6849 | `e420cbf52cb4` |
+| `gua-earliest-5m-probe.jsonl.gz` | 405552 | `c196ba4e39ce` |
