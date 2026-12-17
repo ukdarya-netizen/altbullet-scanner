@@ -14,6 +14,8 @@
 import type { SupportZone } from "./stealth-abneon-detectors.js";
 
 export const ABNEON_RECLAIM4H_VERSION = "abneon-reclaim-4h-v4";
+/** Owner 2026-12-17: ABNeon v3 trades only the white candle at the 20-day low — the zone reclaim entry is off (scan and fast lane). */
+export const ABNEON_RECLAIM_LIVE = false;
 export const ABNEON_RECLAIM_WINDOW_BARS = 12;
 export const ABNEON_RECLAIM_MAX_STOP_PCT = 15;
 const H4 = 4 * 60 * 60_000;

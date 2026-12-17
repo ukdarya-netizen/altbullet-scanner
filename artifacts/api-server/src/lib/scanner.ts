@@ -57,8 +57,8 @@ import {
   type CoinglassOIResult,
 } from "./coinglass_oi.js";
 import { evaluateAbneonOi15mGate } from "./abneon-oi15m-gate.js";
-import { white4hPriceCandidate, white4hPriceVerdict, white4hColour, ABNEON_WHITE4H_VERSION, ABNEON_WHITE4H_MAX_FUT_TAKER_NET_PCT, oi14dShadow, ABNEON_OI14D_SHADOW_BARS } from "./abneon-white-4h.js";
-import { reclaimPriceCandidates, reclaimIsFirstWhite, reclaimStop, reclaimOiVerdict, reclaimResistanceVerdict, reclaimInsideZoneVerdict, ABNEON_RECLAIM4H_VERSION } from "./abneon-reclaim-4h.js";
+import { white4hPriceCandidate, white4hPriceVerdict, white4hColour, white4hVolRatio, ABNEON_WHITE4H_VERSION, ABNEON_WHITE4H_MAX_FUT_TAKER_NET_PCT, ABNEON_WHITE4H_MAX_VOL_RATIO, ABNEON_WHITE4H_MIN_SPOT_TAKER_NET_PCT, oi14dShadow, ABNEON_OI14D_SHADOW_BARS } from "./abneon-white-4h.js";
+import { reclaimPriceCandidates, reclaimIsFirstWhite, reclaimStop, reclaimOiVerdict, reclaimResistanceVerdict, reclaimInsideZoneVerdict, ABNEON_RECLAIM4H_VERSION, ABNEON_RECLAIM_LIVE } from "./abneon-reclaim-4h.js";
 import { evaluateAbneonMoneyGate, loadAbneonMoneyReadings, loadAbneonVsaAllTimeframes, type AbneonMoneyGate } from "./abneon-money-gate.js";
 import { isBingxExclusive, isBinanceSpotListed } from "./coinglass_listings.js";
 import {
@@ -1394,9 +1394,8 @@ async function runAbneonFastLaneShadow(now = Date.now()): Promise<void> {
                 "🟣 ABNeon fast lane: qualified",
               );
             };
-            // Entry 1 — the scan's white 4H bounce (same functions, same order).
-            const w4Zones = computeSupportZones(zoneDays);
-            const w4 = white4hPriceCandidate(closed4h, w4Zones, Date.now());
+            // Entry 1 — the scan's white 4H candle at the 20-day low (owner 2026-12-17; same functions, same order).
+            const w4 = white4hPriceCandidate(closed4h, Date.now());
             let fired = false;
             if (w4) {
               const [w4Fut, w4Spot] = await Promise.all([
@@ -1404,26 +1403,31 @@ async function runAbneonFastLaneShadow(now = Date.now()): Promise<void> {
                 getAggSpotVolumeByInterval(symbol, "4h", LUCY_LONG_BARS + 6).catch(() => null),
               ]);
               const colour = white4hColour(w4.candle.time, w4Fut, w4Spot);
-              if (colour === "W") {
+              const volRatio = white4hVolRatio(w4.candle.time, w4Fut, w4Spot);
+              if (colour === "W" && volRatio != null && volRatio <= ABNEON_WHITE4H_MAX_VOL_RATIO) {
                 const tkBar = (rows: { time: number; buy: number; sell: number }[] | null) =>
                   rows?.find((r) => (r.time < 1e12 ? r.time * 1000 : r.time) === w4.candle.time) ?? null;
                 // Shadow (owner 2026-12-16): OI over 14 days, read in parallel with the takers — record only.
-                const [tk, w4Oi] = await Promise.all([
+                const [tk, spTk, w4Oi] = await Promise.all([
                   fastLaneRead(
                     symbol,
                     "white4h_futures_takers",
                     () => getAggFuturesTakerHistory(symbol, 6, { interval: "4h", priority: "critical" }),
                     (rows) => tkBar(rows) != null,
                   ),
+                  getAggSpotTakerHistory(symbol, 6, "4h").catch(() => null),
                   getCoinglassOiHistory30m(symbol, ABNEON_OI14D_SHADOW_BARS, "high").catch(() => null),
                 ]);
                 const w4Oi14 = oi14dShadow(w4Oi, w4.closeAt);
                 const bar = tkBar(tk);
                 const tot = bar ? bar.buy + bar.sell : 0;
                 const net = bar && tot > 0 ? Math.round(((bar.buy - bar.sell) / tot) * 10000) / 100 : null;
-                if (net != null && net <= ABNEON_WHITE4H_MAX_FUT_TAKER_NET_PCT) {
+                const spBar = tkBar(spTk);
+                const spTot = spBar ? spBar.buy + spBar.sell : 0;
+                const spotNet = spBar && spTot > 0 ? Math.round(((spBar.buy - spBar.sell) / spTot) * 10000) / 100 : null;
+                if (net != null && net <= ABNEON_WHITE4H_MAX_FUT_TAKER_NET_PCT && !(spotNet != null && spotNet < ABNEON_WHITE4H_MIN_SPOT_TAKER_NET_PCT)) {
                   fired = true;
-                  fire("white_4h_bounce", w4.closeAt - 3_600_000, { entryClose: w4.candle.close, zone: w4.zone, bodyPct: Math.round(w4.bodyPct * 100) / 100, futTakerNetPct: net });
+                  fire("white_4h_bounce", w4.closeAt - 3_600_000, { entryClose: w4.candle.close, low20: w4.low20, bodyPct: Math.round(w4.bodyPct * 100) / 100, futTakerNetPct: net, spotTakerNetPct: spotNet, volRatio });
                   if (ABNEON_FAST_LANE_FIRE) {
                     await fireAbneonFastLane({
                       symbol,
@@ -1439,13 +1443,17 @@ async function runAbneonFastLaneShadow(now = Date.now()): Promise<void> {
                       ruleEntry: {
                         version: ABNEON_WHITE4H_VERSION,
                         zone: w4.zone,
+                        low20: w4.low20,
+                        lowAboveLow20Pct: w4.lowAboveLow20Pct,
                         candleTime: w4.candle.time,
                         closeAt: w4.closeAt,
                         entryClose: w4.candle.close,
                         bodyPct: Math.round(w4.bodyPct * 100) / 100,
                         lowerWickPct: Math.round(w4.lowerWickPct),
                         colour,
+                        volRatio,
                         futTakerNetPct: net,
+                        spotTakerNetPct: spotNet,
                         ...w4Oi14,
                       },
                       closeAt,
@@ -1454,8 +1462,8 @@ async function runAbneonFastLaneShadow(now = Date.now()): Promise<void> {
                 }
               }
             }
-            // Entry 2 — the scan's reclaim (only when entry 1 did not qualify, as in the scan).
-            if (!fired) {
+            // Entry 2 — the scan's reclaim (only when entry 1 did not qualify, as in the scan). Off from 2026-12-17.
+            if (!fired && ABNEON_RECLAIM_LIVE) {
               const zoneCache = new Map<number, ReturnType<typeof computeSupportZones>>();
               const zonesAt = (t: number) => {
                 const day = Math.floor(t / 86_400_000) * 86_400_000;
@@ -6983,9 +6991,9 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
       // Owner 2026-12-06 (PDB): the exact v4 / reclaim reason replaces the old R8 reason in the decision log.
       let _abneonV4Verdict: { reason: string; kind: "rejected" | "deferred"; evidence: Record<string, unknown> } | null = null;
       {
-        const _w4Zones = computeSupportZones(zoneDays);
-        const _w4 = white4hPriceCandidate(closed4h, _w4Zones, Date.now());
-        if (!_w4) _abneonV4Verdict = white4hPriceVerdict(closed4h, _w4Zones, Date.now());
+        // Owner 2026-12-17 (v3): no zones — the white green 4H candle at the 20-day low.
+        const _w4 = white4hPriceCandidate(closed4h, Date.now());
+        if (!_w4) _abneonV4Verdict = white4hPriceVerdict(closed4h, Date.now());
         if (_w4) {
           const [w4Fut, w4Spot] = await Promise.all([
             getAggFuturesVolumeByInterval(symbol, "4h", LUCY_LONG_BARS + 6).catch(() => null),
@@ -6995,32 +7003,47 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
           const w4Evidence = {
             version: ABNEON_WHITE4H_VERSION,
             zone: _w4.zone,
+            low20: _w4.low20,
+            lowAboveLow20Pct: _w4.lowAboveLow20Pct,
             candleTime: _w4.candle.time,
             closeAt: _w4.closeAt,
             entryClose: _w4.candle.close,
             bodyPct: Math.round(_w4.bodyPct * 100) / 100,
             lowerWickPct: Math.round(_w4.lowerWickPct),
             colour: w4Colour,
+            volRatio: white4hVolRatio(_w4.candle.time, w4Fut, w4Spot),
             futTakerNetPct: null as number | null,
+            spotTakerNetPct: null as number | null,
             oi14dPct: null as number | null,
             oi14dPass: null as boolean | null,
           };
-          // Owner 2026-12-09: the bounce candle's aggregated futures takers must be net sellers or flat (absorption).
+          // Owner 2026-12-09: the candle's aggregated futures takers must be net sellers or flat (absorption);
+          // owner 2026-12-17: spot takers of the candle not net sellers (no spot data → passes).
           if (w4Colour === "W") {
             // Shadow (owner 2026-12-16): OI over 14 days, read in parallel with the takers — record only.
-            const [w4Takers, w4Oi] = await Promise.all([
+            const [w4Takers, w4SpotTakers, w4Oi] = await Promise.all([
               getAggFuturesTakerHistory(symbol, 6, { interval: "4h", priority: "high" }).catch(() => null),
+              getAggSpotTakerHistory(symbol, 6, "4h").catch(() => null),
               getCoinglassOiHistory30m(symbol, ABNEON_OI14D_SHADOW_BARS).catch(() => null),
             ]);
             Object.assign(w4Evidence, oi14dShadow(w4Oi, _w4.closeAt));
             const w4Bar = w4Takers?.find((r) => (r.time < 1e12 ? r.time * 1000 : r.time) === _w4.candle.time) ?? null;
             const w4Tot = w4Bar ? w4Bar.buy + w4Bar.sell : 0;
             if (w4Bar && w4Tot > 0) w4Evidence.futTakerNetPct = Math.round(((w4Bar.buy - w4Bar.sell) / w4Tot) * 10000) / 100;
+            const w4Sp = w4SpotTakers?.find((r) => (r.time < 1e12 ? r.time * 1000 : r.time) === _w4.candle.time) ?? null;
+            const w4SpTot = w4Sp ? w4Sp.buy + w4Sp.sell : 0;
+            if (w4Sp && w4SpTot > 0) w4Evidence.spotTakerNetPct = Math.round(((w4Sp.buy - w4Sp.sell) / w4SpTot) * 10000) / 100;
           }
-          if (w4Colour === "W" && w4Evidence.futTakerNetPct == null) {
+          if (w4Colour === "W" && w4Evidence.volRatio == null) {
+            _abneonV4Verdict = { reason: "abneon_white4h_volume_unavailable", kind: "rejected", evidence: w4Evidence };
+          } else if (w4Colour === "W" && w4Evidence.volRatio! > ABNEON_WHITE4H_MAX_VOL_RATIO) {
+            _abneonV4Verdict = { reason: "abneon_v4_volume_too_big", kind: "rejected", evidence: w4Evidence };
+          } else if (w4Colour === "W" && w4Evidence.futTakerNetPct == null) {
             _abneonV4Verdict = { reason: "abneon_v4_futures_takers_unavailable", kind: "rejected", evidence: w4Evidence };
           } else if (w4Colour === "W" && w4Evidence.futTakerNetPct! > ABNEON_WHITE4H_MAX_FUT_TAKER_NET_PCT) {
             _abneonV4Verdict = { reason: "abneon_v4_futures_takers_buying", kind: "rejected", evidence: w4Evidence };
+          } else if (w4Colour === "W" && w4Evidence.spotTakerNetPct != null && w4Evidence.spotTakerNetPct < ABNEON_WHITE4H_MIN_SPOT_TAKER_NET_PCT) {
+            _abneonV4Verdict = { reason: "abneon_v4_spot_takers_selling", kind: "rejected", evidence: w4Evidence };
           } else if (w4Colour === "W") {
             const w4Trigger = _w4.closeAt - 3_600_000;
             if (_neonRuleEntryEvidence.size > 500) _neonRuleEntryEvidence.clear();
@@ -7046,7 +7069,8 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
       }
       // Owner 2026-12-06 (abneon-reclaim-4h.ts): the second ABNeon entry — a return into the zone after a false
       // breakdown, on the first bright green 4H close back at or above the bottom, and that candle is white.
-      if (support.status !== "qualified") {
+      // Off from 2026-12-17 (ABNEON_RECLAIM_LIVE = false).
+      if (support.status !== "qualified" && ABNEON_RECLAIM_LIVE) {
         const _rcZoneCache = new Map<number, ReturnType<typeof computeSupportZones>>();
         const _rcZonesAt = (t: number) => {
           const day = Math.floor(t / 86_400_000) * 86_400_000;
@@ -12231,18 +12255,25 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
                       : NaN,
                   )
                 : NaN;
+            // Owner 2026-12-17: ABNeon v3 (white 4H at the 20-day low) — the level is the 20-day low itself (frozenLevel).
+            const _neonIsLow20 =
+              _neonSupportBounceEvent !== null &&
+              String(
+                (_neonRuleEntryEvidence.get(`${symbol}:${_neonSupportBounceEvent.triggerCandleTime}`) as { version?: unknown } | undefined)?.version ?? "",
+              ).startsWith("abneon-white-4h-v3");
             const _neonLevelBottom =
               Number.isFinite(_neonReclaimLow) && _neonReclaimLow > 0
                 ? _neonReclaimLow
-                : _neonSupportBounceEvent?.lowBounce === true
-                  ? _neonSupportBounceEvent.frozenLevel
+                : _neonSupportBounceEvent?.lowBounce === true || _neonIsLow20
+                  ? _neonSupportBounceEvent!.frozenLevel
                   : (_neonZones?.zone?.bottom ?? null);
             const _neonZoneMetrics = {
               zoneBottom: _neonLevelBottom,
-              zoneTop:
-                _neonZones?.zone?.top ??
-                _neonSupportBounceEvent?.frozenLevel ??
-                null,
+              zoneTop: _neonIsLow20
+                ? _neonSupportBounceEvent!.frozenLevel
+                : (_neonZones?.zone?.top ??
+                  _neonSupportBounceEvent?.frozenLevel ??
+                  null),
             };
             // Owner 2026-11-12 (R8, exit B): the resistances for the take — bottoms of the ABNeon zones above the zone.
             const _neonResistances =
@@ -12266,6 +12297,7 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
             // the bottom; a shorter dip that is reclaimed is a sweep.
             const _neonZoneClosedBroken =
               _neonSupportBounceEvent !== null &&
+              !_neonIsLow20 &&
               _neonZones?.zone != null &&
               hasConsecutiveClosesBelow(
                 normalizeClosedBreakoutCandles(

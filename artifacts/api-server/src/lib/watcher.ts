@@ -9398,11 +9398,16 @@ async function runInRunFastCycle(
       // ── ABNeon: отмена при закрытии 4H под уровнем (owner 2026-11-11) ───────
       // Level = the zone bottom, or the low of a low bounce (decision_metrics.neonLevel.bottom).
       // A closed 4H candle after the entry that closed under it ends the trade at the market price.
+      // Owner 2026-12-17: not for ABNeon v3 (white 4H at the 20-day low) — history 20.01–04.12.2026, 78 trades: a cancel on a
+      // 4H close under the 20-day low +6.88% a trade, 8/12 months vs +7.35%, 10/12 without it. Only the −15% stop and the exit.
       if (
         tracked.status === "active" &&
         tracked.sentimentKey === "neon_support_bounce" &&
         tracked.entryPrice != null &&
-        tracked.entryPrice > 0
+        tracked.entryPrice > 0 &&
+        !String(
+          (tracked.decisionMetrics as { neonLevel?: { ruleEntry?: { version?: unknown } } } | null)?.neonLevel?.ruleEntry?.version ?? "",
+        ).startsWith("abneon-white-4h-v3")
       ) {
         const _nlBottom = Number(
           (tracked.decisionMetrics as { neonLevel?: { bottom?: unknown } } | null)

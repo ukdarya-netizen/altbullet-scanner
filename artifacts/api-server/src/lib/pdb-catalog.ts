@@ -31,19 +31,15 @@ export const PDB_CATALOG: PdbPatternDef[] = [
   },
   {
     key: "neon_support_bounce",
-    rule: "Вход 1: отскок — белая (Lucy's VSA) зелёная 4ч свеча, минимум в дневной зоне поддержки, закрытие над зоной, тело больше 3% и не больше 10%, тейкеры фьючерсов на этой свече продают или в нуле. Вход 2: возврат в зону после закрытия 4ч свечи под зоной — первая яркая зелёная 4ч свеча обратно в зоне, и она белая; OI CoinGlass за сутки ≥ +20%, кроме OI ≥ +30% при цене за сутки в пределах ±10% (с 12.12). Выдача — быстрый цикл через ~40 с после закрытия 4ч (с 12.12), скан — запасной.",
+    rule: "Вход (с 17.12): белая (Lucy's VSA) зелёная 4ч свеча у минимума за 20 дней (минимум свечи не выше минимума предыдущих 120 свечей 4ч +3%), тейкеры фьючерсов на свече продают или в нуле, объём свечи (фьючерсы + спот) не больше ×7 к среднему за 120 свечей, тейкеры спота на свече не продают (нет спота — пропускаем). Вход на закрытии. Дневные зоны и вход «возврат в зону» отключены. Выдача — быстрый цикл через ~40 с после закрытия 4ч, скан — запасной.",
     stages: [
       {
-        title: "Вход 1 — 4ч свеча отскока от дневной зоны",
-        reasons: [r("abneon_v4_no_zones"), r("abneon_v4_red_4h"), r("abneon_v4_body_le_3pct"), r("abneon_v4_body_gt_10pct"), r("abneon_v4_no_bounce")],
+        title: "4ч свеча у минимума за 20 дней",
+        reasons: [r("abneon_v4_red_4h"), r("abneon_v4_no_history"), r("abneon_v4_not_at_20d_low")],
       },
       {
-        title: "Вход 1 — объём Lucy's VSA 4ч",
-        reasons: [r("abneon_white4h_volume_unavailable"), r("abneon_white4h_not_white"), r("abneon_v4_futures_takers_unavailable"), r("abneon_v4_futures_takers_buying")],
-      },
-      {
-        title: "Вход 2 — возврат в зону, объём Lucy's VSA 4ч",
-        reasons: [r("abneon_reclaim_volume_unavailable"), r("abneon_reclaim_not_first_bright"), r("abneon_reclaim_not_white"), r("abneon_reclaim_oi24_below_20pct"), r("abneon_reclaim_oi_up_price_flat"), r("abneon_reclaim_oi_unavailable"), r("abneon_reclaim_breakout_through_resistance"), r("abneon_reclaim_close_above_zone")],
+        title: "Объём Lucy's VSA 4ч и тейкеры",
+        reasons: [r("abneon_white4h_volume_unavailable"), r("abneon_white4h_not_white"), r("abneon_v4_volume_too_big"), r("abneon_v4_futures_takers_unavailable"), r("abneon_v4_futures_takers_buying"), r("abneon_v4_spot_takers_selling")],
       },
       {
         title: "Перед входом",

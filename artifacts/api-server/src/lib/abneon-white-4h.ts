@@ -20,17 +20,32 @@
  * sellers hit the bid and the candle still closes green above the zone — absorption at support. Bounce with futures
  * takers ≤ 0: 156 trades, +3.33% a trade, Jan–Jun +3.00%, Jul–Dec +3.56%; takers > 0: 208 trades, 0.00%. No taker data →
  * no entry.
+ *
+ * Owner 2026-12-17 (v3, replaces the zone bounce): no support zones. The entry is a white green 4H candle at the 20-day
+ * LOW: the candle's low is within 3% of the lowest low of the previous 120 closed 4H candles (low ≤ low20 × 1.03),
+ * the candle is green (close > open, any body), Lucy's VSA white, aggregated futures takers of the candle net ≤ 0
+ * (absorption), the candle's aggregated volume (futures + spot) at most ×7 of the mean of the previous 120 candles
+ * (a giant white at the low is capitulation, not a purchase) and aggregated SPOT takers of the candle not net sellers
+ * (buy − sell ≥ 0; no spot data → passes). Entry at the close, ABNeon management unchanged.
+ * History 20.01–04.12.2026 (4H, ~850 coins, bot colours, stop −15%, B.U. +10%, trailing 20/10, 4 days, fee 0.2%): 78 trades,
+ * WR 91%, +7.35% a trade, Jan–Jun +8.41%, Jul–Dec +6.64%, 10/12 months, worst month −14%; random entry −0.51%.
+ * The same white with futures takers buying −1.86%; purple/orange instead of white ≈ 0 or worse; a 14-day low adds only
+ * losers (−2.51%); daily zones / new daily-weekly levels as the reference ≈ random lines. Second entry (reclaim into the
+ * zone) is off from 2026-12-17 (ABNEON_RECLAIM_LIVE = false, abneon-reclaim-4h.ts).
  */
-import type { SupportZone } from "./stealth-abneon-detectors.js";
 import { LUCY_LONG_BARS, lucyColour } from "./abneon-volume-gate.js";
 
-export const ABNEON_WHITE4H_VERSION = "abneon-white-4h-v2";
-/** Body must be over this (owner 2026-12-09). */
-export const ABNEON_WHITE4H_MIN_BODY_PCT = 3;
-export const ABNEON_WHITE4H_MAX_BODY_PCT = 10;
-export const ABNEON_WHITE4H_TOUCH_ABOVE_TOP = 1.02;
-/** Owner 2026-12-09: futures taker net buy of the bounce candle, % of its taker volume, must be at most this. */
+export const ABNEON_WHITE4H_VERSION = "abneon-white-4h-v3-low20";
+/** Owner 2026-12-17: the reference is the lowest low of the previous 120 closed 4H candles (20 days). */
+export const ABNEON_LOW_BARS = 120;
+/** The candle's low must be within this of the 20-day low (low ≤ low20 × 1.03). */
+export const ABNEON_LOW_TOUCH = 1.03;
+/** Owner 2026-12-09: futures taker net buy of the candle, % of its taker volume, must be at most this. */
 export const ABNEON_WHITE4H_MAX_FUT_TAKER_NET_PCT = 0;
+/** Owner 2026-12-17: candle volume (futures + spot) / mean of the previous 120 candles must be at most this. */
+export const ABNEON_WHITE4H_MAX_VOL_RATIO = 7;
+/** Owner 2026-12-17: spot taker net buy of the candle, %, must be at least this (no spot data → passes). */
+export const ABNEON_WHITE4H_MIN_SPOT_TAKER_NET_PCT = 0;
 /** A qualified candle is offered only within this time after its close (one scan after the 4H close). */
 export const ABNEON_WHITE4H_FRESH_MS = 60 * 60_000;
 const H4 = 4 * 60 * 60_000;
@@ -42,38 +57,38 @@ export type White4hPrice = {
   closeAt: number;
   bodyPct: number;
   lowerWickPct: number;
+  low20: number;
+  lowAboveLow20Pct: number;
+  /** Kept for the callers (frozen level, level-broken check): bottom = top = the 20-day low. */
   zone: { bottom: number; top: number; count: number };
 };
 
-/** Owner 2026-12-09: the low inside the zone (bottom ≤ low ≤ top × 1.02) and the close above the zone top. */
-const isBounce =
-  (c: Candle) =>
-  (z: { bottom: number; top: number }): boolean =>
-    c.low >= z.bottom && c.low <= z.top * ABNEON_WHITE4H_TOUCH_ABOVE_TOP && c.close > z.top;
+function low20Of(candles4h: readonly Candle[]): number | null {
+  const n = candles4h.length;
+  if (n < ABNEON_LOW_BARS + 1) return null;
+  let m = Infinity;
+  for (let k = n - 1 - ABNEON_LOW_BARS; k < n - 1; k++) m = Math.min(m, candles4h[k]!.low);
+  return Number.isFinite(m) && m > 0 ? m : null;
+}
 
-/** Price part only (no volume request): the last closed 4H candle and its zone, or null. */
-export function white4hPriceCandidate(
-  candles4h: readonly Candle[],
-  zones: readonly SupportZone[],
-  nowMs: number,
-): White4hPrice | null {
+/** Price part only (no volume request): the last closed 4H candle green at the 20-day low, or null. */
+export function white4hPriceCandidate(candles4h: readonly Candle[], nowMs: number): White4hPrice | null {
   const c = candles4h.at(-1);
   if (!c) return null;
   const closeAt = c.time + H4;
   if (closeAt > nowMs || nowMs - closeAt > ABNEON_WHITE4H_FRESH_MS) return null;
   if (!(c.close > c.open)) return null;
-  const bodyPct = (c.close / c.open - 1) * 100;
-  if (!(bodyPct > ABNEON_WHITE4H_MIN_BODY_PCT) || bodyPct > ABNEON_WHITE4H_MAX_BODY_PCT) return null;
-  const hits = zones.filter(isBounce(c));
-  if (!hits.length) return null;
-  const zone = hits.sort((a, b) => b.top - a.top)[0]!;
+  const low20 = low20Of(candles4h);
+  if (low20 == null || !(c.low <= low20 * ABNEON_LOW_TOUCH)) return null;
   const range = c.high - c.low;
   return {
     candle: c,
     closeAt,
-    bodyPct,
-    lowerWickPct: range > 0 ? ((c.open - c.low) / range) * 100 : 0,
-    zone: { bottom: zone.bottom, top: zone.top, count: zone.count },
+    bodyPct: (c.close / c.open - 1) * 100,
+    lowerWickPct: range > 0 ? ((Math.min(c.open, c.close) - c.low) / range) * 100 : 0,
+    low20,
+    lowAboveLow20Pct: Math.round((c.low / low20 - 1) * 10000) / 100,
+    zone: { bottom: low20, top: low20, count: 0 },
   };
 }
 
@@ -94,13 +109,35 @@ export function white4hColour(
   return lucyColour(series, series.length - 1);
 }
 
-/**
- * Owner 2026-12-06 (PDB): why the last closed 4H candle is not an ABNeon v4 entry by price (the volume colour is
- * checked after this). null when the price part qualifies.
- */
+/** Owner 2026-12-17: candle volume (futures + spot) / mean of the previous 120 candles; null without full data. */
+export function white4hVolRatio(
+  time: number,
+  fut: ReadonlyMap<number, number> | null,
+  spot: ReadonlyMap<number, number> | null,
+): number | null {
+  if (!fut) return null;
+  const v = (t: number) => {
+    const f = fut.get(t);
+    return f != null && f > 0 ? f + Math.max(0, spot?.get(t) ?? 0) : null;
+  };
+  const cur = v(time);
+  if (cur == null) return null;
+  let sum = 0;
+  let n = 0;
+  for (let k = 1; k <= ABNEON_LOW_BARS; k++) {
+    const x = v(time - k * H4);
+    if (x != null) {
+      sum += x;
+      n++;
+    }
+  }
+  if (n < 100 || !(sum > 0)) return null;
+  return Math.round((cur / (sum / n)) * 100) / 100;
+}
+
+/** Why the last closed 4H candle is not an ABNeon v3 entry by price (volume is checked after this); null = qualifies. */
 export function white4hPriceVerdict(
   candles4h: readonly Candle[],
-  zones: readonly SupportZone[],
   nowMs: number,
 ): { reason: string; kind: "rejected" | "deferred"; evidence: Record<string, unknown> } | null {
   const c = candles4h.at(-1);
@@ -117,24 +154,16 @@ export function white4hPriceVerdict(
   const bodyPct = Math.round((c.close / c.open - 1) * 10000) / 100;
   const base = { candle4hAt: new Date(c.time).toISOString(), open: c.open, high: c.high, low: c.low, close: c.close, bodyPct };
   if (!(c.close > c.open)) return { reason: "abneon_v4_red_4h", kind: "rejected", evidence: base };
-  if (!(bodyPct > ABNEON_WHITE4H_MIN_BODY_PCT)) return { reason: "abneon_v4_body_le_3pct", kind: "rejected", evidence: base };
-  if (bodyPct > ABNEON_WHITE4H_MAX_BODY_PCT) return { reason: "abneon_v4_body_gt_10pct", kind: "rejected", evidence: base };
-  if (!zones.length) return { reason: "abneon_v4_no_zones", kind: "rejected", evidence: base };
-  const hits = zones.filter(isBounce(c));
-  if (hits.length) return null;
-  const below = [...zones].filter((z) => z.bottom <= c.close).sort((a, b) => b.top - a.top)[0] ?? null;
-  const above = [...zones].filter((z) => z.bottom > c.close).sort((a, b) => a.bottom - b.bottom)[0] ?? null;
-  return {
-    reason: "abneon_v4_no_bounce",
-    kind: "rejected",
-    evidence: {
-      ...base,
-      zoneBelow: below
-        ? { bottom: below.bottom, top: below.top, pivots: below.count, lowAboveTopPct: Math.round((c.low / below.top - 1) * 10000) / 100 }
-        : null,
-      zoneAbove: above ? { bottom: above.bottom, top: above.top, pivots: above.count, distancePct: Math.round((above.bottom / c.close - 1) * 10000) / 100 } : null,
-    },
-  };
+  const low20 = low20Of(candles4h);
+  if (low20 == null) return { reason: "abneon_v4_no_history", kind: "rejected", evidence: { ...base, candles: candles4h.length } };
+  if (!(c.low <= low20 * ABNEON_LOW_TOUCH)) {
+    return {
+      reason: "abneon_v4_not_at_20d_low",
+      kind: "rejected",
+      evidence: { ...base, low20, lowAboveLow20Pct: Math.round((c.low / low20 - 1) * 10000) / 100 },
+    };
+  }
+  return null;
 }
 
 /**

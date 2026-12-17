@@ -172,7 +172,8 @@ export function buildSignalManagementLine(
   // Owner 2026-12-07: ABNeon — +5% notice, B.U. +10%, trailing from +20% at 10 p.p. under the peak (Stealth exit; the +8%
   // take is gone); no take at the nearest resistance; cancel on a 4H close under the level.
   if (sentimentKey === "neon_support_bounce") {
-    return `🛡 <b>Сопровождение:</b> БУ с +${beActivation}% · трейлинг с +${exitProfile.trailingActivation}% на ${exitProfile.trailingGap} п.п. ниже пика · отмена, если 4H закроется под уровнем`;
+    // Owner 2026-12-17 (ABNeon v3, white 4H at the 20-day low): no cancel on a 4H close under the level — max 4 days.
+    return `🛡 <b>Сопровождение:</b> БУ с +${beActivation}% · трейлинг с +${exitProfile.trailingActivation}% на ${exitProfile.trailingGap} п.п. ниже пика · максимум 4 дня`;
   }
   // Owner 2026-12-12: IB («импульс в пампе») — B.U. +5%, trailing from +10% at 5 p.p., 4 days; no core take.
   if (sentimentKey === "impulse_buy") {
