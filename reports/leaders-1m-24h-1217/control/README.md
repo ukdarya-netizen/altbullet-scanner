@@ -44,7 +44,7 @@ Four-hour exclusion uses the maximum next-four-hour hourly high relative to the 
 | SNX | SNX-USDT | Synthetix | havven | $67,205,988 | 3.88% | 2026-12-14T17:00:00.000Z | 2026-12-15T19:00:00.000Z | 16 | 9 | 448 | 4.61 MiB | `snx.jsonl.gz` | `74d7c9f9b382` |
 | STONK | STONK-USDT | STONK | stonk-3 | $45,401,569 | 11.38% | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | 9 | 2 | 198 | 1.57 MiB | `stonk.jsonl.gz` | `ccd001c4a267` |
 | ZETA | ZETA-USDT | ZetaChain | zetachain | $39,542,753 | 8.04% | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | 14 | 11 | 596 | 8.35 MiB | `zeta.jsonl.gz` | `1e3d6c8941c6` |
-| ILV | ILV-USDT | Illuvium | illuvium | $16,576,011 | 4.15% | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | pending | pending | pending | pending | pending | pending |
+| ILV | ILV-USDT | Illuvium | illuvium | $16,576,011 | 4.15% | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | 10 | 6 | 269 | 2.80 MiB | `ilv.jsonl.gz` | `7bc5a244a634` |
 | YGG | YGG-USDT | Yield Guild Games | yield-guild-games | $17,004,819 | 3.55% | 2026-12-15T03:00:00.000Z | 2026-12-16T05:00:00.000Z | pending | pending | pending | pending | pending | pending |
 | ORDI | ORDI-USDT | ORDI | ordinals | $47,737,135 | 3.46% | 2026-12-13T07:00:00.000Z | 2026-12-14T09:00:00.000Z | pending | pending | pending | pending | pending | pending |
 | ELSA | ELSA-USDT | HeyElsa | elsa | $35,155,644 | 9.18% | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | pending | pending | pending | pending | pending | pending |
@@ -59,7 +59,7 @@ Four-hour exclusion uses the maximum next-four-hour hourly high relative to the 
 | ZEREBRO | ZEREBRO-USDT | Zerebro | zerebro | $24,609,134 | 9.21% | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | pending | pending | pending | pending | pending | pending |
 | RIF | RIF-USDT | Rootstock Infrastructure Framework | rif-token | $37,893,173 | 12.10% | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | pending | pending | pending | pending | pending | pending |
 
-Pending in random selection order: ILV, YGG, ORDI, ELSA, FIDA, SLX, CHIP, W, C, SOMI, ASTR, QTUM, ZEREBRO, RIF.
+Pending in random selection order: YGG, ORDI, ELSA, FIDA, SLX, CHIP, W, C, SOMI, ASTR, QTUM, ZEREBRO, RIF.
 
 ## Per-series results
 
@@ -1001,3 +1001,151 @@ Pending in random selection order: ILV, YGG, ORDI, ELSA, FIDA, SLX, CHIP, W, C, 
 | ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Upbit | ZETA-USDT | orderbook_ask_bids | range=10 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
 | ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Upbit | ZETA-USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
 | ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Upbit | ZETA-USDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | Binance | ILVUSDT | price_ohlc | — | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | Binance | ILVUSDT | open_interest_ohlc_usd | — | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | Binance | ILVUSDT | liquidation_usd | — | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | Binance | ILVUSDT | taker_buy_sell_usd | — | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | Binance | ILVUSDT | orderbook_ask_bids | range=1 | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | Binance | ILVUSDT | orderbook_ask_bids | range=2 | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | Binance | ILVUSDT | orderbook_ask_bids | range=5 | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | Binance | ILVUSDT | orderbook_ask_bids | range=10 | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | Binance | ILVUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | Binance | ILVUSDT | large_limit_order_history | state=3 | 2026-12-13T05:09:13Z | 2026-12-13T15:58:07Z | 8 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | BingX | ILV-USDT | price_ohlc | — | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | BingX | ILV-USDT | open_interest_ohlc_usd | — | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | BingX | ILV-USDT | liquidation_usd | — | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | BingX | ILV-USDT | taker_buy_sell_usd | — | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | BingX | ILV-USDT | orderbook_ask_bids | range=1 | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | BingX | ILV-USDT | orderbook_ask_bids | range=2 | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | BingX | ILV-USDT | orderbook_ask_bids | range=5 | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | BingX | ILV-USDT | orderbook_ask_bids | range=10 | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | BingX | ILV-USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | BingX | ILV-USDT | large_limit_order_history | state=3 | 2026-12-12T17:00:02Z | 2026-12-13T18:59:26Z | 2699 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | Bitget | ILVUSDT_UMCBL | price_ohlc | — | 2026-12-12T18:03:00Z | 2026-12-13T18:59:00Z | 1477 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | Bitget | ILVUSDT_UMCBL | open_interest_ohlc_usd | — | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | Bitget | ILVUSDT_UMCBL | liquidation_usd | — | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | Bitget | ILVUSDT_UMCBL | taker_buy_sell_usd | — | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | Bitget | ILVUSDT_UMCBL | orderbook_ask_bids | range=1 | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | Bitget | ILVUSDT_UMCBL | orderbook_ask_bids | range=2 | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | Bitget | ILVUSDT_UMCBL | orderbook_ask_bids | range=5 | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | Bitget | ILVUSDT_UMCBL | orderbook_ask_bids | range=10 | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | Bitget | ILVUSDT_UMCBL | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | Bitget | ILVUSDT_UMCBL | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | Bitunix | ILVUSDT | price_ohlc | — | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | Bitunix | ILVUSDT | open_interest_ohlc_usd | — | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | Bitunix | ILVUSDT | liquidation_usd | — | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | Bitunix | ILVUSDT | taker_buy_sell_usd | — | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | Bitunix | ILVUSDT | orderbook_ask_bids | range=1 | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | Bitunix | ILVUSDT | orderbook_ask_bids | range=2 | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | Bitunix | ILVUSDT | orderbook_ask_bids | range=5 | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | Bitunix | ILVUSDT | orderbook_ask_bids | range=10 | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | Bitunix | ILVUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | Bitunix | ILVUSDT | large_limit_order_history | state=3 | 2026-12-13T15:54:52Z | 2026-12-13T18:24:51Z | 279 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | Bybit | ILVUSDT | price_ohlc | — | 2026-12-12T17:02:00Z | 2026-12-13T18:59:00Z | 1558 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | Bybit | ILVUSDT | open_interest_ohlc_usd | — | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | Bybit | ILVUSDT | liquidation_usd | — | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | Bybit | ILVUSDT | taker_buy_sell_usd | — | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | Bybit | ILVUSDT | orderbook_ask_bids | range=1 | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | Bybit | ILVUSDT | orderbook_ask_bids | range=2 | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | Bybit | ILVUSDT | orderbook_ask_bids | range=5 | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | Bybit | ILVUSDT | orderbook_ask_bids | range=10 | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | Bybit | ILVUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | Bybit | ILVUSDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | Gate | ILV_USDT | price_ohlc | — | 2026-12-12T20:34:00Z | 2026-12-13T18:59:00Z | 1305 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | Gate | ILV_USDT | open_interest_ohlc_usd | — | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | Gate | ILV_USDT | liquidation_usd | — | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | Gate | ILV_USDT | taker_buy_sell_usd | — | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | Gate | ILV_USDT | orderbook_ask_bids | range=1 | 2026-12-12T17:04:00Z | 2026-12-13T18:59:00Z | 1556 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | Gate | ILV_USDT | orderbook_ask_bids | range=2 | 2026-12-12T17:04:00Z | 2026-12-13T18:59:00Z | 1556 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | Gate | ILV_USDT | orderbook_ask_bids | range=5 | 2026-12-12T17:04:00Z | 2026-12-13T18:59:00Z | 1556 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | Gate | ILV_USDT | orderbook_ask_bids | range=10 | 2026-12-12T17:04:00Z | 2026-12-13T18:59:00Z | 1556 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | Gate | ILV_USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | Gate | ILV_USDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | Hyperliquid | ILV-USD | price_ohlc | — | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | Hyperliquid | ILV-USD | open_interest_ohlc_usd | — | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | Hyperliquid | ILV-USD | liquidation_usd | — | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | Hyperliquid | ILV-USD | taker_buy_sell_usd | — | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | Hyperliquid | ILV-USD | orderbook_ask_bids | range=1 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | Hyperliquid | ILV-USD | orderbook_ask_bids | range=2 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | Hyperliquid | ILV-USD | orderbook_ask_bids | range=5 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | Hyperliquid | ILV-USD | orderbook_ask_bids | range=10 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | Hyperliquid | ILV-USD | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | Hyperliquid | ILV-USD | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | KuCoin | ILVUSDTM | price_ohlc | — | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | KuCoin | ILVUSDTM | open_interest_ohlc_usd | — | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | KuCoin | ILVUSDTM | liquidation_usd | — | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | KuCoin | ILVUSDTM | taker_buy_sell_usd | — | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | KuCoin | ILVUSDTM | orderbook_ask_bids | range=1 | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | KuCoin | ILVUSDTM | orderbook_ask_bids | range=2 | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | KuCoin | ILVUSDTM | orderbook_ask_bids | range=5 | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | KuCoin | ILVUSDTM | orderbook_ask_bids | range=10 | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | KuCoin | ILVUSDTM | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | KuCoin | ILVUSDTM | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | LBank | ILVUSDT | price_ohlc | — | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | LBank | ILVUSDT | open_interest_ohlc_usd | — | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | LBank | ILVUSDT | liquidation_usd | — | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | LBank | ILVUSDT | taker_buy_sell_usd | — | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | LBank | ILVUSDT | orderbook_ask_bids | range=1 | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | LBank | ILVUSDT | orderbook_ask_bids | range=2 | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | LBank | ILVUSDT | orderbook_ask_bids | range=5 | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | LBank | ILVUSDT | orderbook_ask_bids | range=10 | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | LBank | ILVUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | LBank | ILVUSDT | large_limit_order_history | state=3 | 2026-12-13T01:20:55Z | 2026-12-13T16:38:01Z | 2 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | MEXC | ILV_USDT | price_ohlc | — | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | MEXC | ILV_USDT | open_interest_ohlc_usd | — | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | MEXC | ILV_USDT | liquidation_usd | — | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | MEXC | ILV_USDT | taker_buy_sell_usd | — | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | MEXC | ILV_USDT | orderbook_ask_bids | range=1 | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | MEXC | ILV_USDT | orderbook_ask_bids | range=2 | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | MEXC | ILV_USDT | orderbook_ask_bids | range=5 | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | MEXC | ILV_USDT | orderbook_ask_bids | range=10 | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | MEXC | ILV_USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | futures | MEXC | ILV_USDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | spot | Binance | ILVUSDT | price_ohlc | — | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | spot | Binance | ILVUSDT | taker_buy_sell_usd | — | 2026-12-12T17:12:00Z | 2026-12-13T18:58:00Z | 521 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | spot | Binance | ILVUSDT | orderbook_ask_bids | range=1 | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | spot | Binance | ILVUSDT | orderbook_ask_bids | range=2 | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | spot | Binance | ILVUSDT | orderbook_ask_bids | range=5 | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | spot | Binance | ILVUSDT | orderbook_ask_bids | range=10 | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | spot | Binance | ILVUSDT | large_limit_order_history | state=2 | 2026-12-13T17:52:09Z | 2026-12-13T18:46:11Z | 2 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | spot | Binance | ILVUSDT | large_limit_order_history | state=3 | 2026-12-13T18:13:17Z | 2026-12-13T18:15:10Z | 2 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | spot | Coinbase | ILV-USD | price_ohlc | — | 2026-12-12T17:25:00Z | 2026-12-13T18:59:00Z | 1535 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | spot | Coinbase | ILV-USD | taker_buy_sell_usd | — | 2026-12-12T17:25:00Z | 2026-12-13T18:34:00Z | 206 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | spot | Coinbase | ILV-USD | orderbook_ask_bids | range=1 | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | spot | Coinbase | ILV-USD | orderbook_ask_bids | range=2 | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | spot | Coinbase | ILV-USD | orderbook_ask_bids | range=5 | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | spot | Coinbase | ILV-USD | orderbook_ask_bids | range=10 | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | spot | Coinbase | ILV-USD | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | spot | Coinbase | ILV-USD | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | spot | Crypto.com | ILV_USD | price_ohlc | — | 2026-12-12T17:48:00Z | 2026-12-13T18:59:00Z | 1512 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | spot | Crypto.com | ILV_USD | taker_buy_sell_usd | — | 2026-12-12T17:48:00Z | 2026-12-13T17:55:00Z | 87 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | spot | Crypto.com | ILV_USD | orderbook_ask_bids | range=1 | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | spot | Crypto.com | ILV_USD | orderbook_ask_bids | range=2 | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | spot | Crypto.com | ILV_USD | orderbook_ask_bids | range=5 | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | spot | Crypto.com | ILV_USD | orderbook_ask_bids | range=10 | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | spot | Crypto.com | ILV_USD | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | spot | Crypto.com | ILV_USD | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | spot | Crypto.com | ILV_USDT | price_ohlc | — | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | spot | Crypto.com | ILV_USDT | taker_buy_sell_usd | — | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | spot | Crypto.com | ILV_USDT | orderbook_ask_bids | range=1 | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1558 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | spot | Crypto.com | ILV_USDT | orderbook_ask_bids | range=2 | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1558 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | spot | Crypto.com | ILV_USDT | orderbook_ask_bids | range=5 | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1558 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | spot | Crypto.com | ILV_USDT | orderbook_ask_bids | range=10 | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1558 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | spot | Crypto.com | ILV_USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | spot | Crypto.com | ILV_USDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | spot | Gate | ILV_USDT | price_ohlc | — | 2026-12-12T18:17:00Z | 2026-12-13T18:59:00Z | 1483 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | spot | Gate | ILV_USDT | taker_buy_sell_usd | — | 2026-12-12T18:17:00Z | 2026-12-13T18:37:00Z | 50 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | spot | Gate | ILV_USDT | orderbook_ask_bids | range=1 | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | spot | Gate | ILV_USDT | orderbook_ask_bids | range=2 | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | spot | Gate | ILV_USDT | orderbook_ask_bids | range=5 | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | spot | Gate | ILV_USDT | orderbook_ask_bids | range=10 | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | spot | Gate | ILV_USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | spot | Gate | ILV_USDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | spot | OKX | ILV-USDT | price_ohlc | — | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | spot | OKX | ILV-USDT | taker_buy_sell_usd | — | 2026-12-12T17:20:00Z | 2026-12-13T18:58:00Z | 166 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | spot | OKX | ILV-USDT | orderbook_ask_bids | range=1 | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | spot | OKX | ILV-USDT | orderbook_ask_bids | range=2 | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | spot | OKX | ILV-USDT | orderbook_ask_bids | range=5 | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | spot | OKX | ILV-USDT | orderbook_ask_bids | range=10 | 2026-12-12T17:00:00Z | 2026-12-13T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | spot | OKX | ILV-USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ILV | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | spot | OKX | ILV-USDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
