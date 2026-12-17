@@ -42,7 +42,7 @@ Four-hour exclusion uses the maximum next-four-hour hourly high relative to the 
 | STAR | STAR-USDT | Starpower | starpower | $12,754,362 | 9.88% | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | 7 | 2 | 156 | 1.22 MiB | `star.jsonl.gz` | `54cc05b716cb` |
 | GPS | GPS-USDT | GoPlus Security | goplus-security | $41,940,859 | 9.18% | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | 14 | 4 | 337 | 3.65 MiB | `gps.jsonl.gz` | `9f0c51cb7c59` |
 | SNX | SNX-USDT | Synthetix | havven | $67,205,988 | 3.88% | 2026-12-14T17:00:00.000Z | 2026-12-15T19:00:00.000Z | 16 | 9 | 448 | 4.61 MiB | `snx.jsonl.gz` | `74d7c9f9b382` |
-| STONK | STONK-USDT | STONK | stonk-3 | $45,401,569 | 11.38% | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | pending | pending | pending | pending | pending | pending |
+| STONK | STONK-USDT | STONK | stonk-3 | $45,401,569 | 11.38% | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | 9 | 2 | 198 | 1.57 MiB | `stonk.jsonl.gz` | `ccd001c4a267` |
 | ZETA | ZETA-USDT | ZetaChain | zetachain | $39,542,753 | 8.04% | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | pending | pending | pending | pending | pending | pending |
 | ILV | ILV-USDT | Illuvium | illuvium | $16,576,011 | 4.15% | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | pending | pending | pending | pending | pending | pending |
 | YGG | YGG-USDT | Yield Guild Games | yield-guild-games | $17,004,819 | 3.55% | 2026-12-15T03:00:00.000Z | 2026-12-16T05:00:00.000Z | pending | pending | pending | pending | pending | pending |
@@ -59,7 +59,7 @@ Four-hour exclusion uses the maximum next-four-hour hourly high relative to the 
 | ZEREBRO | ZEREBRO-USDT | Zerebro | zerebro | $24,609,134 | 9.21% | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | pending | pending | pending | pending | pending | pending |
 | RIF | RIF-USDT | Rootstock Infrastructure Framework | rif-token | $37,893,173 | 12.10% | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | pending | pending | pending | pending | pending | pending |
 
-Pending in random selection order: STONK, ZETA, ILV, YGG, ORDI, ELSA, FIDA, SLX, CHIP, W, C, SOMI, ASTR, QTUM, ZEREBRO, RIF.
+Pending in random selection order: ZETA, ILV, YGG, ORDI, ELSA, FIDA, SLX, CHIP, W, C, SOMI, ASTR, QTUM, ZEREBRO, RIF.
 
 ## Per-series results
 
@@ -667,3 +667,109 @@ Pending in random selection order: STONK, ZETA, ILV, YGG, ORDI, ELSA, FIDA, SLX,
 | SNX | 2026-12-14T17:00:00.000Z | 2026-12-15T19:00:00.000Z | spot | OKX | SNX-USDT | orderbook_ask_bids | range=10 | 2026-12-14T17:00:00Z | 2026-12-15T18:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
 | SNX | 2026-12-14T17:00:00.000Z | 2026-12-15T19:00:00.000Z | spot | OKX | SNX-USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
 | SNX | 2026-12-14T17:00:00.000Z | 2026-12-15T19:00:00.000Z | spot | OKX | SNX-USDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | Aster | STONKUSDT | price_ohlc | — | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | Aster | STONKUSDT | open_interest_ohlc_usd | — | 2026-12-14T16:00:00Z | 2026-12-15T17:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | Aster | STONKUSDT | liquidation_usd | — | 2026-12-14T16:00:00Z | 2026-12-15T17:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | Aster | STONKUSDT | taker_buy_sell_usd | — | 2026-12-14T16:00:00Z | 2026-12-15T17:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | Aster | STONKUSDT | orderbook_ask_bids | range=1 | 2026-12-14T16:35:00Z | 2026-12-15T17:59:00Z | 1412 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | Aster | STONKUSDT | orderbook_ask_bids | range=2 | 2026-12-14T16:35:00Z | 2026-12-15T17:59:00Z | 1412 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | Aster | STONKUSDT | orderbook_ask_bids | range=5 | 2026-12-14T16:35:00Z | 2026-12-15T17:59:00Z | 1412 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | Aster | STONKUSDT | orderbook_ask_bids | range=10 | 2026-12-14T16:35:00Z | 2026-12-15T17:59:00Z | 1412 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | Aster | STONKUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | Aster | STONKUSDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | BingX | STONK-USDT | price_ohlc | — | 2026-12-14T16:00:00Z | 2026-12-15T17:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | BingX | STONK-USDT | open_interest_ohlc_usd | — | 2026-12-14T16:00:00Z | 2026-12-15T17:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | BingX | STONK-USDT | liquidation_usd | — | 2026-12-14T16:00:00Z | 2026-12-15T17:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | BingX | STONK-USDT | taker_buy_sell_usd | — | 2026-12-14T16:00:00Z | 2026-12-15T17:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | BingX | STONK-USDT | orderbook_ask_bids | range=1 | 2026-12-14T16:00:00Z | 2026-12-15T17:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | BingX | STONK-USDT | orderbook_ask_bids | range=2 | 2026-12-14T16:00:00Z | 2026-12-15T17:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | BingX | STONK-USDT | orderbook_ask_bids | range=5 | 2026-12-14T16:00:00Z | 2026-12-15T17:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | BingX | STONK-USDT | orderbook_ask_bids | range=10 | 2026-12-14T16:00:00Z | 2026-12-15T17:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | BingX | STONK-USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | BingX | STONK-USDT | large_limit_order_history | state=3 | 2026-12-14T16:02:37Z | 2026-12-15T17:59:46Z | 1327 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | Bitget | STONKUSDT_UMCBL | price_ohlc | — | 2026-12-14T16:00:00Z | 2026-12-15T17:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | Bitget | STONKUSDT_UMCBL | open_interest_ohlc_usd | — | 2026-12-14T16:00:00Z | 2026-12-15T17:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | Bitget | STONKUSDT_UMCBL | liquidation_usd | — | 2026-12-14T16:00:00Z | 2026-12-15T17:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | Bitget | STONKUSDT_UMCBL | taker_buy_sell_usd | — | 2026-12-14T16:00:00Z | 2026-12-15T17:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | Bitget | STONKUSDT_UMCBL | orderbook_ask_bids | range=1 | 2026-12-14T16:00:00Z | 2026-12-15T17:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | Bitget | STONKUSDT_UMCBL | orderbook_ask_bids | range=2 | 2026-12-14T16:00:00Z | 2026-12-15T17:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | Bitget | STONKUSDT_UMCBL | orderbook_ask_bids | range=5 | 2026-12-14T16:00:00Z | 2026-12-15T17:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | Bitget | STONKUSDT_UMCBL | orderbook_ask_bids | range=10 | 2026-12-14T16:00:00Z | 2026-12-15T17:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | Bitget | STONKUSDT_UMCBL | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | Bitget | STONKUSDT_UMCBL | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | Bybit | STONKUSDT | price_ohlc | — | 2026-12-14T16:00:00Z | 2026-12-15T17:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | Bybit | STONKUSDT | open_interest_ohlc_usd | — | 2026-12-14T16:00:00Z | 2026-12-15T17:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | Bybit | STONKUSDT | liquidation_usd | — | 2026-12-14T16:00:00Z | 2026-12-15T17:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | Bybit | STONKUSDT | taker_buy_sell_usd | — | 2026-12-14T16:00:00Z | 2026-12-15T17:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | Bybit | STONKUSDT | orderbook_ask_bids | range=1 | 2026-12-14T16:00:00Z | 2026-12-15T17:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | Bybit | STONKUSDT | orderbook_ask_bids | range=2 | 2026-12-14T16:00:00Z | 2026-12-15T17:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | Bybit | STONKUSDT | orderbook_ask_bids | range=5 | 2026-12-14T16:00:00Z | 2026-12-15T17:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | Bybit | STONKUSDT | orderbook_ask_bids | range=10 | 2026-12-14T16:00:00Z | 2026-12-15T17:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | Bybit | STONKUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | Bybit | STONKUSDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | Gate | STONK_USDT | price_ohlc | — | 2026-12-14T16:05:00Z | 2026-12-15T17:59:00Z | 1553 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | Gate | STONK_USDT | open_interest_ohlc_usd | — | 2026-12-14T16:00:00Z | 2026-12-15T17:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | Gate | STONK_USDT | liquidation_usd | — | 2026-12-14T16:00:00Z | 2026-12-15T17:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | Gate | STONK_USDT | taker_buy_sell_usd | — | 2026-12-14T16:00:00Z | 2026-12-15T17:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | Gate | STONK_USDT | orderbook_ask_bids | range=1 | 2026-12-14T16:00:00Z | 2026-12-15T17:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | Gate | STONK_USDT | orderbook_ask_bids | range=2 | 2026-12-14T16:00:00Z | 2026-12-15T17:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | Gate | STONK_USDT | orderbook_ask_bids | range=5 | 2026-12-14T16:00:00Z | 2026-12-15T17:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | Gate | STONK_USDT | orderbook_ask_bids | range=10 | 2026-12-14T16:00:00Z | 2026-12-15T17:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | Gate | STONK_USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | Gate | STONK_USDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | Hotcoin | STONKUSDT | price_ohlc | — | 2026-12-14T16:00:00Z | 2026-12-15T17:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | Hotcoin | STONKUSDT | open_interest_ohlc_usd | — | 2026-12-14T16:00:00Z | 2026-12-15T17:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | Hotcoin | STONKUSDT | liquidation_usd | — | 2026-12-14T16:00:00Z | 2026-12-15T17:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | Hotcoin | STONKUSDT | taker_buy_sell_usd | — | 2026-12-14T16:00:00Z | 2026-12-15T17:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | Hotcoin | STONKUSDT | orderbook_ask_bids | range=1 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | Hotcoin | STONKUSDT | orderbook_ask_bids | range=2 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | Hotcoin | STONKUSDT | orderbook_ask_bids | range=5 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | Hotcoin | STONKUSDT | orderbook_ask_bids | range=10 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | Hotcoin | STONKUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | Hotcoin | STONKUSDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | LBank | STONKUSDT | price_ohlc | — | 2026-12-15T05:01:00Z | 2026-12-15T17:59:00Z | 779 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | LBank | STONKUSDT | open_interest_ohlc_usd | — | 2026-12-14T16:00:00Z | 2026-12-15T17:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | LBank | STONKUSDT | liquidation_usd | — | 2026-12-14T16:00:00Z | 2026-12-15T17:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | LBank | STONKUSDT | taker_buy_sell_usd | — | 2026-12-14T16:00:00Z | 2026-12-15T17:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | LBank | STONKUSDT | orderbook_ask_bids | range=1 | 2026-12-14T18:27:00Z | 2026-12-15T17:59:00Z | 1205 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | LBank | STONKUSDT | orderbook_ask_bids | range=2 | 2026-12-14T18:27:00Z | 2026-12-15T17:59:00Z | 1205 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | LBank | STONKUSDT | orderbook_ask_bids | range=5 | 2026-12-14T18:27:00Z | 2026-12-15T17:59:00Z | 1205 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | LBank | STONKUSDT | orderbook_ask_bids | range=10 | 2026-12-14T18:27:00Z | 2026-12-15T17:59:00Z | 1205 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | LBank | STONKUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | LBank | STONKUSDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | Lighter | STONK-USDC | price_ohlc | — | 2026-12-14T16:00:00Z | 2026-12-15T17:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | Lighter | STONK-USDC | open_interest_ohlc_usd | — | 2026-12-14T16:00:00Z | 2026-12-15T17:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | Lighter | STONK-USDC | liquidation_usd | — | 2026-12-14T16:00:00Z | 2026-12-15T17:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | Lighter | STONK-USDC | taker_buy_sell_usd | — | 2026-12-14T16:00:00Z | 2026-12-15T17:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | Lighter | STONK-USDC | orderbook_ask_bids | range=1 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | Lighter | STONK-USDC | orderbook_ask_bids | range=2 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | Lighter | STONK-USDC | orderbook_ask_bids | range=5 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | Lighter | STONK-USDC | orderbook_ask_bids | range=10 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | Lighter | STONK-USDC | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | Lighter | STONK-USDC | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 1 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | MEXC | STONK_USDT | price_ohlc | — | 2026-12-14T16:00:00Z | 2026-12-15T17:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | MEXC | STONK_USDT | open_interest_ohlc_usd | — | 2026-12-14T16:00:00Z | 2026-12-15T17:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | MEXC | STONK_USDT | liquidation_usd | — | 2026-12-14T16:00:00Z | 2026-12-15T17:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | MEXC | STONK_USDT | taker_buy_sell_usd | — | 2026-12-14T16:00:00Z | 2026-12-15T17:59:00Z | 1560 | 0 | 0 | 0 | 0 | 1 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | MEXC | STONK_USDT | orderbook_ask_bids | range=1 | 2026-12-14T16:00:00Z | 2026-12-15T17:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | MEXC | STONK_USDT | orderbook_ask_bids | range=2 | 2026-12-14T16:00:00Z | 2026-12-15T17:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | MEXC | STONK_USDT | orderbook_ask_bids | range=5 | 2026-12-14T16:00:00Z | 2026-12-15T17:59:00Z | 1560 | 0 | 0 | 0 | 0 | 1 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | MEXC | STONK_USDT | orderbook_ask_bids | range=10 | 2026-12-14T16:00:00Z | 2026-12-15T17:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | MEXC | STONK_USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | futures | MEXC | STONK_USDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | spot | Crypto.com | STONK_USD | price_ohlc | — | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | spot | Crypto.com | STONK_USD | taker_buy_sell_usd | — | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | spot | Crypto.com | STONK_USD | orderbook_ask_bids | range=1 | 2026-12-14T16:00:00Z | 2026-12-15T17:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | spot | Crypto.com | STONK_USD | orderbook_ask_bids | range=2 | 2026-12-14T16:00:00Z | 2026-12-15T17:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | spot | Crypto.com | STONK_USD | orderbook_ask_bids | range=5 | 2026-12-14T16:00:00Z | 2026-12-15T17:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | spot | Crypto.com | STONK_USD | orderbook_ask_bids | range=10 | 2026-12-14T16:00:00Z | 2026-12-15T17:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | spot | Crypto.com | STONK_USD | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | spot | Crypto.com | STONK_USD | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | spot | Gate | STONK_USDT | price_ohlc | — | 2026-12-14T16:00:00Z | 2026-12-15T17:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | spot | Gate | STONK_USDT | taker_buy_sell_usd | — | 2026-12-14T16:00:00Z | 2026-12-15T17:57:00Z | 663 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | spot | Gate | STONK_USDT | orderbook_ask_bids | range=1 | 2026-12-14T16:00:00Z | 2026-12-15T17:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | spot | Gate | STONK_USDT | orderbook_ask_bids | range=2 | 2026-12-14T16:00:00Z | 2026-12-15T17:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | spot | Gate | STONK_USDT | orderbook_ask_bids | range=5 | 2026-12-14T16:00:00Z | 2026-12-15T17:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | spot | Gate | STONK_USDT | orderbook_ask_bids | range=10 | 2026-12-14T16:00:00Z | 2026-12-15T17:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | spot | Gate | STONK_USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | spot | Gate | STONK_USDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
