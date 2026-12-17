@@ -2,7 +2,7 @@
 
 - Branch: https://github.com/ukdarya-netizen/altbullet-scanner/tree/leaders-1m-1217/reports/leaders-1m-1217
 - Snapshot started: 2026-12-17T14:20:56.873187+00:00
-- Last update: 2026-12-17T14:39:32Z
+- Last update: 2026-12-17T14:41:09Z
 - Timezone: UTC; each requested window starts 3 hours before the supplied signal time and ends 1 hour after it (end exclusive).
 - Source: saved CoinGlass `supported-exchange-pairs` responses, reused without an extra lookup; raw responses are in `supported_exchange_pairs_raw.jsonl.gz`.
 - GATO and ICEBERG are intentionally omitted as requested because their data is no longer available.
@@ -26,6 +26,7 @@
 | POWER | 2026-12-15T14:30:00Z | 2026-12-15 11:30:00 UTC | 2026-12-15 15:30:00 UTC | 11 | 11 | 3 | 4 | 82 | `power.jsonl.gz` | `c00c669660b8` |
 | BASED | 2026-12-15T17:15:00Z | 2026-12-15 14:15:00 UTC | 2026-12-15 18:15:00 UTC | 15 | 15 | 5 | 6 | 112 | `based.jsonl.gz` | `5c1a5756c933` |
 | CLO | 2026-12-16T03:00:00Z | 2026-12-16 00:00:00 UTC | 2026-12-16 04:00:00 UTC | 9 | 9 | 1 | 2 | 59 | `clo.jsonl.gz` | `e1784a95c114` |
+| SENT | 2026-12-16T10:45:00Z | 2026-12-16 07:45:00 UTC | 2026-12-16 11:45:00 UTC | 14 | 14 | 9 | 10 | 143 | `sent.jsonl.gz` | `4c101b44ce51` |
 
 ## Per-series results
 
@@ -561,6 +562,126 @@
 | CLO | futures | MEXC | CLO_USDT | taker | — | 2026-12-16 00:00:00 UTC | 2026-12-16 03:59:00 UTC | 240 | 0 | 0 |
 | CLO | futures | MEXC | CLO_USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
 | CLO | futures | MEXC | CLO_USDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| SENT | spot | Binance | SENTUSDT | orderbook | range=1 | 2026-12-16 07:45:00 UTC | 2026-12-16 11:44:00 UTC | 240 | 0 | 0 |
+| SENT | spot | Binance | SENTUSDT | orderbook | range=2 | 2026-12-16 07:45:00 UTC | 2026-12-16 11:44:00 UTC | 240 | 0 | 0 |
+| SENT | spot | Binance | SENTUSDT | taker | — | 2026-12-16 07:45:00 UTC | 2026-12-16 11:44:00 UTC | 233 | 0 | 0 |
+| SENT | spot | Binance | SENTUSDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| SENT | spot | Binance | SENTUSDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| SENT | spot | Bitget | SENTUSDT | orderbook | range=1 | 2026-12-16 07:45:00 UTC | 2026-12-16 11:44:00 UTC | 240 | 0 | 0 |
+| SENT | spot | Bitget | SENTUSDT | orderbook | range=2 | 2026-12-16 07:45:00 UTC | 2026-12-16 11:44:00 UTC | 240 | 0 | 0 |
+| SENT | spot | Bitget | SENTUSDT | taker | — | 2026-12-16 07:46:00 UTC | 2026-12-16 11:44:00 UTC | 152 | 0 | 0 |
+| SENT | spot | Bitget | SENTUSDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| SENT | spot | Bitget | SENTUSDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| SENT | spot | Bybit | SENTUSDT | orderbook | range=1 | 2026-12-16 07:45:00 UTC | 2026-12-16 11:44:00 UTC | 240 | 0 | 0 |
+| SENT | spot | Bybit | SENTUSDT | orderbook | range=2 | 2026-12-16 07:45:00 UTC | 2026-12-16 11:44:00 UTC | 240 | 0 | 0 |
+| SENT | spot | Bybit | SENTUSDT | taker | — | 2026-12-16 07:45:00 UTC | 2026-12-16 11:44:00 UTC | 198 | 0 | 0 |
+| SENT | spot | Bybit | SENTUSDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| SENT | spot | Bybit | SENTUSDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| SENT | spot | Coinbase | SENT-USD | orderbook | range=1 | 2026-12-16 07:45:00 UTC | 2026-12-16 11:44:00 UTC | 240 | 0 | 0 |
+| SENT | spot | Coinbase | SENT-USD | orderbook | range=2 | 2026-12-16 07:45:00 UTC | 2026-12-16 11:44:00 UTC | 240 | 0 | 0 |
+| SENT | spot | Coinbase | SENT-USD | taker | — | 2026-12-16 07:45:00 UTC | 2026-12-16 11:42:00 UTC | 153 | 0 | 0 |
+| SENT | spot | Coinbase | SENT-USD | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| SENT | spot | Coinbase | SENT-USD | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| SENT | spot | Crypto.com | SENT_USD | orderbook | range=1 | 2026-12-16 07:45:00 UTC | 2026-12-16 11:44:00 UTC | 240 | 0 | 0 |
+| SENT | spot | Crypto.com | SENT_USD | orderbook | range=2 | 2026-12-16 07:45:00 UTC | 2026-12-16 11:44:00 UTC | 240 | 0 | 0 |
+| SENT | spot | Crypto.com | SENT_USD | taker | — | — | — | 0 | 1 | 0 |
+| SENT | spot | Crypto.com | SENT_USD | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| SENT | spot | Crypto.com | SENT_USD | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| SENT | spot | Gate | SENT_USDT | orderbook | range=1 | 2026-12-16 07:45:00 UTC | 2026-12-16 11:44:00 UTC | 240 | 0 | 0 |
+| SENT | spot | Gate | SENT_USDT | orderbook | range=2 | 2026-12-16 07:45:00 UTC | 2026-12-16 11:44:00 UTC | 240 | 0 | 0 |
+| SENT | spot | Gate | SENT_USDT | taker | — | 2026-12-16 07:46:00 UTC | 2026-12-16 11:44:00 UTC | 166 | 0 | 0 |
+| SENT | spot | Gate | SENT_USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| SENT | spot | Gate | SENT_USDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| SENT | spot | Kraken | SENT/USD | orderbook | range=1 | 2026-12-16 07:45:00 UTC | 2026-12-16 11:44:00 UTC | 240 | 0 | 0 |
+| SENT | spot | Kraken | SENT/USD | orderbook | range=2 | 2026-12-16 07:45:00 UTC | 2026-12-16 11:44:00 UTC | 240 | 0 | 0 |
+| SENT | spot | Kraken | SENT/USD | taker | — | 2026-12-16 07:53:00 UTC | 2026-12-16 11:44:00 UTC | 119 | 1 | 0 |
+| SENT | spot | Kraken | SENT/USD | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| SENT | spot | Kraken | SENT/USD | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| SENT | spot | OKX | SENT-USDT | orderbook | range=1 | 2026-12-16 07:45:00 UTC | 2026-12-16 11:44:00 UTC | 240 | 0 | 0 |
+| SENT | spot | OKX | SENT-USDT | orderbook | range=2 | 2026-12-16 07:45:00 UTC | 2026-12-16 11:44:00 UTC | 240 | 0 | 0 |
+| SENT | spot | OKX | SENT-USDT | taker | — | 2026-12-16 07:45:00 UTC | 2026-12-16 11:44:00 UTC | 188 | 0 | 0 |
+| SENT | spot | OKX | SENT-USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| SENT | spot | OKX | SENT-USDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| SENT | spot | Upbit | SENT-USDT | orderbook | range=1 | — | — | 0 | 1 | 0 |
+| SENT | spot | Upbit | SENT-USDT | orderbook | range=2 | — | — | 0 | 1 | 0 |
+| SENT | spot | Upbit | SENT-USDT | taker | — | — | — | 0 | 1 | 0 |
+| SENT | spot | Upbit | SENT-USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| SENT | spot | Upbit | SENT-USDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| SENT | spot | Upbit | SENT-KRW | orderbook | range=1 | 2026-12-16 07:45:00 UTC | 2026-12-16 11:44:00 UTC | 240 | 0 | 0 |
+| SENT | spot | Upbit | SENT-KRW | orderbook | range=2 | 2026-12-16 07:45:00 UTC | 2026-12-16 11:44:00 UTC | 240 | 0 | 0 |
+| SENT | spot | Upbit | SENT-KRW | taker | — | 2026-12-16 07:48:00 UTC | 2026-12-16 11:44:00 UTC | 59 | 1 | 0 |
+| SENT | spot | Upbit | SENT-KRW | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| SENT | spot | Upbit | SENT-KRW | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| SENT | futures | Aster | SENTUSDT | orderbook | range=1 | 2026-12-16 07:45:00 UTC | 2026-12-16 11:44:00 UTC | 240 | 0 | 0 |
+| SENT | futures | Aster | SENTUSDT | orderbook | range=2 | 2026-12-16 07:45:00 UTC | 2026-12-16 11:44:00 UTC | 240 | 0 | 0 |
+| SENT | futures | Aster | SENTUSDT | taker | — | 2026-12-16 07:52:00 UTC | 2026-12-16 11:41:00 UTC | 58 | 1 | 0 |
+| SENT | futures | Aster | SENTUSDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| SENT | futures | Aster | SENTUSDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| SENT | futures | Binance | SENTUSDT | orderbook | range=1 | 2026-12-16 07:45:00 UTC | 2026-12-16 11:44:00 UTC | 240 | 0 | 0 |
+| SENT | futures | Binance | SENTUSDT | orderbook | range=2 | 2026-12-16 07:45:00 UTC | 2026-12-16 11:44:00 UTC | 240 | 0 | 0 |
+| SENT | futures | Binance | SENTUSDT | taker | — | 2026-12-16 07:45:00 UTC | 2026-12-16 11:44:00 UTC | 240 | 0 | 0 |
+| SENT | futures | Binance | SENTUSDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| SENT | futures | Binance | SENTUSDT | large_limit | state=3 | 2026-12-16 10:42:46 UTC | 2026-12-16 11:42:38 UTC | 8 | 1 | 0 |
+| SENT | futures | BingX | SENT-USDT | orderbook | range=1 | 2026-12-16 07:45:00 UTC | 2026-12-16 11:44:00 UTC | 240 | 0 | 0 |
+| SENT | futures | BingX | SENT-USDT | orderbook | range=2 | 2026-12-16 07:45:00 UTC | 2026-12-16 11:44:00 UTC | 240 | 0 | 0 |
+| SENT | futures | BingX | SENT-USDT | taker | — | 2026-12-16 07:45:00 UTC | 2026-12-16 11:44:00 UTC | 240 | 0 | 0 |
+| SENT | futures | BingX | SENT-USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| SENT | futures | BingX | SENT-USDT | large_limit | state=3 | 2026-12-16 07:45:24 UTC | 2026-12-16 11:43:38 UTC | 300 | 0 | 0 |
+| SENT | futures | Bitget | SENTUSDT_UMCBL | orderbook | range=1 | 2026-12-16 07:45:00 UTC | 2026-12-16 11:44:00 UTC | 240 | 0 | 0 |
+| SENT | futures | Bitget | SENTUSDT_UMCBL | orderbook | range=2 | 2026-12-16 07:45:00 UTC | 2026-12-16 11:44:00 UTC | 240 | 0 | 0 |
+| SENT | futures | Bitget | SENTUSDT_UMCBL | taker | — | 2026-12-16 07:45:00 UTC | 2026-12-16 11:44:00 UTC | 191 | 0 | 0 |
+| SENT | futures | Bitget | SENTUSDT_UMCBL | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| SENT | futures | Bitget | SENTUSDT_UMCBL | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| SENT | futures | Bitunix | SENTUSDT | orderbook | range=1 | 2026-12-16 07:45:00 UTC | 2026-12-16 11:44:00 UTC | 240 | 0 | 0 |
+| SENT | futures | Bitunix | SENTUSDT | orderbook | range=2 | 2026-12-16 07:45:00 UTC | 2026-12-16 11:44:00 UTC | 240 | 0 | 0 |
+| SENT | futures | Bitunix | SENTUSDT | taker | — | 2026-12-16 07:45:00 UTC | 2026-12-16 11:44:00 UTC | 240 | 0 | 0 |
+| SENT | futures | Bitunix | SENTUSDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| SENT | futures | Bitunix | SENTUSDT | large_limit | state=3 | 2026-12-16 07:45:27 UTC | 2026-12-16 11:44:35 UTC | 398 | 0 | 0 |
+| SENT | futures | Bybit | SENTUSDT | orderbook | range=1 | 2026-12-16 07:45:00 UTC | 2026-12-16 11:44:00 UTC | 240 | 0 | 0 |
+| SENT | futures | Bybit | SENTUSDT | orderbook | range=2 | 2026-12-16 07:45:00 UTC | 2026-12-16 11:44:00 UTC | 240 | 0 | 0 |
+| SENT | futures | Bybit | SENTUSDT | taker | — | 2026-12-16 07:45:00 UTC | 2026-12-16 11:44:00 UTC | 235 | 0 | 0 |
+| SENT | futures | Bybit | SENTUSDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| SENT | futures | Bybit | SENTUSDT | large_limit | state=3 | 2026-12-16 07:45:56 UTC | 2026-12-16 09:57:20 UTC | 208 | 0 | 0 |
+| SENT | futures | Crypto.com | SENTUSD-PERP | orderbook | range=1 | — | — | 0 | 1 | 0 |
+| SENT | futures | Crypto.com | SENTUSD-PERP | orderbook | range=2 | — | — | 0 | 1 | 0 |
+| SENT | futures | Crypto.com | SENTUSD-PERP | taker | — | — | — | 0 | 1 | 0 |
+| SENT | futures | Crypto.com | SENTUSD-PERP | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| SENT | futures | Crypto.com | SENTUSD-PERP | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| SENT | futures | Gate | SENT_USDT | orderbook | range=1 | 2026-12-16 07:45:00 UTC | 2026-12-16 11:44:00 UTC | 240 | 0 | 0 |
+| SENT | futures | Gate | SENT_USDT | orderbook | range=2 | 2026-12-16 07:45:00 UTC | 2026-12-16 11:44:00 UTC | 240 | 0 | 0 |
+| SENT | futures | Gate | SENT_USDT | taker | — | 2026-12-16 07:45:00 UTC | 2026-12-16 11:44:00 UTC | 142 | 0 | 0 |
+| SENT | futures | Gate | SENT_USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| SENT | futures | Gate | SENT_USDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| SENT | futures | Hotcoin | SENTUSDT | orderbook | range=1 | — | — | 0 | 1 | 0 |
+| SENT | futures | Hotcoin | SENTUSDT | orderbook | range=2 | — | — | 0 | 1 | 0 |
+| SENT | futures | Hotcoin | SENTUSDT | taker | — | 2026-12-16 07:45:00 UTC | 2026-12-16 11:44:00 UTC | 240 | 0 | 0 |
+| SENT | futures | Hotcoin | SENTUSDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| SENT | futures | Hotcoin | SENTUSDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| SENT | futures | KuCoin | SENTUSDTM | orderbook | range=1 | 2026-12-16 07:45:00 UTC | 2026-12-16 11:44:00 UTC | 240 | 0 | 0 |
+| SENT | futures | KuCoin | SENTUSDTM | orderbook | range=2 | 2026-12-16 07:45:00 UTC | 2026-12-16 11:44:00 UTC | 240 | 0 | 0 |
+| SENT | futures | KuCoin | SENTUSDTM | taker | — | 2026-12-16 07:45:00 UTC | 2026-12-16 11:44:00 UTC | 198 | 0 | 0 |
+| SENT | futures | KuCoin | SENTUSDTM | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| SENT | futures | KuCoin | SENTUSDTM | large_limit | state=3 | 2026-12-16 08:04:38 UTC | 2026-12-16 10:45:45 UTC | 14 | 1 | 0 |
+| SENT | futures | LBank | SENTUSDT | orderbook | range=1 | 2026-12-16 07:45:00 UTC | 2026-12-16 11:44:00 UTC | 240 | 0 | 0 |
+| SENT | futures | LBank | SENTUSDT | orderbook | range=2 | 2026-12-16 07:45:00 UTC | 2026-12-16 11:44:00 UTC | 240 | 0 | 0 |
+| SENT | futures | LBank | SENTUSDT | taker | — | — | — | 0 | 1 | 0 |
+| SENT | futures | LBank | SENTUSDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| SENT | futures | LBank | SENTUSDT | large_limit | state=3 | 2026-12-16 07:49:37 UTC | 2026-12-16 11:43:16 UTC | 168 | 1 | 0 |
+| SENT | futures | MEXC | SENT_USDT | orderbook | range=1 | 2026-12-16 07:45:00 UTC | 2026-12-16 11:44:00 UTC | 240 | 0 | 0 |
+| SENT | futures | MEXC | SENT_USDT | orderbook | range=2 | 2026-12-16 07:45:00 UTC | 2026-12-16 11:44:00 UTC | 240 | 0 | 0 |
+| SENT | futures | MEXC | SENT_USDT | taker | — | 2026-12-16 07:45:00 UTC | 2026-12-16 11:44:00 UTC | 240 | 0 | 0 |
+| SENT | futures | MEXC | SENT_USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| SENT | futures | MEXC | SENT_USDT | large_limit | state=3 | 2026-12-16 10:48:50 UTC | 2026-12-16 11:33:05 UTC | 5 | 1 | 0 |
+| SENT | futures | OKX | SENT-USDT-SWAP | orderbook | range=1 | 2026-12-16 07:45:00 UTC | 2026-12-16 11:44:00 UTC | 240 | 0 | 3 |
+| SENT | futures | OKX | SENT-USDT-SWAP | orderbook | range=2 | 2026-12-16 07:45:00 UTC | 2026-12-16 11:44:00 UTC | 240 | 0 | 0 |
+| SENT | futures | OKX | SENT-USDT-SWAP | taker | — | 2026-12-16 07:45:00 UTC | 2026-12-16 11:44:00 UTC | 233 | 0 | 0 |
+| SENT | futures | OKX | SENT-USDT-SWAP | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| SENT | futures | OKX | SENT-USDT-SWAP | large_limit | state=3 | 2026-12-16 11:08:54 UTC | 2026-12-16 11:10:56 UTC | 2 | 1 | 0 |
+| SENT | futures | WhiteBIT | SENT_PERP | orderbook | range=1 | 2026-12-16 07:45:00 UTC | 2026-12-16 11:44:00 UTC | 240 | 0 | 0 |
+| SENT | futures | WhiteBIT | SENT_PERP | orderbook | range=2 | 2026-12-16 07:45:00 UTC | 2026-12-16 11:44:00 UTC | 240 | 0 | 0 |
+| SENT | futures | WhiteBIT | SENT_PERP | taker | — | 2026-12-16 07:45:00 UTC | 2026-12-16 11:44:00 UTC | 240 | 0 | 0 |
+| SENT | futures | WhiteBIT | SENT_PERP | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| SENT | futures | WhiteBIT | SENT_PERP | large_limit | state=3 | 2026-12-16 10:57:24 UTC | 2026-12-16 10:58:18 UTC | 2 | 1 | 0 |
 
 No requested window start required adjustment to the rolling API cutoff.
 
@@ -578,6 +699,7 @@ No requested window start required adjustment to the rolling API cutoff.
 | `naiwa.jsonl.gz` | 21468 | `638babd3c2fd` |
 | `openeden.jsonl.gz` | 1461981 | `82a1c22d98c7` |
 | `power.jsonl.gz` | 336507 | `c00c669660b8` |
+| `sent.jsonl.gz` | 1478252 | `4c101b44ce51` |
 | `supported_exchange_pairs_raw.jsonl.gz` | 423065 | `89aebe64bcc2` |
 | `vrax.jsonl.gz` | 11979 | `62065775f336` |
 
