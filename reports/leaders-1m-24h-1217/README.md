@@ -1,0 +1,203 @@
+# CoinGlass 1m market export — leaders-1m-24h-1217
+
+- Branch: https://github.com/ukdarya-netizen/altbullet-scanner/tree/leaders-1m-24h-1217/reports/leaders-1m-24h-1217
+- Source branch: https://github.com/ukdarya-netizen/altbullet-scanner/tree/leaders-1m-1217/reports/leaders-1m-1217
+- Last README update: 2026-12-17T16:20:28.371Z
+- Timezone: UTC. For each event, the requested range is `[event − 24h, event + 1h)`; each API request uses the half-open `start_time`/`end_time` range in milliseconds.
+- Source pairs: reused the saved raw `supported_exchange_pairs` responses; no new pair lookup and no production database query.
+- Saved pair-list SHA-256: `89aebe64bcc2`. Every listed instrument is queried independently; the response header and raw body are retained, with only the secret header redacted as [REDACTED].
+- Requested pairs with no supported entry are listed as unsupported in the results section; a supported pair with an empty API response remains recorded as an empty response.
+- Endpoints per futures pair: `/api/futures/price/history`, `/api/futures/open-interest/history` (`unit=usd`), `/api/futures/liquidation/history`, `/api/futures/v2/taker-buy-sell-volume/history`, and `/api/futures/orderbook/ask-bids-history` (`range=1,2,5,10`). Per spot pair: `/api/spot/price/history`, `/api/spot/taker-buy-sell-volume/history`, and `/api/spot/orderbook/ask-bids-history` (`range=1,2,5,10`).
+- All series use `interval=1m`; requests are split into contiguous 1,000-minute pages (`limit=1000`) and paced at no more than 40 starts/minute, leaving quota for live traffic. HTTP/API 429 responses are retained and retried with `Retry-After`/backoff.
+- Counts below are unique timestamps within the requested event window, derived from the saved raw JSON response bodies. If the first returned candle is later than the requested start, that first candle is the earliest point returned by CoinGlass for that series during this export.
+- Production DB: not queried. Database schema/data were not changed. Tests were not run.
+
+## Coin files
+
+| Coin | Event # | Event UTC | Requested start UTC | Requested end UTC (exclusive) | Futures pairs | Spot pairs | Response records | Size | File | SHA-256 (12) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| DOOD | 1 | 2026-12-12T01:51:00Z | 2026-12-11T01:51:00Z | 2026-12-12T02:51:00Z | 14 | 9 | 333 | 1.47 MiB | `dood.jsonl.gz` | `420cc6e50ec1` |
+
+Pending in requested order: VRAX, NAIWA, FLOAT, TAIKO, MIRANETWORK, OPENEDEN, FRAX, ARK, POWER, BASED, CLO, SENT, AGENC, B2, AEON, NOT.
+
+## Per-series results
+
+| Coin | Event # | Market | Exchange | Instrument | Dataset | Range | First point UTC | Last point UTC | Points | Start gap (min) | Empty replies | Errors | Retries |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| DOOD | 1 | futures | Aster | DOODUSDT | price_ohlc | — | 2026-12-11T11:57:00Z | 2026-12-12T02:50:00Z | 502 | 606 | 0 | 0 | 0 |
+| DOOD | 1 | futures | Aster | DOODUSDT | open_interest_ohlc_usd | — | 2026-12-11T16:12:00Z | 2026-12-12T02:50:00Z | 639 | 861 | 0 | 0 | 0 |
+| DOOD | 1 | futures | Aster | DOODUSDT | liquidation_usd | — | 2026-12-11T16:12:00Z | 2026-12-12T02:50:00Z | 639 | 861 | 0 | 0 | 0 |
+| DOOD | 1 | futures | Aster | DOODUSDT | taker_buy_sell_usd | — | 2026-12-11T16:12:00Z | 2026-12-12T02:50:00Z | 639 | 861 | 0 | 0 | 0 |
+| DOOD | 1 | futures | Aster | DOODUSDT | orderbook_ask_bids | range=1 | 2026-12-11T16:13:00Z | 2026-12-12T02:50:00Z | 636 | 862 | 0 | 0 | 0 |
+| DOOD | 1 | futures | Aster | DOODUSDT | orderbook_ask_bids | range=2 | 2026-12-11T16:13:00Z | 2026-12-12T02:50:00Z | 636 | 862 | 0 | 0 | 0 |
+| DOOD | 1 | futures | Aster | DOODUSDT | orderbook_ask_bids | range=5 | 2026-12-11T16:13:00Z | 2026-12-12T02:50:00Z | 636 | 862 | 0 | 0 | 0 |
+| DOOD | 1 | futures | Aster | DOODUSDT | orderbook_ask_bids | range=10 | 2026-12-11T16:13:00Z | 2026-12-12T02:50:00Z | 636 | 862 | 0 | 0 | 0 |
+| DOOD | 1 | futures | Binance | DOODUSDT | price_ohlc | — | 2026-12-11T01:51:00Z | 2026-12-12T02:50:00Z | 1500 | 0 | 0 | 0 | 0 |
+| DOOD | 1 | futures | Binance | DOODUSDT | open_interest_ohlc_usd | — | 2026-12-11T16:12:00Z | 2026-12-12T02:50:00Z | 639 | 861 | 0 | 0 | 0 |
+| DOOD | 1 | futures | Binance | DOODUSDT | liquidation_usd | — | 2026-12-11T16:12:00Z | 2026-12-12T02:50:00Z | 639 | 861 | 0 | 0 | 0 |
+| DOOD | 1 | futures | Binance | DOODUSDT | taker_buy_sell_usd | — | 2026-12-11T16:13:00Z | 2026-12-12T02:50:00Z | 638 | 862 | 0 | 0 | 0 |
+| DOOD | 1 | futures | Binance | DOODUSDT | orderbook_ask_bids | range=1 | 2026-12-11T16:13:00Z | 2026-12-12T02:50:00Z | 636 | 862 | 0 | 0 | 0 |
+| DOOD | 1 | futures | Binance | DOODUSDT | orderbook_ask_bids | range=2 | 2026-12-11T16:13:00Z | 2026-12-12T02:50:00Z | 636 | 862 | 0 | 0 | 0 |
+| DOOD | 1 | futures | Binance | DOODUSDT | orderbook_ask_bids | range=5 | 2026-12-11T16:13:00Z | 2026-12-12T02:50:00Z | 636 | 862 | 0 | 0 | 0 |
+| DOOD | 1 | futures | Binance | DOODUSDT | orderbook_ask_bids | range=10 | 2026-12-11T16:13:00Z | 2026-12-12T02:50:00Z | 638 | 862 | 0 | 0 | 0 |
+| DOOD | 1 | futures | BingX | DOOD-USDT | price_ohlc | — | 2026-12-11T01:51:00Z | 2026-12-12T02:50:00Z | 1500 | 0 | 0 | 0 | 0 |
+| DOOD | 1 | futures | BingX | DOOD-USDT | open_interest_ohlc_usd | — | 2026-12-11T16:13:00Z | 2026-12-12T02:50:00Z | 638 | 862 | 0 | 0 | 0 |
+| DOOD | 1 | futures | BingX | DOOD-USDT | liquidation_usd | — | 2026-12-11T16:13:00Z | 2026-12-12T02:50:00Z | 638 | 862 | 0 | 0 | 0 |
+| DOOD | 1 | futures | BingX | DOOD-USDT | taker_buy_sell_usd | — | 2026-12-11T16:13:00Z | 2026-12-12T02:50:00Z | 638 | 862 | 0 | 0 | 0 |
+| DOOD | 1 | futures | BingX | DOOD-USDT | orderbook_ask_bids | range=1 | 2026-12-11T16:13:00Z | 2026-12-12T02:50:00Z | 636 | 862 | 0 | 0 | 0 |
+| DOOD | 1 | futures | BingX | DOOD-USDT | orderbook_ask_bids | range=2 | 2026-12-11T16:13:00Z | 2026-12-12T02:50:00Z | 636 | 862 | 0 | 0 | 0 |
+| DOOD | 1 | futures | BingX | DOOD-USDT | orderbook_ask_bids | range=5 | 2026-12-11T16:13:00Z | 2026-12-12T02:50:00Z | 636 | 862 | 0 | 0 | 0 |
+| DOOD | 1 | futures | BingX | DOOD-USDT | orderbook_ask_bids | range=10 | 2026-12-11T16:13:00Z | 2026-12-12T02:50:00Z | 636 | 862 | 0 | 0 | 0 |
+| DOOD | 1 | futures | Bitget | DOODUSDT_UMCBL | price_ohlc | — | 2026-12-11T02:04:00Z | 2026-12-12T02:50:00Z | 1475 | 13 | 0 | 0 | 0 |
+| DOOD | 1 | futures | Bitget | DOODUSDT_UMCBL | open_interest_ohlc_usd | — | 2026-12-11T16:13:00Z | 2026-12-12T02:50:00Z | 638 | 862 | 0 | 0 | 0 |
+| DOOD | 1 | futures | Bitget | DOODUSDT_UMCBL | liquidation_usd | — | 2026-12-11T16:13:00Z | 2026-12-12T02:50:00Z | 638 | 862 | 0 | 0 | 0 |
+| DOOD | 1 | futures | Bitget | DOODUSDT_UMCBL | taker_buy_sell_usd | — | 2026-12-11T16:13:00Z | 2026-12-12T02:50:00Z | 638 | 862 | 0 | 0 | 0 |
+| DOOD | 1 | futures | Bitget | DOODUSDT_UMCBL | orderbook_ask_bids | range=1 | 2026-12-11T16:13:00Z | 2026-12-12T02:50:00Z | 636 | 862 | 0 | 0 | 0 |
+| DOOD | 1 | futures | Bitget | DOODUSDT_UMCBL | orderbook_ask_bids | range=2 | 2026-12-11T16:13:00Z | 2026-12-12T02:50:00Z | 636 | 862 | 0 | 0 | 0 |
+| DOOD | 1 | futures | Bitget | DOODUSDT_UMCBL | orderbook_ask_bids | range=5 | 2026-12-11T16:13:00Z | 2026-12-12T02:50:00Z | 636 | 862 | 0 | 0 | 0 |
+| DOOD | 1 | futures | Bitget | DOODUSDT_UMCBL | orderbook_ask_bids | range=10 | 2026-12-11T16:13:00Z | 2026-12-12T02:50:00Z | 636 | 862 | 0 | 0 | 0 |
+| DOOD | 1 | futures | Bitunix | DOODUSDT | price_ohlc | — | 2026-12-11T01:51:00Z | 2026-12-12T02:50:00Z | 1500 | 0 | 0 | 0 | 0 |
+| DOOD | 1 | futures | Bitunix | DOODUSDT | open_interest_ohlc_usd | — | 2026-12-11T16:13:00Z | 2026-12-12T02:50:00Z | 638 | 862 | 0 | 0 | 0 |
+| DOOD | 1 | futures | Bitunix | DOODUSDT | liquidation_usd | — | 2026-12-11T16:13:00Z | 2026-12-12T02:50:00Z | 638 | 862 | 0 | 0 | 0 |
+| DOOD | 1 | futures | Bitunix | DOODUSDT | taker_buy_sell_usd | — | 2026-12-11T16:13:00Z | 2026-12-12T02:50:00Z | 638 | 862 | 0 | 0 | 0 |
+| DOOD | 1 | futures | Bitunix | DOODUSDT | orderbook_ask_bids | range=1 | 2026-12-11T16:13:00Z | 2026-12-12T02:50:00Z | 636 | 862 | 0 | 0 | 0 |
+| DOOD | 1 | futures | Bitunix | DOODUSDT | orderbook_ask_bids | range=2 | 2026-12-11T16:13:00Z | 2026-12-12T02:50:00Z | 636 | 862 | 0 | 0 | 0 |
+| DOOD | 1 | futures | Bitunix | DOODUSDT | orderbook_ask_bids | range=5 | 2026-12-11T16:13:00Z | 2026-12-12T02:50:00Z | 636 | 862 | 0 | 0 | 1 |
+| DOOD | 1 | futures | Bitunix | DOODUSDT | orderbook_ask_bids | range=10 | 2026-12-11T16:13:00Z | 2026-12-12T02:50:00Z | 636 | 862 | 0 | 0 | 0 |
+| DOOD | 1 | futures | Bybit | DOODUSDT | price_ohlc | — | 2026-12-11T01:52:00Z | 2026-12-12T02:50:00Z | 1499 | 1 | 0 | 0 | 0 |
+| DOOD | 1 | futures | Bybit | DOODUSDT | open_interest_ohlc_usd | — | 2026-12-11T16:14:00Z | 2026-12-12T02:50:00Z | 637 | 863 | 0 | 0 | 0 |
+| DOOD | 1 | futures | Bybit | DOODUSDT | liquidation_usd | — | 2026-12-11T16:14:00Z | 2026-12-12T02:50:00Z | 637 | 863 | 0 | 0 | 0 |
+| DOOD | 1 | futures | Bybit | DOODUSDT | taker_buy_sell_usd | — | 2026-12-11T16:14:00Z | 2026-12-12T02:50:00Z | 637 | 863 | 0 | 0 | 0 |
+| DOOD | 1 | futures | Bybit | DOODUSDT | orderbook_ask_bids | range=1 | 2026-12-11T16:14:00Z | 2026-12-12T02:50:00Z | 635 | 863 | 0 | 0 | 0 |
+| DOOD | 1 | futures | Bybit | DOODUSDT | orderbook_ask_bids | range=2 | 2026-12-11T16:14:00Z | 2026-12-12T02:50:00Z | 635 | 863 | 0 | 0 | 0 |
+| DOOD | 1 | futures | Bybit | DOODUSDT | orderbook_ask_bids | range=5 | 2026-12-11T16:14:00Z | 2026-12-12T02:50:00Z | 635 | 863 | 0 | 0 | 0 |
+| DOOD | 1 | futures | Bybit | DOODUSDT | orderbook_ask_bids | range=10 | 2026-12-11T16:14:00Z | 2026-12-12T02:50:00Z | 635 | 863 | 0 | 0 | 0 |
+| DOOD | 1 | futures | Crypto.com | DOODUSD-PERP | price_ohlc | — | — | — | 0 | no data | 2 | 0 | 0 |
+| DOOD | 1 | futures | Crypto.com | DOODUSD-PERP | open_interest_ohlc_usd | — | 2026-12-11T16:14:00Z | 2026-12-12T02:50:00Z | 637 | 863 | 0 | 0 | 0 |
+| DOOD | 1 | futures | Crypto.com | DOODUSD-PERP | liquidation_usd | — | 2026-12-11T16:14:00Z | 2026-12-12T02:50:00Z | 637 | 863 | 0 | 0 | 0 |
+| DOOD | 1 | futures | Crypto.com | DOODUSD-PERP | taker_buy_sell_usd | — | 2026-12-11T16:14:00Z | 2026-12-12T02:50:00Z | 637 | 863 | 0 | 0 | 0 |
+| DOOD | 1 | futures | Crypto.com | DOODUSD-PERP | orderbook_ask_bids | range=1 | — | — | 0 | no data | 2 | 0 | 0 |
+| DOOD | 1 | futures | Crypto.com | DOODUSD-PERP | orderbook_ask_bids | range=2 | — | — | 0 | no data | 2 | 0 | 0 |
+| DOOD | 1 | futures | Crypto.com | DOODUSD-PERP | orderbook_ask_bids | range=5 | — | — | 0 | no data | 2 | 0 | 0 |
+| DOOD | 1 | futures | Crypto.com | DOODUSD-PERP | orderbook_ask_bids | range=10 | — | — | 0 | no data | 2 | 0 | 0 |
+| DOOD | 1 | futures | Gate | DOOD_USDT | price_ohlc | — | 2026-12-11T02:08:00Z | 2026-12-12T02:50:00Z | 1471 | 17 | 0 | 0 | 0 |
+| DOOD | 1 | futures | Gate | DOOD_USDT | open_interest_ohlc_usd | — | 2026-12-11T16:14:00Z | 2026-12-12T02:50:00Z | 637 | 863 | 0 | 0 | 0 |
+| DOOD | 1 | futures | Gate | DOOD_USDT | liquidation_usd | — | 2026-12-11T16:14:00Z | 2026-12-12T02:50:00Z | 637 | 863 | 0 | 0 | 0 |
+| DOOD | 1 | futures | Gate | DOOD_USDT | taker_buy_sell_usd | — | 2026-12-11T16:14:00Z | 2026-12-12T02:50:00Z | 637 | 863 | 0 | 0 | 0 |
+| DOOD | 1 | futures | Gate | DOOD_USDT | orderbook_ask_bids | range=1 | 2026-12-11T16:14:00Z | 2026-12-12T02:50:00Z | 635 | 863 | 0 | 0 | 0 |
+| DOOD | 1 | futures | Gate | DOOD_USDT | orderbook_ask_bids | range=2 | 2026-12-11T16:14:00Z | 2026-12-12T02:50:00Z | 635 | 863 | 0 | 0 | 0 |
+| DOOD | 1 | futures | Gate | DOOD_USDT | orderbook_ask_bids | range=5 | 2026-12-11T16:14:00Z | 2026-12-12T02:50:00Z | 635 | 863 | 0 | 0 | 0 |
+| DOOD | 1 | futures | Gate | DOOD_USDT | orderbook_ask_bids | range=10 | 2026-12-11T16:14:00Z | 2026-12-12T02:50:00Z | 635 | 863 | 0 | 0 | 0 |
+| DOOD | 1 | futures | Hyperliquid | DOOD-USD | price_ohlc | — | — | — | 0 | no data | 2 | 0 | 0 |
+| DOOD | 1 | futures | Hyperliquid | DOOD-USD | open_interest_ohlc_usd | — | 2026-12-11T16:14:00Z | 2026-12-12T02:50:00Z | 637 | 863 | 0 | 0 | 0 |
+| DOOD | 1 | futures | Hyperliquid | DOOD-USD | liquidation_usd | — | 2026-12-11T16:14:00Z | 2026-12-12T02:50:00Z | 637 | 863 | 0 | 0 | 0 |
+| DOOD | 1 | futures | Hyperliquid | DOOD-USD | taker_buy_sell_usd | — | 2026-12-11T16:14:00Z | 2026-12-12T02:50:00Z | 637 | 863 | 0 | 0 | 0 |
+| DOOD | 1 | futures | Hyperliquid | DOOD-USD | orderbook_ask_bids | range=1 | — | — | 0 | no data | 2 | 0 | 0 |
+| DOOD | 1 | futures | Hyperliquid | DOOD-USD | orderbook_ask_bids | range=2 | — | — | 0 | no data | 2 | 0 | 0 |
+| DOOD | 1 | futures | Hyperliquid | DOOD-USD | orderbook_ask_bids | range=5 | — | — | 0 | no data | 2 | 0 | 0 |
+| DOOD | 1 | futures | Hyperliquid | DOOD-USD | orderbook_ask_bids | range=10 | — | — | 0 | no data | 2 | 0 | 0 |
+| DOOD | 1 | futures | KuCoin | DOODUSDTM | price_ohlc | — | 2026-12-11T01:51:00Z | 2026-12-12T02:50:00Z | 1500 | 0 | 0 | 0 | 0 |
+| DOOD | 1 | futures | KuCoin | DOODUSDTM | open_interest_ohlc_usd | — | 2026-12-11T16:15:00Z | 2026-12-12T02:50:00Z | 636 | 864 | 0 | 0 | 0 |
+| DOOD | 1 | futures | KuCoin | DOODUSDTM | liquidation_usd | — | 2026-12-11T16:15:00Z | 2026-12-12T02:50:00Z | 636 | 864 | 0 | 0 | 0 |
+| DOOD | 1 | futures | KuCoin | DOODUSDTM | taker_buy_sell_usd | — | 2026-12-11T16:15:00Z | 2026-12-12T02:50:00Z | 636 | 864 | 0 | 0 | 0 |
+| DOOD | 1 | futures | KuCoin | DOODUSDTM | orderbook_ask_bids | range=1 | 2026-12-11T16:15:00Z | 2026-12-12T02:50:00Z | 634 | 864 | 0 | 0 | 0 |
+| DOOD | 1 | futures | KuCoin | DOODUSDTM | orderbook_ask_bids | range=2 | 2026-12-11T16:15:00Z | 2026-12-12T02:50:00Z | 634 | 864 | 0 | 0 | 0 |
+| DOOD | 1 | futures | KuCoin | DOODUSDTM | orderbook_ask_bids | range=5 | 2026-12-11T16:15:00Z | 2026-12-12T02:50:00Z | 634 | 864 | 0 | 0 | 0 |
+| DOOD | 1 | futures | KuCoin | DOODUSDTM | orderbook_ask_bids | range=10 | 2026-12-11T16:15:00Z | 2026-12-12T02:50:00Z | 634 | 864 | 0 | 0 | 0 |
+| DOOD | 1 | futures | LBank | DOODUSDT | price_ohlc | — | 2026-12-11T01:51:00Z | 2026-12-12T02:50:00Z | 1500 | 0 | 0 | 0 | 0 |
+| DOOD | 1 | futures | LBank | DOODUSDT | open_interest_ohlc_usd | — | 2026-12-11T16:15:00Z | 2026-12-12T02:50:00Z | 636 | 864 | 0 | 0 | 0 |
+| DOOD | 1 | futures | LBank | DOODUSDT | liquidation_usd | — | 2026-12-11T16:15:00Z | 2026-12-12T02:50:00Z | 636 | 864 | 0 | 0 | 0 |
+| DOOD | 1 | futures | LBank | DOODUSDT | taker_buy_sell_usd | — | 2026-12-11T16:15:00Z | 2026-12-12T02:50:00Z | 636 | 864 | 0 | 0 | 0 |
+| DOOD | 1 | futures | LBank | DOODUSDT | orderbook_ask_bids | range=1 | 2026-12-11T16:15:00Z | 2026-12-12T02:50:00Z | 634 | 864 | 0 | 0 | 0 |
+| DOOD | 1 | futures | LBank | DOODUSDT | orderbook_ask_bids | range=2 | 2026-12-11T16:15:00Z | 2026-12-12T02:50:00Z | 634 | 864 | 0 | 0 | 0 |
+| DOOD | 1 | futures | LBank | DOODUSDT | orderbook_ask_bids | range=5 | 2026-12-11T16:15:00Z | 2026-12-12T02:50:00Z | 634 | 864 | 0 | 0 | 0 |
+| DOOD | 1 | futures | LBank | DOODUSDT | orderbook_ask_bids | range=10 | 2026-12-11T16:15:00Z | 2026-12-12T02:50:00Z | 634 | 864 | 0 | 0 | 0 |
+| DOOD | 1 | futures | MEXC | DOOD_USDT | price_ohlc | — | 2026-12-11T01:51:00Z | 2026-12-12T02:50:00Z | 1500 | 0 | 0 | 0 | 0 |
+| DOOD | 1 | futures | MEXC | DOOD_USDT | open_interest_ohlc_usd | — | 2026-12-11T16:16:00Z | 2026-12-12T02:50:00Z | 635 | 865 | 0 | 0 | 0 |
+| DOOD | 1 | futures | MEXC | DOOD_USDT | liquidation_usd | — | 2026-12-11T16:16:00Z | 2026-12-12T02:50:00Z | 635 | 865 | 0 | 0 | 0 |
+| DOOD | 1 | futures | MEXC | DOOD_USDT | taker_buy_sell_usd | — | 2026-12-11T16:16:00Z | 2026-12-12T02:50:00Z | 635 | 865 | 0 | 0 | 0 |
+| DOOD | 1 | futures | MEXC | DOOD_USDT | orderbook_ask_bids | range=1 | 2026-12-11T16:19:00Z | 2026-12-12T02:50:00Z | 630 | 868 | 0 | 0 | 0 |
+| DOOD | 1 | futures | MEXC | DOOD_USDT | orderbook_ask_bids | range=2 | 2026-12-11T16:19:00Z | 2026-12-12T02:50:00Z | 630 | 868 | 0 | 0 | 0 |
+| DOOD | 1 | futures | MEXC | DOOD_USDT | orderbook_ask_bids | range=5 | 2026-12-11T16:19:00Z | 2026-12-12T02:50:00Z | 630 | 868 | 0 | 0 | 0 |
+| DOOD | 1 | futures | MEXC | DOOD_USDT | orderbook_ask_bids | range=10 | 2026-12-11T16:19:00Z | 2026-12-12T02:50:00Z | 630 | 868 | 0 | 0 | 0 |
+| DOOD | 1 | futures | OKX | DOOD-USDT-SWAP | price_ohlc | — | 2026-12-11T01:51:00Z | 2026-12-12T02:50:00Z | 1500 | 0 | 0 | 0 | 0 |
+| DOOD | 1 | futures | OKX | DOOD-USDT-SWAP | open_interest_ohlc_usd | — | 2026-12-11T16:17:00Z | 2026-12-12T02:50:00Z | 634 | 866 | 0 | 0 | 0 |
+| DOOD | 1 | futures | OKX | DOOD-USDT-SWAP | liquidation_usd | — | 2026-12-11T16:17:00Z | 2026-12-12T02:50:00Z | 634 | 866 | 0 | 0 | 0 |
+| DOOD | 1 | futures | OKX | DOOD-USDT-SWAP | taker_buy_sell_usd | — | 2026-12-11T16:17:00Z | 2026-12-12T02:50:00Z | 634 | 866 | 0 | 0 | 0 |
+| DOOD | 1 | futures | OKX | DOOD-USDT-SWAP | orderbook_ask_bids | range=1 | 2026-12-11T16:19:00Z | 2026-12-12T02:50:00Z | 630 | 868 | 0 | 0 | 0 |
+| DOOD | 1 | futures | OKX | DOOD-USDT-SWAP | orderbook_ask_bids | range=2 | 2026-12-11T16:19:00Z | 2026-12-12T02:50:00Z | 630 | 868 | 0 | 0 | 0 |
+| DOOD | 1 | futures | OKX | DOOD-USDT-SWAP | orderbook_ask_bids | range=5 | 2026-12-11T16:19:00Z | 2026-12-12T02:50:00Z | 630 | 868 | 0 | 0 | 0 |
+| DOOD | 1 | futures | OKX | DOOD-USDT-SWAP | orderbook_ask_bids | range=10 | 2026-12-11T16:19:00Z | 2026-12-12T02:50:00Z | 630 | 868 | 0 | 0 | 0 |
+| DOOD | 1 | futures | WhiteBIT | DOOD_PERP | price_ohlc | — | 2026-12-11T01:51:00Z | 2026-12-12T02:50:00Z | 1500 | 0 | 0 | 0 | 0 |
+| DOOD | 1 | futures | WhiteBIT | DOOD_PERP | open_interest_ohlc_usd | — | 2026-12-11T16:17:00Z | 2026-12-12T02:50:00Z | 634 | 866 | 0 | 0 | 0 |
+| DOOD | 1 | futures | WhiteBIT | DOOD_PERP | liquidation_usd | — | 2026-12-11T16:17:00Z | 2026-12-12T02:50:00Z | 634 | 866 | 0 | 0 | 0 |
+| DOOD | 1 | futures | WhiteBIT | DOOD_PERP | taker_buy_sell_usd | — | 2026-12-11T16:17:00Z | 2026-12-12T02:50:00Z | 634 | 866 | 0 | 0 | 0 |
+| DOOD | 1 | futures | WhiteBIT | DOOD_PERP | orderbook_ask_bids | range=1 | 2026-12-11T16:19:00Z | 2026-12-12T02:50:00Z | 630 | 868 | 0 | 0 | 0 |
+| DOOD | 1 | futures | WhiteBIT | DOOD_PERP | orderbook_ask_bids | range=2 | 2026-12-11T16:19:00Z | 2026-12-12T02:50:00Z | 630 | 868 | 0 | 0 | 0 |
+| DOOD | 1 | futures | WhiteBIT | DOOD_PERP | orderbook_ask_bids | range=5 | 2026-12-11T16:19:00Z | 2026-12-12T02:50:00Z | 630 | 868 | 0 | 0 | 0 |
+| DOOD | 1 | futures | WhiteBIT | DOOD_PERP | orderbook_ask_bids | range=10 | 2026-12-11T16:19:00Z | 2026-12-12T02:50:00Z | 630 | 868 | 0 | 0 | 0 |
+| DOOD | 1 | spot | Binance Alpha | DOOD_USDT | price_ohlc | — | 2026-12-11T16:22:00Z | 2026-12-12T02:50:00Z | 620 | 871 | 0 | 0 | 0 |
+| DOOD | 1 | spot | Binance Alpha | DOOD_USDT | taker_buy_sell_usd | — | 2026-12-11T16:22:00Z | 2026-12-12T02:25:00Z | 20 | 871 | 0 | 0 | 0 |
+| DOOD | 1 | spot | Binance Alpha | DOOD_USDT | orderbook_ask_bids | range=1 | — | — | 0 | no data | 2 | 0 | 0 |
+| DOOD | 1 | spot | Binance Alpha | DOOD_USDT | orderbook_ask_bids | range=2 | — | — | 0 | no data | 2 | 0 | 0 |
+| DOOD | 1 | spot | Binance Alpha | DOOD_USDT | orderbook_ask_bids | range=5 | — | — | 0 | no data | 2 | 0 | 0 |
+| DOOD | 1 | spot | Binance Alpha | DOOD_USDT | orderbook_ask_bids | range=10 | — | — | 0 | no data | 2 | 0 | 0 |
+| DOOD | 1 | spot | Binance Alpha | DOOD_USDC | price_ohlc | — | — | — | 0 | no data | 2 | 0 | 0 |
+| DOOD | 1 | spot | Binance Alpha | DOOD_USDC | taker_buy_sell_usd | — | — | — | 0 | no data | 2 | 0 | 0 |
+| DOOD | 1 | spot | Binance Alpha | DOOD_USDC | orderbook_ask_bids | range=1 | — | — | 0 | no data | 2 | 0 | 0 |
+| DOOD | 1 | spot | Binance Alpha | DOOD_USDC | orderbook_ask_bids | range=2 | — | — | 0 | no data | 2 | 0 | 0 |
+| DOOD | 1 | spot | Binance Alpha | DOOD_USDC | orderbook_ask_bids | range=5 | — | — | 0 | no data | 2 | 0 | 0 |
+| DOOD | 1 | spot | Binance Alpha | DOOD_USDC | orderbook_ask_bids | range=10 | — | — | 0 | no data | 2 | 0 | 0 |
+| DOOD | 1 | spot | Bybit | DOODUSDT | price_ohlc | — | 2026-12-11T16:18:00Z | 2026-12-12T02:50:00Z | 633 | 867 | 0 | 0 | 0 |
+| DOOD | 1 | spot | Bybit | DOODUSDT | taker_buy_sell_usd | — | 2026-12-11T16:20:00Z | 2026-12-12T02:49:00Z | 296 | 869 | 0 | 0 | 0 |
+| DOOD | 1 | spot | Bybit | DOODUSDT | orderbook_ask_bids | range=1 | 2026-12-11T16:18:00Z | 2026-12-12T02:50:00Z | 632 | 867 | 0 | 0 | 0 |
+| DOOD | 1 | spot | Bybit | DOODUSDT | orderbook_ask_bids | range=2 | 2026-12-11T16:18:00Z | 2026-12-12T02:50:00Z | 632 | 867 | 0 | 0 | 0 |
+| DOOD | 1 | spot | Bybit | DOODUSDT | orderbook_ask_bids | range=5 | 2026-12-11T16:18:00Z | 2026-12-12T02:50:00Z | 632 | 867 | 0 | 0 | 0 |
+| DOOD | 1 | spot | Bybit | DOODUSDT | orderbook_ask_bids | range=10 | 2026-12-11T16:18:00Z | 2026-12-12T02:50:00Z | 632 | 867 | 0 | 0 | 0 |
+| DOOD | 1 | spot | Coinbase | DOOD-USD | price_ohlc | — | 2026-12-11T16:18:00Z | 2026-12-12T02:50:00Z | 633 | 867 | 0 | 0 | 0 |
+| DOOD | 1 | spot | Coinbase | DOOD-USD | taker_buy_sell_usd | — | 2026-12-11T16:28:00Z | 2026-12-12T02:22:00Z | 52 | 877 | 0 | 0 | 0 |
+| DOOD | 1 | spot | Coinbase | DOOD-USD | orderbook_ask_bids | range=1 | 2026-12-11T16:18:00Z | 2026-12-12T02:50:00Z | 632 | 867 | 0 | 0 | 0 |
+| DOOD | 1 | spot | Coinbase | DOOD-USD | orderbook_ask_bids | range=2 | 2026-12-11T16:18:00Z | 2026-12-12T02:50:00Z | 632 | 867 | 0 | 0 | 0 |
+| DOOD | 1 | spot | Coinbase | DOOD-USD | orderbook_ask_bids | range=5 | 2026-12-11T16:18:00Z | 2026-12-12T02:50:00Z | 632 | 867 | 0 | 0 | 0 |
+| DOOD | 1 | spot | Coinbase | DOOD-USD | orderbook_ask_bids | range=10 | 2026-12-11T16:19:00Z | 2026-12-12T02:50:00Z | 631 | 868 | 0 | 0 | 0 |
+| DOOD | 1 | spot | Crypto.com | DOOD_USD | price_ohlc | — | — | — | 0 | no data | 2 | 0 | 0 |
+| DOOD | 1 | spot | Crypto.com | DOOD_USD | taker_buy_sell_usd | — | — | — | 0 | no data | 2 | 0 | 0 |
+| DOOD | 1 | spot | Crypto.com | DOOD_USD | orderbook_ask_bids | range=1 | 2026-12-11T16:19:00Z | 2026-12-12T02:50:00Z | 631 | 868 | 0 | 0 | 0 |
+| DOOD | 1 | spot | Crypto.com | DOOD_USD | orderbook_ask_bids | range=2 | 2026-12-11T16:19:00Z | 2026-12-12T02:50:00Z | 631 | 868 | 0 | 0 | 0 |
+| DOOD | 1 | spot | Crypto.com | DOOD_USD | orderbook_ask_bids | range=5 | 2026-12-11T16:19:00Z | 2026-12-12T02:50:00Z | 631 | 868 | 0 | 0 | 0 |
+| DOOD | 1 | spot | Crypto.com | DOOD_USD | orderbook_ask_bids | range=10 | 2026-12-11T16:19:00Z | 2026-12-12T02:50:00Z | 631 | 868 | 0 | 0 | 0 |
+| DOOD | 1 | spot | Gate | DOOD_USDT | price_ohlc | — | 2026-12-11T16:19:00Z | 2026-12-12T02:50:00Z | 615 | 868 | 0 | 0 | 0 |
+| DOOD | 1 | spot | Gate | DOOD_USDT | taker_buy_sell_usd | — | 2026-12-11T16:28:00Z | 2026-12-12T02:46:00Z | 60 | 877 | 0 | 0 | 0 |
+| DOOD | 1 | spot | Gate | DOOD_USDT | orderbook_ask_bids | range=1 | 2026-12-11T16:19:00Z | 2026-12-12T02:50:00Z | 631 | 868 | 0 | 0 | 0 |
+| DOOD | 1 | spot | Gate | DOOD_USDT | orderbook_ask_bids | range=2 | 2026-12-11T16:19:00Z | 2026-12-12T02:50:00Z | 631 | 868 | 0 | 0 | 0 |
+| DOOD | 1 | spot | Gate | DOOD_USDT | orderbook_ask_bids | range=5 | 2026-12-11T16:19:00Z | 2026-12-12T02:50:00Z | 631 | 868 | 0 | 0 | 0 |
+| DOOD | 1 | spot | Gate | DOOD_USDT | orderbook_ask_bids | range=10 | 2026-12-11T16:19:00Z | 2026-12-12T02:50:00Z | 631 | 868 | 0 | 0 | 0 |
+| DOOD | 1 | spot | OKX | DOOD-USDT | price_ohlc | — | 2026-12-11T16:19:00Z | 2026-12-12T02:50:00Z | 632 | 868 | 0 | 0 | 0 |
+| DOOD | 1 | spot | OKX | DOOD-USDT | taker_buy_sell_usd | — | 2026-12-11T16:19:00Z | 2026-12-12T02:47:00Z | 230 | 868 | 0 | 0 | 0 |
+| DOOD | 1 | spot | OKX | DOOD-USDT | orderbook_ask_bids | range=1 | 2026-12-11T16:19:00Z | 2026-12-12T02:50:00Z | 631 | 868 | 0 | 0 | 0 |
+| DOOD | 1 | spot | OKX | DOOD-USDT | orderbook_ask_bids | range=2 | 2026-12-11T16:19:00Z | 2026-12-12T02:50:00Z | 631 | 868 | 0 | 0 | 0 |
+| DOOD | 1 | spot | OKX | DOOD-USDT | orderbook_ask_bids | range=5 | 2026-12-11T16:19:00Z | 2026-12-12T02:50:00Z | 631 | 868 | 0 | 0 | 0 |
+| DOOD | 1 | spot | OKX | DOOD-USDT | orderbook_ask_bids | range=10 | 2026-12-11T16:19:00Z | 2026-12-12T02:50:00Z | 631 | 868 | 0 | 0 | 0 |
+| DOOD | 1 | spot | Upbit | DOOD-KRW | price_ohlc | — | 2026-12-11T16:19:00Z | 2026-12-12T02:50:00Z | 632 | 868 | 0 | 0 | 0 |
+| DOOD | 1 | spot | Upbit | DOOD-KRW | taker_buy_sell_usd | — | 2026-12-11T16:20:00Z | 2026-12-12T02:42:00Z | 112 | 869 | 0 | 0 | 0 |
+| DOOD | 1 | spot | Upbit | DOOD-KRW | orderbook_ask_bids | range=1 | 2026-12-11T16:20:00Z | 2026-12-12T02:50:00Z | 630 | 869 | 0 | 0 | 0 |
+| DOOD | 1 | spot | Upbit | DOOD-KRW | orderbook_ask_bids | range=2 | 2026-12-11T16:20:00Z | 2026-12-12T02:50:00Z | 630 | 869 | 0 | 0 | 0 |
+| DOOD | 1 | spot | Upbit | DOOD-KRW | orderbook_ask_bids | range=5 | 2026-12-11T16:20:00Z | 2026-12-12T02:50:00Z | 630 | 869 | 0 | 0 | 0 |
+| DOOD | 1 | spot | Upbit | DOOD-KRW | orderbook_ask_bids | range=10 | 2026-12-11T16:20:00Z | 2026-12-12T02:50:00Z | 630 | 869 | 0 | 0 | 0 |
+| DOOD | 1 | spot | Upbit | DOOD-USDT | price_ohlc | — | — | — | 0 | no data | 2 | 0 | 0 |
+| DOOD | 1 | spot | Upbit | DOOD-USDT | taker_buy_sell_usd | — | — | — | 0 | no data | 2 | 0 | 0 |
+| DOOD | 1 | spot | Upbit | DOOD-USDT | orderbook_ask_bids | range=1 | 2026-12-11T16:38:00Z | 2026-12-12T02:50:00Z | 607 | 887 | 0 | 0 | 0 |
+| DOOD | 1 | spot | Upbit | DOOD-USDT | orderbook_ask_bids | range=2 | 2026-12-11T16:38:00Z | 2026-12-12T02:50:00Z | 607 | 887 | 0 | 0 | 0 |
+| DOOD | 1 | spot | Upbit | DOOD-USDT | orderbook_ask_bids | range=5 | 2026-12-11T16:38:00Z | 2026-12-12T02:50:00Z | 607 | 887 | 0 | 0 | 0 |
+| DOOD | 1 | spot | Upbit | DOOD-USDT | orderbook_ask_bids | range=10 | 2026-12-11T16:38:00Z | 2026-12-12T02:50:00Z | 607 | 887 | 0 | 0 | 0 |
+
+## Unsupported markets
+
+A market with no saved supported instrument has no per-instrument requests; it is not treated as a successful empty API response.
+
+| Coin | Market | Reason |
+| --- | --- | --- |
+| VRAX | spot | No instrument in saved supported-exchange-pairs response |
+| NAIWA | spot | No instrument in saved supported-exchange-pairs response |
+| FLOAT | spot | No instrument in saved supported-exchange-pairs response |
+| AGENC | spot | No instrument in saved supported-exchange-pairs response |
