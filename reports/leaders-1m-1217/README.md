@@ -1022,7 +1022,7 @@ Raw body is preserved in each JSONL record; summary columns are derived from tho
 ## Addendum: requested CoinGlass windows
 
 - Addendum captured: 2026-12-17T14:49:52.115443+00:00
-- Latest update: 2026-12-17T14:53:30Z
+- Latest update: 2026-12-17T14:53:56Z
 
 The following windows were added separately. Each uses every instrument listed for the exchange in the saved `supported-exchange-pairs` responses. All requested base assets were found in the saved lists, so no extra supported-pairs API query was needed. Ask-bids and taker histories use the listed interval; large-limit history has no interval parameter and uses the same time window. Request and response bodies are preserved in JSONL.GZ; API-key request headers are `[REDACTED]`. End time is exclusive.
 
@@ -1032,6 +1032,7 @@ The following windows were added separately. Each uses every instrument listed f
 | MIRANETWORK | 2026-12-14T13:30:00Z | 1m | 2026-12-14 09:30:00 UTC | 2026-12-14 15:30:00 UTC | 5/6 | 10/10 | 93 | `miranetwork-20261214-1330z.jsonl.gz` | `86aa3000cc88` |
 | TAIKO | 2026-12-13T23:30:00Z | 1m | 2026-12-13 19:30:00 UTC | 2026-12-14 01:30:00 UTC | 5/7 | 10/10 | 102 | `taiko-20261213-2330z.jsonl.gz` | `f3d529c4c938` |
 | AT | 2026-12-11T05:00:00Z | 5m | 2026-12-11 01:00:00 UTC | 2026-12-11 07:00:00 UTC | 2/2 | 10/10 | 66 | `at-20261211-0500z.jsonl.gz` | `72ff25182f58` |
+| PHAROS | 2026-12-11T08:00:00Z | 5m | 2026-12-11 04:00:00 UTC | 2026-12-11 10:00:00 UTC | 1/1 | 6/6 | 39 | `pharos-20261211-0800z.jsonl.gz` | `c4bcf6b5d6ac` |
 
 ### Per-series results
 
@@ -1342,6 +1343,41 @@ The following windows were added separately. Each uses every instrument listed f
 | AT | 2026-12-11T05:00:00Z | futures | OKX | AT-USDT-SWAP | 5m | taker | — | 2026-12-11 01:00:00 UTC | 2026-12-11 06:55:00 UTC | 59 | 0 | 0 | 0 |
 | AT | 2026-12-11T05:00:00Z | futures | OKX | AT-USDT-SWAP | 5m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
 | AT | 2026-12-11T05:00:00Z | futures | OKX | AT-USDT-SWAP | 5m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| PHAROS | 2026-12-11T08:00:00Z | spot | Binance Alpha | PHAROS_USDC | 5m | orderbook | range=1 | — | — | 0 | 1 | 0 | 0 |
+| PHAROS | 2026-12-11T08:00:00Z | spot | Binance Alpha | PHAROS_USDC | 5m | orderbook | range=2 | — | — | 0 | 1 | 0 | 0 |
+| PHAROS | 2026-12-11T08:00:00Z | spot | Binance Alpha | PHAROS_USDC | 5m | taker | — | 2026-12-11 06:25:00 UTC | 2026-12-11 09:55:00 UTC | 12 | 1 | 0 | 0 |
+| PHAROS | 2026-12-11T08:00:00Z | spot | Binance Alpha | PHAROS_USDC | 5m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| PHAROS | 2026-12-11T08:00:00Z | spot | Binance Alpha | PHAROS_USDC | 5m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| PHAROS | 2026-12-11T08:00:00Z | futures | Binance | PHAROSUSDT | 5m | orderbook | range=1 | 2026-12-11 04:00:00 UTC | 2026-12-11 09:55:00 UTC | 72 | 0 | 0 | 0 |
+| PHAROS | 2026-12-11T08:00:00Z | futures | Binance | PHAROSUSDT | 5m | orderbook | range=2 | 2026-12-11 04:00:00 UTC | 2026-12-11 09:55:00 UTC | 72 | 0 | 0 | 0 |
+| PHAROS | 2026-12-11T08:00:00Z | futures | Binance | PHAROSUSDT | 5m | taker | — | 2026-12-11 04:00:00 UTC | 2026-12-11 09:55:00 UTC | 72 | 0 | 0 | 0 |
+| PHAROS | 2026-12-11T08:00:00Z | futures | Binance | PHAROSUSDT | 5m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| PHAROS | 2026-12-11T08:00:00Z | futures | Binance | PHAROSUSDT | 5m | large_limit | state=3 | 2026-12-11 08:33:33 UTC | 2026-12-11 08:33:33 UTC | 1 | 1 | 0 | 0 |
+| PHAROS | 2026-12-11T08:00:00Z | futures | BingX | PROS-USDT | 5m | orderbook | range=1 | 2026-12-11 04:00:00 UTC | 2026-12-11 09:55:00 UTC | 72 | 0 | 0 | 0 |
+| PHAROS | 2026-12-11T08:00:00Z | futures | BingX | PROS-USDT | 5m | orderbook | range=2 | 2026-12-11 04:00:00 UTC | 2026-12-11 09:55:00 UTC | 72 | 0 | 0 | 0 |
+| PHAROS | 2026-12-11T08:00:00Z | futures | BingX | PROS-USDT | 5m | taker | — | — | — | 0 | 1 | 0 | 0 |
+| PHAROS | 2026-12-11T08:00:00Z | futures | BingX | PROS-USDT | 5m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| PHAROS | 2026-12-11T08:00:00Z | futures | BingX | PROS-USDT | 5m | large_limit | state=3 | 2026-12-11 04:03:13 UTC | 2026-12-11 09:59:47 UTC | 129 | 1 | 0 | 0 |
+| PHAROS | 2026-12-11T08:00:00Z | futures | Bitunix | PHAROSUSDT | 5m | orderbook | range=1 | 2026-12-11 04:00:00 UTC | 2026-12-11 09:55:00 UTC | 72 | 0 | 0 | 0 |
+| PHAROS | 2026-12-11T08:00:00Z | futures | Bitunix | PHAROSUSDT | 5m | orderbook | range=2 | 2026-12-11 04:00:00 UTC | 2026-12-11 09:55:00 UTC | 72 | 0 | 0 | 0 |
+| PHAROS | 2026-12-11T08:00:00Z | futures | Bitunix | PHAROSUSDT | 5m | taker | — | 2026-12-11 04:00:00 UTC | 2026-12-11 09:55:00 UTC | 72 | 0 | 0 | 0 |
+| PHAROS | 2026-12-11T08:00:00Z | futures | Bitunix | PHAROSUSDT | 5m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| PHAROS | 2026-12-11T08:00:00Z | futures | Bitunix | PHAROSUSDT | 5m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| PHAROS | 2026-12-11T08:00:00Z | futures | Bybit | PHAROSUSDT | 5m | orderbook | range=1 | 2026-12-11 04:00:00 UTC | 2026-12-11 09:55:00 UTC | 72 | 0 | 0 | 0 |
+| PHAROS | 2026-12-11T08:00:00Z | futures | Bybit | PHAROSUSDT | 5m | orderbook | range=2 | 2026-12-11 04:00:00 UTC | 2026-12-11 09:55:00 UTC | 72 | 0 | 0 | 0 |
+| PHAROS | 2026-12-11T08:00:00Z | futures | Bybit | PHAROSUSDT | 5m | taker | — | 2026-12-11 04:00:00 UTC | 2026-12-11 09:55:00 UTC | 70 | 0 | 0 | 0 |
+| PHAROS | 2026-12-11T08:00:00Z | futures | Bybit | PHAROSUSDT | 5m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| PHAROS | 2026-12-11T08:00:00Z | futures | Bybit | PHAROSUSDT | 5m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| PHAROS | 2026-12-11T08:00:00Z | futures | MEXC | PHAROS_USDT | 5m | orderbook | range=1 | 2026-12-11 04:00:00 UTC | 2026-12-11 09:55:00 UTC | 72 | 0 | 0 | 0 |
+| PHAROS | 2026-12-11T08:00:00Z | futures | MEXC | PHAROS_USDT | 5m | orderbook | range=2 | 2026-12-11 04:00:00 UTC | 2026-12-11 09:55:00 UTC | 72 | 0 | 0 | 0 |
+| PHAROS | 2026-12-11T08:00:00Z | futures | MEXC | PHAROS_USDT | 5m | taker | — | 2026-12-11 04:00:00 UTC | 2026-12-11 09:55:00 UTC | 72 | 0 | 0 | 0 |
+| PHAROS | 2026-12-11T08:00:00Z | futures | MEXC | PHAROS_USDT | 5m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| PHAROS | 2026-12-11T08:00:00Z | futures | MEXC | PHAROS_USDT | 5m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| PHAROS | 2026-12-11T08:00:00Z | futures | WhiteBIT | PHAROS_PERP | 5m | orderbook | range=1 | 2026-12-11 04:00:00 UTC | 2026-12-11 09:55:00 UTC | 72 | 0 | 0 | 0 |
+| PHAROS | 2026-12-11T08:00:00Z | futures | WhiteBIT | PHAROS_PERP | 5m | orderbook | range=2 | 2026-12-11 04:00:00 UTC | 2026-12-11 09:55:00 UTC | 72 | 0 | 0 | 0 |
+| PHAROS | 2026-12-11T08:00:00Z | futures | WhiteBIT | PHAROS_PERP | 5m | taker | — | 2026-12-11 04:00:00 UTC | 2026-12-11 09:55:00 UTC | 72 | 0 | 0 | 0 |
+| PHAROS | 2026-12-11T08:00:00Z | futures | WhiteBIT | PHAROS_PERP | 5m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| PHAROS | 2026-12-11T08:00:00Z | futures | WhiteBIT | PHAROS_PERP | 5m | large_limit | state=3 | 2026-12-11 09:44:31 UTC | 2026-12-11 09:56:31 UTC | 2 | 1 | 0 | 0 |
 
 No requested window required a start-time cutoff adjustment.
 
@@ -1353,3 +1389,4 @@ No requested window required a start-time cutoff adjustment.
 | `miranetwork-20261214-1330z.jsonl.gz` | 968123 | `86aa3000cc88` |
 | `taiko-20261213-2330z.jsonl.gz` | 589925 | `f3d529c4c938` |
 | `at-20261211-0500z.jsonl.gz` | 160263 | `72ff25182f58` |
+| `pharos-20261211-0800z.jsonl.gz` | 63286 | `c4bcf6b5d6ac` |
