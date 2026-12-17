@@ -2,7 +2,7 @@
 
 - Branch: https://github.com/ukdarya-netizen/altbullet-scanner/tree/leaders-1m-24h-1217/reports/leaders-1m-24h-1217
 - Source branch: https://github.com/ukdarya-netizen/altbullet-scanner/tree/leaders-1m-1217/reports/leaders-1m-1217
-- Last README update: 2026-12-17T16:30:43.852Z
+- Last README update: 2026-12-17T16:49:31.291Z
 - Timezone: UTC. For each event, the requested range is `[event − 24h, event + 1h)`; each API request uses the half-open `start_time`/`end_time` range in milliseconds.
 - Source pairs: reused the saved raw `supported_exchange_pairs` responses; no new pair lookup and no production database query.
 - Saved pair-list SHA-256: `89aebe64bcc2`. Every listed instrument is queried independently; the response header and raw body are retained, with only the secret header redacted as [REDACTED].
@@ -21,8 +21,10 @@
 | NAIWA | 1 | 2026-12-12T19:30:00Z | 2026-12-11T19:30:00Z | 2026-12-12T20:30:00Z | 2 | 0 | 32 | 0.19 MiB | `naiwa.jsonl.gz` | `a7633d10e327` |
 | FLOAT | 1 | 2026-12-13T21:47:00Z | 2026-12-12T21:47:00Z | 2026-12-13T22:47:00Z | 2 | 0 | 32 | 0.25 MiB | `float.jsonl.gz` | `b8706f2f60f2` |
 | TAIKO | 1 | 2026-12-13T21:55:00Z | 2026-12-12T21:55:00Z | 2026-12-13T22:55:00Z | 10 | 7 | 244 | 2.52 MiB | `taiko.jsonl.gz` | `32d983132239` |
+| MIRANETWORK | 1 | 2026-12-14T00:35:00Z | 2026-12-13T00:35:00Z | 2026-12-14T01:35:00Z | 10 | 6 | 239 | 5.38 MiB | `miranetwork.jsonl.gz` | `5a8c8c4796ce` |
+| MIRANETWORK | 2 | 2026-12-14T14:14:00Z | 2026-12-13T14:14:00Z | 2026-12-14T15:14:00Z | 10 | 6 | 232 | 5.38 MiB | `miranetwork.jsonl.gz` | `5a8c8c4796ce` |
 
-Pending in requested order: MIRANETWORK, OPENEDEN, FRAX, ARK, POWER, BASED, CLO, SENT, AGENC, B2, AEON, NOT.
+Pending in requested order: OPENEDEN, FRAX, ARK, POWER, BASED, CLO, SENT, AGENC, B2, AEON, NOT.
 
 ## Per-series results
 
@@ -356,6 +358,238 @@ Pending in requested order: MIRANETWORK, OPENEDEN, FRAX, ARK, POWER, BASED, CLO,
 | TAIKO | 1 | spot | Upbit | TAIKO-KRW | orderbook_ask_bids | range=2 | 2026-12-12T21:55:00Z | 2026-12-13T22:54:00Z | 1500 | 0 | 0 | 0 | 0 |
 | TAIKO | 1 | spot | Upbit | TAIKO-KRW | orderbook_ask_bids | range=5 | 2026-12-12T21:55:00Z | 2026-12-13T22:54:00Z | 1500 | 0 | 0 | 0 | 0 |
 | TAIKO | 1 | spot | Upbit | TAIKO-KRW | orderbook_ask_bids | range=10 | 2026-12-12T21:55:00Z | 2026-12-13T22:54:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | Binance | MIRAUSDT | price_ohlc | — | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | Binance | MIRAUSDT | open_interest_ohlc_usd | — | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | Binance | MIRAUSDT | liquidation_usd | — | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 1 |
+| MIRANETWORK | 1 | futures | Binance | MIRAUSDT | taker_buy_sell_usd | — | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | Binance | MIRAUSDT | orderbook_ask_bids | range=1 | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 2 |
+| MIRANETWORK | 1 | futures | Binance | MIRAUSDT | orderbook_ask_bids | range=2 | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | Binance | MIRAUSDT | orderbook_ask_bids | range=5 | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 1 |
+| MIRANETWORK | 1 | futures | Binance | MIRAUSDT | orderbook_ask_bids | range=10 | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | Bitget | MIRAUSDT_UMCBL | price_ohlc | — | 2026-12-13T00:42:00Z | 2026-12-14T01:34:00Z | 1431 | 7 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | Bitget | MIRAUSDT_UMCBL | open_interest_ohlc_usd | — | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | Bitget | MIRAUSDT_UMCBL | liquidation_usd | — | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 1 |
+| MIRANETWORK | 1 | futures | Bitget | MIRAUSDT_UMCBL | taker_buy_sell_usd | — | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | Bitget | MIRAUSDT_UMCBL | orderbook_ask_bids | range=1 | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 1 |
+| MIRANETWORK | 1 | futures | Bitget | MIRAUSDT_UMCBL | orderbook_ask_bids | range=2 | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | Bitget | MIRAUSDT_UMCBL | orderbook_ask_bids | range=5 | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | Bitget | MIRAUSDT_UMCBL | orderbook_ask_bids | range=10 | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | Bitunix | MIRAUSDT | price_ohlc | — | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | Bitunix | MIRAUSDT | open_interest_ohlc_usd | — | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | Bitunix | MIRAUSDT | liquidation_usd | — | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | Bitunix | MIRAUSDT | taker_buy_sell_usd | — | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | Bitunix | MIRAUSDT | orderbook_ask_bids | range=1 | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | Bitunix | MIRAUSDT | orderbook_ask_bids | range=2 | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | Bitunix | MIRAUSDT | orderbook_ask_bids | range=5 | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | Bitunix | MIRAUSDT | orderbook_ask_bids | range=10 | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | Bybit | MIRAUSDT | price_ohlc | — | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | Bybit | MIRAUSDT | open_interest_ohlc_usd | — | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | Bybit | MIRAUSDT | liquidation_usd | — | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | Bybit | MIRAUSDT | taker_buy_sell_usd | — | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | Bybit | MIRAUSDT | orderbook_ask_bids | range=1 | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | Bybit | MIRAUSDT | orderbook_ask_bids | range=2 | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | Bybit | MIRAUSDT | orderbook_ask_bids | range=5 | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | Bybit | MIRAUSDT | orderbook_ask_bids | range=10 | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | Gate | MIRA_USDT | price_ohlc | — | 2026-12-13T00:55:00Z | 2026-12-14T01:34:00Z | 1437 | 20 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | Gate | MIRA_USDT | open_interest_ohlc_usd | — | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | Gate | MIRA_USDT | liquidation_usd | — | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | Gate | MIRA_USDT | taker_buy_sell_usd | — | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | Gate | MIRA_USDT | orderbook_ask_bids | range=1 | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | Gate | MIRA_USDT | orderbook_ask_bids | range=2 | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | Gate | MIRA_USDT | orderbook_ask_bids | range=5 | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | Gate | MIRA_USDT | orderbook_ask_bids | range=10 | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | Hotcoin | MIRAUSDT | price_ohlc | — | — | — | 0 | no data | 2 | 0 | 0 |
+| MIRANETWORK | 1 | futures | Hotcoin | MIRAUSDT | open_interest_ohlc_usd | — | — | — | 0 | no data | 2 | 0 | 0 |
+| MIRANETWORK | 1 | futures | Hotcoin | MIRAUSDT | liquidation_usd | — | — | — | 0 | no data | 2 | 0 | 0 |
+| MIRANETWORK | 1 | futures | Hotcoin | MIRAUSDT | taker_buy_sell_usd | — | — | — | 0 | no data | 2 | 0 | 0 |
+| MIRANETWORK | 1 | futures | Hotcoin | MIRAUSDT | orderbook_ask_bids | range=1 | — | — | 0 | no data | 2 | 0 | 0 |
+| MIRANETWORK | 1 | futures | Hotcoin | MIRAUSDT | orderbook_ask_bids | range=2 | — | — | 0 | no data | 2 | 0 | 0 |
+| MIRANETWORK | 1 | futures | Hotcoin | MIRAUSDT | orderbook_ask_bids | range=5 | — | — | 0 | no data | 2 | 0 | 0 |
+| MIRANETWORK | 1 | futures | Hotcoin | MIRAUSDT | orderbook_ask_bids | range=10 | — | — | 0 | no data | 2 | 0 | 0 |
+| MIRANETWORK | 1 | futures | KuCoin | MIRAUSDTM | price_ohlc | — | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | KuCoin | MIRAUSDTM | open_interest_ohlc_usd | — | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | KuCoin | MIRAUSDTM | liquidation_usd | — | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | KuCoin | MIRAUSDTM | taker_buy_sell_usd | — | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | KuCoin | MIRAUSDTM | orderbook_ask_bids | range=1 | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | KuCoin | MIRAUSDTM | orderbook_ask_bids | range=2 | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | KuCoin | MIRAUSDTM | orderbook_ask_bids | range=5 | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | KuCoin | MIRAUSDTM | orderbook_ask_bids | range=10 | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | LBank | MIRAUSDT | price_ohlc | — | — | — | 0 | no data | 2 | 0 | 0 |
+| MIRANETWORK | 1 | futures | LBank | MIRAUSDT | open_interest_ohlc_usd | — | — | — | 0 | no data | 2 | 0 | 0 |
+| MIRANETWORK | 1 | futures | LBank | MIRAUSDT | liquidation_usd | — | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | LBank | MIRAUSDT | taker_buy_sell_usd | — | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | LBank | MIRAUSDT | orderbook_ask_bids | range=1 | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | LBank | MIRAUSDT | orderbook_ask_bids | range=2 | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 1 |
+| MIRANETWORK | 1 | futures | LBank | MIRAUSDT | orderbook_ask_bids | range=5 | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | LBank | MIRAUSDT | orderbook_ask_bids | range=10 | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | MEXC | MIRA_USDT | price_ohlc | — | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | MEXC | MIRA_USDT | open_interest_ohlc_usd | — | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | MEXC | MIRA_USDT | liquidation_usd | — | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | MEXC | MIRA_USDT | taker_buy_sell_usd | — | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | MEXC | MIRA_USDT | orderbook_ask_bids | range=1 | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | MEXC | MIRA_USDT | orderbook_ask_bids | range=2 | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | MEXC | MIRA_USDT | orderbook_ask_bids | range=5 | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | MEXC | MIRA_USDT | orderbook_ask_bids | range=10 | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | WhiteBIT | MIRA_PERP | price_ohlc | — | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | WhiteBIT | MIRA_PERP | open_interest_ohlc_usd | — | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | WhiteBIT | MIRA_PERP | liquidation_usd | — | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | WhiteBIT | MIRA_PERP | taker_buy_sell_usd | — | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | WhiteBIT | MIRA_PERP | orderbook_ask_bids | range=1 | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | WhiteBIT | MIRA_PERP | orderbook_ask_bids | range=2 | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | WhiteBIT | MIRA_PERP | orderbook_ask_bids | range=5 | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | futures | WhiteBIT | MIRA_PERP | orderbook_ask_bids | range=10 | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | spot | Binance | MIRAUSDT | price_ohlc | — | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | spot | Binance | MIRAUSDT | taker_buy_sell_usd | — | 2026-12-13T00:37:00Z | 2026-12-14T01:34:00Z | 770 | 2 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | spot | Binance | MIRAUSDT | orderbook_ask_bids | range=1 | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | spot | Binance | MIRAUSDT | orderbook_ask_bids | range=2 | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | spot | Binance | MIRAUSDT | orderbook_ask_bids | range=5 | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | spot | Binance | MIRAUSDT | orderbook_ask_bids | range=10 | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | spot | Bitget | MIRAUSDT | price_ohlc | — | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1487 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | spot | Bitget | MIRAUSDT | taker_buy_sell_usd | — | 2026-12-13T00:36:00Z | 2026-12-14T01:30:00Z | 325 | 1 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | spot | Bitget | MIRAUSDT | orderbook_ask_bids | range=1 | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | spot | Bitget | MIRAUSDT | orderbook_ask_bids | range=2 | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | spot | Bitget | MIRAUSDT | orderbook_ask_bids | range=5 | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | spot | Bitget | MIRAUSDT | orderbook_ask_bids | range=10 | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | spot | Gate | MIRA_USDT | price_ohlc | — | 2026-12-13T01:00:00Z | 2026-12-14T01:34:00Z | 1426 | 25 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | spot | Gate | MIRA_USDT | taker_buy_sell_usd | — | 2026-12-13T01:00:00Z | 2026-12-14T01:24:00Z | 74 | 25 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | spot | Gate | MIRA_USDT | orderbook_ask_bids | range=1 | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | spot | Gate | MIRA_USDT | orderbook_ask_bids | range=2 | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | spot | Gate | MIRA_USDT | orderbook_ask_bids | range=5 | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | spot | Gate | MIRA_USDT | orderbook_ask_bids | range=10 | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | spot | Kraken | MIRA/USD | price_ohlc | — | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1439 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | spot | Kraken | MIRA/USD | taker_buy_sell_usd | — | 2026-12-13T00:35:00Z | 2026-12-14T00:49:00Z | 93 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | spot | Kraken | MIRA/USD | orderbook_ask_bids | range=1 | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | spot | Kraken | MIRA/USD | orderbook_ask_bids | range=2 | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | spot | Kraken | MIRA/USD | orderbook_ask_bids | range=5 | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | spot | Kraken | MIRA/USD | orderbook_ask_bids | range=10 | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | spot | Upbit | MIRA-USDT | price_ohlc | — | — | — | 0 | no data | 2 | 0 | 0 |
+| MIRANETWORK | 1 | spot | Upbit | MIRA-USDT | taker_buy_sell_usd | — | — | — | 0 | no data | 2 | 0 | 0 |
+| MIRANETWORK | 1 | spot | Upbit | MIRA-USDT | orderbook_ask_bids | range=1 | — | — | 0 | no data | 2 | 0 | 0 |
+| MIRANETWORK | 1 | spot | Upbit | MIRA-USDT | orderbook_ask_bids | range=2 | — | — | 0 | no data | 2 | 0 | 0 |
+| MIRANETWORK | 1 | spot | Upbit | MIRA-USDT | orderbook_ask_bids | range=5 | — | — | 0 | no data | 2 | 0 | 0 |
+| MIRANETWORK | 1 | spot | Upbit | MIRA-USDT | orderbook_ask_bids | range=10 | — | — | 0 | no data | 2 | 0 | 0 |
+| MIRANETWORK | 1 | spot | Upbit | MIRA-KRW | price_ohlc | — | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1432 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | spot | Upbit | MIRA-KRW | taker_buy_sell_usd | — | 2026-12-13T00:36:00Z | 2026-12-14T01:34:00Z | 635 | 1 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | spot | Upbit | MIRA-KRW | orderbook_ask_bids | range=1 | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | spot | Upbit | MIRA-KRW | orderbook_ask_bids | range=2 | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | spot | Upbit | MIRA-KRW | orderbook_ask_bids | range=5 | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 1 | spot | Upbit | MIRA-KRW | orderbook_ask_bids | range=10 | 2026-12-13T00:35:00Z | 2026-12-14T01:34:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | Binance | MIRAUSDT | price_ohlc | — | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | Binance | MIRAUSDT | open_interest_ohlc_usd | — | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | Binance | MIRAUSDT | liquidation_usd | — | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | Binance | MIRAUSDT | taker_buy_sell_usd | — | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | Binance | MIRAUSDT | orderbook_ask_bids | range=1 | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | Binance | MIRAUSDT | orderbook_ask_bids | range=2 | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | Binance | MIRAUSDT | orderbook_ask_bids | range=5 | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | Binance | MIRAUSDT | orderbook_ask_bids | range=10 | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | Bitget | MIRAUSDT_UMCBL | price_ohlc | — | 2026-12-13T16:02:00Z | 2026-12-14T15:13:00Z | 1392 | 108 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | Bitget | MIRAUSDT_UMCBL | open_interest_ohlc_usd | — | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | Bitget | MIRAUSDT_UMCBL | liquidation_usd | — | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | Bitget | MIRAUSDT_UMCBL | taker_buy_sell_usd | — | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | Bitget | MIRAUSDT_UMCBL | orderbook_ask_bids | range=1 | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | Bitget | MIRAUSDT_UMCBL | orderbook_ask_bids | range=2 | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | Bitget | MIRAUSDT_UMCBL | orderbook_ask_bids | range=5 | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | Bitget | MIRAUSDT_UMCBL | orderbook_ask_bids | range=10 | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | Bitunix | MIRAUSDT | price_ohlc | — | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | Bitunix | MIRAUSDT | open_interest_ohlc_usd | — | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | Bitunix | MIRAUSDT | liquidation_usd | — | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | Bitunix | MIRAUSDT | taker_buy_sell_usd | — | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | Bitunix | MIRAUSDT | orderbook_ask_bids | range=1 | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | Bitunix | MIRAUSDT | orderbook_ask_bids | range=2 | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | Bitunix | MIRAUSDT | orderbook_ask_bids | range=5 | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | Bitunix | MIRAUSDT | orderbook_ask_bids | range=10 | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | Bybit | MIRAUSDT | price_ohlc | — | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | Bybit | MIRAUSDT | open_interest_ohlc_usd | — | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | Bybit | MIRAUSDT | liquidation_usd | — | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | Bybit | MIRAUSDT | taker_buy_sell_usd | — | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | Bybit | MIRAUSDT | orderbook_ask_bids | range=1 | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | Bybit | MIRAUSDT | orderbook_ask_bids | range=2 | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | Bybit | MIRAUSDT | orderbook_ask_bids | range=5 | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | Bybit | MIRAUSDT | orderbook_ask_bids | range=10 | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | Gate | MIRA_USDT | price_ohlc | — | 2026-12-13T15:51:00Z | 2026-12-14T15:13:00Z | 1403 | 97 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | Gate | MIRA_USDT | open_interest_ohlc_usd | — | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | Gate | MIRA_USDT | liquidation_usd | — | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | Gate | MIRA_USDT | taker_buy_sell_usd | — | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | Gate | MIRA_USDT | orderbook_ask_bids | range=1 | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | Gate | MIRA_USDT | orderbook_ask_bids | range=2 | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | Gate | MIRA_USDT | orderbook_ask_bids | range=5 | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | Gate | MIRA_USDT | orderbook_ask_bids | range=10 | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | Hotcoin | MIRAUSDT | price_ohlc | — | — | — | 0 | no data | 2 | 0 | 0 |
+| MIRANETWORK | 2 | futures | Hotcoin | MIRAUSDT | open_interest_ohlc_usd | — | — | — | 0 | no data | 2 | 0 | 0 |
+| MIRANETWORK | 2 | futures | Hotcoin | MIRAUSDT | liquidation_usd | — | 2026-12-14T12:00:00Z | 2026-12-14T15:13:00Z | 194 | 1306 | 1 | 0 | 0 |
+| MIRANETWORK | 2 | futures | Hotcoin | MIRAUSDT | taker_buy_sell_usd | — | 2026-12-14T12:00:00Z | 2026-12-14T15:13:00Z | 194 | 1306 | 1 | 0 | 0 |
+| MIRANETWORK | 2 | futures | Hotcoin | MIRAUSDT | orderbook_ask_bids | range=1 | — | — | 0 | no data | 2 | 0 | 0 |
+| MIRANETWORK | 2 | futures | Hotcoin | MIRAUSDT | orderbook_ask_bids | range=2 | — | — | 0 | no data | 2 | 0 | 0 |
+| MIRANETWORK | 2 | futures | Hotcoin | MIRAUSDT | orderbook_ask_bids | range=5 | — | — | 0 | no data | 2 | 0 | 0 |
+| MIRANETWORK | 2 | futures | Hotcoin | MIRAUSDT | orderbook_ask_bids | range=10 | — | — | 0 | no data | 2 | 0 | 0 |
+| MIRANETWORK | 2 | futures | KuCoin | MIRAUSDTM | price_ohlc | — | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | KuCoin | MIRAUSDTM | open_interest_ohlc_usd | — | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | KuCoin | MIRAUSDTM | liquidation_usd | — | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | KuCoin | MIRAUSDTM | taker_buy_sell_usd | — | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | KuCoin | MIRAUSDTM | orderbook_ask_bids | range=1 | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | KuCoin | MIRAUSDTM | orderbook_ask_bids | range=2 | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | KuCoin | MIRAUSDTM | orderbook_ask_bids | range=5 | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | KuCoin | MIRAUSDTM | orderbook_ask_bids | range=10 | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | LBank | MIRAUSDT | price_ohlc | — | — | — | 0 | no data | 2 | 0 | 0 |
+| MIRANETWORK | 2 | futures | LBank | MIRAUSDT | open_interest_ohlc_usd | — | — | — | 0 | no data | 2 | 0 | 0 |
+| MIRANETWORK | 2 | futures | LBank | MIRAUSDT | liquidation_usd | — | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | LBank | MIRAUSDT | taker_buy_sell_usd | — | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | LBank | MIRAUSDT | orderbook_ask_bids | range=1 | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | LBank | MIRAUSDT | orderbook_ask_bids | range=2 | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | LBank | MIRAUSDT | orderbook_ask_bids | range=5 | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | LBank | MIRAUSDT | orderbook_ask_bids | range=10 | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | MEXC | MIRA_USDT | price_ohlc | — | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | MEXC | MIRA_USDT | open_interest_ohlc_usd | — | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | MEXC | MIRA_USDT | liquidation_usd | — | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | MEXC | MIRA_USDT | taker_buy_sell_usd | — | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | MEXC | MIRA_USDT | orderbook_ask_bids | range=1 | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | MEXC | MIRA_USDT | orderbook_ask_bids | range=2 | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | MEXC | MIRA_USDT | orderbook_ask_bids | range=5 | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | MEXC | MIRA_USDT | orderbook_ask_bids | range=10 | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | WhiteBIT | MIRA_PERP | price_ohlc | — | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | WhiteBIT | MIRA_PERP | open_interest_ohlc_usd | — | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | WhiteBIT | MIRA_PERP | liquidation_usd | — | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | WhiteBIT | MIRA_PERP | taker_buy_sell_usd | — | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | WhiteBIT | MIRA_PERP | orderbook_ask_bids | range=1 | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | WhiteBIT | MIRA_PERP | orderbook_ask_bids | range=2 | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | WhiteBIT | MIRA_PERP | orderbook_ask_bids | range=5 | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | futures | WhiteBIT | MIRA_PERP | orderbook_ask_bids | range=10 | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | spot | Binance | MIRAUSDT | price_ohlc | — | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | spot | Binance | MIRAUSDT | taker_buy_sell_usd | — | 2026-12-13T14:17:00Z | 2026-12-14T15:13:00Z | 954 | 3 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | spot | Binance | MIRAUSDT | orderbook_ask_bids | range=1 | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | spot | Binance | MIRAUSDT | orderbook_ask_bids | range=2 | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | spot | Binance | MIRAUSDT | orderbook_ask_bids | range=5 | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | spot | Binance | MIRAUSDT | orderbook_ask_bids | range=10 | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | spot | Bitget | MIRAUSDT | price_ohlc | — | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | spot | Bitget | MIRAUSDT | taker_buy_sell_usd | — | 2026-12-13T14:37:00Z | 2026-12-14T15:13:00Z | 496 | 23 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | spot | Bitget | MIRAUSDT | orderbook_ask_bids | range=1 | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | spot | Bitget | MIRAUSDT | orderbook_ask_bids | range=2 | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | spot | Bitget | MIRAUSDT | orderbook_ask_bids | range=5 | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | spot | Bitget | MIRAUSDT | orderbook_ask_bids | range=10 | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | spot | Gate | MIRA_USDT | price_ohlc | — | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | spot | Gate | MIRA_USDT | taker_buy_sell_usd | — | 2026-12-13T14:22:00Z | 2026-12-14T15:12:00Z | 252 | 8 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | spot | Gate | MIRA_USDT | orderbook_ask_bids | range=1 | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | spot | Gate | MIRA_USDT | orderbook_ask_bids | range=2 | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | spot | Gate | MIRA_USDT | orderbook_ask_bids | range=5 | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | spot | Gate | MIRA_USDT | orderbook_ask_bids | range=10 | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | spot | Kraken | MIRA/USD | price_ohlc | — | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | spot | Kraken | MIRA/USD | taker_buy_sell_usd | — | 2026-12-13T14:20:00Z | 2026-12-14T15:13:00Z | 153 | 6 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | spot | Kraken | MIRA/USD | orderbook_ask_bids | range=1 | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | spot | Kraken | MIRA/USD | orderbook_ask_bids | range=2 | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | spot | Kraken | MIRA/USD | orderbook_ask_bids | range=5 | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | spot | Kraken | MIRA/USD | orderbook_ask_bids | range=10 | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | spot | Upbit | MIRA-USDT | price_ohlc | — | — | — | 0 | no data | 2 | 0 | 0 |
+| MIRANETWORK | 2 | spot | Upbit | MIRA-USDT | taker_buy_sell_usd | — | — | — | 0 | no data | 2 | 0 | 0 |
+| MIRANETWORK | 2 | spot | Upbit | MIRA-USDT | orderbook_ask_bids | range=1 | — | — | 0 | no data | 2 | 0 | 0 |
+| MIRANETWORK | 2 | spot | Upbit | MIRA-USDT | orderbook_ask_bids | range=2 | — | — | 0 | no data | 2 | 0 | 0 |
+| MIRANETWORK | 2 | spot | Upbit | MIRA-USDT | orderbook_ask_bids | range=5 | — | — | 0 | no data | 2 | 0 | 0 |
+| MIRANETWORK | 2 | spot | Upbit | MIRA-USDT | orderbook_ask_bids | range=10 | — | — | 0 | no data | 2 | 0 | 0 |
+| MIRANETWORK | 2 | spot | Upbit | MIRA-KRW | price_ohlc | — | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | spot | Upbit | MIRA-KRW | taker_buy_sell_usd | — | 2026-12-13T14:28:00Z | 2026-12-14T15:13:00Z | 858 | 14 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | spot | Upbit | MIRA-KRW | orderbook_ask_bids | range=1 | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | spot | Upbit | MIRA-KRW | orderbook_ask_bids | range=2 | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | spot | Upbit | MIRA-KRW | orderbook_ask_bids | range=5 | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
+| MIRANETWORK | 2 | spot | Upbit | MIRA-KRW | orderbook_ask_bids | range=10 | 2026-12-13T14:14:00Z | 2026-12-14T15:13:00Z | 1500 | 0 | 0 | 0 | 0 |
 
 ## Unsupported markets
 
