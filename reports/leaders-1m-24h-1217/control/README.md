@@ -48,7 +48,7 @@ Four-hour exclusion uses the maximum next-four-hour hourly high relative to the 
 | YGG | YGG-USDT | Yield Guild Games | yield-guild-games | $17,004,819 | 3.55% | 2026-12-15T03:00:00.000Z | 2026-12-16T05:00:00.000Z | 14 | 7 | 387 | 4.14 MiB | `ygg.jsonl.gz` | `923e29ef2029` |
 | ORDI | ORDI-USDT | ORDI | ordinals | $47,737,135 | 3.46% | 2026-12-13T07:00:00.000Z | 2026-12-14T09:00:00.000Z | 22 | 6 | 580 | 6.47 MiB | `ordi.jsonl.gz` | `045f0fde1267` |
 | ELSA | ELSA-USDT | HeyElsa | elsa | $35,155,644 | 9.18% | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | 10 | 6 | 268 | 2.88 MiB | `elsa.jsonl.gz` | `b88e74fe3f87` |
-| FIDA | FIDA-USDT | Bonfida | bonfida | $10,940,930 | 5.28% | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | pending | pending | pending | pending | pending | pending |
+| FIDA | FIDA-USDT | Bonfida | bonfida | $10,940,930 | 5.28% | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | 10 | 5 | 260 | 2.84 MiB | `fida.jsonl.gz` | `cd941fec56b5` |
 | SLX | SLX-USDT | Solstice | solstice | $11,801,502 | 5.33% | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | pending | pending | pending | pending | pending | pending |
 | CHIP | CHIP-USDT | USD.AI | chip-2 | $35,164,039 | 6.36% | 2026-12-15T02:00:00.000Z | 2026-12-16T04:00:00.000Z | pending | pending | pending | pending | pending | pending |
 | W | W-USDT | Wormhole | wormhole | $48,612,583 | 4.00% | 2026-12-14T19:00:00.000Z | 2026-12-15T21:00:00.000Z | pending | pending | pending | pending | pending | pending |
@@ -59,7 +59,7 @@ Four-hour exclusion uses the maximum next-four-hour hourly high relative to the 
 | ZEREBRO | ZEREBRO-USDT | Zerebro | zerebro | $24,609,134 | 9.21% | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | pending | pending | pending | pending | pending | pending |
 | RIF | RIF-USDT | Rootstock Infrastructure Framework | rif-token | $37,893,173 | 12.10% | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | pending | pending | pending | pending | pending | pending |
 
-Pending in random selection order: FIDA, SLX, CHIP, W, C, SOMI, ASTR, QTUM, ZEREBRO, RIF.
+Pending in random selection order: SLX, CHIP, W, C, SOMI, ASTR, QTUM, ZEREBRO, RIF.
 
 ## Per-series results
 
@@ -1761,3 +1761,143 @@ Pending in random selection order: FIDA, SLX, CHIP, W, C, SOMI, ASTR, QTUM, ZERE
 | ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | spot | Upbit | ELSA-USDT | orderbook_ask_bids | range=10 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
 | ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | spot | Upbit | ELSA-USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
 | ELSA | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | spot | Upbit | ELSA-USDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Aster | FIDAUSDT | price_ohlc | — | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Aster | FIDAUSDT | open_interest_ohlc_usd | — | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Aster | FIDAUSDT | liquidation_usd | — | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Aster | FIDAUSDT | taker_buy_sell_usd | — | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Aster | FIDAUSDT | orderbook_ask_bids | range=1 | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Aster | FIDAUSDT | orderbook_ask_bids | range=2 | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Aster | FIDAUSDT | orderbook_ask_bids | range=5 | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Aster | FIDAUSDT | orderbook_ask_bids | range=10 | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Aster | FIDAUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Aster | FIDAUSDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Binance | FIDAUSDT | price_ohlc | — | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Binance | FIDAUSDT | open_interest_ohlc_usd | — | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Binance | FIDAUSDT | liquidation_usd | — | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Binance | FIDAUSDT | taker_buy_sell_usd | — | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Binance | FIDAUSDT | orderbook_ask_bids | range=1 | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Binance | FIDAUSDT | orderbook_ask_bids | range=2 | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Binance | FIDAUSDT | orderbook_ask_bids | range=5 | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Binance | FIDAUSDT | orderbook_ask_bids | range=10 | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Binance | FIDAUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Binance | FIDAUSDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | BingX | FIDA-USDT | price_ohlc | — | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | BingX | FIDA-USDT | open_interest_ohlc_usd | — | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | BingX | FIDA-USDT | liquidation_usd | — | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | BingX | FIDA-USDT | taker_buy_sell_usd | — | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | BingX | FIDA-USDT | orderbook_ask_bids | range=1 | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | BingX | FIDA-USDT | orderbook_ask_bids | range=2 | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | BingX | FIDA-USDT | orderbook_ask_bids | range=5 | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | BingX | FIDA-USDT | orderbook_ask_bids | range=10 | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | BingX | FIDA-USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | BingX | FIDA-USDT | large_limit_order_history | state=3 | 2026-12-15T04:00:44Z | 2026-12-16T05:58:50Z | 1986 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Bitget | FIDAUSDT_UMCBL | price_ohlc | — | 2026-12-15T04:07:00Z | 2026-12-16T05:59:00Z | 1507 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Bitget | FIDAUSDT_UMCBL | open_interest_ohlc_usd | — | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Bitget | FIDAUSDT_UMCBL | liquidation_usd | — | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Bitget | FIDAUSDT_UMCBL | taker_buy_sell_usd | — | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Bitget | FIDAUSDT_UMCBL | orderbook_ask_bids | range=1 | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Bitget | FIDAUSDT_UMCBL | orderbook_ask_bids | range=2 | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Bitget | FIDAUSDT_UMCBL | orderbook_ask_bids | range=5 | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Bitget | FIDAUSDT_UMCBL | orderbook_ask_bids | range=10 | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Bitget | FIDAUSDT_UMCBL | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Bitget | FIDAUSDT_UMCBL | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Bitunix | FIDAUSDT | price_ohlc | — | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Bitunix | FIDAUSDT | open_interest_ohlc_usd | — | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Bitunix | FIDAUSDT | liquidation_usd | — | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Bitunix | FIDAUSDT | taker_buy_sell_usd | — | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Bitunix | FIDAUSDT | orderbook_ask_bids | range=1 | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Bitunix | FIDAUSDT | orderbook_ask_bids | range=2 | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Bitunix | FIDAUSDT | orderbook_ask_bids | range=5 | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Bitunix | FIDAUSDT | orderbook_ask_bids | range=10 | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Bitunix | FIDAUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Bitunix | FIDAUSDT | large_limit_order_history | state=3 | 2026-12-15T04:00:49Z | 2026-12-16T05:59:44Z | 2642 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Bybit | FIDAUSDT | price_ohlc | — | 2026-12-15T04:06:00Z | 2026-12-16T05:59:00Z | 1554 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Bybit | FIDAUSDT | open_interest_ohlc_usd | — | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Bybit | FIDAUSDT | liquidation_usd | — | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Bybit | FIDAUSDT | taker_buy_sell_usd | — | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Bybit | FIDAUSDT | orderbook_ask_bids | range=1 | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Bybit | FIDAUSDT | orderbook_ask_bids | range=2 | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Bybit | FIDAUSDT | orderbook_ask_bids | range=5 | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Bybit | FIDAUSDT | orderbook_ask_bids | range=10 | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Bybit | FIDAUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Bybit | FIDAUSDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Extended | FIDA-USD | price_ohlc | — | 2026-12-15T10:02:00Z | 2026-12-15T20:39:00Z | 638 | 1 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Extended | FIDA-USD | open_interest_ohlc_usd | — | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Extended | FIDA-USD | liquidation_usd | — | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Extended | FIDA-USD | taker_buy_sell_usd | — | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Extended | FIDA-USD | orderbook_ask_bids | range=1 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Extended | FIDA-USD | orderbook_ask_bids | range=2 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Extended | FIDA-USD | orderbook_ask_bids | range=5 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Extended | FIDA-USD | orderbook_ask_bids | range=10 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Extended | FIDA-USD | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Extended | FIDA-USD | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Gate | FIDA_USDT | price_ohlc | — | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1498 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Gate | FIDA_USDT | open_interest_ohlc_usd | — | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Gate | FIDA_USDT | liquidation_usd | — | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Gate | FIDA_USDT | taker_buy_sell_usd | — | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Gate | FIDA_USDT | orderbook_ask_bids | range=1 | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Gate | FIDA_USDT | orderbook_ask_bids | range=2 | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Gate | FIDA_USDT | orderbook_ask_bids | range=5 | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Gate | FIDA_USDT | orderbook_ask_bids | range=10 | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Gate | FIDA_USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | Gate | FIDA_USDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | LBank | FIDAUSDT | price_ohlc | — | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | LBank | FIDAUSDT | open_interest_ohlc_usd | — | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | LBank | FIDAUSDT | liquidation_usd | — | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | LBank | FIDAUSDT | taker_buy_sell_usd | — | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | LBank | FIDAUSDT | orderbook_ask_bids | range=1 | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | LBank | FIDAUSDT | orderbook_ask_bids | range=2 | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | LBank | FIDAUSDT | orderbook_ask_bids | range=5 | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | LBank | FIDAUSDT | orderbook_ask_bids | range=10 | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | LBank | FIDAUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | LBank | FIDAUSDT | large_limit_order_history | state=3 | 2026-12-15T04:00:53Z | 2026-12-16T05:58:58Z | 859 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | MEXC | FIDA_USDT | price_ohlc | — | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | MEXC | FIDA_USDT | open_interest_ohlc_usd | — | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | MEXC | FIDA_USDT | liquidation_usd | — | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | MEXC | FIDA_USDT | taker_buy_sell_usd | — | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | MEXC | FIDA_USDT | orderbook_ask_bids | range=1 | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | MEXC | FIDA_USDT | orderbook_ask_bids | range=2 | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | MEXC | FIDA_USDT | orderbook_ask_bids | range=5 | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | MEXC | FIDA_USDT | orderbook_ask_bids | range=10 | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | MEXC | FIDA_USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | futures | MEXC | FIDA_USDT | large_limit_order_history | state=3 | 2026-12-15T04:00:51Z | 2026-12-16T05:58:56Z | 990 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | spot | Binance | FIDAUSDT | price_ohlc | — | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | spot | Binance | FIDAUSDT | taker_buy_sell_usd | — | 2026-12-15T04:01:00Z | 2026-12-16T05:57:00Z | 657 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | spot | Binance | FIDAUSDT | orderbook_ask_bids | range=1 | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | spot | Binance | FIDAUSDT | orderbook_ask_bids | range=2 | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | spot | Binance | FIDAUSDT | orderbook_ask_bids | range=5 | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | spot | Binance | FIDAUSDT | orderbook_ask_bids | range=10 | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | spot | Binance | FIDAUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | spot | Binance | FIDAUSDT | large_limit_order_history | state=3 | 2026-12-15T17:27:14Z | 2026-12-15T17:27:14Z | 1 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | spot | Bybit | FIDAUSDT | price_ohlc | — | 2026-12-15T04:07:00Z | 2026-12-16T05:59:00Z | 1541 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | spot | Bybit | FIDAUSDT | taker_buy_sell_usd | — | 2026-12-15T04:07:00Z | 2026-12-16T05:43:00Z | 135 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | spot | Bybit | FIDAUSDT | orderbook_ask_bids | range=1 | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | spot | Bybit | FIDAUSDT | orderbook_ask_bids | range=2 | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | spot | Bybit | FIDAUSDT | orderbook_ask_bids | range=5 | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | spot | Bybit | FIDAUSDT | orderbook_ask_bids | range=10 | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | spot | Bybit | FIDAUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | spot | Bybit | FIDAUSDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | spot | Coinbase | FIDA-USD | price_ohlc | — | 2026-12-15T04:07:00Z | 2026-12-16T05:59:00Z | 1553 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | spot | Coinbase | FIDA-USD | taker_buy_sell_usd | — | 2026-12-15T04:07:00Z | 2026-12-16T05:45:00Z | 127 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | spot | Coinbase | FIDA-USD | orderbook_ask_bids | range=1 | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | spot | Coinbase | FIDA-USD | orderbook_ask_bids | range=2 | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | spot | Coinbase | FIDA-USD | orderbook_ask_bids | range=5 | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | spot | Coinbase | FIDA-USD | orderbook_ask_bids | range=10 | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | spot | Coinbase | FIDA-USD | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | spot | Coinbase | FIDA-USD | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | spot | Gate | FIDA_USDT | price_ohlc | — | 2026-12-15T04:07:00Z | 2026-12-16T05:59:00Z | 1473 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | spot | Gate | FIDA_USDT | taker_buy_sell_usd | — | 2026-12-15T04:07:00Z | 2026-12-16T04:50:00Z | 26 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | spot | Gate | FIDA_USDT | orderbook_ask_bids | range=1 | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | spot | Gate | FIDA_USDT | orderbook_ask_bids | range=2 | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | spot | Gate | FIDA_USDT | orderbook_ask_bids | range=5 | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | spot | Gate | FIDA_USDT | orderbook_ask_bids | range=10 | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | spot | Gate | FIDA_USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | spot | Gate | FIDA_USDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | spot | Kraken | FIDA/USD | price_ohlc | — | 2026-12-15T04:15:00Z | 2026-12-16T05:59:00Z | 1539 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | spot | Kraken | FIDA/USD | taker_buy_sell_usd | — | 2026-12-15T04:15:00Z | 2026-12-16T05:31:00Z | 78 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | spot | Kraken | FIDA/USD | orderbook_ask_bids | range=1 | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | spot | Kraken | FIDA/USD | orderbook_ask_bids | range=2 | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | spot | Kraken | FIDA/USD | orderbook_ask_bids | range=5 | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | spot | Kraken | FIDA/USD | orderbook_ask_bids | range=10 | 2026-12-15T04:00:00Z | 2026-12-16T05:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | spot | Kraken | FIDA/USD | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| FIDA | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | spot | Kraken | FIDA/USD | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
