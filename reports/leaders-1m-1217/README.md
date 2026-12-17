@@ -1390,3 +1390,142 @@ No requested window required a start-time cutoff adjustment.
 | `taiko-20261213-2330z.jsonl.gz` | 589925 | `f3d529c4c938` |
 | `at-20261211-0500z.jsonl.gz` | 160263 | `72ff25182f58` |
 | `pharos-20261211-0800z.jsonl.gz` | 63286 | `c4bcf6b5d6ac` |
+
+## Addendum: DOOD, ZETA and GUA windows
+
+- Addendum captured: 2026-12-17T14:56:17.944724+00:00
+- Latest update: 2026-12-17T14:57:26Z
+
+The following windows were added separately. Each uses every instrument listed for the exchange in the saved `supported-exchange-pairs` responses. Saved supported-pairs lists were reused; when a coin was absent, its market list response was archived in the same JSONL.GZ file. Ask-bids and taker histories use the listed interval; large-limit history has no interval parameter and uses the same time window. Request and response bodies are preserved in JSONL.GZ; API-key request headers are `[REDACTED]`. End time is exclusive.
+
+| Coin | Signal UTC | Interval | Window start UTC | Window end UTC | Spot exchanges/pairs | Futures exchanges/pairs | Raw response records | File | SHA-256 (12) |
+|---|---|---|---|---|---:|---:|---:|---|---|
+| DOOD | 2026-12-12T01:00:00Z | 1m | 2026-12-11 21:00:00 UTC | 2026-12-12 03:00:00 UTC | 7/9 | 14/14 | 126 | `dood-20261212-0100z.jsonl.gz` | `428b3381e45f` |
+
+### Per-series results
+
+| Coin | Signal UTC | Market | Exchange | Instrument | Interval | Dataset | Range/state | First point UTC | Last point UTC | Points | Empty replies | Retries | API errors |
+|---|---|---|---|---|---|---|---|---|---|---:|---:|---:|---:|
+| DOOD | 2026-12-12T01:00:00Z | spot | Binance Alpha | DOOD_USDC | 1m | orderbook | range=1 | — | — | 0 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | spot | Binance Alpha | DOOD_USDC | 1m | orderbook | range=2 | — | — | 0 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | spot | Binance Alpha | DOOD_USDC | 1m | taker | — | — | — | 0 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | spot | Binance Alpha | DOOD_USDC | 1m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | spot | Binance Alpha | DOOD_USDC | 1m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | spot | Binance Alpha | DOOD_USDT | 1m | orderbook | range=1 | — | — | 0 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | spot | Binance Alpha | DOOD_USDT | 1m | orderbook | range=2 | — | — | 0 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | spot | Binance Alpha | DOOD_USDT | 1m | taker | — | 2026-12-11 21:13:00 UTC | 2026-12-12 02:25:00 UTC | 7 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | spot | Binance Alpha | DOOD_USDT | 1m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | spot | Binance Alpha | DOOD_USDT | 1m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | spot | Bybit | DOODUSDT | 1m | orderbook | range=1 | 2026-12-11 21:00:00 UTC | 2026-12-12 02:59:00 UTC | 360 | 0 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | spot | Bybit | DOODUSDT | 1m | orderbook | range=2 | 2026-12-11 21:00:00 UTC | 2026-12-12 02:59:00 UTC | 360 | 0 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | spot | Bybit | DOODUSDT | 1m | taker | — | 2026-12-11 21:04:00 UTC | 2026-12-12 02:57:00 UTC | 151 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | spot | Bybit | DOODUSDT | 1m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | spot | Bybit | DOODUSDT | 1m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | spot | Coinbase | DOOD-USD | 1m | orderbook | range=1 | 2026-12-11 21:00:00 UTC | 2026-12-12 02:59:00 UTC | 360 | 0 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | spot | Coinbase | DOOD-USD | 1m | orderbook | range=2 | 2026-12-11 21:00:00 UTC | 2026-12-12 02:59:00 UTC | 360 | 0 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | spot | Coinbase | DOOD-USD | 1m | taker | — | 2026-12-11 21:13:00 UTC | 2026-12-12 02:22:00 UTC | 24 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | spot | Coinbase | DOOD-USD | 1m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | spot | Coinbase | DOOD-USD | 1m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | spot | Crypto.com | DOOD_USD | 1m | orderbook | range=1 | 2026-12-11 21:00:00 UTC | 2026-12-12 02:59:00 UTC | 360 | 0 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | spot | Crypto.com | DOOD_USD | 1m | orderbook | range=2 | 2026-12-11 21:00:00 UTC | 2026-12-12 02:59:00 UTC | 360 | 0 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | spot | Crypto.com | DOOD_USD | 1m | taker | — | — | — | 0 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | spot | Crypto.com | DOOD_USD | 1m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | spot | Crypto.com | DOOD_USD | 1m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | spot | Gate | DOOD_USDT | 1m | orderbook | range=1 | 2026-12-11 21:00:00 UTC | 2026-12-12 02:59:00 UTC | 360 | 0 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | spot | Gate | DOOD_USDT | 1m | orderbook | range=2 | 2026-12-11 21:00:00 UTC | 2026-12-12 02:59:00 UTC | 360 | 0 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | spot | Gate | DOOD_USDT | 1m | taker | — | 2026-12-11 21:09:00 UTC | 2026-12-12 02:52:00 UTC | 42 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | spot | Gate | DOOD_USDT | 1m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | spot | Gate | DOOD_USDT | 1m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | spot | OKX | DOOD-USDT | 1m | orderbook | range=1 | 2026-12-11 21:00:00 UTC | 2026-12-12 02:59:00 UTC | 360 | 0 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | spot | OKX | DOOD-USDT | 1m | orderbook | range=2 | 2026-12-11 21:00:00 UTC | 2026-12-12 02:59:00 UTC | 360 | 0 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | spot | OKX | DOOD-USDT | 1m | taker | — | 2026-12-11 21:01:00 UTC | 2026-12-12 02:52:00 UTC | 111 | 0 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | spot | OKX | DOOD-USDT | 1m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | spot | OKX | DOOD-USDT | 1m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | spot | Upbit | DOOD-KRW | 1m | orderbook | range=1 | 2026-12-11 21:00:00 UTC | 2026-12-12 02:59:00 UTC | 360 | 0 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | spot | Upbit | DOOD-KRW | 1m | orderbook | range=2 | 2026-12-11 21:00:00 UTC | 2026-12-12 02:59:00 UTC | 360 | 0 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | spot | Upbit | DOOD-KRW | 1m | taker | — | 2026-12-11 21:13:00 UTC | 2026-12-12 02:59:00 UTC | 80 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | spot | Upbit | DOOD-KRW | 1m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | spot | Upbit | DOOD-KRW | 1m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | spot | Upbit | DOOD-USDT | 1m | orderbook | range=1 | 2026-12-11 21:00:00 UTC | 2026-12-12 02:59:00 UTC | 360 | 0 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | spot | Upbit | DOOD-USDT | 1m | orderbook | range=2 | 2026-12-11 21:00:00 UTC | 2026-12-12 02:59:00 UTC | 360 | 0 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | spot | Upbit | DOOD-USDT | 1m | taker | — | — | — | 0 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | spot | Upbit | DOOD-USDT | 1m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | spot | Upbit | DOOD-USDT | 1m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | Aster | DOODUSDT | 1m | orderbook | range=1 | 2026-12-11 21:00:00 UTC | 2026-12-12 02:59:00 UTC | 360 | 0 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | Aster | DOODUSDT | 1m | orderbook | range=2 | 2026-12-11 21:00:00 UTC | 2026-12-12 02:59:00 UTC | 360 | 0 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | Aster | DOODUSDT | 1m | taker | — | 2026-12-12 01:03:00 UTC | 2026-12-12 01:33:00 UTC | 2 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | Aster | DOODUSDT | 1m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | Aster | DOODUSDT | 1m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | Binance | DOODUSDT | 1m | orderbook | range=1 | 2026-12-11 21:00:00 UTC | 2026-12-12 02:59:00 UTC | 360 | 0 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | Binance | DOODUSDT | 1m | orderbook | range=2 | 2026-12-11 21:00:00 UTC | 2026-12-12 02:59:00 UTC | 360 | 0 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | Binance | DOODUSDT | 1m | taker | — | 2026-12-11 21:00:00 UTC | 2026-12-12 02:59:00 UTC | 351 | 0 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | Binance | DOODUSDT | 1m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | Binance | DOODUSDT | 1m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | BingX | DOOD-USDT | 1m | orderbook | range=1 | 2026-12-11 21:00:00 UTC | 2026-12-12 02:59:00 UTC | 360 | 0 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | BingX | DOOD-USDT | 1m | orderbook | range=2 | 2026-12-11 21:00:00 UTC | 2026-12-12 02:59:00 UTC | 360 | 0 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | BingX | DOOD-USDT | 1m | taker | — | 2026-12-11 21:00:00 UTC | 2026-12-12 02:59:00 UTC | 360 | 0 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | BingX | DOOD-USDT | 1m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | BingX | DOOD-USDT | 1m | large_limit | state=3 | 2026-12-11 21:02:24 UTC | 2026-12-12 02:58:17 UTC | 217 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | Bitget | DOODUSDT_UMCBL | 1m | orderbook | range=1 | 2026-12-11 21:00:00 UTC | 2026-12-12 02:59:00 UTC | 360 | 0 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | Bitget | DOODUSDT_UMCBL | 1m | orderbook | range=2 | 2026-12-11 21:00:00 UTC | 2026-12-12 02:59:00 UTC | 360 | 0 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | Bitget | DOODUSDT_UMCBL | 1m | taker | — | 2026-12-11 21:02:00 UTC | 2026-12-12 02:56:00 UTC | 74 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | Bitget | DOODUSDT_UMCBL | 1m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | Bitget | DOODUSDT_UMCBL | 1m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | Bitunix | DOODUSDT | 1m | orderbook | range=1 | 2026-12-11 21:00:00 UTC | 2026-12-12 02:59:00 UTC | 360 | 0 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | Bitunix | DOODUSDT | 1m | orderbook | range=2 | 2026-12-11 21:00:00 UTC | 2026-12-12 02:59:00 UTC | 360 | 0 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | Bitunix | DOODUSDT | 1m | taker | — | 2026-12-11 21:00:00 UTC | 2026-12-12 02:59:00 UTC | 360 | 0 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | Bitunix | DOODUSDT | 1m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | Bitunix | DOODUSDT | 1m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | Bybit | DOODUSDT | 1m | orderbook | range=1 | 2026-12-11 21:00:00 UTC | 2026-12-12 02:59:00 UTC | 360 | 0 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | Bybit | DOODUSDT | 1m | orderbook | range=2 | 2026-12-11 21:00:00 UTC | 2026-12-12 02:59:00 UTC | 360 | 0 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | Bybit | DOODUSDT | 1m | taker | — | 2026-12-11 21:00:00 UTC | 2026-12-12 02:58:00 UTC | 233 | 0 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | Bybit | DOODUSDT | 1m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | Bybit | DOODUSDT | 1m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | Crypto.com | DOODUSD-PERP | 1m | orderbook | range=1 | — | — | 0 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | Crypto.com | DOODUSD-PERP | 1m | orderbook | range=2 | — | — | 0 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | Crypto.com | DOODUSD-PERP | 1m | taker | — | — | — | 0 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | Crypto.com | DOODUSD-PERP | 1m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | Crypto.com | DOODUSD-PERP | 1m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | Gate | DOOD_USDT | 1m | orderbook | range=1 | 2026-12-11 21:00:00 UTC | 2026-12-12 02:59:00 UTC | 360 | 0 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | Gate | DOOD_USDT | 1m | orderbook | range=2 | 2026-12-11 21:00:00 UTC | 2026-12-12 02:59:00 UTC | 360 | 0 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | Gate | DOOD_USDT | 1m | taker | — | 2026-12-11 21:09:00 UTC | 2026-12-12 02:38:00 UTC | 27 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | Gate | DOOD_USDT | 1m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | Gate | DOOD_USDT | 1m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | Hyperliquid | DOOD-USD | 1m | orderbook | range=1 | — | — | 0 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | Hyperliquid | DOOD-USD | 1m | orderbook | range=2 | — | — | 0 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | Hyperliquid | DOOD-USD | 1m | taker | — | — | — | 0 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | Hyperliquid | DOOD-USD | 1m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | Hyperliquid | DOOD-USD | 1m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | KuCoin | DOODUSDTM | 1m | orderbook | range=1 | 2026-12-11 21:00:00 UTC | 2026-12-12 02:59:00 UTC | 360 | 0 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | KuCoin | DOODUSDTM | 1m | orderbook | range=2 | 2026-12-11 21:00:00 UTC | 2026-12-12 02:59:00 UTC | 360 | 0 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | KuCoin | DOODUSDTM | 1m | taker | — | 2026-12-11 21:00:00 UTC | 2026-12-12 02:59:00 UTC | 360 | 0 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | KuCoin | DOODUSDTM | 1m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | KuCoin | DOODUSDTM | 1m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | LBank | DOODUSDT | 1m | orderbook | range=1 | 2026-12-11 21:00:00 UTC | 2026-12-12 02:59:00 UTC | 360 | 0 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | LBank | DOODUSDT | 1m | orderbook | range=2 | 2026-12-11 21:00:00 UTC | 2026-12-12 02:59:00 UTC | 360 | 0 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | LBank | DOODUSDT | 1m | taker | — | 2026-12-11 21:00:00 UTC | 2026-12-12 02:59:00 UTC | 360 | 0 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | LBank | DOODUSDT | 1m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | LBank | DOODUSDT | 1m | large_limit | state=3 | 2026-12-11 21:14:07 UTC | 2026-12-12 02:57:16 UTC | 48 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | MEXC | DOOD_USDT | 1m | orderbook | range=1 | 2026-12-11 21:00:00 UTC | 2026-12-12 02:59:00 UTC | 360 | 0 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | MEXC | DOOD_USDT | 1m | orderbook | range=2 | 2026-12-11 21:00:00 UTC | 2026-12-12 02:59:00 UTC | 360 | 0 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | MEXC | DOOD_USDT | 1m | taker | — | 2026-12-11 21:00:00 UTC | 2026-12-12 02:59:00 UTC | 360 | 0 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | MEXC | DOOD_USDT | 1m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | MEXC | DOOD_USDT | 1m | large_limit | state=3 | 2026-12-11 21:06:25 UTC | 2026-12-12 02:59:30 UTC | 183 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | OKX | DOOD-USDT-SWAP | 1m | orderbook | range=1 | 2026-12-11 21:00:00 UTC | 2026-12-12 02:59:00 UTC | 360 | 0 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | OKX | DOOD-USDT-SWAP | 1m | orderbook | range=2 | 2026-12-11 21:00:00 UTC | 2026-12-12 02:59:00 UTC | 360 | 0 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | OKX | DOOD-USDT-SWAP | 1m | taker | — | 2026-12-11 21:00:00 UTC | 2026-12-12 02:58:00 UTC | 265 | 0 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | OKX | DOOD-USDT-SWAP | 1m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | OKX | DOOD-USDT-SWAP | 1m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | WhiteBIT | DOOD_PERP | 1m | orderbook | range=1 | 2026-12-11 21:00:00 UTC | 2026-12-12 02:59:00 UTC | 360 | 0 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | WhiteBIT | DOOD_PERP | 1m | orderbook | range=2 | 2026-12-11 21:00:00 UTC | 2026-12-12 02:59:00 UTC | 360 | 0 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | WhiteBIT | DOOD_PERP | 1m | taker | — | 2026-12-11 21:00:00 UTC | 2026-12-12 02:59:00 UTC | 360 | 0 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | WhiteBIT | DOOD_PERP | 1m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| DOOD | 2026-12-12T01:00:00Z | futures | WhiteBIT | DOOD_PERP | 1m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+
+No requested window required a start-time cutoff adjustment.
+
+### New files and hashes
+
+| File | Bytes | SHA-256 (12) |
+|---|---:|---|
+| `dood-20261212-0100z.jsonl.gz` | 749621 | `428b3381e45f` |
