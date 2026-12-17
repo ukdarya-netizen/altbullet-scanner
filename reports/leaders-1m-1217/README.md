@@ -2,7 +2,7 @@
 
 - Branch: https://github.com/ukdarya-netizen/altbullet-scanner/tree/leaders-1m-1217/reports/leaders-1m-1217
 - Snapshot started: 2026-12-17T14:20:56.873187+00:00
-- Last update: 2026-12-17T14:38:55Z
+- Last update: 2026-12-17T14:39:32Z
 - Timezone: UTC; each requested window starts 3 hours before the supplied signal time and ends 1 hour after it (end exclusive).
 - Source: saved CoinGlass `supported-exchange-pairs` responses, reused without an extra lookup; raw responses are in `supported_exchange_pairs_raw.jsonl.gz`.
 - GATO and ICEBERG are intentionally omitted as requested because their data is no longer available.
@@ -25,6 +25,7 @@
 | ARK | 2026-12-15T13:45:00Z | 2026-12-15 10:45:00 UTC | 2026-12-15 14:45:00 UTC | 14 | 14 | 4 | 4 | 109 | `ark.jsonl.gz` | `02e5ab5e66b6` |
 | POWER | 2026-12-15T14:30:00Z | 2026-12-15 11:30:00 UTC | 2026-12-15 15:30:00 UTC | 11 | 11 | 3 | 4 | 82 | `power.jsonl.gz` | `c00c669660b8` |
 | BASED | 2026-12-15T17:15:00Z | 2026-12-15 14:15:00 UTC | 2026-12-15 18:15:00 UTC | 15 | 15 | 5 | 6 | 112 | `based.jsonl.gz` | `5c1a5756c933` |
+| CLO | 2026-12-16T03:00:00Z | 2026-12-16 00:00:00 UTC | 2026-12-16 04:00:00 UTC | 9 | 9 | 1 | 2 | 59 | `clo.jsonl.gz` | `e1784a95c114` |
 
 ## Per-series results
 
@@ -505,6 +506,61 @@
 | BASED | futures | WhiteBIT | BASED_PERP | taker | — | 2026-12-15 14:15:00 UTC | 2026-12-15 18:14:00 UTC | 240 | 0 | 0 |
 | BASED | futures | WhiteBIT | BASED_PERP | large_limit | state=2 | — | — | 0 | 1 | 0 |
 | BASED | futures | WhiteBIT | BASED_PERP | large_limit | state=3 | 2026-12-15 17:27:12 UTC | 2026-12-15 17:27:12 UTC | 1 | 1 | 0 |
+| CLO | spot | Binance Alpha | CLO_USDT | orderbook | range=1 | — | — | 0 | 1 | 0 |
+| CLO | spot | Binance Alpha | CLO_USDT | orderbook | range=2 | — | — | 0 | 1 | 0 |
+| CLO | spot | Binance Alpha | CLO_USDT | taker | — | 2026-12-16 00:17:00 UTC | 2026-12-16 03:59:00 UTC | 43 | 1 | 0 |
+| CLO | spot | Binance Alpha | CLO_USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| CLO | spot | Binance Alpha | CLO_USDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| CLO | spot | Binance Alpha | CLO_USDC | orderbook | range=1 | — | — | 0 | 1 | 0 |
+| CLO | spot | Binance Alpha | CLO_USDC | orderbook | range=2 | — | — | 0 | 1 | 0 |
+| CLO | spot | Binance Alpha | CLO_USDC | taker | — | 2026-12-16 01:37:00 UTC | 2026-12-16 01:37:00 UTC | 1 | 1 | 0 |
+| CLO | spot | Binance Alpha | CLO_USDC | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| CLO | spot | Binance Alpha | CLO_USDC | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| CLO | futures | Aster | CLOUSDT | orderbook | range=1 | 2026-12-16 00:00:00 UTC | 2026-12-16 03:59:00 UTC | 240 | 0 | 0 |
+| CLO | futures | Aster | CLOUSDT | orderbook | range=2 | 2026-12-16 00:00:00 UTC | 2026-12-16 03:59:00 UTC | 240 | 0 | 0 |
+| CLO | futures | Aster | CLOUSDT | taker | — | 2026-12-16 02:31:00 UTC | 2026-12-16 03:35:00 UTC | 12 | 1 | 0 |
+| CLO | futures | Aster | CLOUSDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| CLO | futures | Aster | CLOUSDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| CLO | futures | Binance | CLOUSDT | orderbook | range=1 | 2026-12-16 00:00:00 UTC | 2026-12-16 03:59:00 UTC | 240 | 0 | 0 |
+| CLO | futures | Binance | CLOUSDT | orderbook | range=2 | 2026-12-16 00:00:00 UTC | 2026-12-16 03:59:00 UTC | 240 | 0 | 0 |
+| CLO | futures | Binance | CLOUSDT | taker | — | 2026-12-16 00:00:00 UTC | 2026-12-16 03:59:00 UTC | 239 | 0 | 0 |
+| CLO | futures | Binance | CLOUSDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| CLO | futures | Binance | CLOUSDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| CLO | futures | BingX | CLO-USDT | orderbook | range=1 | 2026-12-16 00:00:00 UTC | 2026-12-16 03:59:00 UTC | 240 | 0 | 0 |
+| CLO | futures | BingX | CLO-USDT | orderbook | range=2 | 2026-12-16 00:00:00 UTC | 2026-12-16 03:59:00 UTC | 240 | 0 | 0 |
+| CLO | futures | BingX | CLO-USDT | taker | — | 2026-12-16 00:00:00 UTC | 2026-12-16 03:59:00 UTC | 240 | 0 | 0 |
+| CLO | futures | BingX | CLO-USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| CLO | futures | BingX | CLO-USDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| CLO | futures | Bitunix | CLOUSDT | orderbook | range=1 | 2026-12-16 00:00:00 UTC | 2026-12-16 03:59:00 UTC | 240 | 0 | 0 |
+| CLO | futures | Bitunix | CLOUSDT | orderbook | range=2 | 2026-12-16 00:00:00 UTC | 2026-12-16 03:59:00 UTC | 240 | 0 | 0 |
+| CLO | futures | Bitunix | CLOUSDT | taker | — | 2026-12-16 00:00:00 UTC | 2026-12-16 03:59:00 UTC | 240 | 0 | 0 |
+| CLO | futures | Bitunix | CLOUSDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| CLO | futures | Bitunix | CLOUSDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| CLO | futures | Bybit | CLOUSDT | orderbook | range=1 | 2026-12-16 00:00:00 UTC | 2026-12-16 03:59:00 UTC | 240 | 0 | 0 |
+| CLO | futures | Bybit | CLOUSDT | orderbook | range=2 | 2026-12-16 00:00:00 UTC | 2026-12-16 03:59:00 UTC | 240 | 0 | 0 |
+| CLO | futures | Bybit | CLOUSDT | taker | — | 2026-12-16 00:00:00 UTC | 2026-12-16 03:59:00 UTC | 164 | 0 | 0 |
+| CLO | futures | Bybit | CLOUSDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| CLO | futures | Bybit | CLOUSDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| CLO | futures | Gate | CLO_USDT | orderbook | range=1 | 2026-12-16 00:00:00 UTC | 2026-12-16 03:59:00 UTC | 240 | 0 | 0 |
+| CLO | futures | Gate | CLO_USDT | orderbook | range=2 | 2026-12-16 00:00:00 UTC | 2026-12-16 03:59:00 UTC | 240 | 0 | 0 |
+| CLO | futures | Gate | CLO_USDT | taker | — | 2026-12-16 00:06:00 UTC | 2026-12-16 03:58:00 UTC | 31 | 1 | 0 |
+| CLO | futures | Gate | CLO_USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| CLO | futures | Gate | CLO_USDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| CLO | futures | Hotcoin | CLOUSDT | orderbook | range=1 | — | — | 0 | 1 | 0 |
+| CLO | futures | Hotcoin | CLOUSDT | orderbook | range=2 | — | — | 0 | 1 | 0 |
+| CLO | futures | Hotcoin | CLOUSDT | taker | — | — | — | 0 | 1 | 0 |
+| CLO | futures | Hotcoin | CLOUSDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| CLO | futures | Hotcoin | CLOUSDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| CLO | futures | KuCoin | CLOUSDTM | orderbook | range=1 | 2026-12-16 00:00:00 UTC | 2026-12-16 03:59:00 UTC | 240 | 0 | 0 |
+| CLO | futures | KuCoin | CLOUSDTM | orderbook | range=2 | 2026-12-16 00:00:00 UTC | 2026-12-16 03:59:00 UTC | 240 | 0 | 0 |
+| CLO | futures | KuCoin | CLOUSDTM | taker | — | 2026-12-16 00:00:00 UTC | 2026-12-16 03:59:00 UTC | 239 | 0 | 0 |
+| CLO | futures | KuCoin | CLOUSDTM | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| CLO | futures | KuCoin | CLOUSDTM | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| CLO | futures | MEXC | CLO_USDT | orderbook | range=1 | 2026-12-16 00:00:00 UTC | 2026-12-16 03:59:00 UTC | 240 | 0 | 0 |
+| CLO | futures | MEXC | CLO_USDT | orderbook | range=2 | 2026-12-16 00:00:00 UTC | 2026-12-16 03:59:00 UTC | 240 | 0 | 0 |
+| CLO | futures | MEXC | CLO_USDT | taker | — | 2026-12-16 00:00:00 UTC | 2026-12-16 03:59:00 UTC | 240 | 0 | 0 |
+| CLO | futures | MEXC | CLO_USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| CLO | futures | MEXC | CLO_USDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
 
 No requested window start required adjustment to the rolling API cutoff.
 
@@ -515,6 +571,7 @@ No requested window start required adjustment to the rolling API cutoff.
 | `ark.jsonl.gz` | 462412 | `02e5ab5e66b6` |
 | `based.jsonl.gz` | 454471 | `5c1a5756c933` |
 | `brok.jsonl.gz` | 10047 | `aba74691ae9b` |
+| `clo.jsonl.gz` | 201486 | `e1784a95c114` |
 | `float.jsonl.gz` | 37639 | `333eb5b40697` |
 | `frax.jsonl.gz` | 292215 | `4db059848449` |
 | `montra.jsonl.gz` | 16969 | `319d9300be94` |
