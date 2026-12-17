@@ -43,7 +43,7 @@ Four-hour exclusion uses the maximum next-four-hour hourly high relative to the 
 | GPS | GPS-USDT | GoPlus Security | goplus-security | $41,940,859 | 9.18% | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | 14 | 4 | 337 | 3.65 MiB | `gps.jsonl.gz` | `9f0c51cb7c59` |
 | SNX | SNX-USDT | Synthetix | havven | $67,205,988 | 3.88% | 2026-12-14T17:00:00.000Z | 2026-12-15T19:00:00.000Z | 16 | 9 | 448 | 4.61 MiB | `snx.jsonl.gz` | `74d7c9f9b382` |
 | STONK | STONK-USDT | STONK | stonk-3 | $45,401,569 | 11.38% | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | 9 | 2 | 198 | 1.57 MiB | `stonk.jsonl.gz` | `ccd001c4a267` |
-| ZETA | ZETA-USDT | ZetaChain | zetachain | $39,542,753 | 8.04% | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | pending | pending | pending | pending | pending | pending |
+| ZETA | ZETA-USDT | ZetaChain | zetachain | $39,542,753 | 8.04% | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | 14 | 11 | 596 | 8.35 MiB | `zeta.jsonl.gz` | `1e3d6c8941c6` |
 | ILV | ILV-USDT | Illuvium | illuvium | $16,576,011 | 4.15% | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | pending | pending | pending | pending | pending | pending |
 | YGG | YGG-USDT | Yield Guild Games | yield-guild-games | $17,004,819 | 3.55% | 2026-12-15T03:00:00.000Z | 2026-12-16T05:00:00.000Z | pending | pending | pending | pending | pending | pending |
 | ORDI | ORDI-USDT | ORDI | ordinals | $47,737,135 | 3.46% | 2026-12-13T07:00:00.000Z | 2026-12-14T09:00:00.000Z | pending | pending | pending | pending | pending | pending |
@@ -59,7 +59,7 @@ Four-hour exclusion uses the maximum next-four-hour hourly high relative to the 
 | ZEREBRO | ZEREBRO-USDT | Zerebro | zerebro | $24,609,134 | 9.21% | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | pending | pending | pending | pending | pending | pending |
 | RIF | RIF-USDT | Rootstock Infrastructure Framework | rif-token | $37,893,173 | 12.10% | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | pending | pending | pending | pending | pending | pending |
 
-Pending in random selection order: ZETA, ILV, YGG, ORDI, ELSA, FIDA, SLX, CHIP, W, C, SOMI, ASTR, QTUM, ZEREBRO, RIF.
+Pending in random selection order: ILV, YGG, ORDI, ELSA, FIDA, SLX, CHIP, W, C, SOMI, ASTR, QTUM, ZEREBRO, RIF.
 
 ## Per-series results
 
@@ -773,3 +773,231 @@ Pending in random selection order: ZETA, ILV, YGG, ORDI, ELSA, FIDA, SLX, CHIP, 
 | STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | spot | Gate | STONK_USDT | orderbook_ask_bids | range=10 | 2026-12-14T16:00:00Z | 2026-12-15T17:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
 | STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | spot | Gate | STONK_USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
 | STONK | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | spot | Gate | STONK_USDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Binance | ZETAUSDT | price_ohlc | — | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Binance | ZETAUSDT | open_interest_ohlc_usd | — | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Binance | ZETAUSDT | liquidation_usd | — | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 1 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Binance | ZETAUSDT | taker_buy_sell_usd | — | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Binance | ZETAUSDT | orderbook_ask_bids | range=1 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Binance | ZETAUSDT | orderbook_ask_bids | range=2 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Binance | ZETAUSDT | orderbook_ask_bids | range=5 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Binance | ZETAUSDT | orderbook_ask_bids | range=10 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Binance | ZETAUSDT | large_limit_order_history | state=2 | 2026-12-13T03:07:16Z | 2026-12-14T01:58:51Z | 3 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Binance | ZETAUSDT | large_limit_order_history | state=3 | 2026-12-13T03:04:27Z | 2026-12-14T04:51:07Z | 90 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | BingX | ZETA-USDT | price_ohlc | — | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | BingX | ZETA-USDT | open_interest_ohlc_usd | — | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | BingX | ZETA-USDT | liquidation_usd | — | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | BingX | ZETA-USDT | taker_buy_sell_usd | — | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | BingX | ZETA-USDT | orderbook_ask_bids | range=1 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | BingX | ZETA-USDT | orderbook_ask_bids | range=2 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | BingX | ZETA-USDT | orderbook_ask_bids | range=5 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | BingX | ZETA-USDT | orderbook_ask_bids | range=10 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | BingX | ZETA-USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | BingX | ZETA-USDT | large_limit_order_history | state=3 | 2026-12-13T03:00:55Z | 2026-12-14T04:59:47Z | 6601 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Bitget | ZETAUSDT_UMCBL | price_ohlc | — | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Bitget | ZETAUSDT_UMCBL | open_interest_ohlc_usd | — | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Bitget | ZETAUSDT_UMCBL | liquidation_usd | — | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Bitget | ZETAUSDT_UMCBL | taker_buy_sell_usd | — | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Bitget | ZETAUSDT_UMCBL | orderbook_ask_bids | range=1 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Bitget | ZETAUSDT_UMCBL | orderbook_ask_bids | range=2 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Bitget | ZETAUSDT_UMCBL | orderbook_ask_bids | range=5 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Bitget | ZETAUSDT_UMCBL | orderbook_ask_bids | range=10 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Bitget | ZETAUSDT_UMCBL | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Bitget | ZETAUSDT_UMCBL | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Bitunix | ZETAUSDT | price_ohlc | — | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Bitunix | ZETAUSDT | open_interest_ohlc_usd | — | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Bitunix | ZETAUSDT | liquidation_usd | — | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Bitunix | ZETAUSDT | taker_buy_sell_usd | — | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Bitunix | ZETAUSDT | orderbook_ask_bids | range=1 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Bitunix | ZETAUSDT | orderbook_ask_bids | range=2 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Bitunix | ZETAUSDT | orderbook_ask_bids | range=5 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Bitunix | ZETAUSDT | orderbook_ask_bids | range=10 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Bitunix | ZETAUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Bitunix | ZETAUSDT | large_limit_order_history | state=3 | 2026-12-13T03:00:16Z | 2026-12-14T02:06:23Z | 46702 | 1 | 0 | 0 | 9 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Bybit | ZETAUSDT | price_ohlc | — | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Bybit | ZETAUSDT | open_interest_ohlc_usd | — | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Bybit | ZETAUSDT | liquidation_usd | — | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Bybit | ZETAUSDT | taker_buy_sell_usd | — | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Bybit | ZETAUSDT | orderbook_ask_bids | range=1 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Bybit | ZETAUSDT | orderbook_ask_bids | range=2 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Bybit | ZETAUSDT | orderbook_ask_bids | range=5 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Bybit | ZETAUSDT | orderbook_ask_bids | range=10 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Bybit | ZETAUSDT | large_limit_order_history | state=2 | 2026-12-13T12:40:24Z | 2026-12-13T12:44:38Z | 3 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Bybit | ZETAUSDT | large_limit_order_history | state=3 | 2026-12-13T12:42:56Z | 2026-12-13T12:45:11Z | 4 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Crypto.com | ZETAUSD-PERP | price_ohlc | — | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Crypto.com | ZETAUSD-PERP | open_interest_ohlc_usd | — | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Crypto.com | ZETAUSD-PERP | liquidation_usd | — | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Crypto.com | ZETAUSD-PERP | taker_buy_sell_usd | — | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Crypto.com | ZETAUSD-PERP | orderbook_ask_bids | range=1 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Crypto.com | ZETAUSD-PERP | orderbook_ask_bids | range=2 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Crypto.com | ZETAUSD-PERP | orderbook_ask_bids | range=5 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Crypto.com | ZETAUSD-PERP | orderbook_ask_bids | range=10 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Crypto.com | ZETAUSD-PERP | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Crypto.com | ZETAUSD-PERP | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Gate | ZETA_USDT | price_ohlc | — | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Gate | ZETA_USDT | open_interest_ohlc_usd | — | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Gate | ZETA_USDT | liquidation_usd | — | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Gate | ZETA_USDT | taker_buy_sell_usd | — | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Gate | ZETA_USDT | orderbook_ask_bids | range=1 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Gate | ZETA_USDT | orderbook_ask_bids | range=2 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Gate | ZETA_USDT | orderbook_ask_bids | range=5 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Gate | ZETA_USDT | orderbook_ask_bids | range=10 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Gate | ZETA_USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Gate | ZETA_USDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Hotcoin | ZETAUSDT | price_ohlc | — | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Hotcoin | ZETAUSDT | open_interest_ohlc_usd | — | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Hotcoin | ZETAUSDT | liquidation_usd | — | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Hotcoin | ZETAUSDT | taker_buy_sell_usd | — | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Hotcoin | ZETAUSDT | orderbook_ask_bids | range=1 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Hotcoin | ZETAUSDT | orderbook_ask_bids | range=2 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Hotcoin | ZETAUSDT | orderbook_ask_bids | range=5 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Hotcoin | ZETAUSDT | orderbook_ask_bids | range=10 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Hotcoin | ZETAUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Hotcoin | ZETAUSDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Hyperliquid | ZETA-USD | price_ohlc | — | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1559 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Hyperliquid | ZETA-USD | open_interest_ohlc_usd | — | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Hyperliquid | ZETA-USD | liquidation_usd | — | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Hyperliquid | ZETA-USD | taker_buy_sell_usd | — | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Hyperliquid | ZETA-USD | orderbook_ask_bids | range=1 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Hyperliquid | ZETA-USD | orderbook_ask_bids | range=2 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Hyperliquid | ZETA-USD | orderbook_ask_bids | range=5 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Hyperliquid | ZETA-USD | orderbook_ask_bids | range=10 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Hyperliquid | ZETA-USD | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | Hyperliquid | ZETA-USD | large_limit_order_history | state=3 | 2026-12-13T08:16:59Z | 2026-12-14T04:58:13Z | 1308 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | KuCoin | ZETAUSDTM | price_ohlc | — | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | KuCoin | ZETAUSDTM | open_interest_ohlc_usd | — | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | KuCoin | ZETAUSDTM | liquidation_usd | — | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | KuCoin | ZETAUSDTM | taker_buy_sell_usd | — | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | KuCoin | ZETAUSDTM | orderbook_ask_bids | range=1 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | KuCoin | ZETAUSDTM | orderbook_ask_bids | range=2 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | KuCoin | ZETAUSDTM | orderbook_ask_bids | range=5 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | KuCoin | ZETAUSDTM | orderbook_ask_bids | range=10 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | KuCoin | ZETAUSDTM | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | KuCoin | ZETAUSDTM | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | LBank | ZETAUSDT | price_ohlc | — | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | LBank | ZETAUSDT | open_interest_ohlc_usd | — | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | LBank | ZETAUSDT | liquidation_usd | — | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | LBank | ZETAUSDT | taker_buy_sell_usd | — | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | LBank | ZETAUSDT | orderbook_ask_bids | range=1 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | LBank | ZETAUSDT | orderbook_ask_bids | range=2 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | LBank | ZETAUSDT | orderbook_ask_bids | range=5 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | LBank | ZETAUSDT | orderbook_ask_bids | range=10 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | LBank | ZETAUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | LBank | ZETAUSDT | large_limit_order_history | state=3 | 2026-12-13T03:00:18Z | 2026-12-14T04:59:53Z | 11943 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | MEXC | ZETA_USDT | price_ohlc | — | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | MEXC | ZETA_USDT | open_interest_ohlc_usd | — | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | MEXC | ZETA_USDT | liquidation_usd | — | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | MEXC | ZETA_USDT | taker_buy_sell_usd | — | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | MEXC | ZETA_USDT | orderbook_ask_bids | range=1 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | MEXC | ZETA_USDT | orderbook_ask_bids | range=2 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | MEXC | ZETA_USDT | orderbook_ask_bids | range=5 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | MEXC | ZETA_USDT | orderbook_ask_bids | range=10 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | MEXC | ZETA_USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | MEXC | ZETA_USDT | large_limit_order_history | state=3 | 2026-12-13T03:00:17Z | 2026-12-14T04:59:51Z | 13543 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | OKX | ZETA-USDT-SWAP | price_ohlc | — | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | OKX | ZETA-USDT-SWAP | open_interest_ohlc_usd | — | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | OKX | ZETA-USDT-SWAP | liquidation_usd | — | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | OKX | ZETA-USDT-SWAP | taker_buy_sell_usd | — | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | OKX | ZETA-USDT-SWAP | orderbook_ask_bids | range=1 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | OKX | ZETA-USDT-SWAP | orderbook_ask_bids | range=2 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | OKX | ZETA-USDT-SWAP | orderbook_ask_bids | range=5 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | OKX | ZETA-USDT-SWAP | orderbook_ask_bids | range=10 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | OKX | ZETA-USDT-SWAP | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | OKX | ZETA-USDT-SWAP | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | WhiteBIT | ZETA_PERP | price_ohlc | — | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | WhiteBIT | ZETA_PERP | open_interest_ohlc_usd | — | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | WhiteBIT | ZETA_PERP | liquidation_usd | — | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | WhiteBIT | ZETA_PERP | taker_buy_sell_usd | — | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | WhiteBIT | ZETA_PERP | orderbook_ask_bids | range=1 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | WhiteBIT | ZETA_PERP | orderbook_ask_bids | range=2 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | WhiteBIT | ZETA_PERP | orderbook_ask_bids | range=5 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | WhiteBIT | ZETA_PERP | orderbook_ask_bids | range=10 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | WhiteBIT | ZETA_PERP | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | futures | WhiteBIT | ZETA_PERP | large_limit_order_history | state=3 | 2026-12-13T12:41:26Z | 2026-12-14T00:28:43Z | 3 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Binance Alpha | ZETA_USDC | price_ohlc | — | 2026-12-13T17:46:00Z | 2026-12-14T04:59:00Z | 526 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Binance Alpha | ZETA_USDC | taker_buy_sell_usd | — | 2026-12-13T17:46:00Z | 2026-12-14T01:33:00Z | 6 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Binance Alpha | ZETA_USDC | orderbook_ask_bids | range=1 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Binance Alpha | ZETA_USDC | orderbook_ask_bids | range=2 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Binance Alpha | ZETA_USDC | orderbook_ask_bids | range=5 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Binance Alpha | ZETA_USDC | orderbook_ask_bids | range=10 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Binance Alpha | ZETA_USDC | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Binance Alpha | ZETA_USDC | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Binance Alpha | ZETA_USDT | price_ohlc | — | 2026-12-13T03:36:00Z | 2026-12-14T04:59:00Z | 1491 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Binance Alpha | ZETA_USDT | taker_buy_sell_usd | — | 2026-12-13T03:36:00Z | 2026-12-14T04:32:00Z | 89 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Binance Alpha | ZETA_USDT | orderbook_ask_bids | range=1 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Binance Alpha | ZETA_USDT | orderbook_ask_bids | range=2 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Binance Alpha | ZETA_USDT | orderbook_ask_bids | range=5 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Binance Alpha | ZETA_USDT | orderbook_ask_bids | range=10 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Binance Alpha | ZETA_USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Binance Alpha | ZETA_USDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Bitget | ZETAUSDT | price_ohlc | — | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Bitget | ZETAUSDT | taker_buy_sell_usd | — | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 901 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Bitget | ZETAUSDT | orderbook_ask_bids | range=1 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Bitget | ZETAUSDT | orderbook_ask_bids | range=2 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Bitget | ZETAUSDT | orderbook_ask_bids | range=5 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Bitget | ZETAUSDT | orderbook_ask_bids | range=10 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Bitget | ZETAUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Bitget | ZETAUSDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Bybit | ZETAUSDT | price_ohlc | — | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Bybit | ZETAUSDT | taker_buy_sell_usd | — | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1013 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Bybit | ZETAUSDT | orderbook_ask_bids | range=1 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Bybit | ZETAUSDT | orderbook_ask_bids | range=2 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Bybit | ZETAUSDT | orderbook_ask_bids | range=5 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Bybit | ZETAUSDT | orderbook_ask_bids | range=10 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Bybit | ZETAUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Bybit | ZETAUSDT | large_limit_order_history | state=3 | 2026-12-13T18:44:52Z | 2026-12-13T18:44:52Z | 1 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Coinbase | ZETA-USD | price_ohlc | — | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Coinbase | ZETA-USD | taker_buy_sell_usd | — | 2026-12-13T03:00:00Z | 2026-12-14T04:57:00Z | 469 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Coinbase | ZETA-USD | orderbook_ask_bids | range=1 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Coinbase | ZETA-USD | orderbook_ask_bids | range=2 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Coinbase | ZETA-USD | orderbook_ask_bids | range=5 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Coinbase | ZETA-USD | orderbook_ask_bids | range=10 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Coinbase | ZETA-USD | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Coinbase | ZETA-USD | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Crypto.com | ZETA_USD | price_ohlc | — | 2026-12-13T10:15:00Z | 2026-12-13T19:39:00Z | 565 | 1 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Crypto.com | ZETA_USD | taker_buy_sell_usd | — | 2026-12-13T10:15:00Z | 2026-12-13T12:40:00Z | 2 | 1 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Crypto.com | ZETA_USD | orderbook_ask_bids | range=1 | 2026-12-13T10:14:00Z | 2026-12-13T19:39:00Z | 566 | 1 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Crypto.com | ZETA_USD | orderbook_ask_bids | range=2 | 2026-12-13T10:14:00Z | 2026-12-13T19:39:00Z | 566 | 1 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Crypto.com | ZETA_USD | orderbook_ask_bids | range=5 | 2026-12-13T10:14:00Z | 2026-12-13T19:39:00Z | 566 | 1 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Crypto.com | ZETA_USD | orderbook_ask_bids | range=10 | 2026-12-13T10:14:00Z | 2026-12-13T19:39:00Z | 566 | 1 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Crypto.com | ZETA_USD | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Crypto.com | ZETA_USD | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Gate | ZETA_USDT | price_ohlc | — | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Gate | ZETA_USDT | taker_buy_sell_usd | — | 2026-12-13T03:00:00Z | 2026-12-14T04:54:00Z | 814 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Gate | ZETA_USDT | orderbook_ask_bids | range=1 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Gate | ZETA_USDT | orderbook_ask_bids | range=2 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Gate | ZETA_USDT | orderbook_ask_bids | range=5 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Gate | ZETA_USDT | orderbook_ask_bids | range=10 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Gate | ZETA_USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Gate | ZETA_USDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Kraken | ZETA/USD | price_ohlc | — | 2026-12-13T03:03:00Z | 2026-12-14T04:59:00Z | 1521 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Kraken | ZETA/USD | taker_buy_sell_usd | — | 2026-12-13T03:03:00Z | 2026-12-14T04:40:00Z | 148 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Kraken | ZETA/USD | orderbook_ask_bids | range=1 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Kraken | ZETA/USD | orderbook_ask_bids | range=2 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Kraken | ZETA/USD | orderbook_ask_bids | range=5 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Kraken | ZETA/USD | orderbook_ask_bids | range=10 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Kraken | ZETA/USD | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Kraken | ZETA/USD | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | OKX | ZETA-USDT | price_ohlc | — | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | OKX | ZETA-USDT | taker_buy_sell_usd | — | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | OKX | ZETA-USDT | orderbook_ask_bids | range=1 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | OKX | ZETA-USDT | orderbook_ask_bids | range=2 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | OKX | ZETA-USDT | orderbook_ask_bids | range=5 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | OKX | ZETA-USDT | orderbook_ask_bids | range=10 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | OKX | ZETA-USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | OKX | ZETA-USDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Upbit | ZETA-KRW | price_ohlc | — | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Upbit | ZETA-KRW | taker_buy_sell_usd | — | 2026-12-13T03:00:00Z | 2026-12-14T04:57:00Z | 1099 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Upbit | ZETA-KRW | orderbook_ask_bids | range=1 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Upbit | ZETA-KRW | orderbook_ask_bids | range=2 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Upbit | ZETA-KRW | orderbook_ask_bids | range=5 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Upbit | ZETA-KRW | orderbook_ask_bids | range=10 | 2026-12-13T03:00:00Z | 2026-12-14T04:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Upbit | ZETA-KRW | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Upbit | ZETA-KRW | large_limit_order_history | state=3 | 2026-12-13T04:18:29Z | 2026-12-14T04:41:39Z | 12 | 0 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Upbit | ZETA-USDT | price_ohlc | — | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Upbit | ZETA-USDT | taker_buy_sell_usd | — | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Upbit | ZETA-USDT | orderbook_ask_bids | range=1 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Upbit | ZETA-USDT | orderbook_ask_bids | range=2 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Upbit | ZETA-USDT | orderbook_ask_bids | range=5 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Upbit | ZETA-USDT | orderbook_ask_bids | range=10 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Upbit | ZETA-USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZETA | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | spot | Upbit | ZETA-USDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
