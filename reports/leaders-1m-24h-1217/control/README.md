@@ -57,9 +57,9 @@ Four-hour exclusion uses the maximum next-four-hour hourly high relative to the 
 | ASTR | ASTR-USDT | Astar | astar | $31,332,724 | 3.49% | 2026-12-14T02:00:00.000Z | 2026-12-15T04:00:00.000Z | 11 | 9 | 426 | 5.19 MiB | `astr.jsonl.gz` | `2b60ef9866bc` |
 | QTUM | QTUM-USDT | Qtum | qtum | $60,346,720 | 2.95% | 2026-12-16T12:00:00.000Z | 2026-12-17T14:00:00.000Z | 13 | 8 | 377 | 3.74 MiB | `qtum.jsonl.gz` | `a3862633c0a5` |
 | ZEREBRO | ZEREBRO-USDT | Zerebro | zerebro | $24,609,134 | 9.21% | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | 12 | 5 | 475 | 5.58 MiB | `zerebro.jsonl.gz` | `86ba60604b40` |
-| RIF | RIF-USDT | Rootstock Infrastructure Framework | rif-token | $37,893,173 | 12.10% | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | pending | pending | pending | pending | pending | pending |
+| RIF | RIF-USDT | Rootstock Infrastructure Framework | rif-token | $37,893,173 | 12.10% | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | 7 | 3 | 217 | 2.46 MiB | `rif.jsonl.gz` | `31d4136d4499` |
 
-Pending in random selection order: RIF.
+Pending in random selection order: none.
 
 ## Per-series results
 
@@ -3433,3 +3433,97 @@ Pending in random selection order: RIF.
 | ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | spot | Kraken | ZEREBRO/USD | orderbook_ask_bids | range=10 | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
 | ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | spot | Kraken | ZEREBRO/USD | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
 | ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | spot | Kraken | ZEREBRO/USD | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | Aster | RIFUSDT | price_ohlc | — | 2026-12-16T10:08:00Z | 2026-12-17T01:59:00Z | 932 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | Aster | RIFUSDT | open_interest_ohlc_usd | — | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | Aster | RIFUSDT | liquidation_usd | — | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | Aster | RIFUSDT | taker_buy_sell_usd | — | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | Aster | RIFUSDT | orderbook_ask_bids | range=1 | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1559 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | Aster | RIFUSDT | orderbook_ask_bids | range=2 | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1559 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | Aster | RIFUSDT | orderbook_ask_bids | range=5 | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1559 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | Aster | RIFUSDT | orderbook_ask_bids | range=10 | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1559 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | Aster | RIFUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | Aster | RIFUSDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | Binance | RIFUSDT | price_ohlc | — | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | Binance | RIFUSDT | open_interest_ohlc_usd | — | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | Binance | RIFUSDT | liquidation_usd | — | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | Binance | RIFUSDT | taker_buy_sell_usd | — | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | Binance | RIFUSDT | orderbook_ask_bids | range=1 | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | Binance | RIFUSDT | orderbook_ask_bids | range=2 | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1559 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | Binance | RIFUSDT | orderbook_ask_bids | range=5 | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1559 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | Binance | RIFUSDT | orderbook_ask_bids | range=10 | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | Binance | RIFUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | Binance | RIFUSDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | BingX | RIF-USDT | price_ohlc | — | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | BingX | RIF-USDT | open_interest_ohlc_usd | — | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | BingX | RIF-USDT | liquidation_usd | — | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | BingX | RIF-USDT | taker_buy_sell_usd | — | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | BingX | RIF-USDT | orderbook_ask_bids | range=1 | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1559 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | BingX | RIF-USDT | orderbook_ask_bids | range=2 | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1559 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | BingX | RIF-USDT | orderbook_ask_bids | range=5 | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1559 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | BingX | RIF-USDT | orderbook_ask_bids | range=10 | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1559 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | BingX | RIF-USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | BingX | RIF-USDT | large_limit_order_history | state=3 | 2026-12-16T00:02:17Z | 2026-12-17T01:59:40Z | 4406 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | Bitunix | RIFUSDT | price_ohlc | — | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | Bitunix | RIFUSDT | open_interest_ohlc_usd | — | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | Bitunix | RIFUSDT | liquidation_usd | — | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | Bitunix | RIFUSDT | taker_buy_sell_usd | — | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | Bitunix | RIFUSDT | orderbook_ask_bids | range=1 | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1559 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | Bitunix | RIFUSDT | orderbook_ask_bids | range=2 | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1559 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | Bitunix | RIFUSDT | orderbook_ask_bids | range=5 | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1559 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | Bitunix | RIFUSDT | orderbook_ask_bids | range=10 | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1559 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | Bitunix | RIFUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | Bitunix | RIFUSDT | large_limit_order_history | state=3 | 2026-12-16T00:00:02Z | 2026-12-17T01:59:44Z | 8407 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | Gate | RIF_USDT | price_ohlc | — | 2026-12-16T00:04:00Z | 2026-12-17T01:59:00Z | 1556 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | Gate | RIF_USDT | open_interest_ohlc_usd | — | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | Gate | RIF_USDT | liquidation_usd | — | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | Gate | RIF_USDT | taker_buy_sell_usd | — | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | Gate | RIF_USDT | orderbook_ask_bids | range=1 | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1559 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | Gate | RIF_USDT | orderbook_ask_bids | range=2 | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1559 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | Gate | RIF_USDT | orderbook_ask_bids | range=5 | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1559 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | Gate | RIF_USDT | orderbook_ask_bids | range=10 | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1559 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | Gate | RIF_USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | Gate | RIF_USDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | Hotcoin | RIFUSDT | price_ohlc | — | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | Hotcoin | RIFUSDT | open_interest_ohlc_usd | — | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | Hotcoin | RIFUSDT | liquidation_usd | — | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | Hotcoin | RIFUSDT | taker_buy_sell_usd | — | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | Hotcoin | RIFUSDT | orderbook_ask_bids | range=1 | — | — | 0 | 2 | 0 | 0 | 0 | 1 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | Hotcoin | RIFUSDT | orderbook_ask_bids | range=2 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | Hotcoin | RIFUSDT | orderbook_ask_bids | range=5 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | Hotcoin | RIFUSDT | orderbook_ask_bids | range=10 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | Hotcoin | RIFUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | Hotcoin | RIFUSDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | KuCoin | RIFUSDTM | price_ohlc | — | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1553 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | KuCoin | RIFUSDTM | open_interest_ohlc_usd | — | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | KuCoin | RIFUSDTM | liquidation_usd | — | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | KuCoin | RIFUSDTM | taker_buy_sell_usd | — | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | KuCoin | RIFUSDTM | orderbook_ask_bids | range=1 | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1551 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | KuCoin | RIFUSDTM | orderbook_ask_bids | range=2 | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1551 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | KuCoin | RIFUSDTM | orderbook_ask_bids | range=5 | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1551 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | KuCoin | RIFUSDTM | orderbook_ask_bids | range=10 | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1551 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | KuCoin | RIFUSDTM | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | futures | KuCoin | RIFUSDTM | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | spot | Binance | RIFUSDT | price_ohlc | — | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1560 | 0 | 0 | 0 | 0 | 2 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | spot | Binance | RIFUSDT | taker_buy_sell_usd | — | 2026-12-16T00:01:00Z | 2026-12-17T01:56:00Z | 950 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | spot | Binance | RIFUSDT | orderbook_ask_bids | range=1 | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | spot | Binance | RIFUSDT | orderbook_ask_bids | range=2 | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | spot | Binance | RIFUSDT | orderbook_ask_bids | range=5 | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | spot | Binance | RIFUSDT | orderbook_ask_bids | range=10 | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | spot | Binance | RIFUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | spot | Binance | RIFUSDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | spot | Bitget | RIFUSDT | price_ohlc | — | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | spot | Bitget | RIFUSDT | taker_buy_sell_usd | — | 2026-12-16T00:04:00Z | 2026-12-17T01:44:00Z | 352 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | spot | Bitget | RIFUSDT | orderbook_ask_bids | range=1 | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | spot | Bitget | RIFUSDT | orderbook_ask_bids | range=2 | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | spot | Bitget | RIFUSDT | orderbook_ask_bids | range=5 | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | spot | Bitget | RIFUSDT | orderbook_ask_bids | range=10 | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | spot | Bitget | RIFUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | spot | Bitget | RIFUSDT | large_limit_order_history | state=3 | 2026-12-16T11:27:16Z | 2026-12-16T15:46:52Z | 4 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | spot | Gate | RIF_USDT | price_ohlc | — | 2026-12-16T04:00:00Z | 2026-12-17T01:59:00Z | 1320 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | spot | Gate | RIF_USDT | taker_buy_sell_usd | — | 2026-12-16T04:00:00Z | 2026-12-16T20:21:00Z | 21 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | spot | Gate | RIF_USDT | orderbook_ask_bids | range=1 | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | spot | Gate | RIF_USDT | orderbook_ask_bids | range=2 | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | spot | Gate | RIF_USDT | orderbook_ask_bids | range=5 | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | spot | Gate | RIF_USDT | orderbook_ask_bids | range=10 | 2026-12-16T00:00:00Z | 2026-12-17T01:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | spot | Gate | RIF_USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| RIF | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | spot | Gate | RIF_USDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
