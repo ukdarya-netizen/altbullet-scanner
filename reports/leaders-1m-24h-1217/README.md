@@ -2,7 +2,7 @@
 
 - Branch: https://github.com/ukdarya-netizen/altbullet-scanner/tree/leaders-1m-24h-1217/reports/leaders-1m-24h-1217
 - Source branch: https://github.com/ukdarya-netizen/altbullet-scanner/tree/leaders-1m-1217/reports/leaders-1m-1217
-- Last README update: 2026-12-17T16:20:28.371Z
+- Last README update: 2026-12-17T16:22:39.330Z
 - Timezone: UTC. For each event, the requested range is `[event − 24h, event + 1h)`; each API request uses the half-open `start_time`/`end_time` range in milliseconds.
 - Source pairs: reused the saved raw `supported_exchange_pairs` responses; no new pair lookup and no production database query.
 - Saved pair-list SHA-256: `89aebe64bcc2`. Every listed instrument is queried independently; the response header and raw body are retained, with only the secret header redacted as [REDACTED].
@@ -17,8 +17,9 @@
 | Coin | Event # | Event UTC | Requested start UTC | Requested end UTC (exclusive) | Futures pairs | Spot pairs | Response records | Size | File | SHA-256 (12) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | DOOD | 1 | 2026-12-12T01:51:00Z | 2026-12-11T01:51:00Z | 2026-12-12T02:51:00Z | 14 | 9 | 333 | 1.47 MiB | `dood.jsonl.gz` | `420cc6e50ec1` |
+| VRAX | 1 | 2026-12-12T16:42:00Z | 2026-12-11T16:42:00Z | 2026-12-12T17:42:00Z | 1 | 0 | 16 | 0.09 MiB | `vrax.jsonl.gz` | `661013000160` |
 
-Pending in requested order: VRAX, NAIWA, FLOAT, TAIKO, MIRANETWORK, OPENEDEN, FRAX, ARK, POWER, BASED, CLO, SENT, AGENC, B2, AEON, NOT.
+Pending in requested order: NAIWA, FLOAT, TAIKO, MIRANETWORK, OPENEDEN, FRAX, ARK, POWER, BASED, CLO, SENT, AGENC, B2, AEON, NOT.
 
 ## Per-series results
 
@@ -190,6 +191,14 @@ Pending in requested order: VRAX, NAIWA, FLOAT, TAIKO, MIRANETWORK, OPENEDEN, FR
 | DOOD | 1 | spot | Upbit | DOOD-USDT | orderbook_ask_bids | range=2 | 2026-12-11T16:38:00Z | 2026-12-12T02:50:00Z | 607 | 887 | 0 | 0 | 0 |
 | DOOD | 1 | spot | Upbit | DOOD-USDT | orderbook_ask_bids | range=5 | 2026-12-11T16:38:00Z | 2026-12-12T02:50:00Z | 607 | 887 | 0 | 0 | 0 |
 | DOOD | 1 | spot | Upbit | DOOD-USDT | orderbook_ask_bids | range=10 | 2026-12-11T16:38:00Z | 2026-12-12T02:50:00Z | 607 | 887 | 0 | 0 | 0 |
+| VRAX | 1 | futures | BingX | VRAX-USDT | price_ohlc | — | 2026-12-11T16:42:00Z | 2026-12-12T17:41:00Z | 1500 | 0 | 0 | 0 | 0 |
+| VRAX | 1 | futures | BingX | VRAX-USDT | open_interest_ohlc_usd | — | 2026-12-11T16:42:00Z | 2026-12-12T17:41:00Z | 1500 | 0 | 0 | 0 | 0 |
+| VRAX | 1 | futures | BingX | VRAX-USDT | liquidation_usd | — | 2026-12-11T16:42:00Z | 2026-12-12T17:41:00Z | 1500 | 0 | 0 | 0 | 0 |
+| VRAX | 1 | futures | BingX | VRAX-USDT | taker_buy_sell_usd | — | 2026-12-11T16:42:00Z | 2026-12-12T17:41:00Z | 1500 | 0 | 0 | 0 | 0 |
+| VRAX | 1 | futures | BingX | VRAX-USDT | orderbook_ask_bids | range=1 | 2026-12-11T16:42:00Z | 2026-12-12T17:41:00Z | 1497 | 0 | 0 | 0 | 0 |
+| VRAX | 1 | futures | BingX | VRAX-USDT | orderbook_ask_bids | range=2 | 2026-12-11T16:42:00Z | 2026-12-12T17:41:00Z | 1497 | 0 | 0 | 0 | 0 |
+| VRAX | 1 | futures | BingX | VRAX-USDT | orderbook_ask_bids | range=5 | 2026-12-11T16:42:00Z | 2026-12-12T17:41:00Z | 1497 | 0 | 0 | 0 | 0 |
+| VRAX | 1 | futures | BingX | VRAX-USDT | orderbook_ask_bids | range=10 | 2026-12-11T16:42:00Z | 2026-12-12T17:41:00Z | 1497 | 0 | 0 | 0 | 0 |
 
 ## Unsupported markets
 
