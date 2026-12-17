@@ -1,0 +1,47 @@
+# CoinGlass 1m orderbook export — leaders-1m-1217
+
+- Branch: https://github.replit.internal/ukdarya-netizen/altbullet-scanner/tree/leaders-1m-1217/reports/leaders-1m-1217
+- Snapshot started: 2026-12-17T14:20:56.873187+00:00
+- Last update: 2026-12-17T14:21:06Z
+- Timezone: UTC; each requested window starts 3 hours before the supplied signal time and ends 1 hour after it (end exclusive).
+- Source: saved CoinGlass `supported-exchange-pairs` responses, reused without an extra lookup; raw responses are in `supported_exchange_pairs_raw.jsonl.gz`.
+- For each coin and market, one preferred instrument is used per supported exchange: futures prefer non-expiring then USDT/USDC/USD; spot prefers USDT/USDC/USD. Project aliases are applied from `cg-symbol-alias.ts` (OPENEDEN → EDEN).
+- Interval: 1m for ask-bids-history and per-exchange taker-buy-sell-volume. Large-limit-order-history has no interval parameter; queried by state 2 and 3 over the same window.
+- CoinGlass `api-key-max-limit` observed: 300 requests/min; requests were paced at about 109/min, with retry-after/backoff for 429.
+- Secret request headers are recorded as `[REDACTED]`; response bodies are retained as raw text in JSONL.GZ.
+
+## Coins completed and windows
+
+| Coin | Signal time (UTC) | Window start | Window end | Exchanges futures | Exchanges spot | Raw API rows | File | SHA-256 (12) |
+|---|---|---|---|---:|---:|---:|---|---|
+| MONTRA | 2026-12-11T19:15:00Z | 2026-12-11 16:15:00 UTC | 2026-12-11 20:15:00 UTC | 3 | 0 | 19 | `montra.jsonl.gz` | `319d9300be94` |
+
+## Per-series results
+
+| Coin | Market | Exchange | Instrument | Dataset | Range/state | First point UTC | Last point UTC | Points | Empty replies | Retries |
+|---|---|---|---|---|---|---|---|---:|---:|---:|
+| MONTRA | futures | BingX | MONTRA-USDT | orderbook | range=1 | 2026-12-11 16:19:00 UTC | 2026-12-11 20:14:00 UTC | 236 | 1 | 1 |
+| MONTRA | futures | BingX | MONTRA-USDT | orderbook | range=2 | 2026-12-11 16:19:00 UTC | 2026-12-11 20:14:00 UTC | 236 | 1 | 1 |
+| MONTRA | futures | BingX | MONTRA-USDT | taker | — | — | — | 0 | 1 | 0 |
+| MONTRA | futures | BingX | MONTRA-USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| MONTRA | futures | BingX | MONTRA-USDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| MONTRA | futures | LBank | MONTRAUSDT | orderbook | range=1 | 2026-12-11 19:00:00 UTC | 2026-12-11 20:14:00 UTC | 75 | 1 | 1 |
+| MONTRA | futures | LBank | MONTRAUSDT | orderbook | range=2 | 2026-12-11 19:00:00 UTC | 2026-12-11 20:14:00 UTC | 75 | 1 | 1 |
+| MONTRA | futures | LBank | MONTRAUSDT | taker | — | — | — | 0 | 1 | 0 |
+| MONTRA | futures | LBank | MONTRAUSDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| MONTRA | futures | LBank | MONTRAUSDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| MONTRA | futures | MEXC | MONTRA_USDT | orderbook | range=1 | — | — | 0 | 1 | 0 |
+| MONTRA | futures | MEXC | MONTRA_USDT | orderbook | range=2 | — | — | 0 | 1 | 0 |
+| MONTRA | futures | MEXC | MONTRA_USDT | taker | — | 2026-12-11 16:15:00 UTC | 2026-12-11 20:14:00 UTC | 240 | 0 | 0 |
+| MONTRA | futures | MEXC | MONTRA_USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| MONTRA | futures | MEXC | MONTRA_USDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| MONTRA | spot | none | — | not_supported | — | — | — | 0 | 0 | 0 |
+
+## Files and hashes
+
+| File | Bytes | SHA-256 (12) |
+|---|---:|---|
+| `montra.jsonl.gz` | 16969 | `319d9300be94` |
+| `supported_exchange_pairs_raw.jsonl.gz` | 423065 | `89aebe64bcc2` |
+
+Raw body is preserved in each JSONL record; summary columns are derived from those bodies. An empty reply counts as a successful API response with an empty `data` array. Rows with `not_supported` mean the supported-pairs list had no instrument for that market, so no request was sent.
