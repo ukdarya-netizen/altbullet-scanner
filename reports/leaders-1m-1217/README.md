@@ -1800,3 +1800,45 @@ No requested window required a start-time cutoff adjustment.
 | `gua-20261124-1200z.jsonl.gz` | 5843 | `4aa91d18b69c` |
 | `zeta-earliest-5m-probe.jsonl.gz` | 6849 | `e420cbf52cb4` |
 | `gua-earliest-5m-probe.jsonl.gz` | 405552 | `c196ba4e39ce` |
+
+## Historical market cap and circulating supply
+
+`impulse_marketcap_supply.csv` contains 24 coin/date rows for the 23 requested coins. The two MIRANETWORK impulses fall on the same UTC date, so they share one daily row; ZETA has separate rows for December 7 and 8. GUA's impulse date was found from its production signal at `2026-11-24T16:36:08.096Z`.
+
+### Production database lookup
+
+Read-only query used to find bot-captured market caps:
+
+```sql
+SELECT id, symbol, signal_id, detected_at, market_cap_usd, sentiment_key
+FROM tracked_signals
+WHERE upper(split_part(symbol, '-', 1)) = ANY($1::text[])
+  AND detected_at::date = ANY($2::date[])
+ORDER BY detected_at
+LIMIT 300;
+```
+
+- `$1`: `NOT, CLO, AGENC, NAIWA, AEON, VRAX, OPENEDEN, EDEN, B2, MONTRA, BASED, SENT, BROK, FRAX, POWER, FLOAT, ARK, MIRA, MIRANETWORK, TAIKO, AT, PHAROS, DOOD, ZETA, GUA, SUPERFORTUNE`
+- `$2`: `2026-11-24, 2026-11-25, 2026-12-07, 2026-12-08, 2026-12-11, 2026-12-12, 2026-12-13, 2026-12-14, 2026-12-15, 2026-12-16, 2026-12-17`
+
+Bot values use `tracked_signals.market_cap_usd`; their actual `detected_at` timestamps and row IDs are recorded in the CSV. These are same-UTC-date bot observations, not claims that the tracker timestamp equals the supplied impulse time. The bot schema/code does not store circulating supply.
+
+### CoinGecko and missing data
+
+External market caps use CoinGecko's daily historical endpoint:
+
+```text
+GET https://api.coingecko.com/api/v3/coins/{id}/history?date=DD-MM-YYYY
+```
+
+The CSV records the exact CoinGecko ID for each value. For duplicate exact-symbol matches, the ID with the highest current market cap was selected, matching the bot's CoinGecko resolver. Name-based matches are `OPENEDEN → openeden`, `NAIWA → naiwa`, `MIRANETWORK → mira-3`, and `GUA → superfortune`. CoinGecko identifies PHAROS as `pharos` (display symbol `PROS`); its historical API endpoint returned inactive-coin error `10005`, so the public historical page supplied the December 11 market cap, rounded to USD.
+
+Circulating supply is blank for every row: the bot does not persist it, and the historical CoinGecko response exposes `current_price`, `market_cap`, and `total_volume`, but no supply field. CoinGecko's historical circulating-supply chart is Enterprise-only. No supply was inferred from price and market cap.
+
+BROK has no bot market cap for December 15 and no matching active CoinGecko symbol ID. The keyless CoinMarketCap symbol-map request `GET https://pro-api.coinmarketcap.com/public-api/v1/cryptocurrency/map?symbol=BROK&listing_status=active,inactive,untracked` returned HTTP 400 (`Invalid value for "symbol": "BROK"`); both value columns are blank rather than substituted from another provider.
+
+### File hash
+
+| File | Bytes | SHA-256 (12) |
+|---|---:|---|
+| `impulse_marketcap_supply.csv` | 2362 | `e4aa78eb05b8` |
