@@ -2,7 +2,7 @@
 
 - Branch: https://github.replit.internal/ukdarya-netizen/altbullet-scanner/tree/leaders-1m-1217/reports/leaders-1m-1217
 - Snapshot started: 2026-12-17T14:20:56.873187+00:00
-- Last update: 2026-12-17T14:31:47Z
+- Last update: 2026-12-17T14:33:17Z
 - Timezone: UTC; each requested window starts 3 hours before the supplied signal time and ends 1 hour after it (end exclusive).
 - Source: saved CoinGlass `supported-exchange-pairs` responses, reused without an extra lookup; raw responses are in `supported_exchange_pairs_raw.jsonl.gz`.
 - For each coin and market, one preferred instrument is used per supported exchange: futures prefer non-expiring then USDT/USDC/USD; spot prefers USDT/USDC/USD. Project aliases are applied from `cg-symbol-alias.ts` (OPENEDEN → EDEN).
@@ -18,6 +18,7 @@
 | VRAX | 2026-12-12T16:30:00Z | 2026-12-12 13:30:00 UTC | 2026-12-12 17:30:00 UTC | 1 | 0 | 7 | `vrax.jsonl.gz` | `62065775f336` |
 | NAIWA | 2026-12-12T19:30:00Z | 2026-12-12 16:30:00 UTC | 2026-12-12 20:30:00 UTC | 2 | 0 | 14 | `naiwa.jsonl.gz` | `638babd3c2fd` |
 | FLOAT | 2026-12-13T21:45:00Z | 2026-12-13 18:45:00 UTC | 2026-12-13 22:45:00 UTC | 2 | 0 | 13 | `float.jsonl.gz` | `333eb5b40697` |
+| OPENEDEN | 2026-12-14T22:00:00Z | 2026-12-14 19:00:00 UTC | 2026-12-14 23:00:00 UTC | 11 | 4 | 105 | `openeden.jsonl.gz` | `82a1c22d98c7` |
 
 ## Per-series results
 
@@ -67,6 +68,81 @@
 | FLOAT | futures | MEXC | FLOAT_USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
 | FLOAT | futures | MEXC | FLOAT_USDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
 | FLOAT | spot | none | — | not_supported | — | — | — | 0 | 0 | 0 |
+| OPENEDEN | spot | Binance | EDENUSDT | orderbook | range=1 | 2026-12-14 19:00:00 UTC | 2026-12-14 22:59:00 UTC | 240 | 0 | 0 |
+| OPENEDEN | spot | Binance | EDENUSDT | orderbook | range=2 | 2026-12-14 19:00:00 UTC | 2026-12-14 22:59:00 UTC | 240 | 0 | 0 |
+| OPENEDEN | spot | Binance | EDENUSDT | taker | — | 2026-12-14 19:00:00 UTC | 2026-12-14 22:59:00 UTC | 240 | 0 | 0 |
+| OPENEDEN | spot | Binance | EDENUSDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| OPENEDEN | spot | Binance | EDENUSDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| OPENEDEN | spot | Bitget | EDENUSDT | orderbook | range=1 | 2026-12-14 19:00:00 UTC | 2026-12-14 22:59:00 UTC | 240 | 0 | 0 |
+| OPENEDEN | spot | Bitget | EDENUSDT | orderbook | range=2 | 2026-12-14 19:00:00 UTC | 2026-12-14 22:59:00 UTC | 240 | 0 | 0 |
+| OPENEDEN | spot | Bitget | EDENUSDT | taker | — | 2026-12-14 19:00:00 UTC | 2026-12-14 22:59:00 UTC | 226 | 0 | 0 |
+| OPENEDEN | spot | Bitget | EDENUSDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| OPENEDEN | spot | Bitget | EDENUSDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| OPENEDEN | spot | Gate | EDEN_USDT | orderbook | range=1 | 2026-12-14 19:00:00 UTC | 2026-12-14 22:59:00 UTC | 240 | 0 | 0 |
+| OPENEDEN | spot | Gate | EDEN_USDT | orderbook | range=2 | 2026-12-14 19:00:00 UTC | 2026-12-14 22:59:00 UTC | 240 | 0 | 0 |
+| OPENEDEN | spot | Gate | EDEN_USDT | taker | — | 2026-12-14 19:00:00 UTC | 2026-12-14 22:59:00 UTC | 240 | 0 | 0 |
+| OPENEDEN | spot | Gate | EDEN_USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| OPENEDEN | spot | Gate | EDEN_USDT | large_limit | state=3 | 2026-12-14 19:54:09 UTC | 2026-12-14 19:54:09 UTC | 1 | 1 | 0 |
+| OPENEDEN | spot | Upbit | EDEN-USDT | orderbook | range=1 | — | — | 0 | 1 | 0 |
+| OPENEDEN | spot | Upbit | EDEN-USDT | orderbook | range=2 | — | — | 0 | 1 | 0 |
+| OPENEDEN | spot | Upbit | EDEN-USDT | taker | — | — | — | 0 | 1 | 0 |
+| OPENEDEN | spot | Upbit | EDEN-USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| OPENEDEN | spot | Upbit | EDEN-USDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| OPENEDEN | futures | Aster | EDENUSDT | orderbook | range=1 | 2026-12-14 19:00:00 UTC | 2026-12-14 22:59:00 UTC | 240 | 0 | 0 |
+| OPENEDEN | futures | Aster | EDENUSDT | orderbook | range=2 | 2026-12-14 19:00:00 UTC | 2026-12-14 22:59:00 UTC | 240 | 0 | 0 |
+| OPENEDEN | futures | Aster | EDENUSDT | taker | — | 2026-12-14 19:00:00 UTC | 2026-12-14 22:59:00 UTC | 240 | 0 | 0 |
+| OPENEDEN | futures | Aster | EDENUSDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| OPENEDEN | futures | Aster | EDENUSDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| OPENEDEN | futures | Binance | EDENUSDT | orderbook | range=1 | 2026-12-14 19:00:00 UTC | 2026-12-14 22:59:00 UTC | 240 | 0 | 0 |
+| OPENEDEN | futures | Binance | EDENUSDT | orderbook | range=2 | 2026-12-14 19:00:00 UTC | 2026-12-14 22:59:00 UTC | 240 | 0 | 0 |
+| OPENEDEN | futures | Binance | EDENUSDT | taker | — | 2026-12-14 19:00:00 UTC | 2026-12-14 22:59:00 UTC | 240 | 0 | 0 |
+| OPENEDEN | futures | Binance | EDENUSDT | large_limit | state=2 | 2026-12-14 19:37:41 UTC | 2026-12-14 22:49:38 UTC | 8 | 1 | 0 |
+| OPENEDEN | futures | Binance | EDENUSDT | large_limit | state=3 | 2026-12-14 19:00:59 UTC | 2026-12-14 22:38:08 UTC | 43 | 0 | 0 |
+| OPENEDEN | futures | Bitunix | EDENUSDT | orderbook | range=1 | 2026-12-14 19:00:00 UTC | 2026-12-14 22:59:00 UTC | 240 | 0 | 0 |
+| OPENEDEN | futures | Bitunix | EDENUSDT | orderbook | range=2 | 2026-12-14 19:00:00 UTC | 2026-12-14 22:59:00 UTC | 240 | 0 | 0 |
+| OPENEDEN | futures | Bitunix | EDENUSDT | taker | — | 2026-12-14 19:00:00 UTC | 2026-12-14 22:59:00 UTC | 240 | 0 | 0 |
+| OPENEDEN | futures | Bitunix | EDENUSDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| OPENEDEN | futures | Bitunix | EDENUSDT | large_limit | state=3 | 2026-12-14 19:00:33 UTC | 2026-12-14 22:59:46 UTC | 425 | 0 | 4 |
+| OPENEDEN | futures | Bybit | EDENUSDT | orderbook | range=1 | 2026-12-14 19:00:00 UTC | 2026-12-14 22:59:00 UTC | 240 | 0 | 0 |
+| OPENEDEN | futures | Bybit | EDENUSDT | orderbook | range=2 | 2026-12-14 19:00:00 UTC | 2026-12-14 22:59:00 UTC | 240 | 0 | 0 |
+| OPENEDEN | futures | Bybit | EDENUSDT | taker | — | 2026-12-14 19:00:00 UTC | 2026-12-14 22:59:00 UTC | 240 | 0 | 0 |
+| OPENEDEN | futures | Bybit | EDENUSDT | large_limit | state=2 | 2026-12-14 19:10:34 UTC | 2026-12-14 22:53:03 UTC | 12 | 1 | 0 |
+| OPENEDEN | futures | Bybit | EDENUSDT | large_limit | state=3 | 2026-12-14 19:00:27 UTC | 2026-12-14 22:57:00 UTC | 412 | 0 | 0 |
+| OPENEDEN | futures | Gate | EDEN_USDT | orderbook | range=1 | 2026-12-14 19:00:00 UTC | 2026-12-14 22:59:00 UTC | 240 | 0 | 0 |
+| OPENEDEN | futures | Gate | EDEN_USDT | orderbook | range=2 | 2026-12-14 19:00:00 UTC | 2026-12-14 22:59:00 UTC | 240 | 0 | 0 |
+| OPENEDEN | futures | Gate | EDEN_USDT | taker | — | 2026-12-14 19:00:00 UTC | 2026-12-14 22:59:00 UTC | 240 | 0 | 0 |
+| OPENEDEN | futures | Gate | EDEN_USDT | large_limit | state=2 | 2026-12-14 20:43:40 UTC | 2026-12-14 22:53:33 UTC | 12 | 1 | 0 |
+| OPENEDEN | futures | Gate | EDEN_USDT | large_limit | state=3 | 2026-12-14 19:02:00 UTC | 2026-12-14 22:59:42 UTC | 279 | 1 | 0 |
+| OPENEDEN | futures | Hotcoin | EDENUSDT | orderbook | range=1 | — | — | 0 | 1 | 0 |
+| OPENEDEN | futures | Hotcoin | EDENUSDT | orderbook | range=2 | — | — | 0 | 1 | 0 |
+| OPENEDEN | futures | Hotcoin | EDENUSDT | taker | — | 2026-12-14 19:00:00 UTC | 2026-12-14 22:59:00 UTC | 240 | 0 | 0 |
+| OPENEDEN | futures | Hotcoin | EDENUSDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| OPENEDEN | futures | Hotcoin | EDENUSDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| OPENEDEN | futures | KuCoin | EDENUSDTM | orderbook | range=1 | 2026-12-14 19:00:00 UTC | 2026-12-14 22:59:00 UTC | 240 | 0 | 0 |
+| OPENEDEN | futures | KuCoin | EDENUSDTM | orderbook | range=2 | 2026-12-14 19:00:00 UTC | 2026-12-14 22:59:00 UTC | 240 | 0 | 0 |
+| OPENEDEN | futures | KuCoin | EDENUSDTM | taker | — | 2026-12-14 19:00:00 UTC | 2026-12-14 22:59:00 UTC | 240 | 0 | 0 |
+| OPENEDEN | futures | KuCoin | EDENUSDTM | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| OPENEDEN | futures | KuCoin | EDENUSDTM | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| OPENEDEN | futures | LBank | EDENUSDT | orderbook | range=1 | 2026-12-14 19:00:00 UTC | 2026-12-14 22:59:00 UTC | 240 | 0 | 0 |
+| OPENEDEN | futures | LBank | EDENUSDT | orderbook | range=2 | 2026-12-14 19:00:00 UTC | 2026-12-14 22:59:00 UTC | 240 | 0 | 0 |
+| OPENEDEN | futures | LBank | EDENUSDT | taker | — | 2026-12-14 19:00:00 UTC | 2026-12-14 22:59:00 UTC | 240 | 0 | 0 |
+| OPENEDEN | futures | LBank | EDENUSDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| OPENEDEN | futures | LBank | EDENUSDT | large_limit | state=3 | 2026-12-14 19:00:03 UTC | 2026-12-14 22:59:49 UTC | 376 | 0 | 0 |
+| OPENEDEN | futures | MEXC | EDEN_USDT | orderbook | range=1 | 2026-12-14 19:00:00 UTC | 2026-12-14 22:59:00 UTC | 240 | 0 | 0 |
+| OPENEDEN | futures | MEXC | EDEN_USDT | orderbook | range=2 | 2026-12-14 19:00:00 UTC | 2026-12-14 22:59:00 UTC | 240 | 0 | 0 |
+| OPENEDEN | futures | MEXC | EDEN_USDT | taker | — | 2026-12-14 19:00:00 UTC | 2026-12-14 22:59:00 UTC | 240 | 0 | 0 |
+| OPENEDEN | futures | MEXC | EDEN_USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| OPENEDEN | futures | MEXC | EDEN_USDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| OPENEDEN | futures | OKX | EDEN-USDT-SWAP | orderbook | range=1 | 2026-12-14 19:00:00 UTC | 2026-12-14 22:59:00 UTC | 240 | 0 | 0 |
+| OPENEDEN | futures | OKX | EDEN-USDT-SWAP | orderbook | range=2 | 2026-12-14 19:00:00 UTC | 2026-12-14 22:59:00 UTC | 240 | 0 | 0 |
+| OPENEDEN | futures | OKX | EDEN-USDT-SWAP | taker | — | 2026-12-14 19:00:00 UTC | 2026-12-14 22:59:00 UTC | 240 | 0 | 0 |
+| OPENEDEN | futures | OKX | EDEN-USDT-SWAP | large_limit | state=2 | 2026-12-14 22:13:19 UTC | 2026-12-14 22:14:55 UTC | 2 | 1 | 0 |
+| OPENEDEN | futures | OKX | EDEN-USDT-SWAP | large_limit | state=3 | 2026-12-14 20:45:59 UTC | 2026-12-14 22:10:24 UTC | 2 | 1 | 0 |
+| OPENEDEN | futures | WhiteBIT | EDEN_PERP | orderbook | range=1 | 2026-12-14 19:09:00 UTC | 2026-12-14 22:59:00 UTC | 231 | 1 | 0 |
+| OPENEDEN | futures | WhiteBIT | EDEN_PERP | orderbook | range=2 | 2026-12-14 19:09:00 UTC | 2026-12-14 22:59:00 UTC | 231 | 1 | 0 |
+| OPENEDEN | futures | WhiteBIT | EDEN_PERP | taker | — | 2026-12-14 19:00:00 UTC | 2026-12-14 22:59:00 UTC | 240 | 0 | 0 |
+| OPENEDEN | futures | WhiteBIT | EDEN_PERP | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| OPENEDEN | futures | WhiteBIT | EDEN_PERP | large_limit | state=3 | 2026-12-14 19:35:54 UTC | 2026-12-14 22:29:18 UTC | 7 | 1 | 0 |
 
 No requested window start required adjustment to the rolling API cutoff.
 
@@ -77,6 +153,7 @@ No requested window start required adjustment to the rolling API cutoff.
 | `float.jsonl.gz` | 37639 | `333eb5b40697` |
 | `montra.jsonl.gz` | 16969 | `319d9300be94` |
 | `naiwa.jsonl.gz` | 21468 | `638babd3c2fd` |
+| `openeden.jsonl.gz` | 1461981 | `82a1c22d98c7` |
 | `supported_exchange_pairs_raw.jsonl.gz` | 423065 | `89aebe64bcc2` |
 | `vrax.jsonl.gz` | 11979 | `62065775f336` |
 
