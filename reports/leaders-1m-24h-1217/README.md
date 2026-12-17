@@ -2,7 +2,7 @@
 
 - Branch: https://github.com/ukdarya-netizen/altbullet-scanner/tree/leaders-1m-24h-1217/reports/leaders-1m-24h-1217
 - Source branch: https://github.com/ukdarya-netizen/altbullet-scanner/tree/leaders-1m-1217/reports/leaders-1m-1217
-- Last README update: 2026-12-17T17:43:22.899Z
+- Last README update: 2026-12-17T17:52:22.661Z
 - Timezone: UTC. For each event, the requested range is `[event − 24h, event + 1h)`; each API request uses the half-open `start_time`/`end_time` range in milliseconds.
 - Source pairs: reused the saved raw `supported_exchange_pairs` responses; no new pair lookup and no production database query.
 - Saved pair-list SHA-256: `89aebe64bcc2`. Every listed instrument is queried independently; the response header and raw body are retained, with only the secret header redacted as [REDACTED].
@@ -29,8 +29,9 @@
 | POWER | 1 | 2026-12-15T14:36:00Z | 2026-12-14T14:36:00Z | 2026-12-15T15:36:00Z | 11 | 4 | 224 | 2.61 MiB | `power.jsonl.gz` | `ecb0261da480` |
 | BASED | 1 | 2026-12-15T17:07:00Z | 2026-12-14T17:07:00Z | 2026-12-15T18:07:00Z | 15 | 6 | 316 | 3.22 MiB | `based.jsonl.gz` | `f52c5646abb8` |
 | CLO | 1 | 2026-12-16T03:01:00Z | 2026-12-15T03:01:00Z | 2026-12-16T04:01:00Z | 9 | 2 | 170 | 1.50 MiB | `clo.jsonl.gz` | `2ebb2451726d` |
+| SENT | 1 | 2026-12-16T10:47:00Z | 2026-12-15T10:47:00Z | 2026-12-16T11:47:00Z | 14 | 10 | 344 | 4.11 MiB | `sent.jsonl.gz` | `690a154e9d2c` |
 
-Pending in requested order: SENT, AGENC, B2, AEON, NOT.
+Pending in requested order: AGENC, B2, AEON, NOT.
 
 ## Per-series results
 
@@ -1308,6 +1309,178 @@ Pending in requested order: SENT, AGENC, B2, AEON, NOT.
 | CLO | 1 | spot | Binance Alpha | CLO_USDC | orderbook_ask_bids | range=2 | — | — | 0 | no data | 2 | 0 | 0 |
 | CLO | 1 | spot | Binance Alpha | CLO_USDC | orderbook_ask_bids | range=5 | — | — | 0 | no data | 2 | 0 | 0 |
 | CLO | 1 | spot | Binance Alpha | CLO_USDC | orderbook_ask_bids | range=10 | — | — | 0 | no data | 2 | 0 | 0 |
+| SENT | 1 | futures | Aster | SENTUSDT | price_ohlc | — | 2026-12-15T11:06:00Z | 2026-12-16T11:46:00Z | 1480 | 19 | 0 | 0 | 0 |
+| SENT | 1 | futures | Aster | SENTUSDT | open_interest_ohlc_usd | — | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | futures | Aster | SENTUSDT | liquidation_usd | — | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | futures | Aster | SENTUSDT | taker_buy_sell_usd | — | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | futures | Aster | SENTUSDT | orderbook_ask_bids | range=1 | 2026-12-15T10:48:00Z | 2026-12-16T11:46:00Z | 1499 | 1 | 0 | 0 | 0 |
+| SENT | 1 | futures | Aster | SENTUSDT | orderbook_ask_bids | range=2 | 2026-12-15T10:48:00Z | 2026-12-16T11:46:00Z | 1499 | 1 | 0 | 0 | 0 |
+| SENT | 1 | futures | Aster | SENTUSDT | orderbook_ask_bids | range=5 | 2026-12-15T10:48:00Z | 2026-12-16T11:46:00Z | 1499 | 1 | 0 | 0 | 0 |
+| SENT | 1 | futures | Aster | SENTUSDT | orderbook_ask_bids | range=10 | 2026-12-15T10:48:00Z | 2026-12-16T11:46:00Z | 1499 | 1 | 0 | 0 | 0 |
+| SENT | 1 | futures | Binance | SENTUSDT | price_ohlc | — | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | futures | Binance | SENTUSDT | open_interest_ohlc_usd | — | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | futures | Binance | SENTUSDT | liquidation_usd | — | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | futures | Binance | SENTUSDT | taker_buy_sell_usd | — | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | futures | Binance | SENTUSDT | orderbook_ask_bids | range=1 | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | futures | Binance | SENTUSDT | orderbook_ask_bids | range=2 | 2026-12-15T10:48:00Z | 2026-12-16T11:46:00Z | 1499 | 1 | 0 | 0 | 0 |
+| SENT | 1 | futures | Binance | SENTUSDT | orderbook_ask_bids | range=5 | 2026-12-15T10:48:00Z | 2026-12-16T11:46:00Z | 1499 | 1 | 0 | 0 | 0 |
+| SENT | 1 | futures | Binance | SENTUSDT | orderbook_ask_bids | range=10 | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | futures | BingX | SENT-USDT | price_ohlc | — | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | futures | BingX | SENT-USDT | open_interest_ohlc_usd | — | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | futures | BingX | SENT-USDT | liquidation_usd | — | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | futures | BingX | SENT-USDT | taker_buy_sell_usd | — | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | futures | BingX | SENT-USDT | orderbook_ask_bids | range=1 | 2026-12-15T10:48:00Z | 2026-12-16T11:46:00Z | 1499 | 1 | 0 | 0 | 0 |
+| SENT | 1 | futures | BingX | SENT-USDT | orderbook_ask_bids | range=2 | 2026-12-15T10:48:00Z | 2026-12-16T11:46:00Z | 1499 | 1 | 0 | 0 | 0 |
+| SENT | 1 | futures | BingX | SENT-USDT | orderbook_ask_bids | range=5 | 2026-12-15T10:48:00Z | 2026-12-16T11:46:00Z | 1499 | 1 | 0 | 0 | 0 |
+| SENT | 1 | futures | BingX | SENT-USDT | orderbook_ask_bids | range=10 | 2026-12-15T10:48:00Z | 2026-12-16T11:46:00Z | 1499 | 1 | 0 | 0 | 0 |
+| SENT | 1 | futures | Bitget | SENTUSDT_UMCBL | price_ohlc | — | 2026-12-15T10:50:00Z | 2026-12-16T11:46:00Z | 1497 | 3 | 0 | 0 | 0 |
+| SENT | 1 | futures | Bitget | SENTUSDT_UMCBL | open_interest_ohlc_usd | — | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | futures | Bitget | SENTUSDT_UMCBL | liquidation_usd | — | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | futures | Bitget | SENTUSDT_UMCBL | taker_buy_sell_usd | — | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | futures | Bitget | SENTUSDT_UMCBL | orderbook_ask_bids | range=1 | 2026-12-15T10:48:00Z | 2026-12-16T11:46:00Z | 1499 | 1 | 0 | 0 | 0 |
+| SENT | 1 | futures | Bitget | SENTUSDT_UMCBL | orderbook_ask_bids | range=2 | 2026-12-15T10:48:00Z | 2026-12-16T11:46:00Z | 1499 | 1 | 0 | 0 | 0 |
+| SENT | 1 | futures | Bitget | SENTUSDT_UMCBL | orderbook_ask_bids | range=5 | 2026-12-15T10:48:00Z | 2026-12-16T11:46:00Z | 1499 | 1 | 0 | 0 | 0 |
+| SENT | 1 | futures | Bitget | SENTUSDT_UMCBL | orderbook_ask_bids | range=10 | 2026-12-15T10:48:00Z | 2026-12-16T11:46:00Z | 1499 | 1 | 0 | 0 | 0 |
+| SENT | 1 | futures | Bitunix | SENTUSDT | price_ohlc | — | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | futures | Bitunix | SENTUSDT | open_interest_ohlc_usd | — | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | futures | Bitunix | SENTUSDT | liquidation_usd | — | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | futures | Bitunix | SENTUSDT | taker_buy_sell_usd | — | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | futures | Bitunix | SENTUSDT | orderbook_ask_bids | range=1 | 2026-12-15T10:48:00Z | 2026-12-16T11:46:00Z | 1499 | 1 | 0 | 0 | 0 |
+| SENT | 1 | futures | Bitunix | SENTUSDT | orderbook_ask_bids | range=2 | 2026-12-15T10:48:00Z | 2026-12-16T11:46:00Z | 1499 | 1 | 0 | 0 | 0 |
+| SENT | 1 | futures | Bitunix | SENTUSDT | orderbook_ask_bids | range=5 | 2026-12-15T10:48:00Z | 2026-12-16T11:46:00Z | 1499 | 1 | 0 | 0 | 0 |
+| SENT | 1 | futures | Bitunix | SENTUSDT | orderbook_ask_bids | range=10 | 2026-12-15T10:48:00Z | 2026-12-16T11:46:00Z | 1499 | 1 | 0 | 0 | 0 |
+| SENT | 1 | futures | Bybit | SENTUSDT | price_ohlc | — | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | futures | Bybit | SENTUSDT | open_interest_ohlc_usd | — | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | futures | Bybit | SENTUSDT | liquidation_usd | — | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | futures | Bybit | SENTUSDT | taker_buy_sell_usd | — | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | futures | Bybit | SENTUSDT | orderbook_ask_bids | range=1 | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | futures | Bybit | SENTUSDT | orderbook_ask_bids | range=2 | 2026-12-15T10:48:00Z | 2026-12-16T11:46:00Z | 1499 | 1 | 0 | 0 | 0 |
+| SENT | 1 | futures | Bybit | SENTUSDT | orderbook_ask_bids | range=5 | 2026-12-15T10:48:00Z | 2026-12-16T11:46:00Z | 1499 | 1 | 0 | 0 | 0 |
+| SENT | 1 | futures | Bybit | SENTUSDT | orderbook_ask_bids | range=10 | 2026-12-15T10:48:00Z | 2026-12-16T11:46:00Z | 1499 | 1 | 0 | 0 | 0 |
+| SENT | 1 | futures | Crypto.com | SENTUSD-PERP | price_ohlc | — | — | — | 0 | no data | 2 | 0 | 0 |
+| SENT | 1 | futures | Crypto.com | SENTUSD-PERP | open_interest_ohlc_usd | — | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | futures | Crypto.com | SENTUSD-PERP | liquidation_usd | — | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | futures | Crypto.com | SENTUSD-PERP | taker_buy_sell_usd | — | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | futures | Crypto.com | SENTUSD-PERP | orderbook_ask_bids | range=1 | — | — | 0 | no data | 2 | 0 | 0 |
+| SENT | 1 | futures | Crypto.com | SENTUSD-PERP | orderbook_ask_bids | range=2 | — | — | 0 | no data | 2 | 0 | 0 |
+| SENT | 1 | futures | Crypto.com | SENTUSD-PERP | orderbook_ask_bids | range=5 | — | — | 0 | no data | 2 | 0 | 0 |
+| SENT | 1 | futures | Crypto.com | SENTUSD-PERP | orderbook_ask_bids | range=10 | — | — | 0 | no data | 2 | 0 | 0 |
+| SENT | 1 | futures | Gate | SENT_USDT | price_ohlc | — | 2026-12-15T10:50:00Z | 2026-12-16T11:46:00Z | 1496 | 3 | 0 | 0 | 0 |
+| SENT | 1 | futures | Gate | SENT_USDT | open_interest_ohlc_usd | — | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | futures | Gate | SENT_USDT | liquidation_usd | — | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | futures | Gate | SENT_USDT | taker_buy_sell_usd | — | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | futures | Gate | SENT_USDT | orderbook_ask_bids | range=1 | 2026-12-15T10:48:00Z | 2026-12-16T11:46:00Z | 1499 | 1 | 0 | 0 | 0 |
+| SENT | 1 | futures | Gate | SENT_USDT | orderbook_ask_bids | range=2 | 2026-12-15T10:48:00Z | 2026-12-16T11:46:00Z | 1499 | 1 | 0 | 0 | 0 |
+| SENT | 1 | futures | Gate | SENT_USDT | orderbook_ask_bids | range=5 | 2026-12-15T10:48:00Z | 2026-12-16T11:46:00Z | 1499 | 1 | 0 | 0 | 0 |
+| SENT | 1 | futures | Gate | SENT_USDT | orderbook_ask_bids | range=10 | 2026-12-15T10:48:00Z | 2026-12-16T11:46:00Z | 1499 | 1 | 0 | 0 | 0 |
+| SENT | 1 | futures | Hotcoin | SENTUSDT | price_ohlc | — | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | futures | Hotcoin | SENTUSDT | open_interest_ohlc_usd | — | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | futures | Hotcoin | SENTUSDT | liquidation_usd | — | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | futures | Hotcoin | SENTUSDT | taker_buy_sell_usd | — | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | futures | Hotcoin | SENTUSDT | orderbook_ask_bids | range=1 | — | — | 0 | no data | 2 | 0 | 0 |
+| SENT | 1 | futures | Hotcoin | SENTUSDT | orderbook_ask_bids | range=2 | — | — | 0 | no data | 2 | 0 | 0 |
+| SENT | 1 | futures | Hotcoin | SENTUSDT | orderbook_ask_bids | range=5 | — | — | 0 | no data | 2 | 0 | 0 |
+| SENT | 1 | futures | Hotcoin | SENTUSDT | orderbook_ask_bids | range=10 | — | — | 0 | no data | 2 | 0 | 0 |
+| SENT | 1 | futures | KuCoin | SENTUSDTM | price_ohlc | — | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | futures | KuCoin | SENTUSDTM | open_interest_ohlc_usd | — | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | futures | KuCoin | SENTUSDTM | liquidation_usd | — | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | futures | KuCoin | SENTUSDTM | taker_buy_sell_usd | — | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | futures | KuCoin | SENTUSDTM | orderbook_ask_bids | range=1 | 2026-12-15T10:48:00Z | 2026-12-16T11:46:00Z | 1499 | 1 | 0 | 0 | 0 |
+| SENT | 1 | futures | KuCoin | SENTUSDTM | orderbook_ask_bids | range=2 | 2026-12-15T10:48:00Z | 2026-12-16T11:46:00Z | 1499 | 1 | 0 | 0 | 0 |
+| SENT | 1 | futures | KuCoin | SENTUSDTM | orderbook_ask_bids | range=5 | 2026-12-15T10:48:00Z | 2026-12-16T11:46:00Z | 1499 | 1 | 0 | 0 | 0 |
+| SENT | 1 | futures | KuCoin | SENTUSDTM | orderbook_ask_bids | range=10 | 2026-12-15T10:48:00Z | 2026-12-16T11:46:00Z | 1499 | 1 | 0 | 0 | 0 |
+| SENT | 1 | futures | LBank | SENTUSDT | price_ohlc | — | — | — | 0 | no data | 2 | 0 | 0 |
+| SENT | 1 | futures | LBank | SENTUSDT | open_interest_ohlc_usd | — | — | — | 0 | no data | 2 | 0 | 0 |
+| SENT | 1 | futures | LBank | SENTUSDT | liquidation_usd | — | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | futures | LBank | SENTUSDT | taker_buy_sell_usd | — | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | futures | LBank | SENTUSDT | orderbook_ask_bids | range=1 | 2026-12-15T10:48:00Z | 2026-12-16T11:46:00Z | 1499 | 1 | 0 | 0 | 0 |
+| SENT | 1 | futures | LBank | SENTUSDT | orderbook_ask_bids | range=2 | 2026-12-15T10:48:00Z | 2026-12-16T11:46:00Z | 1499 | 1 | 0 | 0 | 0 |
+| SENT | 1 | futures | LBank | SENTUSDT | orderbook_ask_bids | range=5 | 2026-12-15T10:48:00Z | 2026-12-16T11:46:00Z | 1499 | 1 | 0 | 0 | 0 |
+| SENT | 1 | futures | LBank | SENTUSDT | orderbook_ask_bids | range=10 | 2026-12-15T10:48:00Z | 2026-12-16T11:46:00Z | 1499 | 1 | 0 | 0 | 0 |
+| SENT | 1 | futures | MEXC | SENT_USDT | price_ohlc | — | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | futures | MEXC | SENT_USDT | open_interest_ohlc_usd | — | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | futures | MEXC | SENT_USDT | liquidation_usd | — | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | futures | MEXC | SENT_USDT | taker_buy_sell_usd | — | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | futures | MEXC | SENT_USDT | orderbook_ask_bids | range=1 | 2026-12-15T10:48:00Z | 2026-12-16T11:46:00Z | 1499 | 1 | 0 | 0 | 0 |
+| SENT | 1 | futures | MEXC | SENT_USDT | orderbook_ask_bids | range=2 | 2026-12-15T10:48:00Z | 2026-12-16T11:46:00Z | 1499 | 1 | 0 | 0 | 0 |
+| SENT | 1 | futures | MEXC | SENT_USDT | orderbook_ask_bids | range=5 | 2026-12-15T10:48:00Z | 2026-12-16T11:46:00Z | 1499 | 1 | 0 | 0 | 0 |
+| SENT | 1 | futures | MEXC | SENT_USDT | orderbook_ask_bids | range=10 | 2026-12-15T10:48:00Z | 2026-12-16T11:46:00Z | 1499 | 1 | 0 | 0 | 0 |
+| SENT | 1 | futures | OKX | SENT-USDT-SWAP | price_ohlc | — | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | futures | OKX | SENT-USDT-SWAP | open_interest_ohlc_usd | — | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | futures | OKX | SENT-USDT-SWAP | liquidation_usd | — | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | futures | OKX | SENT-USDT-SWAP | taker_buy_sell_usd | — | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | futures | OKX | SENT-USDT-SWAP | orderbook_ask_bids | range=1 | 2026-12-15T10:48:00Z | 2026-12-16T11:46:00Z | 1499 | 1 | 0 | 0 | 0 |
+| SENT | 1 | futures | OKX | SENT-USDT-SWAP | orderbook_ask_bids | range=2 | 2026-12-15T10:48:00Z | 2026-12-16T11:46:00Z | 1499 | 1 | 0 | 0 | 0 |
+| SENT | 1 | futures | OKX | SENT-USDT-SWAP | orderbook_ask_bids | range=5 | 2026-12-15T10:48:00Z | 2026-12-16T11:46:00Z | 1499 | 1 | 0 | 0 | 0 |
+| SENT | 1 | futures | OKX | SENT-USDT-SWAP | orderbook_ask_bids | range=10 | 2026-12-15T10:48:00Z | 2026-12-16T11:46:00Z | 1499 | 1 | 0 | 0 | 0 |
+| SENT | 1 | futures | WhiteBIT | SENT_PERP | price_ohlc | — | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | futures | WhiteBIT | SENT_PERP | open_interest_ohlc_usd | — | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | futures | WhiteBIT | SENT_PERP | liquidation_usd | — | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | futures | WhiteBIT | SENT_PERP | taker_buy_sell_usd | — | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | futures | WhiteBIT | SENT_PERP | orderbook_ask_bids | range=1 | 2026-12-15T10:48:00Z | 2026-12-16T11:46:00Z | 1499 | 1 | 0 | 0 | 0 |
+| SENT | 1 | futures | WhiteBIT | SENT_PERP | orderbook_ask_bids | range=2 | 2026-12-15T10:48:00Z | 2026-12-16T11:46:00Z | 1499 | 1 | 0 | 0 | 0 |
+| SENT | 1 | futures | WhiteBIT | SENT_PERP | orderbook_ask_bids | range=5 | 2026-12-15T10:48:00Z | 2026-12-16T11:46:00Z | 1499 | 1 | 0 | 0 | 0 |
+| SENT | 1 | futures | WhiteBIT | SENT_PERP | orderbook_ask_bids | range=10 | 2026-12-15T10:48:00Z | 2026-12-16T11:46:00Z | 1499 | 1 | 0 | 0 | 0 |
+| SENT | 1 | spot | Binance | SENTUSDT | price_ohlc | — | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | spot | Binance | SENTUSDT | taker_buy_sell_usd | — | 2026-12-15T10:47:00Z | 2026-12-16T11:45:00Z | 1465 | 0 | 0 | 0 | 0 |
+| SENT | 1 | spot | Binance | SENTUSDT | orderbook_ask_bids | range=1 | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | spot | Binance | SENTUSDT | orderbook_ask_bids | range=2 | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | spot | Binance | SENTUSDT | orderbook_ask_bids | range=5 | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | spot | Binance | SENTUSDT | orderbook_ask_bids | range=10 | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | spot | Bitget | SENTUSDT | price_ohlc | — | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | spot | Bitget | SENTUSDT | taker_buy_sell_usd | — | 2026-12-15T10:47:00Z | 2026-12-16T11:45:00Z | 1016 | 0 | 0 | 0 | 0 |
+| SENT | 1 | spot | Bitget | SENTUSDT | orderbook_ask_bids | range=1 | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | spot | Bitget | SENTUSDT | orderbook_ask_bids | range=2 | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | spot | Bitget | SENTUSDT | orderbook_ask_bids | range=5 | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | spot | Bitget | SENTUSDT | orderbook_ask_bids | range=10 | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | spot | Bybit | SENTUSDT | price_ohlc | — | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | spot | Bybit | SENTUSDT | taker_buy_sell_usd | — | 2026-12-15T10:50:00Z | 2026-12-16T11:45:00Z | 1270 | 3 | 0 | 0 | 0 |
+| SENT | 1 | spot | Bybit | SENTUSDT | orderbook_ask_bids | range=1 | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | spot | Bybit | SENTUSDT | orderbook_ask_bids | range=2 | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | spot | Bybit | SENTUSDT | orderbook_ask_bids | range=5 | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | spot | Bybit | SENTUSDT | orderbook_ask_bids | range=10 | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | spot | Coinbase | SENT-USD | price_ohlc | — | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | spot | Coinbase | SENT-USD | taker_buy_sell_usd | — | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1122 | 0 | 0 | 0 | 0 |
+| SENT | 1 | spot | Coinbase | SENT-USD | orderbook_ask_bids | range=1 | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | spot | Coinbase | SENT-USD | orderbook_ask_bids | range=2 | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | spot | Coinbase | SENT-USD | orderbook_ask_bids | range=5 | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | spot | Coinbase | SENT-USD | orderbook_ask_bids | range=10 | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | spot | Crypto.com | SENT_USD | price_ohlc | — | — | — | 0 | no data | 2 | 0 | 0 |
+| SENT | 1 | spot | Crypto.com | SENT_USD | taker_buy_sell_usd | — | — | — | 0 | no data | 2 | 0 | 0 |
+| SENT | 1 | spot | Crypto.com | SENT_USD | orderbook_ask_bids | range=1 | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | spot | Crypto.com | SENT_USD | orderbook_ask_bids | range=2 | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | spot | Crypto.com | SENT_USD | orderbook_ask_bids | range=5 | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | spot | Crypto.com | SENT_USD | orderbook_ask_bids | range=10 | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | spot | Gate | SENT_USDT | price_ohlc | — | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | spot | Gate | SENT_USDT | taker_buy_sell_usd | — | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1139 | 0 | 0 | 0 | 0 |
+| SENT | 1 | spot | Gate | SENT_USDT | orderbook_ask_bids | range=1 | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | spot | Gate | SENT_USDT | orderbook_ask_bids | range=2 | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | spot | Gate | SENT_USDT | orderbook_ask_bids | range=5 | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | spot | Gate | SENT_USDT | orderbook_ask_bids | range=10 | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | spot | Kraken | SENT/USD | price_ohlc | — | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | spot | Kraken | SENT/USD | taker_buy_sell_usd | — | 2026-12-15T10:49:00Z | 2026-12-16T11:44:00Z | 697 | 2 | 0 | 0 | 0 |
+| SENT | 1 | spot | Kraken | SENT/USD | orderbook_ask_bids | range=1 | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | spot | Kraken | SENT/USD | orderbook_ask_bids | range=2 | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | spot | Kraken | SENT/USD | orderbook_ask_bids | range=5 | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | spot | Kraken | SENT/USD | orderbook_ask_bids | range=10 | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | spot | OKX | SENT-USDT | price_ohlc | — | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | spot | OKX | SENT-USDT | taker_buy_sell_usd | — | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1170 | 0 | 0 | 0 | 0 |
+| SENT | 1 | spot | OKX | SENT-USDT | orderbook_ask_bids | range=1 | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | spot | OKX | SENT-USDT | orderbook_ask_bids | range=2 | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | spot | OKX | SENT-USDT | orderbook_ask_bids | range=5 | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | spot | OKX | SENT-USDT | orderbook_ask_bids | range=10 | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | spot | Upbit | SENT-KRW | price_ohlc | — | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | spot | Upbit | SENT-KRW | taker_buy_sell_usd | — | 2026-12-15T10:52:00Z | 2026-12-16T11:46:00Z | 285 | 5 | 0 | 0 | 0 |
+| SENT | 1 | spot | Upbit | SENT-KRW | orderbook_ask_bids | range=1 | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | spot | Upbit | SENT-KRW | orderbook_ask_bids | range=2 | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | spot | Upbit | SENT-KRW | orderbook_ask_bids | range=5 | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | spot | Upbit | SENT-KRW | orderbook_ask_bids | range=10 | 2026-12-15T10:47:00Z | 2026-12-16T11:46:00Z | 1500 | 0 | 0 | 0 | 0 |
+| SENT | 1 | spot | Upbit | SENT-USDT | price_ohlc | — | — | — | 0 | no data | 2 | 0 | 0 |
+| SENT | 1 | spot | Upbit | SENT-USDT | taker_buy_sell_usd | — | — | — | 0 | no data | 2 | 0 | 0 |
+| SENT | 1 | spot | Upbit | SENT-USDT | orderbook_ask_bids | range=1 | — | — | 0 | no data | 2 | 0 | 0 |
+| SENT | 1 | spot | Upbit | SENT-USDT | orderbook_ask_bids | range=2 | — | — | 0 | no data | 2 | 0 | 0 |
+| SENT | 1 | spot | Upbit | SENT-USDT | orderbook_ask_bids | range=5 | — | — | 0 | no data | 2 | 0 | 0 |
+| SENT | 1 | spot | Upbit | SENT-USDT | orderbook_ask_bids | range=10 | — | — | 0 | no data | 2 | 0 | 0 |
 
 ## Unsupported markets
 
