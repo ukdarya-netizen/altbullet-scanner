@@ -1394,7 +1394,7 @@ No requested window required a start-time cutoff adjustment.
 ## Addendum: DOOD, ZETA and GUA windows
 
 - Addendum captured: 2026-12-17T14:56:17.944724+00:00
-- Latest update: 2026-12-17T15:08:24Z
+- Latest update: 2026-12-17T15:08:51Z
 
 The following windows were added separately. Each uses every instrument listed for the exchange in the saved `supported-exchange-pairs` responses. Saved supported-pairs lists were reused; when a coin was absent, its market list response was archived in the same JSONL.GZ file. Ask-bids and taker histories use the listed interval; large-limit history has no interval parameter and uses the same time window. Request and response bodies are preserved in JSONL.GZ; API-key request headers are `[REDACTED]`. End time is exclusive.
 
@@ -1781,13 +1781,6 @@ The following windows were added separately. Each uses every instrument listed f
 | ZETA | 2026-12-08T00:00:00Z | futures | WhiteBIT | ZETA_PERP | 5m | taker | — | 2026-12-07 20:00:00 UTC | 2026-12-08 01:55:00 UTC | 72 | 0 | 0 | 0 |
 | ZETA | 2026-12-08T00:00:00Z | futures | WhiteBIT | ZETA_PERP | 5m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
 | ZETA | 2026-12-08T00:00:00Z | futures | WhiteBIT | ZETA_PERP | 5m | large_limit | state=3 | 2026-12-07 20:02:57 UTC | 2026-12-08 01:59:41 UTC | 255 | 1 | 0 | 0 |
-| GUA | None | spot | Gate | GUA_USDT | 5m | orderbook | range=1 | 2026-11-24 13:00:00 UTC | 2026-11-24 23:55:00 UTC | 132 | 0 | 0 | 0 |
-| GUA | None | spot | Gate | GUA_USDT | 5m | orderbook | range=1 | — | — | 0 | 1 | 0 | 0 |
-| GUA | None | spot | Gate | GUA_USDT | 5m | orderbook | range=2 | 2026-11-24 13:00:00 UTC | 2026-11-24 23:55:00 UTC | 132 | 0 | 0 | 0 |
-| GUA | None | spot | Gate | GUA_USDT | 5m | orderbook | range=2 | — | — | 0 | 1 | 0 | 0 |
-| GUA | None | spot | Gate | GUA_USDT | 5m | taker | — | 2026-11-24 12:00:00 UTC | 2026-11-24 23:55:00 UTC | 80 | 0 | 0 | 0 |
-| GUA | None | spot | Gate | GUA_USDT | 5m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
-| GUA | None | spot | Gate | GUA_USDT | 5m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
 | GUA | — | spot | Gate | GUA_USDT | 5m | orderbook | range=1 | 2026-11-24 13:00:00 UTC | 2026-11-24 23:55:00 UTC | 132 | 1 | 0 | 0 |
 | GUA | — | spot | Gate | GUA_USDT | 5m | orderbook | range=2 | 2026-11-24 13:00:00 UTC | 2026-11-24 23:55:00 UTC | 132 | 1 | 0 | 0 |
 | GUA | — | spot | Gate | GUA_USDT | 5m | taker | — | 2026-11-24 12:00:00 UTC | 2026-11-24 23:55:00 UTC | 80 | 0 | 0 | 0 |
