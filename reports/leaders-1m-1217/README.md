@@ -2,7 +2,7 @@
 
 - Branch: https://github.com/ukdarya-netizen/altbullet-scanner/tree/leaders-1m-1217/reports/leaders-1m-1217
 - Snapshot started: 2026-12-17T14:20:56.873187+00:00
-- Last update: 2026-12-17T14:37:49Z
+- Last update: 2026-12-17T14:38:55Z
 - Timezone: UTC; each requested window starts 3 hours before the supplied signal time and ends 1 hour after it (end exclusive).
 - Source: saved CoinGlass `supported-exchange-pairs` responses, reused without an extra lookup; raw responses are in `supported_exchange_pairs_raw.jsonl.gz`.
 - GATO and ICEBERG are intentionally omitted as requested because their data is no longer available.
@@ -24,6 +24,7 @@
 | FRAX | 2026-12-15T09:30:00Z | 2026-12-15 06:30:00 UTC | 2026-12-15 10:30:00 UTC | 11 | 11 | 4 | 4 | 91 | `frax.jsonl.gz` | `4db059848449` |
 | ARK | 2026-12-15T13:45:00Z | 2026-12-15 10:45:00 UTC | 2026-12-15 14:45:00 UTC | 14 | 14 | 4 | 4 | 109 | `ark.jsonl.gz` | `02e5ab5e66b6` |
 | POWER | 2026-12-15T14:30:00Z | 2026-12-15 11:30:00 UTC | 2026-12-15 15:30:00 UTC | 11 | 11 | 3 | 4 | 82 | `power.jsonl.gz` | `c00c669660b8` |
+| BASED | 2026-12-15T17:15:00Z | 2026-12-15 14:15:00 UTC | 2026-12-15 18:15:00 UTC | 15 | 15 | 5 | 6 | 112 | `based.jsonl.gz` | `5c1a5756c933` |
 
 ## Per-series results
 
@@ -399,6 +400,111 @@
 | POWER | futures | MEXC | POWER_USDT | taker | — | 2026-12-15 11:30:00 UTC | 2026-12-15 15:29:00 UTC | 240 | 0 | 0 |
 | POWER | futures | MEXC | POWER_USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
 | POWER | futures | MEXC | POWER_USDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| BASED | spot | Binance Alpha | BASED_USDT | orderbook | range=1 | — | — | 0 | 1 | 0 |
+| BASED | spot | Binance Alpha | BASED_USDT | orderbook | range=2 | — | — | 0 | 1 | 0 |
+| BASED | spot | Binance Alpha | BASED_USDT | taker | — | 2026-12-15 14:20:00 UTC | 2026-12-15 18:14:00 UTC | 129 | 1 | 0 |
+| BASED | spot | Binance Alpha | BASED_USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| BASED | spot | Binance Alpha | BASED_USDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| BASED | spot | Binance Alpha | BASED_USDC | orderbook | range=1 | — | — | 0 | 1 | 0 |
+| BASED | spot | Binance Alpha | BASED_USDC | orderbook | range=2 | — | — | 0 | 1 | 0 |
+| BASED | spot | Binance Alpha | BASED_USDC | taker | — | 2026-12-15 14:20:00 UTC | 2026-12-15 18:14:00 UTC | 51 | 1 | 0 |
+| BASED | spot | Binance Alpha | BASED_USDC | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| BASED | spot | Binance Alpha | BASED_USDC | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| BASED | spot | Bybit | BASEDUSDT | orderbook | range=1 | 2026-12-15 14:15:00 UTC | 2026-12-15 18:14:00 UTC | 240 | 0 | 0 |
+| BASED | spot | Bybit | BASEDUSDT | orderbook | range=2 | 2026-12-15 14:15:00 UTC | 2026-12-15 18:14:00 UTC | 240 | 0 | 0 |
+| BASED | spot | Bybit | BASEDUSDT | taker | — | 2026-12-15 14:16:00 UTC | 2026-12-15 18:14:00 UTC | 223 | 0 | 0 |
+| BASED | spot | Bybit | BASEDUSDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| BASED | spot | Bybit | BASEDUSDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| BASED | spot | Crypto.com | BASED_USD | orderbook | range=1 | 2026-12-15 14:15:00 UTC | 2026-12-15 18:14:00 UTC | 240 | 0 | 0 |
+| BASED | spot | Crypto.com | BASED_USD | orderbook | range=2 | 2026-12-15 14:15:00 UTC | 2026-12-15 18:14:00 UTC | 240 | 0 | 0 |
+| BASED | spot | Crypto.com | BASED_USD | taker | — | — | — | 0 | 1 | 0 |
+| BASED | spot | Crypto.com | BASED_USD | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| BASED | spot | Crypto.com | BASED_USD | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| BASED | spot | Kraken | BASED/USD | orderbook | range=1 | 2026-12-15 14:15:00 UTC | 2026-12-15 18:14:00 UTC | 240 | 0 | 0 |
+| BASED | spot | Kraken | BASED/USD | orderbook | range=2 | 2026-12-15 14:15:00 UTC | 2026-12-15 18:14:00 UTC | 240 | 0 | 0 |
+| BASED | spot | Kraken | BASED/USD | taker | — | 2026-12-15 14:15:00 UTC | 2026-12-15 18:14:00 UTC | 138 | 0 | 0 |
+| BASED | spot | Kraken | BASED/USD | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| BASED | spot | Kraken | BASED/USD | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| BASED | spot | OKX | BASED-USDT | orderbook | range=1 | 2026-12-15 14:15:00 UTC | 2026-12-15 18:14:00 UTC | 240 | 0 | 0 |
+| BASED | spot | OKX | BASED-USDT | orderbook | range=2 | 2026-12-15 14:15:00 UTC | 2026-12-15 18:14:00 UTC | 240 | 0 | 0 |
+| BASED | spot | OKX | BASED-USDT | taker | — | 2026-12-15 14:15:00 UTC | 2026-12-15 18:14:00 UTC | 222 | 0 | 0 |
+| BASED | spot | OKX | BASED-USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| BASED | spot | OKX | BASED-USDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| BASED | futures | Aster | BASEDUSDT | orderbook | range=1 | 2026-12-15 14:15:00 UTC | 2026-12-15 18:14:00 UTC | 240 | 0 | 0 |
+| BASED | futures | Aster | BASEDUSDT | orderbook | range=2 | 2026-12-15 14:15:00 UTC | 2026-12-15 18:14:00 UTC | 240 | 0 | 0 |
+| BASED | futures | Aster | BASEDUSDT | taker | — | 2026-12-15 14:15:00 UTC | 2026-12-15 18:14:00 UTC | 60 | 0 | 0 |
+| BASED | futures | Aster | BASEDUSDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| BASED | futures | Aster | BASEDUSDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| BASED | futures | Binance | BASEDUSDT | orderbook | range=1 | 2026-12-15 14:15:00 UTC | 2026-12-15 18:14:00 UTC | 240 | 0 | 0 |
+| BASED | futures | Binance | BASEDUSDT | orderbook | range=2 | 2026-12-15 14:15:00 UTC | 2026-12-15 18:14:00 UTC | 240 | 0 | 0 |
+| BASED | futures | Binance | BASEDUSDT | taker | — | 2026-12-15 14:15:00 UTC | 2026-12-15 18:14:00 UTC | 240 | 0 | 0 |
+| BASED | futures | Binance | BASEDUSDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| BASED | futures | Binance | BASEDUSDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| BASED | futures | BingX | BASED-USDT | orderbook | range=1 | 2026-12-15 14:15:00 UTC | 2026-12-15 18:14:00 UTC | 240 | 0 | 0 |
+| BASED | futures | BingX | BASED-USDT | orderbook | range=2 | 2026-12-15 14:15:00 UTC | 2026-12-15 18:14:00 UTC | 240 | 0 | 0 |
+| BASED | futures | BingX | BASED-USDT | taker | — | 2026-12-15 14:15:00 UTC | 2026-12-15 18:14:00 UTC | 240 | 0 | 0 |
+| BASED | futures | BingX | BASED-USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| BASED | futures | BingX | BASED-USDT | large_limit | state=3 | 2026-12-15 14:55:08 UTC | 2026-12-15 18:13:39 UTC | 47 | 1 | 0 |
+| BASED | futures | Bitget | BASEDUSDT_UMCBL | orderbook | range=1 | 2026-12-15 14:15:00 UTC | 2026-12-15 18:14:00 UTC | 240 | 0 | 0 |
+| BASED | futures | Bitget | BASEDUSDT_UMCBL | orderbook | range=2 | 2026-12-15 14:15:00 UTC | 2026-12-15 18:14:00 UTC | 240 | 0 | 0 |
+| BASED | futures | Bitget | BASEDUSDT_UMCBL | taker | — | 2026-12-15 14:15:00 UTC | 2026-12-15 18:14:00 UTC | 180 | 0 | 0 |
+| BASED | futures | Bitget | BASEDUSDT_UMCBL | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| BASED | futures | Bitget | BASEDUSDT_UMCBL | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| BASED | futures | Bitunix | BASEDUSDT | orderbook | range=1 | 2026-12-15 14:15:00 UTC | 2026-12-15 18:14:00 UTC | 240 | 0 | 0 |
+| BASED | futures | Bitunix | BASEDUSDT | orderbook | range=2 | 2026-12-15 14:15:00 UTC | 2026-12-15 18:14:00 UTC | 240 | 0 | 0 |
+| BASED | futures | Bitunix | BASEDUSDT | taker | — | 2026-12-15 14:15:00 UTC | 2026-12-15 18:14:00 UTC | 240 | 0 | 0 |
+| BASED | futures | Bitunix | BASEDUSDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| BASED | futures | Bitunix | BASEDUSDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| BASED | futures | Bybit | BASEDUSDT | orderbook | range=1 | 2026-12-15 14:15:00 UTC | 2026-12-15 18:14:00 UTC | 240 | 0 | 0 |
+| BASED | futures | Bybit | BASEDUSDT | orderbook | range=2 | 2026-12-15 14:15:00 UTC | 2026-12-15 18:14:00 UTC | 240 | 0 | 0 |
+| BASED | futures | Bybit | BASEDUSDT | taker | — | 2026-12-15 14:15:00 UTC | 2026-12-15 18:14:00 UTC | 231 | 0 | 0 |
+| BASED | futures | Bybit | BASEDUSDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| BASED | futures | Bybit | BASEDUSDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| BASED | futures | Crypto.com | BASEDUSD-PERP | orderbook | range=1 | — | — | 0 | 1 | 0 |
+| BASED | futures | Crypto.com | BASEDUSD-PERP | orderbook | range=2 | — | — | 0 | 1 | 0 |
+| BASED | futures | Crypto.com | BASEDUSD-PERP | taker | — | — | — | 0 | 1 | 0 |
+| BASED | futures | Crypto.com | BASEDUSD-PERP | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| BASED | futures | Crypto.com | BASEDUSD-PERP | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| BASED | futures | Extended | BASED-USD | orderbook | range=1 | — | — | 0 | 1 | 0 |
+| BASED | futures | Extended | BASED-USD | orderbook | range=2 | — | — | 0 | 1 | 0 |
+| BASED | futures | Extended | BASED-USD | taker | — | 2026-12-15 16:09:00 UTC | 2026-12-15 17:38:00 UTC | 3 | 1 | 0 |
+| BASED | futures | Extended | BASED-USD | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| BASED | futures | Extended | BASED-USD | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| BASED | futures | Gate | BASED_USDT | orderbook | range=1 | 2026-12-15 14:15:00 UTC | 2026-12-15 18:14:00 UTC | 240 | 0 | 0 |
+| BASED | futures | Gate | BASED_USDT | orderbook | range=2 | 2026-12-15 14:15:00 UTC | 2026-12-15 18:14:00 UTC | 240 | 0 | 0 |
+| BASED | futures | Gate | BASED_USDT | taker | — | 2026-12-15 14:16:00 UTC | 2026-12-15 18:14:00 UTC | 227 | 0 | 0 |
+| BASED | futures | Gate | BASED_USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| BASED | futures | Gate | BASED_USDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| BASED | futures | Hotcoin | BASEDUSDT | orderbook | range=1 | — | — | 0 | 1 | 0 |
+| BASED | futures | Hotcoin | BASEDUSDT | orderbook | range=2 | — | — | 0 | 1 | 0 |
+| BASED | futures | Hotcoin | BASEDUSDT | taker | — | 2026-12-15 14:15:00 UTC | 2026-12-15 18:14:00 UTC | 240 | 0 | 0 |
+| BASED | futures | Hotcoin | BASEDUSDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| BASED | futures | Hotcoin | BASEDUSDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| BASED | futures | KuCoin | BASEDUSDTM | orderbook | range=1 | 2026-12-15 14:15:00 UTC | 2026-12-15 18:14:00 UTC | 240 | 0 | 0 |
+| BASED | futures | KuCoin | BASEDUSDTM | orderbook | range=2 | 2026-12-15 14:15:00 UTC | 2026-12-15 18:14:00 UTC | 240 | 0 | 0 |
+| BASED | futures | KuCoin | BASEDUSDTM | taker | — | 2026-12-15 14:15:00 UTC | 2026-12-15 18:14:00 UTC | 240 | 0 | 0 |
+| BASED | futures | KuCoin | BASEDUSDTM | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| BASED | futures | KuCoin | BASEDUSDTM | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| BASED | futures | LBank | BASEDUSDT | orderbook | range=1 | 2026-12-15 14:15:00 UTC | 2026-12-15 18:14:00 UTC | 240 | 0 | 0 |
+| BASED | futures | LBank | BASEDUSDT | orderbook | range=2 | 2026-12-15 14:15:00 UTC | 2026-12-15 18:14:00 UTC | 240 | 0 | 0 |
+| BASED | futures | LBank | BASEDUSDT | taker | — | — | — | 0 | 1 | 0 |
+| BASED | futures | LBank | BASEDUSDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| BASED | futures | LBank | BASEDUSDT | large_limit | state=3 | 2026-12-15 14:23:03 UTC | 2026-12-15 18:14:19 UTC | 67 | 1 | 0 |
+| BASED | futures | MEXC | BASED_USDT | orderbook | range=1 | 2026-12-15 14:15:00 UTC | 2026-12-15 18:14:00 UTC | 240 | 0 | 0 |
+| BASED | futures | MEXC | BASED_USDT | orderbook | range=2 | 2026-12-15 14:15:00 UTC | 2026-12-15 18:14:00 UTC | 240 | 0 | 0 |
+| BASED | futures | MEXC | BASED_USDT | taker | — | 2026-12-15 14:15:00 UTC | 2026-12-15 18:14:00 UTC | 240 | 0 | 0 |
+| BASED | futures | MEXC | BASED_USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| BASED | futures | MEXC | BASED_USDT | large_limit | state=3 | 2026-12-15 17:09:42 UTC | 2026-12-15 17:11:21 UTC | 2 | 1 | 0 |
+| BASED | futures | OKX | BASED-USDT-SWAP | orderbook | range=1 | 2026-12-15 14:15:00 UTC | 2026-12-15 18:14:00 UTC | 240 | 0 | 0 |
+| BASED | futures | OKX | BASED-USDT-SWAP | orderbook | range=2 | 2026-12-15 14:15:00 UTC | 2026-12-15 18:14:00 UTC | 240 | 0 | 0 |
+| BASED | futures | OKX | BASED-USDT-SWAP | taker | — | 2026-12-15 14:15:00 UTC | 2026-12-15 18:14:00 UTC | 240 | 0 | 0 |
+| BASED | futures | OKX | BASED-USDT-SWAP | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| BASED | futures | OKX | BASED-USDT-SWAP | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| BASED | futures | WhiteBIT | BASED_PERP | orderbook | range=1 | 2026-12-15 14:15:00 UTC | 2026-12-15 18:14:00 UTC | 240 | 0 | 0 |
+| BASED | futures | WhiteBIT | BASED_PERP | orderbook | range=2 | 2026-12-15 14:15:00 UTC | 2026-12-15 18:14:00 UTC | 240 | 0 | 0 |
+| BASED | futures | WhiteBIT | BASED_PERP | taker | — | 2026-12-15 14:15:00 UTC | 2026-12-15 18:14:00 UTC | 240 | 0 | 0 |
+| BASED | futures | WhiteBIT | BASED_PERP | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| BASED | futures | WhiteBIT | BASED_PERP | large_limit | state=3 | 2026-12-15 17:27:12 UTC | 2026-12-15 17:27:12 UTC | 1 | 1 | 0 |
 
 No requested window start required adjustment to the rolling API cutoff.
 
@@ -407,6 +513,7 @@ No requested window start required adjustment to the rolling API cutoff.
 | File | Bytes | SHA-256 (12) |
 |---|---:|---|
 | `ark.jsonl.gz` | 462412 | `02e5ab5e66b6` |
+| `based.jsonl.gz` | 454471 | `5c1a5756c933` |
 | `brok.jsonl.gz` | 10047 | `aba74691ae9b` |
 | `float.jsonl.gz` | 37639 | `333eb5b40697` |
 | `frax.jsonl.gz` | 292215 | `4db059848449` |
