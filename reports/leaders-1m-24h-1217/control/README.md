@@ -56,10 +56,10 @@ Four-hour exclusion uses the maximum next-four-hour hourly high relative to the 
 | SOMI | SOMI-USDT | Somnia | somnia | $25,199,075 | 7.83% | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | 12 | 7 | 347 | 3.91 MiB | `somi.jsonl.gz` | `da36fdf954f9` |
 | ASTR | ASTR-USDT | Astar | astar | $31,332,724 | 3.49% | 2026-12-14T02:00:00.000Z | 2026-12-15T04:00:00.000Z | 11 | 9 | 426 | 5.19 MiB | `astr.jsonl.gz` | `2b60ef9866bc` |
 | QTUM | QTUM-USDT | Qtum | qtum | $60,346,720 | 2.95% | 2026-12-16T12:00:00.000Z | 2026-12-17T14:00:00.000Z | 13 | 8 | 377 | 3.74 MiB | `qtum.jsonl.gz` | `a3862633c0a5` |
-| ZEREBRO | ZEREBRO-USDT | Zerebro | zerebro | $24,609,134 | 9.21% | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | pending | pending | pending | pending | pending | pending |
+| ZEREBRO | ZEREBRO-USDT | Zerebro | zerebro | $24,609,134 | 9.21% | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | 12 | 5 | 475 | 5.58 MiB | `zerebro.jsonl.gz` | `86ba60604b40` |
 | RIF | RIF-USDT | Rootstock Infrastructure Framework | rif-token | $37,893,173 | 12.10% | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | pending | pending | pending | pending | pending | pending |
 
-Pending in random selection order: ZEREBRO, RIF.
+Pending in random selection order: RIF.
 
 ## Per-series results
 
@@ -3273,3 +3273,163 @@ Pending in random selection order: ZEREBRO, RIF.
 | QTUM | 2026-12-16T12:00:00.000Z | 2026-12-17T14:00:00.000Z | spot | Upbit | QTUM-KRW | orderbook_ask_bids | range=10 | 2026-12-16T12:00:00Z | 2026-12-17T13:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
 | QTUM | 2026-12-16T12:00:00.000Z | 2026-12-17T14:00:00.000Z | spot | Upbit | QTUM-KRW | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
 | QTUM | 2026-12-16T12:00:00.000Z | 2026-12-17T14:00:00.000Z | spot | Upbit | QTUM-KRW | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Aster | ZEREBROUSDT | price_ohlc | — | 2026-12-15T15:21:00Z | 2026-12-16T16:59:00Z | 1340 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Aster | ZEREBROUSDT | open_interest_ohlc_usd | — | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Aster | ZEREBROUSDT | liquidation_usd | — | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Aster | ZEREBROUSDT | taker_buy_sell_usd | — | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Aster | ZEREBROUSDT | orderbook_ask_bids | range=1 | 2026-12-15T15:22:00Z | 2026-12-16T16:59:00Z | 1537 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Aster | ZEREBROUSDT | orderbook_ask_bids | range=2 | 2026-12-15T15:22:00Z | 2026-12-16T16:59:00Z | 1537 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Aster | ZEREBROUSDT | orderbook_ask_bids | range=5 | 2026-12-15T15:22:00Z | 2026-12-16T16:59:00Z | 1537 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Aster | ZEREBROUSDT | orderbook_ask_bids | range=10 | 2026-12-15T15:22:00Z | 2026-12-16T16:59:00Z | 1537 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Aster | ZEREBROUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Aster | ZEREBROUSDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Binance | ZEREBROUSDT | price_ohlc | — | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Binance | ZEREBROUSDT | open_interest_ohlc_usd | — | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Binance | ZEREBROUSDT | liquidation_usd | — | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Binance | ZEREBROUSDT | taker_buy_sell_usd | — | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Binance | ZEREBROUSDT | orderbook_ask_bids | range=1 | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Binance | ZEREBROUSDT | orderbook_ask_bids | range=2 | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1559 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Binance | ZEREBROUSDT | orderbook_ask_bids | range=5 | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1559 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Binance | ZEREBROUSDT | orderbook_ask_bids | range=10 | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Binance | ZEREBROUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Binance | ZEREBROUSDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | BingX | ZEREBRO-USDT | price_ohlc | — | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | BingX | ZEREBRO-USDT | open_interest_ohlc_usd | — | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | BingX | ZEREBRO-USDT | liquidation_usd | — | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | BingX | ZEREBRO-USDT | taker_buy_sell_usd | — | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | BingX | ZEREBRO-USDT | orderbook_ask_bids | range=1 | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1559 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | BingX | ZEREBRO-USDT | orderbook_ask_bids | range=2 | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1559 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | BingX | ZEREBRO-USDT | orderbook_ask_bids | range=5 | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1559 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | BingX | ZEREBRO-USDT | orderbook_ask_bids | range=10 | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1559 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | BingX | ZEREBRO-USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | BingX | ZEREBRO-USDT | large_limit_order_history | state=3 | 2026-12-15T15:00:01Z | 2026-12-16T16:59:30Z | 7992 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Bitunix | ZEREBROUSDT | price_ohlc | — | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Bitunix | ZEREBROUSDT | open_interest_ohlc_usd | — | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Bitunix | ZEREBROUSDT | liquidation_usd | — | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Bitunix | ZEREBROUSDT | taker_buy_sell_usd | — | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Bitunix | ZEREBROUSDT | orderbook_ask_bids | range=1 | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1559 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Bitunix | ZEREBROUSDT | orderbook_ask_bids | range=2 | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1559 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Bitunix | ZEREBROUSDT | orderbook_ask_bids | range=5 | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1559 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Bitunix | ZEREBROUSDT | orderbook_ask_bids | range=10 | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1559 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Bitunix | ZEREBROUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Bitunix | ZEREBROUSDT | large_limit_order_history | state=3 | 2026-12-15T15:00:04Z | 2026-12-16T16:59:32Z | 35999 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Bybit | ZEREBROUSDT | price_ohlc | — | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Bybit | ZEREBROUSDT | open_interest_ohlc_usd | — | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Bybit | ZEREBROUSDT | liquidation_usd | — | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Bybit | ZEREBROUSDT | taker_buy_sell_usd | — | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Bybit | ZEREBROUSDT | orderbook_ask_bids | range=1 | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Bybit | ZEREBROUSDT | orderbook_ask_bids | range=2 | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1559 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Bybit | ZEREBROUSDT | orderbook_ask_bids | range=5 | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1559 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Bybit | ZEREBROUSDT | orderbook_ask_bids | range=10 | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1559 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Bybit | ZEREBROUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Bybit | ZEREBROUSDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Extended | ZEREBRO-USD | price_ohlc | — | 2026-12-15T15:15:00Z | 2026-12-16T07:39:00Z | 985 | 1 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Extended | ZEREBRO-USD | open_interest_ohlc_usd | — | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Extended | ZEREBRO-USD | liquidation_usd | — | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Extended | ZEREBRO-USD | taker_buy_sell_usd | — | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Extended | ZEREBRO-USD | orderbook_ask_bids | range=1 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Extended | ZEREBRO-USD | orderbook_ask_bids | range=2 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Extended | ZEREBRO-USD | orderbook_ask_bids | range=5 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Extended | ZEREBRO-USD | orderbook_ask_bids | range=10 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Extended | ZEREBRO-USD | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Extended | ZEREBRO-USD | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Gate | ZEREBRO_USDT | price_ohlc | — | 2026-12-15T15:09:00Z | 2026-12-16T16:59:00Z | 1551 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Gate | ZEREBRO_USDT | open_interest_ohlc_usd | — | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Gate | ZEREBRO_USDT | liquidation_usd | — | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Gate | ZEREBRO_USDT | taker_buy_sell_usd | — | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Gate | ZEREBRO_USDT | orderbook_ask_bids | range=1 | 2026-12-15T15:04:00Z | 2026-12-16T16:59:00Z | 1555 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Gate | ZEREBRO_USDT | orderbook_ask_bids | range=2 | 2026-12-15T15:04:00Z | 2026-12-16T16:59:00Z | 1555 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Gate | ZEREBRO_USDT | orderbook_ask_bids | range=5 | 2026-12-15T15:04:00Z | 2026-12-16T16:59:00Z | 1555 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Gate | ZEREBRO_USDT | orderbook_ask_bids | range=10 | 2026-12-15T15:04:00Z | 2026-12-16T16:59:00Z | 1555 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Gate | ZEREBRO_USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Gate | ZEREBRO_USDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Hotcoin | ZEREBROUSDT | price_ohlc | — | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Hotcoin | ZEREBROUSDT | open_interest_ohlc_usd | — | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Hotcoin | ZEREBROUSDT | liquidation_usd | — | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Hotcoin | ZEREBROUSDT | taker_buy_sell_usd | — | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Hotcoin | ZEREBROUSDT | orderbook_ask_bids | range=1 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Hotcoin | ZEREBROUSDT | orderbook_ask_bids | range=2 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Hotcoin | ZEREBROUSDT | orderbook_ask_bids | range=5 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Hotcoin | ZEREBROUSDT | orderbook_ask_bids | range=10 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Hotcoin | ZEREBROUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Hotcoin | ZEREBROUSDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Hyperliquid | ZEREBRO-USD | price_ohlc | — | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Hyperliquid | ZEREBRO-USD | open_interest_ohlc_usd | — | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Hyperliquid | ZEREBRO-USD | liquidation_usd | — | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Hyperliquid | ZEREBRO-USD | taker_buy_sell_usd | — | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Hyperliquid | ZEREBRO-USD | orderbook_ask_bids | range=1 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Hyperliquid | ZEREBRO-USD | orderbook_ask_bids | range=2 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Hyperliquid | ZEREBRO-USD | orderbook_ask_bids | range=5 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Hyperliquid | ZEREBRO-USD | orderbook_ask_bids | range=10 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Hyperliquid | ZEREBRO-USD | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | Hyperliquid | ZEREBRO-USD | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | KuCoin | ZEREBROUSDTM | price_ohlc | — | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | KuCoin | ZEREBROUSDTM | open_interest_ohlc_usd | — | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | KuCoin | ZEREBROUSDTM | liquidation_usd | — | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | KuCoin | ZEREBROUSDTM | taker_buy_sell_usd | — | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | KuCoin | ZEREBROUSDTM | orderbook_ask_bids | range=1 | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1559 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | KuCoin | ZEREBROUSDTM | orderbook_ask_bids | range=2 | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1559 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | KuCoin | ZEREBROUSDTM | orderbook_ask_bids | range=5 | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1559 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | KuCoin | ZEREBROUSDTM | orderbook_ask_bids | range=10 | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1559 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | KuCoin | ZEREBROUSDTM | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | KuCoin | ZEREBROUSDTM | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | LBank | ZEREBROUSDT | price_ohlc | — | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | LBank | ZEREBROUSDT | open_interest_ohlc_usd | — | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | LBank | ZEREBROUSDT | liquidation_usd | — | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | LBank | ZEREBROUSDT | taker_buy_sell_usd | — | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | LBank | ZEREBROUSDT | orderbook_ask_bids | range=1 | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1559 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | LBank | ZEREBROUSDT | orderbook_ask_bids | range=2 | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1559 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | LBank | ZEREBROUSDT | orderbook_ask_bids | range=5 | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1559 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | LBank | ZEREBROUSDT | orderbook_ask_bids | range=10 | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1559 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | LBank | ZEREBROUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | LBank | ZEREBROUSDT | large_limit_order_history | state=3 | 2026-12-15T15:09:06Z | 2026-12-16T16:59:35Z | 9161 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | MEXC | ZEREBRO_USDT | price_ohlc | — | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | MEXC | ZEREBRO_USDT | open_interest_ohlc_usd | — | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | MEXC | ZEREBRO_USDT | liquidation_usd | — | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | MEXC | ZEREBRO_USDT | taker_buy_sell_usd | — | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | MEXC | ZEREBRO_USDT | orderbook_ask_bids | range=1 | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1559 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | MEXC | ZEREBRO_USDT | orderbook_ask_bids | range=2 | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1559 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | MEXC | ZEREBRO_USDT | orderbook_ask_bids | range=5 | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1559 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | MEXC | ZEREBRO_USDT | orderbook_ask_bids | range=10 | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1559 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | MEXC | ZEREBRO_USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | futures | MEXC | ZEREBRO_USDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | spot | Binance Alpha | ZEREBRO_USDC | price_ohlc | — | 2026-12-15T15:23:00Z | 2026-12-16T16:59:00Z | 1537 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | spot | Binance Alpha | ZEREBRO_USDC | taker_buy_sell_usd | — | 2026-12-15T15:23:00Z | 2026-12-16T10:49:00Z | 15 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | spot | Binance Alpha | ZEREBRO_USDC | orderbook_ask_bids | range=1 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | spot | Binance Alpha | ZEREBRO_USDC | orderbook_ask_bids | range=2 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | spot | Binance Alpha | ZEREBRO_USDC | orderbook_ask_bids | range=5 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | spot | Binance Alpha | ZEREBRO_USDC | orderbook_ask_bids | range=10 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | spot | Binance Alpha | ZEREBRO_USDC | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | spot | Binance Alpha | ZEREBRO_USDC | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | spot | Binance Alpha | ZEREBRO_USDT | price_ohlc | — | 2026-12-15T15:11:00Z | 2026-12-16T16:59:00Z | 1549 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | spot | Binance Alpha | ZEREBRO_USDT | taker_buy_sell_usd | — | 2026-12-15T15:11:00Z | 2026-12-16T16:00:00Z | 54 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | spot | Binance Alpha | ZEREBRO_USDT | orderbook_ask_bids | range=1 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | spot | Binance Alpha | ZEREBRO_USDT | orderbook_ask_bids | range=2 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | spot | Binance Alpha | ZEREBRO_USDT | orderbook_ask_bids | range=5 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | spot | Binance Alpha | ZEREBRO_USDT | orderbook_ask_bids | range=10 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | spot | Binance Alpha | ZEREBRO_USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | spot | Binance Alpha | ZEREBRO_USDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | spot | Bybit | ZEREBROUSDT | price_ohlc | — | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | spot | Bybit | ZEREBROUSDT | taker_buy_sell_usd | — | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1274 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | spot | Bybit | ZEREBROUSDT | orderbook_ask_bids | range=1 | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | spot | Bybit | ZEREBROUSDT | orderbook_ask_bids | range=2 | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | spot | Bybit | ZEREBROUSDT | orderbook_ask_bids | range=5 | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | spot | Bybit | ZEREBROUSDT | orderbook_ask_bids | range=10 | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | spot | Bybit | ZEREBROUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | spot | Bybit | ZEREBROUSDT | large_limit_order_history | state=3 | 2026-12-15T23:41:39Z | 2026-12-15T23:44:47Z | 2 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | spot | Gate | ZEREBRO_USDT | price_ohlc | — | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | spot | Gate | ZEREBRO_USDT | taker_buy_sell_usd | — | 2026-12-15T15:09:00Z | 2026-12-16T16:46:00Z | 251 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | spot | Gate | ZEREBRO_USDT | orderbook_ask_bids | range=1 | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | spot | Gate | ZEREBRO_USDT | orderbook_ask_bids | range=2 | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | spot | Gate | ZEREBRO_USDT | orderbook_ask_bids | range=5 | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | spot | Gate | ZEREBRO_USDT | orderbook_ask_bids | range=10 | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | spot | Gate | ZEREBRO_USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | spot | Gate | ZEREBRO_USDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | spot | Kraken | ZEREBRO/USD | price_ohlc | — | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | spot | Kraken | ZEREBRO/USD | taker_buy_sell_usd | — | 2026-12-15T15:01:00Z | 2026-12-16T16:59:00Z | 585 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | spot | Kraken | ZEREBRO/USD | orderbook_ask_bids | range=1 | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | spot | Kraken | ZEREBRO/USD | orderbook_ask_bids | range=2 | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | spot | Kraken | ZEREBRO/USD | orderbook_ask_bids | range=5 | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | spot | Kraken | ZEREBRO/USD | orderbook_ask_bids | range=10 | 2026-12-15T15:00:00Z | 2026-12-16T16:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | spot | Kraken | ZEREBRO/USD | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| ZEREBRO | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | spot | Kraken | ZEREBRO/USD | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
