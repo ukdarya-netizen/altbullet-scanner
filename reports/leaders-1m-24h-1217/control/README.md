@@ -1,0 +1,179 @@
+# Контрольная группа — leaders-1m-24h-1217
+
+- Branch: https://github.com/ukdarya-netizen/altbullet-scanner/tree/leaders-1m-24h-1217/reports/leaders-1m-24h-1217/control
+- Captured at UTC: 2026-12-17T18:58:51.458Z
+- Read-only. No production database query was required; schema/data, application code, and main were not changed. Tests were not run.
+- CoinGlass API key is stored only in the request environment and redacted as [REDACTED] in each raw request record.
+- Saved global supported-exchange-pairs SHA-256 (12): `89aebe64bcc2`; all matching instruments are included independently.
+- Selection source archive: `selection-source.jsonl.gz`, 0.40 MiB, SHA-256 (12) `ffba7dc630b5`. It contains raw BingX ticker/contracts and 1h kline responses, CoinGecko market pages, the failed page-6 response, and the recorded selection metadata.
+- BingX scanner universe: 544 symbols after the scanner's blocked-symbol and USDT-crypto filters. CoinGecko pages 1–5 supplied 305 unique cap-qualified symbols in the 1–100 million USD range; the page-6 request was rate-limited (HTTP 429), so the candidate pool is explicitly limited to captured pages.
+- Tested 26 randomized candidates; 20 had all 120 hourly candles and maximum rolling four-hour gain below 15%. Six tested candidates failed the threshold. The 20 selected coins are disjoint from the leader set.
+- Random windows: CSPRNG uniform sampling without replacement from UTC start hours 2026-12-12 00:00 through 2026-12-16 16:00; only starts whose full 26-hour window ended by request time were eligible.
+- One data window per coin is `[start, start + 26h)` UTC. OHLC, OI, liquidations, takers, and orderbook ranges use `interval=1m`, `limit=1000`, split into contiguous pages. Large-limit history starts with the full 26-hour range for each market/pair and states 2/3. If a response reaches 1,000 records, it is recursively split into six-hour, one-hour, then 15-minute ranges. Raw parent responses remain archived; summary counts use leaf ranges, and a leaf still at 1,000 is marked as capped.
+- `Points` counts unique timestamps in the requested window. For large-limit order history, `Points` is the number of returned order records; first/last are derived from order end/current/start time.
+- Every response attempt is preserved. If an identical final query was sent more than once during resume, the README reports the extra responses and counts each request window once.
+
+## Selection code
+
+The scanner universe is the current BingX futures ticker response filtered the same way as `scanner.ts`: owner-blocked symbols removed, USDT suffix required, and non-crypto/index contracts excluded. Market cap is the current CoinGecko USD circulating market-cap field; each selected row records its CoinGecko ID.
+
+```js
+const universe = new Set(bingxTickers.data
+  .filter(({symbol}) => symbol.endsWith('-USDT') && !isAnalysisBlockedSymbol(symbol) && isCryptoFuture(symbol))
+  .map(({symbol}) => symbol.split('-')[0].toUpperCase()));
+const capMatches = coinGeckoMarkets.filter(row =>
+  universe.has(row.symbol.toUpperCase()) && row.market_cap >= 1_000_000 && row.market_cap <= 100_000_000);
+for (const candidate of randomShuffle(uniqueCoinGeckoSymbols(capMatches))) {
+  const bars = await bingxKlines(candidate.symbol, '1h', '2026-12-12T00:00Z', '2026-12-17T00:00Z');
+  if (bars.length !== 120 || hasHourlyGaps(bars)) continue;
+  const max4hPct = max_i(max(high[i+1..i+4]) / close[i] - 1) * 100;
+  if (max4hPct < 15) selected.push(candidate);
+  if (selected.length === 20) break;
+}
+```
+
+Four-hour exclusion uses the maximum next-four-hour hourly high relative to the prior hourly close, a conservative test that rejects an intrawindow spike as well as a close-to-close rise.
+
+## Selected coins
+
+| Coin | BingX contract | CoinGecko name | CoinGecko ID | Market cap USD | Max 4h gain | Window start UTC | Window end UTC (exclusive) | Futures pairs | Spot pairs | Raw records | Size | File | SHA-256 (12) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| XNY | XNY-USDT | XnY | codatta | $13,796,226 | 8.01% | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | 8 | 4 | 290 | 2.25 MiB | `xny.jsonl.gz` | `6223494216d4` |
+| STAR | STAR-USDT | Starpower | starpower | $12,754,362 | 9.88% | 2026-12-16T02:00:00.000Z | 2026-12-17T04:00:00.000Z | pending | pending | pending | pending | pending | pending |
+| GPS | GPS-USDT | GoPlus Security | goplus-security | $41,940,859 | 9.18% | 2026-12-12T02:00:00.000Z | 2026-12-13T04:00:00.000Z | pending | pending | pending | pending | pending | pending |
+| SNX | SNX-USDT | Synthetix | havven | $67,205,988 | 3.88% | 2026-12-14T17:00:00.000Z | 2026-12-15T19:00:00.000Z | pending | pending | pending | pending | pending | pending |
+| STONK | STONK-USDT | STONK | stonk-3 | $45,401,569 | 11.38% | 2026-12-14T16:00:00.000Z | 2026-12-15T18:00:00.000Z | pending | pending | pending | pending | pending | pending |
+| ZETA | ZETA-USDT | ZetaChain | zetachain | $39,542,753 | 8.04% | 2026-12-13T03:00:00.000Z | 2026-12-14T05:00:00.000Z | pending | pending | pending | pending | pending | pending |
+| ILV | ILV-USDT | Illuvium | illuvium | $16,576,011 | 4.15% | 2026-12-12T17:00:00.000Z | 2026-12-13T19:00:00.000Z | pending | pending | pending | pending | pending | pending |
+| YGG | YGG-USDT | Yield Guild Games | yield-guild-games | $17,004,819 | 3.55% | 2026-12-15T03:00:00.000Z | 2026-12-16T05:00:00.000Z | pending | pending | pending | pending | pending | pending |
+| ORDI | ORDI-USDT | ORDI | ordinals | $47,737,135 | 3.46% | 2026-12-13T07:00:00.000Z | 2026-12-14T09:00:00.000Z | pending | pending | pending | pending | pending | pending |
+| ELSA | ELSA-USDT | HeyElsa | elsa | $35,155,644 | 9.18% | 2026-12-12T19:00:00.000Z | 2026-12-13T21:00:00.000Z | pending | pending | pending | pending | pending | pending |
+| FIDA | FIDA-USDT | Bonfida | bonfida | $10,940,930 | 5.28% | 2026-12-15T04:00:00.000Z | 2026-12-16T06:00:00.000Z | pending | pending | pending | pending | pending | pending |
+| SLX | SLX-USDT | Solstice | solstice | $11,801,502 | 5.33% | 2026-12-12T11:00:00.000Z | 2026-12-13T13:00:00.000Z | pending | pending | pending | pending | pending | pending |
+| CHIP | CHIP-USDT | USD.AI | chip-2 | $35,164,039 | 6.36% | 2026-12-15T02:00:00.000Z | 2026-12-16T04:00:00.000Z | pending | pending | pending | pending | pending | pending |
+| W | W-USDT | Wormhole | wormhole | $48,612,583 | 4.00% | 2026-12-14T19:00:00.000Z | 2026-12-15T21:00:00.000Z | pending | pending | pending | pending | pending | pending |
+| C | C-USDT | Chainbase | chainbase | $7,987,860 | 5.42% | 2026-12-14T14:00:00.000Z | 2026-12-15T16:00:00.000Z | pending | pending | pending | pending | pending | pending |
+| SOMI | SOMI-USDT | Somnia | somnia | $25,199,075 | 7.83% | 2026-12-15T22:00:00.000Z | 2026-12-17T00:00:00.000Z | pending | pending | pending | pending | pending | pending |
+| ASTR | ASTR-USDT | Astar | astar | $31,332,724 | 3.49% | 2026-12-14T02:00:00.000Z | 2026-12-15T04:00:00.000Z | pending | pending | pending | pending | pending | pending |
+| QTUM | QTUM-USDT | Qtum | qtum | $60,346,720 | 2.95% | 2026-12-16T12:00:00.000Z | 2026-12-17T14:00:00.000Z | pending | pending | pending | pending | pending | pending |
+| ZEREBRO | ZEREBRO-USDT | Zerebro | zerebro | $24,609,134 | 9.21% | 2026-12-15T15:00:00.000Z | 2026-12-16T17:00:00.000Z | pending | pending | pending | pending | pending | pending |
+| RIF | RIF-USDT | Rootstock Infrastructure Framework | rif-token | $37,893,173 | 12.10% | 2026-12-16T00:00:00.000Z | 2026-12-17T02:00:00.000Z | pending | pending | pending | pending | pending | pending |
+
+Pending in random selection order: STAR, GPS, SNX, STONK, ZETA, ILV, YGG, ORDI, ELSA, FIDA, SLX, CHIP, W, C, SOMI, ASTR, QTUM, ZEREBRO, RIF.
+
+## Per-series results
+
+| Coin | Window start UTC | Window end UTC | Market | Exchange | Instrument | Dataset | Range/state | First point UTC | Last point UTC | Points | Empty replies | Errors | Duplicate final responses | Capped leaf responses | Retries |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | Aster | XNYUSDT | price_ohlc | — | 2026-12-15T13:12:00Z | 2026-12-16T14:59:00Z | 1286 | 0 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | Aster | XNYUSDT | open_interest_ohlc_usd | — | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | Aster | XNYUSDT | liquidation_usd | — | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1560 | 0 | 0 | 0 | 0 | 1 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | Aster | XNYUSDT | taker_buy_sell_usd | — | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | Aster | XNYUSDT | orderbook_ask_bids | range=1 | 2026-12-15T13:02:00Z | 2026-12-16T14:59:00Z | 1550 | 0 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | Aster | XNYUSDT | orderbook_ask_bids | range=2 | 2026-12-15T13:02:00Z | 2026-12-16T14:59:00Z | 1550 | 0 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | Aster | XNYUSDT | orderbook_ask_bids | range=5 | 2026-12-15T13:02:00Z | 2026-12-16T14:59:00Z | 1550 | 0 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | Aster | XNYUSDT | orderbook_ask_bids | range=10 | 2026-12-15T13:02:00Z | 2026-12-16T14:59:00Z | 1550 | 0 | 0 | 0 | 0 | 1 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | Aster | XNYUSDT | large_limit_order_history | state=2 | — | — | 0 | 6 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | Aster | XNYUSDT | large_limit_order_history | state=3 | — | — | 0 | 6 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | Binance | XNYUSDT | price_ohlc | — | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | Binance | XNYUSDT | open_interest_ohlc_usd | — | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | Binance | XNYUSDT | liquidation_usd | — | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | Binance | XNYUSDT | taker_buy_sell_usd | — | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | Binance | XNYUSDT | orderbook_ask_bids | range=1 | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | Binance | XNYUSDT | orderbook_ask_bids | range=2 | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | Binance | XNYUSDT | orderbook_ask_bids | range=5 | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | Binance | XNYUSDT | orderbook_ask_bids | range=10 | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | Binance | XNYUSDT | large_limit_order_history | state=2 | — | — | 0 | 6 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | Binance | XNYUSDT | large_limit_order_history | state=3 | — | — | 0 | 6 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | BingX | XNY-USDT | price_ohlc | — | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | BingX | XNY-USDT | open_interest_ohlc_usd | — | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | BingX | XNY-USDT | liquidation_usd | — | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | BingX | XNY-USDT | taker_buy_sell_usd | — | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | BingX | XNY-USDT | orderbook_ask_bids | range=1 | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | BingX | XNY-USDT | orderbook_ask_bids | range=2 | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | BingX | XNY-USDT | orderbook_ask_bids | range=5 | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | BingX | XNY-USDT | orderbook_ask_bids | range=10 | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | BingX | XNY-USDT | large_limit_order_history | state=2 | — | — | 0 | 6 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | BingX | XNY-USDT | large_limit_order_history | state=3 | 2026-12-15T13:05:59Z | 2026-12-16T14:34:13Z | 156 | 2 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | Bitunix | XNYUSDT | price_ohlc | — | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | Bitunix | XNYUSDT | open_interest_ohlc_usd | — | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | Bitunix | XNYUSDT | liquidation_usd | — | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | Bitunix | XNYUSDT | taker_buy_sell_usd | — | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | Bitunix | XNYUSDT | orderbook_ask_bids | range=1 | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | Bitunix | XNYUSDT | orderbook_ask_bids | range=2 | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | Bitunix | XNYUSDT | orderbook_ask_bids | range=5 | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | Bitunix | XNYUSDT | orderbook_ask_bids | range=10 | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | Bitunix | XNYUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | Bitunix | XNYUSDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | Bybit | XNYUSDT | price_ohlc | — | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1539 | 0 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | Bybit | XNYUSDT | open_interest_ohlc_usd | — | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | Bybit | XNYUSDT | liquidation_usd | — | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | Bybit | XNYUSDT | taker_buy_sell_usd | — | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | Bybit | XNYUSDT | orderbook_ask_bids | range=1 | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | Bybit | XNYUSDT | orderbook_ask_bids | range=2 | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | Bybit | XNYUSDT | orderbook_ask_bids | range=5 | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1560 | 0 | 0 | 1 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | Bybit | XNYUSDT | orderbook_ask_bids | range=10 | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1560 | 0 | 0 | 2 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | Bybit | XNYUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 1 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | Bybit | XNYUSDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 1 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | KuCoin | XNYUSDTM | price_ohlc | — | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1464 | 0 | 0 | 2 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | KuCoin | XNYUSDTM | open_interest_ohlc_usd | — | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1560 | 0 | 0 | 2 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | KuCoin | XNYUSDTM | liquidation_usd | — | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1560 | 0 | 0 | 2 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | KuCoin | XNYUSDTM | taker_buy_sell_usd | — | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1560 | 0 | 0 | 2 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | KuCoin | XNYUSDTM | orderbook_ask_bids | range=1 | 2026-12-15T22:28:00Z | 2026-12-16T05:39:00Z | 432 | 1 | 0 | 2 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | KuCoin | XNYUSDTM | orderbook_ask_bids | range=2 | 2026-12-15T22:28:00Z | 2026-12-16T05:39:00Z | 432 | 1 | 0 | 2 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | KuCoin | XNYUSDTM | orderbook_ask_bids | range=5 | 2026-12-15T22:28:00Z | 2026-12-16T05:39:00Z | 432 | 1 | 0 | 2 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | KuCoin | XNYUSDTM | orderbook_ask_bids | range=10 | 2026-12-15T22:28:00Z | 2026-12-16T05:39:00Z | 432 | 1 | 0 | 2 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | KuCoin | XNYUSDTM | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 1 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | KuCoin | XNYUSDTM | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 1 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | LBank | XNYUSDT | price_ohlc | — | — | — | 0 | 2 | 0 | 2 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | LBank | XNYUSDT | open_interest_ohlc_usd | — | — | — | 0 | 2 | 0 | 2 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | LBank | XNYUSDT | liquidation_usd | — | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1560 | 0 | 0 | 2 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | LBank | XNYUSDT | taker_buy_sell_usd | — | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1560 | 0 | 0 | 2 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | LBank | XNYUSDT | orderbook_ask_bids | range=1 | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1560 | 0 | 0 | 2 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | LBank | XNYUSDT | orderbook_ask_bids | range=2 | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1560 | 0 | 0 | 2 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | LBank | XNYUSDT | orderbook_ask_bids | range=5 | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1560 | 0 | 0 | 2 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | LBank | XNYUSDT | orderbook_ask_bids | range=10 | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1560 | 0 | 0 | 2 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | LBank | XNYUSDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 1 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | LBank | XNYUSDT | large_limit_order_history | state=3 | 2026-12-15T13:03:28Z | 2026-12-16T14:05:27Z | 393 | 0 | 0 | 1 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | MEXC | XNY_USDT | price_ohlc | — | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1560 | 0 | 0 | 2 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | MEXC | XNY_USDT | open_interest_ohlc_usd | — | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1560 | 0 | 0 | 2 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | MEXC | XNY_USDT | liquidation_usd | — | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1560 | 0 | 0 | 2 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | MEXC | XNY_USDT | taker_buy_sell_usd | — | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1560 | 0 | 0 | 2 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | MEXC | XNY_USDT | orderbook_ask_bids | range=1 | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1560 | 0 | 0 | 2 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | MEXC | XNY_USDT | orderbook_ask_bids | range=2 | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1560 | 0 | 0 | 2 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | MEXC | XNY_USDT | orderbook_ask_bids | range=5 | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1560 | 0 | 0 | 2 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | MEXC | XNY_USDT | orderbook_ask_bids | range=10 | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1560 | 0 | 0 | 2 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | MEXC | XNY_USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 1 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | futures | MEXC | XNY_USDT | large_limit_order_history | state=3 | 2026-12-16T11:57:11Z | 2026-12-16T12:27:41Z | 2 | 0 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | spot | Binance Alpha | XNY_USDC | price_ohlc | — | 2026-12-15T13:12:00Z | 2026-12-16T14:59:00Z | 1351 | 0 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | spot | Binance Alpha | XNY_USDC | taker_buy_sell_usd | — | 2026-12-15T13:12:00Z | 2026-12-16T14:49:00Z | 13 | 0 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | spot | Binance Alpha | XNY_USDC | orderbook_ask_bids | range=1 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | spot | Binance Alpha | XNY_USDC | orderbook_ask_bids | range=2 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | spot | Binance Alpha | XNY_USDC | orderbook_ask_bids | range=5 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | spot | Binance Alpha | XNY_USDC | orderbook_ask_bids | range=10 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | spot | Binance Alpha | XNY_USDC | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | spot | Binance Alpha | XNY_USDC | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | spot | Binance Alpha | XNY_USDT | price_ohlc | — | 2026-12-15T13:12:00Z | 2026-12-16T14:59:00Z | 1548 | 0 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | spot | Binance Alpha | XNY_USDT | taker_buy_sell_usd | — | 2026-12-15T13:12:00Z | 2026-12-16T14:58:00Z | 135 | 0 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | spot | Binance Alpha | XNY_USDT | orderbook_ask_bids | range=1 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | spot | Binance Alpha | XNY_USDT | orderbook_ask_bids | range=2 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | spot | Binance Alpha | XNY_USDT | orderbook_ask_bids | range=5 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | spot | Binance Alpha | XNY_USDT | orderbook_ask_bids | range=10 | — | — | 0 | 2 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | spot | Binance Alpha | XNY_USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | spot | Binance Alpha | XNY_USDT | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | spot | Gate | XNY_USDT | price_ohlc | — | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | spot | Gate | XNY_USDT | taker_buy_sell_usd | — | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 935 | 0 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | spot | Gate | XNY_USDT | orderbook_ask_bids | range=1 | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | spot | Gate | XNY_USDT | orderbook_ask_bids | range=2 | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | spot | Gate | XNY_USDT | orderbook_ask_bids | range=5 | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | spot | Gate | XNY_USDT | orderbook_ask_bids | range=10 | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | spot | Gate | XNY_USDT | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | spot | Gate | XNY_USDT | large_limit_order_history | state=3 | 2026-12-15T13:31:40Z | 2026-12-16T14:45:35Z | 191 | 0 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | spot | Kraken | XNY/USD | price_ohlc | — | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | spot | Kraken | XNY/USD | taker_buy_sell_usd | — | 2026-12-15T13:02:00Z | 2026-12-16T14:49:00Z | 629 | 0 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | spot | Kraken | XNY/USD | orderbook_ask_bids | range=1 | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | spot | Kraken | XNY/USD | orderbook_ask_bids | range=2 | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | spot | Kraken | XNY/USD | orderbook_ask_bids | range=5 | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | spot | Kraken | XNY/USD | orderbook_ask_bids | range=10 | 2026-12-15T13:00:00Z | 2026-12-16T14:59:00Z | 1560 | 0 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | spot | Kraken | XNY/USD | large_limit_order_history | state=2 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
+| XNY | 2026-12-15T13:00:00.000Z | 2026-12-16T15:00:00.000Z | spot | Kraken | XNY/USD | large_limit_order_history | state=3 | — | — | 0 | 1 | 0 | 0 | 0 | 0 |
