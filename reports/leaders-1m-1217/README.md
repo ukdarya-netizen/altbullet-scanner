@@ -2,7 +2,7 @@
 
 - Branch: https://github.com/ukdarya-netizen/altbullet-scanner/tree/leaders-1m-1217/reports/leaders-1m-1217
 - Snapshot started: 2026-12-17T14:20:56.873187+00:00
-- Last update: 2026-12-17T14:37:00Z
+- Last update: 2026-12-17T14:37:49Z
 - Timezone: UTC; each requested window starts 3 hours before the supplied signal time and ends 1 hour after it (end exclusive).
 - Source: saved CoinGlass `supported-exchange-pairs` responses, reused without an extra lookup; raw responses are in `supported_exchange_pairs_raw.jsonl.gz`.
 - GATO and ICEBERG are intentionally omitted as requested because their data is no longer available.
@@ -23,6 +23,7 @@
 | BROK | 2026-12-15T01:00:00Z | 2026-12-14 22:00:00 UTC | 2026-12-15 02:00:00 UTC | 2 | 2 | 0 | 0 | 12 | `brok.jsonl.gz` | `aba74691ae9b` |
 | FRAX | 2026-12-15T09:30:00Z | 2026-12-15 06:30:00 UTC | 2026-12-15 10:30:00 UTC | 11 | 11 | 4 | 4 | 91 | `frax.jsonl.gz` | `4db059848449` |
 | ARK | 2026-12-15T13:45:00Z | 2026-12-15 10:45:00 UTC | 2026-12-15 14:45:00 UTC | 14 | 14 | 4 | 4 | 109 | `ark.jsonl.gz` | `02e5ab5e66b6` |
+| POWER | 2026-12-15T14:30:00Z | 2026-12-15 11:30:00 UTC | 2026-12-15 15:30:00 UTC | 11 | 11 | 3 | 4 | 82 | `power.jsonl.gz` | `c00c669660b8` |
 
 ## Per-series results
 
@@ -323,6 +324,81 @@
 | ARK | futures | WhiteBIT | ARK_PERP | taker | — | 2026-12-15 10:45:00 UTC | 2026-12-15 14:44:00 UTC | 239 | 0 | 0 |
 | ARK | futures | WhiteBIT | ARK_PERP | large_limit | state=2 | — | — | 0 | 1 | 4 |
 | ARK | futures | WhiteBIT | ARK_PERP | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| POWER | spot | Binance Alpha | POWER_USDT | orderbook | range=1 | — | — | 0 | 1 | 0 |
+| POWER | spot | Binance Alpha | POWER_USDT | orderbook | range=2 | — | — | 0 | 1 | 0 |
+| POWER | spot | Binance Alpha | POWER_USDT | taker | — | 2026-12-15 11:30:00 UTC | 2026-12-15 15:29:00 UTC | 221 | 0 | 0 |
+| POWER | spot | Binance Alpha | POWER_USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| POWER | spot | Binance Alpha | POWER_USDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| POWER | spot | Binance Alpha | POWER_USDC | orderbook | range=1 | — | — | 0 | 1 | 0 |
+| POWER | spot | Binance Alpha | POWER_USDC | orderbook | range=2 | — | — | 0 | 1 | 0 |
+| POWER | spot | Binance Alpha | POWER_USDC | taker | — | 2026-12-15 11:35:00 UTC | 2026-12-15 15:28:00 UTC | 103 | 1 | 0 |
+| POWER | spot | Binance Alpha | POWER_USDC | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| POWER | spot | Binance Alpha | POWER_USDC | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| POWER | spot | Bitget | POWERUSDT | orderbook | range=1 | 2026-12-15 11:30:00 UTC | 2026-12-15 15:29:00 UTC | 240 | 0 | 0 |
+| POWER | spot | Bitget | POWERUSDT | orderbook | range=2 | 2026-12-15 11:30:00 UTC | 2026-12-15 15:29:00 UTC | 240 | 0 | 0 |
+| POWER | spot | Bitget | POWERUSDT | taker | — | 2026-12-15 11:30:00 UTC | 2026-12-15 15:29:00 UTC | 223 | 0 | 0 |
+| POWER | spot | Bitget | POWERUSDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| POWER | spot | Bitget | POWERUSDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| POWER | spot | Gate | POWER_USDT | orderbook | range=1 | 2026-12-15 11:30:00 UTC | 2026-12-15 15:29:00 UTC | 240 | 0 | 0 |
+| POWER | spot | Gate | POWER_USDT | orderbook | range=2 | 2026-12-15 11:30:00 UTC | 2026-12-15 15:29:00 UTC | 240 | 0 | 0 |
+| POWER | spot | Gate | POWER_USDT | taker | — | 2026-12-15 11:30:00 UTC | 2026-12-15 15:29:00 UTC | 214 | 0 | 0 |
+| POWER | spot | Gate | POWER_USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| POWER | spot | Gate | POWER_USDT | large_limit | state=3 | 2026-12-15 14:32:59 UTC | 2026-12-15 14:35:45 UTC | 5 | 1 | 0 |
+| POWER | futures | Aster | POWERUSDT | orderbook | range=1 | 2026-12-15 11:30:00 UTC | 2026-12-15 15:29:00 UTC | 240 | 0 | 0 |
+| POWER | futures | Aster | POWERUSDT | orderbook | range=2 | 2026-12-15 11:30:00 UTC | 2026-12-15 15:29:00 UTC | 240 | 0 | 0 |
+| POWER | futures | Aster | POWERUSDT | taker | — | 2026-12-15 11:30:00 UTC | 2026-12-15 15:29:00 UTC | 179 | 0 | 0 |
+| POWER | futures | Aster | POWERUSDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| POWER | futures | Aster | POWERUSDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| POWER | futures | Binance | POWERUSDT | orderbook | range=1 | 2026-12-15 11:30:00 UTC | 2026-12-15 15:29:00 UTC | 240 | 0 | 0 |
+| POWER | futures | Binance | POWERUSDT | orderbook | range=2 | 2026-12-15 11:30:00 UTC | 2026-12-15 15:29:00 UTC | 240 | 0 | 0 |
+| POWER | futures | Binance | POWERUSDT | taker | — | 2026-12-15 11:30:00 UTC | 2026-12-15 15:29:00 UTC | 240 | 0 | 0 |
+| POWER | futures | Binance | POWERUSDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| POWER | futures | Binance | POWERUSDT | large_limit | state=3 | 2026-12-15 15:00:36 UTC | 2026-12-15 15:00:36 UTC | 1 | 1 | 0 |
+| POWER | futures | BingX | POWER-USDT | orderbook | range=1 | 2026-12-15 11:30:00 UTC | 2026-12-15 15:29:00 UTC | 240 | 0 | 0 |
+| POWER | futures | BingX | POWER-USDT | orderbook | range=2 | 2026-12-15 11:30:00 UTC | 2026-12-15 15:29:00 UTC | 240 | 0 | 0 |
+| POWER | futures | BingX | POWER-USDT | taker | — | 2026-12-15 11:30:00 UTC | 2026-12-15 15:29:00 UTC | 240 | 0 | 0 |
+| POWER | futures | BingX | POWER-USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| POWER | futures | BingX | POWER-USDT | large_limit | state=3 | 2026-12-15 11:30:53 UTC | 2026-12-15 15:28:53 UTC | 104 | 0 | 0 |
+| POWER | futures | Bitget | POWERUSDT_UMCBL | orderbook | range=1 | 2026-12-15 11:30:00 UTC | 2026-12-15 15:29:00 UTC | 240 | 0 | 0 |
+| POWER | futures | Bitget | POWERUSDT_UMCBL | orderbook | range=2 | 2026-12-15 11:30:00 UTC | 2026-12-15 15:29:00 UTC | 240 | 0 | 0 |
+| POWER | futures | Bitget | POWERUSDT_UMCBL | taker | — | 2026-12-15 11:30:00 UTC | 2026-12-15 15:29:00 UTC | 240 | 0 | 0 |
+| POWER | futures | Bitget | POWERUSDT_UMCBL | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| POWER | futures | Bitget | POWERUSDT_UMCBL | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| POWER | futures | Bitunix | POWERUSDT | orderbook | range=1 | 2026-12-15 11:30:00 UTC | 2026-12-15 15:29:00 UTC | 240 | 0 | 0 |
+| POWER | futures | Bitunix | POWERUSDT | orderbook | range=2 | 2026-12-15 11:30:00 UTC | 2026-12-15 15:29:00 UTC | 240 | 0 | 0 |
+| POWER | futures | Bitunix | POWERUSDT | taker | — | 2026-12-15 11:30:00 UTC | 2026-12-15 15:29:00 UTC | 240 | 0 | 0 |
+| POWER | futures | Bitunix | POWERUSDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| POWER | futures | Bitunix | POWERUSDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| POWER | futures | Bybit | POWERUSDT | orderbook | range=1 | 2026-12-15 11:30:00 UTC | 2026-12-15 15:29:00 UTC | 240 | 0 | 0 |
+| POWER | futures | Bybit | POWERUSDT | orderbook | range=2 | 2026-12-15 11:30:00 UTC | 2026-12-15 15:29:00 UTC | 240 | 0 | 0 |
+| POWER | futures | Bybit | POWERUSDT | taker | — | 2026-12-15 11:30:00 UTC | 2026-12-15 15:29:00 UTC | 240 | 0 | 0 |
+| POWER | futures | Bybit | POWERUSDT | large_limit | state=2 | 2026-12-15 14:41:20 UTC | 2026-12-15 14:41:20 UTC | 1 | 1 | 0 |
+| POWER | futures | Bybit | POWERUSDT | large_limit | state=3 | 2026-12-15 14:41:20 UTC | 2026-12-15 14:45:11 UTC | 7 | 1 | 0 |
+| POWER | futures | Gate | POWER_USDT | orderbook | range=1 | 2026-12-15 11:30:00 UTC | 2026-12-15 15:29:00 UTC | 240 | 0 | 0 |
+| POWER | futures | Gate | POWER_USDT | orderbook | range=2 | 2026-12-15 11:30:00 UTC | 2026-12-15 15:29:00 UTC | 240 | 0 | 0 |
+| POWER | futures | Gate | POWER_USDT | taker | — | 2026-12-15 11:30:00 UTC | 2026-12-15 15:29:00 UTC | 235 | 0 | 0 |
+| POWER | futures | Gate | POWER_USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| POWER | futures | Gate | POWER_USDT | large_limit | state=3 | 2026-12-15 14:46:55 UTC | 2026-12-15 15:29:22 UTC | 2 | 1 | 0 |
+| POWER | futures | Hotcoin | POWERUSDT | orderbook | range=1 | — | — | 0 | 1 | 0 |
+| POWER | futures | Hotcoin | POWERUSDT | orderbook | range=2 | — | — | 0 | 1 | 0 |
+| POWER | futures | Hotcoin | POWERUSDT | taker | — | 2026-12-15 11:30:00 UTC | 2026-12-15 15:29:00 UTC | 240 | 0 | 0 |
+| POWER | futures | Hotcoin | POWERUSDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| POWER | futures | Hotcoin | POWERUSDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| POWER | futures | KuCoin | POWERUSDTM | orderbook | range=1 | 2026-12-15 11:30:00 UTC | 2026-12-15 15:29:00 UTC | 240 | 0 | 0 |
+| POWER | futures | KuCoin | POWERUSDTM | orderbook | range=2 | 2026-12-15 11:30:00 UTC | 2026-12-15 15:29:00 UTC | 240 | 0 | 0 |
+| POWER | futures | KuCoin | POWERUSDTM | taker | — | 2026-12-15 11:30:00 UTC | 2026-12-15 15:29:00 UTC | 240 | 0 | 0 |
+| POWER | futures | KuCoin | POWERUSDTM | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| POWER | futures | KuCoin | POWERUSDTM | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| POWER | futures | LBank | POWERUSDT | orderbook | range=1 | 2026-12-15 11:30:00 UTC | 2026-12-15 15:29:00 UTC | 240 | 0 | 0 |
+| POWER | futures | LBank | POWERUSDT | orderbook | range=2 | 2026-12-15 11:30:00 UTC | 2026-12-15 15:29:00 UTC | 240 | 0 | 0 |
+| POWER | futures | LBank | POWERUSDT | taker | — | — | — | 0 | 1 | 0 |
+| POWER | futures | LBank | POWERUSDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| POWER | futures | LBank | POWERUSDT | large_limit | state=3 | 2026-12-15 12:51:12 UTC | 2026-12-15 12:51:12 UTC | 1 | 1 | 0 |
+| POWER | futures | MEXC | POWER_USDT | orderbook | range=1 | 2026-12-15 11:30:00 UTC | 2026-12-15 15:29:00 UTC | 240 | 0 | 0 |
+| POWER | futures | MEXC | POWER_USDT | orderbook | range=2 | 2026-12-15 11:30:00 UTC | 2026-12-15 15:29:00 UTC | 240 | 0 | 0 |
+| POWER | futures | MEXC | POWER_USDT | taker | — | 2026-12-15 11:30:00 UTC | 2026-12-15 15:29:00 UTC | 240 | 0 | 0 |
+| POWER | futures | MEXC | POWER_USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| POWER | futures | MEXC | POWER_USDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
 
 No requested window start required adjustment to the rolling API cutoff.
 
@@ -337,6 +413,7 @@ No requested window start required adjustment to the rolling API cutoff.
 | `montra.jsonl.gz` | 16969 | `319d9300be94` |
 | `naiwa.jsonl.gz` | 21468 | `638babd3c2fd` |
 | `openeden.jsonl.gz` | 1461981 | `82a1c22d98c7` |
+| `power.jsonl.gz` | 336507 | `c00c669660b8` |
 | `supported_exchange_pairs_raw.jsonl.gz` | 423065 | `89aebe64bcc2` |
 | `vrax.jsonl.gz` | 11979 | `62065775f336` |
 
