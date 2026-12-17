@@ -1021,12 +1021,16 @@ Raw body is preserved in each JSONL record; summary columns are derived from tho
 
 ## Addendum: requested CoinGlass windows
 
+- Addendum captured: 2026-12-17T14:49:52.115443+00:00
+- Latest update: 2026-12-17T14:52:50Z
+
 The following windows were added separately. Each uses every instrument listed for the exchange in the saved `supported-exchange-pairs` responses. All requested base assets were found in the saved lists, so no extra supported-pairs API query was needed. Request and response bodies are preserved in JSONL.GZ; API-key request headers are `[REDACTED]`. End time is exclusive.
 
 | Coin | Signal UTC | Interval | Window start UTC | Window end UTC | Spot exchanges/pairs | Futures exchanges/pairs | Raw response records | File | SHA-256 (12) |
 |---|---|---|---|---|---:|---:|---:|---|---|
 | MIRANETWORK | 2026-12-14T04:30:00Z | 1m | 2026-12-14 00:30:00 UTC | 2026-12-14 06:30:00 UTC | 5/6 | 10/10 | 89 | `miranetwork-20261214-0430z.jsonl.gz` | `588088058afd` |
 | MIRANETWORK | 2026-12-14T13:30:00Z | 1m | 2026-12-14 09:30:00 UTC | 2026-12-14 15:30:00 UTC | 5/6 | 10/10 | 93 | `miranetwork-20261214-1330z.jsonl.gz` | `86aa3000cc88` |
+| TAIKO | 2026-12-13T23:30:00Z | 1m | 2026-12-13 19:30:00 UTC | 2026-12-14 01:30:00 UTC | 5/7 | 10/10 | 102 | `taiko-20261213-2330z.jsonl.gz` | `f3d529c4c938` |
 
 ### Per-series results
 
@@ -1192,6 +1196,91 @@ The following windows were added separately. Each uses every instrument listed f
 | MIRANETWORK | 2026-12-14T13:30:00Z | futures | WhiteBIT | MIRA_PERP | 1m | taker | — | 2026-12-14 09:30:00 UTC | 2026-12-14 15:29:00 UTC | 358 | 0 | 0 | 0 |
 | MIRANETWORK | 2026-12-14T13:30:00Z | futures | WhiteBIT | MIRA_PERP | 1m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
 | MIRANETWORK | 2026-12-14T13:30:00Z | futures | WhiteBIT | MIRA_PERP | 1m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | spot | Binance Alpha | TAIKO_USDC | 1m | orderbook | range=1 | — | — | 0 | 1 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | spot | Binance Alpha | TAIKO_USDC | 1m | orderbook | range=2 | — | — | 0 | 1 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | spot | Binance Alpha | TAIKO_USDC | 1m | taker | — | 2026-12-13 20:26:00 UTC | 2026-12-14 01:21:00 UTC | 15 | 1 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | spot | Binance Alpha | TAIKO_USDC | 1m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | spot | Binance Alpha | TAIKO_USDC | 1m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | spot | Binance Alpha | TAIKO_USDT | 1m | orderbook | range=1 | — | — | 0 | 1 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | spot | Binance Alpha | TAIKO_USDT | 1m | orderbook | range=2 | — | — | 0 | 1 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | spot | Binance Alpha | TAIKO_USDT | 1m | taker | — | 2026-12-14 00:03:00 UTC | 2026-12-14 01:29:00 UTC | 67 | 1 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | spot | Binance Alpha | TAIKO_USDT | 1m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | spot | Binance Alpha | TAIKO_USDT | 1m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | spot | Bitget | TAIKOUSDT | 1m | orderbook | range=1 | 2026-12-13 19:30:00 UTC | 2026-12-14 01:29:00 UTC | 360 | 0 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | spot | Bitget | TAIKOUSDT | 1m | orderbook | range=2 | 2026-12-13 19:30:00 UTC | 2026-12-14 01:29:00 UTC | 360 | 0 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | spot | Bitget | TAIKOUSDT | 1m | taker | — | 2026-12-13 19:30:00 UTC | 2026-12-14 01:29:00 UTC | 318 | 0 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | spot | Bitget | TAIKOUSDT | 1m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | spot | Bitget | TAIKOUSDT | 1m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | spot | Bybit | TAIKOUSDT | 1m | orderbook | range=1 | 2026-12-13 19:30:00 UTC | 2026-12-14 01:29:00 UTC | 360 | 0 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | spot | Bybit | TAIKOUSDT | 1m | orderbook | range=2 | 2026-12-13 19:30:00 UTC | 2026-12-14 01:29:00 UTC | 360 | 0 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | spot | Bybit | TAIKOUSDT | 1m | taker | — | 2026-12-13 19:30:00 UTC | 2026-12-14 01:29:00 UTC | 324 | 0 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | spot | Bybit | TAIKOUSDT | 1m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | spot | Bybit | TAIKOUSDT | 1m | large_limit | state=3 | 2026-12-14 00:49:30 UTC | 2026-12-14 00:49:30 UTC | 1 | 1 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | spot | Gate | TAIKO_USDT | 1m | orderbook | range=1 | 2026-12-13 19:30:00 UTC | 2026-12-14 01:29:00 UTC | 360 | 0 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | spot | Gate | TAIKO_USDT | 1m | orderbook | range=2 | 2026-12-13 19:30:00 UTC | 2026-12-14 01:29:00 UTC | 360 | 0 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | spot | Gate | TAIKO_USDT | 1m | taker | — | 2026-12-13 19:32:00 UTC | 2026-12-14 01:29:00 UTC | 206 | 1 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | spot | Gate | TAIKO_USDT | 1m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | spot | Gate | TAIKO_USDT | 1m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | spot | Upbit | TAIKO-KRW | 1m | orderbook | range=1 | 2026-12-13 19:30:00 UTC | 2026-12-14 01:29:00 UTC | 360 | 0 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | spot | Upbit | TAIKO-KRW | 1m | orderbook | range=2 | 2026-12-13 19:30:00 UTC | 2026-12-14 01:29:00 UTC | 360 | 0 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | spot | Upbit | TAIKO-KRW | 1m | taker | — | 2026-12-13 19:40:00 UTC | 2026-12-14 01:29:00 UTC | 193 | 1 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | spot | Upbit | TAIKO-KRW | 1m | large_limit | state=2 | 2026-12-14 00:06:05 UTC | 2026-12-14 00:33:18 UTC | 3 | 1 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | spot | Upbit | TAIKO-KRW | 1m | large_limit | state=3 | 2026-12-14 00:06:53 UTC | 2026-12-14 00:44:04 UTC | 17 | 1 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | spot | Upbit | TAIKO-USDT | 1m | orderbook | range=1 | — | — | 0 | 1 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | spot | Upbit | TAIKO-USDT | 1m | orderbook | range=2 | — | — | 0 | 1 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | spot | Upbit | TAIKO-USDT | 1m | taker | — | — | — | 0 | 1 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | spot | Upbit | TAIKO-USDT | 1m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | spot | Upbit | TAIKO-USDT | 1m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | futures | Aster | TAIKOUSDT | 1m | orderbook | range=1 | 2026-12-13 19:30:00 UTC | 2026-12-14 01:29:00 UTC | 360 | 0 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | futures | Aster | TAIKOUSDT | 1m | orderbook | range=2 | 2026-12-13 19:30:00 UTC | 2026-12-14 01:29:00 UTC | 360 | 0 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | futures | Aster | TAIKOUSDT | 1m | taker | — | — | — | 0 | 1 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | futures | Aster | TAIKOUSDT | 1m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | futures | Aster | TAIKOUSDT | 1m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | futures | Binance | TAIKOUSDT | 1m | orderbook | range=1 | 2026-12-13 19:30:00 UTC | 2026-12-14 01:29:00 UTC | 360 | 0 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | futures | Binance | TAIKOUSDT | 1m | orderbook | range=2 | 2026-12-13 19:30:00 UTC | 2026-12-14 01:29:00 UTC | 360 | 0 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | futures | Binance | TAIKOUSDT | 1m | taker | — | 2026-12-13 19:30:00 UTC | 2026-12-14 01:29:00 UTC | 355 | 0 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | futures | Binance | TAIKOUSDT | 1m | large_limit | state=2 | 2026-12-14 00:18:30 UTC | 2026-12-14 00:19:26 UTC | 2 | 1 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | futures | Binance | TAIKOUSDT | 1m | large_limit | state=3 | 2026-12-14 00:09:08 UTC | 2026-12-14 01:10:57 UTC | 6 | 1 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | futures | BingX | TAIKO-USDT | 1m | orderbook | range=1 | 2026-12-13 19:30:00 UTC | 2026-12-14 01:29:00 UTC | 360 | 0 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | futures | BingX | TAIKO-USDT | 1m | orderbook | range=2 | 2026-12-13 19:30:00 UTC | 2026-12-14 01:29:00 UTC | 360 | 0 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | futures | BingX | TAIKO-USDT | 1m | taker | — | 2026-12-13 19:30:00 UTC | 2026-12-14 01:29:00 UTC | 360 | 0 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | futures | BingX | TAIKO-USDT | 1m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | futures | BingX | TAIKO-USDT | 1m | large_limit | state=3 | 2026-12-13 21:21:41 UTC | 2026-12-14 01:29:53 UTC | 111 | 1 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | futures | Bitget | TAIKOUSDT_UMCBL | 1m | orderbook | range=1 | 2026-12-13 19:30:00 UTC | 2026-12-14 01:29:00 UTC | 360 | 0 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | futures | Bitget | TAIKOUSDT_UMCBL | 1m | orderbook | range=2 | 2026-12-13 19:30:00 UTC | 2026-12-14 01:29:00 UTC | 360 | 0 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | futures | Bitget | TAIKOUSDT_UMCBL | 1m | taker | — | 2026-12-13 20:16:00 UTC | 2026-12-14 01:29:00 UTC | 99 | 1 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | futures | Bitget | TAIKOUSDT_UMCBL | 1m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | futures | Bitget | TAIKOUSDT_UMCBL | 1m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | futures | Bitunix | TAIKOUSDT | 1m | orderbook | range=1 | 2026-12-13 19:30:00 UTC | 2026-12-14 01:29:00 UTC | 360 | 0 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | futures | Bitunix | TAIKOUSDT | 1m | orderbook | range=2 | 2026-12-13 19:30:00 UTC | 2026-12-14 01:29:00 UTC | 360 | 0 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | futures | Bitunix | TAIKOUSDT | 1m | taker | — | 2026-12-13 19:30:00 UTC | 2026-12-14 01:29:00 UTC | 360 | 0 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | futures | Bitunix | TAIKOUSDT | 1m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | futures | Bitunix | TAIKOUSDT | 1m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | futures | Bybit | TAIKOUSDT | 1m | orderbook | range=1 | 2026-12-13 19:30:00 UTC | 2026-12-14 01:29:00 UTC | 360 | 0 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | futures | Bybit | TAIKOUSDT | 1m | orderbook | range=2 | 2026-12-13 19:30:00 UTC | 2026-12-14 01:29:00 UTC | 360 | 0 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | futures | Bybit | TAIKOUSDT | 1m | taker | — | 2026-12-13 19:30:00 UTC | 2026-12-14 01:29:00 UTC | 285 | 0 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | futures | Bybit | TAIKOUSDT | 1m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | futures | Bybit | TAIKOUSDT | 1m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | futures | Gate | TAIKO_USDT | 1m | orderbook | range=1 | — | — | 0 | 1 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | futures | Gate | TAIKO_USDT | 1m | orderbook | range=2 | — | — | 0 | 1 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | futures | Gate | TAIKO_USDT | 1m | taker | — | 2026-12-13 20:04:00 UTC | 2026-12-14 01:29:00 UTC | 95 | 1 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | futures | Gate | TAIKO_USDT | 1m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | futures | Gate | TAIKO_USDT | 1m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | futures | KuCoin | TAIKOUSDTM | 1m | orderbook | range=1 | 2026-12-13 19:37:00 UTC | 2026-12-14 01:29:00 UTC | 353 | 1 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | futures | KuCoin | TAIKOUSDTM | 1m | orderbook | range=2 | 2026-12-13 19:37:00 UTC | 2026-12-14 01:29:00 UTC | 353 | 1 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | futures | KuCoin | TAIKOUSDTM | 1m | taker | — | 2026-12-13 19:36:00 UTC | 2026-12-14 01:29:00 UTC | 250 | 1 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | futures | KuCoin | TAIKOUSDTM | 1m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | futures | KuCoin | TAIKOUSDTM | 1m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | futures | LBank | TAIKOUSDT | 1m | orderbook | range=1 | 2026-12-13 19:30:00 UTC | 2026-12-14 01:29:00 UTC | 360 | 0 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | futures | LBank | TAIKOUSDT | 1m | orderbook | range=2 | 2026-12-13 19:30:00 UTC | 2026-12-14 01:29:00 UTC | 360 | 0 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | futures | LBank | TAIKOUSDT | 1m | taker | — | 2026-12-13 19:30:00 UTC | 2026-12-14 01:29:00 UTC | 357 | 0 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | futures | LBank | TAIKOUSDT | 1m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | futures | LBank | TAIKOUSDT | 1m | large_limit | state=3 | 2026-12-14 00:13:09 UTC | 2026-12-14 00:19:08 UTC | 2 | 1 | 1 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | futures | MEXC | TAIKO_USDT | 1m | orderbook | range=1 | 2026-12-13 19:30:00 UTC | 2026-12-14 01:29:00 UTC | 360 | 0 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | futures | MEXC | TAIKO_USDT | 1m | orderbook | range=2 | 2026-12-13 19:30:00 UTC | 2026-12-14 01:29:00 UTC | 360 | 0 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | futures | MEXC | TAIKO_USDT | 1m | taker | — | 2026-12-13 19:30:00 UTC | 2026-12-14 01:29:00 UTC | 360 | 0 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | futures | MEXC | TAIKO_USDT | 1m | large_limit | state=2 | — | — | 0 | 1 | 0 | 0 |
+| TAIKO | 2026-12-13T23:30:00Z | futures | MEXC | TAIKO_USDT | 1m | large_limit | state=3 | — | — | 0 | 1 | 0 | 0 |
 
 No requested window required a start-time cutoff adjustment.
 
@@ -1201,3 +1290,4 @@ No requested window required a start-time cutoff adjustment.
 |---|---:|---|
 | `miranetwork-20261214-0430z.jsonl.gz` | 743106 | `588088058afd` |
 | `miranetwork-20261214-1330z.jsonl.gz` | 968123 | `86aa3000cc88` |
+| `taiko-20261213-2330z.jsonl.gz` | 589925 | `f3d529c4c938` |
