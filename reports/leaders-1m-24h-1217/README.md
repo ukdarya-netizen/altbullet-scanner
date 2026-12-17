@@ -2,7 +2,7 @@
 
 - Branch: https://github.com/ukdarya-netizen/altbullet-scanner/tree/leaders-1m-24h-1217/reports/leaders-1m-24h-1217
 - Source branch: https://github.com/ukdarya-netizen/altbullet-scanner/tree/leaders-1m-1217/reports/leaders-1m-1217
-- Last README update: 2026-12-17T17:59:39.457Z
+- Last README update: 2026-12-17T18:12:25.817Z
 - Timezone: UTC. For each event, the requested range is `[event − 24h, event + 1h)`; each API request uses the half-open `start_time`/`end_time` range in milliseconds.
 - Source pairs: reused the saved raw `supported_exchange_pairs` responses; no new pair lookup and no production database query.
 - Saved pair-list SHA-256: `89aebe64bcc2`. Every listed instrument is queried independently; the response header and raw body are retained, with only the secret header redacted as [REDACTED].
@@ -32,8 +32,9 @@
 | SENT | 1 | 2026-12-16T10:47:00Z | 2026-12-15T10:47:00Z | 2026-12-16T11:47:00Z | 14 | 10 | 344 | 4.11 MiB | `sent.jsonl.gz` | `690a154e9d2c` |
 | AGENC | 1 | 2026-12-16T12:15:00Z | 2026-12-15T12:15:00Z | 2026-12-16T13:15:00Z | 2 | 0 | 32 | 0.16 MiB | `agenc.jsonl.gz` | `07e8c627663c` |
 | B2 | 1 | 2026-12-16T15:30:00Z | 2026-12-15T15:30:00Z | 2026-12-16T16:30:00Z | 11 | 5 | 236 | 2.24 MiB | `b2.jsonl.gz` | `bd8f33a11450` |
+| AEON | 1 | 2026-12-16T21:44:00Z | 2026-12-15T21:44:00Z | 2026-12-16T22:44:00Z | 9 | 6 | 223 | 1.83 MiB | `aeon.jsonl.gz` | `87619f4d44f7` |
 
-Pending in requested order: AEON, NOT.
+Pending in requested order: NOT.
 
 ## Per-series results
 
@@ -1617,6 +1618,114 @@ Pending in requested order: AEON, NOT.
 | B2 | 1 | spot | Kraken | B2/USD | orderbook_ask_bids | range=2 | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 1500 | 0 | 0 | 0 | 0 |
 | B2 | 1 | spot | Kraken | B2/USD | orderbook_ask_bids | range=5 | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 1500 | 0 | 0 | 0 | 0 |
 | B2 | 1 | spot | Kraken | B2/USD | orderbook_ask_bids | range=10 | 2026-12-15T15:30:00Z | 2026-12-16T16:29:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AEON | 1 | futures | Aster | AEONUSDT | price_ohlc | — | — | — | 0 | no data | 2 | 0 | 0 |
+| AEON | 1 | futures | Aster | AEONUSDT | open_interest_ohlc_usd | — | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AEON | 1 | futures | Aster | AEONUSDT | liquidation_usd | — | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AEON | 1 | futures | Aster | AEONUSDT | taker_buy_sell_usd | — | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AEON | 1 | futures | Aster | AEONUSDT | orderbook_ask_bids | range=1 | 2026-12-15T21:45:00Z | 2026-12-16T22:43:00Z | 1499 | 1 | 0 | 0 | 0 |
+| AEON | 1 | futures | Aster | AEONUSDT | orderbook_ask_bids | range=2 | 2026-12-15T21:45:00Z | 2026-12-16T22:43:00Z | 1499 | 1 | 0 | 0 | 0 |
+| AEON | 1 | futures | Aster | AEONUSDT | orderbook_ask_bids | range=5 | 2026-12-15T21:45:00Z | 2026-12-16T22:43:00Z | 1499 | 1 | 0 | 0 | 0 |
+| AEON | 1 | futures | Aster | AEONUSDT | orderbook_ask_bids | range=10 | 2026-12-15T21:45:00Z | 2026-12-16T22:43:00Z | 1499 | 1 | 0 | 0 | 0 |
+| AEON | 1 | futures | Bitget | AEONUSDT_UMCBL | price_ohlc | — | 2026-12-15T21:56:00Z | 2026-12-16T22:43:00Z | 1488 | 12 | 0 | 0 | 0 |
+| AEON | 1 | futures | Bitget | AEONUSDT_UMCBL | open_interest_ohlc_usd | — | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AEON | 1 | futures | Bitget | AEONUSDT_UMCBL | liquidation_usd | — | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AEON | 1 | futures | Bitget | AEONUSDT_UMCBL | taker_buy_sell_usd | — | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AEON | 1 | futures | Bitget | AEONUSDT_UMCBL | orderbook_ask_bids | range=1 | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AEON | 1 | futures | Bitget | AEONUSDT_UMCBL | orderbook_ask_bids | range=2 | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 1 |
+| AEON | 1 | futures | Bitget | AEONUSDT_UMCBL | orderbook_ask_bids | range=5 | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 1 |
+| AEON | 1 | futures | Bitget | AEONUSDT_UMCBL | orderbook_ask_bids | range=10 | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 2 |
+| AEON | 1 | futures | Bitunix | AEONUSDT | price_ohlc | — | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AEON | 1 | futures | Bitunix | AEONUSDT | open_interest_ohlc_usd | — | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AEON | 1 | futures | Bitunix | AEONUSDT | liquidation_usd | — | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AEON | 1 | futures | Bitunix | AEONUSDT | taker_buy_sell_usd | — | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AEON | 1 | futures | Bitunix | AEONUSDT | orderbook_ask_bids | range=1 | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AEON | 1 | futures | Bitunix | AEONUSDT | orderbook_ask_bids | range=2 | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AEON | 1 | futures | Bitunix | AEONUSDT | orderbook_ask_bids | range=5 | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AEON | 1 | futures | Bitunix | AEONUSDT | orderbook_ask_bids | range=10 | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AEON | 1 | futures | Bybit | AEONUSDT | price_ohlc | — | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AEON | 1 | futures | Bybit | AEONUSDT | open_interest_ohlc_usd | — | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AEON | 1 | futures | Bybit | AEONUSDT | liquidation_usd | — | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AEON | 1 | futures | Bybit | AEONUSDT | taker_buy_sell_usd | — | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AEON | 1 | futures | Bybit | AEONUSDT | orderbook_ask_bids | range=1 | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AEON | 1 | futures | Bybit | AEONUSDT | orderbook_ask_bids | range=2 | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AEON | 1 | futures | Bybit | AEONUSDT | orderbook_ask_bids | range=5 | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AEON | 1 | futures | Bybit | AEONUSDT | orderbook_ask_bids | range=10 | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AEON | 1 | futures | Gate | AEON_USDT | price_ohlc | — | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1499 | 0 | 0 | 0 | 0 |
+| AEON | 1 | futures | Gate | AEON_USDT | open_interest_ohlc_usd | — | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AEON | 1 | futures | Gate | AEON_USDT | liquidation_usd | — | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AEON | 1 | futures | Gate | AEON_USDT | taker_buy_sell_usd | — | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 1 |
+| AEON | 1 | futures | Gate | AEON_USDT | orderbook_ask_bids | range=1 | 2026-12-15T21:48:00Z | 2026-12-16T22:43:00Z | 1496 | 4 | 0 | 0 | 0 |
+| AEON | 1 | futures | Gate | AEON_USDT | orderbook_ask_bids | range=2 | 2026-12-15T21:48:00Z | 2026-12-16T22:43:00Z | 1496 | 4 | 0 | 0 | 1 |
+| AEON | 1 | futures | Gate | AEON_USDT | orderbook_ask_bids | range=5 | 2026-12-15T21:48:00Z | 2026-12-16T22:43:00Z | 1496 | 4 | 0 | 0 | 0 |
+| AEON | 1 | futures | Gate | AEON_USDT | orderbook_ask_bids | range=10 | 2026-12-15T21:48:00Z | 2026-12-16T22:43:00Z | 1496 | 4 | 0 | 0 | 0 |
+| AEON | 1 | futures | Hotcoin | AEONUSDT | price_ohlc | — | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AEON | 1 | futures | Hotcoin | AEONUSDT | open_interest_ohlc_usd | — | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AEON | 1 | futures | Hotcoin | AEONUSDT | liquidation_usd | — | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 1 |
+| AEON | 1 | futures | Hotcoin | AEONUSDT | taker_buy_sell_usd | — | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AEON | 1 | futures | Hotcoin | AEONUSDT | orderbook_ask_bids | range=1 | — | — | 0 | no data | 2 | 0 | 0 |
+| AEON | 1 | futures | Hotcoin | AEONUSDT | orderbook_ask_bids | range=2 | — | — | 0 | no data | 2 | 0 | 0 |
+| AEON | 1 | futures | Hotcoin | AEONUSDT | orderbook_ask_bids | range=5 | — | — | 0 | no data | 2 | 0 | 0 |
+| AEON | 1 | futures | Hotcoin | AEONUSDT | orderbook_ask_bids | range=10 | — | — | 0 | no data | 2 | 0 | 0 |
+| AEON | 1 | futures | KuCoin | AEONUSDTM | price_ohlc | — | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AEON | 1 | futures | KuCoin | AEONUSDTM | open_interest_ohlc_usd | — | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AEON | 1 | futures | KuCoin | AEONUSDTM | liquidation_usd | — | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AEON | 1 | futures | KuCoin | AEONUSDTM | taker_buy_sell_usd | — | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AEON | 1 | futures | KuCoin | AEONUSDTM | orderbook_ask_bids | range=1 | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1494 | 0 | 0 | 0 | 0 |
+| AEON | 1 | futures | KuCoin | AEONUSDTM | orderbook_ask_bids | range=2 | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1494 | 0 | 0 | 0 | 0 |
+| AEON | 1 | futures | KuCoin | AEONUSDTM | orderbook_ask_bids | range=5 | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1494 | 0 | 0 | 0 | 0 |
+| AEON | 1 | futures | KuCoin | AEONUSDTM | orderbook_ask_bids | range=10 | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1494 | 0 | 0 | 0 | 0 |
+| AEON | 1 | futures | LBank | AEONUSDT | price_ohlc | — | — | — | 0 | no data | 2 | 0 | 0 |
+| AEON | 1 | futures | LBank | AEONUSDT | open_interest_ohlc_usd | — | — | — | 0 | no data | 2 | 0 | 0 |
+| AEON | 1 | futures | LBank | AEONUSDT | liquidation_usd | — | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AEON | 1 | futures | LBank | AEONUSDT | taker_buy_sell_usd | — | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AEON | 1 | futures | LBank | AEONUSDT | orderbook_ask_bids | range=1 | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AEON | 1 | futures | LBank | AEONUSDT | orderbook_ask_bids | range=2 | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AEON | 1 | futures | LBank | AEONUSDT | orderbook_ask_bids | range=5 | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AEON | 1 | futures | LBank | AEONUSDT | orderbook_ask_bids | range=10 | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AEON | 1 | futures | OKX | AEON-USDT-SWAP | price_ohlc | — | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AEON | 1 | futures | OKX | AEON-USDT-SWAP | open_interest_ohlc_usd | — | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AEON | 1 | futures | OKX | AEON-USDT-SWAP | liquidation_usd | — | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AEON | 1 | futures | OKX | AEON-USDT-SWAP | taker_buy_sell_usd | — | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AEON | 1 | futures | OKX | AEON-USDT-SWAP | orderbook_ask_bids | range=1 | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AEON | 1 | futures | OKX | AEON-USDT-SWAP | orderbook_ask_bids | range=2 | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AEON | 1 | futures | OKX | AEON-USDT-SWAP | orderbook_ask_bids | range=5 | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AEON | 1 | futures | OKX | AEON-USDT-SWAP | orderbook_ask_bids | range=10 | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AEON | 1 | spot | Binance Alpha | AEON_USDT | price_ohlc | — | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AEON | 1 | spot | Binance Alpha | AEON_USDT | taker_buy_sell_usd | — | 2026-12-16T03:15:00Z | 2026-12-16T22:16:00Z | 21 | 331 | 0 | 0 | 0 |
+| AEON | 1 | spot | Binance Alpha | AEON_USDT | orderbook_ask_bids | range=1 | — | — | 0 | no data | 2 | 0 | 0 |
+| AEON | 1 | spot | Binance Alpha | AEON_USDT | orderbook_ask_bids | range=2 | — | — | 0 | no data | 2 | 0 | 0 |
+| AEON | 1 | spot | Binance Alpha | AEON_USDT | orderbook_ask_bids | range=5 | — | — | 0 | no data | 2 | 0 | 0 |
+| AEON | 1 | spot | Binance Alpha | AEON_USDT | orderbook_ask_bids | range=10 | — | — | 0 | no data | 2 | 0 | 0 |
+| AEON | 1 | spot | Binance Alpha | AEON_USDC | price_ohlc | — | 2026-12-16T07:36:00Z | 2026-12-16T22:43:00Z | 908 | 592 | 0 | 0 | 0 |
+| AEON | 1 | spot | Binance Alpha | AEON_USDC | taker_buy_sell_usd | — | 2026-12-16T07:36:00Z | 2026-12-16T13:01:00Z | 2 | 592 | 1 | 0 | 0 |
+| AEON | 1 | spot | Binance Alpha | AEON_USDC | orderbook_ask_bids | range=1 | — | — | 0 | no data | 2 | 0 | 0 |
+| AEON | 1 | spot | Binance Alpha | AEON_USDC | orderbook_ask_bids | range=2 | — | — | 0 | no data | 2 | 0 | 0 |
+| AEON | 1 | spot | Binance Alpha | AEON_USDC | orderbook_ask_bids | range=5 | — | — | 0 | no data | 2 | 0 | 0 |
+| AEON | 1 | spot | Binance Alpha | AEON_USDC | orderbook_ask_bids | range=10 | — | — | 0 | no data | 2 | 0 | 0 |
+| AEON | 1 | spot | Bitget | AEONUSDT | price_ohlc | — | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AEON | 1 | spot | Bitget | AEONUSDT | taker_buy_sell_usd | — | 2026-12-15T22:01:00Z | 2026-12-16T22:43:00Z | 372 | 17 | 0 | 0 | 0 |
+| AEON | 1 | spot | Bitget | AEONUSDT | orderbook_ask_bids | range=1 | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AEON | 1 | spot | Bitget | AEONUSDT | orderbook_ask_bids | range=2 | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AEON | 1 | spot | Bitget | AEONUSDT | orderbook_ask_bids | range=5 | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AEON | 1 | spot | Bitget | AEONUSDT | orderbook_ask_bids | range=10 | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AEON | 1 | spot | Gate | AEON_USDT | price_ohlc | — | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AEON | 1 | spot | Gate | AEON_USDT | taker_buy_sell_usd | — | 2026-12-15T22:35:00Z | 2026-12-16T22:34:00Z | 78 | 51 | 0 | 0 | 0 |
+| AEON | 1 | spot | Gate | AEON_USDT | orderbook_ask_bids | range=1 | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AEON | 1 | spot | Gate | AEON_USDT | orderbook_ask_bids | range=2 | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AEON | 1 | spot | Gate | AEON_USDT | orderbook_ask_bids | range=5 | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AEON | 1 | spot | Gate | AEON_USDT | orderbook_ask_bids | range=10 | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AEON | 1 | spot | OKX | AEON-USDT | price_ohlc | — | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AEON | 1 | spot | OKX | AEON-USDT | taker_buy_sell_usd | — | 2026-12-15T21:48:00Z | 2026-12-16T22:43:00Z | 386 | 4 | 0 | 0 | 0 |
+| AEON | 1 | spot | OKX | AEON-USDT | orderbook_ask_bids | range=1 | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AEON | 1 | spot | OKX | AEON-USDT | orderbook_ask_bids | range=2 | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AEON | 1 | spot | OKX | AEON-USDT | orderbook_ask_bids | range=5 | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AEON | 1 | spot | OKX | AEON-USDT | orderbook_ask_bids | range=10 | 2026-12-15T21:44:00Z | 2026-12-16T22:43:00Z | 1500 | 0 | 0 | 0 | 0 |
+| AEON | 1 | spot | Upbit | AEON-USDT | price_ohlc | — | — | — | 0 | no data | 2 | 0 | 0 |
+| AEON | 1 | spot | Upbit | AEON-USDT | taker_buy_sell_usd | — | — | — | 0 | no data | 2 | 0 | 0 |
+| AEON | 1 | spot | Upbit | AEON-USDT | orderbook_ask_bids | range=1 | — | — | 0 | no data | 2 | 0 | 0 |
+| AEON | 1 | spot | Upbit | AEON-USDT | orderbook_ask_bids | range=2 | — | — | 0 | no data | 2 | 0 | 0 |
+| AEON | 1 | spot | Upbit | AEON-USDT | orderbook_ask_bids | range=5 | — | — | 0 | no data | 2 | 0 | 0 |
+| AEON | 1 | spot | Upbit | AEON-USDT | orderbook_ask_bids | range=10 | — | — | 0 | no data | 2 | 0 | 0 |
 
 ## Unsupported markets
 
