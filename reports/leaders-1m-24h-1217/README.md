@@ -2,7 +2,7 @@
 
 - Branch: https://github.com/ukdarya-netizen/altbullet-scanner/tree/leaders-1m-24h-1217/reports/leaders-1m-24h-1217
 - Source branch: https://github.com/ukdarya-netizen/altbullet-scanner/tree/leaders-1m-1217/reports/leaders-1m-1217
-- Last README update: 2026-12-17T17:36:47.791Z
+- Last README update: 2026-12-17T17:43:22.899Z
 - Timezone: UTC. For each event, the requested range is `[event − 24h, event + 1h)`; each API request uses the half-open `start_time`/`end_time` range in milliseconds.
 - Source pairs: reused the saved raw `supported_exchange_pairs` responses; no new pair lookup and no production database query.
 - Saved pair-list SHA-256: `89aebe64bcc2`. Every listed instrument is queried independently; the response header and raw body are retained, with only the secret header redacted as [REDACTED].
@@ -28,8 +28,9 @@
 | ARK | 1 | 2026-12-15T13:54:00Z | 2026-12-14T13:54:00Z | 2026-12-15T14:54:00Z | 14 | 4 | 272 | 2.40 MiB | `ark.jsonl.gz` | `70c346aa644e` |
 | POWER | 1 | 2026-12-15T14:36:00Z | 2026-12-14T14:36:00Z | 2026-12-15T15:36:00Z | 11 | 4 | 224 | 2.61 MiB | `power.jsonl.gz` | `ecb0261da480` |
 | BASED | 1 | 2026-12-15T17:07:00Z | 2026-12-14T17:07:00Z | 2026-12-15T18:07:00Z | 15 | 6 | 316 | 3.22 MiB | `based.jsonl.gz` | `f52c5646abb8` |
+| CLO | 1 | 2026-12-16T03:01:00Z | 2026-12-15T03:01:00Z | 2026-12-16T04:01:00Z | 9 | 2 | 170 | 1.50 MiB | `clo.jsonl.gz` | `2ebb2451726d` |
 
-Pending in requested order: CLO, SENT, AGENC, B2, AEON, NOT.
+Pending in requested order: SENT, AGENC, B2, AEON, NOT.
 
 ## Per-series results
 
@@ -1223,6 +1224,90 @@ Pending in requested order: CLO, SENT, AGENC, B2, AEON, NOT.
 | BASED | 1 | spot | OKX | BASED-USDT | orderbook_ask_bids | range=2 | 2026-12-14T17:07:00Z | 2026-12-15T18:06:00Z | 1500 | 0 | 0 | 0 | 0 |
 | BASED | 1 | spot | OKX | BASED-USDT | orderbook_ask_bids | range=5 | 2026-12-14T17:07:00Z | 2026-12-15T18:06:00Z | 1500 | 0 | 0 | 0 | 0 |
 | BASED | 1 | spot | OKX | BASED-USDT | orderbook_ask_bids | range=10 | 2026-12-14T17:07:00Z | 2026-12-15T18:06:00Z | 1500 | 0 | 0 | 0 | 0 |
+| CLO | 1 | futures | Aster | CLOUSDT | price_ohlc | — | 2026-12-15T03:01:00Z | 2026-12-16T04:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| CLO | 1 | futures | Aster | CLOUSDT | open_interest_ohlc_usd | — | 2026-12-15T03:01:00Z | 2026-12-16T04:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| CLO | 1 | futures | Aster | CLOUSDT | liquidation_usd | — | 2026-12-15T03:01:00Z | 2026-12-16T04:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| CLO | 1 | futures | Aster | CLOUSDT | taker_buy_sell_usd | — | 2026-12-15T03:01:00Z | 2026-12-16T04:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| CLO | 1 | futures | Aster | CLOUSDT | orderbook_ask_bids | range=1 | 2026-12-15T03:02:00Z | 2026-12-16T04:00:00Z | 1499 | 1 | 0 | 0 | 0 |
+| CLO | 1 | futures | Aster | CLOUSDT | orderbook_ask_bids | range=2 | 2026-12-15T03:02:00Z | 2026-12-16T04:00:00Z | 1499 | 1 | 0 | 0 | 0 |
+| CLO | 1 | futures | Aster | CLOUSDT | orderbook_ask_bids | range=5 | 2026-12-15T03:02:00Z | 2026-12-16T04:00:00Z | 1499 | 1 | 0 | 0 | 0 |
+| CLO | 1 | futures | Aster | CLOUSDT | orderbook_ask_bids | range=10 | 2026-12-15T03:02:00Z | 2026-12-16T04:00:00Z | 1499 | 1 | 0 | 0 | 0 |
+| CLO | 1 | futures | Binance | CLOUSDT | price_ohlc | — | 2026-12-15T03:01:00Z | 2026-12-16T04:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| CLO | 1 | futures | Binance | CLOUSDT | open_interest_ohlc_usd | — | 2026-12-15T03:01:00Z | 2026-12-16T04:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| CLO | 1 | futures | Binance | CLOUSDT | liquidation_usd | — | 2026-12-15T03:01:00Z | 2026-12-16T04:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| CLO | 1 | futures | Binance | CLOUSDT | taker_buy_sell_usd | — | 2026-12-15T03:01:00Z | 2026-12-16T04:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| CLO | 1 | futures | Binance | CLOUSDT | orderbook_ask_bids | range=1 | 2026-12-15T03:01:00Z | 2026-12-16T04:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| CLO | 1 | futures | Binance | CLOUSDT | orderbook_ask_bids | range=2 | 2026-12-15T03:02:00Z | 2026-12-16T04:00:00Z | 1499 | 1 | 0 | 0 | 0 |
+| CLO | 1 | futures | Binance | CLOUSDT | orderbook_ask_bids | range=5 | 2026-12-15T03:01:00Z | 2026-12-16T04:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| CLO | 1 | futures | Binance | CLOUSDT | orderbook_ask_bids | range=10 | 2026-12-15T03:01:00Z | 2026-12-16T04:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| CLO | 1 | futures | BingX | CLO-USDT | price_ohlc | — | 2026-12-15T03:01:00Z | 2026-12-16T04:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| CLO | 1 | futures | BingX | CLO-USDT | open_interest_ohlc_usd | — | 2026-12-15T03:01:00Z | 2026-12-16T04:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| CLO | 1 | futures | BingX | CLO-USDT | liquidation_usd | — | 2026-12-15T03:01:00Z | 2026-12-16T04:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| CLO | 1 | futures | BingX | CLO-USDT | taker_buy_sell_usd | — | 2026-12-15T03:01:00Z | 2026-12-16T04:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| CLO | 1 | futures | BingX | CLO-USDT | orderbook_ask_bids | range=1 | 2026-12-15T03:02:00Z | 2026-12-16T04:00:00Z | 1499 | 1 | 0 | 0 | 0 |
+| CLO | 1 | futures | BingX | CLO-USDT | orderbook_ask_bids | range=2 | 2026-12-15T03:02:00Z | 2026-12-16T04:00:00Z | 1499 | 1 | 0 | 0 | 0 |
+| CLO | 1 | futures | BingX | CLO-USDT | orderbook_ask_bids | range=5 | 2026-12-15T03:02:00Z | 2026-12-16T04:00:00Z | 1499 | 1 | 0 | 0 | 0 |
+| CLO | 1 | futures | BingX | CLO-USDT | orderbook_ask_bids | range=10 | 2026-12-15T03:02:00Z | 2026-12-16T04:00:00Z | 1499 | 1 | 0 | 0 | 0 |
+| CLO | 1 | futures | Bitunix | CLOUSDT | price_ohlc | — | 2026-12-15T03:01:00Z | 2026-12-16T04:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| CLO | 1 | futures | Bitunix | CLOUSDT | open_interest_ohlc_usd | — | 2026-12-15T03:01:00Z | 2026-12-16T04:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| CLO | 1 | futures | Bitunix | CLOUSDT | liquidation_usd | — | 2026-12-15T03:01:00Z | 2026-12-16T04:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| CLO | 1 | futures | Bitunix | CLOUSDT | taker_buy_sell_usd | — | 2026-12-15T03:01:00Z | 2026-12-16T04:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| CLO | 1 | futures | Bitunix | CLOUSDT | orderbook_ask_bids | range=1 | 2026-12-15T03:02:00Z | 2026-12-16T04:00:00Z | 1499 | 1 | 0 | 0 | 0 |
+| CLO | 1 | futures | Bitunix | CLOUSDT | orderbook_ask_bids | range=2 | 2026-12-15T03:02:00Z | 2026-12-16T04:00:00Z | 1499 | 1 | 0 | 0 | 0 |
+| CLO | 1 | futures | Bitunix | CLOUSDT | orderbook_ask_bids | range=5 | 2026-12-15T03:02:00Z | 2026-12-16T04:00:00Z | 1499 | 1 | 0 | 0 | 1 |
+| CLO | 1 | futures | Bitunix | CLOUSDT | orderbook_ask_bids | range=10 | 2026-12-15T03:02:00Z | 2026-12-16T04:00:00Z | 1499 | 1 | 0 | 0 | 0 |
+| CLO | 1 | futures | Bybit | CLOUSDT | price_ohlc | — | 2026-12-15T03:01:00Z | 2026-12-16T04:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| CLO | 1 | futures | Bybit | CLOUSDT | open_interest_ohlc_usd | — | 2026-12-15T03:01:00Z | 2026-12-16T04:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| CLO | 1 | futures | Bybit | CLOUSDT | liquidation_usd | — | 2026-12-15T03:01:00Z | 2026-12-16T04:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| CLO | 1 | futures | Bybit | CLOUSDT | taker_buy_sell_usd | — | 2026-12-15T03:01:00Z | 2026-12-16T04:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| CLO | 1 | futures | Bybit | CLOUSDT | orderbook_ask_bids | range=1 | 2026-12-15T03:01:00Z | 2026-12-16T04:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| CLO | 1 | futures | Bybit | CLOUSDT | orderbook_ask_bids | range=2 | 2026-12-15T03:02:00Z | 2026-12-16T04:00:00Z | 1499 | 1 | 0 | 0 | 0 |
+| CLO | 1 | futures | Bybit | CLOUSDT | orderbook_ask_bids | range=5 | 2026-12-15T03:01:00Z | 2026-12-16T04:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| CLO | 1 | futures | Bybit | CLOUSDT | orderbook_ask_bids | range=10 | 2026-12-15T03:02:00Z | 2026-12-16T04:00:00Z | 1499 | 1 | 0 | 0 | 0 |
+| CLO | 1 | futures | Gate | CLO_USDT | price_ohlc | — | 2026-12-15T03:56:00Z | 2026-12-16T04:00:00Z | 1180 | 55 | 0 | 0 | 0 |
+| CLO | 1 | futures | Gate | CLO_USDT | open_interest_ohlc_usd | — | 2026-12-15T03:01:00Z | 2026-12-16T04:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| CLO | 1 | futures | Gate | CLO_USDT | liquidation_usd | — | 2026-12-15T03:01:00Z | 2026-12-16T04:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| CLO | 1 | futures | Gate | CLO_USDT | taker_buy_sell_usd | — | 2026-12-15T03:01:00Z | 2026-12-16T04:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| CLO | 1 | futures | Gate | CLO_USDT | orderbook_ask_bids | range=1 | 2026-12-15T03:02:00Z | 2026-12-16T04:00:00Z | 1499 | 1 | 0 | 0 | 0 |
+| CLO | 1 | futures | Gate | CLO_USDT | orderbook_ask_bids | range=2 | 2026-12-15T03:02:00Z | 2026-12-16T04:00:00Z | 1499 | 1 | 0 | 0 | 0 |
+| CLO | 1 | futures | Gate | CLO_USDT | orderbook_ask_bids | range=5 | 2026-12-15T03:02:00Z | 2026-12-16T04:00:00Z | 1499 | 1 | 0 | 0 | 0 |
+| CLO | 1 | futures | Gate | CLO_USDT | orderbook_ask_bids | range=10 | 2026-12-15T03:02:00Z | 2026-12-16T04:00:00Z | 1499 | 1 | 0 | 0 | 0 |
+| CLO | 1 | futures | Hotcoin | CLOUSDT | price_ohlc | — | — | — | 0 | no data | 2 | 0 | 0 |
+| CLO | 1 | futures | Hotcoin | CLOUSDT | open_interest_ohlc_usd | — | — | — | 0 | no data | 2 | 0 | 1 |
+| CLO | 1 | futures | Hotcoin | CLOUSDT | liquidation_usd | — | — | — | 0 | no data | 2 | 0 | 0 |
+| CLO | 1 | futures | Hotcoin | CLOUSDT | taker_buy_sell_usd | — | — | — | 0 | no data | 2 | 0 | 0 |
+| CLO | 1 | futures | Hotcoin | CLOUSDT | orderbook_ask_bids | range=1 | — | — | 0 | no data | 2 | 0 | 0 |
+| CLO | 1 | futures | Hotcoin | CLOUSDT | orderbook_ask_bids | range=2 | — | — | 0 | no data | 2 | 0 | 0 |
+| CLO | 1 | futures | Hotcoin | CLOUSDT | orderbook_ask_bids | range=5 | — | — | 0 | no data | 2 | 0 | 0 |
+| CLO | 1 | futures | Hotcoin | CLOUSDT | orderbook_ask_bids | range=10 | — | — | 0 | no data | 2 | 0 | 0 |
+| CLO | 1 | futures | KuCoin | CLOUSDTM | price_ohlc | — | 2026-12-15T03:01:00Z | 2026-12-16T04:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| CLO | 1 | futures | KuCoin | CLOUSDTM | open_interest_ohlc_usd | — | 2026-12-15T03:01:00Z | 2026-12-16T04:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| CLO | 1 | futures | KuCoin | CLOUSDTM | liquidation_usd | — | 2026-12-15T03:01:00Z | 2026-12-16T04:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| CLO | 1 | futures | KuCoin | CLOUSDTM | taker_buy_sell_usd | — | 2026-12-15T03:01:00Z | 2026-12-16T04:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| CLO | 1 | futures | KuCoin | CLOUSDTM | orderbook_ask_bids | range=1 | 2026-12-15T03:01:00Z | 2026-12-16T04:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| CLO | 1 | futures | KuCoin | CLOUSDTM | orderbook_ask_bids | range=2 | 2026-12-15T03:02:00Z | 2026-12-16T04:00:00Z | 1499 | 1 | 0 | 0 | 0 |
+| CLO | 1 | futures | KuCoin | CLOUSDTM | orderbook_ask_bids | range=5 | 2026-12-15T03:02:00Z | 2026-12-16T04:00:00Z | 1499 | 1 | 0 | 0 | 0 |
+| CLO | 1 | futures | KuCoin | CLOUSDTM | orderbook_ask_bids | range=10 | 2026-12-15T03:02:00Z | 2026-12-16T04:00:00Z | 1499 | 1 | 0 | 0 | 0 |
+| CLO | 1 | futures | MEXC | CLO_USDT | price_ohlc | — | 2026-12-15T03:01:00Z | 2026-12-16T04:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| CLO | 1 | futures | MEXC | CLO_USDT | open_interest_ohlc_usd | — | 2026-12-15T03:01:00Z | 2026-12-16T04:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| CLO | 1 | futures | MEXC | CLO_USDT | liquidation_usd | — | 2026-12-15T03:01:00Z | 2026-12-16T04:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| CLO | 1 | futures | MEXC | CLO_USDT | taker_buy_sell_usd | — | 2026-12-15T03:01:00Z | 2026-12-16T04:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| CLO | 1 | futures | MEXC | CLO_USDT | orderbook_ask_bids | range=1 | 2026-12-15T03:02:00Z | 2026-12-16T04:00:00Z | 1499 | 1 | 0 | 0 | 0 |
+| CLO | 1 | futures | MEXC | CLO_USDT | orderbook_ask_bids | range=2 | 2026-12-15T03:02:00Z | 2026-12-16T04:00:00Z | 1499 | 1 | 0 | 0 | 0 |
+| CLO | 1 | futures | MEXC | CLO_USDT | orderbook_ask_bids | range=5 | 2026-12-15T03:02:00Z | 2026-12-16T04:00:00Z | 1499 | 1 | 0 | 0 | 0 |
+| CLO | 1 | futures | MEXC | CLO_USDT | orderbook_ask_bids | range=10 | 2026-12-15T03:02:00Z | 2026-12-16T04:00:00Z | 1499 | 1 | 0 | 0 | 0 |
+| CLO | 1 | spot | Binance Alpha | CLO_USDT | price_ohlc | — | 2026-12-15T03:34:00Z | 2026-12-16T04:00:00Z | 1467 | 33 | 0 | 0 | 0 |
+| CLO | 1 | spot | Binance Alpha | CLO_USDT | taker_buy_sell_usd | — | 2026-12-15T03:34:00Z | 2026-12-16T03:59:00Z | 170 | 33 | 0 | 0 | 0 |
+| CLO | 1 | spot | Binance Alpha | CLO_USDT | orderbook_ask_bids | range=1 | — | — | 0 | no data | 2 | 0 | 0 |
+| CLO | 1 | spot | Binance Alpha | CLO_USDT | orderbook_ask_bids | range=2 | — | — | 0 | no data | 2 | 0 | 0 |
+| CLO | 1 | spot | Binance Alpha | CLO_USDT | orderbook_ask_bids | range=5 | — | — | 0 | no data | 2 | 0 | 0 |
+| CLO | 1 | spot | Binance Alpha | CLO_USDT | orderbook_ask_bids | range=10 | — | — | 0 | no data | 2 | 0 | 0 |
+| CLO | 1 | spot | Binance Alpha | CLO_USDC | price_ohlc | — | 2026-12-15T04:12:00Z | 2026-12-16T04:00:00Z | 1429 | 71 | 0 | 0 | 0 |
+| CLO | 1 | spot | Binance Alpha | CLO_USDC | taker_buy_sell_usd | — | 2026-12-15T04:12:00Z | 2026-12-16T01:37:00Z | 6 | 71 | 0 | 0 | 0 |
+| CLO | 1 | spot | Binance Alpha | CLO_USDC | orderbook_ask_bids | range=1 | — | — | 0 | no data | 2 | 0 | 0 |
+| CLO | 1 | spot | Binance Alpha | CLO_USDC | orderbook_ask_bids | range=2 | — | — | 0 | no data | 2 | 0 | 0 |
+| CLO | 1 | spot | Binance Alpha | CLO_USDC | orderbook_ask_bids | range=5 | — | — | 0 | no data | 2 | 0 | 0 |
+| CLO | 1 | spot | Binance Alpha | CLO_USDC | orderbook_ask_bids | range=10 | — | — | 0 | no data | 2 | 0 | 0 |
 
 ## Unsupported markets
 
