@@ -2,7 +2,7 @@
 
 - Branch: https://github.replit.internal/ukdarya-netizen/altbullet-scanner/tree/leaders-1m-1217/reports/leaders-1m-1217
 - Snapshot started: 2026-12-17T14:20:56.873187+00:00
-- Last update: 2026-12-17T14:28:25Z
+- Last update: 2026-12-17T14:28:55Z
 - Timezone: UTC; each requested window starts 3 hours before the supplied signal time and ends 1 hour after it (end exclusive).
 - Source: saved CoinGlass `supported-exchange-pairs` responses, reused without an extra lookup; raw responses are in `supported_exchange_pairs_raw.jsonl.gz`.
 - For each coin and market, one preferred instrument is used per supported exchange: futures prefer non-expiring then USDT/USDC/USD; spot prefers USDT/USDC/USD. Project aliases are applied from `cg-symbol-alias.ts` (OPENEDEN → EDEN).
@@ -36,6 +36,8 @@
 | MONTRA | futures | MEXC | MONTRA_USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
 | MONTRA | futures | MEXC | MONTRA_USDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
 | MONTRA | spot | none | — | not_supported | — | — | — | 0 | 0 | 0 |
+
+No requested window start required adjustment to the rolling API cutoff.
 
 ## Files and hashes
 
