@@ -2,7 +2,7 @@
 
 - Branch: https://github.com/ukdarya-netizen/altbullet-scanner/tree/leaders-1m-24h-1217/reports/leaders-1m-24h-1217
 - Source branch: https://github.com/ukdarya-netizen/altbullet-scanner/tree/leaders-1m-1217/reports/leaders-1m-1217
-- Last README update: 2026-12-17T16:56:30.269Z
+- Last README update: 2026-12-17T17:10:29.185Z
 - Timezone: UTC. For each event, the requested range is `[event − 24h, event + 1h)`; each API request uses the half-open `start_time`/`end_time` range in milliseconds.
 - Source pairs: reused the saved raw `supported_exchange_pairs` responses; no new pair lookup and no production database query.
 - Saved pair-list SHA-256: `89aebe64bcc2`. Every listed instrument is queried independently; the response header and raw body are retained, with only the secret header redacted as [REDACTED].
@@ -24,8 +24,9 @@
 | MIRANETWORK | 1 | 2026-12-14T00:35:00Z | 2026-12-13T00:35:00Z | 2026-12-14T01:35:00Z | 10 | 6 | 239 | 5.38 MiB | `miranetwork.jsonl.gz` | `5a8c8c4796ce` |
 | MIRANETWORK | 2 | 2026-12-14T14:14:00Z | 2026-12-13T14:14:00Z | 2026-12-14T15:14:00Z | 10 | 6 | 232 | 5.38 MiB | `miranetwork.jsonl.gz` | `5a8c8c4796ce` |
 | OPENEDEN | 1 | 2026-12-14T22:12:00Z | 2026-12-13T22:12:00Z | 2026-12-14T23:12:00Z | 11 | 4 | 225 | 2.93 MiB | `openeden.jsonl.gz` | `c8edde7075c9` |
+| FRAX | 1 | 2026-12-15T07:01:00Z | 2026-12-14T07:01:00Z | 2026-12-15T08:01:00Z | 11 | 4 | 231 | 1.85 MiB | `frax.jsonl.gz` | `d161676a759f` |
 
-Pending in requested order: FRAX, ARK, POWER, BASED, CLO, SENT, AGENC, B2, AEON, NOT.
+Pending in requested order: ARK, POWER, BASED, CLO, SENT, AGENC, B2, AEON, NOT.
 
 ## Per-series results
 
@@ -703,6 +704,118 @@ Pending in requested order: FRAX, ARK, POWER, BASED, CLO, SENT, AGENC, B2, AEON,
 | OPENEDEN | 1 | spot | Upbit | EDEN-USDT | orderbook_ask_bids | range=2 | — | — | 0 | no data | 2 | 0 | 0 |
 | OPENEDEN | 1 | spot | Upbit | EDEN-USDT | orderbook_ask_bids | range=5 | — | — | 0 | no data | 2 | 0 | 0 |
 | OPENEDEN | 1 | spot | Upbit | EDEN-USDT | orderbook_ask_bids | range=10 | — | — | 0 | no data | 2 | 0 | 0 |
+| FRAX | 1 | futures | Aster | FRAXUSDT | price_ohlc | — | 2026-12-14T07:01:00Z | 2026-12-15T08:00:00Z | 1206 | 0 | 0 | 0 | 0 |
+| FRAX | 1 | futures | Aster | FRAXUSDT | open_interest_ohlc_usd | — | 2026-12-14T07:01:00Z | 2026-12-15T08:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| FRAX | 1 | futures | Aster | FRAXUSDT | liquidation_usd | — | 2026-12-14T07:01:00Z | 2026-12-15T08:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| FRAX | 1 | futures | Aster | FRAXUSDT | taker_buy_sell_usd | — | 2026-12-14T07:01:00Z | 2026-12-15T08:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| FRAX | 1 | futures | Aster | FRAXUSDT | orderbook_ask_bids | range=1 | 2026-12-14T07:03:00Z | 2026-12-15T08:00:00Z | 1498 | 2 | 0 | 0 | 0 |
+| FRAX | 1 | futures | Aster | FRAXUSDT | orderbook_ask_bids | range=2 | 2026-12-14T07:03:00Z | 2026-12-15T08:00:00Z | 1498 | 2 | 0 | 0 | 0 |
+| FRAX | 1 | futures | Aster | FRAXUSDT | orderbook_ask_bids | range=5 | 2026-12-14T07:03:00Z | 2026-12-15T08:00:00Z | 1498 | 2 | 0 | 0 | 0 |
+| FRAX | 1 | futures | Aster | FRAXUSDT | orderbook_ask_bids | range=10 | 2026-12-14T07:03:00Z | 2026-12-15T08:00:00Z | 1498 | 2 | 0 | 0 | 0 |
+| FRAX | 1 | futures | Binance | FRAXUSDT | price_ohlc | — | 2026-12-14T07:01:00Z | 2026-12-15T08:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| FRAX | 1 | futures | Binance | FRAXUSDT | open_interest_ohlc_usd | — | 2026-12-14T07:01:00Z | 2026-12-15T08:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| FRAX | 1 | futures | Binance | FRAXUSDT | liquidation_usd | — | 2026-12-14T07:01:00Z | 2026-12-15T08:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| FRAX | 1 | futures | Binance | FRAXUSDT | taker_buy_sell_usd | — | 2026-12-14T07:01:00Z | 2026-12-15T08:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| FRAX | 1 | futures | Binance | FRAXUSDT | orderbook_ask_bids | range=1 | 2026-12-14T07:01:00Z | 2026-12-15T08:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| FRAX | 1 | futures | Binance | FRAXUSDT | orderbook_ask_bids | range=2 | 2026-12-14T07:03:00Z | 2026-12-15T08:00:00Z | 1498 | 2 | 0 | 0 | 0 |
+| FRAX | 1 | futures | Binance | FRAXUSDT | orderbook_ask_bids | range=5 | 2026-12-14T07:03:00Z | 2026-12-15T08:00:00Z | 1498 | 2 | 0 | 0 | 0 |
+| FRAX | 1 | futures | Binance | FRAXUSDT | orderbook_ask_bids | range=10 | 2026-12-14T07:01:00Z | 2026-12-15T08:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| FRAX | 1 | futures | BingX | FRAX-USDT | price_ohlc | — | 2026-12-14T07:01:00Z | 2026-12-15T08:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| FRAX | 1 | futures | BingX | FRAX-USDT | open_interest_ohlc_usd | — | 2026-12-14T07:01:00Z | 2026-12-15T08:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| FRAX | 1 | futures | BingX | FRAX-USDT | liquidation_usd | — | 2026-12-14T07:01:00Z | 2026-12-15T08:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| FRAX | 1 | futures | BingX | FRAX-USDT | taker_buy_sell_usd | — | 2026-12-14T07:01:00Z | 2026-12-15T08:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| FRAX | 1 | futures | BingX | FRAX-USDT | orderbook_ask_bids | range=1 | 2026-12-14T07:03:00Z | 2026-12-15T08:00:00Z | 1498 | 2 | 0 | 0 | 0 |
+| FRAX | 1 | futures | BingX | FRAX-USDT | orderbook_ask_bids | range=2 | 2026-12-14T07:03:00Z | 2026-12-15T08:00:00Z | 1498 | 2 | 0 | 0 | 0 |
+| FRAX | 1 | futures | BingX | FRAX-USDT | orderbook_ask_bids | range=5 | 2026-12-14T07:03:00Z | 2026-12-15T08:00:00Z | 1498 | 2 | 0 | 0 | 0 |
+| FRAX | 1 | futures | BingX | FRAX-USDT | orderbook_ask_bids | range=10 | 2026-12-14T07:03:00Z | 2026-12-15T08:00:00Z | 1498 | 2 | 0 | 0 | 0 |
+| FRAX | 1 | futures | Bitget | FRAXUSDT_UMCBL | price_ohlc | — | 2026-12-14T07:03:00Z | 2026-12-15T08:00:00Z | 1498 | 2 | 0 | 0 | 0 |
+| FRAX | 1 | futures | Bitget | FRAXUSDT_UMCBL | open_interest_ohlc_usd | — | 2026-12-14T07:01:00Z | 2026-12-15T08:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| FRAX | 1 | futures | Bitget | FRAXUSDT_UMCBL | liquidation_usd | — | 2026-12-14T07:01:00Z | 2026-12-15T08:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| FRAX | 1 | futures | Bitget | FRAXUSDT_UMCBL | taker_buy_sell_usd | — | 2026-12-14T07:01:00Z | 2026-12-15T08:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| FRAX | 1 | futures | Bitget | FRAXUSDT_UMCBL | orderbook_ask_bids | range=1 | 2026-12-14T07:03:00Z | 2026-12-15T08:00:00Z | 1498 | 2 | 0 | 0 | 0 |
+| FRAX | 1 | futures | Bitget | FRAXUSDT_UMCBL | orderbook_ask_bids | range=2 | 2026-12-14T07:03:00Z | 2026-12-15T08:00:00Z | 1498 | 2 | 0 | 0 | 0 |
+| FRAX | 1 | futures | Bitget | FRAXUSDT_UMCBL | orderbook_ask_bids | range=5 | 2026-12-14T07:03:00Z | 2026-12-15T08:00:00Z | 1498 | 2 | 0 | 0 | 0 |
+| FRAX | 1 | futures | Bitget | FRAXUSDT_UMCBL | orderbook_ask_bids | range=10 | 2026-12-14T07:03:00Z | 2026-12-15T08:00:00Z | 1498 | 2 | 0 | 0 | 0 |
+| FRAX | 1 | futures | Bitunix | FRAXUSDT | price_ohlc | — | 2026-12-14T07:01:00Z | 2026-12-15T08:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| FRAX | 1 | futures | Bitunix | FRAXUSDT | open_interest_ohlc_usd | — | 2026-12-14T07:01:00Z | 2026-12-15T08:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| FRAX | 1 | futures | Bitunix | FRAXUSDT | liquidation_usd | — | 2026-12-14T07:01:00Z | 2026-12-15T08:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| FRAX | 1 | futures | Bitunix | FRAXUSDT | taker_buy_sell_usd | — | 2026-12-14T07:01:00Z | 2026-12-15T08:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| FRAX | 1 | futures | Bitunix | FRAXUSDT | orderbook_ask_bids | range=1 | 2026-12-14T07:03:00Z | 2026-12-15T08:00:00Z | 1498 | 2 | 0 | 0 | 0 |
+| FRAX | 1 | futures | Bitunix | FRAXUSDT | orderbook_ask_bids | range=2 | 2026-12-14T07:03:00Z | 2026-12-15T08:00:00Z | 1498 | 2 | 0 | 0 | 0 |
+| FRAX | 1 | futures | Bitunix | FRAXUSDT | orderbook_ask_bids | range=5 | 2026-12-14T07:03:00Z | 2026-12-15T08:00:00Z | 1498 | 2 | 0 | 0 | 0 |
+| FRAX | 1 | futures | Bitunix | FRAXUSDT | orderbook_ask_bids | range=10 | 2026-12-14T07:03:00Z | 2026-12-15T08:00:00Z | 1498 | 2 | 0 | 0 | 0 |
+| FRAX | 1 | futures | Crypto.com | FRAXUSD-PERP | price_ohlc | — | — | — | 0 | no data | 2 | 0 | 0 |
+| FRAX | 1 | futures | Crypto.com | FRAXUSD-PERP | open_interest_ohlc_usd | — | 2026-12-14T07:01:00Z | 2026-12-15T08:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| FRAX | 1 | futures | Crypto.com | FRAXUSD-PERP | liquidation_usd | — | 2026-12-14T07:01:00Z | 2026-12-15T08:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| FRAX | 1 | futures | Crypto.com | FRAXUSD-PERP | taker_buy_sell_usd | — | 2026-12-14T07:01:00Z | 2026-12-15T08:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| FRAX | 1 | futures | Crypto.com | FRAXUSD-PERP | orderbook_ask_bids | range=1 | — | — | 0 | no data | 2 | 0 | 0 |
+| FRAX | 1 | futures | Crypto.com | FRAXUSD-PERP | orderbook_ask_bids | range=2 | — | — | 0 | no data | 2 | 0 | 0 |
+| FRAX | 1 | futures | Crypto.com | FRAXUSD-PERP | orderbook_ask_bids | range=5 | — | — | 0 | no data | 2 | 0 | 0 |
+| FRAX | 1 | futures | Crypto.com | FRAXUSD-PERP | orderbook_ask_bids | range=10 | — | — | 0 | no data | 2 | 0 | 0 |
+| FRAX | 1 | futures | Gate | FRAX_USDT | price_ohlc | — | 2026-12-14T07:01:00Z | 2026-12-15T08:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| FRAX | 1 | futures | Gate | FRAX_USDT | open_interest_ohlc_usd | — | 2026-12-14T07:01:00Z | 2026-12-15T08:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| FRAX | 1 | futures | Gate | FRAX_USDT | liquidation_usd | — | 2026-12-14T07:01:00Z | 2026-12-15T08:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| FRAX | 1 | futures | Gate | FRAX_USDT | taker_buy_sell_usd | — | 2026-12-14T07:01:00Z | 2026-12-15T08:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| FRAX | 1 | futures | Gate | FRAX_USDT | orderbook_ask_bids | range=1 | 2026-12-14T07:07:00Z | 2026-12-15T08:00:00Z | 1494 | 6 | 0 | 0 | 0 |
+| FRAX | 1 | futures | Gate | FRAX_USDT | orderbook_ask_bids | range=2 | 2026-12-14T07:07:00Z | 2026-12-15T08:00:00Z | 1494 | 6 | 0 | 0 | 0 |
+| FRAX | 1 | futures | Gate | FRAX_USDT | orderbook_ask_bids | range=5 | 2026-12-14T07:07:00Z | 2026-12-15T08:00:00Z | 1494 | 6 | 0 | 0 | 0 |
+| FRAX | 1 | futures | Gate | FRAX_USDT | orderbook_ask_bids | range=10 | 2026-12-14T07:07:00Z | 2026-12-15T08:00:00Z | 1494 | 6 | 0 | 0 | 0 |
+| FRAX | 1 | futures | Hotcoin | FRAXUSDT | price_ohlc | — | — | — | 0 | no data | 2 | 0 | 0 |
+| FRAX | 1 | futures | Hotcoin | FRAXUSDT | open_interest_ohlc_usd | — | — | — | 0 | no data | 2 | 0 | 0 |
+| FRAX | 1 | futures | Hotcoin | FRAXUSDT | liquidation_usd | — | — | — | 0 | no data | 2 | 0 | 0 |
+| FRAX | 1 | futures | Hotcoin | FRAXUSDT | taker_buy_sell_usd | — | — | — | 0 | no data | 2 | 0 | 0 |
+| FRAX | 1 | futures | Hotcoin | FRAXUSDT | orderbook_ask_bids | range=1 | — | — | 0 | no data | 2 | 0 | 0 |
+| FRAX | 1 | futures | Hotcoin | FRAXUSDT | orderbook_ask_bids | range=2 | — | — | 0 | no data | 2 | 0 | 0 |
+| FRAX | 1 | futures | Hotcoin | FRAXUSDT | orderbook_ask_bids | range=5 | — | — | 0 | no data | 2 | 0 | 0 |
+| FRAX | 1 | futures | Hotcoin | FRAXUSDT | orderbook_ask_bids | range=10 | — | — | 0 | no data | 2 | 0 | 0 |
+| FRAX | 1 | futures | KuCoin | FRAXUSDTM | price_ohlc | — | 2026-12-14T07:54:00Z | 2026-12-15T08:00:00Z | 1447 | 53 | 0 | 0 | 0 |
+| FRAX | 1 | futures | KuCoin | FRAXUSDTM | open_interest_ohlc_usd | — | 2026-12-14T07:01:00Z | 2026-12-15T08:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| FRAX | 1 | futures | KuCoin | FRAXUSDTM | liquidation_usd | — | 2026-12-14T07:01:00Z | 2026-12-15T08:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| FRAX | 1 | futures | KuCoin | FRAXUSDTM | taker_buy_sell_usd | — | 2026-12-14T07:01:00Z | 2026-12-15T08:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| FRAX | 1 | futures | KuCoin | FRAXUSDTM | orderbook_ask_bids | range=1 | 2026-12-14T07:01:00Z | 2026-12-15T08:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| FRAX | 1 | futures | KuCoin | FRAXUSDTM | orderbook_ask_bids | range=2 | 2026-12-14T09:05:00Z | 2026-12-15T08:00:00Z | 1376 | 124 | 0 | 0 | 0 |
+| FRAX | 1 | futures | KuCoin | FRAXUSDTM | orderbook_ask_bids | range=5 | 2026-12-14T09:05:00Z | 2026-12-15T08:00:00Z | 1376 | 124 | 0 | 0 | 0 |
+| FRAX | 1 | futures | KuCoin | FRAXUSDTM | orderbook_ask_bids | range=10 | 2026-12-14T09:05:00Z | 2026-12-15T08:00:00Z | 1376 | 124 | 0 | 0 | 0 |
+| FRAX | 1 | futures | LBank | FRAXUSDT | price_ohlc | — | — | — | 0 | no data | 2 | 0 | 0 |
+| FRAX | 1 | futures | LBank | FRAXUSDT | open_interest_ohlc_usd | — | — | — | 0 | no data | 2 | 0 | 0 |
+| FRAX | 1 | futures | LBank | FRAXUSDT | liquidation_usd | — | 2026-12-14T07:01:00Z | 2026-12-15T08:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| FRAX | 1 | futures | LBank | FRAXUSDT | taker_buy_sell_usd | — | 2026-12-14T07:01:00Z | 2026-12-15T08:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| FRAX | 1 | futures | LBank | FRAXUSDT | orderbook_ask_bids | range=1 | 2026-12-14T07:03:00Z | 2026-12-15T08:00:00Z | 1498 | 2 | 0 | 0 | 0 |
+| FRAX | 1 | futures | LBank | FRAXUSDT | orderbook_ask_bids | range=2 | 2026-12-14T07:03:00Z | 2026-12-15T08:00:00Z | 1498 | 2 | 0 | 0 | 0 |
+| FRAX | 1 | futures | LBank | FRAXUSDT | orderbook_ask_bids | range=5 | 2026-12-14T07:03:00Z | 2026-12-15T08:00:00Z | 1498 | 2 | 0 | 0 | 0 |
+| FRAX | 1 | futures | LBank | FRAXUSDT | orderbook_ask_bids | range=10 | 2026-12-14T07:03:00Z | 2026-12-15T08:00:00Z | 1498 | 2 | 0 | 0 | 2 |
+| FRAX | 1 | futures | MEXC | FRAX_USDT | price_ohlc | — | 2026-12-14T07:01:00Z | 2026-12-15T08:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| FRAX | 1 | futures | MEXC | FRAX_USDT | open_interest_ohlc_usd | — | 2026-12-14T07:01:00Z | 2026-12-15T08:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| FRAX | 1 | futures | MEXC | FRAX_USDT | liquidation_usd | — | 2026-12-14T07:01:00Z | 2026-12-15T08:00:00Z | 1500 | 0 | 0 | 0 | 1 |
+| FRAX | 1 | futures | MEXC | FRAX_USDT | taker_buy_sell_usd | — | 2026-12-14T07:01:00Z | 2026-12-15T08:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| FRAX | 1 | futures | MEXC | FRAX_USDT | orderbook_ask_bids | range=1 | 2026-12-14T07:03:00Z | 2026-12-15T08:00:00Z | 1498 | 2 | 0 | 0 | 1 |
+| FRAX | 1 | futures | MEXC | FRAX_USDT | orderbook_ask_bids | range=2 | 2026-12-14T07:03:00Z | 2026-12-15T08:00:00Z | 1498 | 2 | 0 | 0 | 0 |
+| FRAX | 1 | futures | MEXC | FRAX_USDT | orderbook_ask_bids | range=5 | 2026-12-14T07:03:00Z | 2026-12-15T08:00:00Z | 1498 | 2 | 0 | 0 | 0 |
+| FRAX | 1 | futures | MEXC | FRAX_USDT | orderbook_ask_bids | range=10 | 2026-12-14T07:03:00Z | 2026-12-15T08:00:00Z | 1498 | 2 | 0 | 0 | 1 |
+| FRAX | 1 | spot | Binance | FRAXUSDT | price_ohlc | — | 2026-12-14T07:01:00Z | 2026-12-15T08:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| FRAX | 1 | spot | Binance | FRAXUSDT | taker_buy_sell_usd | — | 2026-12-14T07:01:00Z | 2026-12-15T08:00:00Z | 360 | 0 | 0 | 0 | 0 |
+| FRAX | 1 | spot | Binance | FRAXUSDT | orderbook_ask_bids | range=1 | 2026-12-14T07:01:00Z | 2026-12-15T08:00:00Z | 1500 | 0 | 0 | 0 | 0 |
+| FRAX | 1 | spot | Binance | FRAXUSDT | orderbook_ask_bids | range=2 | 2026-12-14T07:02:00Z | 2026-12-15T08:00:00Z | 1499 | 1 | 0 | 0 | 0 |
+| FRAX | 1 | spot | Binance | FRAXUSDT | orderbook_ask_bids | range=5 | 2026-12-14T07:02:00Z | 2026-12-15T08:00:00Z | 1499 | 1 | 0 | 0 | 0 |
+| FRAX | 1 | spot | Binance | FRAXUSDT | orderbook_ask_bids | range=10 | 2026-12-14T07:02:00Z | 2026-12-15T08:00:00Z | 1499 | 1 | 0 | 0 | 1 |
+| FRAX | 1 | spot | Bybit | FRAXUSDT | price_ohlc | — | 2026-12-14T08:25:00Z | 2026-12-15T08:00:00Z | 1416 | 84 | 0 | 0 | 0 |
+| FRAX | 1 | spot | Bybit | FRAXUSDT | taker_buy_sell_usd | — | 2026-12-14T08:25:00Z | 2026-12-15T05:57:00Z | 35 | 84 | 0 | 0 | 0 |
+| FRAX | 1 | spot | Bybit | FRAXUSDT | orderbook_ask_bids | range=1 | 2026-12-14T07:01:00Z | 2026-12-15T08:00:00Z | 1500 | 0 | 0 | 0 | 1 |
+| FRAX | 1 | spot | Bybit | FRAXUSDT | orderbook_ask_bids | range=2 | 2026-12-14T07:02:00Z | 2026-12-15T08:00:00Z | 1499 | 1 | 0 | 0 | 0 |
+| FRAX | 1 | spot | Bybit | FRAXUSDT | orderbook_ask_bids | range=5 | 2026-12-14T07:02:00Z | 2026-12-15T08:00:00Z | 1499 | 1 | 0 | 0 | 0 |
+| FRAX | 1 | spot | Bybit | FRAXUSDT | orderbook_ask_bids | range=10 | 2026-12-14T07:02:00Z | 2026-12-15T08:00:00Z | 1499 | 1 | 0 | 0 | 0 |
+| FRAX | 1 | spot | Crypto.com | FRAX_USD | price_ohlc | — | — | — | 0 | no data | 2 | 0 | 0 |
+| FRAX | 1 | spot | Crypto.com | FRAX_USD | taker_buy_sell_usd | — | — | — | 0 | no data | 2 | 0 | 0 |
+| FRAX | 1 | spot | Crypto.com | FRAX_USD | orderbook_ask_bids | range=1 | 2026-12-14T07:02:00Z | 2026-12-15T08:00:00Z | 1499 | 1 | 0 | 0 | 0 |
+| FRAX | 1 | spot | Crypto.com | FRAX_USD | orderbook_ask_bids | range=2 | 2026-12-14T07:02:00Z | 2026-12-15T08:00:00Z | 1499 | 1 | 0 | 0 | 0 |
+| FRAX | 1 | spot | Crypto.com | FRAX_USD | orderbook_ask_bids | range=5 | 2026-12-14T07:02:00Z | 2026-12-15T08:00:00Z | 1499 | 1 | 0 | 0 | 0 |
+| FRAX | 1 | spot | Crypto.com | FRAX_USD | orderbook_ask_bids | range=10 | 2026-12-14T07:02:00Z | 2026-12-15T08:00:00Z | 1499 | 1 | 0 | 0 | 0 |
+| FRAX | 1 | spot | Gate | FRAX_USDT | price_ohlc | — | 2026-12-14T08:45:00Z | 2026-12-15T08:00:00Z | 1223 | 104 | 0 | 0 | 0 |
+| FRAX | 1 | spot | Gate | FRAX_USDT | taker_buy_sell_usd | — | 2026-12-14T08:45:00Z | 2026-12-15T02:34:00Z | 15 | 104 | 0 | 0 | 0 |
+| FRAX | 1 | spot | Gate | FRAX_USDT | orderbook_ask_bids | range=1 | 2026-12-14T07:02:00Z | 2026-12-15T08:00:00Z | 1499 | 1 | 0 | 0 | 0 |
+| FRAX | 1 | spot | Gate | FRAX_USDT | orderbook_ask_bids | range=2 | 2026-12-14T07:02:00Z | 2026-12-15T08:00:00Z | 1499 | 1 | 0 | 0 | 0 |
+| FRAX | 1 | spot | Gate | FRAX_USDT | orderbook_ask_bids | range=5 | 2026-12-14T07:02:00Z | 2026-12-15T08:00:00Z | 1499 | 1 | 0 | 0 | 0 |
+| FRAX | 1 | spot | Gate | FRAX_USDT | orderbook_ask_bids | range=10 | 2026-12-14T07:02:00Z | 2026-12-15T08:00:00Z | 1499 | 1 | 0 | 0 | 0 |
 
 ## Unsupported markets
 
