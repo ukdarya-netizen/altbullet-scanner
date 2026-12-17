@@ -2,7 +2,7 @@
 
 - Branch: https://github.com/ukdarya-netizen/altbullet-scanner/tree/leaders-1m-1217/reports/leaders-1m-1217
 - Snapshot started: 2026-12-17T14:20:56.873187+00:00
-- Last update: 2026-12-17T14:34:56Z
+- Last update: 2026-12-17T14:37:00Z
 - Timezone: UTC; each requested window starts 3 hours before the supplied signal time and ends 1 hour after it (end exclusive).
 - Source: saved CoinGlass `supported-exchange-pairs` responses, reused without an extra lookup; raw responses are in `supported_exchange_pairs_raw.jsonl.gz`.
 - GATO and ICEBERG are intentionally omitted as requested because their data is no longer available.
@@ -22,6 +22,7 @@
 | OPENEDEN | 2026-12-14T22:00:00Z | 2026-12-14 19:00:00 UTC | 2026-12-14 23:00:00 UTC | 11 | 11 | 4 | 4 | 105 | `openeden.jsonl.gz` | `82a1c22d98c7` |
 | BROK | 2026-12-15T01:00:00Z | 2026-12-14 22:00:00 UTC | 2026-12-15 02:00:00 UTC | 2 | 2 | 0 | 0 | 12 | `brok.jsonl.gz` | `aba74691ae9b` |
 | FRAX | 2026-12-15T09:30:00Z | 2026-12-15 06:30:00 UTC | 2026-12-15 10:30:00 UTC | 11 | 11 | 4 | 4 | 91 | `frax.jsonl.gz` | `4db059848449` |
+| ARK | 2026-12-15T13:45:00Z | 2026-12-15 10:45:00 UTC | 2026-12-15 14:45:00 UTC | 14 | 14 | 4 | 4 | 109 | `ark.jsonl.gz` | `02e5ab5e66b6` |
 
 ## Per-series results
 
@@ -232,6 +233,96 @@
 | FRAX | futures | MEXC | FRAX_USDT | taker | — | 2026-12-15 06:30:00 UTC | 2026-12-15 10:29:00 UTC | 240 | 0 | 0 |
 | FRAX | futures | MEXC | FRAX_USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
 | FRAX | futures | MEXC | FRAX_USDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| ARK | spot | Binance | ARKUSDT | orderbook | range=1 | 2026-12-15 10:45:00 UTC | 2026-12-15 14:44:00 UTC | 240 | 0 | 0 |
+| ARK | spot | Binance | ARKUSDT | orderbook | range=2 | 2026-12-15 10:45:00 UTC | 2026-12-15 14:44:00 UTC | 240 | 0 | 0 |
+| ARK | spot | Binance | ARKUSDT | taker | — | 2026-12-15 10:45:00 UTC | 2026-12-15 14:44:00 UTC | 184 | 0 | 0 |
+| ARK | spot | Binance | ARKUSDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| ARK | spot | Binance | ARKUSDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| ARK | spot | Crypto.com | ARK_USD | orderbook | range=1 | 2026-12-15 12:49:00 UTC | 2026-12-15 14:44:00 UTC | 116 | 1 | 0 |
+| ARK | spot | Crypto.com | ARK_USD | orderbook | range=2 | 2026-12-15 12:49:00 UTC | 2026-12-15 14:44:00 UTC | 116 | 1 | 0 |
+| ARK | spot | Crypto.com | ARK_USD | taker | — | — | — | 0 | 1 | 0 |
+| ARK | spot | Crypto.com | ARK_USD | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| ARK | spot | Crypto.com | ARK_USD | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| ARK | spot | Gate | ARK_USDT | orderbook | range=1 | 2026-12-15 10:45:00 UTC | 2026-12-15 14:44:00 UTC | 240 | 0 | 0 |
+| ARK | spot | Gate | ARK_USDT | orderbook | range=2 | 2026-12-15 10:45:00 UTC | 2026-12-15 14:44:00 UTC | 240 | 0 | 0 |
+| ARK | spot | Gate | ARK_USDT | taker | — | 2026-12-15 11:00:00 UTC | 2026-12-15 14:44:00 UTC | 108 | 1 | 0 |
+| ARK | spot | Gate | ARK_USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| ARK | spot | Gate | ARK_USDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| ARK | spot | Upbit | ARK-KRW | orderbook | range=1 | 2026-12-15 10:45:00 UTC | 2026-12-15 14:44:00 UTC | 240 | 0 | 0 |
+| ARK | spot | Upbit | ARK-KRW | orderbook | range=2 | 2026-12-15 10:45:00 UTC | 2026-12-15 14:44:00 UTC | 240 | 0 | 0 |
+| ARK | spot | Upbit | ARK-KRW | taker | — | 2026-12-15 10:45:00 UTC | 2026-12-15 14:44:00 UTC | 145 | 0 | 0 |
+| ARK | spot | Upbit | ARK-KRW | large_limit | state=2 | 2026-12-15 14:00:39 UTC | 2026-12-15 14:00:39 UTC | 1 | 1 | 0 |
+| ARK | spot | Upbit | ARK-KRW | large_limit | state=3 | 2026-12-15 10:46:21 UTC | 2026-12-15 14:03:06 UTC | 17 | 1 | 0 |
+| ARK | futures | Aster | ARKUSDT | orderbook | range=1 | — | — | 0 | 1 | 0 |
+| ARK | futures | Aster | ARKUSDT | orderbook | range=2 | — | — | 0 | 1 | 0 |
+| ARK | futures | Aster | ARKUSDT | taker | — | — | — | 0 | 1 | 0 |
+| ARK | futures | Aster | ARKUSDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| ARK | futures | Aster | ARKUSDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| ARK | futures | Binance | ARKUSDT | orderbook | range=1 | 2026-12-15 10:45:00 UTC | 2026-12-15 14:44:00 UTC | 240 | 0 | 0 |
+| ARK | futures | Binance | ARKUSDT | orderbook | range=2 | 2026-12-15 10:45:00 UTC | 2026-12-15 14:44:00 UTC | 240 | 0 | 0 |
+| ARK | futures | Binance | ARKUSDT | taker | — | 2026-12-15 10:45:00 UTC | 2026-12-15 14:44:00 UTC | 240 | 0 | 0 |
+| ARK | futures | Binance | ARKUSDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| ARK | futures | Binance | ARKUSDT | large_limit | state=3 | 2026-12-15 14:39:10 UTC | 2026-12-15 14:40:15 UTC | 2 | 1 | 0 |
+| ARK | futures | BingX | ARK-USDT | orderbook | range=1 | 2026-12-15 10:45:00 UTC | 2026-12-15 14:44:00 UTC | 240 | 0 | 0 |
+| ARK | futures | BingX | ARK-USDT | orderbook | range=2 | 2026-12-15 10:45:00 UTC | 2026-12-15 14:44:00 UTC | 240 | 0 | 0 |
+| ARK | futures | BingX | ARK-USDT | taker | — | 2026-12-15 10:45:00 UTC | 2026-12-15 14:44:00 UTC | 240 | 0 | 0 |
+| ARK | futures | BingX | ARK-USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| ARK | futures | BingX | ARK-USDT | large_limit | state=3 | 2026-12-15 10:45:52 UTC | 2026-12-15 14:43:32 UTC | 245 | 0 | 0 |
+| ARK | futures | Bitget | ARKUSDT_UMCBL | orderbook | range=1 | 2026-12-15 10:45:00 UTC | 2026-12-15 14:44:00 UTC | 240 | 0 | 0 |
+| ARK | futures | Bitget | ARKUSDT_UMCBL | orderbook | range=2 | 2026-12-15 10:45:00 UTC | 2026-12-15 14:44:00 UTC | 240 | 0 | 0 |
+| ARK | futures | Bitget | ARKUSDT_UMCBL | taker | — | 2026-12-15 10:46:00 UTC | 2026-12-15 14:44:00 UTC | 136 | 0 | 0 |
+| ARK | futures | Bitget | ARKUSDT_UMCBL | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| ARK | futures | Bitget | ARKUSDT_UMCBL | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| ARK | futures | Bitunix | ARKUSDT | orderbook | range=1 | 2026-12-15 10:45:00 UTC | 2026-12-15 14:44:00 UTC | 240 | 0 | 0 |
+| ARK | futures | Bitunix | ARKUSDT | orderbook | range=2 | 2026-12-15 10:45:00 UTC | 2026-12-15 14:44:00 UTC | 240 | 0 | 0 |
+| ARK | futures | Bitunix | ARKUSDT | taker | — | 2026-12-15 10:45:00 UTC | 2026-12-15 14:44:00 UTC | 240 | 0 | 0 |
+| ARK | futures | Bitunix | ARKUSDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| ARK | futures | Bitunix | ARKUSDT | large_limit | state=3 | 2026-12-15 14:06:58 UTC | 2026-12-15 14:43:33 UTC | 36 | 1 | 0 |
+| ARK | futures | Bybit | ARKUSDT | orderbook | range=1 | 2026-12-15 10:45:00 UTC | 2026-12-15 14:44:00 UTC | 240 | 0 | 0 |
+| ARK | futures | Bybit | ARKUSDT | orderbook | range=2 | 2026-12-15 10:45:00 UTC | 2026-12-15 14:44:00 UTC | 240 | 0 | 0 |
+| ARK | futures | Bybit | ARKUSDT | taker | — | 2026-12-15 10:45:00 UTC | 2026-12-15 14:44:00 UTC | 232 | 0 | 4 |
+| ARK | futures | Bybit | ARKUSDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| ARK | futures | Bybit | ARKUSDT | large_limit | state=3 | 2026-12-15 14:19:35 UTC | 2026-12-15 14:19:35 UTC | 1 | 1 | 0 |
+| ARK | futures | Crypto.com | ARKUSD-PERP | orderbook | range=1 | — | — | 0 | 1 | 0 |
+| ARK | futures | Crypto.com | ARKUSD-PERP | orderbook | range=2 | — | — | 0 | 1 | 0 |
+| ARK | futures | Crypto.com | ARKUSD-PERP | taker | — | — | — | 0 | 1 | 0 |
+| ARK | futures | Crypto.com | ARKUSD-PERP | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| ARK | futures | Crypto.com | ARKUSD-PERP | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| ARK | futures | Gate | ARK_USDT | orderbook | range=1 | 2026-12-15 10:45:00 UTC | 2026-12-15 14:44:00 UTC | 240 | 0 | 0 |
+| ARK | futures | Gate | ARK_USDT | orderbook | range=2 | 2026-12-15 10:45:00 UTC | 2026-12-15 14:44:00 UTC | 240 | 0 | 0 |
+| ARK | futures | Gate | ARK_USDT | taker | — | 2026-12-15 10:45:00 UTC | 2026-12-15 14:44:00 UTC | 109 | 0 | 0 |
+| ARK | futures | Gate | ARK_USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| ARK | futures | Gate | ARK_USDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| ARK | futures | Hotcoin | ARKUSDT | orderbook | range=1 | — | — | 0 | 1 | 0 |
+| ARK | futures | Hotcoin | ARKUSDT | orderbook | range=2 | — | — | 0 | 1 | 0 |
+| ARK | futures | Hotcoin | ARKUSDT | taker | — | 2026-12-15 10:45:00 UTC | 2026-12-15 14:44:00 UTC | 240 | 0 | 0 |
+| ARK | futures | Hotcoin | ARKUSDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| ARK | futures | Hotcoin | ARKUSDT | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| ARK | futures | Hyperliquid | ARK-USD | orderbook | range=1 | — | — | 0 | 1 | 0 |
+| ARK | futures | Hyperliquid | ARK-USD | orderbook | range=2 | — | — | 0 | 1 | 0 |
+| ARK | futures | Hyperliquid | ARK-USD | taker | — | — | — | 0 | 1 | 0 |
+| ARK | futures | Hyperliquid | ARK-USD | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| ARK | futures | Hyperliquid | ARK-USD | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| ARK | futures | KuCoin | ARKUSDTM | orderbook | range=1 | 2026-12-15 10:45:00 UTC | 2026-12-15 14:44:00 UTC | 240 | 0 | 0 |
+| ARK | futures | KuCoin | ARKUSDTM | orderbook | range=2 | 2026-12-15 10:45:00 UTC | 2026-12-15 14:44:00 UTC | 240 | 0 | 0 |
+| ARK | futures | KuCoin | ARKUSDTM | taker | — | 2026-12-15 10:45:00 UTC | 2026-12-15 14:44:00 UTC | 117 | 0 | 0 |
+| ARK | futures | KuCoin | ARKUSDTM | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| ARK | futures | KuCoin | ARKUSDTM | large_limit | state=3 | — | — | 0 | 1 | 0 |
+| ARK | futures | LBank | ARKUSDT | orderbook | range=1 | 2026-12-15 10:45:00 UTC | 2026-12-15 14:44:00 UTC | 240 | 0 | 0 |
+| ARK | futures | LBank | ARKUSDT | orderbook | range=2 | 2026-12-15 10:45:00 UTC | 2026-12-15 14:44:00 UTC | 240 | 0 | 0 |
+| ARK | futures | LBank | ARKUSDT | taker | — | 2026-12-15 10:45:00 UTC | 2026-12-15 14:44:00 UTC | 239 | 0 | 0 |
+| ARK | futures | LBank | ARKUSDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| ARK | futures | LBank | ARKUSDT | large_limit | state=3 | 2026-12-15 10:48:02 UTC | 2026-12-15 14:27:18 UTC | 44 | 1 | 0 |
+| ARK | futures | MEXC | ARK_USDT | orderbook | range=1 | 2026-12-15 10:45:00 UTC | 2026-12-15 14:44:00 UTC | 240 | 0 | 0 |
+| ARK | futures | MEXC | ARK_USDT | orderbook | range=2 | 2026-12-15 10:45:00 UTC | 2026-12-15 14:44:00 UTC | 240 | 0 | 0 |
+| ARK | futures | MEXC | ARK_USDT | taker | — | 2026-12-15 10:45:00 UTC | 2026-12-15 14:44:00 UTC | 240 | 0 | 0 |
+| ARK | futures | MEXC | ARK_USDT | large_limit | state=2 | — | — | 0 | 1 | 0 |
+| ARK | futures | MEXC | ARK_USDT | large_limit | state=3 | 2026-12-15 14:27:17 UTC | 2026-12-15 14:27:17 UTC | 1 | 1 | 0 |
+| ARK | futures | WhiteBIT | ARK_PERP | orderbook | range=1 | 2026-12-15 10:45:00 UTC | 2026-12-15 14:44:00 UTC | 240 | 0 | 0 |
+| ARK | futures | WhiteBIT | ARK_PERP | orderbook | range=2 | 2026-12-15 10:45:00 UTC | 2026-12-15 14:44:00 UTC | 240 | 0 | 0 |
+| ARK | futures | WhiteBIT | ARK_PERP | taker | — | 2026-12-15 10:45:00 UTC | 2026-12-15 14:44:00 UTC | 239 | 0 | 0 |
+| ARK | futures | WhiteBIT | ARK_PERP | large_limit | state=2 | — | — | 0 | 1 | 4 |
+| ARK | futures | WhiteBIT | ARK_PERP | large_limit | state=3 | — | — | 0 | 1 | 0 |
 
 No requested window start required adjustment to the rolling API cutoff.
 
@@ -239,6 +330,7 @@ No requested window start required adjustment to the rolling API cutoff.
 
 | File | Bytes | SHA-256 (12) |
 |---|---:|---|
+| `ark.jsonl.gz` | 462412 | `02e5ab5e66b6` |
 | `brok.jsonl.gz` | 10047 | `aba74691ae9b` |
 | `float.jsonl.gz` | 37639 | `333eb5b40697` |
 | `frax.jsonl.gz` | 292215 | `4db059848449` |
