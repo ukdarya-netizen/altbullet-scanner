@@ -1,6 +1,6 @@
 # Stealth market history — 15m — 2026-09-18 through 2026-12-18 UTC
 
-Generated: 2026-12-18T12:19:10.813Z
+Generated: 2026-12-18T13:00:16.407Z
 
 Coverage uses the half-open UTC interval `[2026-09-18T00:00:00Z, 2026-12-19T00:00:00Z)`, which includes all of 18.12 when available. The last expected candle starts at `2026-12-18T23:45:00Z`.
 
@@ -1420,6 +1420,156 @@ CoinGlass `api-key-max-limit` observed: **300** credits/minute; local collector 
 | HAJIMI-USDT | open_interest_usd | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8617 | 0 | 0 | 0 | `HAJIMI-USDT.jsonl.gz` |
 | HAJIMI-USDT | liquidations_long_short | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `HAJIMI-USDT.jsonl.gz` |
 | HAJIMI-USDT | funding_rate_oi_weighted | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `HAJIMI-USDT.jsonl.gz` |
+| HANA-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T12:15:00.000Z | 8786 | 0 | 0 | 0 | `HANA-USDT.jsonl.gz` |
+| HANA-USDT | futures_taker_buy_sell | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `HANA-USDT.jsonl.gz` |
+| HANA-USDT | spot_taker_buy_sell | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `HANA-USDT.jsonl.gz` |
+| HANA-USDT | open_interest_usd | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8618 | 0 | 0 | 0 | `HANA-USDT.jsonl.gz` |
+| HANA-USDT | liquidations_long_short | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `HANA-USDT.jsonl.gz` |
+| HANA-USDT | funding_rate_oi_weighted | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `HANA-USDT.jsonl.gz` |
+| HBAR-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T12:15:00.000Z | 8786 | 0 | 0 | 0 | `HBAR-USDT.jsonl.gz` |
+| HBAR-USDT | futures_taker_buy_sell | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `HBAR-USDT.jsonl.gz` |
+| HBAR-USDT | spot_taker_buy_sell | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `HBAR-USDT.jsonl.gz` |
+| HBAR-USDT | open_interest_usd | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8619 | 0 | 0 | 0 | `HBAR-USDT.jsonl.gz` |
+| HBAR-USDT | liquidations_long_short | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `HBAR-USDT.jsonl.gz` |
+| HBAR-USDT | funding_rate_oi_weighted | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `HBAR-USDT.jsonl.gz` |
+| HEMI-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T12:15:00.000Z | 8786 | 0 | 0 | 0 | `HEMI-USDT.jsonl.gz` |
+| HEMI-USDT | futures_taker_buy_sell | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `HEMI-USDT.jsonl.gz` |
+| HEMI-USDT | spot_taker_buy_sell | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `HEMI-USDT.jsonl.gz` |
+| HEMI-USDT | open_interest_usd | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8617 | 0 | 0 | 0 | `HEMI-USDT.jsonl.gz` |
+| HEMI-USDT | liquidations_long_short | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `HEMI-USDT.jsonl.gz` |
+| HEMI-USDT | funding_rate_oi_weighted | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `HEMI-USDT.jsonl.gz` |
+| HIVE-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T12:15:00.000Z | 8786 | 0 | 0 | 0 | `HIVE-USDT.jsonl.gz` |
+| HIVE-USDT | futures_taker_buy_sell | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `HIVE-USDT.jsonl.gz` |
+| HIVE-USDT | spot_taker_buy_sell | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `HIVE-USDT.jsonl.gz` |
+| HIVE-USDT | open_interest_usd | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8610 | 0 | 0 | 0 | `HIVE-USDT.jsonl.gz` |
+| HIVE-USDT | liquidations_long_short | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `HIVE-USDT.jsonl.gz` |
+| HIVE-USDT | funding_rate_oi_weighted | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `HIVE-USDT.jsonl.gz` |
+| HMSTR-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T12:15:00.000Z | 8786 | 0 | 0 | 0 | `HMSTR-USDT.jsonl.gz` |
+| HMSTR-USDT | futures_taker_buy_sell | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `HMSTR-USDT.jsonl.gz` |
+| HMSTR-USDT | spot_taker_buy_sell | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `HMSTR-USDT.jsonl.gz` |
+| HMSTR-USDT | open_interest_usd | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8619 | 0 | 0 | 0 | `HMSTR-USDT.jsonl.gz` |
+| HMSTR-USDT | liquidations_long_short | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `HMSTR-USDT.jsonl.gz` |
+| HMSTR-USDT | funding_rate_oi_weighted | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `HMSTR-USDT.jsonl.gz` |
+| HOLO-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T12:15:00.000Z | 8786 | 0 | 0 | 0 | `HOLO-USDT.jsonl.gz` |
+| HOLO-USDT | futures_taker_buy_sell | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `HOLO-USDT.jsonl.gz` |
+| HOLO-USDT | spot_taker_buy_sell | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `HOLO-USDT.jsonl.gz` |
+| HOLO-USDT | open_interest_usd | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8600 | 0 | 0 | 0 | `HOLO-USDT.jsonl.gz` |
+| HOLO-USDT | liquidations_long_short | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `HOLO-USDT.jsonl.gz` |
+| HOLO-USDT | funding_rate_oi_weighted | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `HOLO-USDT.jsonl.gz` |
+| HOME-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T12:15:00.000Z | 8786 | 0 | 0 | 0 | `HOME-USDT.jsonl.gz` |
+| HOME-USDT | futures_taker_buy_sell | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `HOME-USDT.jsonl.gz` |
+| HOME-USDT | spot_taker_buy_sell | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `HOME-USDT.jsonl.gz` |
+| HOME-USDT | open_interest_usd | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8603 | 0 | 0 | 0 | `HOME-USDT.jsonl.gz` |
+| HOME-USDT | liquidations_long_short | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `HOME-USDT.jsonl.gz` |
+| HOME-USDT | funding_rate_oi_weighted | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `HOME-USDT.jsonl.gz` |
+| HOT-USDT | price_ohlc_bingx | 2026-11-05T20:30:00.000Z | 2026-12-18T12:15:00.000Z | 4096 | 4 | 0 | 0 | `HOT-USDT.jsonl.gz` |
+| HOT-USDT | futures_taker_buy_sell | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `HOT-USDT.jsonl.gz` |
+| HOT-USDT | spot_taker_buy_sell | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `HOT-USDT.jsonl.gz` |
+| HOT-USDT | open_interest_usd | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8598 | 0 | 0 | 0 | `HOT-USDT.jsonl.gz` |
+| HOT-USDT | liquidations_long_short | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `HOT-USDT.jsonl.gz` |
+| HOT-USDT | funding_rate_oi_weighted | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `HOT-USDT.jsonl.gz` |
+| HUMA-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T12:15:00.000Z | 8786 | 0 | 0 | 0 | `HUMA-USDT.jsonl.gz` |
+| HUMA-USDT | futures_taker_buy_sell | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `HUMA-USDT.jsonl.gz` |
+| HUMA-USDT | spot_taker_buy_sell | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `HUMA-USDT.jsonl.gz` |
+| HUMA-USDT | open_interest_usd | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8598 | 0 | 0 | 0 | `HUMA-USDT.jsonl.gz` |
+| HUMA-USDT | liquidations_long_short | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `HUMA-USDT.jsonl.gz` |
+| HUMA-USDT | funding_rate_oi_weighted | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `HUMA-USDT.jsonl.gz` |
+| HYPE-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T12:15:00.000Z | 8786 | 0 | 0 | 0 | `HYPE-USDT.jsonl.gz` |
+| HYPE-USDT | futures_taker_buy_sell | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `HYPE-USDT.jsonl.gz` |
+| HYPE-USDT | spot_taker_buy_sell | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `HYPE-USDT.jsonl.gz` |
+| HYPE-USDT | open_interest_usd | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8619 | 0 | 0 | 0 | `HYPE-USDT.jsonl.gz` |
+| HYPE-USDT | liquidations_long_short | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `HYPE-USDT.jsonl.gz` |
+| HYPE-USDT | funding_rate_oi_weighted | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `HYPE-USDT.jsonl.gz` |
+| HYPERLANE-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T12:15:00.000Z | 8786 | 0 | 0 | 0 | `HYPERLANE-USDT.jsonl.gz` |
+| HYPERLANE-USDT | futures_taker_buy_sell | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `HYPERLANE-USDT.jsonl.gz` |
+| HYPERLANE-USDT | spot_taker_buy_sell | нет данных | нет данных | 0 | 9 | 0 | 0 | `HYPERLANE-USDT.jsonl.gz` |
+| HYPERLANE-USDT | open_interest_usd | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8617 | 0 | 0 | 0 | `HYPERLANE-USDT.jsonl.gz` |
+| HYPERLANE-USDT | liquidations_long_short | нет данных | нет данных | 0 | 9 | 0 | 0 | `HYPERLANE-USDT.jsonl.gz` |
+| HYPERLANE-USDT | funding_rate_oi_weighted | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `HYPERLANE-USDT.jsonl.gz` |
+| ICEBERG-USDT | price_ohlc_bingx | нет данных | нет данных | 0 | 0 | 0 | 9 | `ICEBERG-USDT.jsonl.gz` |
+| ICEBERG-USDT | futures_taker_buy_sell | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `ICEBERG-USDT.jsonl.gz` |
+| ICEBERG-USDT | spot_taker_buy_sell | нет данных | нет данных | 0 | 9 | 0 | 0 | `ICEBERG-USDT.jsonl.gz` |
+| ICEBERG-USDT | open_interest_usd | нет данных | нет данных | 0 | 9 | 0 | 0 | `ICEBERG-USDT.jsonl.gz` |
+| ICEBERG-USDT | liquidations_long_short | нет данных | нет данных | 0 | 9 | 0 | 0 | `ICEBERG-USDT.jsonl.gz` |
+| ICEBERG-USDT | funding_rate_oi_weighted | нет данных | нет данных | 0 | 9 | 0 | 0 | `ICEBERG-USDT.jsonl.gz` |
+| ICNT-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T12:15:00.000Z | 8786 | 0 | 0 | 0 | `ICNT-USDT.jsonl.gz` |
+| ICNT-USDT | futures_taker_buy_sell | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `ICNT-USDT.jsonl.gz` |
+| ICNT-USDT | spot_taker_buy_sell | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `ICNT-USDT.jsonl.gz` |
+| ICNT-USDT | open_interest_usd | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8617 | 0 | 0 | 0 | `ICNT-USDT.jsonl.gz` |
+| ICNT-USDT | liquidations_long_short | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `ICNT-USDT.jsonl.gz` |
+| ICNT-USDT | funding_rate_oi_weighted | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `ICNT-USDT.jsonl.gz` |
+| ICP-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T12:15:00.000Z | 8786 | 0 | 0 | 0 | `ICP-USDT.jsonl.gz` |
+| ICP-USDT | futures_taker_buy_sell | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `ICP-USDT.jsonl.gz` |
+| ICP-USDT | spot_taker_buy_sell | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `ICP-USDT.jsonl.gz` |
+| ICP-USDT | open_interest_usd | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8619 | 0 | 0 | 0 | `ICP-USDT.jsonl.gz` |
+| ICP-USDT | liquidations_long_short | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `ICP-USDT.jsonl.gz` |
+| ICP-USDT | funding_rate_oi_weighted | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `ICP-USDT.jsonl.gz` |
+| ID-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T12:15:00.000Z | 8786 | 0 | 0 | 0 | `ID-USDT.jsonl.gz` |
+| ID-USDT | futures_taker_buy_sell | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `ID-USDT.jsonl.gz` |
+| ID-USDT | spot_taker_buy_sell | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `ID-USDT.jsonl.gz` |
+| ID-USDT | open_interest_usd | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8612 | 0 | 0 | 0 | `ID-USDT.jsonl.gz` |
+| ID-USDT | liquidations_long_short | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `ID-USDT.jsonl.gz` |
+| ID-USDT | funding_rate_oi_weighted | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `ID-USDT.jsonl.gz` |
+| IDOL-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T12:15:00.000Z | 8786 | 0 | 0 | 0 | `IDOL-USDT.jsonl.gz` |
+| IDOL-USDT | futures_taker_buy_sell | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `IDOL-USDT.jsonl.gz` |
+| IDOL-USDT | spot_taker_buy_sell | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `IDOL-USDT.jsonl.gz` |
+| IDOL-USDT | open_interest_usd | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8619 | 0 | 0 | 0 | `IDOL-USDT.jsonl.gz` |
+| IDOL-USDT | liquidations_long_short | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `IDOL-USDT.jsonl.gz` |
+| IDOL-USDT | funding_rate_oi_weighted | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `IDOL-USDT.jsonl.gz` |
+| ILV-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T12:15:00.000Z | 8786 | 0 | 0 | 0 | `ILV-USDT.jsonl.gz` |
+| ILV-USDT | futures_taker_buy_sell | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `ILV-USDT.jsonl.gz` |
+| ILV-USDT | spot_taker_buy_sell | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `ILV-USDT.jsonl.gz` |
+| ILV-USDT | open_interest_usd | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8619 | 0 | 0 | 0 | `ILV-USDT.jsonl.gz` |
+| ILV-USDT | liquidations_long_short | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `ILV-USDT.jsonl.gz` |
+| ILV-USDT | funding_rate_oi_weighted | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `ILV-USDT.jsonl.gz` |
+| IMX-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T12:15:00.000Z | 8786 | 0 | 0 | 0 | `IMX-USDT.jsonl.gz` |
+| IMX-USDT | futures_taker_buy_sell | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `IMX-USDT.jsonl.gz` |
+| IMX-USDT | spot_taker_buy_sell | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `IMX-USDT.jsonl.gz` |
+| IMX-USDT | open_interest_usd | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8617 | 0 | 0 | 0 | `IMX-USDT.jsonl.gz` |
+| IMX-USDT | liquidations_long_short | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `IMX-USDT.jsonl.gz` |
+| IMX-USDT | funding_rate_oi_weighted | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `IMX-USDT.jsonl.gz` |
+| IN-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T12:15:00.000Z | 8786 | 0 | 0 | 0 | `IN-USDT.jsonl.gz` |
+| IN-USDT | futures_taker_buy_sell | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `IN-USDT.jsonl.gz` |
+| IN-USDT | spot_taker_buy_sell | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `IN-USDT.jsonl.gz` |
+| IN-USDT | open_interest_usd | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8605 | 0 | 0 | 0 | `IN-USDT.jsonl.gz` |
+| IN-USDT | liquidations_long_short | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `IN-USDT.jsonl.gz` |
+| IN-USDT | funding_rate_oi_weighted | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `IN-USDT.jsonl.gz` |
+| INIT-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T12:15:00.000Z | 8786 | 0 | 0 | 0 | `INIT-USDT.jsonl.gz` |
+| INIT-USDT | futures_taker_buy_sell | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `INIT-USDT.jsonl.gz` |
+| INIT-USDT | spot_taker_buy_sell | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `INIT-USDT.jsonl.gz` |
+| INIT-USDT | open_interest_usd | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8619 | 0 | 0 | 0 | `INIT-USDT.jsonl.gz` |
+| INIT-USDT | liquidations_long_short | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `INIT-USDT.jsonl.gz` |
+| INIT-USDT | funding_rate_oi_weighted | 2026-09-19T12:30:00.000Z | 2026-12-18T12:15:00.000Z | 8640 | 0 | 0 | 0 | `INIT-USDT.jsonl.gz` |
+| INJ-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T12:30:00.000Z | 8787 | 0 | 0 | 0 | `INJ-USDT.jsonl.gz` |
+| INJ-USDT | futures_taker_buy_sell | 2026-09-19T12:45:00.000Z | 2026-12-18T12:30:00.000Z | 8640 | 0 | 0 | 0 | `INJ-USDT.jsonl.gz` |
+| INJ-USDT | spot_taker_buy_sell | 2026-09-19T12:45:00.000Z | 2026-12-18T12:30:00.000Z | 8640 | 0 | 0 | 0 | `INJ-USDT.jsonl.gz` |
+| INJ-USDT | open_interest_usd | 2026-09-19T12:45:00.000Z | 2026-12-18T12:30:00.000Z | 8619 | 0 | 0 | 0 | `INJ-USDT.jsonl.gz` |
+| INJ-USDT | liquidations_long_short | 2026-09-19T12:45:00.000Z | 2026-12-18T12:30:00.000Z | 8640 | 0 | 0 | 0 | `INJ-USDT.jsonl.gz` |
+| INJ-USDT | funding_rate_oi_weighted | 2026-09-19T12:45:00.000Z | 2026-12-18T12:30:00.000Z | 8640 | 0 | 0 | 0 | `INJ-USDT.jsonl.gz` |
+| INX-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T12:30:00.000Z | 8787 | 0 | 0 | 0 | `INX-USDT.jsonl.gz` |
+| INX-USDT | futures_taker_buy_sell | 2026-09-19T12:45:00.000Z | 2026-12-18T12:30:00.000Z | 8640 | 0 | 0 | 0 | `INX-USDT.jsonl.gz` |
+| INX-USDT | spot_taker_buy_sell | 2026-09-19T12:45:00.000Z | 2026-12-18T12:30:00.000Z | 8640 | 0 | 0 | 0 | `INX-USDT.jsonl.gz` |
+| INX-USDT | open_interest_usd | 2026-09-19T12:45:00.000Z | 2026-12-18T12:30:00.000Z | 8617 | 0 | 0 | 0 | `INX-USDT.jsonl.gz` |
+| INX-USDT | liquidations_long_short | 2026-09-19T12:45:00.000Z | 2026-12-18T12:30:00.000Z | 8640 | 0 | 0 | 0 | `INX-USDT.jsonl.gz` |
+| INX-USDT | funding_rate_oi_weighted | 2026-09-19T12:45:00.000Z | 2026-12-18T12:30:00.000Z | 8640 | 0 | 0 | 1 | `INX-USDT.jsonl.gz` |
+| IO-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T12:30:00.000Z | 8787 | 0 | 0 | 0 | `IO-USDT.jsonl.gz` |
+| IO-USDT | futures_taker_buy_sell | 2026-09-19T12:45:00.000Z | 2026-12-18T12:30:00.000Z | 8640 | 0 | 0 | 0 | `IO-USDT.jsonl.gz` |
+| IO-USDT | spot_taker_buy_sell | 2026-09-19T12:45:00.000Z | 2026-12-18T12:30:00.000Z | 8640 | 0 | 0 | 0 | `IO-USDT.jsonl.gz` |
+| IO-USDT | open_interest_usd | 2026-09-19T12:45:00.000Z | 2026-12-18T12:30:00.000Z | 8615 | 0 | 0 | 0 | `IO-USDT.jsonl.gz` |
+| IO-USDT | liquidations_long_short | 2026-09-19T12:45:00.000Z | 2026-12-18T12:30:00.000Z | 8640 | 0 | 0 | 0 | `IO-USDT.jsonl.gz` |
+| IO-USDT | funding_rate_oi_weighted | 2026-09-19T12:45:00.000Z | 2026-12-18T12:30:00.000Z | 8640 | 0 | 0 | 0 | `IO-USDT.jsonl.gz` |
+| IOST-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T12:45:00.000Z | 8788 | 0 | 0 | 0 | `IOST-USDT.jsonl.gz` |
+| IOST-USDT | futures_taker_buy_sell | 2026-09-19T13:00:00.000Z | 2026-12-18T12:45:00.000Z | 8640 | 0 | 0 | 0 | `IOST-USDT.jsonl.gz` |
+| IOST-USDT | spot_taker_buy_sell | 2026-09-19T13:00:00.000Z | 2026-12-18T12:45:00.000Z | 8640 | 0 | 0 | 0 | `IOST-USDT.jsonl.gz` |
+| IOST-USDT | open_interest_usd | 2026-09-19T13:00:00.000Z | 2026-12-18T12:45:00.000Z | 8614 | 0 | 0 | 0 | `IOST-USDT.jsonl.gz` |
+| IOST-USDT | liquidations_long_short | 2026-09-19T13:00:00.000Z | 2026-12-18T12:45:00.000Z | 8640 | 0 | 0 | 0 | `IOST-USDT.jsonl.gz` |
+| IOST-USDT | funding_rate_oi_weighted | 2026-09-19T13:00:00.000Z | 2026-12-18T12:45:00.000Z | 8640 | 0 | 0 | 0 | `IOST-USDT.jsonl.gz` |
+| IOTA-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T12:45:00.000Z | 8788 | 0 | 0 | 0 | `IOTA-USDT.jsonl.gz` |
+| IOTA-USDT | futures_taker_buy_sell | 2026-09-19T13:00:00.000Z | 2026-12-18T12:45:00.000Z | 8640 | 0 | 0 | 0 | `IOTA-USDT.jsonl.gz` |
+| IOTA-USDT | spot_taker_buy_sell | 2026-09-19T13:00:00.000Z | 2026-12-18T12:45:00.000Z | 8640 | 0 | 0 | 0 | `IOTA-USDT.jsonl.gz` |
+| IOTA-USDT | open_interest_usd | 2026-09-19T13:00:00.000Z | 2026-12-18T12:45:00.000Z | 8617 | 0 | 0 | 0 | `IOTA-USDT.jsonl.gz` |
+| IOTA-USDT | liquidations_long_short | 2026-09-19T13:00:00.000Z | 2026-12-18T12:45:00.000Z | 8640 | 0 | 0 | 0 | `IOTA-USDT.jsonl.gz` |
+| IOTA-USDT | funding_rate_oi_weighted | 2026-09-19T13:00:00.000Z | 2026-12-18T12:45:00.000Z | 8640 | 0 | 0 | 0 | `IOTA-USDT.jsonl.gz` |
 
 ## File checksums
 
@@ -1657,6 +1807,31 @@ CoinGlass `api-key-max-limit` observed: **300** credits/minute; local collector 
 | `H-USDT.jsonl.gz` | 919210 | 09b46b0f9630 |
 | `HAEDAL-USDT.jsonl.gz` | 860146 | 53522a807c08 |
 | `HAJIMI-USDT.jsonl.gz` | 483625 | e43e95518ce6 |
+| `HANA-USDT.jsonl.gz` | 892070 | 7677e0591228 |
+| `HBAR-USDT.jsonl.gz` | 989752 | e84e41deed9f |
+| `HEMI-USDT.jsonl.gz` | 897164 | a6e09a4bb1b8 |
+| `HIVE-USDT.jsonl.gz` | 857935 | 641a2e92f5a5 |
+| `HMSTR-USDT.jsonl.gz` | 867605 | c4afb0719cd5 |
+| `HOLO-USDT.jsonl.gz` | 866723 | d7e0d857b316 |
+| `HOME-USDT.jsonl.gz` | 914376 | 0212c484fa92 |
+| `HOT-USDT.jsonl.gz` | 771569 | 997a93174a10 |
+| `HUMA-USDT.jsonl.gz` | 958483 | ea0217c1558f |
+| `HYPE-USDT.jsonl.gz` | 1082159 | 36e2237215dd |
+| `HYPERLANE-USDT.jsonl.gz` | 384800 | 29e7bf451e78 |
+| `ICEBERG-USDT.jsonl.gz` | 39411 | e69183897c36 |
+| `ICNT-USDT.jsonl.gz` | 931985 | f9d98be8e5e4 |
+| `ICP-USDT.jsonl.gz` | 967132 | 5219300a5e42 |
+| `ID-USDT.jsonl.gz` | 886138 | e80772b0c9a8 |
+| `IDOL-USDT.jsonl.gz` | 912795 | 675f85257d7e |
+| `ILV-USDT.jsonl.gz` | 844328 | 0e8198ab0650 |
+| `IMX-USDT.jsonl.gz` | 900578 | b1b8be2ed1cf |
+| `IN-USDT.jsonl.gz` | 868966 | da3c05d2174d |
+| `INIT-USDT.jsonl.gz` | 982331 | 5476e6f8425a |
+| `INJ-USDT.jsonl.gz` | 1009572 | 6da6969e852c |
+| `INX-USDT.jsonl.gz` | 898453 | 802a26e584fe |
+| `IO-USDT.jsonl.gz` | 815731 | d19f8683a692 |
+| `IOST-USDT.jsonl.gz` | 851239 | a888d5fdc9e9 |
+| `IOTA-USDT.jsonl.gz` | 917217 | 31e3909f45b8 |
 
 ## CoinGecko daily samples
 
@@ -2586,3 +2761,103 @@ CoinGlass `api-key-max-limit` observed: **300** credits/minute; local collector 
 | HAJIMI-USDT | нет данных | 2026-10-18 | нет данных | нет данных | нет данных | нет данных |
 | HAJIMI-USDT | нет данных | 2026-11-18 | нет данных | нет данных | нет данных | нет данных |
 | HAJIMI-USDT | нет данных | 2026-12-18 | нет данных | нет данных | нет данных | нет данных |
+| HANA-USDT | hana-network | 2026-09-18 | 2026-09-18T00:00:00.000Z | 3,609,376.35 | 0.02 | ok |
+| HANA-USDT | hana-network | 2026-10-18 | 2026-10-18T00:00:00.000Z | 2,874,868.91 | 0.01 | ok |
+| HANA-USDT | hana-network | 2026-11-18 | 2026-11-18T00:00:00.000Z | 3,034,522.6 | 0.01 | ok |
+| HANA-USDT | hana-network | 2026-12-18 | 2026-12-18T00:00:00.000Z | 3,396,546.15 | 0.01 | ok |
+| HBAR-USDT | hedera-hashgraph | 2026-09-18 | 2026-09-18T00:00:00.000Z | 3,267,654,015.91 | 0.07 | ok |
+| HBAR-USDT | hedera-hashgraph | 2026-10-18 | 2026-10-18T00:00:00.000Z | 3,754,407,630.98 | 0.09 | ok |
+| HBAR-USDT | hedera-hashgraph | 2026-11-18 | 2026-11-18T00:00:00.000Z | 2,584,640,888.96 | 0.06 | ok |
+| HBAR-USDT | hedera-hashgraph | 2026-12-18 | 2026-12-18T00:00:00.000Z | 2,086,663,079.2 | 0.05 | ok |
+| HEMI-USDT | hemi | 2026-09-18 | 2026-09-18T00:00:00.000Z | 21,386,857.2 | 0.01 | ok |
+| HEMI-USDT | hemi | 2026-10-18 | 2026-10-18T00:00:00.000Z | 21,978,637.68 | 0.01 | ok |
+| HEMI-USDT | hemi | 2026-11-18 | 2026-11-18T00:00:00.000Z | 14,751,948.18 | 0 | ok |
+| HEMI-USDT | hemi | 2026-12-18 | 2026-12-18T00:00:00.000Z | 8,626,587.68 | 0 | ok |
+| HIVE-USDT | hive | 2026-09-18 | 2026-09-18T00:00:00.000Z | 28,172,940.98 | 0.05 | ok |
+| HIVE-USDT | hive | 2026-10-18 | 2026-10-18T00:00:00.000Z | 27,387,866.15 | 0.05 | ok |
+| HIVE-USDT | hive | 2026-11-18 | 2026-11-18T00:00:00.000Z | 21,360,716.62 | 0.04 | ok |
+| HIVE-USDT | hive | 2026-12-18 | 2026-12-18T00:00:00.000Z | 15,743,977.93 | 0.03 | ok |
+| HMSTR-USDT | hamster-kombat | 2026-09-18 | 2026-09-18T00:00:00.000Z | 10,323,108.54 | 0 | ok |
+| HMSTR-USDT | hamster-kombat | 2026-10-18 | 2026-10-18T00:00:00.000Z | 9,546,369.43 | 0 | ok |
+| HMSTR-USDT | hamster-kombat | 2026-11-18 | 2026-11-18T00:00:00.000Z | 9,233,584.2 | 0 | ok |
+| HMSTR-USDT | hamster-kombat | 2026-12-18 | 2026-12-18T00:00:00.000Z | 6,129,541.02 | 0 | ok |
+| HOLO-USDT | holoworld | 2026-09-18 | 2026-09-18T00:00:00.000Z | 44,644,186.34 | 0.06 | ok |
+| HOLO-USDT | holoworld | 2026-10-18 | 2026-10-18T00:00:00.000Z | 44,962,452.02 | 0.06 | ok |
+| HOLO-USDT | holoworld | 2026-11-18 | 2026-11-18T00:00:00.000Z | 39,277,461.62 | 0.05 | ok |
+| HOLO-USDT | holoworld | 2026-12-18 | 2026-12-18T00:00:00.000Z | 28,199,527.82 | 0.03 | ok |
+| HOME-USDT | home | 2026-09-18 | 2026-09-18T00:00:00.000Z | 24,114,080.22 | 0.01 | ok |
+| HOME-USDT | home | 2026-10-18 | 2026-10-18T00:00:00.000Z | 21,564,431.98 | 0 | ok |
+| HOME-USDT | home | 2026-11-18 | 2026-11-18T00:00:00.000Z | 18,625,220.18 | 0 | ok |
+| HOME-USDT | home | 2026-12-18 | 2026-12-18T00:00:00.000Z | 13,476,469.91 | 0 | ok |
+| HOT-USDT | holotoken | 2026-09-18 | 2026-09-18T00:00:00.000Z | 65,911,103.38 | 0 | ok |
+| HOT-USDT | holotoken | 2026-10-18 | 2026-10-18T00:00:00.000Z | 66,242,452.87 | 0 | ok |
+| HOT-USDT | holotoken | 2026-11-18 | 2026-11-18T00:00:00.000Z | 59,868,512.17 | 0 | ok |
+| HOT-USDT | holotoken | 2026-12-18 | 2026-12-18T00:00:00.000Z | 51,056,751.68 | 0 | ok |
+| HUMA-USDT | huma-finance | 2026-09-18 | 2026-09-18T00:00:00.000Z | 42,673,912.92 | 0.02 | ok |
+| HUMA-USDT | huma-finance | 2026-10-18 | 2026-10-18T00:00:00.000Z | 49,076,076.97 | 0.03 | ok |
+| HUMA-USDT | huma-finance | 2026-11-18 | 2026-11-18T00:00:00.000Z | 12,900,833.7 | 0.01 | ok |
+| HUMA-USDT | huma-finance | 2026-12-18 | 2026-12-18T00:00:00.000Z | 8,570,726.46 | 0 | ok |
+| HYPE-USDT | hyperliquid | 2026-09-18 | 2026-09-18T00:00:00.000Z | 18,922,029,532.99 | 85.06 | ok |
+| HYPE-USDT | hyperliquid | 2026-10-18 | 2026-10-18T00:00:00.000Z | 17,347,044,732.37 | 77.98 | ok |
+| HYPE-USDT | hyperliquid | 2026-11-18 | 2026-11-18T00:00:00.000Z | 16,628,165,151.65 | 69.95 | ok |
+| HYPE-USDT | hyperliquid | 2026-12-18 | 2026-12-18T00:00:00.000Z | 14,863,666,444.17 | 62.58 | ok |
+| HYPERLANE-USDT | нет данных | 2026-09-18 | нет данных | нет данных | нет данных | нет данных |
+| HYPERLANE-USDT | нет данных | 2026-10-18 | нет данных | нет данных | нет данных | нет данных |
+| HYPERLANE-USDT | нет данных | 2026-11-18 | нет данных | нет данных | нет данных | нет данных |
+| HYPERLANE-USDT | нет данных | 2026-12-18 | нет данных | нет данных | нет данных | нет данных |
+| ICEBERG-USDT | нет данных | 2026-09-18 | нет данных | нет данных | нет данных | нет данных |
+| ICEBERG-USDT | нет данных | 2026-10-18 | нет данных | нет данных | нет данных | нет данных |
+| ICEBERG-USDT | нет данных | 2026-11-18 | нет данных | нет данных | нет данных | нет данных |
+| ICEBERG-USDT | нет данных | 2026-12-18 | нет данных | нет данных | нет данных | нет данных |
+| ICNT-USDT | impossible-cloud-network-token | 2026-09-18 | 2026-09-18T00:00:00.000Z | 22,618,697.05 | 0.09 | ok |
+| ICNT-USDT | impossible-cloud-network-token | 2026-10-18 | 2026-10-18T00:00:00.000Z | 43,072,046.4 | 0.17 | ok |
+| ICNT-USDT | impossible-cloud-network-token | 2026-11-18 | 2026-11-18T00:00:00.000Z | 70,080,795.51 | 0.28 | ok |
+| ICNT-USDT | impossible-cloud-network-token | 2026-12-18 | 2026-12-18T00:00:00.000Z | 114,121,923.72 | 0.45 | ok |
+| ICP-USDT | internet-computer | 2026-09-18 | 2026-09-18T00:00:00.000Z | 1,467,042,842.93 | 2.63 | ok |
+| ICP-USDT | internet-computer | 2026-10-18 | 2026-10-18T00:00:00.000Z | 1,636,228,584.63 | 2.93 | ok |
+| ICP-USDT | internet-computer | 2026-11-18 | 2026-11-18T00:00:00.000Z | 1,284,230,461.52 | 2.3 | ok |
+| ICP-USDT | internet-computer | 2026-12-18 | 2026-12-18T00:00:00.000Z | 808,441,349.69 | 1.44 | ok |
+| ID-USDT | space-id | 2026-09-18 | 2026-09-18T00:00:00.000Z | 47,234,657.45 | 0.03 | ok |
+| ID-USDT | space-id | 2026-10-18 | 2026-10-18T00:00:00.000Z | 49,194,191.14 | 0.03 | ok |
+| ID-USDT | space-id | 2026-11-18 | 2026-11-18T00:00:00.000Z | 33,555,435.89 | 0.02 | ok |
+| ID-USDT | space-id | 2026-12-18 | 2026-12-18T00:00:00.000Z | 28,185,703.47 | 0.02 | ok |
+| IDOL-USDT | meet48 | 2026-09-18 | 2026-09-18T00:00:00.000Z | 21,593,769.79 | 0.01 | ok |
+| IDOL-USDT | meet48 | 2026-10-18 | 2026-10-18T00:00:00.000Z | 16,158,605.7 | 0.01 | ok |
+| IDOL-USDT | meet48 | 2026-11-18 | 2026-11-18T00:00:00.000Z | 43,263,851.16 | 0.02 | ok |
+| IDOL-USDT | meet48 | 2026-12-18 | 2026-12-18T00:00:00.000Z | 57,210,732.63 | 0.03 | ok |
+| ILV-USDT | illuvium | 2026-09-18 | 2026-09-18T00:00:00.000Z | 27,915,264.31 | 3.37 | ok |
+| ILV-USDT | illuvium | 2026-10-18 | 2026-10-18T00:00:00.000Z | 27,987,252.13 | 3.38 | ok |
+| ILV-USDT | illuvium | 2026-11-18 | 2026-11-18T00:00:00.000Z | 20,074,851.87 | 2.42 | ok |
+| ILV-USDT | illuvium | 2026-12-18 | 2026-12-18T00:00:00.000Z | 16,254,233.73 | 1.96 | ok |
+| IMX-USDT | immutable-x | 2026-09-18 | 2026-09-18T00:00:00.000Z | 106,505,692.37 | 0.12 | ok |
+| IMX-USDT | immutable-x | 2026-10-18 | 2026-10-18T00:00:00.000Z | 141,975,792.18 | 0.16 | ok |
+| IMX-USDT | immutable-x | 2026-11-18 | 2026-11-18T00:00:00.000Z | 90,419,558.8 | 0.1 | ok |
+| IMX-USDT | immutable-x | 2026-12-18 | 2026-12-18T00:00:00.000Z | 65,429,722.62 | 0.07 | ok |
+| IN-USDT | infinit | 2026-09-18 | 2026-09-18T00:00:00.000Z | 10,599,595.62 | 0.03 | ok |
+| IN-USDT | infinit | 2026-10-18 | 2026-10-18T00:00:00.000Z | 9,593,342.2 | 0.03 | ok |
+| IN-USDT | infinit | 2026-11-18 | 2026-11-18T00:00:00.000Z | 7,712,149.6 | 0.02 | ok |
+| IN-USDT | infinit | 2026-12-18 | 2026-12-18T00:00:00.000Z | 5,320,189.86 | 0.02 | ok |
+| INIT-USDT | initia | 2026-09-18 | 2026-09-18T00:00:00.000Z | 15,795,595.26 | 0.08 | ok |
+| INIT-USDT | initia | 2026-10-18 | 2026-10-18T00:00:00.000Z | 26,091,187.3 | 0.12 | ok |
+| INIT-USDT | initia | 2026-11-18 | 2026-11-18T00:00:00.000Z | 22,313,492.16 | 0.1 | ok |
+| INIT-USDT | initia | 2026-12-18 | 2026-12-18T00:00:00.000Z | 53,264,744.55 | 0.24 | ok |
+| INJ-USDT | injective-protocol | 2026-09-18 | 2026-09-18T00:00:00.000Z | 571,704,934.61 | 5.72 | ok |
+| INJ-USDT | injective-protocol | 2026-10-18 | 2026-10-18T00:00:00.000Z | 859,067,403.56 | 8.59 | ok |
+| INJ-USDT | injective-protocol | 2026-11-18 | 2026-11-18T00:00:00.000Z | 741,597,884.09 | 7.42 | ok |
+| INJ-USDT | injective-protocol | 2026-12-18 | 2026-12-18T00:00:00.000Z | 473,999,147.65 | 4.74 | ok |
+| INX-USDT | infinex-2 | 2026-09-18 | 2026-09-18T00:00:00.000Z | 11,518,227.56 | 0.01 | ok |
+| INX-USDT | infinex-2 | 2026-10-18 | 2026-10-18T00:00:00.000Z | 8,545,806.32 | 0 | ok |
+| INX-USDT | infinex-2 | 2026-11-18 | 2026-11-18T00:00:00.000Z | 7,137,099.98 | 0 | ok |
+| INX-USDT | infinex-2 | 2026-12-18 | 2026-12-18T00:00:00.000Z | 5,907,150.3 | 0 | ok |
+| IO-USDT | io | 2026-09-18 | нет данных | нет данных | нет данных | нет данных |
+| IO-USDT | io | 2026-10-18 | нет данных | нет данных | нет данных | нет данных |
+| IO-USDT | io | 2026-11-18 | нет данных | нет данных | нет данных | нет данных |
+| IO-USDT | io | 2026-12-18 | нет данных | нет данных | нет данных | нет данных |
+| IOST-USDT | iostoken | 2026-09-18 | нет данных | нет данных | нет данных | нет данных |
+| IOST-USDT | iostoken | 2026-10-18 | нет данных | нет данных | нет данных | нет данных |
+| IOST-USDT | iostoken | 2026-11-18 | нет данных | нет данных | нет данных | нет данных |
+| IOST-USDT | iostoken | 2026-12-18 | нет данных | нет данных | нет данных | нет данных |
+| IOTA-USDT | iota | 2026-09-18 | 2026-09-18T00:00:00.000Z | 190,426,665.9 | 0.04 | ok |
+| IOTA-USDT | iota | 2026-10-18 | 2026-10-18T00:00:00.000Z | 218,404,962.01 | 0.05 | ok |
+| IOTA-USDT | iota | 2026-11-18 | 2026-11-18T00:00:00.000Z | 155,976,039.11 | 0.03 | ok |
+| IOTA-USDT | iota | 2026-12-18 | 2026-12-18T00:00:00.000Z | 122,013,457.69 | 0.03 | ok |
