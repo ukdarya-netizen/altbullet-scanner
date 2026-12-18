@@ -2,7 +2,7 @@
 
 - Branch: https://github.com/ukdarya-netizen/altbullet-scanner/tree/leaders-1m-24h-1217/reports/leaders-1m-24h-1217
 - Source branch: https://github.com/ukdarya-netizen/altbullet-scanner/tree/leaders-1m-1217/reports/leaders-1m-1217
-- Last README update: 2026-12-17T18:23:03.725Z
+- Last README update: 2026-12-18T11:18:31.197Z
 - Timezone: UTC. For each event, the requested range is `[event − 24h, event + 1h)`; each API request uses the half-open `start_time`/`end_time` range in milliseconds.
 - Source pairs: reused the saved raw `supported_exchange_pairs` responses; no new pair lookup and no production database query.
 - Saved pair-list SHA-256: `89aebe64bcc2`. Every listed instrument is queried independently; the response header and raw body are retained, with only the secret header redacted as [REDACTED].
@@ -3105,3 +3105,131 @@ For each date, the BingX reference is the `open` of the 1-minute futures candle 
 | NAIWA | 2026-12-12 | 0.002518 | нет данных | нет данных | нет данных — no exact matching listing found on CoinGecko or CoinMarketCap |
 | FRAX | 2026-12-15 | 0.1642 | 0.1648827266298622 | 19,072,053.15616333 | CoinGecko `frax-share`, 0.415790% difference |
 | CLO | 2026-12-16 | 0.03105 | нет данных | нет данных | нет данных — no eligible CoinGecko/CoinMarketCap match within 5%; the previously rejected candidate was not reused |
+
+## TAKE 1m archive — 2026-12-16 17:00–2026-12-18 09:00 UTC
+
+- Branch: https://github.com/ukdarya-netizen/altbullet-scanner/tree/leaders-1m-24h-1217/reports/leaders-1m-24h-1217
+- File: `take.jsonl.gz`; size **3792557 bytes**; SHA-256 (12): `6f9931f6d2d3`.
+- Requested interval: [2026-12-16T17:00:00Z, 2026-12-18T09:00:00Z) UTC; interval=1m. Event-focus windows: [2026-12-17T17:00:00Z, 2026-12-17T19:00:00Z) and [2026-12-18T05:00:00Z, 2026-12-18T07:00:00Z).
+- Saved supported-pair source: `leaders-1m-1217/reports/leaders-1m-1217/supported_exchange_pairs_raw.jsonl.gz`, SHA-256 (12) `89aebe64bcc2`; TAKE instruments found: **8 futures**, **4 spot**. No new supported-pair lookup was needed.
+- CoinGlass limit from the saved response: **300 requests/min**; collector ceiling: **40/min**. Attempts: **320 CoinGlass**, **0 429 responses**; terminal series errors: **0**; successful final responses: **304**; empty: **44**; returned rows: **194056**; unique time points/orders: **194056**.
+- Orderbook ranges 1, 2, 5, and 10 preserve both USD and quantity fields. Large-limit order history includes states 2 and 3; capped 1,000-row responses are subdivided and parent raw responses retained.
+- Raw request/response records are in the gzip JSONL. CoinGlass API-key header is `[REDACTED]`; no production DB query, schema change, tests, main change, or force push.
+- Circulating market cap at 2026-12-17 (sample 2026-12-17T00:00:00Z): CoinGecko ID `overtake`, market cap **$19431285.924683105**, CoinGecko price **$0.04721384929668729**, BingX TAKE-USDT close **$0.04735** at 2026-12-17T00:00:00Z, deviation **0.288%**.
+
+### Per-exchange figures
+
+| Market | Exchange | Instrument | Dataset | Range/state | Attempts | Successful leaves | Rows | Points/orders | First UTC | Last UTC | Empty | Errors | Capped parents |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- | --- | ---: | ---: | ---: |
+| futures | Aster | TAKEUSDT | price_ohlc | — | 3 | 3 | 2398 | 2398 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | Aster | TAKEUSDT | open_interest_usd | — | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | Aster | TAKEUSDT | liquidations_long_short | — | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | Aster | TAKEUSDT | taker_buy_sell | — | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | Aster | TAKEUSDT | orderbook_ask_bids | range=1 | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | Aster | TAKEUSDT | orderbook_ask_bids | range=2 | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | Aster | TAKEUSDT | orderbook_ask_bids | range=5 | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | Aster | TAKEUSDT | orderbook_ask_bids | range=10 | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | Aster | TAKEUSDT | large_limit_order_history | state=2 | 1 | 1 | 0 | 0 | — | — | 1 | 0 | 0 |
+| futures | Aster | TAKEUSDT | large_limit_order_history | state=3 | 1 | 1 | 0 | 0 | — | — | 1 | 0 | 0 |
+| futures | Binance | TAKEUSDT | price_ohlc | — | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | Binance | TAKEUSDT | open_interest_usd | — | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | Binance | TAKEUSDT | liquidations_long_short | — | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | Binance | TAKEUSDT | taker_buy_sell | — | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | Binance | TAKEUSDT | orderbook_ask_bids | range=1 | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | Binance | TAKEUSDT | orderbook_ask_bids | range=2 | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | Binance | TAKEUSDT | orderbook_ask_bids | range=5 | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | Binance | TAKEUSDT | orderbook_ask_bids | range=10 | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | Binance | TAKEUSDT | large_limit_order_history | state=2 | 1 | 1 | 7 | 7 | — | — | 0 | 0 | 0 |
+| futures | Binance | TAKEUSDT | large_limit_order_history | state=3 | 1 | 1 | 227 | 227 | — | — | 0 | 0 | 0 |
+| futures | BingX | TAKE-USDT | price_ohlc | — | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | BingX | TAKE-USDT | open_interest_usd | — | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | BingX | TAKE-USDT | liquidations_long_short | — | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | BingX | TAKE-USDT | taker_buy_sell | — | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | BingX | TAKE-USDT | orderbook_ask_bids | range=1 | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | BingX | TAKE-USDT | orderbook_ask_bids | range=2 | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | BingX | TAKE-USDT | orderbook_ask_bids | range=5 | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | BingX | TAKE-USDT | orderbook_ask_bids | range=10 | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | BingX | TAKE-USDT | large_limit_order_history | state=2 | 1 | 1 | 0 | 0 | — | — | 1 | 0 | 0 |
+| futures | BingX | TAKE-USDT | large_limit_order_history | state=3 | 3 | 2 | 1385 | 1385 | — | — | 0 | 0 | 1 |
+| futures | Bitunix | TAKEUSDT | price_ohlc | — | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | Bitunix | TAKEUSDT | open_interest_usd | — | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | Bitunix | TAKEUSDT | liquidations_long_short | — | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | Bitunix | TAKEUSDT | taker_buy_sell | — | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | Bitunix | TAKEUSDT | orderbook_ask_bids | range=1 | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | Bitunix | TAKEUSDT | orderbook_ask_bids | range=2 | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | Bitunix | TAKEUSDT | orderbook_ask_bids | range=5 | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | Bitunix | TAKEUSDT | orderbook_ask_bids | range=10 | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | Bitunix | TAKEUSDT | large_limit_order_history | state=2 | 1 | 1 | 0 | 0 | — | — | 1 | 0 | 0 |
+| futures | Bitunix | TAKEUSDT | large_limit_order_history | state=3 | 29 | 15 | 6186 | 6186 | — | — | 2 | 0 | 14 |
+| futures | Gate | TAKE_USDT | price_ohlc | — | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | Gate | TAKE_USDT | open_interest_usd | — | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | Gate | TAKE_USDT | liquidations_long_short | — | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | Gate | TAKE_USDT | taker_buy_sell | — | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | Gate | TAKE_USDT | orderbook_ask_bids | range=1 | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | Gate | TAKE_USDT | orderbook_ask_bids | range=2 | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | Gate | TAKE_USDT | orderbook_ask_bids | range=5 | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | Gate | TAKE_USDT | orderbook_ask_bids | range=10 | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | Gate | TAKE_USDT | large_limit_order_history | state=2 | 1 | 1 | 0 | 0 | — | — | 1 | 0 | 0 |
+| futures | Gate | TAKE_USDT | large_limit_order_history | state=3 | 1 | 1 | 0 | 0 | — | — | 1 | 0 | 0 |
+| futures | KuCoin | TAKEUSDTM | price_ohlc | — | 3 | 3 | 2330 | 2330 | 2026-12-16T18:10:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | KuCoin | TAKEUSDTM | open_interest_usd | — | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | KuCoin | TAKEUSDTM | liquidations_long_short | — | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | KuCoin | TAKEUSDTM | taker_buy_sell | — | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | KuCoin | TAKEUSDTM | orderbook_ask_bids | range=1 | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | KuCoin | TAKEUSDTM | orderbook_ask_bids | range=2 | 3 | 3 | 2214 | 2214 | 2026-12-16T18:59:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | KuCoin | TAKEUSDTM | orderbook_ask_bids | range=5 | 3 | 3 | 2214 | 2214 | 2026-12-16T18:59:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | KuCoin | TAKEUSDTM | orderbook_ask_bids | range=10 | 3 | 3 | 2214 | 2214 | 2026-12-16T18:59:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | KuCoin | TAKEUSDTM | large_limit_order_history | state=2 | 1 | 1 | 0 | 0 | — | — | 1 | 0 | 0 |
+| futures | KuCoin | TAKEUSDTM | large_limit_order_history | state=3 | 1 | 1 | 0 | 0 | — | — | 1 | 0 | 0 |
+| futures | LBank | TAKEUSDT | price_ohlc | — | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | LBank | TAKEUSDT | open_interest_usd | — | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | LBank | TAKEUSDT | liquidations_long_short | — | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | LBank | TAKEUSDT | taker_buy_sell | — | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | LBank | TAKEUSDT | orderbook_ask_bids | range=1 | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | LBank | TAKEUSDT | orderbook_ask_bids | range=2 | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | LBank | TAKEUSDT | orderbook_ask_bids | range=5 | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | LBank | TAKEUSDT | orderbook_ask_bids | range=10 | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | LBank | TAKEUSDT | large_limit_order_history | state=2 | 1 | 1 | 0 | 0 | — | — | 1 | 0 | 0 |
+| futures | LBank | TAKEUSDT | large_limit_order_history | state=3 | 3 | 2 | 1139 | 1139 | — | — | 0 | 0 | 1 |
+| futures | MEXC | TAKE_USDT | price_ohlc | — | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | MEXC | TAKE_USDT | open_interest_usd | — | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | MEXC | TAKE_USDT | liquidations_long_short | — | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | MEXC | TAKE_USDT | taker_buy_sell | — | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | MEXC | TAKE_USDT | orderbook_ask_bids | range=1 | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | MEXC | TAKE_USDT | orderbook_ask_bids | range=2 | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | MEXC | TAKE_USDT | orderbook_ask_bids | range=5 | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | MEXC | TAKE_USDT | orderbook_ask_bids | range=10 | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| futures | MEXC | TAKE_USDT | large_limit_order_history | state=2 | 1 | 1 | 0 | 0 | — | — | 1 | 0 | 0 |
+| futures | MEXC | TAKE_USDT | large_limit_order_history | state=3 | 1 | 1 | 0 | 0 | — | — | 1 | 0 | 0 |
+| spot | Binance Alpha | TAKE_USDC | price_ohlc | — | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| spot | Binance Alpha | TAKE_USDC | taker_buy_sell | — | 3 | 3 | 30 | 30 | 2026-12-16T18:03:00Z | 2026-12-18T08:56:00Z | 0 | 0 | 0 |
+| spot | Binance Alpha | TAKE_USDC | orderbook_ask_bids | range=1 | 3 | 3 | 0 | 0 | — | — | 3 | 0 | 0 |
+| spot | Binance Alpha | TAKE_USDC | orderbook_ask_bids | range=2 | 3 | 3 | 0 | 0 | — | — | 3 | 0 | 0 |
+| spot | Binance Alpha | TAKE_USDC | orderbook_ask_bids | range=5 | 3 | 3 | 0 | 0 | — | — | 3 | 0 | 0 |
+| spot | Binance Alpha | TAKE_USDC | orderbook_ask_bids | range=10 | 3 | 3 | 0 | 0 | — | — | 3 | 0 | 0 |
+| spot | Binance Alpha | TAKE_USDC | large_limit_order_history | state=2 | 1 | 1 | 0 | 0 | — | — | 1 | 0 | 0 |
+| spot | Binance Alpha | TAKE_USDC | large_limit_order_history | state=3 | 1 | 1 | 0 | 0 | — | — | 1 | 0 | 0 |
+| spot | Binance Alpha | TAKE_USDT | price_ohlc | — | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| spot | Binance Alpha | TAKE_USDT | taker_buy_sell | — | 3 | 3 | 896 | 896 | 2026-12-16T17:01:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| spot | Binance Alpha | TAKE_USDT | orderbook_ask_bids | range=1 | 3 | 3 | 0 | 0 | — | — | 3 | 0 | 0 |
+| spot | Binance Alpha | TAKE_USDT | orderbook_ask_bids | range=2 | 3 | 3 | 0 | 0 | — | — | 3 | 0 | 0 |
+| spot | Binance Alpha | TAKE_USDT | orderbook_ask_bids | range=5 | 3 | 3 | 0 | 0 | — | — | 3 | 0 | 0 |
+| spot | Binance Alpha | TAKE_USDT | orderbook_ask_bids | range=10 | 3 | 3 | 0 | 0 | — | — | 3 | 0 | 0 |
+| spot | Binance Alpha | TAKE_USDT | large_limit_order_history | state=2 | 1 | 1 | 0 | 0 | — | — | 1 | 0 | 0 |
+| spot | Binance Alpha | TAKE_USDT | large_limit_order_history | state=3 | 1 | 1 | 0 | 0 | — | — | 1 | 0 | 0 |
+| spot | Gate | TAKE_USDT | price_ohlc | — | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| spot | Gate | TAKE_USDT | taker_buy_sell | — | 3 | 3 | 1726 | 1726 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| spot | Gate | TAKE_USDT | orderbook_ask_bids | range=1 | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| spot | Gate | TAKE_USDT | orderbook_ask_bids | range=2 | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| spot | Gate | TAKE_USDT | orderbook_ask_bids | range=5 | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| spot | Gate | TAKE_USDT | orderbook_ask_bids | range=10 | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| spot | Gate | TAKE_USDT | large_limit_order_history | state=2 | 1 | 1 | 0 | 0 | — | — | 1 | 0 | 0 |
+| spot | Gate | TAKE_USDT | large_limit_order_history | state=3 | 1 | 1 | 582 | 582 | — | — | 0 | 0 | 0 |
+| spot | Kraken | TAKE/USD | price_ohlc | — | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| spot | Kraken | TAKE/USD | taker_buy_sell | — | 3 | 3 | 108 | 108 | 2026-12-16T17:09:00Z | 2026-12-18T08:54:00Z | 0 | 0 | 0 |
+| spot | Kraken | TAKE/USD | orderbook_ask_bids | range=1 | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| spot | Kraken | TAKE/USD | orderbook_ask_bids | range=2 | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| spot | Kraken | TAKE/USD | orderbook_ask_bids | range=5 | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| spot | Kraken | TAKE/USD | orderbook_ask_bids | range=10 | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
+| spot | Kraken | TAKE/USD | large_limit_order_history | state=2 | 1 | 1 | 0 | 0 | — | — | 1 | 0 | 0 |
+| spot | Kraken | TAKE/USD | large_limit_order_history | state=3 | 1 | 1 | 0 | 0 | — | — | 1 | 0 | 0 |
