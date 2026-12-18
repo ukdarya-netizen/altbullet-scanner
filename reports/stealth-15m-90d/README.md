@@ -1,8 +1,12 @@
 # Stealth market history — 15m — 2026-09-18 through 2026-12-18 UTC
 
-Generated: 2026-12-18T10:32:29.776Z
+Generated: 2026-12-18T11:00:20.730Z
 
 Coverage uses the half-open UTC interval `[2026-09-18T00:00:00Z, 2026-12-19T00:00:00Z)`, which includes all of 18.12 when available. The last expected candle starts at `2026-12-18T23:45:00Z`.
+
+## Collection status — paused
+
+Paused at 2026-12-18T11:00:19.916Z. The last complete symbol is `ERA-USDT`; resume at `ESP-USDT`. **181** complete per-symbol archives are saved. The in-progress symbol had no complete archive file and must be recollected.
 
 
 ## Universe
@@ -1114,12 +1118,18 @@ CoinGlass `api-key-max-limit` observed: **300** credits/minute; local collector 
 | ENSO-USDT | open_interest_usd | 2026-09-19T10:45:00.000Z | 2026-12-18T10:30:00.000Z | 8619 | 0 | 0 | 0 | `ENSO-USDT.jsonl.gz` |
 | ENSO-USDT | liquidations_long_short | 2026-09-19T10:45:00.000Z | 2026-12-18T10:30:00.000Z | 8640 | 0 | 0 | 0 | `ENSO-USDT.jsonl.gz` |
 | ENSO-USDT | funding_rate_oi_weighted | 2026-09-19T10:45:00.000Z | 2026-12-18T10:30:00.000Z | 8640 | 0 | 0 | 0 | `ENSO-USDT.jsonl.gz` |
+| ERA-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T10:30:00.000Z | 8779 | 0 | 0 | 0 | `ERA-USDT.jsonl.gz` |
+| ERA-USDT | futures_taker_buy_sell | 2026-09-19T10:45:00.000Z | 2026-12-18T10:30:00.000Z | 8640 | 0 | 0 | 0 | `ERA-USDT.jsonl.gz` |
+| ERA-USDT | spot_taker_buy_sell | 2026-09-19T10:45:00.000Z | 2026-12-18T10:30:00.000Z | 8640 | 0 | 0 | 0 | `ERA-USDT.jsonl.gz` |
+| ERA-USDT | open_interest_usd | 2026-09-19T10:45:00.000Z | 2026-12-18T10:30:00.000Z | 8604 | 0 | 0 | 0 | `ERA-USDT.jsonl.gz` |
+| ERA-USDT | liquidations_long_short | 2026-09-19T10:45:00.000Z | 2026-12-18T10:30:00.000Z | 8640 | 0 | 0 | 0 | `ERA-USDT.jsonl.gz` |
+| ERA-USDT | funding_rate_oi_weighted | 2026-09-19T10:45:00.000Z | 2026-12-18T10:30:00.000Z | 8640 | 0 | 0 | 0 | `ERA-USDT.jsonl.gz` |
 
 ## File checksums
 
 | File | Size (bytes) | SHA-256 (12) |
 | --- | ---: | --- |
-| `universe.jsonl.gz` | 693628 | c1ca1a8451dd |
+| `universe.jsonl.gz` | 693665 | 8aec54760b91 |
 | `0G-USDT.jsonl.gz` | 894154 | bddb4f822cd7 |
 | `1000000BABYDOGE-USDT.jsonl.gz` | 755690 | fa51c8f09f01 |
 | `1000000MOG-USDT.jsonl.gz` | 829448 | f3e5efea94f1 |
@@ -1300,6 +1310,7 @@ CoinGlass `api-key-max-limit` observed: **300** credits/minute; local collector 
 | `ENJ-USDT.jsonl.gz` | 895778 | df31fa37ae89 |
 | `ENS-USDT.jsonl.gz` | 926588 | 7d6316415f9e |
 | `ENSO-USDT.jsonl.gz` | 893628 | 9d4fed305db5 |
+| `ERA-USDT.jsonl.gz` | 955589 | 6b3fe2656199 |
 
 ## CoinGecko daily samples
 
@@ -2025,3 +2036,7 @@ CoinGlass `api-key-max-limit` observed: **300** credits/minute; local collector 
 | ENSO-USDT | enso | 2026-10-18 | 2026-10-18T00:00:00.000Z | 14,311,823.06 | 0.7 | ok |
 | ENSO-USDT | enso | 2026-11-18 | 2026-11-18T00:00:00.000Z | 8,161,897.54 | 0.4 | ok |
 | ENSO-USDT | enso | 2026-12-18 | 2026-12-18T00:00:00.000Z | 6,448,558.56 | 0.31 | ok |
+| ERA-USDT | caldera | 2026-09-18 | 2026-09-18T00:00:00.000Z | 10,132,580.59 | 0.06 | ok |
+| ERA-USDT | caldera | 2026-10-18 | 2026-10-18T00:00:00.000Z | 11,130,092.09 | 0.06 | ok |
+| ERA-USDT | caldera | 2026-11-18 | 2026-11-18T00:00:00.000Z | 12,729,847.87 | 0.07 | ok |
+| ERA-USDT | caldera | 2026-12-18 | 2026-12-18T00:00:00.000Z | 8,330,754.94 | 0.05 | ok |
