@@ -3093,3 +3093,15 @@ A market with no saved supported instrument has no per-instrument requests; it i
 | spot | Upbit | NOT-USDT | price_ohlc | — | — | — | 0 | 0 | 2 | 0 | 0 | 0 |
 | spot | Upbit | NOT-USDT | taker_buy_sell_usd | — | — | — | 0 | 0 | 2 | 0 | 0 | 0 |
 <!-- FIX_EXPORT_NOT_END -->
+
+## Market cap at requested dates (UTC)
+
+CSV: `market-cap-starts.csv` — 1,246 bytes; SHA-256 (12): `e30e5c3e8767`.
+
+For each date, the BingX reference is the `open` of the 1-minute futures candle beginning at `00:00:00Z`, fetched from the public [BingX swap klines endpoint](https://open-api.bingx.com/openApi/swap/v3/quote/klines). CoinGecko historical data is a snapshot at `00:00:00 UTC` ([endpoint documentation](https://docs.coingecko.com/reference/coins-id-history)); the CSV compares that USD price with the BingX open using `abs(provider price − BingX open) / BingX open × 100`. A match is accepted only at or below 5%.
+
+| Symbol | Date UTC | BingX open USD | Provider price USD | Circulating market cap USD | Result |
+| --- | --- | ---: | ---: | ---: | --- |
+| NAIWA | 2026-12-12 | 0.002518 | нет данных | нет данных | нет данных — no exact matching listing found on CoinGecko or CoinMarketCap |
+| FRAX | 2026-12-15 | 0.1642 | 0.1648827266298622 | 19,072,053.15616333 | CoinGecko `frax-share`, 0.415790% difference |
+| CLO | 2026-12-16 | 0.03105 | нет данных | нет данных | нет данных — no eligible CoinGecko/CoinMarketCap match within 5%; the previously rejected candidate was not reused |
