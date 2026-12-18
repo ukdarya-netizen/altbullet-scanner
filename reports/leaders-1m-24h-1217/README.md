@@ -2670,14 +2670,14 @@ A market with no saved supported instrument has no per-instrument requests; it i
 - Event: `2026-12-15T09:30:00Z`; requested half-open UTC window: `[2026-12-14T09:30:00.000Z, 2026-12-15T11:30:00.000Z)`; interval: `1m`.
 - CoinGlass symbol: `FRAX`; saved supported-pairs source SHA-256 (12): `89aebe64bcc2`.
 - Supported instruments queried: futures **11**, spot **4**. Orderbook rows contain bids/asks in both USD and quantity; ranges 1, 2, 5, 10. Large-limit history queried for states 2 and 3.
-- Response attempts: **254**; empty successful replies: **54**; terminal API errors: **24**; retries: **0**.
-- File: `frax-fix.jsonl.gz`; size **1726602** bytes; SHA-256 (12): `b37946bb668c`.
+- Response attempts: **278**; empty successful replies: **58**; terminal API errors: **0**; retries: **24**.
+- File: `frax-fix.jsonl.gz`; size **2006030** bytes; SHA-256 (12): `bb84258a04b2`.
 
 
 | Market | Exchange | Instrument | Dataset | Range/state | First UTC | Last UTC | Count | Raw rows | Empty replies | API errors | Retries | Duplicates |
 | --- | --- | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| futures | Aster | FRAXUSDT | large_limit_order_history | state=2 | — | — | 0 | 0 | 0 | 1 | 0 | 0 |
-| futures | Aster | FRAXUSDT | large_limit_order_history | state=3 | — | — | 0 | 0 | 0 | 1 | 0 | 0 |
+| futures | Aster | FRAXUSDT | large_limit_order_history | state=2 | — | — | 0 | 0 | 1 | 0 | 1 | 0 |
+| futures | Aster | FRAXUSDT | large_limit_order_history | state=3 | — | — | 0 | 0 | 1 | 0 | 1 | 0 |
 | futures | Aster | FRAXUSDT | liquidation_usd | — | 2026-12-14T09:30:00Z | 2026-12-15T11:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
 | futures | Aster | FRAXUSDT | open_interest_ohlc_usd | — | 2026-12-14T09:30:00Z | 2026-12-15T11:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
 | futures | Aster | FRAXUSDT | orderbook_ask_bids | range=1 | 2026-12-14T09:30:00Z | 2026-12-15T11:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
@@ -2686,8 +2686,8 @@ A market with no saved supported instrument has no per-instrument requests; it i
 | futures | Aster | FRAXUSDT | orderbook_ask_bids | range=10 | 2026-12-14T09:30:00Z | 2026-12-15T11:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
 | futures | Aster | FRAXUSDT | price_ohlc | — | 2026-12-14T09:30:00Z | 2026-12-15T11:29:00Z | 1415 | 1415 | 0 | 0 | 0 | 0 |
 | futures | Aster | FRAXUSDT | taker_buy_sell_usd | — | 2026-12-14T09:30:00Z | 2026-12-15T11:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
-| futures | Binance | FRAXUSDT | large_limit_order_history | state=2 | — | — | 0 | 0 | 0 | 1 | 0 | 0 |
-| futures | Binance | FRAXUSDT | large_limit_order_history | state=3 | — | — | 0 | 0 | 0 | 1 | 0 | 0 |
+| futures | Binance | FRAXUSDT | large_limit_order_history | state=2 | 2026-12-14T22:46:55Z | 2026-12-14T22:46:55Z | 1 | 1 | 0 | 0 | 1 | 0 |
+| futures | Binance | FRAXUSDT | large_limit_order_history | state=3 | 2026-12-14T16:45:33Z | 2026-12-15T11:15:40Z | 38 | 38 | 0 | 0 | 1 | 0 |
 | futures | Binance | FRAXUSDT | liquidation_usd | — | 2026-12-14T09:30:00Z | 2026-12-15T11:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
 | futures | Binance | FRAXUSDT | open_interest_ohlc_usd | — | 2026-12-14T09:30:00Z | 2026-12-15T11:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
 | futures | Binance | FRAXUSDT | orderbook_ask_bids | range=1 | 2026-12-14T09:30:00Z | 2026-12-15T11:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
@@ -2696,7 +2696,7 @@ A market with no saved supported instrument has no per-instrument requests; it i
 | futures | Binance | FRAXUSDT | orderbook_ask_bids | range=10 | 2026-12-14T09:30:00Z | 2026-12-15T11:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
 | futures | Binance | FRAXUSDT | price_ohlc | — | 2026-12-14T09:30:00Z | 2026-12-15T11:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
 | futures | Binance | FRAXUSDT | taker_buy_sell_usd | — | 2026-12-14T09:30:00Z | 2026-12-15T11:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
-| futures | BingX | FRAX-USDT | large_limit_order_history | state=2 | — | — | 0 | 0 | 0 | 1 | 0 | 0 |
+| futures | BingX | FRAX-USDT | large_limit_order_history | state=2 | — | — | 0 | 0 | 1 | 0 | 1 | 0 |
 | futures | BingX | FRAX-USDT | large_limit_order_history | state=3 | 2026-12-10T13:36:03Z | 2026-12-15T11:29:31Z | 1000 | 1000 | 0 | 0 | 0 | 0 |
 | futures | BingX | FRAX-USDT | liquidation_usd | — | 2026-12-14T09:30:00Z | 2026-12-15T11:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
 | futures | BingX | FRAX-USDT | open_interest_ohlc_usd | — | 2026-12-14T09:30:00Z | 2026-12-15T11:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
@@ -2773,25 +2773,25 @@ A market with no saved supported instrument has no per-instrument requests; it i
 | futures | LBank | FRAXUSDT | orderbook_ask_bids | range=1 | 2026-12-14T09:30:00Z | 2026-12-15T11:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
 | futures | LBank | FRAXUSDT | orderbook_ask_bids | range=2 | 2026-12-14T09:30:00Z | 2026-12-15T11:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
 | futures | LBank | FRAXUSDT | orderbook_ask_bids | range=5 | 2026-12-14T09:30:00Z | 2026-12-15T11:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
-| futures | LBank | FRAXUSDT | orderbook_ask_bids | range=10 | 2026-12-14T09:30:00Z | 2026-12-15T02:09:00Z | 1000 | 1000 | 0 | 1 | 0 | 0 |
+| futures | LBank | FRAXUSDT | orderbook_ask_bids | range=10 | 2026-12-14T09:30:00Z | 2026-12-15T11:29:00Z | 1560 | 1560 | 0 | 0 | 1 | 0 |
 | futures | LBank | FRAXUSDT | price_ohlc | — | — | — | 0 | 0 | 2 | 0 | 0 | 0 |
 | futures | LBank | FRAXUSDT | taker_buy_sell_usd | — | 2026-12-14T09:30:00Z | 2026-12-15T11:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
 | futures | MEXC | FRAX_USDT | large_limit_order_history | state=2 | — | — | 0 | 0 | 1 | 0 | 0 | 0 |
 | futures | MEXC | FRAX_USDT | large_limit_order_history | state=3 | 2026-12-14T22:37:42Z | 2026-12-14T22:37:42Z | 1 | 1 | 0 | 0 | 0 | 0 |
 | futures | MEXC | FRAX_USDT | liquidation_usd | — | 2026-12-14T09:30:00Z | 2026-12-15T11:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
 | futures | MEXC | FRAX_USDT | open_interest_ohlc_usd | — | 2026-12-14T09:30:00Z | 2026-12-15T11:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
-| futures | MEXC | FRAX_USDT | orderbook_ask_bids | range=1 | — | — | 0 | 0 | 0 | 2 | 0 | 0 |
-| futures | MEXC | FRAX_USDT | orderbook_ask_bids | range=2 | — | — | 0 | 0 | 0 | 2 | 0 | 0 |
-| futures | MEXC | FRAX_USDT | orderbook_ask_bids | range=5 | — | — | 0 | 0 | 0 | 2 | 0 | 0 |
-| futures | MEXC | FRAX_USDT | orderbook_ask_bids | range=10 | — | — | 0 | 0 | 0 | 2 | 0 | 0 |
+| futures | MEXC | FRAX_USDT | orderbook_ask_bids | range=1 | 2026-12-14T09:30:00Z | 2026-12-15T11:29:00Z | 1560 | 1560 | 0 | 0 | 2 | 0 |
+| futures | MEXC | FRAX_USDT | orderbook_ask_bids | range=2 | 2026-12-14T09:30:00Z | 2026-12-15T11:29:00Z | 1560 | 1560 | 0 | 0 | 2 | 0 |
+| futures | MEXC | FRAX_USDT | orderbook_ask_bids | range=5 | 2026-12-14T09:30:00Z | 2026-12-15T11:29:00Z | 1560 | 1560 | 0 | 0 | 2 | 0 |
+| futures | MEXC | FRAX_USDT | orderbook_ask_bids | range=10 | 2026-12-14T09:30:00Z | 2026-12-15T11:29:00Z | 1560 | 1560 | 0 | 0 | 2 | 0 |
 | futures | MEXC | FRAX_USDT | price_ohlc | — | 2026-12-14T09:30:00Z | 2026-12-15T11:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
 | futures | MEXC | FRAX_USDT | taker_buy_sell_usd | — | 2026-12-14T09:30:00Z | 2026-12-15T11:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
 | spot | Binance | FRAXUSDT | large_limit_order_history | state=2 | — | — | 0 | 0 | 1 | 0 | 0 | 0 |
 | spot | Binance | FRAXUSDT | large_limit_order_history | state=3 | — | — | 0 | 0 | 1 | 0 | 0 | 0 |
-| spot | Binance | FRAXUSDT | orderbook_ask_bids | range=1 | — | — | 0 | 0 | 0 | 2 | 0 | 0 |
-| spot | Binance | FRAXUSDT | orderbook_ask_bids | range=2 | — | — | 0 | 0 | 0 | 2 | 0 | 0 |
-| spot | Binance | FRAXUSDT | orderbook_ask_bids | range=5 | — | — | 0 | 0 | 0 | 2 | 0 | 0 |
-| spot | Binance | FRAXUSDT | orderbook_ask_bids | range=10 | 2026-12-15T02:10:00Z | 2026-12-15T11:29:00Z | 560 | 560 | 0 | 1 | 0 | 0 |
+| spot | Binance | FRAXUSDT | orderbook_ask_bids | range=1 | 2026-12-14T09:30:00Z | 2026-12-15T11:29:00Z | 1560 | 1560 | 0 | 0 | 2 | 0 |
+| spot | Binance | FRAXUSDT | orderbook_ask_bids | range=2 | 2026-12-14T09:30:00Z | 2026-12-15T11:29:00Z | 1560 | 1560 | 0 | 0 | 2 | 0 |
+| spot | Binance | FRAXUSDT | orderbook_ask_bids | range=5 | 2026-12-14T09:30:00Z | 2026-12-15T11:29:00Z | 1560 | 1560 | 0 | 0 | 2 | 0 |
+| spot | Binance | FRAXUSDT | orderbook_ask_bids | range=10 | 2026-12-14T09:30:00Z | 2026-12-15T11:29:00Z | 1560 | 1560 | 0 | 0 | 1 | 0 |
 | spot | Binance | FRAXUSDT | price_ohlc | — | 2026-12-14T09:30:00Z | 2026-12-15T11:29:00Z | 1555 | 1555 | 0 | 0 | 0 | 0 |
 | spot | Binance | FRAXUSDT | taker_buy_sell_usd | — | 2026-12-14T09:33:00Z | 2026-12-15T11:29:00Z | 504 | 504 | 0 | 0 | 0 | 0 |
 | spot | Bybit | FRAXUSDT | large_limit_order_history | state=2 | — | — | 0 | 0 | 1 | 0 | 0 | 0 |
@@ -2809,7 +2809,7 @@ A market with no saved supported instrument has no per-instrument requests; it i
 | spot | Crypto.com | FRAX_USD | orderbook_ask_bids | range=5 | 2026-12-14T09:30:00Z | 2026-12-15T11:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
 | spot | Crypto.com | FRAX_USD | orderbook_ask_bids | range=10 | 2026-12-14T09:30:00Z | 2026-12-15T11:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
 | spot | Crypto.com | FRAX_USD | price_ohlc | — | — | — | 0 | 0 | 2 | 0 | 0 | 0 |
-| spot | Crypto.com | FRAX_USD | taker_buy_sell_usd | — | — | — | 0 | 0 | 1 | 1 | 0 | 0 |
+| spot | Crypto.com | FRAX_USD | taker_buy_sell_usd | — | — | — | 0 | 0 | 2 | 0 | 1 | 0 |
 | spot | Gate | FRAX_USDT | large_limit_order_history | state=2 | — | — | 0 | 0 | 1 | 0 | 0 | 0 |
 | spot | Gate | FRAX_USDT | large_limit_order_history | state=3 | — | — | 0 | 0 | 1 | 0 | 0 | 0 |
 | spot | Gate | FRAX_USDT | orderbook_ask_bids | range=1 | 2026-12-14T09:30:00Z | 2026-12-15T11:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
@@ -2817,5 +2817,5 @@ A market with no saved supported instrument has no per-instrument requests; it i
 | spot | Gate | FRAX_USDT | orderbook_ask_bids | range=5 | 2026-12-14T09:30:00Z | 2026-12-15T11:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
 | spot | Gate | FRAX_USDT | orderbook_ask_bids | range=10 | 2026-12-14T09:30:00Z | 2026-12-15T11:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
 | spot | Gate | FRAX_USDT | price_ohlc | — | 2026-12-14T12:51:00Z | 2026-12-15T11:29:00Z | 1335 | 1335 | 0 | 0 | 0 | 0 |
-| spot | Gate | FRAX_USDT | taker_buy_sell_usd | — | — | — | 0 | 0 | 0 | 2 | 0 | 0 |
+| spot | Gate | FRAX_USDT | taker_buy_sell_usd | — | 2026-12-14T12:51:00Z | 2026-12-15T11:29:00Z | 38 | 38 | 0 | 0 | 2 | 0 |
 <!-- FIX_EXPORT_FRAX_END -->
