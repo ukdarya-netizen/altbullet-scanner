@@ -2331,3 +2331,173 @@ A market with no saved supported instrument has no per-instrument requests; it i
 | spot | Kraken | BLESS/USD | orderbook_ask_bids | range=5 | 2 | 2 | 1860 | 1860 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
 | spot | Kraken | BLESS/USD | price_ohlc | — | 2 | 2 | 1860 | 1860 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
 | spot | Kraken | BLESS/USD | taker_buy_sell_usd | — | 2 | 2 | 711 | 711 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+
+<!-- FIX_EXPORT_TAIKO_START -->
+## Owner-requested fix capture — TAIKO
+
+- Event: `2026-12-13T23:30:00Z`; requested half-open UTC window: `[2026-12-12T23:30:00.000Z, 2026-12-14T01:30:00.000Z)`; interval: `1m`.
+- CoinGlass symbol: `TAIKO`; saved supported-pairs source SHA-256 (12): `89aebe64bcc2`.
+- Supported instruments queried: futures **10**, spot **7**. Orderbook rows contain bids/asks in both USD and quantity; ranges 1, 2, 5, 10. Large-limit history queried for states 2 and 3.
+- Response attempts: **278**; empty successful replies: **68**; terminal API errors: **0**; retries: **0**.
+- File: `taiko-fix.jsonl.gz`; size **2695456** bytes; SHA-256 (12): `dd9eeb606ed4`.
+
+
+| Market | Exchange | Instrument | Dataset | Range/state | First UTC | Last UTC | Count | Raw rows | Empty replies | API errors | Retries | Duplicates |
+| --- | --- | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| futures | Aster | TAIKOUSDT | large_limit_order_history | state=2 | — | — | 0 | 0 | 1 | 0 | 0 | 0 |
+| futures | Aster | TAIKOUSDT | large_limit_order_history | state=3 | — | — | 0 | 0 | 1 | 0 | 0 | 0 |
+| futures | Aster | TAIKOUSDT | liquidation_usd | — | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | Aster | TAIKOUSDT | open_interest_ohlc_usd | — | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | Aster | TAIKOUSDT | orderbook_ask_bids | range=1 | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | Aster | TAIKOUSDT | orderbook_ask_bids | range=2 | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | Aster | TAIKOUSDT | orderbook_ask_bids | range=5 | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | Aster | TAIKOUSDT | orderbook_ask_bids | range=10 | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | Aster | TAIKOUSDT | price_ohlc | — | — | — | 0 | 0 | 2 | 0 | 0 | 0 |
+| futures | Aster | TAIKOUSDT | taker_buy_sell_usd | — | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | Binance | TAIKOUSDT | large_limit_order_history | state=2 | 2026-12-14T00:11:59Z | 2026-12-14T00:16:46Z | 2 | 2 | 0 | 0 | 0 | 0 |
+| futures | Binance | TAIKOUSDT | large_limit_order_history | state=3 | 2026-12-13T12:43:12Z | 2026-12-14T01:08:02Z | 7 | 7 | 0 | 0 | 0 | 0 |
+| futures | Binance | TAIKOUSDT | liquidation_usd | — | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | Binance | TAIKOUSDT | open_interest_ohlc_usd | — | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | Binance | TAIKOUSDT | orderbook_ask_bids | range=1 | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | Binance | TAIKOUSDT | orderbook_ask_bids | range=2 | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | Binance | TAIKOUSDT | orderbook_ask_bids | range=5 | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | Binance | TAIKOUSDT | orderbook_ask_bids | range=10 | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | Binance | TAIKOUSDT | price_ohlc | — | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | Binance | TAIKOUSDT | taker_buy_sell_usd | — | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | BingX | TAIKO-USDT | large_limit_order_history | state=2 | — | — | 0 | 0 | 1 | 0 | 0 | 0 |
+| futures | BingX | TAIKO-USDT | large_limit_order_history | state=3 | 2026-12-13T06:15:38Z | 2026-12-14T01:29:30Z | 1000 | 1000 | 0 | 0 | 0 | 0 |
+| futures | BingX | TAIKO-USDT | liquidation_usd | — | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | BingX | TAIKO-USDT | open_interest_ohlc_usd | — | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | BingX | TAIKO-USDT | orderbook_ask_bids | range=1 | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | BingX | TAIKO-USDT | orderbook_ask_bids | range=2 | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | BingX | TAIKO-USDT | orderbook_ask_bids | range=5 | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | BingX | TAIKO-USDT | orderbook_ask_bids | range=10 | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | BingX | TAIKO-USDT | price_ohlc | — | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | BingX | TAIKO-USDT | taker_buy_sell_usd | — | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | Bitget | TAIKOUSDT_UMCBL | large_limit_order_history | state=2 | — | — | 0 | 0 | 1 | 0 | 0 | 0 |
+| futures | Bitget | TAIKOUSDT_UMCBL | large_limit_order_history | state=3 | — | — | 0 | 0 | 1 | 0 | 0 | 0 |
+| futures | Bitget | TAIKOUSDT_UMCBL | liquidation_usd | — | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | Bitget | TAIKOUSDT_UMCBL | open_interest_ohlc_usd | — | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | Bitget | TAIKOUSDT_UMCBL | orderbook_ask_bids | range=1 | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | Bitget | TAIKOUSDT_UMCBL | orderbook_ask_bids | range=2 | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | Bitget | TAIKOUSDT_UMCBL | orderbook_ask_bids | range=5 | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | Bitget | TAIKOUSDT_UMCBL | orderbook_ask_bids | range=10 | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | Bitget | TAIKOUSDT_UMCBL | price_ohlc | — | 2026-12-13T00:35:00Z | 2026-12-14T01:29:00Z | 1485 | 1485 | 0 | 0 | 0 | 0 |
+| futures | Bitget | TAIKOUSDT_UMCBL | taker_buy_sell_usd | — | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | Bitunix | TAIKOUSDT | large_limit_order_history | state=2 | — | — | 0 | 0 | 1 | 0 | 0 | 0 |
+| futures | Bitunix | TAIKOUSDT | large_limit_order_history | state=3 | — | — | 0 | 0 | 1 | 0 | 0 | 0 |
+| futures | Bitunix | TAIKOUSDT | liquidation_usd | — | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | Bitunix | TAIKOUSDT | open_interest_ohlc_usd | — | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | Bitunix | TAIKOUSDT | orderbook_ask_bids | range=1 | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | Bitunix | TAIKOUSDT | orderbook_ask_bids | range=2 | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | Bitunix | TAIKOUSDT | orderbook_ask_bids | range=5 | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | Bitunix | TAIKOUSDT | orderbook_ask_bids | range=10 | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | Bitunix | TAIKOUSDT | price_ohlc | — | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | Bitunix | TAIKOUSDT | taker_buy_sell_usd | — | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | Bybit | TAIKOUSDT | large_limit_order_history | state=2 | — | — | 0 | 0 | 1 | 0 | 0 | 0 |
+| futures | Bybit | TAIKOUSDT | large_limit_order_history | state=3 | — | — | 0 | 0 | 1 | 0 | 0 | 0 |
+| futures | Bybit | TAIKOUSDT | liquidation_usd | — | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | Bybit | TAIKOUSDT | open_interest_ohlc_usd | — | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | Bybit | TAIKOUSDT | orderbook_ask_bids | range=1 | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | Bybit | TAIKOUSDT | orderbook_ask_bids | range=2 | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | Bybit | TAIKOUSDT | orderbook_ask_bids | range=5 | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | Bybit | TAIKOUSDT | orderbook_ask_bids | range=10 | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | Bybit | TAIKOUSDT | price_ohlc | — | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | Bybit | TAIKOUSDT | taker_buy_sell_usd | — | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | Gate | TAIKO_USDT | large_limit_order_history | state=2 | — | — | 0 | 0 | 1 | 0 | 0 | 0 |
+| futures | Gate | TAIKO_USDT | large_limit_order_history | state=3 | — | — | 0 | 0 | 1 | 0 | 0 | 0 |
+| futures | Gate | TAIKO_USDT | liquidation_usd | — | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | Gate | TAIKO_USDT | open_interest_ohlc_usd | — | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | Gate | TAIKO_USDT | orderbook_ask_bids | range=1 | — | — | 0 | 0 | 2 | 0 | 0 | 0 |
+| futures | Gate | TAIKO_USDT | orderbook_ask_bids | range=2 | — | — | 0 | 0 | 2 | 0 | 0 | 0 |
+| futures | Gate | TAIKO_USDT | orderbook_ask_bids | range=5 | — | — | 0 | 0 | 2 | 0 | 0 | 0 |
+| futures | Gate | TAIKO_USDT | orderbook_ask_bids | range=10 | — | — | 0 | 0 | 2 | 0 | 0 | 0 |
+| futures | Gate | TAIKO_USDT | price_ohlc | — | 2026-12-13T03:11:00Z | 2026-12-14T01:29:00Z | 1330 | 1330 | 0 | 0 | 0 | 0 |
+| futures | Gate | TAIKO_USDT | taker_buy_sell_usd | — | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | KuCoin | TAIKOUSDTM | large_limit_order_history | state=2 | — | — | 0 | 0 | 1 | 0 | 0 | 0 |
+| futures | KuCoin | TAIKOUSDTM | large_limit_order_history | state=3 | — | — | 0 | 0 | 1 | 0 | 0 | 0 |
+| futures | KuCoin | TAIKOUSDTM | liquidation_usd | — | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | KuCoin | TAIKOUSDTM | open_interest_ohlc_usd | — | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | KuCoin | TAIKOUSDTM | orderbook_ask_bids | range=1 | 2026-12-12T23:32:00Z | 2026-12-14T01:29:00Z | 1557 | 1557 | 0 | 0 | 0 | 0 |
+| futures | KuCoin | TAIKOUSDTM | orderbook_ask_bids | range=2 | 2026-12-12T23:32:00Z | 2026-12-14T01:29:00Z | 1557 | 1557 | 0 | 0 | 0 | 0 |
+| futures | KuCoin | TAIKOUSDTM | orderbook_ask_bids | range=5 | 2026-12-12T23:32:00Z | 2026-12-14T01:29:00Z | 1557 | 1557 | 0 | 0 | 0 | 0 |
+| futures | KuCoin | TAIKOUSDTM | orderbook_ask_bids | range=10 | 2026-12-12T23:32:00Z | 2026-12-14T01:29:00Z | 1557 | 1557 | 0 | 0 | 0 | 0 |
+| futures | KuCoin | TAIKOUSDTM | price_ohlc | — | 2026-12-12T23:31:00Z | 2026-12-14T01:29:00Z | 1558 | 1558 | 0 | 0 | 0 | 0 |
+| futures | KuCoin | TAIKOUSDTM | taker_buy_sell_usd | — | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | LBank | TAIKOUSDT | large_limit_order_history | state=2 | — | — | 0 | 0 | 1 | 0 | 0 | 0 |
+| futures | LBank | TAIKOUSDT | large_limit_order_history | state=3 | 2026-12-14T00:12:41Z | 2026-12-14T00:18:41Z | 4 | 4 | 0 | 0 | 0 | 0 |
+| futures | LBank | TAIKOUSDT | liquidation_usd | — | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | LBank | TAIKOUSDT | open_interest_ohlc_usd | — | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | LBank | TAIKOUSDT | orderbook_ask_bids | range=1 | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | LBank | TAIKOUSDT | orderbook_ask_bids | range=2 | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | LBank | TAIKOUSDT | orderbook_ask_bids | range=5 | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | LBank | TAIKOUSDT | orderbook_ask_bids | range=10 | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | LBank | TAIKOUSDT | price_ohlc | — | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | LBank | TAIKOUSDT | taker_buy_sell_usd | — | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | MEXC | TAIKO_USDT | large_limit_order_history | state=2 | — | — | 0 | 0 | 1 | 0 | 0 | 0 |
+| futures | MEXC | TAIKO_USDT | large_limit_order_history | state=3 | 2026-12-13T12:43:17Z | 2026-12-13T12:43:17Z | 1 | 1 | 0 | 0 | 0 | 0 |
+| futures | MEXC | TAIKO_USDT | liquidation_usd | — | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | MEXC | TAIKO_USDT | open_interest_ohlc_usd | — | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | MEXC | TAIKO_USDT | orderbook_ask_bids | range=1 | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | MEXC | TAIKO_USDT | orderbook_ask_bids | range=2 | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | MEXC | TAIKO_USDT | orderbook_ask_bids | range=5 | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | MEXC | TAIKO_USDT | orderbook_ask_bids | range=10 | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | MEXC | TAIKO_USDT | price_ohlc | — | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| futures | MEXC | TAIKO_USDT | taker_buy_sell_usd | — | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| spot | Binance Alpha | TAIKO_USDC | large_limit_order_history | state=2 | — | — | 0 | 0 | 1 | 0 | 0 | 0 |
+| spot | Binance Alpha | TAIKO_USDC | large_limit_order_history | state=3 | — | — | 0 | 0 | 1 | 0 | 0 | 0 |
+| spot | Binance Alpha | TAIKO_USDC | orderbook_ask_bids | range=1 | — | — | 0 | 0 | 2 | 0 | 0 | 0 |
+| spot | Binance Alpha | TAIKO_USDC | orderbook_ask_bids | range=2 | — | — | 0 | 0 | 2 | 0 | 0 | 0 |
+| spot | Binance Alpha | TAIKO_USDC | orderbook_ask_bids | range=5 | — | — | 0 | 0 | 2 | 0 | 0 | 0 |
+| spot | Binance Alpha | TAIKO_USDC | orderbook_ask_bids | range=10 | — | — | 0 | 0 | 2 | 0 | 0 | 0 |
+| spot | Binance Alpha | TAIKO_USDC | price_ohlc | — | 2026-12-13T20:26:00Z | 2026-12-14T01:29:00Z | 304 | 304 | 1 | 0 | 0 | 0 |
+| spot | Binance Alpha | TAIKO_USDC | taker_buy_sell_usd | — | 2026-12-13T20:26:00Z | 2026-12-14T01:21:00Z | 15 | 15 | 1 | 0 | 0 | 0 |
+| spot | Binance Alpha | TAIKO_USDT | large_limit_order_history | state=2 | — | — | 0 | 0 | 1 | 0 | 0 | 0 |
+| spot | Binance Alpha | TAIKO_USDT | large_limit_order_history | state=3 | — | — | 0 | 0 | 1 | 0 | 0 | 0 |
+| spot | Binance Alpha | TAIKO_USDT | orderbook_ask_bids | range=1 | — | — | 0 | 0 | 2 | 0 | 0 | 0 |
+| spot | Binance Alpha | TAIKO_USDT | orderbook_ask_bids | range=2 | — | — | 0 | 0 | 2 | 0 | 0 | 0 |
+| spot | Binance Alpha | TAIKO_USDT | orderbook_ask_bids | range=5 | — | — | 0 | 0 | 2 | 0 | 0 | 0 |
+| spot | Binance Alpha | TAIKO_USDT | orderbook_ask_bids | range=10 | — | — | 0 | 0 | 2 | 0 | 0 | 0 |
+| spot | Binance Alpha | TAIKO_USDT | price_ohlc | — | 2026-12-14T00:03:00Z | 2026-12-14T01:29:00Z | 87 | 87 | 1 | 0 | 0 | 0 |
+| spot | Binance Alpha | TAIKO_USDT | taker_buy_sell_usd | — | 2026-12-14T00:03:00Z | 2026-12-14T01:29:00Z | 67 | 67 | 1 | 0 | 0 | 0 |
+| spot | Bitget | TAIKOUSDT | large_limit_order_history | state=2 | — | — | 0 | 0 | 1 | 0 | 0 | 0 |
+| spot | Bitget | TAIKOUSDT | large_limit_order_history | state=3 | — | — | 0 | 0 | 1 | 0 | 0 | 0 |
+| spot | Bitget | TAIKOUSDT | orderbook_ask_bids | range=1 | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| spot | Bitget | TAIKOUSDT | orderbook_ask_bids | range=2 | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| spot | Bitget | TAIKOUSDT | orderbook_ask_bids | range=5 | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| spot | Bitget | TAIKOUSDT | orderbook_ask_bids | range=10 | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| spot | Bitget | TAIKOUSDT | price_ohlc | — | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| spot | Bitget | TAIKOUSDT | taker_buy_sell_usd | — | 2026-12-12T23:31:00Z | 2026-12-14T01:29:00Z | 1363 | 1363 | 0 | 0 | 0 | 0 |
+| spot | Bybit | TAIKOUSDT | large_limit_order_history | state=2 | — | — | 0 | 0 | 1 | 0 | 0 | 0 |
+| spot | Bybit | TAIKOUSDT | large_limit_order_history | state=3 | 2026-12-14T00:47:36Z | 2026-12-14T00:47:36Z | 1 | 1 | 0 | 0 | 0 | 0 |
+| spot | Bybit | TAIKOUSDT | orderbook_ask_bids | range=1 | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| spot | Bybit | TAIKOUSDT | orderbook_ask_bids | range=2 | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| spot | Bybit | TAIKOUSDT | orderbook_ask_bids | range=5 | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| spot | Bybit | TAIKOUSDT | orderbook_ask_bids | range=10 | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| spot | Bybit | TAIKOUSDT | price_ohlc | — | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| spot | Bybit | TAIKOUSDT | taker_buy_sell_usd | — | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1421 | 1421 | 0 | 0 | 0 | 0 |
+| spot | Gate | TAIKO_USDT | large_limit_order_history | state=2 | — | — | 0 | 0 | 1 | 0 | 0 | 0 |
+| spot | Gate | TAIKO_USDT | large_limit_order_history | state=3 | — | — | 0 | 0 | 1 | 0 | 0 | 0 |
+| spot | Gate | TAIKO_USDT | orderbook_ask_bids | range=1 | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| spot | Gate | TAIKO_USDT | orderbook_ask_bids | range=2 | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| spot | Gate | TAIKO_USDT | orderbook_ask_bids | range=5 | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| spot | Gate | TAIKO_USDT | orderbook_ask_bids | range=10 | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| spot | Gate | TAIKO_USDT | price_ohlc | — | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| spot | Gate | TAIKO_USDT | taker_buy_sell_usd | — | 2026-12-12T23:45:00Z | 2026-12-14T01:29:00Z | 672 | 672 | 0 | 0 | 0 | 0 |
+| spot | Upbit | TAIKO-KRW | large_limit_order_history | state=2 | 2026-12-14T00:05:06Z | 2026-12-14T00:32:55Z | 3 | 3 | 0 | 0 | 0 | 0 |
+| spot | Upbit | TAIKO-KRW | large_limit_order_history | state=3 | 2026-12-14T00:06:47Z | 2026-12-14T00:43:58Z | 18 | 18 | 0 | 0 | 0 | 0 |
+| spot | Upbit | TAIKO-KRW | orderbook_ask_bids | range=1 | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| spot | Upbit | TAIKO-KRW | orderbook_ask_bids | range=2 | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| spot | Upbit | TAIKO-KRW | orderbook_ask_bids | range=5 | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| spot | Upbit | TAIKO-KRW | orderbook_ask_bids | range=10 | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| spot | Upbit | TAIKO-KRW | price_ohlc | — | 2026-12-12T23:30:00Z | 2026-12-14T01:29:00Z | 1560 | 1560 | 0 | 0 | 0 | 0 |
+| spot | Upbit | TAIKO-KRW | taker_buy_sell_usd | — | 2026-12-12T23:32:00Z | 2026-12-14T01:29:00Z | 819 | 819 | 0 | 0 | 0 | 0 |
+| spot | Upbit | TAIKO-USDT | large_limit_order_history | state=2 | — | — | 0 | 0 | 1 | 0 | 0 | 0 |
+| spot | Upbit | TAIKO-USDT | large_limit_order_history | state=3 | — | — | 0 | 0 | 1 | 0 | 0 | 0 |
+| spot | Upbit | TAIKO-USDT | orderbook_ask_bids | range=1 | — | — | 0 | 0 | 2 | 0 | 0 | 0 |
+| spot | Upbit | TAIKO-USDT | orderbook_ask_bids | range=2 | — | — | 0 | 0 | 2 | 0 | 0 | 0 |
+| spot | Upbit | TAIKO-USDT | orderbook_ask_bids | range=5 | — | — | 0 | 0 | 2 | 0 | 0 | 0 |
+| spot | Upbit | TAIKO-USDT | orderbook_ask_bids | range=10 | — | — | 0 | 0 | 2 | 0 | 0 | 0 |
+| spot | Upbit | TAIKO-USDT | price_ohlc | — | — | — | 0 | 0 | 2 | 0 | 0 | 0 |
+| spot | Upbit | TAIKO-USDT | taker_buy_sell_usd | — | — | — | 0 | 0 | 2 | 0 | 0 | 0 |
+<!-- FIX_EXPORT_TAIKO_END -->
