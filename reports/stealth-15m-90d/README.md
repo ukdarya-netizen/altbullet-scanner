@@ -1,6 +1,6 @@
 # Stealth market history — 15m — 2026-09-18 through 2026-12-18 UTC
 
-Generated: 2026-12-18T13:39:01.190Z
+Generated: 2026-12-18T14:15:06.533Z
 
 Coverage uses the half-open UTC interval `[2026-09-18T00:00:00Z, 2026-12-19T00:00:00Z)`, which includes all of 18.12 when available. The last expected candle starts at `2026-12-18T23:45:00Z`.
 
@@ -1870,6 +1870,156 @@ CoinGlass `api-key-max-limit` observed: **300** credits/minute; local collector 
 | MEME-USDT | open_interest_usd | 2026-09-19T13:45:00.000Z | 2026-12-18T13:30:00.000Z | 8599 | 0 | 0 | 0 | `MEME-USDT.jsonl.gz` |
 | MEME-USDT | liquidations_long_short | 2026-09-19T13:45:00.000Z | 2026-12-18T13:30:00.000Z | 8640 | 0 | 0 | 0 | `MEME-USDT.jsonl.gz` |
 | MEME-USDT | funding_rate_oi_weighted | 2026-09-19T13:45:00.000Z | 2026-12-18T13:30:00.000Z | 8640 | 0 | 0 | 0 | `MEME-USDT.jsonl.gz` |
+| MERL-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T13:30:00.000Z | 8791 | 0 | 0 | 0 | `MERL-USDT.jsonl.gz` |
+| MERL-USDT | futures_taker_buy_sell | 2026-09-19T13:45:00.000Z | 2026-12-18T13:30:00.000Z | 8640 | 0 | 0 | 0 | `MERL-USDT.jsonl.gz` |
+| MERL-USDT | spot_taker_buy_sell | 2026-09-19T13:45:00.000Z | 2026-12-18T13:30:00.000Z | 8640 | 0 | 0 | 0 | `MERL-USDT.jsonl.gz` |
+| MERL-USDT | open_interest_usd | 2026-09-19T13:45:00.000Z | 2026-12-18T13:30:00.000Z | 8619 | 0 | 0 | 0 | `MERL-USDT.jsonl.gz` |
+| MERL-USDT | liquidations_long_short | 2026-09-19T13:45:00.000Z | 2026-12-18T13:30:00.000Z | 8640 | 0 | 0 | 0 | `MERL-USDT.jsonl.gz` |
+| MERL-USDT | funding_rate_oi_weighted | 2026-09-19T13:45:00.000Z | 2026-12-18T13:30:00.000Z | 8640 | 0 | 0 | 0 | `MERL-USDT.jsonl.gz` |
+| METEORA-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T13:30:00.000Z | 8791 | 0 | 0 | 0 | `METEORA-USDT.jsonl.gz` |
+| METEORA-USDT | futures_taker_buy_sell | 2026-09-19T13:45:00.000Z | 2026-12-18T13:30:00.000Z | 8640 | 0 | 0 | 0 | `METEORA-USDT.jsonl.gz` |
+| METEORA-USDT | spot_taker_buy_sell | нет данных | нет данных | 0 | 9 | 0 | 0 | `METEORA-USDT.jsonl.gz` |
+| METEORA-USDT | open_interest_usd | 2026-09-19T13:45:00.000Z | 2026-12-18T13:30:00.000Z | 8617 | 0 | 0 | 0 | `METEORA-USDT.jsonl.gz` |
+| METEORA-USDT | liquidations_long_short | нет данных | нет данных | 0 | 9 | 0 | 0 | `METEORA-USDT.jsonl.gz` |
+| METEORA-USDT | funding_rate_oi_weighted | 2026-09-19T13:45:00.000Z | 2026-12-18T13:30:00.000Z | 8640 | 0 | 0 | 0 | `METEORA-USDT.jsonl.gz` |
+| METIS-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T13:30:00.000Z | 8791 | 0 | 0 | 0 | `METIS-USDT.jsonl.gz` |
+| METIS-USDT | futures_taker_buy_sell | 2026-09-19T13:45:00.000Z | 2026-12-18T13:30:00.000Z | 8640 | 0 | 0 | 0 | `METIS-USDT.jsonl.gz` |
+| METIS-USDT | spot_taker_buy_sell | 2026-09-19T13:45:00.000Z | 2026-12-18T13:30:00.000Z | 8640 | 0 | 0 | 0 | `METIS-USDT.jsonl.gz` |
+| METIS-USDT | open_interest_usd | 2026-09-19T13:45:00.000Z | 2026-12-18T13:30:00.000Z | 8612 | 0 | 0 | 0 | `METIS-USDT.jsonl.gz` |
+| METIS-USDT | liquidations_long_short | 2026-09-19T13:45:00.000Z | 2026-12-18T13:30:00.000Z | 8640 | 0 | 0 | 0 | `METIS-USDT.jsonl.gz` |
+| METIS-USDT | funding_rate_oi_weighted | 2026-09-19T13:45:00.000Z | 2026-12-18T13:30:00.000Z | 8640 | 0 | 0 | 0 | `METIS-USDT.jsonl.gz` |
+| MEW-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T13:45:00.000Z | 8792 | 0 | 0 | 0 | `MEW-USDT.jsonl.gz` |
+| MEW-USDT | futures_taker_buy_sell | 2026-09-19T14:00:00.000Z | 2026-12-18T13:45:00.000Z | 8640 | 0 | 0 | 0 | `MEW-USDT.jsonl.gz` |
+| MEW-USDT | spot_taker_buy_sell | 2026-09-19T14:00:00.000Z | 2026-12-18T13:45:00.000Z | 8640 | 0 | 0 | 0 | `MEW-USDT.jsonl.gz` |
+| MEW-USDT | open_interest_usd | 2026-09-19T14:00:00.000Z | 2026-12-18T13:45:00.000Z | 8619 | 0 | 0 | 0 | `MEW-USDT.jsonl.gz` |
+| MEW-USDT | liquidations_long_short | 2026-09-19T14:00:00.000Z | 2026-12-18T13:45:00.000Z | 8640 | 0 | 0 | 0 | `MEW-USDT.jsonl.gz` |
+| MEW-USDT | funding_rate_oi_weighted | 2026-09-19T14:00:00.000Z | 2026-12-18T13:45:00.000Z | 8640 | 0 | 0 | 0 | `MEW-USDT.jsonl.gz` |
+| MIHAO-USDT | price_ohlc_bingx | нет данных | нет данных | 0 | 0 | 0 | 9 | `MIHAO-USDT.jsonl.gz` |
+| MIHAO-USDT | futures_taker_buy_sell | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `MIHAO-USDT.jsonl.gz` |
+| MIHAO-USDT | spot_taker_buy_sell | нет данных | нет данных | 0 | 9 | 0 | 0 | `MIHAO-USDT.jsonl.gz` |
+| MIHAO-USDT | open_interest_usd | 2026-11-11T03:00:00.000Z | 2026-12-09T15:30:00.000Z | 2739 | 6 | 0 | 0 | `MIHAO-USDT.jsonl.gz` |
+| MIHAO-USDT | liquidations_long_short | нет данных | нет данных | 0 | 9 | 0 | 0 | `MIHAO-USDT.jsonl.gz` |
+| MIHAO-USDT | funding_rate_oi_weighted | 2026-11-11T03:00:00.000Z | 2026-12-10T07:45:00.000Z | 2804 | 6 | 0 | 0 | `MIHAO-USDT.jsonl.gz` |
+| MINA-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T14:00:00.000Z | 8793 | 0 | 0 | 0 | `MINA-USDT.jsonl.gz` |
+| MINA-USDT | futures_taker_buy_sell | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `MINA-USDT.jsonl.gz` |
+| MINA-USDT | spot_taker_buy_sell | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 2 | `MINA-USDT.jsonl.gz` |
+| MINA-USDT | open_interest_usd | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8614 | 0 | 0 | 0 | `MINA-USDT.jsonl.gz` |
+| MINA-USDT | liquidations_long_short | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `MINA-USDT.jsonl.gz` |
+| MINA-USDT | funding_rate_oi_weighted | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `MINA-USDT.jsonl.gz` |
+| MIRANETWORK-USDT | price_ohlc_bingx | нет данных | нет данных | 0 | 0 | 0 | 10 | `MIRANETWORK-USDT.jsonl.gz` |
+| MIRANETWORK-USDT | futures_taker_buy_sell | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `MIRANETWORK-USDT.jsonl.gz` |
+| MIRANETWORK-USDT | spot_taker_buy_sell | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `MIRANETWORK-USDT.jsonl.gz` |
+| MIRANETWORK-USDT | open_interest_usd | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8619 | 0 | 0 | 0 | `MIRANETWORK-USDT.jsonl.gz` |
+| MIRANETWORK-USDT | liquidations_long_short | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `MIRANETWORK-USDT.jsonl.gz` |
+| MIRANETWORK-USDT | funding_rate_oi_weighted | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `MIRANETWORK-USDT.jsonl.gz` |
+| MMT-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T14:00:00.000Z | 8793 | 0 | 0 | 0 | `MMT-USDT.jsonl.gz` |
+| MMT-USDT | futures_taker_buy_sell | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `MMT-USDT.jsonl.gz` |
+| MMT-USDT | spot_taker_buy_sell | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `MMT-USDT.jsonl.gz` |
+| MMT-USDT | open_interest_usd | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8619 | 0 | 0 | 0 | `MMT-USDT.jsonl.gz` |
+| MMT-USDT | liquidations_long_short | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `MMT-USDT.jsonl.gz` |
+| MMT-USDT | funding_rate_oi_weighted | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `MMT-USDT.jsonl.gz` |
+| MNT-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T14:00:00.000Z | 8793 | 0 | 0 | 0 | `MNT-USDT.jsonl.gz` |
+| MNT-USDT | futures_taker_buy_sell | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `MNT-USDT.jsonl.gz` |
+| MNT-USDT | spot_taker_buy_sell | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `MNT-USDT.jsonl.gz` |
+| MNT-USDT | open_interest_usd | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8619 | 0 | 0 | 0 | `MNT-USDT.jsonl.gz` |
+| MNT-USDT | liquidations_long_short | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `MNT-USDT.jsonl.gz` |
+| MNT-USDT | funding_rate_oi_weighted | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `MNT-USDT.jsonl.gz` |
+| MONAD-USDT | price_ohlc_bingx | нет данных | нет данных | 0 | 0 | 0 | 9 | `MONAD-USDT.jsonl.gz` |
+| MONAD-USDT | futures_taker_buy_sell | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `MONAD-USDT.jsonl.gz` |
+| MONAD-USDT | spot_taker_buy_sell | нет данных | нет данных | 0 | 9 | 0 | 0 | `MONAD-USDT.jsonl.gz` |
+| MONAD-USDT | open_interest_usd | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8617 | 0 | 0 | 0 | `MONAD-USDT.jsonl.gz` |
+| MONAD-USDT | liquidations_long_short | нет данных | нет данных | 0 | 9 | 0 | 0 | `MONAD-USDT.jsonl.gz` |
+| MONAD-USDT | funding_rate_oi_weighted | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `MONAD-USDT.jsonl.gz` |
+| MONTRA-USDT | price_ohlc_bingx | нет данных | нет данных | 0 | 9 | 0 | 0 | `MONTRA-USDT.jsonl.gz` |
+| MONTRA-USDT | futures_taker_buy_sell | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `MONTRA-USDT.jsonl.gz` |
+| MONTRA-USDT | spot_taker_buy_sell | нет данных | нет данных | 0 | 9 | 0 | 0 | `MONTRA-USDT.jsonl.gz` |
+| MONTRA-USDT | open_interest_usd | 2026-11-27T04:45:00.000Z | 2026-12-18T14:00:00.000Z | 2054 | 6 | 0 | 0 | `MONTRA-USDT.jsonl.gz` |
+| MONTRA-USDT | liquidations_long_short | нет данных | нет данных | 0 | 9 | 0 | 0 | `MONTRA-USDT.jsonl.gz` |
+| MONTRA-USDT | funding_rate_oi_weighted | 2026-11-27T04:45:00.000Z | 2026-12-18T14:00:00.000Z | 2054 | 6 | 0 | 0 | `MONTRA-USDT.jsonl.gz` |
+| MOODENG-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T14:00:00.000Z | 8793 | 0 | 0 | 0 | `MOODENG-USDT.jsonl.gz` |
+| MOODENG-USDT | futures_taker_buy_sell | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `MOODENG-USDT.jsonl.gz` |
+| MOODENG-USDT | spot_taker_buy_sell | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `MOODENG-USDT.jsonl.gz` |
+| MOODENG-USDT | open_interest_usd | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8619 | 0 | 0 | 0 | `MOODENG-USDT.jsonl.gz` |
+| MOODENG-USDT | liquidations_long_short | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `MOODENG-USDT.jsonl.gz` |
+| MOODENG-USDT | funding_rate_oi_weighted | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `MOODENG-USDT.jsonl.gz` |
+| MORPHO-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T14:00:00.000Z | 8793 | 0 | 0 | 0 | `MORPHO-USDT.jsonl.gz` |
+| MORPHO-USDT | futures_taker_buy_sell | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `MORPHO-USDT.jsonl.gz` |
+| MORPHO-USDT | spot_taker_buy_sell | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `MORPHO-USDT.jsonl.gz` |
+| MORPHO-USDT | open_interest_usd | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8619 | 0 | 0 | 0 | `MORPHO-USDT.jsonl.gz` |
+| MORPHO-USDT | liquidations_long_short | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `MORPHO-USDT.jsonl.gz` |
+| MORPHO-USDT | funding_rate_oi_weighted | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `MORPHO-USDT.jsonl.gz` |
+| MOVE-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T14:00:00.000Z | 8793 | 0 | 0 | 0 | `MOVE-USDT.jsonl.gz` |
+| MOVE-USDT | futures_taker_buy_sell | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `MOVE-USDT.jsonl.gz` |
+| MOVE-USDT | spot_taker_buy_sell | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `MOVE-USDT.jsonl.gz` |
+| MOVE-USDT | open_interest_usd | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8612 | 0 | 0 | 0 | `MOVE-USDT.jsonl.gz` |
+| MOVE-USDT | liquidations_long_short | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `MOVE-USDT.jsonl.gz` |
+| MOVE-USDT | funding_rate_oi_weighted | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `MOVE-USDT.jsonl.gz` |
+| MTL-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T14:00:00.000Z | 8793 | 0 | 0 | 0 | `MTL-USDT.jsonl.gz` |
+| MTL-USDT | futures_taker_buy_sell | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `MTL-USDT.jsonl.gz` |
+| MTL-USDT | spot_taker_buy_sell | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `MTL-USDT.jsonl.gz` |
+| MTL-USDT | open_interest_usd | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8496 | 0 | 0 | 0 | `MTL-USDT.jsonl.gz` |
+| MTL-USDT | liquidations_long_short | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `MTL-USDT.jsonl.gz` |
+| MTL-USDT | funding_rate_oi_weighted | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `MTL-USDT.jsonl.gz` |
+| MUBARAK-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T14:00:00.000Z | 8793 | 0 | 0 | 0 | `MUBARAK-USDT.jsonl.gz` |
+| MUBARAK-USDT | futures_taker_buy_sell | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `MUBARAK-USDT.jsonl.gz` |
+| MUBARAK-USDT | spot_taker_buy_sell | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `MUBARAK-USDT.jsonl.gz` |
+| MUBARAK-USDT | open_interest_usd | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8617 | 0 | 0 | 0 | `MUBARAK-USDT.jsonl.gz` |
+| MUBARAK-USDT | liquidations_long_short | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `MUBARAK-USDT.jsonl.gz` |
+| MUBARAK-USDT | funding_rate_oi_weighted | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `MUBARAK-USDT.jsonl.gz` |
+| MYX-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T14:00:00.000Z | 8793 | 0 | 0 | 0 | `MYX-USDT.jsonl.gz` |
+| MYX-USDT | futures_taker_buy_sell | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `MYX-USDT.jsonl.gz` |
+| MYX-USDT | spot_taker_buy_sell | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `MYX-USDT.jsonl.gz` |
+| MYX-USDT | open_interest_usd | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8619 | 0 | 0 | 0 | `MYX-USDT.jsonl.gz` |
+| MYX-USDT | liquidations_long_short | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `MYX-USDT.jsonl.gz` |
+| MYX-USDT | funding_rate_oi_weighted | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `MYX-USDT.jsonl.gz` |
+| NAIWA-USDT | price_ohlc_bingx | нет данных | нет данных | 0 | 0 | 0 | 9 | `NAIWA-USDT.jsonl.gz` |
+| NAIWA-USDT | futures_taker_buy_sell | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `NAIWA-USDT.jsonl.gz` |
+| NAIWA-USDT | spot_taker_buy_sell | нет данных | нет данных | 0 | 9 | 0 | 0 | `NAIWA-USDT.jsonl.gz` |
+| NAIWA-USDT | open_interest_usd | 2026-12-02T12:00:00.000Z | 2026-12-18T14:00:00.000Z | 1545 | 7 | 0 | 0 | `NAIWA-USDT.jsonl.gz` |
+| NAIWA-USDT | liquidations_long_short | нет данных | нет данных | 0 | 9 | 0 | 0 | `NAIWA-USDT.jsonl.gz` |
+| NAIWA-USDT | funding_rate_oi_weighted | 2026-12-02T12:00:00.000Z | 2026-12-18T14:00:00.000Z | 1545 | 7 | 0 | 0 | `NAIWA-USDT.jsonl.gz` |
+| NAORIS-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T14:00:00.000Z | 8793 | 0 | 0 | 0 | `NAORIS-USDT.jsonl.gz` |
+| NAORIS-USDT | futures_taker_buy_sell | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `NAORIS-USDT.jsonl.gz` |
+| NAORIS-USDT | spot_taker_buy_sell | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `NAORIS-USDT.jsonl.gz` |
+| NAORIS-USDT | open_interest_usd | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8618 | 0 | 0 | 0 | `NAORIS-USDT.jsonl.gz` |
+| NAORIS-USDT | liquidations_long_short | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `NAORIS-USDT.jsonl.gz` |
+| NAORIS-USDT | funding_rate_oi_weighted | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `NAORIS-USDT.jsonl.gz` |
+| NEAR-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T14:00:00.000Z | 8793 | 0 | 0 | 0 | `NEAR-USDT.jsonl.gz` |
+| NEAR-USDT | futures_taker_buy_sell | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `NEAR-USDT.jsonl.gz` |
+| NEAR-USDT | spot_taker_buy_sell | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `NEAR-USDT.jsonl.gz` |
+| NEAR-USDT | open_interest_usd | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8619 | 0 | 0 | 0 | `NEAR-USDT.jsonl.gz` |
+| NEAR-USDT | liquidations_long_short | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `NEAR-USDT.jsonl.gz` |
+| NEAR-USDT | funding_rate_oi_weighted | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `NEAR-USDT.jsonl.gz` |
+| NEIROCTO-USDT | price_ohlc_bingx | нет данных | нет данных | 0 | 0 | 0 | 9 | `NEIROCTO-USDT.jsonl.gz` |
+| NEIROCTO-USDT | futures_taker_buy_sell | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `NEIROCTO-USDT.jsonl.gz` |
+| NEIROCTO-USDT | spot_taker_buy_sell | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `NEIROCTO-USDT.jsonl.gz` |
+| NEIROCTO-USDT | open_interest_usd | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8617 | 0 | 0 | 0 | `NEIROCTO-USDT.jsonl.gz` |
+| NEIROCTO-USDT | liquidations_long_short | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `NEIROCTO-USDT.jsonl.gz` |
+| NEIROCTO-USDT | funding_rate_oi_weighted | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `NEIROCTO-USDT.jsonl.gz` |
+| NEO-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T14:00:00.000Z | 8793 | 0 | 0 | 0 | `NEO-USDT.jsonl.gz` |
+| NEO-USDT | futures_taker_buy_sell | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `NEO-USDT.jsonl.gz` |
+| NEO-USDT | spot_taker_buy_sell | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `NEO-USDT.jsonl.gz` |
+| NEO-USDT | open_interest_usd | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8619 | 0 | 0 | 0 | `NEO-USDT.jsonl.gz` |
+| NEO-USDT | liquidations_long_short | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `NEO-USDT.jsonl.gz` |
+| NEO-USDT | funding_rate_oi_weighted | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `NEO-USDT.jsonl.gz` |
+| NES-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T14:00:00.000Z | 8793 | 0 | 0 | 0 | `NES-USDT.jsonl.gz` |
+| NES-USDT | futures_taker_buy_sell | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `NES-USDT.jsonl.gz` |
+| NES-USDT | spot_taker_buy_sell | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `NES-USDT.jsonl.gz` |
+| NES-USDT | open_interest_usd | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8617 | 0 | 0 | 0 | `NES-USDT.jsonl.gz` |
+| NES-USDT | liquidations_long_short | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `NES-USDT.jsonl.gz` |
+| NES-USDT | funding_rate_oi_weighted | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `NES-USDT.jsonl.gz` |
+| NIGHT-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T14:00:00.000Z | 8793 | 0 | 0 | 0 | `NIGHT-USDT.jsonl.gz` |
+| NIGHT-USDT | futures_taker_buy_sell | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `NIGHT-USDT.jsonl.gz` |
+| NIGHT-USDT | spot_taker_buy_sell | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `NIGHT-USDT.jsonl.gz` |
+| NIGHT-USDT | open_interest_usd | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8617 | 0 | 0 | 0 | `NIGHT-USDT.jsonl.gz` |
+| NIGHT-USDT | liquidations_long_short | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `NIGHT-USDT.jsonl.gz` |
+| NIGHT-USDT | funding_rate_oi_weighted | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `NIGHT-USDT.jsonl.gz` |
+| NIL-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T14:00:00.000Z | 8793 | 0 | 0 | 0 | `NIL-USDT.jsonl.gz` |
+| NIL-USDT | futures_taker_buy_sell | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `NIL-USDT.jsonl.gz` |
+| NIL-USDT | spot_taker_buy_sell | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `NIL-USDT.jsonl.gz` |
+| NIL-USDT | open_interest_usd | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8601 | 0 | 0 | 0 | `NIL-USDT.jsonl.gz` |
+| NIL-USDT | liquidations_long_short | 2026-09-19T14:15:00.000Z | 2026-12-18T14:00:00.000Z | 8640 | 0 | 0 | 0 | `NIL-USDT.jsonl.gz` |
+| NIL-USDT | funding_rate_oi_weighted | 2026-09-19T14:15:00.000Z | 2026-12-18T14:15:00.000Z | 8641 | 0 | 0 | 0 | `NIL-USDT.jsonl.gz` |
 
 ## File checksums
 
@@ -2182,6 +2332,31 @@ CoinGlass `api-key-max-limit` observed: **300** credits/minute; local collector 
 | `MEGA-USDT.jsonl.gz` | 929700 | 7a9ca22baf92 |
 | `MELANIA-USDT.jsonl.gz` | 905139 | 4b13745690e2 |
 | `MEME-USDT.jsonl.gz` | 774903 | 441cb8d66fde |
+| `MERL-USDT.jsonl.gz` | 891216 | 8e7479312264 |
+| `METEORA-USDT.jsonl.gz` | 526907 | 67cf7395d97b |
+| `METIS-USDT.jsonl.gz` | 807748 | 62e69cbb8f1e |
+| `MEW-USDT.jsonl.gz` | 908282 | 76e23fb8b94f |
+| `MIHAO-USDT.jsonl.gz` | 136402 | 67cdd182c018 |
+| `MINA-USDT.jsonl.gz` | 949181 | 34289564cdd4 |
+| `MIRANETWORK-USDT.jsonl.gz` | 603982 | 727fe3ef517e |
+| `MMT-USDT.jsonl.gz` | 925197 | c95c8e6f4426 |
+| `MNT-USDT.jsonl.gz` | 944207 | b24689489e61 |
+| `MONAD-USDT.jsonl.gz` | 384119 | 26cbd4aa1354 |
+| `MONTRA-USDT.jsonl.gz` | 151659 | f662d2213e86 |
+| `MOODENG-USDT.jsonl.gz` | 908873 | eaaa31ca8c0c |
+| `MORPHO-USDT.jsonl.gz` | 958458 | 850487786581 |
+| `MOVE-USDT.jsonl.gz` | 907813 | bfaaaac30b1f |
+| `MTL-USDT.jsonl.gz` | 851081 | c6d4bba811fa |
+| `MUBARAK-USDT.jsonl.gz` | 955536 | de23b04c343a |
+| `MYX-USDT.jsonl.gz` | 903628 | d4a8390609c8 |
+| `NAIWA-USDT.jsonl.gz` | 89752 | 88b466af6781 |
+| `NAORIS-USDT.jsonl.gz` | 870466 | 74a2db825e0a |
+| `NEAR-USDT.jsonl.gz` | 1056421 | 7d2ec611b9f9 |
+| `NEIROCTO-USDT.jsonl.gz` | 551292 | 5ff2a2f48aa8 |
+| `NEO-USDT.jsonl.gz` | 881568 | a2f429cbbe88 |
+| `NES-USDT.jsonl.gz` | 879062 | 39ca2b99a4b8 |
+| `NIGHT-USDT.jsonl.gz` | 968880 | ea854c5ddccc |
+| `NIL-USDT.jsonl.gz` | 957807 | 7f7178647123 |
 
 ## CoinGecko daily samples
 
@@ -3411,3 +3586,103 @@ CoinGlass `api-key-max-limit` observed: **300** credits/minute; local collector 
 | MEME-USDT | memecoin-2 | 2026-10-18 | 2026-10-18T00:00:00.000Z | 31,879,738.59 | 0 | ok |
 | MEME-USDT | memecoin-2 | 2026-11-18 | 2026-11-18T00:00:00.000Z | 21,099,701.55 | 0 | ok |
 | MEME-USDT | memecoin-2 | 2026-12-18 | 2026-12-18T00:00:00.000Z | 22,649,558.9 | 0 | ok |
+| MERL-USDT | merlin-chain | 2026-09-18 | 2026-09-18T00:00:00.000Z | 31,688,629.38 | 0.02 | ok |
+| MERL-USDT | merlin-chain | 2026-10-18 | 2026-10-18T00:00:00.000Z | 54,569,882.9 | 0.03 | ok |
+| MERL-USDT | merlin-chain | 2026-11-18 | 2026-11-18T00:00:00.000Z | 40,327,596.32 | 0.03 | ok |
+| MERL-USDT | merlin-chain | 2026-12-18 | 2026-12-18T00:00:00.000Z | 37,695,192.23 | 0.03 | ok |
+| METEORA-USDT | нет данных | 2026-09-18 | нет данных | нет данных | нет данных | нет данных |
+| METEORA-USDT | нет данных | 2026-10-18 | нет данных | нет данных | нет данных | нет данных |
+| METEORA-USDT | нет данных | 2026-11-18 | нет данных | нет данных | нет данных | нет данных |
+| METEORA-USDT | нет данных | 2026-12-18 | нет данных | нет данных | нет данных | нет данных |
+| METIS-USDT | metis-token | 2026-09-18 | нет данных | нет данных | нет данных | нет данных |
+| METIS-USDT | metis-token | 2026-10-18 | нет данных | нет данных | нет данных | нет данных |
+| METIS-USDT | metis-token | 2026-11-18 | нет данных | нет данных | нет данных | нет данных |
+| METIS-USDT | metis-token | 2026-12-18 | нет данных | нет данных | нет данных | нет данных |
+| MEW-USDT | cat-in-a-dogs-world | 2026-09-18 | 2026-09-18T00:00:00.000Z | 35,123,246.31 | 0 | ok |
+| MEW-USDT | cat-in-a-dogs-world | 2026-10-18 | 2026-10-18T00:00:00.000Z | 36,838,439.03 | 0 | ok |
+| MEW-USDT | cat-in-a-dogs-world | 2026-11-18 | 2026-11-18T00:00:00.000Z | 27,537,918.95 | 0 | ok |
+| MEW-USDT | cat-in-a-dogs-world | 2026-12-18 | 2026-12-18T00:00:00.000Z | 22,585,137.96 | 0 | ok |
+| MIHAO-USDT | ni-hao-cat-2 | 2026-09-18 | нет данных | нет данных | нет данных | нет данных |
+| MIHAO-USDT | ni-hao-cat-2 | 2026-10-18 | нет данных | нет данных | нет данных | нет данных |
+| MIHAO-USDT | ni-hao-cat-2 | 2026-11-18 | 2026-11-18T00:00:00.000Z | 10,093,837.96 | 0.01 | ok |
+| MIHAO-USDT | ni-hao-cat-2 | 2026-12-18 | 2026-12-18T00:00:00.000Z | 3,150,444.51 | 0 | ok |
+| MINA-USDT | mina-protocol | 2026-09-18 | 2026-09-18T00:00:00.000Z | 124,791,910.9 | 0.1 | ok |
+| MINA-USDT | mina-protocol | 2026-10-18 | 2026-10-18T00:00:00.000Z | 94,855,619.55 | 0.07 | ok |
+| MINA-USDT | mina-protocol | 2026-11-18 | 2026-11-18T00:00:00.000Z | 60,685,891.75 | 0.05 | ok |
+| MINA-USDT | mina-protocol | 2026-12-18 | 2026-12-18T00:00:00.000Z | 47,182,798.65 | 0.04 | ok |
+| MIRANETWORK-USDT | нет данных | 2026-09-18 | нет данных | нет данных | нет данных | нет данных |
+| MIRANETWORK-USDT | нет данных | 2026-10-18 | нет данных | нет данных | нет данных | нет данных |
+| MIRANETWORK-USDT | нет данных | 2026-11-18 | нет данных | нет данных | нет данных | нет данных |
+| MIRANETWORK-USDT | нет данных | 2026-12-18 | нет данных | нет данных | нет данных | нет данных |
+| MMT-USDT | momentum-3 | 2026-09-18 | 2026-09-18T00:00:00.000Z | 29,578,827.95 | 0.14 | ok |
+| MMT-USDT | momentum-3 | 2026-10-18 | 2026-10-18T00:00:00.000Z | 28,143,843.73 | 0.14 | ok |
+| MMT-USDT | momentum-3 | 2026-11-18 | 2026-11-18T00:00:00.000Z | 29,574,159.87 | 0.14 | ok |
+| MMT-USDT | momentum-3 | 2026-12-18 | 2026-12-18T00:00:00.000Z | 27,615,834.54 | 0.14 | ok |
+| MNT-USDT | mantle | 2026-09-18 | 2026-09-18T00:00:00.000Z | 1,881,781,278.47 | 0.57 | ok |
+| MNT-USDT | mantle | 2026-10-18 | 2026-10-18T00:00:00.000Z | 1,742,863,777.11 | 0.53 | ok |
+| MNT-USDT | mantle | 2026-11-18 | 2026-11-18T00:00:00.000Z | 1,237,174,548.39 | 0.37 | ok |
+| MNT-USDT | mantle | 2026-12-18 | 2026-12-18T00:00:00.000Z | 644,017,367.79 | 0.19 | ok |
+| MONAD-USDT | нет данных | 2026-09-18 | нет данных | нет данных | нет данных | нет данных |
+| MONAD-USDT | нет данных | 2026-10-18 | нет данных | нет данных | нет данных | нет данных |
+| MONAD-USDT | нет данных | 2026-11-18 | нет данных | нет данных | нет данных | нет данных |
+| MONAD-USDT | нет данных | 2026-12-18 | нет данных | нет данных | нет данных | нет данных |
+| MONTRA-USDT | montra | 2026-09-18 | нет данных | нет данных | нет данных | нет данных |
+| MONTRA-USDT | montra | 2026-10-18 | нет данных | нет данных | нет данных | нет данных |
+| MONTRA-USDT | montra | 2026-11-18 | 2026-11-18T00:00:00.000Z | 4,134,492.9 | 0 | ok |
+| MONTRA-USDT | montra | 2026-12-18 | 2026-12-18T00:00:00.000Z | 13,745,128.52 | 0.02 | ok |
+| MOODENG-USDT | moo-deng | 2026-09-18 | 2026-09-18T00:00:00.000Z | 40,904,374.71 | 0.04 | ok |
+| MOODENG-USDT | moo-deng | 2026-10-18 | 2026-10-18T00:00:00.000Z | 36,966,482.59 | 0.04 | ok |
+| MOODENG-USDT | moo-deng | 2026-11-18 | 2026-11-18T00:00:00.000Z | 27,495,871.36 | 0.03 | ok |
+| MOODENG-USDT | moo-deng | 2026-12-18 | 2026-12-18T00:00:00.000Z | 22,976,095.02 | 0.02 | ok |
+| MORPHO-USDT | morpho | 2026-09-18 | 2026-09-18T00:00:00.000Z | 1,549,736,694.65 | 2.22 | ok |
+| MORPHO-USDT | morpho | 2026-10-18 | 2026-10-18T00:00:00.000Z | 1,668,671,507.31 | 2.38 | ok |
+| MORPHO-USDT | morpho | 2026-11-18 | 2026-11-18T00:00:00.000Z | 1,247,699,856.96 | 1.77 | ok |
+| MORPHO-USDT | morpho | 2026-12-18 | 2026-12-18T00:00:00.000Z | 1,008,495,953.53 | 1.43 | ok |
+| MOVE-USDT | movement | 2026-09-18 | 2026-09-18T00:00:00.000Z | 36,649,859.04 | 0.01 | ok |
+| MOVE-USDT | movement | 2026-10-18 | 2026-10-18T00:00:00.000Z | 35,140,077.4 | 0.01 | ok |
+| MOVE-USDT | movement | 2026-11-18 | 2026-11-18T00:00:00.000Z | 23,461,379.1 | 0 | ok |
+| MOVE-USDT | movement | 2026-12-18 | 2026-12-18T00:00:00.000Z | 18,238,112.19 | 0 | ok |
+| MTL-USDT | metal | 2026-09-18 | 2026-09-18T00:00:00.000Z | 26,171,878.75 | 0.28 | ok |
+| MTL-USDT | metal | 2026-10-18 | 2026-10-18T00:00:00.000Z | 25,058,493.64 | 0.27 | ok |
+| MTL-USDT | metal | 2026-11-18 | 2026-11-18T00:00:00.000Z | 20,608,328.4 | 0.22 | ok |
+| MTL-USDT | metal | 2026-12-18 | 2026-12-18T00:00:00.000Z | 16,718,781.03 | 0.18 | ok |
+| MUBARAK-USDT | mubarak | 2026-09-18 | 2026-09-18T00:00:00.000Z | 31,256,557.73 | 0.03 | ok |
+| MUBARAK-USDT | mubarak | 2026-10-18 | 2026-10-18T00:00:00.000Z | 56,584,101.63 | 0.06 | ok |
+| MUBARAK-USDT | mubarak | 2026-11-18 | 2026-11-18T00:00:00.000Z | 28,630,350.69 | 0.03 | ok |
+| MUBARAK-USDT | mubarak | 2026-12-18 | 2026-12-18T00:00:00.000Z | 26,018,985.04 | 0.03 | ok |
+| MYX-USDT | myx-finance | 2026-09-18 | 2026-09-18T00:00:00.000Z | 14,673,981.12 | 0.06 | ok |
+| MYX-USDT | myx-finance | 2026-10-18 | 2026-10-18T00:00:00.000Z | 14,111,547.84 | 0.06 | ok |
+| MYX-USDT | myx-finance | 2026-11-18 | 2026-11-18T00:00:00.000Z | 9,489,652.66 | 0.04 | ok |
+| MYX-USDT | myx-finance | 2026-12-18 | 2026-12-18T00:00:00.000Z | 6,673,967.3 | 0.03 | ok |
+| NAIWA-USDT | нет данных | 2026-09-18 | нет данных | нет данных | нет данных | нет данных |
+| NAIWA-USDT | нет данных | 2026-10-18 | нет данных | нет данных | нет данных | нет данных |
+| NAIWA-USDT | нет данных | 2026-11-18 | нет данных | нет данных | нет данных | нет данных |
+| NAIWA-USDT | нет данных | 2026-12-18 | нет данных | нет данных | нет данных | нет данных |
+| NAORIS-USDT | naoris | 2026-09-18 | 2026-09-18T00:00:00.000Z | 20,512,747.46 | 0.03 | ok |
+| NAORIS-USDT | naoris | 2026-10-18 | 2026-10-18T00:00:00.000Z | 18,456,355.68 | 0.03 | ok |
+| NAORIS-USDT | naoris | 2026-11-18 | 2026-11-18T00:00:00.000Z | 14,394,148.03 | 0.02 | ok |
+| NAORIS-USDT | naoris | 2026-12-18 | 2026-12-18T00:00:00.000Z | 11,158,032.5 | 0.02 | ok |
+| NEAR-USDT | near | 2026-09-18 | 2026-09-18T00:00:00.000Z | 4,113,881,967.77 | 3.15 | ok |
+| NEAR-USDT | near | 2026-10-18 | 2026-10-18T00:00:00.000Z | 6,358,356,952.41 | 4.86 | ok |
+| NEAR-USDT | near | 2026-11-18 | 2026-11-18T00:00:00.000Z | 4,450,515,275.08 | 3.39 | ok |
+| NEAR-USDT | near | 2026-12-18 | 2026-12-18T00:00:00.000Z | 2,933,743,472.58 | 2.23 | ok |
+| NEIROCTO-USDT | нет данных | 2026-09-18 | нет данных | нет данных | нет данных | нет данных |
+| NEIROCTO-USDT | нет данных | 2026-10-18 | нет данных | нет данных | нет данных | нет данных |
+| NEIROCTO-USDT | нет данных | 2026-11-18 | нет данных | нет данных | нет данных | нет данных |
+| NEIROCTO-USDT | нет данных | 2026-12-18 | нет данных | нет данных | нет данных | нет данных |
+| NEO-USDT | neo | 2026-09-18 | 2026-09-18T00:00:00.000Z | 150,424,140.92 | 2.13 | ok |
+| NEO-USDT | neo | 2026-10-18 | 2026-10-18T00:00:00.000Z | 159,023,388.22 | 2.25 | ok |
+| NEO-USDT | neo | 2026-11-18 | 2026-11-18T00:00:00.000Z | 114,451,823.43 | 1.62 | ok |
+| NEO-USDT | neo | 2026-12-18 | 2026-12-18T00:00:00.000Z | 94,392,509.04 | 1.34 | ok |
+| NES-USDT | nesa | 2026-09-18 | 2026-09-18T00:00:00.000Z | 21,852,127.69 | 0.15 | ok |
+| NES-USDT | nesa | 2026-10-18 | 2026-10-18T00:00:00.000Z | 35,150,894.47 | 0.12 | ok |
+| NES-USDT | nesa | 2026-11-18 | 2026-11-18T00:00:00.000Z | 60,340,713.94 | 0.2 | ok |
+| NES-USDT | nesa | 2026-12-18 | 2026-12-18T00:00:00.000Z | 19,318,588.67 | 0.06 | ok |
+| NIGHT-USDT | midnight-3 | 2026-09-18 | 2026-09-18T00:00:00.000Z | 358,094,516.47 | 0.02 | ok |
+| NIGHT-USDT | midnight-3 | 2026-10-18 | 2026-10-18T00:00:00.000Z | 676,808,280.19 | 0.04 | ok |
+| NIGHT-USDT | midnight-3 | 2026-11-18 | 2026-11-18T00:00:00.000Z | 745,072,872.82 | 0.04 | ok |
+| NIGHT-USDT | midnight-3 | 2026-12-18 | 2026-12-18T00:00:00.000Z | 581,114,169.3 | 0.03 | ok |
+| NIL-USDT | nillion | 2026-09-18 | 2026-09-18T00:00:00.000Z | 21,066,574.51 | 0.04 | ok |
+| NIL-USDT | nillion | 2026-10-18 | 2026-10-18T00:00:00.000Z | 41,304,656.46 | 0.08 | ok |
+| NIL-USDT | nillion | 2026-11-18 | 2026-11-18T00:00:00.000Z | 29,205,728.31 | 0.05 | ok |
+| NIL-USDT | nillion | 2026-12-18 | 2026-12-18T00:00:00.000Z | 19,654,429.25 | 0.03 | ok |
