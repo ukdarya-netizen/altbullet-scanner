@@ -1,6 +1,6 @@
 # Stealth market history — 15m — 2026-09-18 through 2026-12-18 UTC
 
-Generated: 2026-12-18T17:22:51.532Z
+Generated: 2026-12-18T18:09:08.697Z
 
 Coverage uses the half-open UTC interval `[2026-09-18T00:00:00Z, 2026-12-19T00:00:00Z)`, which includes all of 18.12 when available. The last expected candle starts at `2026-12-18T23:45:00Z`.
 
@@ -3070,6 +3070,156 @@ CoinGlass `api-key-max-limit` observed: **300** credits/minute; local collector 
 | WOTAMALAILE-USDT | open_interest_usd | 2026-09-19T17:30:00.000Z | 2026-12-18T17:15:00.000Z | 8617 | 0 | 0 | 0 | `WOTAMALAILE-USDT.jsonl.gz` |
 | WOTAMALAILE-USDT | liquidations_long_short | нет данных | нет данных | 0 | 9 | 0 | 0 | `WOTAMALAILE-USDT.jsonl.gz` |
 | WOTAMALAILE-USDT | funding_rate_oi_weighted | 2026-09-19T17:30:00.000Z | 2026-12-18T17:15:00.000Z | 8640 | 0 | 0 | 0 | `WOTAMALAILE-USDT.jsonl.gz` |
+| XAI-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T17:15:00.000Z | 8806 | 0 | 0 | 0 | `XAI-USDT.jsonl.gz` |
+| XAI-USDT | futures_taker_buy_sell | 2026-09-19T17:30:00.000Z | 2026-12-18T17:15:00.000Z | 8640 | 0 | 0 | 0 | `XAI-USDT.jsonl.gz` |
+| XAI-USDT | spot_taker_buy_sell | 2026-09-19T17:30:00.000Z | 2026-12-18T17:15:00.000Z | 8640 | 0 | 0 | 0 | `XAI-USDT.jsonl.gz` |
+| XAI-USDT | open_interest_usd | 2026-09-19T17:30:00.000Z | 2026-12-18T17:15:00.000Z | 8604 | 0 | 0 | 0 | `XAI-USDT.jsonl.gz` |
+| XAI-USDT | liquidations_long_short | 2026-09-19T17:30:00.000Z | 2026-12-18T17:15:00.000Z | 8640 | 0 | 0 | 0 | `XAI-USDT.jsonl.gz` |
+| XAI-USDT | funding_rate_oi_weighted | 2026-09-19T17:30:00.000Z | 2026-12-18T17:15:00.000Z | 8640 | 0 | 0 | 0 | `XAI-USDT.jsonl.gz` |
+| XAN-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T17:15:00.000Z | 8806 | 0 | 0 | 0 | `XAN-USDT.jsonl.gz` |
+| XAN-USDT | futures_taker_buy_sell | 2026-09-19T17:30:00.000Z | 2026-12-18T17:15:00.000Z | 8640 | 0 | 0 | 0 | `XAN-USDT.jsonl.gz` |
+| XAN-USDT | spot_taker_buy_sell | 2026-09-19T17:30:00.000Z | 2026-12-18T17:15:00.000Z | 8640 | 0 | 0 | 0 | `XAN-USDT.jsonl.gz` |
+| XAN-USDT | open_interest_usd | 2026-09-19T17:30:00.000Z | 2026-12-18T17:15:00.000Z | 8610 | 0 | 0 | 0 | `XAN-USDT.jsonl.gz` |
+| XAN-USDT | liquidations_long_short | 2026-09-19T17:30:00.000Z | 2026-12-18T17:15:00.000Z | 8640 | 0 | 0 | 0 | `XAN-USDT.jsonl.gz` |
+| XAN-USDT | funding_rate_oi_weighted | 2026-09-19T17:30:00.000Z | 2026-12-18T17:15:00.000Z | 8640 | 0 | 0 | 0 | `XAN-USDT.jsonl.gz` |
+| XAUT-USDT | price_ohlc_bingx | нет данных | нет данных | 0 | 0 | 0 | 9 | `XAUT-USDT.jsonl.gz` |
+| XAUT-USDT | futures_taker_buy_sell | 2026-09-19T17:30:00.000Z | 2026-12-18T17:15:00.000Z | 8640 | 0 | 0 | 0 | `XAUT-USDT.jsonl.gz` |
+| XAUT-USDT | spot_taker_buy_sell | 2026-09-19T17:30:00.000Z | 2026-12-18T17:15:00.000Z | 8640 | 0 | 0 | 0 | `XAUT-USDT.jsonl.gz` |
+| XAUT-USDT | open_interest_usd | 2026-09-19T17:30:00.000Z | 2026-12-18T17:15:00.000Z | 8619 | 0 | 0 | 0 | `XAUT-USDT.jsonl.gz` |
+| XAUT-USDT | liquidations_long_short | 2026-09-19T17:30:00.000Z | 2026-12-18T17:15:00.000Z | 8640 | 0 | 0 | 0 | `XAUT-USDT.jsonl.gz` |
+| XAUT-USDT | funding_rate_oi_weighted | 2026-09-19T17:30:00.000Z | 2026-12-18T17:15:00.000Z | 8640 | 0 | 0 | 0 | `XAUT-USDT.jsonl.gz` |
+| XCN-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T17:15:00.000Z | 8806 | 0 | 0 | 0 | `XCN-USDT.jsonl.gz` |
+| XCN-USDT | futures_taker_buy_sell | 2026-09-19T17:30:00.000Z | 2026-12-18T17:15:00.000Z | 8640 | 0 | 0 | 0 | `XCN-USDT.jsonl.gz` |
+| XCN-USDT | spot_taker_buy_sell | 2026-09-19T17:30:00.000Z | 2026-12-18T17:15:00.000Z | 8640 | 0 | 0 | 0 | `XCN-USDT.jsonl.gz` |
+| XCN-USDT | open_interest_usd | 2026-09-19T17:30:00.000Z | 2026-12-18T17:15:00.000Z | 8617 | 0 | 0 | 0 | `XCN-USDT.jsonl.gz` |
+| XCN-USDT | liquidations_long_short | 2026-09-19T17:30:00.000Z | 2026-12-18T17:15:00.000Z | 8640 | 0 | 0 | 0 | `XCN-USDT.jsonl.gz` |
+| XCN-USDT | funding_rate_oi_weighted | 2026-09-19T17:30:00.000Z | 2026-12-18T17:15:00.000Z | 8640 | 0 | 0 | 0 | `XCN-USDT.jsonl.gz` |
+| XDP-USDT | price_ohlc_bingx | 2026-09-30T03:30:00.000Z | 2026-12-18T17:15:00.000Z | 7640 | 1 | 0 | 0 | `XDP-USDT.jsonl.gz` |
+| XDP-USDT | futures_taker_buy_sell | 2026-09-19T17:30:00.000Z | 2026-12-18T17:15:00.000Z | 8640 | 0 | 0 | 0 | `XDP-USDT.jsonl.gz` |
+| XDP-USDT | spot_taker_buy_sell | 2026-09-19T17:30:00.000Z | 2026-12-18T17:15:00.000Z | 8640 | 0 | 0 | 0 | `XDP-USDT.jsonl.gz` |
+| XDP-USDT | open_interest_usd | 2026-09-28T13:30:00.000Z | 2026-12-18T17:15:00.000Z | 7769 | 1 | 0 | 0 | `XDP-USDT.jsonl.gz` |
+| XDP-USDT | liquidations_long_short | 2026-09-19T17:30:00.000Z | 2026-12-18T17:15:00.000Z | 8640 | 0 | 0 | 0 | `XDP-USDT.jsonl.gz` |
+| XDP-USDT | funding_rate_oi_weighted | 2026-09-28T13:30:00.000Z | 2026-12-18T17:15:00.000Z | 7792 | 1 | 0 | 0 | `XDP-USDT.jsonl.gz` |
+| XLM-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T17:15:00.000Z | 8806 | 0 | 0 | 0 | `XLM-USDT.jsonl.gz` |
+| XLM-USDT | futures_taker_buy_sell | 2026-09-19T17:30:00.000Z | 2026-12-18T17:15:00.000Z | 8640 | 0 | 0 | 0 | `XLM-USDT.jsonl.gz` |
+| XLM-USDT | spot_taker_buy_sell | 2026-09-19T17:30:00.000Z | 2026-12-18T17:15:00.000Z | 8640 | 0 | 0 | 0 | `XLM-USDT.jsonl.gz` |
+| XLM-USDT | open_interest_usd | 2026-09-19T17:30:00.000Z | 2026-12-18T17:15:00.000Z | 8620 | 0 | 0 | 0 | `XLM-USDT.jsonl.gz` |
+| XLM-USDT | liquidations_long_short | 2026-09-19T17:30:00.000Z | 2026-12-18T17:15:00.000Z | 8640 | 0 | 0 | 0 | `XLM-USDT.jsonl.gz` |
+| XLM-USDT | funding_rate_oi_weighted | 2026-09-19T17:30:00.000Z | 2026-12-18T17:15:00.000Z | 8640 | 0 | 0 | 0 | `XLM-USDT.jsonl.gz` |
+| XMR-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T17:15:00.000Z | 8806 | 0 | 0 | 0 | `XMR-USDT.jsonl.gz` |
+| XMR-USDT | futures_taker_buy_sell | 2026-09-19T17:30:00.000Z | 2026-12-18T17:15:00.000Z | 8640 | 0 | 0 | 0 | `XMR-USDT.jsonl.gz` |
+| XMR-USDT | spot_taker_buy_sell | 2026-09-19T17:30:00.000Z | 2026-12-18T17:15:00.000Z | 8640 | 0 | 0 | 0 | `XMR-USDT.jsonl.gz` |
+| XMR-USDT | open_interest_usd | 2026-09-19T17:30:00.000Z | 2026-12-18T17:15:00.000Z | 8619 | 0 | 0 | 0 | `XMR-USDT.jsonl.gz` |
+| XMR-USDT | liquidations_long_short | 2026-09-19T17:30:00.000Z | 2026-12-18T17:15:00.000Z | 8640 | 0 | 0 | 0 | `XMR-USDT.jsonl.gz` |
+| XMR-USDT | funding_rate_oi_weighted | 2026-09-19T17:30:00.000Z | 2026-12-18T17:15:00.000Z | 8640 | 0 | 0 | 0 | `XMR-USDT.jsonl.gz` |
+| XNY-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T17:15:00.000Z | 8806 | 0 | 0 | 0 | `XNY-USDT.jsonl.gz` |
+| XNY-USDT | futures_taker_buy_sell | 2026-09-19T17:30:00.000Z | 2026-12-18T17:15:00.000Z | 8640 | 0 | 0 | 0 | `XNY-USDT.jsonl.gz` |
+| XNY-USDT | spot_taker_buy_sell | 2026-09-19T17:30:00.000Z | 2026-12-18T17:15:00.000Z | 8640 | 0 | 0 | 0 | `XNY-USDT.jsonl.gz` |
+| XNY-USDT | open_interest_usd | 2026-09-19T17:30:00.000Z | 2026-12-18T17:15:00.000Z | 8609 | 0 | 0 | 0 | `XNY-USDT.jsonl.gz` |
+| XNY-USDT | liquidations_long_short | 2026-09-19T17:30:00.000Z | 2026-12-18T17:15:00.000Z | 8640 | 0 | 0 | 0 | `XNY-USDT.jsonl.gz` |
+| XNY-USDT | funding_rate_oi_weighted | 2026-09-19T17:30:00.000Z | 2026-12-18T17:15:00.000Z | 8640 | 0 | 0 | 0 | `XNY-USDT.jsonl.gz` |
+| XPIN-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T17:15:00.000Z | 8806 | 0 | 0 | 0 | `XPIN-USDT.jsonl.gz` |
+| XPIN-USDT | futures_taker_buy_sell | 2026-09-19T17:30:00.000Z | 2026-12-18T17:15:00.000Z | 8640 | 0 | 0 | 0 | `XPIN-USDT.jsonl.gz` |
+| XPIN-USDT | spot_taker_buy_sell | 2026-09-19T17:30:00.000Z | 2026-12-18T17:15:00.000Z | 8640 | 0 | 0 | 0 | `XPIN-USDT.jsonl.gz` |
+| XPIN-USDT | open_interest_usd | 2026-09-19T17:30:00.000Z | 2026-12-18T17:15:00.000Z | 8609 | 0 | 0 | 0 | `XPIN-USDT.jsonl.gz` |
+| XPIN-USDT | liquidations_long_short | 2026-09-19T17:30:00.000Z | 2026-12-18T17:15:00.000Z | 8640 | 0 | 0 | 0 | `XPIN-USDT.jsonl.gz` |
+| XPIN-USDT | funding_rate_oi_weighted | 2026-09-19T17:30:00.000Z | 2026-12-18T17:15:00.000Z | 8640 | 0 | 0 | 0 | `XPIN-USDT.jsonl.gz` |
+| XPL-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T17:15:00.000Z | 8806 | 0 | 0 | 0 | `XPL-USDT.jsonl.gz` |
+| XPL-USDT | futures_taker_buy_sell | 2026-09-19T17:30:00.000Z | 2026-12-18T17:30:00.000Z | 8641 | 0 | 0 | 0 | `XPL-USDT.jsonl.gz` |
+| XPL-USDT | spot_taker_buy_sell | 2026-09-19T17:45:00.000Z | 2026-12-18T17:30:00.000Z | 8640 | 0 | 0 | 0 | `XPL-USDT.jsonl.gz` |
+| XPL-USDT | open_interest_usd | 2026-09-19T17:45:00.000Z | 2026-12-18T17:30:00.000Z | 8619 | 0 | 0 | 0 | `XPL-USDT.jsonl.gz` |
+| XPL-USDT | liquidations_long_short | 2026-09-19T17:45:00.000Z | 2026-12-18T17:30:00.000Z | 8640 | 0 | 0 | 0 | `XPL-USDT.jsonl.gz` |
+| XPL-USDT | funding_rate_oi_weighted | 2026-09-19T17:45:00.000Z | 2026-12-18T17:30:00.000Z | 8640 | 0 | 0 | 0 | `XPL-USDT.jsonl.gz` |
+| XRP-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T17:30:00.000Z | 8807 | 0 | 0 | 0 | `XRP-USDT.jsonl.gz` |
+| XRP-USDT | futures_taker_buy_sell | 2026-09-19T17:45:00.000Z | 2026-12-18T17:30:00.000Z | 8640 | 0 | 0 | 0 | `XRP-USDT.jsonl.gz` |
+| XRP-USDT | spot_taker_buy_sell | 2026-09-19T17:45:00.000Z | 2026-12-18T17:30:00.000Z | 8640 | 0 | 0 | 0 | `XRP-USDT.jsonl.gz` |
+| XRP-USDT | open_interest_usd | 2026-09-19T17:45:00.000Z | 2026-12-18T17:30:00.000Z | 8617 | 0 | 0 | 0 | `XRP-USDT.jsonl.gz` |
+| XRP-USDT | liquidations_long_short | 2026-09-19T17:45:00.000Z | 2026-12-18T17:30:00.000Z | 8640 | 0 | 0 | 0 | `XRP-USDT.jsonl.gz` |
+| XRP-USDT | funding_rate_oi_weighted | 2026-09-19T17:45:00.000Z | 2026-12-18T17:30:00.000Z | 8640 | 0 | 0 | 1 | `XRP-USDT.jsonl.gz` |
+| XTEN-USDT | price_ohlc_bingx | нет данных | нет данных | 0 | 9 | 0 | 0 | `XTEN-USDT.jsonl.gz` |
+| XTEN-USDT | futures_taker_buy_sell | 2026-09-19T17:45:00.000Z | 2026-12-18T17:30:00.000Z | 8640 | 0 | 0 | 0 | `XTEN-USDT.jsonl.gz` |
+| XTEN-USDT | spot_taker_buy_sell | 2026-09-19T17:45:00.000Z | 2026-12-18T17:30:00.000Z | 8640 | 0 | 0 | 0 | `XTEN-USDT.jsonl.gz` |
+| XTEN-USDT | open_interest_usd | 2026-10-26T14:30:00.000Z | 2026-12-18T17:30:00.000Z | 5080 | 3 | 0 | 0 | `XTEN-USDT.jsonl.gz` |
+| XTEN-USDT | liquidations_long_short | 2026-09-19T17:45:00.000Z | 2026-12-18T17:30:00.000Z | 8640 | 0 | 0 | 0 | `XTEN-USDT.jsonl.gz` |
+| XTEN-USDT | funding_rate_oi_weighted | 2026-10-26T14:30:00.000Z | 2026-12-18T17:30:00.000Z | 5101 | 3 | 0 | 0 | `XTEN-USDT.jsonl.gz` |
+| XTZ-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T17:30:00.000Z | 8807 | 0 | 0 | 3 | `XTZ-USDT.jsonl.gz` |
+| XTZ-USDT | futures_taker_buy_sell | 2026-09-19T17:45:00.000Z | 2026-12-18T17:30:00.000Z | 8640 | 0 | 0 | 0 | `XTZ-USDT.jsonl.gz` |
+| XTZ-USDT | spot_taker_buy_sell | 2026-09-19T17:45:00.000Z | 2026-12-18T17:30:00.000Z | 8640 | 0 | 0 | 0 | `XTZ-USDT.jsonl.gz` |
+| XTZ-USDT | open_interest_usd | 2026-09-19T17:45:00.000Z | 2026-12-18T17:30:00.000Z | 8616 | 0 | 0 | 0 | `XTZ-USDT.jsonl.gz` |
+| XTZ-USDT | liquidations_long_short | 2026-09-19T17:45:00.000Z | 2026-12-18T17:30:00.000Z | 8640 | 0 | 0 | 0 | `XTZ-USDT.jsonl.gz` |
+| XTZ-USDT | funding_rate_oi_weighted | 2026-09-19T17:45:00.000Z | 2026-12-18T17:30:00.000Z | 8640 | 0 | 0 | 0 | `XTZ-USDT.jsonl.gz` |
+| XVG-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T17:30:00.000Z | 8807 | 0 | 0 | 0 | `XVG-USDT.jsonl.gz` |
+| XVG-USDT | futures_taker_buy_sell | 2026-09-19T17:45:00.000Z | 2026-12-18T17:30:00.000Z | 8640 | 0 | 0 | 0 | `XVG-USDT.jsonl.gz` |
+| XVG-USDT | spot_taker_buy_sell | 2026-09-19T17:45:00.000Z | 2026-12-18T17:30:00.000Z | 8640 | 0 | 0 | 0 | `XVG-USDT.jsonl.gz` |
+| XVG-USDT | open_interest_usd | 2026-09-19T17:45:00.000Z | 2026-12-18T17:30:00.000Z | 8611 | 0 | 0 | 0 | `XVG-USDT.jsonl.gz` |
+| XVG-USDT | liquidations_long_short | 2026-09-19T17:45:00.000Z | 2026-12-18T17:30:00.000Z | 8640 | 0 | 0 | 0 | `XVG-USDT.jsonl.gz` |
+| XVG-USDT | funding_rate_oi_weighted | 2026-09-19T17:45:00.000Z | 2026-12-18T17:30:00.000Z | 8640 | 0 | 0 | 0 | `XVG-USDT.jsonl.gz` |
+| YB-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T17:30:00.000Z | 8807 | 0 | 0 | 0 | `YB-USDT.jsonl.gz` |
+| YB-USDT | futures_taker_buy_sell | 2026-09-19T17:45:00.000Z | 2026-12-18T17:30:00.000Z | 8640 | 0 | 0 | 0 | `YB-USDT.jsonl.gz` |
+| YB-USDT | spot_taker_buy_sell | 2026-09-19T17:45:00.000Z | 2026-12-18T17:30:00.000Z | 8640 | 0 | 0 | 0 | `YB-USDT.jsonl.gz` |
+| YB-USDT | open_interest_usd | 2026-09-19T17:45:00.000Z | 2026-12-18T17:30:00.000Z | 8609 | 0 | 0 | 0 | `YB-USDT.jsonl.gz` |
+| YB-USDT | liquidations_long_short | 2026-09-19T17:45:00.000Z | 2026-12-18T17:30:00.000Z | 8640 | 0 | 0 | 0 | `YB-USDT.jsonl.gz` |
+| YB-USDT | funding_rate_oi_weighted | 2026-09-19T17:45:00.000Z | 2026-12-18T17:30:00.000Z | 8640 | 0 | 0 | 0 | `YB-USDT.jsonl.gz` |
+| YFI-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T17:30:00.000Z | 8807 | 0 | 0 | 0 | `YFI-USDT.jsonl.gz` |
+| YFI-USDT | futures_taker_buy_sell | 2026-09-19T17:45:00.000Z | 2026-12-18T17:30:00.000Z | 8640 | 0 | 0 | 0 | `YFI-USDT.jsonl.gz` |
+| YFI-USDT | spot_taker_buy_sell | 2026-09-19T17:45:00.000Z | 2026-12-18T17:30:00.000Z | 8640 | 0 | 0 | 0 | `YFI-USDT.jsonl.gz` |
+| YFI-USDT | open_interest_usd | 2026-09-19T17:45:00.000Z | 2026-12-18T17:30:00.000Z | 8615 | 0 | 0 | 0 | `YFI-USDT.jsonl.gz` |
+| YFI-USDT | liquidations_long_short | 2026-09-19T17:45:00.000Z | 2026-12-18T17:30:00.000Z | 8640 | 0 | 0 | 0 | `YFI-USDT.jsonl.gz` |
+| YFI-USDT | funding_rate_oi_weighted | 2026-09-19T17:45:00.000Z | 2026-12-18T17:30:00.000Z | 8640 | 0 | 0 | 0 | `YFI-USDT.jsonl.gz` |
+| YGG-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T17:30:00.000Z | 8807 | 0 | 0 | 0 | `YGG-USDT.jsonl.gz` |
+| YGG-USDT | futures_taker_buy_sell | 2026-09-19T17:45:00.000Z | 2026-12-18T17:30:00.000Z | 8640 | 0 | 0 | 0 | `YGG-USDT.jsonl.gz` |
+| YGG-USDT | spot_taker_buy_sell | 2026-09-19T17:45:00.000Z | 2026-12-18T17:30:00.000Z | 8640 | 0 | 0 | 0 | `YGG-USDT.jsonl.gz` |
+| YGG-USDT | open_interest_usd | 2026-09-19T17:45:00.000Z | 2026-12-18T17:30:00.000Z | 8611 | 0 | 0 | 0 | `YGG-USDT.jsonl.gz` |
+| YGG-USDT | liquidations_long_short | 2026-09-19T17:45:00.000Z | 2026-12-18T17:30:00.000Z | 8640 | 0 | 0 | 0 | `YGG-USDT.jsonl.gz` |
+| YGG-USDT | funding_rate_oi_weighted | 2026-09-19T17:45:00.000Z | 2026-12-18T17:30:00.000Z | 8640 | 0 | 0 | 0 | `YGG-USDT.jsonl.gz` |
+| ZAMA-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T17:30:00.000Z | 8807 | 0 | 0 | 0 | `ZAMA-USDT.jsonl.gz` |
+| ZAMA-USDT | futures_taker_buy_sell | 2026-09-19T17:45:00.000Z | 2026-12-18T17:30:00.000Z | 8640 | 0 | 0 | 0 | `ZAMA-USDT.jsonl.gz` |
+| ZAMA-USDT | spot_taker_buy_sell | 2026-09-19T17:45:00.000Z | 2026-12-18T17:30:00.000Z | 8640 | 0 | 0 | 0 | `ZAMA-USDT.jsonl.gz` |
+| ZAMA-USDT | open_interest_usd | 2026-09-19T17:45:00.000Z | 2026-12-18T17:30:00.000Z | 8619 | 0 | 0 | 0 | `ZAMA-USDT.jsonl.gz` |
+| ZAMA-USDT | liquidations_long_short | 2026-09-19T17:45:00.000Z | 2026-12-18T17:30:00.000Z | 8640 | 0 | 0 | 0 | `ZAMA-USDT.jsonl.gz` |
+| ZAMA-USDT | funding_rate_oi_weighted | 2026-09-19T17:45:00.000Z | 2026-12-18T17:30:00.000Z | 8640 | 0 | 0 | 0 | `ZAMA-USDT.jsonl.gz` |
+| ZBT-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T17:30:00.000Z | 8807 | 0 | 0 | 0 | `ZBT-USDT.jsonl.gz` |
+| ZBT-USDT | futures_taker_buy_sell | 2026-09-19T17:45:00.000Z | 2026-12-18T17:30:00.000Z | 8640 | 0 | 0 | 0 | `ZBT-USDT.jsonl.gz` |
+| ZBT-USDT | spot_taker_buy_sell | 2026-09-19T17:45:00.000Z | 2026-12-18T17:30:00.000Z | 8640 | 0 | 0 | 0 | `ZBT-USDT.jsonl.gz` |
+| ZBT-USDT | open_interest_usd | 2026-09-19T17:45:00.000Z | 2026-12-18T17:30:00.000Z | 8615 | 0 | 0 | 0 | `ZBT-USDT.jsonl.gz` |
+| ZBT-USDT | liquidations_long_short | 2026-09-19T17:45:00.000Z | 2026-12-18T17:30:00.000Z | 8640 | 0 | 0 | 0 | `ZBT-USDT.jsonl.gz` |
+| ZBT-USDT | funding_rate_oi_weighted | 2026-09-19T17:45:00.000Z | 2026-12-18T17:30:00.000Z | 8640 | 0 | 0 | 0 | `ZBT-USDT.jsonl.gz` |
+| ZEC-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T17:45:00.000Z | 8808 | 0 | 0 | 0 | `ZEC-USDT.jsonl.gz` |
+| ZEC-USDT | futures_taker_buy_sell | 2026-09-19T18:00:00.000Z | 2026-12-18T17:45:00.000Z | 8640 | 0 | 0 | 0 | `ZEC-USDT.jsonl.gz` |
+| ZEC-USDT | spot_taker_buy_sell | 2026-09-19T18:00:00.000Z | 2026-12-18T17:45:00.000Z | 8640 | 0 | 0 | 0 | `ZEC-USDT.jsonl.gz` |
+| ZEC-USDT | open_interest_usd | 2026-09-19T18:00:00.000Z | 2026-12-18T17:45:00.000Z | 8619 | 0 | 0 | 0 | `ZEC-USDT.jsonl.gz` |
+| ZEC-USDT | liquidations_long_short | 2026-09-19T18:00:00.000Z | 2026-12-18T17:45:00.000Z | 8640 | 0 | 0 | 0 | `ZEC-USDT.jsonl.gz` |
+| ZEC-USDT | funding_rate_oi_weighted | 2026-09-19T18:00:00.000Z | 2026-12-18T17:45:00.000Z | 8640 | 0 | 0 | 0 | `ZEC-USDT.jsonl.gz` |
+| ZEN-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T18:00:00.000Z | 8809 | 0 | 0 | 0 | `ZEN-USDT.jsonl.gz` |
+| ZEN-USDT | futures_taker_buy_sell | 2026-09-19T18:15:00.000Z | 2026-12-18T18:00:00.000Z | 8640 | 0 | 0 | 0 | `ZEN-USDT.jsonl.gz` |
+| ZEN-USDT | spot_taker_buy_sell | 2026-09-19T18:15:00.000Z | 2026-12-18T18:00:00.000Z | 8640 | 0 | 0 | 0 | `ZEN-USDT.jsonl.gz` |
+| ZEN-USDT | open_interest_usd | 2026-09-19T18:15:00.000Z | 2026-12-18T18:00:00.000Z | 8614 | 0 | 0 | 0 | `ZEN-USDT.jsonl.gz` |
+| ZEN-USDT | liquidations_long_short | 2026-09-19T18:15:00.000Z | 2026-12-18T18:00:00.000Z | 8640 | 0 | 0 | 0 | `ZEN-USDT.jsonl.gz` |
+| ZEN-USDT | funding_rate_oi_weighted | 2026-09-19T18:15:00.000Z | 2026-12-18T18:00:00.000Z | 8640 | 0 | 0 | 1 | `ZEN-USDT.jsonl.gz` |
+| ZEREBRO-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T18:00:00.000Z | 8809 | 0 | 0 | 0 | `ZEREBRO-USDT.jsonl.gz` |
+| ZEREBRO-USDT | futures_taker_buy_sell | 2026-09-19T18:15:00.000Z | 2026-12-18T18:00:00.000Z | 8640 | 0 | 0 | 0 | `ZEREBRO-USDT.jsonl.gz` |
+| ZEREBRO-USDT | spot_taker_buy_sell | 2026-09-19T18:15:00.000Z | 2026-12-18T18:00:00.000Z | 8640 | 0 | 0 | 2 | `ZEREBRO-USDT.jsonl.gz` |
+| ZEREBRO-USDT | open_interest_usd | 2026-09-19T18:15:00.000Z | 2026-12-18T18:00:00.000Z | 8609 | 0 | 0 | 0 | `ZEREBRO-USDT.jsonl.gz` |
+| ZEREBRO-USDT | liquidations_long_short | 2026-09-19T18:15:00.000Z | 2026-12-18T18:00:00.000Z | 8640 | 0 | 0 | 0 | `ZEREBRO-USDT.jsonl.gz` |
+| ZEREBRO-USDT | funding_rate_oi_weighted | 2026-09-19T18:15:00.000Z | 2026-12-18T18:00:00.000Z | 8640 | 0 | 0 | 0 | `ZEREBRO-USDT.jsonl.gz` |
+| ZEST-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T18:00:00.000Z | 8809 | 0 | 0 | 0 | `ZEST-USDT.jsonl.gz` |
+| ZEST-USDT | futures_taker_buy_sell | 2026-09-19T18:15:00.000Z | 2026-12-18T18:00:00.000Z | 8640 | 0 | 0 | 0 | `ZEST-USDT.jsonl.gz` |
+| ZEST-USDT | spot_taker_buy_sell | 2026-09-19T18:15:00.000Z | 2026-12-18T18:00:00.000Z | 8640 | 0 | 0 | 0 | `ZEST-USDT.jsonl.gz` |
+| ZEST-USDT | open_interest_usd | 2026-09-19T18:15:00.000Z | 2026-12-18T18:00:00.000Z | 8608 | 0 | 0 | 0 | `ZEST-USDT.jsonl.gz` |
+| ZEST-USDT | liquidations_long_short | 2026-09-19T18:15:00.000Z | 2026-12-18T18:00:00.000Z | 8640 | 0 | 0 | 0 | `ZEST-USDT.jsonl.gz` |
+| ZEST-USDT | funding_rate_oi_weighted | 2026-09-19T18:15:00.000Z | 2026-12-18T18:00:00.000Z | 8640 | 0 | 0 | 0 | `ZEST-USDT.jsonl.gz` |
+| ZETA-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T18:00:00.000Z | 8809 | 0 | 0 | 0 | `ZETA-USDT.jsonl.gz` |
+| ZETA-USDT | futures_taker_buy_sell | 2026-09-19T18:15:00.000Z | 2026-12-18T18:00:00.000Z | 8640 | 0 | 0 | 0 | `ZETA-USDT.jsonl.gz` |
+| ZETA-USDT | spot_taker_buy_sell | 2026-09-19T18:15:00.000Z | 2026-12-18T18:00:00.000Z | 8640 | 0 | 0 | 0 | `ZETA-USDT.jsonl.gz` |
+| ZETA-USDT | open_interest_usd | 2026-09-19T18:15:00.000Z | 2026-12-18T18:00:00.000Z | 8615 | 0 | 0 | 0 | `ZETA-USDT.jsonl.gz` |
+| ZETA-USDT | liquidations_long_short | 2026-09-19T18:15:00.000Z | 2026-12-18T18:00:00.000Z | 8640 | 0 | 0 | 0 | `ZETA-USDT.jsonl.gz` |
+| ZETA-USDT | funding_rate_oi_weighted | 2026-09-19T18:15:00.000Z | 2026-12-18T18:00:00.000Z | 8640 | 0 | 0 | 0 | `ZETA-USDT.jsonl.gz` |
+| ZIL-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T18:00:00.000Z | 8809 | 0 | 0 | 1 | `ZIL-USDT.jsonl.gz` |
+| ZIL-USDT | futures_taker_buy_sell | 2026-09-19T18:15:00.000Z | 2026-12-18T18:00:00.000Z | 8640 | 0 | 0 | 0 | `ZIL-USDT.jsonl.gz` |
+| ZIL-USDT | spot_taker_buy_sell | 2026-09-19T18:15:00.000Z | 2026-12-18T18:00:00.000Z | 8640 | 0 | 0 | 0 | `ZIL-USDT.jsonl.gz` |
+| ZIL-USDT | open_interest_usd | 2026-09-19T18:15:00.000Z | 2026-12-18T18:00:00.000Z | 8619 | 0 | 0 | 0 | `ZIL-USDT.jsonl.gz` |
+| ZIL-USDT | liquidations_long_short | 2026-09-19T18:15:00.000Z | 2026-12-18T18:00:00.000Z | 8640 | 0 | 0 | 0 | `ZIL-USDT.jsonl.gz` |
+| ZIL-USDT | funding_rate_oi_weighted | 2026-09-19T18:15:00.000Z | 2026-12-18T18:00:00.000Z | 8640 | 0 | 0 | 0 | `ZIL-USDT.jsonl.gz` |
 
 ## File checksums
 
@@ -3582,6 +3732,31 @@ CoinGlass `api-key-max-limit` observed: **300** credits/minute; local collector 
 | `WLFI-USDT.jsonl.gz` | 962474 | 352cd996db4f |
 | `WOO-USDT.jsonl.gz` | 873613 | 85216cfb598a |
 | `WOTAMALAILE-USDT.jsonl.gz` | 351558 | 6cbd733c121a |
+| `XAI-USDT.jsonl.gz` | 809154 | 9e5a10d9c0a9 |
+| `XAN-USDT.jsonl.gz` | 908799 | 8388f00f71ed |
+| `XAUT-USDT.jsonl.gz` | 809440 | a5af38564266 |
+| `XCN-USDT.jsonl.gz` | 883851 | b13b83de70a6 |
+| `XDP-USDT.jsonl.gz` | 782764 | 525c388a82ee |
+| `XLM-USDT.jsonl.gz` | 1004221 | 5fb19512abd4 |
+| `XMR-USDT.jsonl.gz` | 1021065 | 5acca24baf7c |
+| `XNY-USDT.jsonl.gz` | 856246 | 47b4d6ab4210 |
+| `XPIN-USDT.jsonl.gz` | 875323 | 16aa073872d8 |
+| `XPL-USDT.jsonl.gz` | 992949 | 3cb9bd86d08a |
+| `XRP-USDT.jsonl.gz` | 1069376 | 1967928c68d5 |
+| `XTEN-USDT.jsonl.gz` | 382524 | f1deb90854b7 |
+| `XTZ-USDT.jsonl.gz` | 916629 | 6d3662a319ea |
+| `XVG-USDT.jsonl.gz` | 850829 | 16e260e07b16 |
+| `YB-USDT.jsonl.gz` | 867405 | f04f929da83c |
+| `YFI-USDT.jsonl.gz` | 897591 | 6588d2522e93 |
+| `YGG-USDT.jsonl.gz` | 874842 | 862c2468bbfb |
+| `ZAMA-USDT.jsonl.gz` | 952422 | 556293a6c542 |
+| `ZBT-USDT.jsonl.gz` | 806729 | b3482a81ac57 |
+| `ZEC-USDT.jsonl.gz` | 1137598 | 23a8d859c7c6 |
+| `ZEN-USDT.jsonl.gz` | 937392 | 95ede5ed0402 |
+| `ZEREBRO-USDT.jsonl.gz` | 920198 | eb95dd8ff361 |
+| `ZEST-USDT.jsonl.gz` | 903611 | d0c9d158f8f1 |
+| `ZETA-USDT.jsonl.gz` | 909530 | 6e6e9c916e0e |
+| `ZIL-USDT.jsonl.gz` | 912067 | 3cb85725087c |
 
 ## CoinGecko daily samples
 
@@ -5611,3 +5786,103 @@ CoinGlass `api-key-max-limit` observed: **300** credits/minute; local collector 
 | WOTAMALAILE-USDT | нет данных | 2026-10-18 | нет данных | нет данных | нет данных | нет данных |
 | WOTAMALAILE-USDT | нет данных | 2026-11-18 | нет данных | нет данных | нет данных | нет данных |
 | WOTAMALAILE-USDT | нет данных | 2026-12-18 | нет данных | нет данных | нет данных | нет данных |
+| XAI-USDT | sideshift-token | 2026-09-18 | нет данных | нет данных | нет данных | нет данных |
+| XAI-USDT | sideshift-token | 2026-10-18 | нет данных | нет данных | нет данных | нет данных |
+| XAI-USDT | sideshift-token | 2026-11-18 | нет данных | нет данных | нет данных | нет данных |
+| XAI-USDT | sideshift-token | 2026-12-18 | нет данных | нет данных | нет данных | нет данных |
+| XAN-USDT | anoma | 2026-09-18 | 2026-09-18T00:00:00.000Z | 29,629,564.29 | 0.01 | ok |
+| XAN-USDT | anoma | 2026-10-18 | 2026-10-18T00:00:00.000Z | 24,537,986.41 | 0.01 | ok |
+| XAN-USDT | anoma | 2026-11-18 | 2026-11-18T00:00:00.000Z | 22,017,978.17 | 0.01 | ok |
+| XAN-USDT | anoma | 2026-12-18 | 2026-12-18T00:00:00.000Z | 26,325,323.41 | 0.01 | ok |
+| XAUT-USDT | tether-gold | 2026-09-18 | 2026-09-18T00:00:00.000Z | 2,705,600,629.87 | 4,344.09 | ok |
+| XAUT-USDT | tether-gold | 2026-10-18 | 2026-10-18T00:00:00.000Z | 3,356,556,213.13 | 4,149.05 | ok |
+| XAUT-USDT | tether-gold | 2026-11-18 | 2026-11-18T00:00:00.000Z | 3,102,926,159.89 | 3,835.53 | ok |
+| XAUT-USDT | tether-gold | 2026-12-18 | 2026-12-18T00:00:00.000Z | 2,970,360,538.06 | 3,671.67 | ok |
+| XCN-USDT | chain-2 | 2026-09-18 | 2026-09-18T00:00:00.000Z | 156,829,217.92 | 0 | ok |
+| XCN-USDT | chain-2 | 2026-10-18 | 2026-10-18T00:00:00.000Z | 160,185,008.31 | 0 | ok |
+| XCN-USDT | chain-2 | 2026-11-18 | 2026-11-18T00:00:00.000Z | 122,670,419.44 | 0 | ok |
+| XCN-USDT | chain-2 | 2026-12-18 | 2026-12-18T00:00:00.000Z | 100,284,788.61 | 0 | ok |
+| XDP-USDT | doppler-finance | 2026-09-18 | нет данных | нет данных | нет данных | нет данных |
+| XDP-USDT | doppler-finance | 2026-10-18 | 2026-10-18T00:00:00.000Z | 17,805,265.43 | 0.02 | ok |
+| XDP-USDT | doppler-finance | 2026-11-18 | 2026-11-18T00:00:00.000Z | 16,943,666.35 | 0.02 | ok |
+| XDP-USDT | doppler-finance | 2026-12-18 | 2026-12-18T00:00:00.000Z | 9,917,900.55 | 0.01 | ok |
+| XLM-USDT | stellar | 2026-09-18 | 2026-09-18T00:00:00.000Z | 6,389,160,308.61 | 0.18 | ok |
+| XLM-USDT | stellar | 2026-10-18 | 2026-10-18T00:00:00.000Z | 6,229,893,035.83 | 0.18 | ok |
+| XLM-USDT | stellar | 2026-11-18 | 2026-11-18T00:00:00.000Z | 5,006,693,643.41 | 0.14 | ok |
+| XLM-USDT | stellar | 2026-12-18 | 2026-12-18T00:00:00.000Z | 4,233,316,819.89 | 0.12 | ok |
+| XMR-USDT | monero | 2026-09-18 | 2026-09-18T00:00:00.000Z | 9,726,002,517.65 | 517.18 | ok |
+| XMR-USDT | monero | 2026-10-18 | 2026-10-18T00:00:00.000Z | 10,732,693,796.05 | 570.31 | ok |
+| XMR-USDT | monero | 2026-11-18 | 2026-11-18T00:00:00.000Z | 9,588,250,554.22 | 509.14 | ok |
+| XMR-USDT | monero | 2026-12-18 | 2026-12-18T00:00:00.000Z | 6,766,133,277.96 | 359.04 | ok |
+| XNY-USDT | codatta | 2026-09-18 | 2026-09-18T00:00:00.000Z | 21,152,809.03 | 0.01 | ok |
+| XNY-USDT | codatta | 2026-10-18 | 2026-10-18T00:00:00.000Z | 17,522,089.62 | 0 | ok |
+| XNY-USDT | codatta | 2026-11-18 | 2026-11-18T00:00:00.000Z | 17,038,884.99 | 0 | ok |
+| XNY-USDT | codatta | 2026-12-18 | 2026-12-18T00:00:00.000Z | 13,461,711.38 | 0 | ok |
+| XPIN-USDT | xpin-network | 2026-09-18 | 2026-09-18T00:00:00.000Z | 35,306,568.23 | 0 | ok |
+| XPIN-USDT | xpin-network | 2026-10-18 | 2026-10-18T00:00:00.000Z | 32,681,765.29 | 0 | ok |
+| XPIN-USDT | xpin-network | 2026-11-18 | 2026-11-18T00:00:00.000Z | 30,731,816.78 | 0 | ok |
+| XPIN-USDT | xpin-network | 2026-12-18 | 2026-12-18T00:00:00.000Z | 32,972,438.94 | 0 | ok |
+| XPL-USDT | plasma | 2026-09-18 | 2026-09-18T00:00:00.000Z | 242,412,686.63 | 0.09 | ok |
+| XPL-USDT | plasma | 2026-10-18 | 2026-10-18T00:00:00.000Z | 356,828,681.63 | 0.08 | ok |
+| XPL-USDT | plasma | 2026-11-18 | 2026-11-18T00:00:00.000Z | 221,101,610 | 0.05 | ok |
+| XPL-USDT | plasma | 2026-12-18 | 2026-12-18T00:00:00.000Z | 123,624,317.7 | 0.02 | ok |
+| XRP-USDT | ripple | 2026-09-18 | 2026-09-18T00:00:00.000Z | 81,456,784,321.8 | 1.3 | ok |
+| XRP-USDT | ripple | 2026-10-18 | 2026-10-18T00:00:00.000Z | 81,604,863,369.31 | 1.29 | ok |
+| XRP-USDT | ripple | 2026-11-18 | 2026-11-18T00:00:00.000Z | 62,429,533,362.41 | 0.98 | ok |
+| XRP-USDT | ripple | 2026-12-18 | 2026-12-18T00:00:00.000Z | 48,536,324,469.96 | 0.76 | ok |
+| XTEN-USDT | extended-2 | 2026-09-18 | нет данных | нет данных | нет данных | нет данных |
+| XTEN-USDT | extended-2 | 2026-10-18 | нет данных | нет данных | нет данных | нет данных |
+| XTEN-USDT | extended-2 | 2026-11-18 | нет данных | нет данных | нет данных | нет данных |
+| XTEN-USDT | extended-2 | 2026-12-18 | 2026-12-18T00:00:00.000Z | 46,076,810.41 | 0.15 | ok |
+| XTZ-USDT | tezos | 2026-09-18 | 2026-09-18T00:00:00.000Z | 278,865,366.29 | 0.25 | ok |
+| XTZ-USDT | tezos | 2026-10-18 | 2026-10-18T00:00:00.000Z | 330,496,285.79 | 0.3 | ok |
+| XTZ-USDT | tezos | 2026-11-18 | 2026-11-18T00:00:00.000Z | 234,460,043.63 | 0.21 | ok |
+| XTZ-USDT | tezos | 2026-12-18 | 2026-12-18T00:00:00.000Z | 197,904,669.9 | 0.18 | ok |
+| XVG-USDT | verge | 2026-09-18 | 2026-09-18T00:00:00.000Z | 49,118,598.17 | 0 | ok |
+| XVG-USDT | verge | 2026-10-18 | 2026-10-18T00:00:00.000Z | 42,450,254.99 | 0 | ok |
+| XVG-USDT | verge | 2026-11-18 | 2026-11-18T00:00:00.000Z | 28,511,902.75 | 0 | ok |
+| XVG-USDT | verge | 2026-12-18 | 2026-12-18T00:00:00.000Z | 26,718,654.56 | 0 | ok |
+| YB-USDT | yield-basis | 2026-09-18 | 2026-09-18T00:00:00.000Z | 19,284,254.85 | 0.08 | ok |
+| YB-USDT | yield-basis | 2026-10-18 | 2026-10-18T00:00:00.000Z | 17,920,670.36 | 0.07 | ok |
+| YB-USDT | yield-basis | 2026-11-18 | 2026-11-18T00:00:00.000Z | 13,194,032.72 | 0.04 | ok |
+| YB-USDT | yield-basis | 2026-12-18 | 2026-12-18T00:00:00.000Z | 18,925,712.45 | 0.06 | ok |
+| YFI-USDT | yearn-finance | 2026-09-18 | 2026-09-18T00:00:00.000Z | 75,769,962.75 | 2,100.29 | ok |
+| YFI-USDT | yearn-finance | 2026-10-18 | 2026-10-18T00:00:00.000Z | 79,718,622.28 | 2,209.75 | ok |
+| YFI-USDT | yearn-finance | 2026-11-18 | 2026-11-18T00:00:00.000Z | 63,397,767.87 | 1,767.41 | ok |
+| YFI-USDT | yearn-finance | 2026-12-18 | 2026-12-18T00:00:00.000Z | 50,273,575.65 | 1,401.53 | ok |
+| YGG-USDT | yield-guild-games | 2026-09-18 | 2026-09-18T00:00:00.000Z | 21,293,505.42 | 0.02 | ok |
+| YGG-USDT | yield-guild-games | 2026-10-18 | 2026-10-18T00:00:00.000Z | 22,174,591.33 | 0.02 | ok |
+| YGG-USDT | yield-guild-games | 2026-11-18 | 2026-11-18T00:00:00.000Z | 17,511,404.22 | 0.02 | ok |
+| YGG-USDT | yield-guild-games | 2026-12-18 | 2026-12-18T00:00:00.000Z | 16,623,796.03 | 0.02 | ok |
+| ZAMA-USDT | zama | 2026-09-18 | 2026-09-18T00:00:00.000Z | 127,369,775.76 | 0.05 | ok |
+| ZAMA-USDT | zama | 2026-10-18 | 2026-10-18T00:00:00.000Z | 183,038,210.04 | 0.07 | ok |
+| ZAMA-USDT | zama | 2026-11-18 | 2026-11-18T00:00:00.000Z | 153,308,770.07 | 0.06 | ok |
+| ZAMA-USDT | zama | 2026-12-18 | 2026-12-18T00:00:00.000Z | 79,984,821.45 | 0.03 | ok |
+| ZBT-USDT | zerobase | 2026-09-18 | нет данных | нет данных | нет данных | нет данных |
+| ZBT-USDT | zerobase | 2026-10-18 | нет данных | нет данных | нет данных | нет данных |
+| ZBT-USDT | zerobase | 2026-11-18 | нет данных | нет данных | нет данных | нет данных |
+| ZBT-USDT | zerobase | 2026-12-18 | нет данных | нет данных | нет данных | нет данных |
+| ZEC-USDT | zcash | 2026-09-18 | 2026-09-18T00:00:00.000Z | 24,840,664,272.59 | 1,466.59 | ok |
+| ZEC-USDT | zcash | 2026-10-18 | 2026-10-18T00:00:00.000Z | 19,135,676,997.8 | 1,126.24 | ok |
+| ZEC-USDT | zcash | 2026-11-18 | 2026-11-18T00:00:00.000Z | 16,495,874,927.32 | 967.68 | ok |
+| ZEC-USDT | zcash | 2026-12-18 | 2026-12-18T00:00:00.000Z | 11,223,967,540.89 | 656.34 | ok |
+| ZEN-USDT | zencash | 2026-09-18 | 2026-09-18T00:00:00.000Z | 133,968,180.43 | 7.31 | ok |
+| ZEN-USDT | zencash | 2026-10-18 | 2026-10-18T00:00:00.000Z | 108,974,852.87 | 5.92 | ok |
+| ZEN-USDT | zencash | 2026-11-18 | 2026-11-18T00:00:00.000Z | 77,169,017.83 | 4.18 | ok |
+| ZEN-USDT | zencash | 2026-12-18 | 2026-12-18T00:00:00.000Z | 59,755,999.63 | 3.22 | ok |
+| ZEREBRO-USDT | zerebro | 2026-09-18 | 2026-09-18T00:00:00.000Z | 30,243,334.83 | 0.03 | ok |
+| ZEREBRO-USDT | zerebro | 2026-10-18 | 2026-10-18T00:00:00.000Z | 25,250,521.5 | 0.03 | ok |
+| ZEREBRO-USDT | zerebro | 2026-11-18 | 2026-11-18T00:00:00.000Z | 21,851,572.78 | 0.02 | ok |
+| ZEREBRO-USDT | zerebro | 2026-12-18 | 2026-12-18T00:00:00.000Z | 24,557,731.57 | 0.02 | ok |
+| ZEST-USDT | zest-protocol | 2026-09-18 | 2026-09-18T00:00:00.000Z | 19,602,934.68 | 0.13 | ok |
+| ZEST-USDT | zest-protocol | 2026-10-18 | 2026-10-18T00:00:00.000Z | 26,355,328.63 | 0.18 | ok |
+| ZEST-USDT | zest-protocol | 2026-11-18 | 2026-11-18T00:00:00.000Z | 16,903,950.68 | 0.12 | ok |
+| ZEST-USDT | zest-protocol | 2026-12-18 | 2026-12-18T00:00:00.000Z | 14,085,917.25 | 0.1 | ok |
+| ZETA-USDT | zetachain | 2026-09-18 | 2026-09-18T00:00:00.000Z | 54,933,981 | 0.03 | ok |
+| ZETA-USDT | zetachain | 2026-10-18 | 2026-10-18T00:00:00.000Z | 70,234,983.51 | 0.04 | ok |
+| ZETA-USDT | zetachain | 2026-11-18 | 2026-11-18T00:00:00.000Z | 49,937,712.88 | 0.03 | ok |
+| ZETA-USDT | zetachain | 2026-12-18 | 2026-12-18T00:00:00.000Z | 38,995,674.78 | 0.02 | ok |
+| ZIL-USDT | zilliqa | 2026-09-18 | 2026-09-18T00:00:00.000Z | 56,507,024.12 | 0 | ok |
+| ZIL-USDT | zilliqa | 2026-10-18 | 2026-10-18T00:00:00.000Z | 44,904,132.14 | 0 | ok |
+| ZIL-USDT | zilliqa | 2026-11-18 | 2026-11-18T00:00:00.000Z | 18,839,809.99 | 0 | ok |
+| ZIL-USDT | zilliqa | 2026-12-18 | 2026-12-18T00:00:00.000Z | 15,998,630.03 | 0 | ok |
