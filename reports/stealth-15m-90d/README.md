@@ -1,6 +1,6 @@
 # Stealth market history — 15m — 2026-09-18 through 2026-12-18 UTC
 
-Generated: 2026-12-18T16:25:13.967Z
+Generated: 2026-12-18T17:08:34.553Z
 
 Coverage uses the half-open UTC interval `[2026-09-18T00:00:00Z, 2026-12-19T00:00:00Z)`, which includes all of 18.12 when available. The last expected candle starts at `2026-12-18T23:45:00Z`.
 
@@ -2770,6 +2770,156 @@ CoinGlass `api-key-max-limit` observed: **300** credits/minute; local collector 
 | TAC-USDT | open_interest_usd | 2026-09-19T16:30:00.000Z | 2026-12-18T16:15:00.000Z | 8612 | 0 | 0 | 0 | `TAC-USDT.jsonl.gz` |
 | TAC-USDT | liquidations_long_short | 2026-09-19T16:30:00.000Z | 2026-12-18T16:15:00.000Z | 8640 | 0 | 0 | 0 | `TAC-USDT.jsonl.gz` |
 | TAC-USDT | funding_rate_oi_weighted | 2026-09-19T16:30:00.000Z | 2026-12-18T16:15:00.000Z | 8640 | 0 | 0 | 0 | `TAC-USDT.jsonl.gz` |
+| TAG-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T16:15:00.000Z | 8802 | 0 | 0 | 0 | `TAG-USDT.jsonl.gz` |
+| TAG-USDT | futures_taker_buy_sell | 2026-09-19T16:30:00.000Z | 2026-12-18T16:15:00.000Z | 8640 | 0 | 0 | 0 | `TAG-USDT.jsonl.gz` |
+| TAG-USDT | spot_taker_buy_sell | 2026-09-19T16:30:00.000Z | 2026-12-18T16:15:00.000Z | 8640 | 0 | 0 | 0 | `TAG-USDT.jsonl.gz` |
+| TAG-USDT | open_interest_usd | 2026-09-19T16:30:00.000Z | 2026-12-18T16:15:00.000Z | 8614 | 0 | 0 | 0 | `TAG-USDT.jsonl.gz` |
+| TAG-USDT | liquidations_long_short | 2026-09-19T16:30:00.000Z | 2026-12-18T16:15:00.000Z | 8640 | 0 | 0 | 0 | `TAG-USDT.jsonl.gz` |
+| TAG-USDT | funding_rate_oi_weighted | 2026-09-19T16:30:00.000Z | 2026-12-18T16:15:00.000Z | 8640 | 0 | 0 | 0 | `TAG-USDT.jsonl.gz` |
+| TAIKO-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T16:15:00.000Z | 8802 | 0 | 0 | 0 | `TAIKO-USDT.jsonl.gz` |
+| TAIKO-USDT | futures_taker_buy_sell | 2026-09-19T16:30:00.000Z | 2026-12-18T16:15:00.000Z | 8640 | 0 | 0 | 0 | `TAIKO-USDT.jsonl.gz` |
+| TAIKO-USDT | spot_taker_buy_sell | 2026-09-19T16:30:00.000Z | 2026-12-18T16:15:00.000Z | 8640 | 0 | 0 | 0 | `TAIKO-USDT.jsonl.gz` |
+| TAIKO-USDT | open_interest_usd | 2026-09-19T16:30:00.000Z | 2026-12-18T16:15:00.000Z | 8617 | 0 | 0 | 0 | `TAIKO-USDT.jsonl.gz` |
+| TAIKO-USDT | liquidations_long_short | 2026-09-19T16:30:00.000Z | 2026-12-18T16:15:00.000Z | 8640 | 0 | 0 | 0 | `TAIKO-USDT.jsonl.gz` |
+| TAIKO-USDT | funding_rate_oi_weighted | 2026-09-19T16:30:00.000Z | 2026-12-18T16:15:00.000Z | 8640 | 0 | 0 | 0 | `TAIKO-USDT.jsonl.gz` |
+| TAKE-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T16:15:00.000Z | 8802 | 0 | 0 | 0 | `TAKE-USDT.jsonl.gz` |
+| TAKE-USDT | futures_taker_buy_sell | 2026-09-19T16:30:00.000Z | 2026-12-18T16:15:00.000Z | 8640 | 0 | 0 | 0 | `TAKE-USDT.jsonl.gz` |
+| TAKE-USDT | spot_taker_buy_sell | 2026-09-19T16:30:00.000Z | 2026-12-18T16:15:00.000Z | 8640 | 0 | 0 | 0 | `TAKE-USDT.jsonl.gz` |
+| TAKE-USDT | open_interest_usd | 2026-09-19T16:30:00.000Z | 2026-12-18T16:15:00.000Z | 8617 | 0 | 0 | 0 | `TAKE-USDT.jsonl.gz` |
+| TAKE-USDT | liquidations_long_short | 2026-09-19T16:30:00.000Z | 2026-12-18T16:15:00.000Z | 8640 | 0 | 0 | 0 | `TAKE-USDT.jsonl.gz` |
+| TAKE-USDT | funding_rate_oi_weighted | 2026-09-19T16:30:00.000Z | 2026-12-18T16:15:00.000Z | 8640 | 0 | 0 | 0 | `TAKE-USDT.jsonl.gz` |
+| TAO-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T16:15:00.000Z | 8802 | 0 | 0 | 0 | `TAO-USDT.jsonl.gz` |
+| TAO-USDT | futures_taker_buy_sell | 2026-09-19T16:30:00.000Z | 2026-12-18T16:15:00.000Z | 8640 | 0 | 0 | 0 | `TAO-USDT.jsonl.gz` |
+| TAO-USDT | spot_taker_buy_sell | 2026-09-19T16:30:00.000Z | 2026-12-18T16:15:00.000Z | 8640 | 0 | 0 | 0 | `TAO-USDT.jsonl.gz` |
+| TAO-USDT | open_interest_usd | 2026-09-19T16:30:00.000Z | 2026-12-18T16:15:00.000Z | 8619 | 0 | 0 | 0 | `TAO-USDT.jsonl.gz` |
+| TAO-USDT | liquidations_long_short | 2026-09-19T16:30:00.000Z | 2026-12-18T16:15:00.000Z | 8640 | 0 | 0 | 0 | `TAO-USDT.jsonl.gz` |
+| TAO-USDT | funding_rate_oi_weighted | 2026-09-19T16:30:00.000Z | 2026-12-18T16:15:00.000Z | 8640 | 0 | 0 | 0 | `TAO-USDT.jsonl.gz` |
+| THE-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T16:15:00.000Z | 8802 | 0 | 0 | 0 | `THE-USDT.jsonl.gz` |
+| THE-USDT | futures_taker_buy_sell | 2026-09-19T16:30:00.000Z | 2026-12-18T16:15:00.000Z | 8640 | 0 | 0 | 0 | `THE-USDT.jsonl.gz` |
+| THE-USDT | spot_taker_buy_sell | 2026-09-19T16:30:00.000Z | 2026-12-18T16:15:00.000Z | 8640 | 0 | 0 | 0 | `THE-USDT.jsonl.gz` |
+| THE-USDT | open_interest_usd | 2026-09-19T16:30:00.000Z | 2026-12-18T16:15:00.000Z | 8617 | 0 | 0 | 0 | `THE-USDT.jsonl.gz` |
+| THE-USDT | liquidations_long_short | 2026-09-19T16:30:00.000Z | 2026-12-18T16:15:00.000Z | 8640 | 0 | 0 | 0 | `THE-USDT.jsonl.gz` |
+| THE-USDT | funding_rate_oi_weighted | 2026-09-19T16:30:00.000Z | 2026-12-18T16:15:00.000Z | 8640 | 0 | 0 | 0 | `THE-USDT.jsonl.gz` |
+| THETA-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T16:15:00.000Z | 8802 | 0 | 0 | 0 | `THETA-USDT.jsonl.gz` |
+| THETA-USDT | futures_taker_buy_sell | 2026-09-19T16:30:00.000Z | 2026-12-18T16:15:00.000Z | 8640 | 0 | 0 | 0 | `THETA-USDT.jsonl.gz` |
+| THETA-USDT | spot_taker_buy_sell | 2026-09-19T16:30:00.000Z | 2026-12-18T16:15:00.000Z | 8640 | 0 | 0 | 0 | `THETA-USDT.jsonl.gz` |
+| THETA-USDT | open_interest_usd | 2026-09-19T16:30:00.000Z | 2026-12-18T16:15:00.000Z | 8598 | 0 | 0 | 0 | `THETA-USDT.jsonl.gz` |
+| THETA-USDT | liquidations_long_short | 2026-09-19T16:30:00.000Z | 2026-12-18T16:15:00.000Z | 8640 | 0 | 0 | 0 | `THETA-USDT.jsonl.gz` |
+| THETA-USDT | funding_rate_oi_weighted | 2026-09-19T16:30:00.000Z | 2026-12-18T16:15:00.000Z | 8640 | 0 | 0 | 0 | `THETA-USDT.jsonl.gz` |
+| TIA-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T16:15:00.000Z | 8802 | 0 | 0 | 0 | `TIA-USDT.jsonl.gz` |
+| TIA-USDT | futures_taker_buy_sell | 2026-09-19T16:30:00.000Z | 2026-12-18T16:15:00.000Z | 8640 | 0 | 0 | 0 | `TIA-USDT.jsonl.gz` |
+| TIA-USDT | spot_taker_buy_sell | 2026-09-19T16:30:00.000Z | 2026-12-18T16:15:00.000Z | 8640 | 0 | 0 | 0 | `TIA-USDT.jsonl.gz` |
+| TIA-USDT | open_interest_usd | 2026-09-19T16:30:00.000Z | 2026-12-18T16:15:00.000Z | 8619 | 0 | 0 | 0 | `TIA-USDT.jsonl.gz` |
+| TIA-USDT | liquidations_long_short | 2026-09-19T16:30:00.000Z | 2026-12-18T16:15:00.000Z | 8640 | 0 | 0 | 0 | `TIA-USDT.jsonl.gz` |
+| TIA-USDT | funding_rate_oi_weighted | 2026-09-19T16:30:00.000Z | 2026-12-18T16:15:00.000Z | 8640 | 0 | 0 | 0 | `TIA-USDT.jsonl.gz` |
+| TLM-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T16:15:00.000Z | 8802 | 0 | 0 | 0 | `TLM-USDT.jsonl.gz` |
+| TLM-USDT | futures_taker_buy_sell | 2026-09-19T16:30:00.000Z | 2026-12-18T16:15:00.000Z | 8640 | 0 | 0 | 0 | `TLM-USDT.jsonl.gz` |
+| TLM-USDT | spot_taker_buy_sell | 2026-09-19T16:30:00.000Z | 2026-12-18T16:30:00.000Z | 8641 | 0 | 0 | 0 | `TLM-USDT.jsonl.gz` |
+| TLM-USDT | open_interest_usd | 2026-09-19T16:45:00.000Z | 2026-12-18T16:30:00.000Z | 8557 | 0 | 0 | 0 | `TLM-USDT.jsonl.gz` |
+| TLM-USDT | liquidations_long_short | 2026-09-19T16:45:00.000Z | 2026-12-18T16:30:00.000Z | 8640 | 0 | 0 | 0 | `TLM-USDT.jsonl.gz` |
+| TLM-USDT | funding_rate_oi_weighted | 2026-09-19T16:45:00.000Z | 2026-12-18T16:30:00.000Z | 8640 | 0 | 0 | 0 | `TLM-USDT.jsonl.gz` |
+| TNSR-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T16:30:00.000Z | 8803 | 0 | 0 | 0 | `TNSR-USDT.jsonl.gz` |
+| TNSR-USDT | futures_taker_buy_sell | 2026-09-19T16:45:00.000Z | 2026-12-18T16:30:00.000Z | 8640 | 0 | 0 | 0 | `TNSR-USDT.jsonl.gz` |
+| TNSR-USDT | spot_taker_buy_sell | 2026-09-19T16:45:00.000Z | 2026-12-18T16:30:00.000Z | 8640 | 0 | 0 | 0 | `TNSR-USDT.jsonl.gz` |
+| TNSR-USDT | open_interest_usd | 2026-09-19T16:45:00.000Z | 2026-12-18T16:30:00.000Z | 8618 | 0 | 0 | 0 | `TNSR-USDT.jsonl.gz` |
+| TNSR-USDT | liquidations_long_short | 2026-09-19T16:45:00.000Z | 2026-12-18T16:30:00.000Z | 8640 | 0 | 0 | 0 | `TNSR-USDT.jsonl.gz` |
+| TNSR-USDT | funding_rate_oi_weighted | 2026-09-19T16:45:00.000Z | 2026-12-18T16:30:00.000Z | 8640 | 0 | 0 | 0 | `TNSR-USDT.jsonl.gz` |
+| TOSHI-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T16:30:00.000Z | 8803 | 0 | 0 | 0 | `TOSHI-USDT.jsonl.gz` |
+| TOSHI-USDT | futures_taker_buy_sell | 2026-09-19T16:45:00.000Z | 2026-12-18T16:30:00.000Z | 8640 | 0 | 0 | 0 | `TOSHI-USDT.jsonl.gz` |
+| TOSHI-USDT | spot_taker_buy_sell | 2026-09-19T16:45:00.000Z | 2026-12-18T16:30:00.000Z | 8640 | 0 | 0 | 1 | `TOSHI-USDT.jsonl.gz` |
+| TOSHI-USDT | open_interest_usd | 2026-09-19T16:45:00.000Z | 2026-12-18T16:30:00.000Z | 8616 | 0 | 0 | 0 | `TOSHI-USDT.jsonl.gz` |
+| TOSHI-USDT | liquidations_long_short | 2026-09-19T16:45:00.000Z | 2026-12-18T16:30:00.000Z | 8640 | 0 | 0 | 0 | `TOSHI-USDT.jsonl.gz` |
+| TOSHI-USDT | funding_rate_oi_weighted | 2026-09-19T16:45:00.000Z | 2026-12-18T16:30:00.000Z | 8640 | 0 | 0 | 0 | `TOSHI-USDT.jsonl.gz` |
+| TOWNS-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T16:30:00.000Z | 8803 | 0 | 0 | 0 | `TOWNS-USDT.jsonl.gz` |
+| TOWNS-USDT | futures_taker_buy_sell | 2026-09-19T16:45:00.000Z | 2026-12-18T16:30:00.000Z | 8640 | 0 | 0 | 0 | `TOWNS-USDT.jsonl.gz` |
+| TOWNS-USDT | spot_taker_buy_sell | 2026-09-19T16:45:00.000Z | 2026-12-18T16:30:00.000Z | 8640 | 0 | 0 | 0 | `TOWNS-USDT.jsonl.gz` |
+| TOWNS-USDT | open_interest_usd | 2026-09-19T16:45:00.000Z | 2026-12-18T16:30:00.000Z | 8607 | 0 | 0 | 0 | `TOWNS-USDT.jsonl.gz` |
+| TOWNS-USDT | liquidations_long_short | 2026-09-19T16:45:00.000Z | 2026-12-18T16:30:00.000Z | 8640 | 0 | 0 | 0 | `TOWNS-USDT.jsonl.gz` |
+| TOWNS-USDT | funding_rate_oi_weighted | 2026-09-19T16:45:00.000Z | 2026-12-18T16:30:00.000Z | 8640 | 0 | 0 | 0 | `TOWNS-USDT.jsonl.gz` |
+| TRADOOR-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T16:30:00.000Z | 8803 | 0 | 0 | 0 | `TRADOOR-USDT.jsonl.gz` |
+| TRADOOR-USDT | futures_taker_buy_sell | 2026-09-19T16:45:00.000Z | 2026-12-18T16:30:00.000Z | 8640 | 0 | 0 | 0 | `TRADOOR-USDT.jsonl.gz` |
+| TRADOOR-USDT | spot_taker_buy_sell | 2026-09-19T16:45:00.000Z | 2026-12-18T16:30:00.000Z | 8640 | 0 | 0 | 0 | `TRADOOR-USDT.jsonl.gz` |
+| TRADOOR-USDT | open_interest_usd | 2026-09-19T16:45:00.000Z | 2026-12-18T16:30:00.000Z | 8418 | 0 | 0 | 0 | `TRADOOR-USDT.jsonl.gz` |
+| TRADOOR-USDT | liquidations_long_short | 2026-09-19T16:45:00.000Z | 2026-12-18T16:30:00.000Z | 8640 | 0 | 0 | 0 | `TRADOOR-USDT.jsonl.gz` |
+| TRADOOR-USDT | funding_rate_oi_weighted | 2026-09-19T16:45:00.000Z | 2026-12-18T16:30:00.000Z | 8640 | 0 | 0 | 0 | `TRADOOR-USDT.jsonl.gz` |
+| TRB-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T16:30:00.000Z | 8803 | 0 | 0 | 1 | `TRB-USDT.jsonl.gz` |
+| TRB-USDT | futures_taker_buy_sell | 2026-09-19T16:45:00.000Z | 2026-12-18T16:30:00.000Z | 8640 | 0 | 0 | 0 | `TRB-USDT.jsonl.gz` |
+| TRB-USDT | spot_taker_buy_sell | 2026-09-19T16:45:00.000Z | 2026-12-18T16:30:00.000Z | 8640 | 0 | 0 | 0 | `TRB-USDT.jsonl.gz` |
+| TRB-USDT | open_interest_usd | 2026-09-19T16:45:00.000Z | 2026-12-18T16:30:00.000Z | 8610 | 0 | 0 | 0 | `TRB-USDT.jsonl.gz` |
+| TRB-USDT | liquidations_long_short | 2026-09-19T16:45:00.000Z | 2026-12-18T16:30:00.000Z | 8640 | 0 | 0 | 0 | `TRB-USDT.jsonl.gz` |
+| TRB-USDT | funding_rate_oi_weighted | 2026-09-19T16:45:00.000Z | 2026-12-18T16:30:00.000Z | 8640 | 0 | 0 | 1 | `TRB-USDT.jsonl.gz` |
+| TREE-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T16:30:00.000Z | 8803 | 0 | 0 | 0 | `TREE-USDT.jsonl.gz` |
+| TREE-USDT | futures_taker_buy_sell | 2026-09-19T16:45:00.000Z | 2026-12-18T16:30:00.000Z | 8640 | 0 | 0 | 0 | `TREE-USDT.jsonl.gz` |
+| TREE-USDT | spot_taker_buy_sell | 2026-09-19T16:45:00.000Z | 2026-12-18T16:30:00.000Z | 8640 | 0 | 0 | 0 | `TREE-USDT.jsonl.gz` |
+| TREE-USDT | open_interest_usd | 2026-09-19T16:45:00.000Z | 2026-12-18T16:30:00.000Z | 8593 | 0 | 0 | 0 | `TREE-USDT.jsonl.gz` |
+| TREE-USDT | liquidations_long_short | 2026-09-19T16:45:00.000Z | 2026-12-18T16:30:00.000Z | 8640 | 0 | 0 | 0 | `TREE-USDT.jsonl.gz` |
+| TREE-USDT | funding_rate_oi_weighted | 2026-09-19T16:45:00.000Z | 2026-12-18T16:30:00.000Z | 8640 | 0 | 0 | 0 | `TREE-USDT.jsonl.gz` |
+| TRIA-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T16:30:00.000Z | 8803 | 0 | 0 | 0 | `TRIA-USDT.jsonl.gz` |
+| TRIA-USDT | futures_taker_buy_sell | 2026-09-19T16:45:00.000Z | 2026-12-18T16:30:00.000Z | 8640 | 0 | 0 | 0 | `TRIA-USDT.jsonl.gz` |
+| TRIA-USDT | spot_taker_buy_sell | 2026-09-19T16:45:00.000Z | 2026-12-18T16:30:00.000Z | 8640 | 0 | 0 | 0 | `TRIA-USDT.jsonl.gz` |
+| TRIA-USDT | open_interest_usd | 2026-09-19T16:45:00.000Z | 2026-12-18T16:30:00.000Z | 8617 | 0 | 0 | 0 | `TRIA-USDT.jsonl.gz` |
+| TRIA-USDT | liquidations_long_short | 2026-09-19T16:45:00.000Z | 2026-12-18T16:30:00.000Z | 8640 | 0 | 0 | 0 | `TRIA-USDT.jsonl.gz` |
+| TRIA-USDT | funding_rate_oi_weighted | 2026-09-19T16:45:00.000Z | 2026-12-18T16:30:00.000Z | 8640 | 0 | 0 | 0 | `TRIA-USDT.jsonl.gz` |
+| TRUMPSOL-USDT | price_ohlc_bingx | нет данных | нет данных | 0 | 0 | 0 | 9 | `TRUMPSOL-USDT.jsonl.gz` |
+| TRUMPSOL-USDT | futures_taker_buy_sell | 2026-09-19T16:45:00.000Z | 2026-12-18T16:30:00.000Z | 8640 | 0 | 0 | 1 | `TRUMPSOL-USDT.jsonl.gz` |
+| TRUMPSOL-USDT | spot_taker_buy_sell | нет данных | нет данных | 0 | 9 | 0 | 0 | `TRUMPSOL-USDT.jsonl.gz` |
+| TRUMPSOL-USDT | open_interest_usd | 2026-09-19T16:45:00.000Z | 2026-12-18T16:30:00.000Z | 8617 | 0 | 0 | 0 | `TRUMPSOL-USDT.jsonl.gz` |
+| TRUMPSOL-USDT | liquidations_long_short | нет данных | нет данных | 0 | 9 | 0 | 0 | `TRUMPSOL-USDT.jsonl.gz` |
+| TRUMPSOL-USDT | funding_rate_oi_weighted | 2026-09-19T16:45:00.000Z | 2026-12-18T16:30:00.000Z | 8640 | 0 | 0 | 1 | `TRUMPSOL-USDT.jsonl.gz` |
+| TRUST-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T16:30:00.000Z | 8803 | 0 | 0 | 0 | `TRUST-USDT.jsonl.gz` |
+| TRUST-USDT | futures_taker_buy_sell | 2026-09-19T16:45:00.000Z | 2026-12-18T16:30:00.000Z | 8640 | 0 | 0 | 0 | `TRUST-USDT.jsonl.gz` |
+| TRUST-USDT | spot_taker_buy_sell | 2026-09-19T16:45:00.000Z | 2026-12-18T16:30:00.000Z | 8640 | 0 | 0 | 0 | `TRUST-USDT.jsonl.gz` |
+| TRUST-USDT | open_interest_usd | 2026-09-19T16:45:00.000Z | 2026-12-18T16:30:00.000Z | 8615 | 0 | 0 | 0 | `TRUST-USDT.jsonl.gz` |
+| TRUST-USDT | liquidations_long_short | 2026-09-19T16:45:00.000Z | 2026-12-18T16:30:00.000Z | 8640 | 0 | 0 | 0 | `TRUST-USDT.jsonl.gz` |
+| TRUST-USDT | funding_rate_oi_weighted | 2026-09-19T16:45:00.000Z | 2026-12-18T16:30:00.000Z | 8640 | 0 | 0 | 0 | `TRUST-USDT.jsonl.gz` |
+| TRUTH-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T16:45:00.000Z | 8804 | 0 | 0 | 0 | `TRUTH-USDT.jsonl.gz` |
+| TRUTH-USDT | futures_taker_buy_sell | 2026-09-19T17:00:00.000Z | 2026-12-18T16:45:00.000Z | 8640 | 0 | 0 | 0 | `TRUTH-USDT.jsonl.gz` |
+| TRUTH-USDT | spot_taker_buy_sell | нет данных | нет данных | 0 | 9 | 0 | 0 | `TRUTH-USDT.jsonl.gz` |
+| TRUTH-USDT | open_interest_usd | 2026-09-19T17:00:00.000Z | 2026-12-18T16:45:00.000Z | 8617 | 0 | 0 | 0 | `TRUTH-USDT.jsonl.gz` |
+| TRUTH-USDT | liquidations_long_short | 2026-09-19T17:00:00.000Z | 2026-12-18T16:45:00.000Z | 8640 | 0 | 0 | 0 | `TRUTH-USDT.jsonl.gz` |
+| TRUTH-USDT | funding_rate_oi_weighted | 2026-09-19T17:00:00.000Z | 2026-12-18T16:45:00.000Z | 8640 | 0 | 0 | 0 | `TRUTH-USDT.jsonl.gz` |
+| TRX-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T17:00:00.000Z | 8805 | 0 | 0 | 0 | `TRX-USDT.jsonl.gz` |
+| TRX-USDT | futures_taker_buy_sell | 2026-09-19T17:15:00.000Z | 2026-12-18T17:00:00.000Z | 8640 | 0 | 0 | 0 | `TRX-USDT.jsonl.gz` |
+| TRX-USDT | spot_taker_buy_sell | 2026-09-19T17:15:00.000Z | 2026-12-18T17:00:00.000Z | 8640 | 0 | 0 | 0 | `TRX-USDT.jsonl.gz` |
+| TRX-USDT | open_interest_usd | 2026-09-19T17:15:00.000Z | 2026-12-18T17:00:00.000Z | 8617 | 0 | 0 | 0 | `TRX-USDT.jsonl.gz` |
+| TRX-USDT | liquidations_long_short | 2026-09-19T17:15:00.000Z | 2026-12-18T17:00:00.000Z | 8640 | 0 | 0 | 0 | `TRX-USDT.jsonl.gz` |
+| TRX-USDT | funding_rate_oi_weighted | 2026-09-19T17:15:00.000Z | 2026-12-18T17:00:00.000Z | 8640 | 0 | 0 | 0 | `TRX-USDT.jsonl.gz` |
+| TST-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T17:00:00.000Z | 8805 | 0 | 0 | 0 | `TST-USDT.jsonl.gz` |
+| TST-USDT | futures_taker_buy_sell | 2026-09-19T17:15:00.000Z | 2026-12-18T17:00:00.000Z | 8640 | 0 | 0 | 0 | `TST-USDT.jsonl.gz` |
+| TST-USDT | spot_taker_buy_sell | 2026-09-19T17:15:00.000Z | 2026-12-18T17:00:00.000Z | 8640 | 0 | 0 | 0 | `TST-USDT.jsonl.gz` |
+| TST-USDT | open_interest_usd | 2026-09-19T17:15:00.000Z | 2026-12-18T17:00:00.000Z | 8584 | 0 | 0 | 0 | `TST-USDT.jsonl.gz` |
+| TST-USDT | liquidations_long_short | 2026-09-19T17:15:00.000Z | 2026-12-18T17:00:00.000Z | 8640 | 0 | 0 | 0 | `TST-USDT.jsonl.gz` |
+| TST-USDT | funding_rate_oi_weighted | 2026-09-19T17:15:00.000Z | 2026-12-18T17:00:00.000Z | 8640 | 0 | 0 | 1 | `TST-USDT.jsonl.gz` |
+| TURBO-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T17:00:00.000Z | 8805 | 0 | 0 | 0 | `TURBO-USDT.jsonl.gz` |
+| TURBO-USDT | futures_taker_buy_sell | 2026-09-19T17:15:00.000Z | 2026-12-18T17:00:00.000Z | 8640 | 0 | 0 | 0 | `TURBO-USDT.jsonl.gz` |
+| TURBO-USDT | spot_taker_buy_sell | 2026-09-19T17:15:00.000Z | 2026-12-18T17:00:00.000Z | 8640 | 0 | 0 | 0 | `TURBO-USDT.jsonl.gz` |
+| TURBO-USDT | open_interest_usd | 2026-09-19T17:15:00.000Z | 2026-12-18T17:00:00.000Z | 8617 | 0 | 0 | 1 | `TURBO-USDT.jsonl.gz` |
+| TURBO-USDT | liquidations_long_short | 2026-09-19T17:15:00.000Z | 2026-12-18T17:00:00.000Z | 8640 | 0 | 0 | 2 | `TURBO-USDT.jsonl.gz` |
+| TURBO-USDT | funding_rate_oi_weighted | 2026-09-19T17:15:00.000Z | 2026-12-18T17:00:00.000Z | 8640 | 0 | 0 | 0 | `TURBO-USDT.jsonl.gz` |
+| TURTLE-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T17:00:00.000Z | 8805 | 0 | 0 | 0 | `TURTLE-USDT.jsonl.gz` |
+| TURTLE-USDT | futures_taker_buy_sell | 2026-09-19T17:15:00.000Z | 2026-12-18T17:00:00.000Z | 8640 | 0 | 0 | 0 | `TURTLE-USDT.jsonl.gz` |
+| TURTLE-USDT | spot_taker_buy_sell | 2026-09-19T17:15:00.000Z | 2026-12-18T17:00:00.000Z | 8640 | 0 | 0 | 0 | `TURTLE-USDT.jsonl.gz` |
+| TURTLE-USDT | open_interest_usd | 2026-09-19T17:15:00.000Z | 2026-12-18T17:00:00.000Z | 8602 | 0 | 0 | 0 | `TURTLE-USDT.jsonl.gz` |
+| TURTLE-USDT | liquidations_long_short | 2026-09-19T17:15:00.000Z | 2026-12-18T17:00:00.000Z | 8640 | 0 | 0 | 0 | `TURTLE-USDT.jsonl.gz` |
+| TURTLE-USDT | funding_rate_oi_weighted | 2026-09-19T17:15:00.000Z | 2026-12-18T17:00:00.000Z | 8640 | 0 | 0 | 0 | `TURTLE-USDT.jsonl.gz` |
+| TUT-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T17:00:00.000Z | 8805 | 0 | 0 | 0 | `TUT-USDT.jsonl.gz` |
+| TUT-USDT | futures_taker_buy_sell | 2026-09-19T17:15:00.000Z | 2026-12-18T17:00:00.000Z | 8640 | 0 | 0 | 0 | `TUT-USDT.jsonl.gz` |
+| TUT-USDT | spot_taker_buy_sell | 2026-09-19T17:15:00.000Z | 2026-12-18T17:00:00.000Z | 8640 | 0 | 0 | 0 | `TUT-USDT.jsonl.gz` |
+| TUT-USDT | open_interest_usd | 2026-09-19T17:15:00.000Z | 2026-12-18T17:00:00.000Z | 8619 | 0 | 0 | 0 | `TUT-USDT.jsonl.gz` |
+| TUT-USDT | liquidations_long_short | 2026-09-19T17:15:00.000Z | 2026-12-18T17:00:00.000Z | 8640 | 0 | 0 | 0 | `TUT-USDT.jsonl.gz` |
+| TUT-USDT | funding_rate_oi_weighted | 2026-09-19T17:15:00.000Z | 2026-12-18T17:00:00.000Z | 8640 | 0 | 0 | 0 | `TUT-USDT.jsonl.gz` |
+| TWO-USDT | price_ohlc_bingx | нет данных | нет данных | 0 | 9 | 0 | 0 | `TWO-USDT.jsonl.gz` |
+| TWO-USDT | futures_taker_buy_sell | 2026-09-19T17:15:00.000Z | 2026-12-18T17:00:00.000Z | 8640 | 0 | 0 | 0 | `TWO-USDT.jsonl.gz` |
+| TWO-USDT | spot_taker_buy_sell | нет данных | нет данных | 0 | 9 | 0 | 0 | `TWO-USDT.jsonl.gz` |
+| TWO-USDT | open_interest_usd | 2026-12-10T12:00:00.000Z | 2026-12-18T17:00:00.000Z | 789 | 8 | 0 | 0 | `TWO-USDT.jsonl.gz` |
+| TWO-USDT | liquidations_long_short | нет данных | нет данных | 0 | 9 | 0 | 0 | `TWO-USDT.jsonl.gz` |
+| TWO-USDT | funding_rate_oi_weighted | 2026-12-10T12:00:00.000Z | 2026-12-18T17:00:00.000Z | 789 | 8 | 0 | 0 | `TWO-USDT.jsonl.gz` |
+| TWT-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T17:00:00.000Z | 8805 | 0 | 0 | 0 | `TWT-USDT.jsonl.gz` |
+| TWT-USDT | futures_taker_buy_sell | 2026-09-19T17:15:00.000Z | 2026-12-18T17:00:00.000Z | 8640 | 0 | 0 | 0 | `TWT-USDT.jsonl.gz` |
+| TWT-USDT | spot_taker_buy_sell | 2026-09-19T17:15:00.000Z | 2026-12-18T17:00:00.000Z | 8640 | 0 | 0 | 0 | `TWT-USDT.jsonl.gz` |
+| TWT-USDT | open_interest_usd | 2026-09-19T17:15:00.000Z | 2026-12-18T17:00:00.000Z | 8596 | 0 | 0 | 0 | `TWT-USDT.jsonl.gz` |
+| TWT-USDT | liquidations_long_short | 2026-09-19T17:15:00.000Z | 2026-12-18T17:00:00.000Z | 8640 | 0 | 0 | 0 | `TWT-USDT.jsonl.gz` |
+| TWT-USDT | funding_rate_oi_weighted | 2026-09-19T17:15:00.000Z | 2026-12-18T17:00:00.000Z | 8640 | 0 | 0 | 0 | `TWT-USDT.jsonl.gz` |
 
 ## File checksums
 
@@ -3232,6 +3382,31 @@ CoinGlass `api-key-max-limit` observed: **300** credits/minute; local collector 
 | `SYRUP-USDT.jsonl.gz` | 938486 | 5e7b22a2357d |
 | `TA-USDT.jsonl.gz` | 877956 | 9ad00a4d21ba |
 | `TAC-USDT.jsonl.gz` | 810466 | e32573bb61f6 |
+| `TAG-USDT.jsonl.gz` | 893631 | 7a8fe0b431e0 |
+| `TAIKO-USDT.jsonl.gz` | 863946 | 11725f68bb10 |
+| `TAKE-USDT.jsonl.gz` | 891710 | 4f90eba6a788 |
+| `TAO-USDT.jsonl.gz` | 1021761 | ba2c2521a716 |
+| `THE-USDT.jsonl.gz` | 886122 | df38b9397f35 |
+| `THETA-USDT.jsonl.gz` | 902029 | 300c878eb5f3 |
+| `TIA-USDT.jsonl.gz` | 988853 | b24057dfd932 |
+| `TLM-USDT.jsonl.gz` | 872914 | 58f3e4cec6b0 |
+| `TNSR-USDT.jsonl.gz` | 879463 | d253284b6097 |
+| `TOSHI-USDT.jsonl.gz` | 822001 | 8c009526004a |
+| `TOWNS-USDT.jsonl.gz` | 839037 | 69c6204cbf53 |
+| `TRADOOR-USDT.jsonl.gz` | 886456 | ed42c639a481 |
+| `TRB-USDT.jsonl.gz` | 937003 | 5cba355079be |
+| `TREE-USDT.jsonl.gz` | 853677 | c471396fe1df |
+| `TRIA-USDT.jsonl.gz` | 910318 | c63c44f5c4af |
+| `TRUMPSOL-USDT.jsonl.gz` | 379572 | 99606a4b64d7 |
+| `TRUST-USDT.jsonl.gz` | 819551 | f3053a69ea70 |
+| `TRUTH-USDT.jsonl.gz` | 791402 | 9b9a39a3cce8 |
+| `TRX-USDT.jsonl.gz` | 989011 | 194ac7a70881 |
+| `TST-USDT.jsonl.gz` | 828531 | 68064a7e40fa |
+| `TURBO-USDT.jsonl.gz` | 909973 | bb8b88138bba |
+| `TURTLE-USDT.jsonl.gz` | 819562 | 0684a65393d4 |
+| `TUT-USDT.jsonl.gz` | 851579 | a24889ab0b34 |
+| `TWO-USDT.jsonl.gz` | 81852 | 055db15ffeb9 |
+| `TWT-USDT.jsonl.gz` | 851394 | 593104c0c243 |
 
 ## CoinGecko daily samples
 
@@ -5061,3 +5236,103 @@ CoinGlass `api-key-max-limit` observed: **300** credits/minute; local collector 
 | TAC-USDT | tacit-token | 2026-10-18 | нет данных | нет данных | нет данных | нет данных |
 | TAC-USDT | tacit-token | 2026-11-18 | нет данных | нет данных | нет данных | нет данных |
 | TAC-USDT | tacit-token | 2026-12-18 | 2026-12-18T00:00:00.000Z | 24,971,697.54 | 1.27 | ok |
+| TAG-USDT | tagger | 2026-09-18 | 2026-09-18T00:00:00.000Z | 76,944,920.18 | 0 | ok |
+| TAG-USDT | tagger | 2026-10-18 | 2026-10-18T00:00:00.000Z | 60,364,170.29 | 0 | ok |
+| TAG-USDT | tagger | 2026-11-18 | 2026-11-18T00:00:00.000Z | 56,561,770.48 | 0 | ok |
+| TAG-USDT | tagger | 2026-12-18 | 2026-12-18T00:00:00.000Z | 79,568,271.01 | 0 | ok |
+| TAIKO-USDT | taiko | 2026-09-18 | 2026-09-18T00:00:00.000Z | 15,890,515.34 | 0.08 | ok |
+| TAIKO-USDT | taiko | 2026-10-18 | 2026-10-18T00:00:00.000Z | 16,192,172.06 | 0.07 | ok |
+| TAIKO-USDT | taiko | 2026-11-18 | 2026-11-18T00:00:00.000Z | 14,467,017.99 | 0.06 | ok |
+| TAIKO-USDT | taiko | 2026-12-18 | 2026-12-18T00:00:00.000Z | 13,623,437.13 | 0.05 | ok |
+| TAKE-USDT | overtake | 2026-09-18 | 2026-09-18T00:00:00.000Z | 18,851,405.66 | 0.05 | ok |
+| TAKE-USDT | overtake | 2026-10-18 | 2026-10-18T00:00:00.000Z | 20,693,668.71 | 0.06 | ok |
+| TAKE-USDT | overtake | 2026-11-18 | 2026-11-18T00:00:00.000Z | 24,587,714.3 | 0.06 | ok |
+| TAKE-USDT | overtake | 2026-12-18 | 2026-12-18T00:00:00.000Z | 23,620,182.96 | 0.06 | ok |
+| TAO-USDT | bittensor | 2026-09-18 | 2026-09-18T00:00:00.000Z | 2,677,329,416.53 | 232.24 | ok |
+| TAO-USDT | bittensor | 2026-10-18 | 2026-10-18T00:00:00.000Z | 3,131,196,931.79 | 269.16 | ok |
+| TAO-USDT | bittensor | 2026-11-18 | 2026-11-18T00:00:00.000Z | 2,317,904,355.58 | 197.55 | ok |
+| TAO-USDT | bittensor | 2026-12-18 | 2026-12-18T00:00:00.000Z | 1,867,014,941.79 | 159.12 | ok |
+| THE-USDT | thena | 2026-09-18 | 2026-09-18T00:00:00.000Z | 9,439,273.18 | 0.07 | ok |
+| THE-USDT | thena | 2026-10-18 | 2026-10-18T00:00:00.000Z | 7,677,804.44 | 0.06 | ok |
+| THE-USDT | thena | 2026-11-18 | 2026-11-18T00:00:00.000Z | 4,102,413.43 | 0.03 | ok |
+| THE-USDT | thena | 2026-12-18 | 2026-12-18T00:00:00.000Z | 2,862,168.89 | 0.02 | ok |
+| THETA-USDT | theta-token | 2026-09-18 | 2026-09-18T00:00:00.000Z | 187,692,424.48 | 0.19 | ok |
+| THETA-USDT | theta-token | 2026-10-18 | 2026-10-18T00:00:00.000Z | 193,752,829.41 | 0.19 | ok |
+| THETA-USDT | theta-token | 2026-11-18 | 2026-11-18T00:00:00.000Z | 132,550,412.75 | 0.13 | ok |
+| THETA-USDT | theta-token | 2026-12-18 | 2026-12-18T00:00:00.000Z | 114,132,684.96 | 0.11 | ok |
+| TIA-USDT | celestia | 2026-09-18 | 2026-09-18T00:00:00.000Z | 342,225,110.72 | 0.35 | ok |
+| TIA-USDT | celestia | 2026-10-18 | 2026-10-18T00:00:00.000Z | 634,192,486.24 | 0.65 | ok |
+| TIA-USDT | celestia | 2026-11-18 | 2026-11-18T00:00:00.000Z | 356,337,013.75 | 0.36 | ok |
+| TIA-USDT | celestia | 2026-12-18 | 2026-12-18T00:00:00.000Z | 243,301,828.65 | 0.24 | ok |
+| TLM-USDT | alien-worlds | 2026-09-18 | 2026-09-18T00:00:00.000Z | 9,723,634.82 | 0 | ok |
+| TLM-USDT | alien-worlds | 2026-10-18 | 2026-10-18T00:00:00.000Z | 8,692,762.58 | 0 | ok |
+| TLM-USDT | alien-worlds | 2026-11-18 | 2026-11-18T00:00:00.000Z | 7,159,673.6 | 0 | ok |
+| TLM-USDT | alien-worlds | 2026-12-18 | 2026-12-18T00:00:00.000Z | 4,997,180.21 | 0 | ok |
+| TNSR-USDT | tensor | 2026-09-18 | 2026-09-18T00:00:00.000Z | 25,797,397.73 | 0.03 | ok |
+| TNSR-USDT | tensor | 2026-10-18 | 2026-10-18T00:00:00.000Z | 23,803,097.16 | 0.03 | ok |
+| TNSR-USDT | tensor | 2026-11-18 | 2026-11-18T00:00:00.000Z | 16,974,515.7 | 0.02 | ok |
+| TNSR-USDT | tensor | 2026-12-18 | 2026-12-18T00:00:00.000Z | 10,470,640.76 | 0.01 | ok |
+| TOSHI-USDT | toshi | 2026-09-18 | 2026-09-18T00:00:00.000Z | 45,374,625.64 | 0 | ok |
+| TOSHI-USDT | toshi | 2026-10-18 | 2026-10-18T00:00:00.000Z | 45,007,449.09 | 0 | ok |
+| TOSHI-USDT | toshi | 2026-11-18 | 2026-11-18T00:00:00.000Z | 34,429,990.08 | 0 | ok |
+| TOSHI-USDT | toshi | 2026-12-18 | 2026-12-18T00:00:00.000Z | 26,734,079.46 | 0 | ok |
+| TOWNS-USDT | towns | 2026-09-18 | 2026-09-18T00:00:00.000Z | 3,952,485.25 | 0 | ok |
+| TOWNS-USDT | towns | 2026-10-18 | 2026-10-18T00:00:00.000Z | 3,434,018.76 | 0 | ok |
+| TOWNS-USDT | towns | 2026-11-18 | 2026-11-18T00:00:00.000Z | 2,216,636.75 | 0 | ok |
+| TOWNS-USDT | towns | 2026-12-18 | 2026-12-18T00:00:00.000Z | 1,287,962.59 | 0 | ok |
+| TRADOOR-USDT | tradoor | 2026-09-18 | 2026-09-18T00:00:00.000Z | 8,874,150.93 | 0.62 | ok |
+| TRADOOR-USDT | tradoor | 2026-10-18 | 2026-10-18T00:00:00.000Z | 8,283,571.45 | 0.58 | ok |
+| TRADOOR-USDT | tradoor | 2026-11-18 | 2026-11-18T00:00:00.000Z | 7,957,384.39 | 0.55 | ok |
+| TRADOOR-USDT | tradoor | 2026-12-18 | 2026-12-18T00:00:00.000Z | 8,441,095.19 | 0.59 | ok |
+| TRB-USDT | tellor | 2026-09-18 | 2026-09-18T00:00:00.000Z | 48,383,446.88 | 17.18 | ok |
+| TRB-USDT | tellor | 2026-10-18 | 2026-10-18T00:00:00.000Z | 50,709,727.98 | 17.91 | ok |
+| TRB-USDT | tellor | 2026-11-18 | 2026-11-18T00:00:00.000Z | 37,407,313.43 | 13.19 | ok |
+| TRB-USDT | tellor | 2026-12-18 | 2026-12-18T00:00:00.000Z | 33,242,992.09 | 11.7 | ok |
+| TREE-USDT | tree-capital | 2026-09-18 | 2026-09-18T00:00:00.000Z | 14,666,955.04 | 0.16 | ok |
+| TREE-USDT | tree-capital | 2026-10-18 | 2026-10-18T00:00:00.000Z | 13,343,337.24 | 0.15 | ok |
+| TREE-USDT | tree-capital | 2026-11-18 | 2026-11-18T00:00:00.000Z | 15,705,113.29 | 0.17 | ok |
+| TREE-USDT | tree-capital | 2026-12-18 | 2026-12-18T00:00:00.000Z | 15,454,254.9 | 0.17 | ok |
+| TRIA-USDT | tria | 2026-09-18 | 2026-09-18T00:00:00.000Z | 7,914,962.15 | 0 | ok |
+| TRIA-USDT | tria | 2026-10-18 | 2026-10-18T00:00:00.000Z | 5,607,775.52 | 0 | ok |
+| TRIA-USDT | tria | 2026-11-18 | 2026-11-18T00:00:00.000Z | 5,139,568.47 | 0 | ok |
+| TRIA-USDT | tria | 2026-12-18 | 2026-12-18T00:00:00.000Z | 4,939,543.85 | 0 | ok |
+| TRUMPSOL-USDT | нет данных | 2026-09-18 | нет данных | нет данных | нет данных | нет данных |
+| TRUMPSOL-USDT | нет данных | 2026-10-18 | нет данных | нет данных | нет данных | нет данных |
+| TRUMPSOL-USDT | нет данных | 2026-11-18 | нет данных | нет данных | нет данных | нет данных |
+| TRUMPSOL-USDT | нет данных | 2026-12-18 | нет данных | нет данных | нет данных | нет данных |
+| TRUST-USDT | intuition | 2026-09-18 | нет данных | нет данных | нет данных | нет данных |
+| TRUST-USDT | intuition | 2026-10-18 | нет данных | нет данных | нет данных | нет данных |
+| TRUST-USDT | intuition | 2026-11-18 | нет данных | нет данных | нет данных | нет данных |
+| TRUST-USDT | intuition | 2026-12-18 | нет данных | нет данных | нет данных | нет данных |
+| TRUTH-USDT | swarm-network | 2026-09-18 | 2026-09-18T00:00:00.000Z | 27,870,628.71 | 0.01 | ok |
+| TRUTH-USDT | swarm-network | 2026-10-18 | 2026-10-18T00:00:00.000Z | 39,744,770.49 | 0.02 | ok |
+| TRUTH-USDT | swarm-network | 2026-11-18 | 2026-11-18T00:00:00.000Z | 28,477,743.17 | 0.01 | ok |
+| TRUTH-USDT | swarm-network | 2026-12-18 | 2026-12-18T00:00:00.000Z | 15,670,889.68 | 0.01 | ok |
+| TRX-USDT | tron | 2026-09-18 | 2026-09-18T00:00:00.000Z | 31,777,812,148.48 | 0.33 | ok |
+| TRX-USDT | tron | 2026-10-18 | 2026-10-18T00:00:00.000Z | 31,674,176,585.15 | 0.33 | ok |
+| TRX-USDT | tron | 2026-11-18 | 2026-11-18T00:00:00.000Z | 29,267,330,250.55 | 0.31 | ok |
+| TRX-USDT | tron | 2026-12-18 | 2026-12-18T00:00:00.000Z | 26,475,233,275.02 | 0.28 | ok |
+| TST-USDT | test-3 | 2026-09-18 | 2026-09-18T00:00:00.000Z | 14,331,118.27 | 0.02 | ok |
+| TST-USDT | test-3 | 2026-10-18 | 2026-10-18T00:00:00.000Z | 14,362,582.68 | 0.02 | ok |
+| TST-USDT | test-3 | 2026-11-18 | 2026-11-18T00:00:00.000Z | 9,924,412.05 | 0.01 | ok |
+| TST-USDT | test-3 | 2026-12-18 | 2026-12-18T00:00:00.000Z | 9,124,921.82 | 0.01 | ok |
+| TURBO-USDT | turbo | 2026-09-18 | 2026-09-18T00:00:00.000Z | 63,087,231.1 | 0 | ok |
+| TURBO-USDT | turbo | 2026-10-18 | 2026-10-18T00:00:00.000Z | 60,343,335.39 | 0 | ok |
+| TURBO-USDT | turbo | 2026-11-18 | 2026-11-18T00:00:00.000Z | 42,287,649.4 | 0 | ok |
+| TURBO-USDT | turbo | 2026-12-18 | 2026-12-18T00:00:00.000Z | 32,084,331.76 | 0 | ok |
+| TURTLE-USDT | turtle-4 | 2026-09-18 | 2026-09-18T00:00:00.000Z | 6,170,154.19 | 0.04 | ok |
+| TURTLE-USDT | turtle-4 | 2026-10-18 | 2026-10-18T00:00:00.000Z | 5,723,735.04 | 0.04 | ok |
+| TURTLE-USDT | turtle-4 | 2026-11-18 | 2026-11-18T00:00:00.000Z | 4,611,340.59 | 0.03 | ok |
+| TURTLE-USDT | turtle-4 | 2026-12-18 | 2026-12-18T00:00:00.000Z | 3,705,839.57 | 0.02 | ok |
+| TUT-USDT | tutorial | 2026-09-18 | 2026-09-18T00:00:00.000Z | 17,172,812.29 | 0.02 | ok |
+| TUT-USDT | tutorial | 2026-10-18 | 2026-10-18T00:00:00.000Z | 15,900,533.1 | 0.02 | ok |
+| TUT-USDT | tutorial | 2026-11-18 | 2026-11-18T00:00:00.000Z | 11,287,821.8 | 0.01 | ok |
+| TUT-USDT | tutorial | 2026-12-18 | 2026-12-18T00:00:00.000Z | 8,286,875.88 | 0.01 | ok |
+| TWO-USDT | twostrangers | 2026-09-18 | нет данных | нет данных | нет данных | нет данных |
+| TWO-USDT | twostrangers | 2026-10-18 | нет данных | нет данных | нет данных | нет данных |
+| TWO-USDT | twostrangers | 2026-11-18 | нет данных | нет данных | нет данных | нет данных |
+| TWO-USDT | twostrangers | 2026-12-18 | 2026-12-18T00:00:00.000Z | 1,847,211.35 | 0 | ok |
+| TWT-USDT | trust-wallet-token | 2026-09-18 | 2026-09-18T00:00:00.000Z | 219,743,148.68 | 0.53 | ok |
+| TWT-USDT | trust-wallet-token | 2026-10-18 | 2026-10-18T00:00:00.000Z | 193,686,264.35 | 0.46 | ok |
+| TWT-USDT | trust-wallet-token | 2026-11-18 | 2026-11-18T00:00:00.000Z | 151,466,100.59 | 0.36 | ok |
+| TWT-USDT | trust-wallet-token | 2026-12-18 | 2026-12-18T00:00:00.000Z | 105,557,288.07 | 0.25 | ok |
