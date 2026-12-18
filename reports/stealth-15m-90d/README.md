@@ -1,6 +1,6 @@
 # Stealth market history — 15m — 2026-09-18 through 2026-12-18 UTC
 
-Generated: 2026-12-18T18:09:08.697Z
+Generated: 2026-12-18T18:14:30.449Z
 
 Coverage uses the half-open UTC interval `[2026-09-18T00:00:00Z, 2026-12-19T00:00:00Z)`, which includes all of 18.12 when available. The last expected candle starts at `2026-12-18T23:45:00Z`.
 
@@ -3220,6 +3220,42 @@ CoinGlass `api-key-max-limit` observed: **300** credits/minute; local collector 
 | ZIL-USDT | open_interest_usd | 2026-09-19T18:15:00.000Z | 2026-12-18T18:00:00.000Z | 8619 | 0 | 0 | 0 | `ZIL-USDT.jsonl.gz` |
 | ZIL-USDT | liquidations_long_short | 2026-09-19T18:15:00.000Z | 2026-12-18T18:00:00.000Z | 8640 | 0 | 0 | 0 | `ZIL-USDT.jsonl.gz` |
 | ZIL-USDT | funding_rate_oi_weighted | 2026-09-19T18:15:00.000Z | 2026-12-18T18:00:00.000Z | 8640 | 0 | 0 | 0 | `ZIL-USDT.jsonl.gz` |
+| ZK-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T18:00:00.000Z | 8809 | 0 | 0 | 0 | `ZK-USDT.jsonl.gz` |
+| ZK-USDT | futures_taker_buy_sell | 2026-09-19T18:15:00.000Z | 2026-12-18T18:00:00.000Z | 8640 | 0 | 0 | 0 | `ZK-USDT.jsonl.gz` |
+| ZK-USDT | spot_taker_buy_sell | 2026-09-19T18:15:00.000Z | 2026-12-18T18:00:00.000Z | 8640 | 0 | 0 | 0 | `ZK-USDT.jsonl.gz` |
+| ZK-USDT | open_interest_usd | 2026-09-19T18:15:00.000Z | 2026-12-18T18:00:00.000Z | 8619 | 0 | 0 | 0 | `ZK-USDT.jsonl.gz` |
+| ZK-USDT | liquidations_long_short | 2026-09-19T18:15:00.000Z | 2026-12-18T18:00:00.000Z | 8640 | 0 | 0 | 0 | `ZK-USDT.jsonl.gz` |
+| ZK-USDT | funding_rate_oi_weighted | 2026-09-19T18:15:00.000Z | 2026-12-18T18:00:00.000Z | 8640 | 0 | 0 | 0 | `ZK-USDT.jsonl.gz` |
+| ZKC-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T18:00:00.000Z | 8809 | 0 | 0 | 0 | `ZKC-USDT.jsonl.gz` |
+| ZKC-USDT | futures_taker_buy_sell | 2026-09-19T18:15:00.000Z | 2026-12-18T18:00:00.000Z | 8640 | 0 | 0 | 0 | `ZKC-USDT.jsonl.gz` |
+| ZKC-USDT | spot_taker_buy_sell | 2026-09-19T18:15:00.000Z | 2026-12-18T18:00:00.000Z | 8640 | 0 | 0 | 0 | `ZKC-USDT.jsonl.gz` |
+| ZKC-USDT | open_interest_usd | 2026-09-19T18:15:00.000Z | 2026-12-18T18:00:00.000Z | 8604 | 0 | 0 | 0 | `ZKC-USDT.jsonl.gz` |
+| ZKC-USDT | liquidations_long_short | 2026-09-19T18:15:00.000Z | 2026-12-18T18:00:00.000Z | 8640 | 0 | 0 | 0 | `ZKC-USDT.jsonl.gz` |
+| ZKC-USDT | funding_rate_oi_weighted | 2026-09-19T18:15:00.000Z | 2026-12-18T18:00:00.000Z | 8640 | 0 | 0 | 0 | `ZKC-USDT.jsonl.gz` |
+| ZKP-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T18:00:00.000Z | 8809 | 0 | 0 | 0 | `ZKP-USDT.jsonl.gz` |
+| ZKP-USDT | futures_taker_buy_sell | 2026-09-19T18:15:00.000Z | 2026-12-18T18:00:00.000Z | 8640 | 0 | 0 | 0 | `ZKP-USDT.jsonl.gz` |
+| ZKP-USDT | spot_taker_buy_sell | 2026-09-19T18:15:00.000Z | 2026-12-18T18:00:00.000Z | 8640 | 0 | 0 | 0 | `ZKP-USDT.jsonl.gz` |
+| ZKP-USDT | open_interest_usd | 2026-09-19T18:15:00.000Z | 2026-12-18T18:00:00.000Z | 8599 | 0 | 0 | 0 | `ZKP-USDT.jsonl.gz` |
+| ZKP-USDT | liquidations_long_short | 2026-09-19T18:15:00.000Z | 2026-12-18T18:00:00.000Z | 8640 | 0 | 0 | 0 | `ZKP-USDT.jsonl.gz` |
+| ZKP-USDT | funding_rate_oi_weighted | 2026-09-19T18:15:00.000Z | 2026-12-18T18:00:00.000Z | 8640 | 0 | 0 | 0 | `ZKP-USDT.jsonl.gz` |
+| ZORA-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T18:00:00.000Z | 8809 | 0 | 0 | 0 | `ZORA-USDT.jsonl.gz` |
+| ZORA-USDT | futures_taker_buy_sell | 2026-09-19T18:15:00.000Z | 2026-12-18T18:00:00.000Z | 8640 | 0 | 0 | 0 | `ZORA-USDT.jsonl.gz` |
+| ZORA-USDT | spot_taker_buy_sell | 2026-09-19T18:15:00.000Z | 2026-12-18T18:00:00.000Z | 8640 | 0 | 0 | 0 | `ZORA-USDT.jsonl.gz` |
+| ZORA-USDT | open_interest_usd | 2026-09-19T18:15:00.000Z | 2026-12-18T18:00:00.000Z | 8612 | 0 | 0 | 0 | `ZORA-USDT.jsonl.gz` |
+| ZORA-USDT | liquidations_long_short | 2026-09-19T18:15:00.000Z | 2026-12-18T18:00:00.000Z | 8640 | 0 | 0 | 0 | `ZORA-USDT.jsonl.gz` |
+| ZORA-USDT | funding_rate_oi_weighted | 2026-09-19T18:15:00.000Z | 2026-12-18T18:00:00.000Z | 8640 | 0 | 0 | 0 | `ZORA-USDT.jsonl.gz` |
+| ZRO-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T18:00:00.000Z | 8809 | 0 | 0 | 0 | `ZRO-USDT.jsonl.gz` |
+| ZRO-USDT | futures_taker_buy_sell | 2026-09-19T18:15:00.000Z | 2026-12-18T18:00:00.000Z | 8640 | 0 | 0 | 0 | `ZRO-USDT.jsonl.gz` |
+| ZRO-USDT | spot_taker_buy_sell | 2026-09-19T18:15:00.000Z | 2026-12-18T18:00:00.000Z | 8640 | 0 | 0 | 0 | `ZRO-USDT.jsonl.gz` |
+| ZRO-USDT | open_interest_usd | 2026-09-19T18:15:00.000Z | 2026-12-18T18:00:00.000Z | 8619 | 0 | 0 | 0 | `ZRO-USDT.jsonl.gz` |
+| ZRO-USDT | liquidations_long_short | 2026-09-19T18:15:00.000Z | 2026-12-18T18:00:00.000Z | 8640 | 0 | 0 | 0 | `ZRO-USDT.jsonl.gz` |
+| ZRO-USDT | funding_rate_oi_weighted | 2026-09-19T18:15:00.000Z | 2026-12-18T18:00:00.000Z | 8640 | 0 | 0 | 0 | `ZRO-USDT.jsonl.gz` |
+| ZRX-USDT | price_ohlc_bingx | 2026-09-18T00:00:00.000Z | 2026-12-18T18:00:00.000Z | 8809 | 0 | 0 | 0 | `ZRX-USDT.jsonl.gz` |
+| ZRX-USDT | futures_taker_buy_sell | 2026-09-19T18:15:00.000Z | 2026-12-18T18:00:00.000Z | 8640 | 0 | 0 | 0 | `ZRX-USDT.jsonl.gz` |
+| ZRX-USDT | spot_taker_buy_sell | 2026-09-19T18:15:00.000Z | 2026-12-18T18:00:00.000Z | 8640 | 0 | 0 | 0 | `ZRX-USDT.jsonl.gz` |
+| ZRX-USDT | open_interest_usd | 2026-09-19T18:15:00.000Z | 2026-12-18T18:00:00.000Z | 8616 | 0 | 0 | 0 | `ZRX-USDT.jsonl.gz` |
+| ZRX-USDT | liquidations_long_short | 2026-09-19T18:15:00.000Z | 2026-12-18T18:00:00.000Z | 8640 | 0 | 0 | 0 | `ZRX-USDT.jsonl.gz` |
+| ZRX-USDT | funding_rate_oi_weighted | 2026-09-19T18:15:00.000Z | 2026-12-18T18:00:00.000Z | 8640 | 0 | 0 | 0 | `ZRX-USDT.jsonl.gz` |
 
 ## File checksums
 
@@ -3757,6 +3793,12 @@ CoinGlass `api-key-max-limit` observed: **300** credits/minute; local collector 
 | `ZEST-USDT.jsonl.gz` | 903611 | d0c9d158f8f1 |
 | `ZETA-USDT.jsonl.gz` | 909530 | 6e6e9c916e0e |
 | `ZIL-USDT.jsonl.gz` | 912067 | 3cb85725087c |
+| `ZK-USDT.jsonl.gz` | 960908 | f59a99874f03 |
+| `ZKC-USDT.jsonl.gz` | 894832 | 830c7d410aa5 |
+| `ZKP-USDT.jsonl.gz` | 862569 | c960e9be0253 |
+| `ZORA-USDT.jsonl.gz` | 906936 | 6ce7dede9f33 |
+| `ZRO-USDT.jsonl.gz` | 1010702 | 246370d0119b |
+| `ZRX-USDT.jsonl.gz` | 870021 | 77dc8d1047c3 |
 
 ## CoinGecko daily samples
 
@@ -5886,3 +5928,27 @@ CoinGlass `api-key-max-limit` observed: **300** credits/minute; local collector 
 | ZIL-USDT | zilliqa | 2026-10-18 | 2026-10-18T00:00:00.000Z | 44,904,132.14 | 0 | ok |
 | ZIL-USDT | zilliqa | 2026-11-18 | 2026-11-18T00:00:00.000Z | 18,839,809.99 | 0 | ok |
 | ZIL-USDT | zilliqa | 2026-12-18 | 2026-12-18T00:00:00.000Z | 15,998,630.03 | 0 | ok |
+| ZK-USDT | zksync | 2026-09-18 | 2026-09-18T00:00:00.000Z | 95,641,002.65 | 0.01 | ok |
+| ZK-USDT | zksync | 2026-10-18 | 2026-10-18T00:00:00.000Z | 162,893,234.61 | 0.02 | ok |
+| ZK-USDT | zksync | 2026-11-18 | 2026-11-18T00:00:00.000Z | 87,158,431.17 | 0.01 | ok |
+| ZK-USDT | zksync | 2026-12-18 | 2026-12-18T00:00:00.000Z | 66,696,142.5 | 0.01 | ok |
+| ZKC-USDT | boundless | 2026-09-18 | 2026-09-18T00:00:00.000Z | 11,058,081.63 | 0.04 | ok |
+| ZKC-USDT | boundless | 2026-10-18 | 2026-10-18T00:00:00.000Z | 10,125,955.49 | 0.03 | ok |
+| ZKC-USDT | boundless | 2026-11-18 | 2026-11-18T00:00:00.000Z | 7,025,686.85 | 0.02 | ok |
+| ZKC-USDT | boundless | 2026-12-18 | 2026-12-18T00:00:00.000Z | 5,007,479.16 | 0.02 | ok |
+| ZKP-USDT | zkpass | 2026-09-18 | 2026-09-18T00:00:00.000Z | 8,754,883.93 | 0.04 | ok |
+| ZKP-USDT | zkpass | 2026-10-18 | 2026-10-18T00:00:00.000Z | 8,683,934.38 | 0.04 | ok |
+| ZKP-USDT | zkpass | 2026-11-18 | 2026-11-18T00:00:00.000Z | 6,396,679.45 | 0.03 | ok |
+| ZKP-USDT | zkpass | 2026-12-18 | 2026-12-18T00:00:00.000Z | 4,417,970.13 | 0.02 | ok |
+| ZORA-USDT | zora | 2026-09-18 | 2026-09-18T00:00:00.000Z | 34,298,224.3 | 0.01 | ok |
+| ZORA-USDT | zora | 2026-10-18 | 2026-10-18T00:00:00.000Z | 29,366,912.39 | 0.01 | ok |
+| ZORA-USDT | zora | 2026-11-18 | 2026-11-18T00:00:00.000Z | 21,370,340.89 | 0 | ok |
+| ZORA-USDT | zora | 2026-12-18 | 2026-12-18T00:00:00.000Z | 15,155,403.62 | 0 | ok |
+| ZRO-USDT | layerzero | 2026-09-18 | 2026-09-18T00:00:00.000Z | 368,636,656.18 | 1.04 | ok |
+| ZRO-USDT | layerzero | 2026-10-18 | 2026-10-18T00:00:00.000Z | 747,191,306.72 | 1.87 | ok |
+| ZRO-USDT | layerzero | 2026-11-18 | 2026-11-18T00:00:00.000Z | 569,416,764.46 | 1.42 | ok |
+| ZRO-USDT | layerzero | 2026-12-18 | 2026-12-18T00:00:00.000Z | 424,314,315.65 | 0.65 | ok |
+| ZRX-USDT | 0x | 2026-09-18 | 2026-09-18T00:00:00.000Z | 91,057,762.98 | 0.11 | ok |
+| ZRX-USDT | 0x | 2026-10-18 | 2026-10-18T00:00:00.000Z | 92,212,802.34 | 0.11 | ok |
+| ZRX-USDT | 0x | 2026-11-18 | 2026-11-18T00:00:00.000Z | 69,835,605.55 | 0.08 | ok |
+| ZRX-USDT | 0x | 2026-12-18 | 2026-12-18T00:00:00.000Z | 54,910,270.85 | 0.06 | ok |
