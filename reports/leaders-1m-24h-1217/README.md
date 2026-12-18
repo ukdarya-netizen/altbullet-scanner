@@ -2172,3 +2172,162 @@ A market with no saved supported instrument has no per-instrument requests; it i
 | spot | Upbit | DOOD-USDT | orderbook_ask_bids | range=5 | 1 | 1 | 130 | 130 | 2026-12-12T04:50:00Z | 2026-12-12T06:59:00Z | 0 | 0 | 0 |
 | spot | Upbit | DOOD-USDT | price_ohlc | — | 1 | 1 | 0 | 0 | — | — | 1 | 0 | 0 |
 | spot | Upbit | DOOD-USDT | taker_buy_sell_usd | — | 1 | 1 | 0 | 0 | — | — | 1 | 0 | 0 |
+
+## BLESS 1m archive — 2026-12-16 20:00–2026-12-18 03:00 UTC
+
+- File: `bless.jsonl.gz`; size 5.52 MiB; SHA-256 (12): `e0e68011a5ff`.
+- Saved instruments: 10 futures pairs and 5 spot pairs across 12 exchanges.
+- Saved supported-exchange-pairs archive SHA-256 (12): `89aebe64bcc2`. BLESS was present in the saved list; no new pair lookup was needed.
+- Requested interval: `[2026-12-16T20:00:00Z, 2026-12-18T03:00:00Z)`; interval=1m. Event starts recorded: 2026-12-17T20:00:00Z and 2026-12-18T00:15:00Z.
+- CoinGlass response-attempt records: 553; successful returned rows: 230823; timestamp points (or large-limit order records): 230823.
+- All CoinGlass request/response bodies are retained; the API-key header is `[REDACTED]`, and the key is redacted from response text. Orderbook rows include `asks_usd`, `bids_usd`, `asks_quantity`, and `bids_quantity`; liquidation rows preserve long and short fields.
+- OHLC, OI (USD), liquidations, takers, and orderbook ranges use interval=1m with half-open pages. Large-limit order history includes states 2 and 3; capped responses are subdivided, with parent responses retained.
+- CoinGecko historical row for 2026-12-17: price close **$0.00914161**, market capitalization **$16,703,791** (source: [CoinGecko BLESS history](https://www.coingecko.com/en/coins/bless/historical_data)). The public history page was used; no CoinGecko API key was accessed. A normalized reference record is included (no raw API body was available).
+- The successful BingX daily futures candle opens at **2026-12-18T00:00:00Z**, the UTC boundary immediately after 2026-12-17: open **$0.009139**, high **$0.012927**, low **$0.009083**, close **$0.012203**. Comparing CoinGecko's 2026-12-17 close **$0.00914161** with the BingX open at that same day boundary gives a **0.03%** difference (≤5% check: **pass**). The separate request for BingX's 2026-12-17 daily candle returned API code `100410` (“Too many requests”); both raw BingX responses are included, and the successful record identifies its UTC boundary.
+- Counts below come from the saved CoinGlass response bodies. `Points` is unique UTC timestamps for time series and returned order rows for large-limit history.
+- Production DB/schema were not queried or changed. Tests were not run. Main was not touched.
+
+### Per-exchange / per-series figures
+
+| Market | Exchange | Instrument | Dataset | Range/state | Final responses | Successful | Rows | Points | First UTC | Last UTC | Empty | Errors | Capped 1m leaves |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| futures | Aster | BLESSUSDT | large_limit_order_history | state=2 | 1 | 1 | 0 | 0 | — | — | 1 | 0 | 0 |
+| futures | Aster | BLESSUSDT | large_limit_order_history | state=3 | 1 | 1 | 0 | 0 | — | — | 1 | 0 | 0 |
+| futures | Aster | BLESSUSDT | liquidation_usd | — | 2 | 2 | 1860 | 1860 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | Aster | BLESSUSDT | open_interest_ohlc_usd | — | 2 | 2 | 1860 | 1860 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | Aster | BLESSUSDT | orderbook_ask_bids | range=1 | 2 | 2 | 1859 | 1859 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | Aster | BLESSUSDT | orderbook_ask_bids | range=10 | 2 | 2 | 1859 | 1859 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | Aster | BLESSUSDT | orderbook_ask_bids | range=2 | 2 | 2 | 1859 | 1859 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | Aster | BLESSUSDT | orderbook_ask_bids | range=5 | 2 | 2 | 1859 | 1859 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | Aster | BLESSUSDT | price_ohlc | — | 2 | 2 | 1860 | 1860 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | Aster | BLESSUSDT | taker_buy_sell_usd | — | 2 | 2 | 1860 | 1860 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | Binance | BLESSUSDT | large_limit_order_history | state=2 | 1 | 1 | 1 | 1 | 2026-12-18T01:03:22Z | 2026-12-18T01:03:22Z | 0 | 0 | 0 |
+| futures | Binance | BLESSUSDT | large_limit_order_history | state=3 | 1 | 1 | 384 | 384 | 2026-12-16T20:06:44Z | 2026-12-18T02:59:38Z | 0 | 0 | 0 |
+| futures | Binance | BLESSUSDT | liquidation_usd | — | 2 | 2 | 1860 | 1860 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | Binance | BLESSUSDT | open_interest_ohlc_usd | — | 2 | 2 | 1860 | 1860 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | Binance | BLESSUSDT | orderbook_ask_bids | range=1 | 2 | 2 | 1859 | 1859 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | Binance | BLESSUSDT | orderbook_ask_bids | range=10 | 2 | 2 | 1859 | 1859 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | Binance | BLESSUSDT | orderbook_ask_bids | range=2 | 2 | 2 | 1859 | 1859 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | Binance | BLESSUSDT | orderbook_ask_bids | range=5 | 2 | 2 | 1859 | 1859 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | Binance | BLESSUSDT | price_ohlc | — | 2 | 2 | 1860 | 1860 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | Binance | BLESSUSDT | taker_buy_sell_usd | — | 2 | 2 | 1860 | 1860 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | BingX | BLESS-USDT | large_limit_order_history | state=2 | 1 | 1 | 0 | 0 | — | — | 1 | 0 | 0 |
+| futures | BingX | BLESS-USDT | large_limit_order_history | state=3 | 31 | 31 | 6378 | 6378 | 2026-12-16T20:02:01Z | 2026-12-18T02:59:41Z | 0 | 0 | 0 |
+| futures | BingX | BLESS-USDT | liquidation_usd | — | 2 | 2 | 1860 | 1860 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | BingX | BLESS-USDT | open_interest_ohlc_usd | — | 2 | 2 | 1860 | 1860 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | BingX | BLESS-USDT | orderbook_ask_bids | range=1 | 2 | 2 | 1859 | 1859 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | BingX | BLESS-USDT | orderbook_ask_bids | range=10 | 2 | 2 | 1859 | 1859 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | BingX | BLESS-USDT | orderbook_ask_bids | range=2 | 2 | 2 | 1859 | 1859 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | BingX | BLESS-USDT | orderbook_ask_bids | range=5 | 2 | 2 | 1859 | 1859 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | BingX | BLESS-USDT | price_ohlc | — | 2 | 2 | 1860 | 1860 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | BingX | BLESS-USDT | taker_buy_sell_usd | — | 2 | 2 | 1860 | 1860 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | Bitget | BLESSUSDT_UMCBL | large_limit_order_history | state=2 | 1 | 1 | 0 | 0 | — | — | 1 | 0 | 0 |
+| futures | Bitget | BLESSUSDT_UMCBL | large_limit_order_history | state=3 | 1 | 1 | 0 | 0 | — | — | 1 | 0 | 0 |
+| futures | Bitget | BLESSUSDT_UMCBL | liquidation_usd | — | 2 | 2 | 1860 | 1860 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | Bitget | BLESSUSDT_UMCBL | open_interest_ohlc_usd | — | 2 | 2 | 1860 | 1860 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | Bitget | BLESSUSDT_UMCBL | orderbook_ask_bids | range=1 | 2 | 2 | 1859 | 1859 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | Bitget | BLESSUSDT_UMCBL | orderbook_ask_bids | range=10 | 2 | 2 | 1859 | 1859 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | Bitget | BLESSUSDT_UMCBL | orderbook_ask_bids | range=2 | 2 | 2 | 1859 | 1859 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | Bitget | BLESSUSDT_UMCBL | orderbook_ask_bids | range=5 | 2 | 2 | 1859 | 1859 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | Bitget | BLESSUSDT_UMCBL | price_ohlc | — | 2 | 2 | 1860 | 1860 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | Bitget | BLESSUSDT_UMCBL | taker_buy_sell_usd | — | 2 | 2 | 1860 | 1860 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | Bitunix | BLESSUSDT | large_limit_order_history | state=2 | 1 | 1 | 0 | 0 | — | — | 1 | 0 | 0 |
+| futures | Bitunix | BLESSUSDT | large_limit_order_history | state=3 | 218 | 218 | 38328 | 38328 | 2026-12-16T20:03:31Z | 2026-12-18T01:17:07Z | 11 | 0 | 0 |
+| futures | Bitunix | BLESSUSDT | liquidation_usd | — | 2 | 2 | 1860 | 1860 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | Bitunix | BLESSUSDT | open_interest_ohlc_usd | — | 2 | 2 | 1860 | 1860 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | Bitunix | BLESSUSDT | orderbook_ask_bids | range=1 | 2 | 2 | 1859 | 1859 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | Bitunix | BLESSUSDT | orderbook_ask_bids | range=10 | 2 | 2 | 1859 | 1859 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | Bitunix | BLESSUSDT | orderbook_ask_bids | range=2 | 2 | 2 | 1859 | 1859 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | Bitunix | BLESSUSDT | orderbook_ask_bids | range=5 | 2 | 2 | 1859 | 1859 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | Bitunix | BLESSUSDT | price_ohlc | — | 2 | 2 | 1860 | 1860 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | Bitunix | BLESSUSDT | taker_buy_sell_usd | — | 2 | 2 | 1860 | 1860 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | Bybit | BLESSUSDT | large_limit_order_history | state=2 | 1 | 1 | 4 | 4 | 2026-12-18T01:20:51Z | 2026-12-18T01:30:34Z | 0 | 0 | 0 |
+| futures | Bybit | BLESSUSDT | large_limit_order_history | state=3 | 31 | 31 | 3043 | 3043 | 2026-12-16T20:01:58Z | 2026-12-18T02:59:39Z | 0 | 0 | 0 |
+| futures | Bybit | BLESSUSDT | liquidation_usd | — | 2 | 2 | 1860 | 1860 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | Bybit | BLESSUSDT | open_interest_ohlc_usd | — | 2 | 2 | 1860 | 1860 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | Bybit | BLESSUSDT | orderbook_ask_bids | range=1 | 2 | 2 | 1859 | 1859 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | Bybit | BLESSUSDT | orderbook_ask_bids | range=10 | 2 | 2 | 1855 | 1855 | 2026-12-16T20:04:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | Bybit | BLESSUSDT | orderbook_ask_bids | range=2 | 2 | 2 | 1855 | 1855 | 2026-12-16T20:04:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | Bybit | BLESSUSDT | orderbook_ask_bids | range=5 | 2 | 2 | 1855 | 1855 | 2026-12-16T20:04:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | Bybit | BLESSUSDT | price_ohlc | — | 2 | 2 | 1860 | 1860 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | Bybit | BLESSUSDT | taker_buy_sell_usd | — | 2 | 2 | 1860 | 1860 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | Gate | BLESS_USDT | large_limit_order_history | state=2 | 1 | 1 | 0 | 0 | — | — | 1 | 0 | 0 |
+| futures | Gate | BLESS_USDT | large_limit_order_history | state=3 | 1 | 1 | 0 | 0 | — | — | 1 | 0 | 0 |
+| futures | Gate | BLESS_USDT | liquidation_usd | — | 2 | 2 | 1860 | 1860 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | Gate | BLESS_USDT | open_interest_ohlc_usd | — | 2 | 2 | 1860 | 1860 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | Gate | BLESS_USDT | orderbook_ask_bids | range=1 | 2 | 2 | 1859 | 1859 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | Gate | BLESS_USDT | orderbook_ask_bids | range=10 | 2 | 2 | 1859 | 1859 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | Gate | BLESS_USDT | orderbook_ask_bids | range=2 | 2 | 2 | 1859 | 1859 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | Gate | BLESS_USDT | orderbook_ask_bids | range=5 | 2 | 2 | 1859 | 1859 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | Gate | BLESS_USDT | price_ohlc | — | 2 | 2 | 1860 | 1860 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | Gate | BLESS_USDT | taker_buy_sell_usd | — | 2 | 2 | 1860 | 1860 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | KuCoin | BLESSUSDTM | large_limit_order_history | state=2 | 1 | 1 | 0 | 0 | — | — | 1 | 0 | 0 |
+| futures | KuCoin | BLESSUSDTM | large_limit_order_history | state=3 | 1 | 1 | 0 | 0 | — | — | 1 | 0 | 0 |
+| futures | KuCoin | BLESSUSDTM | liquidation_usd | — | 2 | 2 | 1860 | 1860 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | KuCoin | BLESSUSDTM | open_interest_ohlc_usd | — | 2 | 2 | 1860 | 1860 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | KuCoin | BLESSUSDTM | orderbook_ask_bids | range=1 | 2 | 2 | 1858 | 1858 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | KuCoin | BLESSUSDTM | orderbook_ask_bids | range=10 | 2 | 2 | 1858 | 1858 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | KuCoin | BLESSUSDTM | orderbook_ask_bids | range=2 | 2 | 2 | 1858 | 1858 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | KuCoin | BLESSUSDTM | orderbook_ask_bids | range=5 | 2 | 2 | 1858 | 1858 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | KuCoin | BLESSUSDTM | price_ohlc | — | 2 | 2 | 1860 | 1860 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | KuCoin | BLESSUSDTM | taker_buy_sell_usd | — | 2 | 2 | 1860 | 1860 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | LBank | BLESSUSDT | large_limit_order_history | state=2 | 1 | 1 | 0 | 0 | — | — | 1 | 0 | 0 |
+| futures | LBank | BLESSUSDT | large_limit_order_history | state=3 | 1 | 1 | 91 | 91 | 2026-12-16T20:56:44Z | 2026-12-18T01:25:19Z | 0 | 0 | 0 |
+| futures | LBank | BLESSUSDT | liquidation_usd | — | 2 | 2 | 1860 | 1860 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | LBank | BLESSUSDT | open_interest_ohlc_usd | — | 2 | 2 | 0 | 0 | — | — | 2 | 0 | 0 |
+| futures | LBank | BLESSUSDT | orderbook_ask_bids | range=1 | 2 | 2 | 1859 | 1859 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | LBank | BLESSUSDT | orderbook_ask_bids | range=10 | 2 | 2 | 1859 | 1859 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | LBank | BLESSUSDT | orderbook_ask_bids | range=2 | 2 | 2 | 1859 | 1859 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | LBank | BLESSUSDT | orderbook_ask_bids | range=5 | 2 | 2 | 1859 | 1859 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | LBank | BLESSUSDT | price_ohlc | — | 2 | 2 | 0 | 0 | — | — | 2 | 0 | 0 |
+| futures | LBank | BLESSUSDT | taker_buy_sell_usd | — | 2 | 2 | 1860 | 1860 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | MEXC | BLESS_USDT | large_limit_order_history | state=2 | 1 | 1 | 0 | 0 | — | — | 1 | 0 | 0 |
+| futures | MEXC | BLESS_USDT | large_limit_order_history | state=3 | 1 | 1 | 1 | 1 | 2026-12-18T00:38:39Z | 2026-12-18T00:38:39Z | 0 | 0 | 0 |
+| futures | MEXC | BLESS_USDT | liquidation_usd | — | 2 | 2 | 1860 | 1860 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | MEXC | BLESS_USDT | open_interest_ohlc_usd | — | 2 | 2 | 1860 | 1860 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | MEXC | BLESS_USDT | orderbook_ask_bids | range=1 | 2 | 2 | 1859 | 1859 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | MEXC | BLESS_USDT | orderbook_ask_bids | range=10 | 2 | 2 | 1859 | 1859 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | MEXC | BLESS_USDT | orderbook_ask_bids | range=2 | 2 | 2 | 1859 | 1859 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | MEXC | BLESS_USDT | orderbook_ask_bids | range=5 | 2 | 2 | 1859 | 1859 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | MEXC | BLESS_USDT | price_ohlc | — | 2 | 2 | 1860 | 1860 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| futures | MEXC | BLESS_USDT | taker_buy_sell_usd | — | 2 | 2 | 1860 | 1860 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| spot | Binance Alpha | BLESS_USDC | large_limit_order_history | state=2 | 1 | 1 | 0 | 0 | — | — | 1 | 0 | 0 |
+| spot | Binance Alpha | BLESS_USDC | large_limit_order_history | state=3 | 1 | 1 | 0 | 0 | — | — | 1 | 0 | 0 |
+| spot | Binance Alpha | BLESS_USDC | orderbook_ask_bids | range=1 | 2 | 2 | 0 | 0 | — | — | 2 | 0 | 0 |
+| spot | Binance Alpha | BLESS_USDC | orderbook_ask_bids | range=10 | 2 | 2 | 0 | 0 | — | — | 2 | 0 | 0 |
+| spot | Binance Alpha | BLESS_USDC | orderbook_ask_bids | range=2 | 2 | 2 | 0 | 0 | — | — | 2 | 0 | 0 |
+| spot | Binance Alpha | BLESS_USDC | orderbook_ask_bids | range=5 | 2 | 2 | 0 | 0 | — | — | 2 | 0 | 0 |
+| spot | Binance Alpha | BLESS_USDC | price_ohlc | — | 2 | 2 | 1860 | 1860 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| spot | Binance Alpha | BLESS_USDC | taker_buy_sell_usd | — | 2 | 2 | 261 | 261 | 2026-12-16T20:05:00Z | 2026-12-18T02:52:00Z | 0 | 0 | 0 |
+| spot | Binance Alpha | BLESS_USDT | large_limit_order_history | state=2 | 1 | 1 | 0 | 0 | — | — | 1 | 0 | 0 |
+| spot | Binance Alpha | BLESS_USDT | large_limit_order_history | state=3 | 1 | 1 | 0 | 0 | — | — | 1 | 0 | 0 |
+| spot | Binance Alpha | BLESS_USDT | orderbook_ask_bids | range=1 | 2 | 2 | 0 | 0 | — | — | 2 | 0 | 0 |
+| spot | Binance Alpha | BLESS_USDT | orderbook_ask_bids | range=10 | 2 | 2 | 0 | 0 | — | — | 2 | 0 | 0 |
+| spot | Binance Alpha | BLESS_USDT | orderbook_ask_bids | range=2 | 2 | 2 | 0 | 0 | — | — | 2 | 0 | 0 |
+| spot | Binance Alpha | BLESS_USDT | orderbook_ask_bids | range=5 | 2 | 2 | 0 | 0 | — | — | 2 | 0 | 0 |
+| spot | Binance Alpha | BLESS_USDT | price_ohlc | — | 2 | 2 | 1860 | 1860 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| spot | Binance Alpha | BLESS_USDT | taker_buy_sell_usd | — | 2 | 2 | 1474 | 1474 | 2026-12-16T20:03:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| spot | Bitget | BLESSUSDT | large_limit_order_history | state=2 | 1 | 1 | 0 | 0 | — | — | 1 | 0 | 0 |
+| spot | Bitget | BLESSUSDT | large_limit_order_history | state=3 | 1 | 1 | 1 | 1 | 2026-12-17T22:34:57Z | 2026-12-17T22:34:57Z | 0 | 0 | 0 |
+| spot | Bitget | BLESSUSDT | orderbook_ask_bids | range=1 | 2 | 2 | 1860 | 1860 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| spot | Bitget | BLESSUSDT | orderbook_ask_bids | range=10 | 2 | 2 | 1860 | 1860 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| spot | Bitget | BLESSUSDT | orderbook_ask_bids | range=2 | 2 | 2 | 1860 | 1860 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| spot | Bitget | BLESSUSDT | orderbook_ask_bids | range=5 | 2 | 2 | 1860 | 1860 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| spot | Bitget | BLESSUSDT | price_ohlc | — | 2 | 2 | 1860 | 1860 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| spot | Bitget | BLESSUSDT | taker_buy_sell_usd | — | 2 | 2 | 1723 | 1723 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| spot | Gate | BLESS_USDT | large_limit_order_history | state=2 | 1 | 1 | 2 | 2 | 2026-12-18T01:27:52Z | 2026-12-18T01:35:50Z | 0 | 0 | 0 |
+| spot | Gate | BLESS_USDT | large_limit_order_history | state=3 | 1 | 1 | 30 | 30 | 2026-12-17T12:16:48Z | 2026-12-18T02:54:43Z | 0 | 0 | 0 |
+| spot | Gate | BLESS_USDT | orderbook_ask_bids | range=1 | 2 | 2 | 1860 | 1860 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| spot | Gate | BLESS_USDT | orderbook_ask_bids | range=10 | 2 | 2 | 1860 | 1860 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| spot | Gate | BLESS_USDT | orderbook_ask_bids | range=2 | 2 | 2 | 1860 | 1860 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| spot | Gate | BLESS_USDT | orderbook_ask_bids | range=5 | 2 | 2 | 1860 | 1860 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| spot | Gate | BLESS_USDT | price_ohlc | — | 2 | 2 | 1860 | 1860 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| spot | Gate | BLESS_USDT | taker_buy_sell_usd | — | 2 | 2 | 1708 | 1708 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| spot | Kraken | BLESS/USD | large_limit_order_history | state=2 | 1 | 1 | 0 | 0 | — | — | 1 | 0 | 0 |
+| spot | Kraken | BLESS/USD | large_limit_order_history | state=3 | 1 | 1 | 39 | 39 | 2026-12-17T16:04:48Z | 2026-12-18T02:55:43Z | 0 | 0 | 0 |
+| spot | Kraken | BLESS/USD | orderbook_ask_bids | range=1 | 2 | 2 | 1860 | 1860 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| spot | Kraken | BLESS/USD | orderbook_ask_bids | range=10 | 2 | 2 | 1860 | 1860 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| spot | Kraken | BLESS/USD | orderbook_ask_bids | range=2 | 2 | 2 | 1860 | 1860 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| spot | Kraken | BLESS/USD | orderbook_ask_bids | range=5 | 2 | 2 | 1860 | 1860 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| spot | Kraken | BLESS/USD | price_ohlc | — | 2 | 2 | 1860 | 1860 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
+| spot | Kraken | BLESS/USD | taker_buy_sell_usd | — | 2 | 2 | 711 | 711 | 2026-12-16T20:00:00Z | 2026-12-18T02:59:00Z | 0 | 0 | 0 |
