@@ -275,4 +275,5 @@ The table records every matching venue/market combination from the saved support
 | TAIKO | Upbit | spot | 2026-12-12, 2026-12-13, 2026-12-14 | Historical trades advertised; no direct file path verified and no orderbook archive listed. |
 | TAIKO | Upbit | spot | 2026-12-12, 2026-12-13, 2026-12-14 | Historical trades advertised; no direct file path verified and no orderbook archive listed. |
 | MIRANETWORK | BingX | futures | 2026-12-13, 2026-12-14 | No downloadable historical L2/depth/trade archive found. |
+| OPENEDEN | BingX | futures | 2026-12-13, 2026-12-14, 2026-12-15 | No downloadable historical L2/depth/trade archive found. |
 <!-- VENUE_ROWS -->
