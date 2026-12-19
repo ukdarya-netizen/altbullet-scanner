@@ -35,6 +35,8 @@
 | AEON | 1 | 2026-12-16T21:44:00Z | 2026-12-15T21:44:00Z | 2026-12-16T22:44:00Z | 9 | 6 | 223 | 1.83 MiB | `aeon.jsonl.gz` | `87619f4d44f7` |
 | NOT | 1 | 2026-12-17T00:55:00Z | 2026-12-16T00:55:00Z | 2026-12-17T01:55:00Z | 18 | 10 | 408 | 4.07 MiB | `not.jsonl.gz` | `fd6e151eed4f` |
 
+| SKYAI | graph window | 18.12 16:45–19.12 09:30 UTC+4 | 2026-12-18T12:45:00Z | 2026-12-19T05:30:00Z | 11 | 4 | 284 | 1.81 MiB | `skyai.jsonl.gz` | `780056a9b018` |
+
 Pending in requested order: none.
 
 ## Per-series results
@@ -1932,6 +1934,149 @@ Pending in requested order: none.
 | NOT | 1 | spot | Upbit | NOT-KRW | orderbook_ask_bids | range=5 | — | — | 0 | no data | 2 | 0 | 0 |
 | NOT | 1 | spot | Upbit | NOT-KRW | orderbook_ask_bids | range=10 | — | — | 0 | no data | 2 | 0 | 0 |
 
+| SKYAI | 1 | futures | Aster | SKYAIUSDT | large_limit_order_history | state=2 | — | — | 0 | — | 2 | 0 | 0 |
+| SKYAI | 1 | futures | Aster | SKYAIUSDT | large_limit_order_history | state=3 | — | — | 0 | — | 2 | 0 | 0 |
+| SKYAI | 1 | futures | Aster | SKYAIUSDT | liquidation_usd | — | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | Aster | SKYAIUSDT | open_interest_ohlc_usd | — | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | Aster | SKYAIUSDT | orderbook_ask_bids | range=1 | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | Aster | SKYAIUSDT | orderbook_ask_bids | range=2 | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | Aster | SKYAIUSDT | orderbook_ask_bids | range=5 | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | Aster | SKYAIUSDT | orderbook_ask_bids | range=10 | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | Aster | SKYAIUSDT | price_ohlc | — | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | Aster | SKYAIUSDT | taker_buy_sell_usd | — | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | Binance | SKYAIUSDT | large_limit_order_history | state=2 | 2026-12-19T02:52:17Z | 2026-12-19T04:25:00Z | 6 | 847 | 1 | 0 | 0 |
+| SKYAI | 1 | futures | Binance | SKYAIUSDT | large_limit_order_history | state=3 | 2026-12-18T16:38:29Z | 2026-12-19T05:24:29Z | 11 | 233 | 1 | 0 | 0 |
+| SKYAI | 1 | futures | Binance | SKYAIUSDT | liquidation_usd | — | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | Binance | SKYAIUSDT | open_interest_ohlc_usd | — | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | Binance | SKYAIUSDT | orderbook_ask_bids | range=1 | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | Binance | SKYAIUSDT | orderbook_ask_bids | range=2 | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | Binance | SKYAIUSDT | orderbook_ask_bids | range=5 | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | Binance | SKYAIUSDT | orderbook_ask_bids | range=10 | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | Binance | SKYAIUSDT | price_ohlc | — | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | Binance | SKYAIUSDT | taker_buy_sell_usd | — | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | BingX | SKYAI-USDT | large_limit_order_history | state=2 | — | — | 0 | — | 2 | 0 | 0 |
+| SKYAI | 1 | futures | BingX | SKYAI-USDT | large_limit_order_history | state=3 | 2026-12-19T00:16:58Z | 2026-12-19T05:29:45Z | 672 | 691 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | BingX | SKYAI-USDT | liquidation_usd | — | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | BingX | SKYAI-USDT | open_interest_ohlc_usd | — | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | BingX | SKYAI-USDT | orderbook_ask_bids | range=1 | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | BingX | SKYAI-USDT | orderbook_ask_bids | range=2 | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | BingX | SKYAI-USDT | orderbook_ask_bids | range=5 | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | BingX | SKYAI-USDT | orderbook_ask_bids | range=10 | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | BingX | SKYAI-USDT | price_ohlc | — | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | BingX | SKYAI-USDT | taker_buy_sell_usd | — | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | Bitget | SKYAIUSDT_UMCBL | large_limit_order_history | state=2 | — | — | 0 | — | 2 | 0 | 0 |
+| SKYAI | 1 | futures | Bitget | SKYAIUSDT_UMCBL | large_limit_order_history | state=3 | — | — | 0 | — | 2 | 0 | 0 |
+| SKYAI | 1 | futures | Bitget | SKYAIUSDT_UMCBL | liquidation_usd | — | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | Bitget | SKYAIUSDT_UMCBL | open_interest_ohlc_usd | — | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | Bitget | SKYAIUSDT_UMCBL | orderbook_ask_bids | range=1 | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | Bitget | SKYAIUSDT_UMCBL | orderbook_ask_bids | range=2 | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | Bitget | SKYAIUSDT_UMCBL | orderbook_ask_bids | range=5 | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | Bitget | SKYAIUSDT_UMCBL | orderbook_ask_bids | range=10 | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | Bitget | SKYAIUSDT_UMCBL | price_ohlc | — | 2026-12-18T12:48:00Z | 2026-12-19T05:29:00Z | 1002 | 3 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | Bitget | SKYAIUSDT_UMCBL | taker_buy_sell_usd | — | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | Bitunix | SKYAIUSDT | large_limit_order_history | state=2 | — | — | 0 | — | 2 | 0 | 0 |
+| SKYAI | 1 | futures | Bitunix | SKYAIUSDT | large_limit_order_history | state=3 | 2026-12-19T05:02:51Z | 2026-12-19T05:29:47Z | 91 | 977 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | Bitunix | SKYAIUSDT | liquidation_usd | — | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | Bitunix | SKYAIUSDT | open_interest_ohlc_usd | — | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | Bitunix | SKYAIUSDT | orderbook_ask_bids | range=1 | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | Bitunix | SKYAIUSDT | orderbook_ask_bids | range=2 | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | Bitunix | SKYAIUSDT | orderbook_ask_bids | range=5 | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | Bitunix | SKYAIUSDT | orderbook_ask_bids | range=10 | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | Bitunix | SKYAIUSDT | price_ohlc | — | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | Bitunix | SKYAIUSDT | taker_buy_sell_usd | — | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | Gate | SKYAI_USDT | large_limit_order_history | state=2 | — | — | 0 | — | 2 | 0 | 0 |
+| SKYAI | 1 | futures | Gate | SKYAI_USDT | large_limit_order_history | state=3 | 2026-12-19T04:59:44Z | 2026-12-19T05:00:00Z | 2 | 974 | 1 | 0 | 0 |
+| SKYAI | 1 | futures | Gate | SKYAI_USDT | liquidation_usd | — | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | Gate | SKYAI_USDT | open_interest_ohlc_usd | — | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | Gate | SKYAI_USDT | orderbook_ask_bids | range=1 | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | Gate | SKYAI_USDT | orderbook_ask_bids | range=2 | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | Gate | SKYAI_USDT | orderbook_ask_bids | range=5 | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | Gate | SKYAI_USDT | orderbook_ask_bids | range=10 | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | Gate | SKYAI_USDT | price_ohlc | — | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | Gate | SKYAI_USDT | taker_buy_sell_usd | — | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | HTX | SKYAI-USDT | large_limit_order_history | state=2 | — | — | 0 | — | 2 | 0 | 0 |
+| SKYAI | 1 | futures | HTX | SKYAI-USDT | large_limit_order_history | state=3 | — | — | 0 | — | 2 | 0 | 0 |
+| SKYAI | 1 | futures | HTX | SKYAI-USDT | liquidation_usd | — | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | HTX | SKYAI-USDT | open_interest_ohlc_usd | — | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | HTX | SKYAI-USDT | orderbook_ask_bids | range=1 | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | HTX | SKYAI-USDT | orderbook_ask_bids | range=2 | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | HTX | SKYAI-USDT | orderbook_ask_bids | range=5 | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | HTX | SKYAI-USDT | orderbook_ask_bids | range=10 | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | HTX | SKYAI-USDT | price_ohlc | — | 2026-12-18T12:46:00Z | 2026-12-19T05:29:00Z | 1003 | 1 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | HTX | SKYAI-USDT | taker_buy_sell_usd | — | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | Hotcoin | SKYAIUSDT | large_limit_order_history | state=2 | — | — | 0 | — | 2 | 0 | 0 |
+| SKYAI | 1 | futures | Hotcoin | SKYAIUSDT | large_limit_order_history | state=3 | — | — | 0 | — | 2 | 0 | 0 |
+| SKYAI | 1 | futures | Hotcoin | SKYAIUSDT | liquidation_usd | — | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | Hotcoin | SKYAIUSDT | open_interest_ohlc_usd | — | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | Hotcoin | SKYAIUSDT | orderbook_ask_bids | range=1 | — | — | 0 | — | 2 | 0 | 0 |
+| SKYAI | 1 | futures | Hotcoin | SKYAIUSDT | orderbook_ask_bids | range=2 | — | — | 0 | — | 2 | 0 | 0 |
+| SKYAI | 1 | futures | Hotcoin | SKYAIUSDT | orderbook_ask_bids | range=5 | — | — | 0 | — | 2 | 0 | 0 |
+| SKYAI | 1 | futures | Hotcoin | SKYAIUSDT | orderbook_ask_bids | range=10 | — | — | 0 | — | 2 | 0 | 0 |
+| SKYAI | 1 | futures | Hotcoin | SKYAIUSDT | price_ohlc | — | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | Hotcoin | SKYAIUSDT | taker_buy_sell_usd | — | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | KuCoin | SKYAIUSDTM | large_limit_order_history | state=2 | — | — | 0 | — | 2 | 0 | 0 |
+| SKYAI | 1 | futures | KuCoin | SKYAIUSDTM | large_limit_order_history | state=3 | — | — | 0 | — | 2 | 0 | 0 |
+| SKYAI | 1 | futures | KuCoin | SKYAIUSDTM | liquidation_usd | — | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | KuCoin | SKYAIUSDTM | open_interest_ohlc_usd | — | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | KuCoin | SKYAIUSDTM | orderbook_ask_bids | range=1 | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | KuCoin | SKYAIUSDTM | orderbook_ask_bids | range=2 | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | KuCoin | SKYAIUSDTM | orderbook_ask_bids | range=5 | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | KuCoin | SKYAIUSDTM | orderbook_ask_bids | range=10 | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | KuCoin | SKYAIUSDTM | price_ohlc | — | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | KuCoin | SKYAIUSDTM | taker_buy_sell_usd | — | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | LBank | SKYAIUSDT | large_limit_order_history | state=2 | — | — | 0 | — | 2 | 0 | 0 |
+| SKYAI | 1 | futures | LBank | SKYAIUSDT | large_limit_order_history | state=3 | 2026-12-19T04:37:17Z | 2026-12-19T05:29:49Z | 118 | 952 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | LBank | SKYAIUSDT | liquidation_usd | — | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | LBank | SKYAIUSDT | open_interest_ohlc_usd | — | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | LBank | SKYAIUSDT | orderbook_ask_bids | range=1 | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | LBank | SKYAIUSDT | orderbook_ask_bids | range=2 | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | LBank | SKYAIUSDT | orderbook_ask_bids | range=5 | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | LBank | SKYAIUSDT | orderbook_ask_bids | range=10 | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | LBank | SKYAIUSDT | price_ohlc | — | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | LBank | SKYAIUSDT | taker_buy_sell_usd | — | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | MEXC | SKYAI_USDT | large_limit_order_history | state=2 | — | — | 0 | — | 2 | 0 | 0 |
+| SKYAI | 1 | futures | MEXC | SKYAI_USDT | large_limit_order_history | state=3 | — | — | 0 | — | 2 | 0 | 0 |
+| SKYAI | 1 | futures | MEXC | SKYAI_USDT | liquidation_usd | — | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | MEXC | SKYAI_USDT | open_interest_ohlc_usd | — | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | MEXC | SKYAI_USDT | orderbook_ask_bids | range=1 | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | MEXC | SKYAI_USDT | orderbook_ask_bids | range=2 | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | MEXC | SKYAI_USDT | orderbook_ask_bids | range=5 | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | MEXC | SKYAI_USDT | orderbook_ask_bids | range=10 | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | MEXC | SKYAI_USDT | price_ohlc | — | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | futures | MEXC | SKYAI_USDT | taker_buy_sell_usd | — | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | spot | Binance Alpha | SKYAI_USDC | large_limit_order_history | state=2 | — | — | 0 | — | 2 | 0 | 0 |
+| SKYAI | 1 | spot | Binance Alpha | SKYAI_USDC | large_limit_order_history | state=3 | — | — | 0 | — | 2 | 0 | 0 |
+| SKYAI | 1 | spot | Binance Alpha | SKYAI_USDC | orderbook_ask_bids | range=1 | — | — | 0 | — | 2 | 0 | 0 |
+| SKYAI | 1 | spot | Binance Alpha | SKYAI_USDC | orderbook_ask_bids | range=2 | — | — | 0 | — | 2 | 0 | 0 |
+| SKYAI | 1 | spot | Binance Alpha | SKYAI_USDC | orderbook_ask_bids | range=5 | — | — | 0 | — | 2 | 0 | 0 |
+| SKYAI | 1 | spot | Binance Alpha | SKYAI_USDC | orderbook_ask_bids | range=10 | — | — | 0 | — | 2 | 0 | 0 |
+| SKYAI | 1 | spot | Binance Alpha | SKYAI_USDC | price_ohlc | — | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | spot | Binance Alpha | SKYAI_USDC | taker_buy_sell_usd | — | 2026-12-18T13:30:00Z | 2026-12-19T05:29:00Z | 191 | 45 | 0 | 0 | 0 |
+| SKYAI | 1 | spot | Binance Alpha | SKYAI_USDT | large_limit_order_history | state=2 | — | — | 0 | — | 2 | 0 | 0 |
+| SKYAI | 1 | spot | Binance Alpha | SKYAI_USDT | large_limit_order_history | state=3 | — | — | 0 | — | 2 | 0 | 0 |
+| SKYAI | 1 | spot | Binance Alpha | SKYAI_USDT | orderbook_ask_bids | range=1 | — | — | 0 | — | 2 | 0 | 0 |
+| SKYAI | 1 | spot | Binance Alpha | SKYAI_USDT | orderbook_ask_bids | range=2 | — | — | 0 | — | 2 | 0 | 0 |
+| SKYAI | 1 | spot | Binance Alpha | SKYAI_USDT | orderbook_ask_bids | range=5 | — | — | 0 | — | 2 | 0 | 0 |
+| SKYAI | 1 | spot | Binance Alpha | SKYAI_USDT | orderbook_ask_bids | range=10 | — | — | 0 | — | 2 | 0 | 0 |
+| SKYAI | 1 | spot | Binance Alpha | SKYAI_USDT | price_ohlc | — | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | spot | Binance Alpha | SKYAI_USDT | taker_buy_sell_usd | — | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 621 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | spot | Bitget | SKYAIUSDT | large_limit_order_history | state=2 | — | — | 0 | — | 2 | 0 | 0 |
+| SKYAI | 1 | spot | Bitget | SKYAIUSDT | large_limit_order_history | state=3 | — | — | 0 | — | 2 | 0 | 0 |
+| SKYAI | 1 | spot | Bitget | SKYAIUSDT | orderbook_ask_bids | range=1 | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | spot | Bitget | SKYAIUSDT | orderbook_ask_bids | range=2 | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | spot | Bitget | SKYAIUSDT | orderbook_ask_bids | range=5 | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | spot | Bitget | SKYAIUSDT | orderbook_ask_bids | range=10 | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | spot | Bitget | SKYAIUSDT | price_ohlc | — | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | spot | Bitget | SKYAIUSDT | taker_buy_sell_usd | — | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 733 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | spot | Gate | SKYAI_USDT | large_limit_order_history | state=2 | — | — | 0 | — | 2 | 0 | 0 |
+| SKYAI | 1 | spot | Gate | SKYAI_USDT | large_limit_order_history | state=3 | 2026-12-18T12:45:21Z | 2026-12-19T04:10:09Z | 1233 | 0 | 1 | 0 | 0 |
+| SKYAI | 1 | spot | Gate | SKYAI_USDT | orderbook_ask_bids | range=1 | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | spot | Gate | SKYAI_USDT | orderbook_ask_bids | range=2 | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | spot | Gate | SKYAI_USDT | orderbook_ask_bids | range=5 | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | spot | Gate | SKYAI_USDT | orderbook_ask_bids | range=10 | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | spot | Gate | SKYAI_USDT | price_ohlc | — | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | spot | Gate | SKYAI_USDT | taker_buy_sell_usd | — | 2026-12-18T12:47:00Z | 2026-12-19T05:29:00Z | 776 | 2 | 0 | 0 | 0 |
+
 ## Unsupported markets
 
 A market with no saved supported instrument has no per-instrument requests; it is not treated as a successful empty API response.
@@ -3233,3 +3378,13 @@ For each date, the BingX reference is the `open` of the 1-minute futures candle 
 | spot | Kraken | TAKE/USD | orderbook_ask_bids | range=10 | 3 | 3 | 2400 | 2400 | 2026-12-16T17:00:00Z | 2026-12-18T08:59:00Z | 0 | 0 | 0 |
 | spot | Kraken | TAKE/USD | large_limit_order_history | state=2 | 1 | 1 | 0 | 0 | — | — | 1 | 0 | 0 |
 | spot | Kraken | TAKE/USD | large_limit_order_history | state=3 | 1 | 1 | 0 | 0 | — | — | 1 | 0 | 0 |
+
+
+## SKYAI chart-window archive
+
+- Image timezone and requested interval: `2026-12-18 16:45–2026-12-19 09:30 UTC+4`.
+- CoinGlass half-open UTC interval: `[2026-12-18T12:45:00Z, 2026-12-19T05:30:00Z)`.
+- Saved supported pairs: 11 futures instruments and 4 spot instruments; unsupported-pair fallback was not needed.
+- Data file: `skyai.jsonl.gz`, 284 response-attempt records, 1,893,842 bytes, SHA-256 (12): `780056a9b018`.
+- CoinGlass requests were paced to no more than 40 starts/minute or the lower `api-key-max-limit`; HTTP/API 429 retries used `Retry-After` or exponential backoff.
+- The API key is not stored in request metadata or body; any exact key echo was replaced with `[REDACTED]`.
