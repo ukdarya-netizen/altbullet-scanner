@@ -159,4 +159,5 @@ The table records every matching venue/market combination from the saved support
 | DOOD | OKX | spot | 2026-12-11, 2026-12-12 | Historical L2/trade archives advertised, but no direct anonymous file path verified; skipped. |
 | DOOD | Upbit | spot | 2026-12-11, 2026-12-12 | Historical trades advertised; no direct file path verified and no orderbook archive listed. |
 | DOOD | Upbit | spot | 2026-12-11, 2026-12-12 | Historical trades advertised; no direct file path verified and no orderbook archive listed. |
+| VRAX | BingX | futures | 2026-12-11, 2026-12-12 | No downloadable historical L2/depth/trade archive found. |
 <!-- VENUE_ROWS -->
