@@ -4,6 +4,7 @@ Generated: 2026-12-18T18:14:30.449Z
 
 Coverage uses the half-open UTC interval `[2026-09-18T00:00:00Z, 2026-12-19T00:00:00Z)`, which includes all of 18.12 when available. The last expected candle starts at `2026-12-18T23:45:00Z`.
 
+Collection checkpoint: the saved collection had reached `ERA-USDT`; collection resumed from `ESP-USDT` and is now complete.
 
 ## Universe
 
