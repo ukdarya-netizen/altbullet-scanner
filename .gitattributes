@@ -2,3 +2,6 @@ bingx-alpha-scanner.zip filter=lfs diff=lfs merge=lfs -text
 bingx-altbullet-latest.tar.gz filter=lfs diff=lfs merge=lfs -text
 altbullet_code.zip filter=lfs diff=lfs merge=lfs -text
 artifacts/archetype-detector/crypto_data.duckdb filter=lfs diff=lfs merge=lfs -text
+reports/burst-book-1219/book/*.csv.gz filter=lfs diff=lfs merge=lfs -text
+reports/burst-book-1219/metrics/*.csv.gz filter=lfs diff=lfs merge=lfs -text
+reports/burst-book-1219/llo/*.jsonl.gz filter=lfs diff=lfs merge=lfs -text
