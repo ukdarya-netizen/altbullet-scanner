@@ -274,4 +274,5 @@ The table records every matching venue/market combination from the saved support
 | TAIKO | Gate | spot | 2026-12-12, 2026-12-13, 2026-12-14 | hourly full-L2 orderbook 2026-12-12: 24 file(s); hourly full-L2 orderbook 2026-12-13: 24 file(s); hourly full-L2 orderbook 2026-12-14: 24 file(s); spot hourly orderbooks checked per UTC hour; no summary/trade December keys |
 | TAIKO | Upbit | spot | 2026-12-12, 2026-12-13, 2026-12-14 | Historical trades advertised; no direct file path verified and no orderbook archive listed. |
 | TAIKO | Upbit | spot | 2026-12-12, 2026-12-13, 2026-12-14 | Historical trades advertised; no direct file path verified and no orderbook archive listed. |
+| MIRANETWORK | BingX | futures | 2026-12-13, 2026-12-14 | No downloadable historical L2/depth/trade archive found. |
 <!-- VENUE_ROWS -->
