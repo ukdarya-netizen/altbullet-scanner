@@ -429,6 +429,16 @@ Files are listed individually. `SHA-256 (12)` is the first 12 hexadecimal charac
 | BASED | Binance | futures | `BASEDUSDT` | depth summary | 2026-12-14 | — | — | — | No dated historical book archive found in Binance Public Data |
 | BASED | Binance | futures | `BASEDUSDT` | full L2 orderbook | 2026-12-15 | — | — | — | No dated historical book archive found in Binance Public Data |
 | BASED | Binance | futures | `BASEDUSDT` | depth summary | 2026-12-15 | — | — | — | No dated historical book archive found in Binance Public Data |
+| CLO | Binance | futures | `CLOUSDT` | individual trades | 2026-12-15 | `reports/orderbook-l2-1217/archives/binance/futures/trades/CLOUSDT/2026-12-15/CLOUSDT-trades-2026-12-15.zip` | 298089 | `29d69e8f3220` | — |
+| CLO | Binance | futures | `CLOUSDT` | individual trades | 2026-12-16 | `reports/orderbook-l2-1217/archives/binance/futures/trades/CLOUSDT/2026-12-16/CLOUSDT-trades-2026-12-16.zip` | 33429363 | `16150e36a592` | — |
+| CLO | KuCoin | futures | `CLOUSDTM` | 50-level depth snapshot | 2026-12-15 | `reports/orderbook-l2-1217/archives/kucoin/futures/orderbooklv50/CLOUSDTM/2026-12-15/CLOUSDTM-orderbooklv50-2026-12-15.zip` | 8007779 | `d2ebd0162706` | — |
+| CLO | KuCoin | futures | `CLOUSDTM` | individual trades | 2026-12-15 | `reports/orderbook-l2-1217/archives/kucoin/futures/trades/CLOUSDTM/2026-12-15/CLOUSDTM-trades-2026-12-15.zip` | 70696 | `da960777b3b2` | — |
+| CLO | KuCoin | futures | `CLOUSDTM` | 50-level depth snapshot | 2026-12-16 | `reports/orderbook-l2-1217/archives/kucoin/futures/orderbooklv50/CLOUSDTM/2026-12-16/CLOUSDTM-orderbooklv50-2026-12-16.zip` | 14780659 | `9781cda34a7e` | — |
+| CLO | KuCoin | futures | `CLOUSDTM` | individual trades | 2026-12-16 | `reports/orderbook-l2-1217/archives/kucoin/futures/trades/CLOUSDTM/2026-12-16/CLOUSDTM-trades-2026-12-16.zip` | 297894 | `2295bcdad9f7` | — |
+| CLO | Binance | futures | `CLOUSDT` | full L2 orderbook | 2026-12-15 | — | — | — | No dated historical book archive found in Binance Public Data |
+| CLO | Binance | futures | `CLOUSDT` | depth summary | 2026-12-15 | — | — | — | No dated historical book archive found in Binance Public Data |
+| CLO | Binance | futures | `CLOUSDT` | full L2 orderbook | 2026-12-16 | — | — | — | No dated historical book archive found in Binance Public Data |
+| CLO | Binance | futures | `CLOUSDT` | depth summary | 2026-12-16 | — | — | — | No dated historical book archive found in Binance Public Data |
 <!-- FILE_ROWS -->
 
 ## Per-coin venue coverage
@@ -555,4 +565,15 @@ The table records every matching venue/market combination from the saved support
 | BASED | Crypto.com | spot | 2026-12-14, 2026-12-15 | No public downloadable historical archive found. |
 | BASED | Kraken | spot | 2026-12-14, 2026-12-15 | Trade archive cutoff 2026-09-30; requested dates are not covered; no historical book files. |
 | BASED | OKX | spot | 2026-12-14, 2026-12-15 | Historical L2/trade archives advertised, but no direct anonymous file path verified; skipped. |
+| CLO | Aster | futures | 2026-12-15, 2026-12-16 | No public downloadable archive found in developer docs. |
+| CLO | Binance | futures | 2026-12-15, 2026-12-16 | individual trades 2026-12-15: 1 file(s); individual trades 2026-12-16: 1 file(s); no L2/depth archive found |
+| CLO | BingX | futures | 2026-12-15, 2026-12-16 | No downloadable historical L2/depth/trade archive found. |
+| CLO | Bitunix | futures | 2026-12-15, 2026-12-16 | No public downloadable archive found. |
+| CLO | Bybit | futures | 2026-12-15, 2026-12-16 | Historical download is advertised, but no direct anonymous file path verified; skipped. |
+| CLO | Gate | futures | 2026-12-15, 2026-12-16 | futures archive keys tested returned 404 |
+| CLO | Hotcoin | futures | 2026-12-15, 2026-12-16 | No public downloadable archive found. |
+| CLO | KuCoin | futures | 2026-12-15, 2026-12-16 | 50-level depth snapshot 2026-12-15: 1 file(s); 50-level depth snapshot 2026-12-16: 1 file(s); individual trades 2026-12-15: 1 file(s); individual trades 2026-12-16: 1 file(s); no raw incremental L2 archive found |
+| CLO | MEXC | futures | 2026-12-15, 2026-12-16 | Historical spot data advertised, but no direct public file path verified; no futures archive verified. |
+| CLO | Binance Alpha | spot | 2026-12-15, 2026-12-16 | No bulk archive; API endpoints only. |
+| CLO | Binance Alpha | spot | 2026-12-15, 2026-12-16 | No bulk archive; API endpoints only. |
 <!-- VENUE_ROWS -->
