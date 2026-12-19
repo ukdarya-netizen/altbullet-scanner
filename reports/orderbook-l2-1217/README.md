@@ -789,6 +789,12 @@ Files are listed individually. `SHA-256 (12)` is the first 12 hexadecimal charac
 | AT | Binance | spot | `ATUSDT` | depth summary | 2026-12-10 | — | — | — | No dated historical book archive found in Binance Public Data |
 | AT | Binance | spot | `ATUSDT` | full L2 orderbook | 2026-12-11 | — | — | — | No dated historical book archive found in Binance Public Data |
 | AT | Binance | spot | `ATUSDT` | depth summary | 2026-12-11 | — | — | — | No dated historical book archive found in Binance Public Data |
+| PHAROS | Binance | futures | `PHAROSUSDT` | individual trades | 2026-12-10 | `reports/orderbook-l2-1217/archives/binance/futures/trades/PHAROSUSDT/2026-12-10/PHAROSUSDT-trades-2026-12-10.zip` | 553226 | `602d8452bca9` | — |
+| PHAROS | Binance | futures | `PHAROSUSDT` | individual trades | 2026-12-11 | `reports/orderbook-l2-1217/archives/binance/futures/trades/PHAROSUSDT/2026-12-11/PHAROSUSDT-trades-2026-12-11.zip` | 10159584 | `a8b8b5a5f50e` | — |
+| PHAROS | Binance | futures | `PHAROSUSDT` | full L2 orderbook | 2026-12-10 | — | — | — | No dated historical book archive found in Binance Public Data |
+| PHAROS | Binance | futures | `PHAROSUSDT` | depth summary | 2026-12-10 | — | — | — | No dated historical book archive found in Binance Public Data |
+| PHAROS | Binance | futures | `PHAROSUSDT` | full L2 orderbook | 2026-12-11 | — | — | — | No dated historical book archive found in Binance Public Data |
+| PHAROS | Binance | futures | `PHAROSUSDT` | depth summary | 2026-12-11 | — | — | — | No dated historical book archive found in Binance Public Data |
 <!-- FILE_ROWS -->
 
 ## Per-coin venue coverage
@@ -1023,4 +1029,11 @@ The table records every matching venue/market combination from the saved support
 | AT | OKX | futures | 2026-12-10, 2026-12-11 | Historical L2/trade archives advertised, but no direct anonymous file path verified; skipped. |
 | AT | Binance | spot | 2026-12-10, 2026-12-11 | individual trades 2026-12-10: 1 file(s); individual trades 2026-12-11: 1 file(s); no L2/depth archive found |
 | AT | Gate | spot | 2026-12-10, 2026-12-11 | hourly full-L2 orderbook 2026-12-10: 24 file(s); hourly full-L2 orderbook 2026-12-11: 24 file(s); spot hourly orderbooks checked per UTC hour; no summary/trade December keys |
+| PHAROS | Binance | futures | 2026-12-10, 2026-12-11 | individual trades 2026-12-10: 1 file(s); individual trades 2026-12-11: 1 file(s); no L2/depth archive found |
+| PHAROS | BingX | futures | 2026-12-10, 2026-12-11 | No downloadable historical L2/depth/trade archive found. |
+| PHAROS | Bitunix | futures | 2026-12-10, 2026-12-11 | No public downloadable archive found. |
+| PHAROS | Bybit | futures | 2026-12-10, 2026-12-11 | Historical download is advertised, but no direct anonymous file path verified; skipped. |
+| PHAROS | MEXC | futures | 2026-12-10, 2026-12-11 | Historical spot data advertised, but no direct public file path verified; no futures archive verified. |
+| PHAROS | WhiteBIT | futures | 2026-12-10, 2026-12-11 | 10-minute snapshot/trade pages advertised; no direct download file path verified. |
+| PHAROS | Binance Alpha | spot | 2026-12-10, 2026-12-11 | No bulk archive; API endpoints only. |
 <!-- VENUE_ROWS -->
