@@ -569,6 +569,90 @@ Files are listed individually. `SHA-256 (12)` is the first 12 hexadecimal charac
 | B2 | Binance | futures | `B2USDT` | depth summary | 2026-12-15 | — | — | — | No dated historical book archive found in Binance Public Data |
 | B2 | Binance | futures | `B2USDT` | full L2 orderbook | 2026-12-16 | — | — | — | No dated historical book archive found in Binance Public Data |
 | B2 | Binance | futures | `B2USDT` | depth summary | 2026-12-16 | — | — | — | No dated historical book archive found in Binance Public Data |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-15/AEON_USDT-2026121500.csv.gz` | 23292 | `be583824c3e5` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-15/AEON_USDT-2026121501.csv.gz` | 39353 | `6e30bb477cf5` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-15/AEON_USDT-2026121502.csv.gz` | 57762 | `18c68c5a9763` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-15/AEON_USDT-2026121503.csv.gz` | 32503 | `6048f47436e5` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-15/AEON_USDT-2026121504.csv.gz` | 53064 | `39d3246dd4b2` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-15/AEON_USDT-2026121505.csv.gz` | 26877 | `45efea3c233b` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-15/AEON_USDT-2026121506.csv.gz` | 48035 | `ddc589623a78` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-15/AEON_USDT-2026121507.csv.gz` | 49275 | `dba3f608c71f` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-15/AEON_USDT-2026121508.csv.gz` | 58225 | `3355c3c9f9f6` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-15/AEON_USDT-2026121509.csv.gz` | 64028 | `191f301f238a` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-15/AEON_USDT-2026121510.csv.gz` | 83555 | `c0368257a85b` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-15/AEON_USDT-2026121511.csv.gz` | 41523 | `531b264affa9` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-15/AEON_USDT-2026121512.csv.gz` | 50194 | `5c76d29cd4d2` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-15/AEON_USDT-2026121513.csv.gz` | 25609 | `a1286059647f` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-15/AEON_USDT-2026121514.csv.gz` | 43399 | `a23af2528de3` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-15/AEON_USDT-2026121515.csv.gz` | 106393 | `6f41d48b525d` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-15/AEON_USDT-2026121516.csv.gz` | 92983 | `17835bf32623` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-15/AEON_USDT-2026121517.csv.gz` | 61344 | `b4d3c01e9197` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-15/AEON_USDT-2026121518.csv.gz` | 66098 | `34de344d530a` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-15/AEON_USDT-2026121519.csv.gz` | 49350 | `efb7178fe302` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-15/AEON_USDT-2026121520.csv.gz` | 59826 | `365c5e57cc83` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-15/AEON_USDT-2026121521.csv.gz` | 43761 | `f3f53c57b25e` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-15/AEON_USDT-2026121522.csv.gz` | 41908 | `b89a2a48add2` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-15/AEON_USDT-2026121523.csv.gz` | 47465 | `a7c214b1b0f7` | — |
+| AEON | Gate | spot | `AEON_USDT` | depth summary | 2026-12-15 | — | — | — | HTTP 404; exact December archive key unavailable |
+| AEON | Gate | spot | `AEON_USDT` | individual trades | 2026-12-15 | — | — | — | HTTP 404; exact December archive key unavailable |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-16 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-16/AEON_USDT-2026121600.csv.gz` | 45595 | `8149fe7b5520` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-16 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-16/AEON_USDT-2026121601.csv.gz` | 41361 | `464a8a126896` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-16 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-16/AEON_USDT-2026121602.csv.gz` | 46272 | `a755ec9b756c` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-16 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-16/AEON_USDT-2026121603.csv.gz` | 35321 | `bf2710f7c91d` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-16 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-16/AEON_USDT-2026121604.csv.gz` | 37526 | `1b3b03105404` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-16 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-16/AEON_USDT-2026121605.csv.gz` | 56326 | `fb7938a96d1b` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-16 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-16/AEON_USDT-2026121606.csv.gz` | 68581 | `4a748c6251c9` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-16 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-16/AEON_USDT-2026121607.csv.gz` | 61389 | `c5c82c598dbd` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-16 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-16/AEON_USDT-2026121608.csv.gz` | 57786 | `0d2561aa78a1` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-16 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-16/AEON_USDT-2026121609.csv.gz` | 1307 | `6752981c6500` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-16 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-16/AEON_USDT-2026121610.csv.gz` | 29346 | `7861d9b833a6` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-16 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-16/AEON_USDT-2026121611.csv.gz` | 104618 | `0090ee456a70` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-16 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-16/AEON_USDT-2026121612.csv.gz` | 79107 | `c9ec15ecf528` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-16 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-16/AEON_USDT-2026121613.csv.gz` | 71568 | `2c348a25b55b` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-16 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-16/AEON_USDT-2026121614.csv.gz` | 62318 | `f87406e586b8` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-16 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-16/AEON_USDT-2026121615.csv.gz` | 76585 | `7fcff16709fa` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-16 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-16/AEON_USDT-2026121616.csv.gz` | 70546 | `e2e3f7754381` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-16 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-16/AEON_USDT-2026121617.csv.gz` | 63685 | `0a52652704b6` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-16 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-16/AEON_USDT-2026121618.csv.gz` | 54986 | `dc468fe69807` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-16 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-16/AEON_USDT-2026121619.csv.gz` | 52804 | `53800857b02c` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-16 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-16/AEON_USDT-2026121620.csv.gz` | 61617 | `3fcc85a13336` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-16 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-16/AEON_USDT-2026121621.csv.gz` | 141038 | `6a350e8b6d7a` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-16 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-16/AEON_USDT-2026121622.csv.gz` | 216515 | `f3eb9ad9827f` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-16 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-16/AEON_USDT-2026121623.csv.gz` | 61532 | `d124f14b2c97` | — |
+| AEON | Gate | spot | `AEON_USDT` | depth summary | 2026-12-16 | — | — | — | HTTP 404; exact December archive key unavailable |
+| AEON | Gate | spot | `AEON_USDT` | individual trades | 2026-12-16 | — | — | — | HTTP 404; exact December archive key unavailable |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-17 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-17/AEON_USDT-2026121700.csv.gz` | 71715 | `a0b66b4432eb` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-17 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-17/AEON_USDT-2026121701.csv.gz` | 65861 | `a321c5517001` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-17 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-17/AEON_USDT-2026121702.csv.gz` | 400477 | `0940742ff0c2` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-17 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-17/AEON_USDT-2026121703.csv.gz` | 602361 | `74885ee491af` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-17 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-17/AEON_USDT-2026121704.csv.gz` | 1519866 | `c77a146c84bd` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-17 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-17/AEON_USDT-2026121705.csv.gz` | 793357 | `9d44abdfd4d9` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-17 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-17/AEON_USDT-2026121706.csv.gz` | 679884 | `be34c29bdf54` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-17 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-17/AEON_USDT-2026121707.csv.gz` | 1037001 | `93e2860c9ba2` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-17 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-17/AEON_USDT-2026121708.csv.gz` | 565540 | `2f5acd6160c2` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-17 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-17/AEON_USDT-2026121709.csv.gz` | 496333 | `fd1fbfe660a8` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-17 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-17/AEON_USDT-2026121710.csv.gz` | 519701 | `794c6f76160b` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-17 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-17/AEON_USDT-2026121711.csv.gz` | 2010746 | `4532adad4187` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-17 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-17/AEON_USDT-2026121712.csv.gz` | 1607032 | `428016e97d2c` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-17 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-17/AEON_USDT-2026121713.csv.gz` | 607595 | `bff66b48d72f` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-17 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-17/AEON_USDT-2026121714.csv.gz` | 922375 | `4de7e47b9117` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-17 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-17/AEON_USDT-2026121715.csv.gz` | 480184 | `d469ab72ea27` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-17 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-17/AEON_USDT-2026121716.csv.gz` | 844491 | `1074fce5e483` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-17 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-17/AEON_USDT-2026121717.csv.gz` | 372111 | `b29d071ced02` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-17 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-17/AEON_USDT-2026121718.csv.gz` | 336979 | `8322c924988a` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-17 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-17/AEON_USDT-2026121719.csv.gz` | 423963 | `c6ff03dd955d` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-17 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-17/AEON_USDT-2026121720.csv.gz` | 288574 | `8da15206db2f` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-17 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-17/AEON_USDT-2026121721.csv.gz` | 262163 | `4403660ab0e3` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-17 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-17/AEON_USDT-2026121722.csv.gz` | 329555 | `3c0c903fdb3c` | — |
+| AEON | Gate | spot | `AEON_USDT` | hourly full-L2 orderbook | 2026-12-17 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AEON/2026-12-17/AEON_USDT-2026121723.csv.gz` | 309633 | `95e9d383db34` | — |
+| AEON | Gate | spot | `AEON_USDT` | depth summary | 2026-12-17 | — | — | — | HTTP 404; exact December archive key unavailable |
+| AEON | Gate | spot | `AEON_USDT` | individual trades | 2026-12-17 | — | — | — | HTTP 404; exact December archive key unavailable |
+| AEON | KuCoin | futures | `AEONUSDTM` | 50-level depth snapshot | 2026-12-15 | `reports/orderbook-l2-1217/archives/kucoin/futures/orderbooklv50/AEONUSDTM/2026-12-15/AEONUSDTM-orderbooklv50-2026-12-15.zip` | 7844241 | `d2d54c747656` | — |
+| AEON | KuCoin | futures | `AEONUSDTM` | individual trades | 2026-12-15 | `reports/orderbook-l2-1217/archives/kucoin/futures/trades/AEONUSDTM/2026-12-15/AEONUSDTM-trades-2026-12-15.zip` | 224138 | `35bf2c58680e` | — |
+| AEON | KuCoin | futures | `AEONUSDTM` | 50-level depth snapshot | 2026-12-16 | `reports/orderbook-l2-1217/archives/kucoin/futures/orderbooklv50/AEONUSDTM/2026-12-16/AEONUSDTM-orderbooklv50-2026-12-16.zip` | 7455150 | `3e55f9967044` | — |
+| AEON | KuCoin | futures | `AEONUSDTM` | individual trades | 2026-12-16 | `reports/orderbook-l2-1217/archives/kucoin/futures/trades/AEONUSDTM/2026-12-16/AEONUSDTM-trades-2026-12-16.zip` | 215064 | `9af6339c3e8f` | — |
+| AEON | KuCoin | futures | `AEONUSDTM` | 50-level depth snapshot | 2026-12-17 | `reports/orderbook-l2-1217/archives/kucoin/futures/orderbooklv50/AEONUSDTM/2026-12-17/AEONUSDTM-orderbooklv50-2026-12-17.zip` | 11594857 | `25ded373b330` | — |
+| AEON | KuCoin | futures | `AEONUSDTM` | individual trades | 2026-12-17 | `reports/orderbook-l2-1217/archives/kucoin/futures/trades/AEONUSDTM/2026-12-17/AEONUSDTM-trades-2026-12-17.zip` | 253667 | `656dc95c1beb` | — |
 <!-- FILE_ROWS -->
 
 ## Per-coin venue coverage
@@ -748,4 +832,19 @@ The table records every matching venue/market combination from the saved support
 | B2 | Bitget | spot | 2026-12-15, 2026-12-16 | Download center requires login; skipped. |
 | B2 | Gate | spot | 2026-12-15, 2026-12-16 | hourly full-L2 orderbook 2026-12-15: 24 file(s); hourly full-L2 orderbook 2026-12-16: 24 file(s); spot hourly orderbooks checked per UTC hour; no summary/trade December keys |
 | B2 | Kraken | spot | 2026-12-15, 2026-12-16 | Trade archive cutoff 2026-09-30; requested dates are not covered; no historical book files. |
+| AEON | Aster | futures | 2026-12-15, 2026-12-16, 2026-12-17 | No public downloadable archive found in developer docs. |
+| AEON | Bitget | futures | 2026-12-15, 2026-12-16, 2026-12-17 | Download center requires login; skipped. |
+| AEON | Bitunix | futures | 2026-12-15, 2026-12-16, 2026-12-17 | No public downloadable archive found. |
+| AEON | Bybit | futures | 2026-12-15, 2026-12-16, 2026-12-17 | Historical download is advertised, but no direct anonymous file path verified; skipped. |
+| AEON | Gate | futures | 2026-12-15, 2026-12-16, 2026-12-17 | futures archive keys tested returned 404 |
+| AEON | Hotcoin | futures | 2026-12-15, 2026-12-16, 2026-12-17 | No public downloadable archive found. |
+| AEON | KuCoin | futures | 2026-12-15, 2026-12-16, 2026-12-17 | 50-level depth snapshot 2026-12-15: 1 file(s); 50-level depth snapshot 2026-12-16: 1 file(s); 50-level depth snapshot 2026-12-17: 1 file(s); individual trades 2026-12-15: 1 file(s); individual trades 2026-12-16: 1 file(s); individual trades 2026-12-17: 1 file(s); no raw incremental L2 archive found |
+| AEON | LBank | futures | 2026-12-15, 2026-12-16, 2026-12-17 | No public downloadable archive found. |
+| AEON | OKX | futures | 2026-12-15, 2026-12-16, 2026-12-17 | Historical L2/trade archives advertised, but no direct anonymous file path verified; skipped. |
+| AEON | Binance Alpha | spot | 2026-12-15, 2026-12-16, 2026-12-17 | No bulk archive; API endpoints only. |
+| AEON | Binance Alpha | spot | 2026-12-15, 2026-12-16, 2026-12-17 | No bulk archive; API endpoints only. |
+| AEON | Bitget | spot | 2026-12-15, 2026-12-16, 2026-12-17 | Download center requires login; skipped. |
+| AEON | Gate | spot | 2026-12-15, 2026-12-16, 2026-12-17 | hourly full-L2 orderbook 2026-12-15: 24 file(s); hourly full-L2 orderbook 2026-12-16: 24 file(s); hourly full-L2 orderbook 2026-12-17: 24 file(s); spot hourly orderbooks checked per UTC hour; no summary/trade December keys |
+| AEON | OKX | spot | 2026-12-15, 2026-12-16, 2026-12-17 | Historical L2/trade archives advertised, but no direct anonymous file path verified; skipped. |
+| AEON | Upbit | spot | 2026-12-15, 2026-12-16, 2026-12-17 | Historical trades advertised; no direct file path verified and no orderbook archive listed. |
 <!-- VENUE_ROWS -->
