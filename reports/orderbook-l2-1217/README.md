@@ -160,4 +160,6 @@ The table records every matching venue/market combination from the saved support
 | DOOD | Upbit | spot | 2026-12-11, 2026-12-12 | Historical trades advertised; no direct file path verified and no orderbook archive listed. |
 | DOOD | Upbit | spot | 2026-12-11, 2026-12-12 | Historical trades advertised; no direct file path verified and no orderbook archive listed. |
 | VRAX | BingX | futures | 2026-12-11, 2026-12-12 | No downloadable historical L2/depth/trade archive found. |
+| NAIWA | BingX | futures | 2026-12-11, 2026-12-12 | No downloadable historical L2/depth/trade archive found. |
+| NAIWA | MEXC | futures | 2026-12-11, 2026-12-12 | Historical spot data advertised, but no direct public file path verified; no futures archive verified. |
 <!-- VENUE_ROWS -->
