@@ -1,11 +1,12 @@
 # Public exchange market-data archives — orderbook-l2-1217
 
 - Branch: https://github.com/ukdarya-netizen/altbullet-scanner/tree/orderbook-l2-1217/reports/orderbook-l2-1217
-- Timezone: UTC. For each requested date, the target date and the preceding calendar date are included.
+- Timezone: UTC. For earlier event-date requests, the target date and preceding calendar date are included. For SKYAI, archive dates intersect the exact requested interval.
 - Source of exchange/pair scope: saved CoinGlass `supported-exchange-pairs` responses at `reports/leaders-1m-1217/supported_exchange_pairs_raw.jsonl.gz` on branch `leaders-1m-1217`; no new supported-pairs query was made.
 - Requested source snapshot timestamp: `2026-12-17T13:52:00Z`.
-- Collection scope: 20 coins, 23 event dates, 8 distinct UTC calendar dates (`2026-12-10` through `2026-12-17`); futures and spot are kept separate.
+- Collection scope: 21 coins, 24 requested windows, 10 distinct UTC calendar dates (`2026-12-10` through `2026-12-19`); futures and spot are kept separate.
 - Raw archives are kept in the provider's original compressed format. No secrets or credentials are used. Files are tracked with Git LFS.
+- SKYAI chart interval: `2026-12-18 16:45–2026-12-19 09:30 UTC+4`, equivalent to `[2026-12-18T12:45:00Z, 2026-12-19T05:30:00Z)`.
 
 ## Coin dates
 
@@ -31,6 +32,7 @@
 | NOT | 2026-12-17 | 2026-12-16, 2026-12-17 |
 | AT | 2026-12-11 | 2026-12-10, 2026-12-11 |
 | PHAROS | 2026-12-11 | 2026-12-10, 2026-12-11 |
+| SKYAI | 2026-12-18 12:45–2026-12-19 05:30 | 2026-12-18, 2026-12-19 |
 
 ## Archive discovery
 
@@ -795,11 +797,44 @@ Files are listed individually. `SHA-256 (12)` is the first 12 hexadecimal charac
 | PHAROS | Binance | futures | `PHAROSUSDT` | depth summary | 2026-12-10 | — | — | — | No dated historical book archive found in Binance Public Data |
 | PHAROS | Binance | futures | `PHAROSUSDT` | full L2 orderbook | 2026-12-11 | — | — | — | No dated historical book archive found in Binance Public Data |
 | PHAROS | Binance | futures | `PHAROSUSDT` | depth summary | 2026-12-11 | — | — | — | No dated historical book archive found in Binance Public Data |
+| SKYAI | Gate | spot | `SKYAI_USDT` | hourly full-L2 orderbook | 2026-12-18 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/SKYAI/2026-12-18/SKYAI_USDT-2026121812.csv.gz` | 289802 | `dfc98ee465a9` | — |
+| SKYAI | Gate | spot | `SKYAI_USDT` | hourly full-L2 orderbook | 2026-12-18 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/SKYAI/2026-12-18/SKYAI_USDT-2026121813.csv.gz` | 375189 | `3cf946fa913a` | — |
+| SKYAI | Gate | spot | `SKYAI_USDT` | hourly full-L2 orderbook | 2026-12-18 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/SKYAI/2026-12-18/SKYAI_USDT-2026121814.csv.gz` | 710329 | `0f78414e7d85` | — |
+| SKYAI | Gate | spot | `SKYAI_USDT` | hourly full-L2 orderbook | 2026-12-18 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/SKYAI/2026-12-18/SKYAI_USDT-2026121815.csv.gz` | 3551193 | `bfaed5a7fc68` | — |
+| SKYAI | Gate | spot | `SKYAI_USDT` | hourly full-L2 orderbook | 2026-12-18 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/SKYAI/2026-12-18/SKYAI_USDT-2026121816.csv.gz` | 2858823 | `864d8d85dc09` | — |
+| SKYAI | Gate | spot | `SKYAI_USDT` | hourly full-L2 orderbook | 2026-12-18 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/SKYAI/2026-12-18/SKYAI_USDT-2026121817.csv.gz` | 1371062 | `dd07e71f6f00` | — |
+| SKYAI | Gate | spot | `SKYAI_USDT` | hourly full-L2 orderbook | 2026-12-18 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/SKYAI/2026-12-18/SKYAI_USDT-2026121818.csv.gz` | 652503 | `f25ab328863f` | — |
+| SKYAI | Gate | spot | `SKYAI_USDT` | hourly full-L2 orderbook | 2026-12-18 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/SKYAI/2026-12-18/SKYAI_USDT-2026121819.csv.gz` | 407908 | `15ce5c99bc4c` | — |
+| SKYAI | Gate | spot | `SKYAI_USDT` | hourly full-L2 orderbook | 2026-12-18 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/SKYAI/2026-12-18/SKYAI_USDT-2026121820.csv.gz` | 314526 | `1b231c653125` | — |
+| SKYAI | Gate | spot | `SKYAI_USDT` | hourly full-L2 orderbook | 2026-12-18 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/SKYAI/2026-12-18/SKYAI_USDT-2026121821.csv.gz` | 362758 | `9e8da3c610a5` | — |
+| SKYAI | Gate | spot | `SKYAI_USDT` | hourly full-L2 orderbook | 2026-12-18 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/SKYAI/2026-12-18/SKYAI_USDT-2026121822.csv.gz` | 301849 | `7eb60dc782dc` | — |
+| SKYAI | Gate | spot | `SKYAI_USDT` | hourly full-L2 orderbook | 2026-12-18 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/SKYAI/2026-12-18/SKYAI_USDT-2026121823.csv.gz` | 263882 | `d6dd9f21d84a` | — |
+| SKYAI | Gate | spot | `SKYAI_USDT` | hourly full-L2 orderbook | 2026-12-19 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/SKYAI/2026-12-19/SKYAI_USDT-2026121900.csv.gz` | 339561 | `a5297f514cf3` | — |
+| SKYAI | Gate | spot | `SKYAI_USDT` | hourly full-L2 orderbook | 2026-12-19 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/SKYAI/2026-12-19/SKYAI_USDT-2026121901.csv.gz` | 364900 | `29ffeb3af1a5` | — |
+| SKYAI | Gate | spot | `SKYAI_USDT` | hourly full-L2 orderbook | 2026-12-19 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/SKYAI/2026-12-19/SKYAI_USDT-2026121902.csv.gz` | 458368 | `9608c0fa6f08` | — |
+| SKYAI | Gate | spot | `SKYAI_USDT` | hourly full-L2 orderbook | 2026-12-19 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/SKYAI/2026-12-19/SKYAI_USDT-2026121903.csv.gz` | 4125689 | `815ac8b7eb2a` | — |
+| SKYAI | Gate | spot | `SKYAI_USDT` | hourly full-L2 orderbook | 2026-12-19 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/SKYAI/2026-12-19/SKYAI_USDT-2026121904.csv.gz` | 6191422 | `40f834c6eedc` | — |
+| SKYAI | Gate | spot | `SKYAI_USDT` | hourly full-L2 orderbook | 2026-12-19 | — | — | — | HTTP 404; exact archive unavailable |
+| SKYAI | Gate | spot | `SKYAI_USDT` | depth summary | 2026-12-18 | — | — | — | HTTP 404; exact archive unavailable |
+| SKYAI | Gate | spot | `SKYAI_USDT` | depth summary | 2026-12-19 | — | — | — | HTTP 404; exact archive unavailable |
+| SKYAI | Gate | spot | `SKYAI_USDT` | individual trades | 2026-12 | — | — | — | HTTP 404; exact archive unavailable |
+| SKYAI | KuCoin | futures | `SKYAIUSDTM` | 50-level depth snapshot | 2026-12-18 | `reports/orderbook-l2-1217/archives/kucoin/futures/orderbooklv50/SKYAIUSDTM/2026-12-18/SKYAIUSDTM-orderbooklv50-2026-12-18.zip` | 9959396 | `d42002c3a333` | — |
+| SKYAI | KuCoin | futures | `SKYAIUSDTM` | individual trades | 2026-12-18 | `reports/orderbook-l2-1217/archives/kucoin/futures/trades/SKYAIUSDTM/2026-12-18/SKYAIUSDTM-trades-2026-12-18.zip` | 156465 | `5b3c5aab89cf` | — |
+| SKYAI | KuCoin | futures | `SKYAIUSDTM` | 50-level depth snapshot | 2026-12-19 | — | — | — | HTTP 404; exact archive unavailable |
+| SKYAI | KuCoin | futures | `SKYAIUSDTM` | individual trades | 2026-12-19 | — | — | — | HTTP 404; exact archive unavailable |
+| SKYAI | Binance | futures | `SKYAIUSDT` | individual trades | 2026-12-18 | — | — | — | HTTP 404; exact archive unavailable |
+| SKYAI | Binance | futures | `SKYAIUSDT` | full L2 orderbook | 2026-12-18 | — | — | — | No dated historical book archive found in Binance Public Data |
+| SKYAI | Binance | futures | `SKYAIUSDT` | depth summary | 2026-12-18 | — | — | — | No dated historical book archive found in Binance Public Data |
+| SKYAI | Binance | futures | `SKYAIUSDT` | individual trades | 2026-12-19 | — | — | — | HTTP 404; exact archive unavailable |
+| SKYAI | Binance | futures | `SKYAIUSDT` | full L2 orderbook | 2026-12-19 | — | — | — | No dated historical book archive found in Binance Public Data |
+| SKYAI | Binance | futures | `SKYAIUSDT` | depth summary | 2026-12-19 | — | — | — | No dated historical book archive found in Binance Public Data |
+| SKYAI | Gate | futures | `SKYAI_USDT` | full L2 orderbook | 2026-12-18 | — | — | — | No public downloadable Gate futures archive path verified |
+| SKYAI | Gate | futures | `SKYAI_USDT` | full L2 orderbook | 2026-12-19 | — | — | — | No public downloadable Gate futures archive path verified |
 <!-- FILE_ROWS -->
 
 ## Per-coin venue coverage
 
-The table records every matching venue/market combination from the saved supported-pairs responses. Dates are the requested event dates plus the preceding UTC date.
+The table records every matching venue/market combination from the saved supported-pairs responses. Earlier requests include each event date plus the preceding UTC date; SKYAI covers the UTC dates intersecting its exact chart interval.
 
 | Coin | Venue | Market | Coverage dates (UTC) | Archive result |
 |---|---|---|---|---|
@@ -1036,4 +1071,18 @@ The table records every matching venue/market combination from the saved support
 | PHAROS | MEXC | futures | 2026-12-10, 2026-12-11 | Historical spot data advertised, but no direct public file path verified; no futures archive verified. |
 | PHAROS | WhiteBIT | futures | 2026-12-10, 2026-12-11 | 10-minute snapshot/trade pages advertised; no direct download file path verified. |
 | PHAROS | Binance Alpha | spot | 2026-12-10, 2026-12-11 | No bulk archive; API endpoints only. |
+| SKYAI | Aster | futures | 2026-12-18, 2026-12-19 | No public historical L2/depth/trade archive found in developer docs. |
+| SKYAI | Binance | futures | 2026-12-18, 2026-12-19 | daily futures trades downloaded where available; Binance Public Data had no historical L2/depth archive |
+| SKYAI | BingX | futures | 2026-12-18, 2026-12-19 | No downloadable historical L2/depth/trade archive found. |
+| SKYAI | Bitget | futures | 2026-12-18, 2026-12-19 | Historical downloads require account login; not anonymously accessible. |
+| SKYAI | Bitunix | futures | 2026-12-18, 2026-12-19 | No public downloadable historical archive found. |
+| SKYAI | Gate | futures | 2026-12-18, 2026-12-19 | no verified public downloadable futures orderbook archive |
+| SKYAI | HTX | futures | 2026-12-18, 2026-12-19 | No direct public historical archive verified. |
+| SKYAI | Hotcoin | futures | 2026-12-18, 2026-12-19 | No public downloadable historical archive found. |
+| SKYAI | KuCoin | futures | 2026-12-18, 2026-12-19 | 50-level depth snapshot 2026-12-18: 1 file(s); individual trades 2026-12-18: 1 file(s); only 50-level depth snapshots, no raw incremental L2 |
+| SKYAI | LBank | futures | 2026-12-18, 2026-12-19 | No public downloadable historical archive found. |
+| SKYAI | MEXC | futures | 2026-12-18, 2026-12-19 | No public historical futures archive or direct file verified. |
+| SKYAI | Binance Alpha | spot | 2026-12-18, 2026-12-19 | No bulk archive; only recent/current API data. |
+| SKYAI | Bitget | spot | 2026-12-18, 2026-12-19 | Historical downloads require account login; not anonymously accessible. |
+| SKYAI | Gate | spot | 2026-12-18, 2026-12-19 | 2026-12-18: 12 file(s); 2026-12-19: 5 file(s); 2026-12-19 missing hours 05; depth summary keys returned unavailable; monthly trade archive unavailable |
 <!-- VENUE_ROWS -->
