@@ -162,4 +162,6 @@ The table records every matching venue/market combination from the saved support
 | VRAX | BingX | futures | 2026-12-11, 2026-12-12 | No downloadable historical L2/depth/trade archive found. |
 | NAIWA | BingX | futures | 2026-12-11, 2026-12-12 | No downloadable historical L2/depth/trade archive found. |
 | NAIWA | MEXC | futures | 2026-12-11, 2026-12-12 | Historical spot data advertised, but no direct public file path verified; no futures archive verified. |
+| FLOAT | BingX | futures | 2026-12-12, 2026-12-13 | No downloadable historical L2/depth/trade archive found. |
+| FLOAT | MEXC | futures | 2026-12-12, 2026-12-13 | Historical spot data advertised, but no direct public file path verified; no futures archive verified. |
 <!-- VENUE_ROWS -->
