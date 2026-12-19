@@ -357,6 +357,68 @@ Files are listed individually. `SHA-256 (12)` is the first 12 hexadecimal charac
 | ARK | Binance | spot | `ARKUSDT` | depth summary | 2026-12-14 | — | — | — | No dated historical book archive found in Binance Public Data |
 | ARK | Binance | spot | `ARKUSDT` | full L2 orderbook | 2026-12-15 | — | — | — | No dated historical book archive found in Binance Public Data |
 | ARK | Binance | spot | `ARKUSDT` | depth summary | 2026-12-15 | — | — | — | No dated historical book archive found in Binance Public Data |
+| POWER | Binance | futures | `POWERUSDT` | individual trades | 2026-12-14 | `reports/orderbook-l2-1217/archives/binance/futures/trades/POWERUSDT/2026-12-14/POWERUSDT-trades-2026-12-14.zip` | 16872030 | `bc5205b87f16` | — |
+| POWER | Binance | futures | `POWERUSDT` | individual trades | 2026-12-15 | `reports/orderbook-l2-1217/archives/binance/futures/trades/POWERUSDT/2026-12-15/POWERUSDT-trades-2026-12-15.zip` | 19139669 | `6d6e345bba2f` | — |
+| POWER | Gate | spot | `POWER_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/POWER/2026-12-14/POWER_USDT-2026121400.csv.gz` | 669629 | `8a24a347e0bb` | — |
+| POWER | Gate | spot | `POWER_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/POWER/2026-12-14/POWER_USDT-2026121401.csv.gz` | 605476 | `660c6507d502` | — |
+| POWER | Gate | spot | `POWER_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/POWER/2026-12-14/POWER_USDT-2026121402.csv.gz` | 924742 | `1af4c65a389e` | — |
+| POWER | Gate | spot | `POWER_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/POWER/2026-12-14/POWER_USDT-2026121403.csv.gz` | 1176261 | `9fef0d087c6e` | — |
+| POWER | Gate | spot | `POWER_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/POWER/2026-12-14/POWER_USDT-2026121404.csv.gz` | 1088673 | `d6af20bb7711` | — |
+| POWER | Gate | spot | `POWER_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/POWER/2026-12-14/POWER_USDT-2026121405.csv.gz` | 875735 | `b5abd5e0436e` | — |
+| POWER | Gate | spot | `POWER_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/POWER/2026-12-14/POWER_USDT-2026121406.csv.gz` | 1039667 | `704ff5fbda67` | — |
+| POWER | Gate | spot | `POWER_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/POWER/2026-12-14/POWER_USDT-2026121407.csv.gz` | 1896540 | `e58529ab1e91` | — |
+| POWER | Gate | spot | `POWER_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/POWER/2026-12-14/POWER_USDT-2026121408.csv.gz` | 2675259 | `82a1b458e898` | — |
+| POWER | Gate | spot | `POWER_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/POWER/2026-12-14/POWER_USDT-2026121409.csv.gz` | 17030 | `384e97e8c318` | — |
+| POWER | Gate | spot | `POWER_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/POWER/2026-12-14/POWER_USDT-2026121410.csv.gz` | 2172597 | `1f10bc34433c` | — |
+| POWER | Gate | spot | `POWER_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/POWER/2026-12-14/POWER_USDT-2026121411.csv.gz` | 3747809 | `1d4ed9e4a552` | — |
+| POWER | Gate | spot | `POWER_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/POWER/2026-12-14/POWER_USDT-2026121412.csv.gz` | 2842826 | `61910425d001` | — |
+| POWER | Gate | spot | `POWER_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/POWER/2026-12-14/POWER_USDT-2026121413.csv.gz` | 2452350 | `c7aa012c1b7b` | — |
+| POWER | Gate | spot | `POWER_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/POWER/2026-12-14/POWER_USDT-2026121414.csv.gz` | 2144321 | `7ebc242da44e` | — |
+| POWER | Gate | spot | `POWER_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/POWER/2026-12-14/POWER_USDT-2026121415.csv.gz` | 2465247 | `d8a559e0eac0` | — |
+| POWER | Gate | spot | `POWER_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/POWER/2026-12-14/POWER_USDT-2026121416.csv.gz` | 1976715 | `541b79e4b4d7` | — |
+| POWER | Gate | spot | `POWER_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/POWER/2026-12-14/POWER_USDT-2026121417.csv.gz` | 2600267 | `64aeae51f2f6` | — |
+| POWER | Gate | spot | `POWER_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/POWER/2026-12-14/POWER_USDT-2026121418.csv.gz` | 2347745 | `32067feb25e6` | — |
+| POWER | Gate | spot | `POWER_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/POWER/2026-12-14/POWER_USDT-2026121419.csv.gz` | 1926270 | `5ffaf1a5ef3a` | — |
+| POWER | Gate | spot | `POWER_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/POWER/2026-12-14/POWER_USDT-2026121420.csv.gz` | 1435990 | `f6644fa65141` | — |
+| POWER | Gate | spot | `POWER_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/POWER/2026-12-14/POWER_USDT-2026121421.csv.gz` | 1409215 | `168d4bfad93d` | — |
+| POWER | Gate | spot | `POWER_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/POWER/2026-12-14/POWER_USDT-2026121422.csv.gz` | 2782352 | `d39bc9096d64` | — |
+| POWER | Gate | spot | `POWER_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/POWER/2026-12-14/POWER_USDT-2026121423.csv.gz` | 1028258 | `20b9828d32ca` | — |
+| POWER | Gate | spot | `POWER_USDT` | depth summary | 2026-12-14 | — | — | — | HTTP 404; exact December archive key unavailable |
+| POWER | Gate | spot | `POWER_USDT` | individual trades | 2026-12-14 | — | — | — | HTTP 404; exact December archive key unavailable |
+| POWER | Gate | spot | `POWER_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/POWER/2026-12-15/POWER_USDT-2026121500.csv.gz` | 1592734 | `69cea9f5cdfa` | — |
+| POWER | Gate | spot | `POWER_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/POWER/2026-12-15/POWER_USDT-2026121501.csv.gz` | 1368160 | `d326bafb3c19` | — |
+| POWER | Gate | spot | `POWER_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/POWER/2026-12-15/POWER_USDT-2026121502.csv.gz` | 3175383 | `b09e98c3a4cb` | — |
+| POWER | Gate | spot | `POWER_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/POWER/2026-12-15/POWER_USDT-2026121503.csv.gz` | 2699629 | `f9375cd13ea1` | — |
+| POWER | Gate | spot | `POWER_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/POWER/2026-12-15/POWER_USDT-2026121504.csv.gz` | 1996134 | `96e047dc2f04` | — |
+| POWER | Gate | spot | `POWER_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/POWER/2026-12-15/POWER_USDT-2026121505.csv.gz` | 2619609 | `aa80434bb805` | — |
+| POWER | Gate | spot | `POWER_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/POWER/2026-12-15/POWER_USDT-2026121506.csv.gz` | 3021072 | `2cb0b1b0550d` | — |
+| POWER | Gate | spot | `POWER_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/POWER/2026-12-15/POWER_USDT-2026121507.csv.gz` | 2416055 | `8103053b514f` | — |
+| POWER | Gate | spot | `POWER_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/POWER/2026-12-15/POWER_USDT-2026121508.csv.gz` | 2002757 | `6fc6ca40ea9e` | — |
+| POWER | Gate | spot | `POWER_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/POWER/2026-12-15/POWER_USDT-2026121509.csv.gz` | 1743363 | `540ff8afaada` | — |
+| POWER | Gate | spot | `POWER_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/POWER/2026-12-15/POWER_USDT-2026121510.csv.gz` | 1808955 | `ee6061b3b269` | — |
+| POWER | Gate | spot | `POWER_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/POWER/2026-12-15/POWER_USDT-2026121511.csv.gz` | 1623522 | `05414e46d3c1` | — |
+| POWER | Gate | spot | `POWER_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/POWER/2026-12-15/POWER_USDT-2026121512.csv.gz` | 1860199 | `8ac7fef29bb7` | — |
+| POWER | Gate | spot | `POWER_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/POWER/2026-12-15/POWER_USDT-2026121513.csv.gz` | 1409245 | `4ec82e68ae2e` | — |
+| POWER | Gate | spot | `POWER_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/POWER/2026-12-15/POWER_USDT-2026121514.csv.gz` | 3966420 | `bd8ed595e99a` | — |
+| POWER | Gate | spot | `POWER_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/POWER/2026-12-15/POWER_USDT-2026121515.csv.gz` | 5351878 | `9f25a652d82a` | — |
+| POWER | Gate | spot | `POWER_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/POWER/2026-12-15/POWER_USDT-2026121516.csv.gz` | 4036061 | `40667e422460` | — |
+| POWER | Gate | spot | `POWER_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/POWER/2026-12-15/POWER_USDT-2026121517.csv.gz` | 3134264 | `ff0c3fbc3ac8` | — |
+| POWER | Gate | spot | `POWER_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/POWER/2026-12-15/POWER_USDT-2026121518.csv.gz` | 2236009 | `96ea4b33b76e` | — |
+| POWER | Gate | spot | `POWER_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/POWER/2026-12-15/POWER_USDT-2026121519.csv.gz` | 2222844 | `41b99cf1e942` | — |
+| POWER | Gate | spot | `POWER_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/POWER/2026-12-15/POWER_USDT-2026121520.csv.gz` | 1093763 | `e834b2adf319` | — |
+| POWER | Gate | spot | `POWER_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/POWER/2026-12-15/POWER_USDT-2026121521.csv.gz` | 1669448 | `7abe375cd3b6` | — |
+| POWER | Gate | spot | `POWER_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/POWER/2026-12-15/POWER_USDT-2026121522.csv.gz` | 1689261 | `ef6cbc2094e9` | — |
+| POWER | Gate | spot | `POWER_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/POWER/2026-12-15/POWER_USDT-2026121523.csv.gz` | 1369951 | `ef3ce87dd24a` | — |
+| POWER | Gate | spot | `POWER_USDT` | depth summary | 2026-12-15 | — | — | — | HTTP 404; exact December archive key unavailable |
+| POWER | Gate | spot | `POWER_USDT` | individual trades | 2026-12-15 | — | — | — | HTTP 404; exact December archive key unavailable |
+| POWER | KuCoin | futures | `POWERUSDTM` | 50-level depth snapshot | 2026-12-14 | `reports/orderbook-l2-1217/archives/kucoin/futures/orderbooklv50/POWERUSDTM/2026-12-14/POWERUSDTM-orderbooklv50-2026-12-14.zip` | 11265534 | `62e103de4d36` | — |
+| POWER | KuCoin | futures | `POWERUSDTM` | individual trades | 2026-12-14 | `reports/orderbook-l2-1217/archives/kucoin/futures/trades/POWERUSDTM/2026-12-14/POWERUSDTM-trades-2026-12-14.zip` | 339875 | `f1246d4e7f13` | — |
+| POWER | KuCoin | futures | `POWERUSDTM` | 50-level depth snapshot | 2026-12-15 | `reports/orderbook-l2-1217/archives/kucoin/futures/orderbooklv50/POWERUSDTM/2026-12-15/POWERUSDTM-orderbooklv50-2026-12-15.zip` | 12030548 | `ae75b202a4d4` | — |
+| POWER | KuCoin | futures | `POWERUSDTM` | individual trades | 2026-12-15 | `reports/orderbook-l2-1217/archives/kucoin/futures/trades/POWERUSDTM/2026-12-15/POWERUSDTM-trades-2026-12-15.zip` | 309957 | `4c9317f33d94` | — |
+| POWER | Binance | futures | `POWERUSDT` | full L2 orderbook | 2026-12-14 | — | — | — | No dated historical book archive found in Binance Public Data |
+| POWER | Binance | futures | `POWERUSDT` | depth summary | 2026-12-14 | — | — | — | No dated historical book archive found in Binance Public Data |
+| POWER | Binance | futures | `POWERUSDT` | full L2 orderbook | 2026-12-15 | — | — | — | No dated historical book archive found in Binance Public Data |
+| POWER | Binance | futures | `POWERUSDT` | depth summary | 2026-12-15 | — | — | — | No dated historical book archive found in Binance Public Data |
 <!-- FILE_ROWS -->
 
 ## Per-coin venue coverage
@@ -447,4 +509,19 @@ The table records every matching venue/market combination from the saved support
 | ARK | Crypto.com | spot | 2026-12-14, 2026-12-15 | No public downloadable historical archive found. |
 | ARK | Gate | spot | 2026-12-14, 2026-12-15 | hourly full-L2 orderbook 2026-12-14: 24 file(s); hourly full-L2 orderbook 2026-12-15: 24 file(s); spot hourly orderbooks checked per UTC hour; no summary/trade December keys |
 | ARK | Upbit | spot | 2026-12-14, 2026-12-15 | Historical trades advertised; no direct file path verified and no orderbook archive listed. |
+| POWER | Aster | futures | 2026-12-14, 2026-12-15 | No public downloadable archive found in developer docs. |
+| POWER | Binance | futures | 2026-12-14, 2026-12-15 | individual trades 2026-12-14: 1 file(s); individual trades 2026-12-15: 1 file(s); no L2/depth archive found |
+| POWER | BingX | futures | 2026-12-14, 2026-12-15 | No downloadable historical L2/depth/trade archive found. |
+| POWER | Bitget | futures | 2026-12-14, 2026-12-15 | Download center requires login; skipped. |
+| POWER | Bitunix | futures | 2026-12-14, 2026-12-15 | No public downloadable archive found. |
+| POWER | Bybit | futures | 2026-12-14, 2026-12-15 | Historical download is advertised, but no direct anonymous file path verified; skipped. |
+| POWER | Gate | futures | 2026-12-14, 2026-12-15 | futures archive keys tested returned 404 |
+| POWER | Hotcoin | futures | 2026-12-14, 2026-12-15 | No public downloadable archive found. |
+| POWER | KuCoin | futures | 2026-12-14, 2026-12-15 | 50-level depth snapshot 2026-12-14: 1 file(s); 50-level depth snapshot 2026-12-15: 1 file(s); individual trades 2026-12-14: 1 file(s); individual trades 2026-12-15: 1 file(s); no raw incremental L2 archive found |
+| POWER | LBank | futures | 2026-12-14, 2026-12-15 | No public downloadable archive found. |
+| POWER | MEXC | futures | 2026-12-14, 2026-12-15 | Historical spot data advertised, but no direct public file path verified; no futures archive verified. |
+| POWER | Binance Alpha | spot | 2026-12-14, 2026-12-15 | No bulk archive; API endpoints only. |
+| POWER | Binance Alpha | spot | 2026-12-14, 2026-12-15 | No bulk archive; API endpoints only. |
+| POWER | Bitget | spot | 2026-12-14, 2026-12-15 | Download center requires login; skipped. |
+| POWER | Gate | spot | 2026-12-14, 2026-12-15 | hourly full-L2 orderbook 2026-12-14: 24 file(s); hourly full-L2 orderbook 2026-12-15: 24 file(s); spot hourly orderbooks checked per UTC hour; no summary/trade December keys |
 <!-- VENUE_ROWS -->
