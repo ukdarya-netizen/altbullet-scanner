@@ -35,7 +35,7 @@
 | AEON | 1 | 2026-12-16T21:44:00Z | 2026-12-15T21:44:00Z | 2026-12-16T22:44:00Z | 9 | 6 | 223 | 1.83 MiB | `aeon.jsonl.gz` | `87619f4d44f7` |
 | NOT | 1 | 2026-12-17T00:55:00Z | 2026-12-16T00:55:00Z | 2026-12-17T01:55:00Z | 18 | 10 | 408 | 4.07 MiB | `not.jsonl.gz` | `fd6e151eed4f` |
 
-| SKYAI | graph window | 18.12 16:45–19.12 09:30 UTC+4 | 2026-12-18T12:45:00Z | 2026-12-19T05:30:00Z | 11 | 4 | 284 | 1.81 MiB | `skyai.jsonl.gz` | `780056a9b018` |
+| SKYAI | graph window | 18.12 16:45–19.12 09:30 UTC+4 | 2026-12-18T12:45:00Z | 2026-12-19T05:30:00Z | 11 | 5 | 300 | 1.81 MiB | `skyai.jsonl.gz` | `9ddc991a0d1a` |
 
 Pending in requested order: none.
 
@@ -1934,6 +1934,7 @@ Pending in requested order: none.
 | NOT | 1 | spot | Upbit | NOT-KRW | orderbook_ask_bids | range=5 | — | — | 0 | no data | 2 | 0 | 0 |
 | NOT | 1 | spot | Upbit | NOT-KRW | orderbook_ask_bids | range=10 | — | — | 0 | no data | 2 | 0 | 0 |
 
+
 | SKYAI | 1 | futures | Aster | SKYAIUSDT | large_limit_order_history | state=2 | — | — | 0 | — | 2 | 0 | 0 |
 | SKYAI | 1 | futures | Aster | SKYAIUSDT | large_limit_order_history | state=3 | — | — | 0 | — | 2 | 0 | 0 |
 | SKYAI | 1 | futures | Aster | SKYAIUSDT | liquidation_usd | — | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
@@ -2060,6 +2061,14 @@ Pending in requested order: none.
 | SKYAI | 1 | spot | Binance Alpha | SKYAI_USDT | orderbook_ask_bids | range=10 | — | — | 0 | — | 2 | 0 | 0 |
 | SKYAI | 1 | spot | Binance Alpha | SKYAI_USDT | price_ohlc | — | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
 | SKYAI | 1 | spot | Binance Alpha | SKYAI_USDT | taker_buy_sell_usd | — | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 621 | 0 | 0 | 0 | 0 |
+| SKYAI | 1 | spot | BingX | SKYAI-USDT | large_limit_order_history | state=2 | — | — | 0 | — | 0 | 2 | 0 |
+| SKYAI | 1 | spot | BingX | SKYAI-USDT | large_limit_order_history | state=3 | — | — | 0 | — | 0 | 2 | 0 |
+| SKYAI | 1 | spot | BingX | SKYAI-USDT | orderbook_ask_bids | range=1 | — | — | 0 | — | 0 | 2 | 0 |
+| SKYAI | 1 | spot | BingX | SKYAI-USDT | orderbook_ask_bids | range=2 | — | — | 0 | — | 0 | 2 | 0 |
+| SKYAI | 1 | spot | BingX | SKYAI-USDT | orderbook_ask_bids | range=5 | — | — | 0 | — | 0 | 2 | 0 |
+| SKYAI | 1 | spot | BingX | SKYAI-USDT | orderbook_ask_bids | range=10 | — | — | 0 | — | 0 | 2 | 0 |
+| SKYAI | 1 | spot | BingX | SKYAI-USDT | price_ohlc | — | — | — | 0 | — | 0 | 2 | 0 |
+| SKYAI | 1 | spot | BingX | SKYAI-USDT | taker_buy_sell_usd | — | — | — | 0 | — | 0 | 2 | 0 |
 | SKYAI | 1 | spot | Bitget | SKYAIUSDT | large_limit_order_history | state=2 | — | — | 0 | — | 2 | 0 | 0 |
 | SKYAI | 1 | spot | Bitget | SKYAIUSDT | large_limit_order_history | state=3 | — | — | 0 | — | 2 | 0 | 0 |
 | SKYAI | 1 | spot | Bitget | SKYAIUSDT | orderbook_ask_bids | range=1 | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
@@ -2076,7 +2085,6 @@ Pending in requested order: none.
 | SKYAI | 1 | spot | Gate | SKYAI_USDT | orderbook_ask_bids | range=10 | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
 | SKYAI | 1 | spot | Gate | SKYAI_USDT | price_ohlc | — | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
 | SKYAI | 1 | spot | Gate | SKYAI_USDT | taker_buy_sell_usd | — | 2026-12-18T12:47:00Z | 2026-12-19T05:29:00Z | 776 | 2 | 0 | 0 | 0 |
-
 ## Unsupported markets
 
 A market with no saved supported instrument has no per-instrument requests; it is not treated as a successful empty API response.
@@ -3384,7 +3392,7 @@ For each date, the BingX reference is the `open` of the 1-minute futures candle 
 
 - Image timezone and requested interval: `2026-12-18 16:45–2026-12-19 09:30 UTC+4`.
 - CoinGlass half-open UTC interval: `[2026-12-18T12:45:00Z, 2026-12-19T05:30:00Z)`.
-- Saved supported pairs: 11 futures instruments and 4 spot instruments; unsupported-pair fallback was not needed.
-- Data file: `skyai.jsonl.gz`, 284 response-attempt records, 1,893,842 bytes, SHA-256 (12): `780056a9b018`.
+- Saved supported pairs: 11 futures and 4 spot instruments; added direct BingX spot `SKYAI-USDT` on user request (5 spot instruments total).
+- Data file: `skyai.jsonl.gz`, {len(all_records)} response-attempt records, {size:,} bytes, SHA-256 (12): `{sha}`.
 - CoinGlass requests were paced to no more than 40 starts/minute or the lower `api-key-max-limit`; HTTP/API 429 retries used `Retry-After` or exponential backoff.
 - The API key is not stored in request metadata or body; any exact key echo was replaced with `[REDACTED]`.
