@@ -35,7 +35,7 @@
 | AEON | 1 | 2026-12-16T21:44:00Z | 2026-12-15T21:44:00Z | 2026-12-16T22:44:00Z | 9 | 6 | 223 | 1.83 MiB | `aeon.jsonl.gz` | `87619f4d44f7` |
 | NOT | 1 | 2026-12-17T00:55:00Z | 2026-12-16T00:55:00Z | 2026-12-17T01:55:00Z | 18 | 10 | 408 | 4.07 MiB | `not.jsonl.gz` | `fd6e151eed4f` |
 
-| SKYAI | graph window | 18.12 16:45–19.12 09:30 UTC+4 | 2026-12-18T12:45:00Z | 2026-12-19T05:30:00Z | 11 | 5 | 301 | 1.81 MiB | `skyai.jsonl.gz` | `569f33ad7925` |
+| SKYAI | graph window | 18.12 16:45–19.12 09:30 UTC+4 | 2026-12-18T12:45:00Z | 2026-12-19T05:30:00Z | 11 | 5 | 303 | 1.83 MiB | `skyai.jsonl.gz` | `8120a96f29cc` |
 
 Pending in requested order: none.
 
@@ -3393,8 +3393,17 @@ For each date, the BingX reference is the `open` of the 1-minute futures candle 
 
 - Image timezone and requested interval: `2026-12-18 16:45–2026-12-19 09:30 UTC+4`.
 - CoinGlass half-open UTC interval: `[2026-12-18T12:45:00Z, 2026-12-19T05:30:00Z)`.
-- Saved supported pairs: 11 futures and 4 spot; direct BingX spot probes (`SKYAI-USDT` and `SKYAIUSDT`) were attempted, but CoinGlass did not return usable market data.
-- Direct BingX spot probe: `SKYAI-USDT` returned CoinGlass code 400 (“pair does not exist”); `SKYAIUSDT` probe is preserved in the raw file, with no usable data.
-- Data file: `skyai.jsonl.gz`, 301 response-attempt records, 1,894,884 bytes, SHA-256 (12): `569f33ad7925`.
+- Saved supported pairs: 11 futures and 4 spot; CoinGlass rejected BingX spot, so BingX native OHLC was added as a fifth spot instrument from its public API.
+- CoinGlass BingX spot probes were unsuccessful (13 code 400, 4 code 500); all responses remain in the raw JSONL. Public BingX spot OHLC is recorded separately below.
+- Data file: `skyai.jsonl.gz`, 303 response-attempt records, 1,916,311 bytes, SHA-256 (12): `8120a96f29cc`.
 - CoinGlass requests were paced to no more than 40 starts/minute or the lower `api-key-max-limit`; HTTP/API 429 retries used `Retry-After` or exponential backoff.
 - The API key is not stored in request metadata or body; any exact key echo was replaced with `[REDACTED]`.
+
+## Direct BingX Spot OHLC
+
+- Source: BingX public spot K-line API (`vv2`); no API key was sent.
+- Pair and interval: `SKYAI-USDT`, `1m`; requested UTC window: `[2026-12-18T12:45:00Z, 2026-12-19T05:30:00Z)`.
+- Raw response records appended: 2; unique candles: 1005; first: 2026-12-18T12:46:00Z; last: 2026-12-19T05:30:00Z.
+- First candle OHLCV: `{"time":1797597960000,"open":"0.05014","high":"0.05026","low":"0.04992","close":"0.04992","volume":"650.18"}`.
+- Last candle OHLCV: `{"time":1797658200000,"open":"0.06468","high":"0.06565","low":"0.06465","close":"0.06548","volume":"5096.59"}`.
+- This source adds spot OHLCV only; CoinGlass spot taker/orderbook/large-limit history for BingX remains unavailable, as shown by the preserved raw responses.
