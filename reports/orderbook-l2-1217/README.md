@@ -668,4 +668,6 @@ The table records every matching venue/market combination from the saved support
 | SENT | OKX | spot | 2026-12-15, 2026-12-16 | Historical L2/trade archives advertised, but no direct anonymous file path verified; skipped. |
 | SENT | Upbit | spot | 2026-12-15, 2026-12-16 | Historical trades advertised; no direct file path verified and no orderbook archive listed. |
 | SENT | Upbit | spot | 2026-12-15, 2026-12-16 | Historical trades advertised; no direct file path verified and no orderbook archive listed. |
+| AGENC | BingX | futures | 2026-12-15, 2026-12-16 | No downloadable historical L2/depth/trade archive found. |
+| AGENC | MEXC | futures | 2026-12-15, 2026-12-16 | Historical spot data advertised, but no direct public file path verified; no futures archive verified. |
 <!-- VENUE_ROWS -->
