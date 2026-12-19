@@ -289,6 +289,74 @@ Files are listed individually. `SHA-256 (12)` is the first 12 hexadecimal charac
 | FRAX | Binance | spot | `FRAXUSDT` | depth summary | 2026-12-14 | — | — | — | No dated historical book archive found in Binance Public Data |
 | FRAX | Binance | spot | `FRAXUSDT` | full L2 orderbook | 2026-12-15 | — | — | — | No dated historical book archive found in Binance Public Data |
 | FRAX | Binance | spot | `FRAXUSDT` | depth summary | 2026-12-15 | — | — | — | No dated historical book archive found in Binance Public Data |
+| ARK | Binance | futures | `ARKUSDT` | individual trades | 2026-12-14 | `reports/orderbook-l2-1217/archives/binance/futures/trades/ARKUSDT/2026-12-14/ARKUSDT-trades-2026-12-14.zip` | 1187847 | `75cd74e02275` | — |
+| ARK | Binance | futures | `ARKUSDT` | individual trades | 2026-12-15 | `reports/orderbook-l2-1217/archives/binance/futures/trades/ARKUSDT/2026-12-15/ARKUSDT-trades-2026-12-15.zip` | 14380789 | `eb74ede29fd1` | — |
+| ARK | Binance | spot | `ARKUSDT` | individual trades | 2026-12-14 | `reports/orderbook-l2-1217/archives/binance/spot/trades/ARKUSDT/2026-12-14/ARKUSDT-trades-2026-12-14.zip` | 174286 | `ddf2741cde80` | — |
+| ARK | Binance | spot | `ARKUSDT` | individual trades | 2026-12-15 | `reports/orderbook-l2-1217/archives/binance/spot/trades/ARKUSDT/2026-12-15/ARKUSDT-trades-2026-12-15.zip` | 3284298 | `89978a26cd8d` | — |
+| ARK | Gate | spot | `ARK_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/ARK/2026-12-14/ARK_USDT-2026121400.csv.gz` | 161919 | `0d99b550e49e` | — |
+| ARK | Gate | spot | `ARK_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/ARK/2026-12-14/ARK_USDT-2026121401.csv.gz` | 72349 | `972da1a71205` | — |
+| ARK | Gate | spot | `ARK_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/ARK/2026-12-14/ARK_USDT-2026121402.csv.gz` | 88635 | `ba81710012e9` | — |
+| ARK | Gate | spot | `ARK_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/ARK/2026-12-14/ARK_USDT-2026121403.csv.gz` | 91944 | `92152280e8dc` | — |
+| ARK | Gate | spot | `ARK_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/ARK/2026-12-14/ARK_USDT-2026121404.csv.gz` | 73698 | `0e15e7a22f1b` | — |
+| ARK | Gate | spot | `ARK_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/ARK/2026-12-14/ARK_USDT-2026121405.csv.gz` | 57383 | `06b4003c1173` | — |
+| ARK | Gate | spot | `ARK_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/ARK/2026-12-14/ARK_USDT-2026121406.csv.gz` | 34880 | `c059ea2286d8` | — |
+| ARK | Gate | spot | `ARK_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/ARK/2026-12-14/ARK_USDT-2026121407.csv.gz` | 53486 | `228c953ea4bb` | — |
+| ARK | Gate | spot | `ARK_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/ARK/2026-12-14/ARK_USDT-2026121408.csv.gz` | 52729 | `3e268c3c08f5` | — |
+| ARK | Gate | spot | `ARK_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/ARK/2026-12-14/ARK_USDT-2026121409.csv.gz` | 2195 | `6054ccafbfa3` | — |
+| ARK | Gate | spot | `ARK_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/ARK/2026-12-14/ARK_USDT-2026121410.csv.gz` | 31316 | `efc4494e8b6f` | — |
+| ARK | Gate | spot | `ARK_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/ARK/2026-12-14/ARK_USDT-2026121411.csv.gz` | 32892 | `1baa31564067` | — |
+| ARK | Gate | spot | `ARK_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/ARK/2026-12-14/ARK_USDT-2026121412.csv.gz` | 23454 | `b5c409e85fa9` | — |
+| ARK | Gate | spot | `ARK_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/ARK/2026-12-14/ARK_USDT-2026121413.csv.gz` | 22668 | `8af1cffcb99f` | — |
+| ARK | Gate | spot | `ARK_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/ARK/2026-12-14/ARK_USDT-2026121414.csv.gz` | 32949 | `5c62a2648352` | — |
+| ARK | Gate | spot | `ARK_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/ARK/2026-12-14/ARK_USDT-2026121415.csv.gz` | 25974 | `7df9ee226283` | — |
+| ARK | Gate | spot | `ARK_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/ARK/2026-12-14/ARK_USDT-2026121416.csv.gz` | 21463 | `d02a6a0b0230` | — |
+| ARK | Gate | spot | `ARK_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/ARK/2026-12-14/ARK_USDT-2026121417.csv.gz` | 22313 | `be9060b8aee9` | — |
+| ARK | Gate | spot | `ARK_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/ARK/2026-12-14/ARK_USDT-2026121418.csv.gz` | 14114 | `3584992297ea` | — |
+| ARK | Gate | spot | `ARK_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/ARK/2026-12-14/ARK_USDT-2026121419.csv.gz` | 13373 | `f9481df7278f` | — |
+| ARK | Gate | spot | `ARK_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/ARK/2026-12-14/ARK_USDT-2026121420.csv.gz` | 23436 | `9f452deda20e` | — |
+| ARK | Gate | spot | `ARK_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/ARK/2026-12-14/ARK_USDT-2026121421.csv.gz` | 27589 | `6f104b121957` | — |
+| ARK | Gate | spot | `ARK_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/ARK/2026-12-14/ARK_USDT-2026121422.csv.gz` | 59342 | `d50a0973e4f5` | — |
+| ARK | Gate | spot | `ARK_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/ARK/2026-12-14/ARK_USDT-2026121423.csv.gz` | 63503 | `68ba09cf8ef7` | — |
+| ARK | Gate | spot | `ARK_USDT` | depth summary | 2026-12-14 | — | — | — | HTTP 404; exact December archive key unavailable |
+| ARK | Gate | spot | `ARK_USDT` | individual trades | 2026-12-14 | — | — | — | HTTP 404; exact December archive key unavailable |
+| ARK | Gate | spot | `ARK_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/ARK/2026-12-15/ARK_USDT-2026121500.csv.gz` | 66261 | `319a8cacdeb9` | — |
+| ARK | Gate | spot | `ARK_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/ARK/2026-12-15/ARK_USDT-2026121501.csv.gz` | 27747 | `16db49cb7af9` | — |
+| ARK | Gate | spot | `ARK_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/ARK/2026-12-15/ARK_USDT-2026121502.csv.gz` | 22655 | `01f45bd51d73` | — |
+| ARK | Gate | spot | `ARK_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/ARK/2026-12-15/ARK_USDT-2026121503.csv.gz` | 30461 | `4ab2d23e893d` | — |
+| ARK | Gate | spot | `ARK_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/ARK/2026-12-15/ARK_USDT-2026121504.csv.gz` | 75558 | `0f52da801455` | — |
+| ARK | Gate | spot | `ARK_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/ARK/2026-12-15/ARK_USDT-2026121505.csv.gz` | 21073 | `9aebbaeab3b7` | — |
+| ARK | Gate | spot | `ARK_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/ARK/2026-12-15/ARK_USDT-2026121506.csv.gz` | 29140 | `3cac0b06c977` | — |
+| ARK | Gate | spot | `ARK_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/ARK/2026-12-15/ARK_USDT-2026121507.csv.gz` | 25436 | `1b513bfb26f3` | — |
+| ARK | Gate | spot | `ARK_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/ARK/2026-12-15/ARK_USDT-2026121508.csv.gz` | 34137 | `eb2ca62292d8` | — |
+| ARK | Gate | spot | `ARK_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/ARK/2026-12-15/ARK_USDT-2026121509.csv.gz` | 24171 | `0ee7744b9ef1` | — |
+| ARK | Gate | spot | `ARK_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/ARK/2026-12-15/ARK_USDT-2026121510.csv.gz` | 21221 | `2076dd5b3b7e` | — |
+| ARK | Gate | spot | `ARK_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/ARK/2026-12-15/ARK_USDT-2026121511.csv.gz` | 148860 | `c2d71c355159` | — |
+| ARK | Gate | spot | `ARK_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/ARK/2026-12-15/ARK_USDT-2026121512.csv.gz` | 92341 | `02e19ad358de` | — |
+| ARK | Gate | spot | `ARK_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/ARK/2026-12-15/ARK_USDT-2026121513.csv.gz` | 124607 | `442fd42c6df9` | — |
+| ARK | Gate | spot | `ARK_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/ARK/2026-12-15/ARK_USDT-2026121514.csv.gz` | 3174029 | `39758009aa25` | — |
+| ARK | Gate | spot | `ARK_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/ARK/2026-12-15/ARK_USDT-2026121515.csv.gz` | 2954230 | `3624bc8ef467` | — |
+| ARK | Gate | spot | `ARK_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/ARK/2026-12-15/ARK_USDT-2026121516.csv.gz` | 4143292 | `9a02ebcb461a` | — |
+| ARK | Gate | spot | `ARK_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/ARK/2026-12-15/ARK_USDT-2026121517.csv.gz` | 1657387 | `2757d5cf719c` | — |
+| ARK | Gate | spot | `ARK_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/ARK/2026-12-15/ARK_USDT-2026121518.csv.gz` | 956922 | `4124918ee6f1` | — |
+| ARK | Gate | spot | `ARK_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/ARK/2026-12-15/ARK_USDT-2026121519.csv.gz` | 994706 | `bc6022d4dac8` | — |
+| ARK | Gate | spot | `ARK_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/ARK/2026-12-15/ARK_USDT-2026121520.csv.gz` | 667663 | `caf3d4aafcd8` | — |
+| ARK | Gate | spot | `ARK_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/ARK/2026-12-15/ARK_USDT-2026121521.csv.gz` | 343190 | `65cfda8dd7c1` | — |
+| ARK | Gate | spot | `ARK_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/ARK/2026-12-15/ARK_USDT-2026121522.csv.gz` | 2682203 | `472c2bb8ffeb` | — |
+| ARK | Gate | spot | `ARK_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/ARK/2026-12-15/ARK_USDT-2026121523.csv.gz` | 2860426 | `f4a45b3f4327` | — |
+| ARK | Gate | spot | `ARK_USDT` | depth summary | 2026-12-15 | — | — | — | HTTP 404; exact December archive key unavailable |
+| ARK | Gate | spot | `ARK_USDT` | individual trades | 2026-12-15 | — | — | — | HTTP 404; exact December archive key unavailable |
+| ARK | KuCoin | futures | `ARKUSDTM` | 50-level depth snapshot | 2026-12-14 | `reports/orderbook-l2-1217/archives/kucoin/futures/orderbooklv50/ARKUSDTM/2026-12-14/ARKUSDTM-orderbooklv50-2026-12-14.zip` | 6274338 | `f88e0fba547c` | — |
+| ARK | KuCoin | futures | `ARKUSDTM` | individual trades | 2026-12-14 | `reports/orderbook-l2-1217/archives/kucoin/futures/trades/ARKUSDTM/2026-12-14/ARKUSDTM-trades-2026-12-14.zip` | 21795 | `ba59ee02c169` | — |
+| ARK | KuCoin | futures | `ARKUSDTM` | 50-level depth snapshot | 2026-12-15 | `reports/orderbook-l2-1217/archives/kucoin/futures/orderbooklv50/ARKUSDTM/2026-12-15/ARKUSDTM-orderbooklv50-2026-12-15.zip` | 9711828 | `7eb11aea4905` | — |
+| ARK | KuCoin | futures | `ARKUSDTM` | individual trades | 2026-12-15 | `reports/orderbook-l2-1217/archives/kucoin/futures/trades/ARKUSDTM/2026-12-15/ARKUSDTM-trades-2026-12-15.zip` | 135288 | `e268d6dad200` | — |
+| ARK | Binance | futures | `ARKUSDT` | full L2 orderbook | 2026-12-14 | — | — | — | No dated historical book archive found in Binance Public Data |
+| ARK | Binance | futures | `ARKUSDT` | depth summary | 2026-12-14 | — | — | — | No dated historical book archive found in Binance Public Data |
+| ARK | Binance | futures | `ARKUSDT` | full L2 orderbook | 2026-12-15 | — | — | — | No dated historical book archive found in Binance Public Data |
+| ARK | Binance | futures | `ARKUSDT` | depth summary | 2026-12-15 | — | — | — | No dated historical book archive found in Binance Public Data |
+| ARK | Binance | spot | `ARKUSDT` | full L2 orderbook | 2026-12-14 | — | — | — | No dated historical book archive found in Binance Public Data |
+| ARK | Binance | spot | `ARKUSDT` | depth summary | 2026-12-14 | — | — | — | No dated historical book archive found in Binance Public Data |
+| ARK | Binance | spot | `ARKUSDT` | full L2 orderbook | 2026-12-15 | — | — | — | No dated historical book archive found in Binance Public Data |
+| ARK | Binance | spot | `ARKUSDT` | depth summary | 2026-12-15 | — | — | — | No dated historical book archive found in Binance Public Data |
 <!-- FILE_ROWS -->
 
 ## Per-coin venue coverage
@@ -361,4 +429,22 @@ The table records every matching venue/market combination from the saved support
 | FRAX | Bybit | spot | 2026-12-14, 2026-12-15 | Historical download is advertised, but no direct anonymous file path verified; skipped. |
 | FRAX | Crypto.com | spot | 2026-12-14, 2026-12-15 | No public downloadable historical archive found. |
 | FRAX | Gate | spot | 2026-12-14, 2026-12-15 | hourly full-L2 orderbook 2026-12-14: 24 file(s); hourly full-L2 orderbook 2026-12-15: 24 file(s); spot hourly orderbooks checked per UTC hour; no summary/trade December keys |
+| ARK | Aster | futures | 2026-12-14, 2026-12-15 | No public downloadable archive found in developer docs. |
+| ARK | Binance | futures | 2026-12-14, 2026-12-15 | individual trades 2026-12-14: 1 file(s); individual trades 2026-12-15: 1 file(s); no L2/depth archive found |
+| ARK | BingX | futures | 2026-12-14, 2026-12-15 | No downloadable historical L2/depth/trade archive found. |
+| ARK | Bitget | futures | 2026-12-14, 2026-12-15 | Download center requires login; skipped. |
+| ARK | Bitunix | futures | 2026-12-14, 2026-12-15 | No public downloadable archive found. |
+| ARK | Bybit | futures | 2026-12-14, 2026-12-15 | Historical download is advertised, but no direct anonymous file path verified; skipped. |
+| ARK | Crypto.com | futures | 2026-12-14, 2026-12-15 | No public downloadable historical archive found. |
+| ARK | Gate | futures | 2026-12-14, 2026-12-15 | futures archive keys tested returned 404 |
+| ARK | Hotcoin | futures | 2026-12-14, 2026-12-15 | No public downloadable archive found. |
+| ARK | Hyperliquid | futures | 2026-12-14, 2026-12-15 | No public historical L2 archive found. |
+| ARK | KuCoin | futures | 2026-12-14, 2026-12-15 | 50-level depth snapshot 2026-12-14: 1 file(s); 50-level depth snapshot 2026-12-15: 1 file(s); individual trades 2026-12-14: 1 file(s); individual trades 2026-12-15: 1 file(s); no raw incremental L2 archive found |
+| ARK | LBank | futures | 2026-12-14, 2026-12-15 | No public downloadable archive found. |
+| ARK | MEXC | futures | 2026-12-14, 2026-12-15 | Historical spot data advertised, but no direct public file path verified; no futures archive verified. |
+| ARK | WhiteBIT | futures | 2026-12-14, 2026-12-15 | 10-minute snapshot/trade pages advertised; no direct download file path verified. |
+| ARK | Binance | spot | 2026-12-14, 2026-12-15 | individual trades 2026-12-14: 1 file(s); individual trades 2026-12-15: 1 file(s); no L2/depth archive found |
+| ARK | Crypto.com | spot | 2026-12-14, 2026-12-15 | No public downloadable historical archive found. |
+| ARK | Gate | spot | 2026-12-14, 2026-12-15 | hourly full-L2 orderbook 2026-12-14: 24 file(s); hourly full-L2 orderbook 2026-12-15: 24 file(s); spot hourly orderbooks checked per UTC hour; no summary/trade December keys |
+| ARK | Upbit | spot | 2026-12-14, 2026-12-15 | Historical trades advertised; no direct file path verified and no orderbook archive listed. |
 <!-- VENUE_ROWS -->
