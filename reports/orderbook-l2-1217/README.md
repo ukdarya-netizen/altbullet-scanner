@@ -128,6 +128,99 @@ Files are listed individually. `SHA-256 (12)` is the first 12 hexadecimal charac
 | DOOD | Binance | futures | `DOODUSDT` | depth summary | 2026-12-11 | — | — | — | No historical book archive file found in Binance Public Data |
 | DOOD | Binance | futures | `DOODUSDT` | full L2 orderbook | 2026-12-12 | — | — | — | No historical book archive file found in Binance Public Data |
 | DOOD | Binance | futures | `DOODUSDT` | depth summary | 2026-12-12 | — | — | — | No historical book archive file found in Binance Public Data |
+| TAIKO | Binance | futures | `TAIKOUSDT` | individual trades | 2026-12-12 | `reports/orderbook-l2-1217/archives/binance/futures/trades/TAIKOUSDT/2026-12-12/TAIKOUSDT-trades-2026-12-12.zip` | 284604 | `aba98dc686cd` | — |
+| TAIKO | Binance | futures | `TAIKOUSDT` | individual trades | 2026-12-13 | `reports/orderbook-l2-1217/archives/binance/futures/trades/TAIKOUSDT/2026-12-13/TAIKOUSDT-trades-2026-12-13.zip` | 839861 | `c8127c8a6829` | — |
+| TAIKO | Binance | futures | `TAIKOUSDT` | individual trades | 2026-12-14 | `reports/orderbook-l2-1217/archives/binance/futures/trades/TAIKOUSDT/2026-12-14/TAIKOUSDT-trades-2026-12-14.zip` | 39146240 | `42f63ef56c11` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-12 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-12/TAIKO_USDT-2026121200.csv.gz` | 264635 | `f3c20f326a36` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-12 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-12/TAIKO_USDT-2026121201.csv.gz` | 317310 | `30a30c2af2e5` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-12 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-12/TAIKO_USDT-2026121202.csv.gz` | 133776 | `76387f479986` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-12 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-12/TAIKO_USDT-2026121203.csv.gz` | 212316 | `3a0bd42d0285` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-12 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-12/TAIKO_USDT-2026121204.csv.gz` | 141682 | `ac74a40be4f2` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-12 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-12/TAIKO_USDT-2026121205.csv.gz` | 129073 | `8671457d553b` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-12 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-12/TAIKO_USDT-2026121206.csv.gz` | 144906 | `bcf7e862405e` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-12 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-12/TAIKO_USDT-2026121207.csv.gz` | 158034 | `6d88849f31dd` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-12 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-12/TAIKO_USDT-2026121208.csv.gz` | 186249 | `c749260b4f23` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-12 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-12/TAIKO_USDT-2026121209.csv.gz` | 157358 | `3d6104994c25` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-12 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-12/TAIKO_USDT-2026121210.csv.gz` | 127118 | `72f92ff66d65` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-12 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-12/TAIKO_USDT-2026121211.csv.gz` | 155498 | `e69997a29761` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-12 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-12/TAIKO_USDT-2026121212.csv.gz` | 98921 | `efe34bb1d668` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-12 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-12/TAIKO_USDT-2026121213.csv.gz` | 159809 | `c7941a6403b9` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-12 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-12/TAIKO_USDT-2026121214.csv.gz` | 138806 | `56086fdeeda0` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-12 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-12/TAIKO_USDT-2026121215.csv.gz` | 112307 | `f43847158702` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-12 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-12/TAIKO_USDT-2026121216.csv.gz` | 95347 | `6435e46c1593` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-12 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-12/TAIKO_USDT-2026121217.csv.gz` | 188819 | `ca4363d7f1d4` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-12 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-12/TAIKO_USDT-2026121218.csv.gz` | 119067 | `421f8386a6da` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-12 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-12/TAIKO_USDT-2026121219.csv.gz` | 74846 | `b5850e2a88a9` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-12 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-12/TAIKO_USDT-2026121220.csv.gz` | 148339 | `2d5f7dc3728f` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-12 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-12/TAIKO_USDT-2026121221.csv.gz` | 79818 | `5b32c42b4e7c` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-12 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-12/TAIKO_USDT-2026121222.csv.gz` | 89536 | `850d10db3de7` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-12 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-12/TAIKO_USDT-2026121223.csv.gz` | 120726 | `10e0a18bae0d` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | depth summary | 2026-12-12 | — | — | — | HTTP 404; exact December archive key unavailable |
+| TAIKO | Gate | spot | `TAIKO_USDT` | individual trades | 2026-12-12 | — | — | — | HTTP 404; exact December archive key unavailable |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-13 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-13/TAIKO_USDT-2026121300.csv.gz` | 93309 | `9bc59f06d948` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-13 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-13/TAIKO_USDT-2026121301.csv.gz` | 158321 | `cde67bcc83e7` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-13 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-13/TAIKO_USDT-2026121302.csv.gz` | 106073 | `0ebc4977b987` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-13 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-13/TAIKO_USDT-2026121303.csv.gz` | 132019 | `ea051b34cafe` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-13 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-13/TAIKO_USDT-2026121304.csv.gz` | 837981 | `a5af9e398dcc` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-13 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-13/TAIKO_USDT-2026121305.csv.gz` | 950540 | `55fcfd0c1f94` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-13 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-13/TAIKO_USDT-2026121306.csv.gz` | 570055 | `c3be18a181e5` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-13 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-13/TAIKO_USDT-2026121307.csv.gz` | 512094 | `edfd86d5fef8` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-13 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-13/TAIKO_USDT-2026121308.csv.gz` | 524080 | `69bc77083cd9` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-13 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-13/TAIKO_USDT-2026121309.csv.gz` | 521784 | `538ff1b58178` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-13 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-13/TAIKO_USDT-2026121310.csv.gz` | 532182 | `3f9eab21a201` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-13 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-13/TAIKO_USDT-2026121311.csv.gz` | 584608 | `1edd60a0f968` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-13 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-13/TAIKO_USDT-2026121312.csv.gz` | 468119 | `eb99576841e8` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-13 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-13/TAIKO_USDT-2026121313.csv.gz` | 427486 | `d99a61912371` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-13 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-13/TAIKO_USDT-2026121314.csv.gz` | 350460 | `8ea489c6b490` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-13 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-13/TAIKO_USDT-2026121315.csv.gz` | 362715 | `2925bc7fef4b` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-13 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-13/TAIKO_USDT-2026121316.csv.gz` | 498281 | `84749960249e` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-13 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-13/TAIKO_USDT-2026121317.csv.gz` | 248293 | `d6990c95d0ad` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-13 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-13/TAIKO_USDT-2026121318.csv.gz` | 127379 | `acd5b76f6348` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-13 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-13/TAIKO_USDT-2026121319.csv.gz` | 67776 | `97bb116457b1` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-13 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-13/TAIKO_USDT-2026121320.csv.gz` | 66313 | `dce8f67cfdcc` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-13 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-13/TAIKO_USDT-2026121321.csv.gz` | 99725 | `a881b6985b46` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-13 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-13/TAIKO_USDT-2026121322.csv.gz` | 333517 | `54a81cd99bf0` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-13 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-13/TAIKO_USDT-2026121323.csv.gz` | 281987 | `83fad1bf7572` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | depth summary | 2026-12-13 | — | — | — | HTTP 404; exact December archive key unavailable |
+| TAIKO | Gate | spot | `TAIKO_USDT` | individual trades | 2026-12-13 | — | — | — | HTTP 404; exact December archive key unavailable |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-14/TAIKO_USDT-2026121400.csv.gz` | 9846478 | `88be753423c8` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-14/TAIKO_USDT-2026121401.csv.gz` | 7555896 | `80ece0e4b983` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-14/TAIKO_USDT-2026121402.csv.gz` | 8100539 | `4faeb57878de` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-14/TAIKO_USDT-2026121403.csv.gz` | 5262670 | `983e8e312bdd` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-14/TAIKO_USDT-2026121404.csv.gz` | 3051676 | `eda28db895f8` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-14/TAIKO_USDT-2026121405.csv.gz` | 2291226 | `8045560c884c` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-14/TAIKO_USDT-2026121406.csv.gz` | 4297407 | `1ac790714df6` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-14/TAIKO_USDT-2026121407.csv.gz` | 4154630 | `f6f4f612295f` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-14/TAIKO_USDT-2026121408.csv.gz` | 2061306 | `294dec39d350` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-14/TAIKO_USDT-2026121409.csv.gz` | 13896 | `83b56bcccc1f` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-14/TAIKO_USDT-2026121410.csv.gz` | 2384151 | `022cef37fe77` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-14/TAIKO_USDT-2026121411.csv.gz` | 2816400 | `f89eeaf4f47c` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-14/TAIKO_USDT-2026121412.csv.gz` | 2585714 | `4137aefbc4f9` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-14/TAIKO_USDT-2026121413.csv.gz` | 2228966 | `98e77af725fd` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-14/TAIKO_USDT-2026121414.csv.gz` | 2881889 | `1754f84db19f` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-14/TAIKO_USDT-2026121415.csv.gz` | 2145925 | `e8733615b801` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-14/TAIKO_USDT-2026121416.csv.gz` | 2479480 | `5adc2762cca9` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-14/TAIKO_USDT-2026121417.csv.gz` | 1023343 | `3e824fcee1f3` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-14/TAIKO_USDT-2026121418.csv.gz` | 1352537 | `f0b235b88e4b` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-14/TAIKO_USDT-2026121419.csv.gz` | 1722442 | `110d2e80aada` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-14/TAIKO_USDT-2026121420.csv.gz` | 938064 | `1aa1a8b574a8` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-14/TAIKO_USDT-2026121421.csv.gz` | 1551529 | `e736560fa812` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-14/TAIKO_USDT-2026121422.csv.gz` | 1957004 | `b110d8586cc3` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/TAIKO/2026-12-14/TAIKO_USDT-2026121423.csv.gz` | 1103816 | `f44eab06eb70` | — |
+| TAIKO | Gate | spot | `TAIKO_USDT` | depth summary | 2026-12-14 | — | — | — | HTTP 404; exact December archive key unavailable |
+| TAIKO | Gate | spot | `TAIKO_USDT` | individual trades | 2026-12-14 | — | — | — | HTTP 404; exact December archive key unavailable |
+| TAIKO | KuCoin | futures | `TAIKOUSDTM` | 50-level depth snapshot | 2026-12-12 | `reports/orderbook-l2-1217/archives/kucoin/futures/orderbooklv50/TAIKOUSDTM/2026-12-12/TAIKOUSDTM-orderbooklv50-2026-12-12.zip` | 4639538 | `1551b0604bd3` | — |
+| TAIKO | KuCoin | futures | `TAIKOUSDTM` | individual trades | 2026-12-12 | `reports/orderbook-l2-1217/archives/kucoin/futures/trades/TAIKOUSDTM/2026-12-12/TAIKOUSDTM-trades-2026-12-12.zip` | 6371 | `b0f6ec2ef998` | — |
+| TAIKO | KuCoin | futures | `TAIKOUSDTM` | 50-level depth snapshot | 2026-12-13 | `reports/orderbook-l2-1217/archives/kucoin/futures/orderbooklv50/TAIKOUSDTM/2026-12-13/TAIKOUSDTM-orderbooklv50-2026-12-13.zip` | 5356144 | `caed2cd0b684` | — |
+| TAIKO | KuCoin | futures | `TAIKOUSDTM` | individual trades | 2026-12-13 | `reports/orderbook-l2-1217/archives/kucoin/futures/trades/TAIKOUSDTM/2026-12-13/TAIKOUSDTM-trades-2026-12-13.zip` | 12222 | `43dd8179fdf0` | — |
+| TAIKO | KuCoin | futures | `TAIKOUSDTM` | 50-level depth snapshot | 2026-12-14 | `reports/orderbook-l2-1217/archives/kucoin/futures/orderbooklv50/TAIKOUSDTM/2026-12-14/TAIKOUSDTM-orderbooklv50-2026-12-14.zip` | 12885299 | `ba82e57f5eda` | — |
+| TAIKO | KuCoin | futures | `TAIKOUSDTM` | individual trades | 2026-12-14 | `reports/orderbook-l2-1217/archives/kucoin/futures/trades/TAIKOUSDTM/2026-12-14/TAIKOUSDTM-trades-2026-12-14.zip` | 193590 | `ad884fddecef` | — |
+| TAIKO | Binance | futures | `TAIKOUSDT` | full L2 orderbook | 2026-12-12 | — | — | — | No dated historical book archive found in Binance Public Data |
+| TAIKO | Binance | futures | `TAIKOUSDT` | depth summary | 2026-12-12 | — | — | — | No dated historical book archive found in Binance Public Data |
+| TAIKO | Binance | futures | `TAIKOUSDT` | full L2 orderbook | 2026-12-13 | — | — | — | No dated historical book archive found in Binance Public Data |
+| TAIKO | Binance | futures | `TAIKOUSDT` | depth summary | 2026-12-13 | — | — | — | No dated historical book archive found in Binance Public Data |
+| TAIKO | Binance | futures | `TAIKOUSDT` | full L2 orderbook | 2026-12-14 | — | — | — | No dated historical book archive found in Binance Public Data |
+| TAIKO | Binance | futures | `TAIKOUSDT` | depth summary | 2026-12-14 | — | — | — | No dated historical book archive found in Binance Public Data |
 <!-- FILE_ROWS -->
 
 ## Per-coin venue coverage
@@ -164,4 +257,21 @@ The table records every matching venue/market combination from the saved support
 | NAIWA | MEXC | futures | 2026-12-11, 2026-12-12 | Historical spot data advertised, but no direct public file path verified; no futures archive verified. |
 | FLOAT | BingX | futures | 2026-12-12, 2026-12-13 | No downloadable historical L2/depth/trade archive found. |
 | FLOAT | MEXC | futures | 2026-12-12, 2026-12-13 | Historical spot data advertised, but no direct public file path verified; no futures archive verified. |
+| TAIKO | Aster | futures | 2026-12-12, 2026-12-13, 2026-12-14 | No public downloadable archive found in developer docs. |
+| TAIKO | Binance | futures | 2026-12-12, 2026-12-13, 2026-12-14 | individual trades 2026-12-12: 1 file(s); individual trades 2026-12-13: 1 file(s); individual trades 2026-12-14: 1 file(s); no L2/depth archive found |
+| TAIKO | BingX | futures | 2026-12-12, 2026-12-13, 2026-12-14 | No downloadable historical L2/depth/trade archive found. |
+| TAIKO | Bitget | futures | 2026-12-12, 2026-12-13, 2026-12-14 | Download center requires login; skipped. |
+| TAIKO | Bitunix | futures | 2026-12-12, 2026-12-13, 2026-12-14 | No public downloadable archive found. |
+| TAIKO | Bybit | futures | 2026-12-12, 2026-12-13, 2026-12-14 | Historical download is advertised, but no direct anonymous file path verified; skipped. |
+| TAIKO | Gate | futures | 2026-12-12, 2026-12-13, 2026-12-14 | futures archive keys tested returned 404 |
+| TAIKO | KuCoin | futures | 2026-12-12, 2026-12-13, 2026-12-14 | 50-level depth snapshot 2026-12-12: 1 file(s); 50-level depth snapshot 2026-12-13: 1 file(s); 50-level depth snapshot 2026-12-14: 1 file(s); individual trades 2026-12-12: 1 file(s); individual trades 2026-12-13: 1 file(s); individual trades 2026-12-14: 1 file(s); no raw incremental L2 archive found |
+| TAIKO | LBank | futures | 2026-12-12, 2026-12-13, 2026-12-14 | No public downloadable archive found. |
+| TAIKO | MEXC | futures | 2026-12-12, 2026-12-13, 2026-12-14 | Historical spot data advertised, but no direct public file path verified; no futures archive verified. |
+| TAIKO | Binance Alpha | spot | 2026-12-12, 2026-12-13, 2026-12-14 | No bulk archive; API endpoints only. |
+| TAIKO | Binance Alpha | spot | 2026-12-12, 2026-12-13, 2026-12-14 | No bulk archive; API endpoints only. |
+| TAIKO | Bitget | spot | 2026-12-12, 2026-12-13, 2026-12-14 | Download center requires login; skipped. |
+| TAIKO | Bybit | spot | 2026-12-12, 2026-12-13, 2026-12-14 | Historical download is advertised, but no direct anonymous file path verified; skipped. |
+| TAIKO | Gate | spot | 2026-12-12, 2026-12-13, 2026-12-14 | hourly full-L2 orderbook 2026-12-12: 24 file(s); hourly full-L2 orderbook 2026-12-13: 24 file(s); hourly full-L2 orderbook 2026-12-14: 24 file(s); spot hourly orderbooks checked per UTC hour; no summary/trade December keys |
+| TAIKO | Upbit | spot | 2026-12-12, 2026-12-13, 2026-12-14 | Historical trades advertised; no direct file path verified and no orderbook archive listed. |
+| TAIKO | Upbit | spot | 2026-12-12, 2026-12-13, 2026-12-14 | Historical trades advertised; no direct file path verified and no orderbook archive listed. |
 <!-- VENUE_ROWS -->
