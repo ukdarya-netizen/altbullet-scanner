@@ -3401,8 +3401,8 @@ For each date, the BingX reference is the `open` of the 1-minute futures candle 
 
 ## Direct BingX Spot OHLC
 
-- Source: BingX public spot K-line API (`vv2`); no API key was sent.
-- Pair and interval: `SKYAI-USDT`, `1m`; requested UTC window: `[2026-12-18T12:45:00Z, 2026-12-19T05:30:00Z)`.
+- Source: BingX public spot endpoint `/openApi/spot/v2/market/kline`; no API key was sent.
+- Pair and interval: `SKYAI-USDT`, `1m`; BingX request bounds in UTC: `startTime=2026-12-18T12:45:00Z`, `endTime=2026-12-19T05:30:00Z` (the response includes the end-minute candle).
 - Raw response records appended: 2; unique candles: 1005; first: 2026-12-18T12:46:00Z; last: 2026-12-19T05:30:00Z.
 - First candle OHLCV: `{"time":1797597960000,"open":"0.05014","high":"0.05026","low":"0.04992","close":"0.04992","volume":"650.18"}`.
 - Last candle OHLCV: `{"time":1797658200000,"open":"0.06468","high":"0.06565","low":"0.06465","close":"0.06548","volume":"5096.59"}`.
