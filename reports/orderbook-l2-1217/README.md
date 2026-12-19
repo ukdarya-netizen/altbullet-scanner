@@ -221,6 +221,74 @@ Files are listed individually. `SHA-256 (12)` is the first 12 hexadecimal charac
 | TAIKO | Binance | futures | `TAIKOUSDT` | depth summary | 2026-12-13 | — | — | — | No dated historical book archive found in Binance Public Data |
 | TAIKO | Binance | futures | `TAIKOUSDT` | full L2 orderbook | 2026-12-14 | — | — | — | No dated historical book archive found in Binance Public Data |
 | TAIKO | Binance | futures | `TAIKOUSDT` | depth summary | 2026-12-14 | — | — | — | No dated historical book archive found in Binance Public Data |
+| FRAX | Binance | futures | `FRAXUSDT` | individual trades | 2026-12-14 | `reports/orderbook-l2-1217/archives/binance/futures/trades/FRAXUSDT/2026-12-14/FRAXUSDT-trades-2026-12-14.zip` | 173076 | `0b8b0f603870` | — |
+| FRAX | Binance | futures | `FRAXUSDT` | individual trades | 2026-12-15 | `reports/orderbook-l2-1217/archives/binance/futures/trades/FRAXUSDT/2026-12-15/FRAXUSDT-trades-2026-12-15.zip` | 20969903 | `481831699a5c` | — |
+| FRAX | Binance | spot | `FRAXUSDT` | individual trades | 2026-12-14 | `reports/orderbook-l2-1217/archives/binance/spot/trades/FRAXUSDT/2026-12-14/FRAXUSDT-trades-2026-12-14.zip` | 37322 | `9eff4bfde6d8` | — |
+| FRAX | Binance | spot | `FRAXUSDT` | individual trades | 2026-12-15 | `reports/orderbook-l2-1217/archives/binance/spot/trades/FRAXUSDT/2026-12-15/FRAXUSDT-trades-2026-12-15.zip` | 2927992 | `acaeece256ec` | — |
+| FRAX | Gate | spot | `FRAX_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/FRAX/2026-12-14/FRAX_USDT-2026121400.csv.gz` | 10860 | `f5d42c44b41d` | — |
+| FRAX | Gate | spot | `FRAX_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/FRAX/2026-12-14/FRAX_USDT-2026121401.csv.gz` | 8286 | `e0bf31aea75a` | — |
+| FRAX | Gate | spot | `FRAX_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/FRAX/2026-12-14/FRAX_USDT-2026121402.csv.gz` | 17108 | `ff0266b61840` | — |
+| FRAX | Gate | spot | `FRAX_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/FRAX/2026-12-14/FRAX_USDT-2026121403.csv.gz` | 16492 | `5fdc5270b262` | — |
+| FRAX | Gate | spot | `FRAX_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/FRAX/2026-12-14/FRAX_USDT-2026121404.csv.gz` | 12959 | `bb4f1a1607dc` | — |
+| FRAX | Gate | spot | `FRAX_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/FRAX/2026-12-14/FRAX_USDT-2026121405.csv.gz` | 6275 | `2c388b70f390` | — |
+| FRAX | Gate | spot | `FRAX_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/FRAX/2026-12-14/FRAX_USDT-2026121406.csv.gz` | 6190 | `212aef9b0626` | — |
+| FRAX | Gate | spot | `FRAX_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/FRAX/2026-12-14/FRAX_USDT-2026121407.csv.gz` | 8873 | `1d06fcc044f8` | — |
+| FRAX | Gate | spot | `FRAX_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/FRAX/2026-12-14/FRAX_USDT-2026121408.csv.gz` | 14880 | `86dbaf52ed65` | — |
+| FRAX | Gate | spot | `FRAX_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/FRAX/2026-12-14/FRAX_USDT-2026121409.csv.gz` | 1732 | `c4b61b2de48e` | — |
+| FRAX | Gate | spot | `FRAX_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/FRAX/2026-12-14/FRAX_USDT-2026121410.csv.gz` | 25520 | `1250ac822c18` | — |
+| FRAX | Gate | spot | `FRAX_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/FRAX/2026-12-14/FRAX_USDT-2026121411.csv.gz` | 15651 | `7eed8236dfa6` | — |
+| FRAX | Gate | spot | `FRAX_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/FRAX/2026-12-14/FRAX_USDT-2026121412.csv.gz` | 18115 | `e707a7aab2ab` | — |
+| FRAX | Gate | spot | `FRAX_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/FRAX/2026-12-14/FRAX_USDT-2026121413.csv.gz` | 27802 | `4d296ef247a9` | — |
+| FRAX | Gate | spot | `FRAX_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/FRAX/2026-12-14/FRAX_USDT-2026121414.csv.gz` | 14365 | `ee930dd4928e` | — |
+| FRAX | Gate | spot | `FRAX_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/FRAX/2026-12-14/FRAX_USDT-2026121415.csv.gz` | 12333 | `adfa758cdbb2` | — |
+| FRAX | Gate | spot | `FRAX_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/FRAX/2026-12-14/FRAX_USDT-2026121416.csv.gz` | 15187 | `b11cdd0dbd28` | — |
+| FRAX | Gate | spot | `FRAX_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/FRAX/2026-12-14/FRAX_USDT-2026121417.csv.gz` | 12433 | `47e3c8ef5a54` | — |
+| FRAX | Gate | spot | `FRAX_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/FRAX/2026-12-14/FRAX_USDT-2026121418.csv.gz` | 10877 | `7eb6494f7ec8` | — |
+| FRAX | Gate | spot | `FRAX_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/FRAX/2026-12-14/FRAX_USDT-2026121419.csv.gz` | 12521 | `a0b9bdd57f11` | — |
+| FRAX | Gate | spot | `FRAX_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/FRAX/2026-12-14/FRAX_USDT-2026121420.csv.gz` | 15631 | `87150407f04b` | — |
+| FRAX | Gate | spot | `FRAX_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/FRAX/2026-12-14/FRAX_USDT-2026121421.csv.gz` | 20250 | `65ff0c94628f` | — |
+| FRAX | Gate | spot | `FRAX_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/FRAX/2026-12-14/FRAX_USDT-2026121422.csv.gz` | 58419 | `b759de508b25` | — |
+| FRAX | Gate | spot | `FRAX_USDT` | hourly full-L2 orderbook | 2026-12-14 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/FRAX/2026-12-14/FRAX_USDT-2026121423.csv.gz` | 31909 | `70b4e1b27605` | — |
+| FRAX | Gate | spot | `FRAX_USDT` | depth summary | 2026-12-14 | — | — | — | HTTP 404; exact December archive key unavailable |
+| FRAX | Gate | spot | `FRAX_USDT` | individual trades | 2026-12-14 | — | — | — | HTTP 404; exact December archive key unavailable |
+| FRAX | Gate | spot | `FRAX_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/FRAX/2026-12-15/FRAX_USDT-2026121500.csv.gz` | 11385 | `d1d593ce16d5` | — |
+| FRAX | Gate | spot | `FRAX_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/FRAX/2026-12-15/FRAX_USDT-2026121501.csv.gz` | 9160 | `1a74fb0268b7` | — |
+| FRAX | Gate | spot | `FRAX_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/FRAX/2026-12-15/FRAX_USDT-2026121502.csv.gz` | 6227 | `f654143f3619` | — |
+| FRAX | Gate | spot | `FRAX_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/FRAX/2026-12-15/FRAX_USDT-2026121503.csv.gz` | 9653 | `d23f29ca5700` | — |
+| FRAX | Gate | spot | `FRAX_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/FRAX/2026-12-15/FRAX_USDT-2026121504.csv.gz` | 13223 | `f5c00f443132` | — |
+| FRAX | Gate | spot | `FRAX_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/FRAX/2026-12-15/FRAX_USDT-2026121505.csv.gz` | 8052 | `ea8136e4ca7e` | — |
+| FRAX | Gate | spot | `FRAX_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/FRAX/2026-12-15/FRAX_USDT-2026121506.csv.gz` | 20123 | `9489a65f6ea1` | — |
+| FRAX | Gate | spot | `FRAX_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/FRAX/2026-12-15/FRAX_USDT-2026121507.csv.gz` | 27579 | `c18c8e7e195d` | — |
+| FRAX | Gate | spot | `FRAX_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/FRAX/2026-12-15/FRAX_USDT-2026121508.csv.gz` | 16659 | `253e4841c6a3` | — |
+| FRAX | Gate | spot | `FRAX_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/FRAX/2026-12-15/FRAX_USDT-2026121509.csv.gz` | 103493 | `6d0fad789419` | — |
+| FRAX | Gate | spot | `FRAX_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/FRAX/2026-12-15/FRAX_USDT-2026121510.csv.gz` | 158956 | `f120d5b32194` | — |
+| FRAX | Gate | spot | `FRAX_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/FRAX/2026-12-15/FRAX_USDT-2026121511.csv.gz` | 133069 | `97f85ec138af` | — |
+| FRAX | Gate | spot | `FRAX_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/FRAX/2026-12-15/FRAX_USDT-2026121512.csv.gz` | 142584 | `e776d7f6a720` | — |
+| FRAX | Gate | spot | `FRAX_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/FRAX/2026-12-15/FRAX_USDT-2026121513.csv.gz` | 348370 | `77a3465bf050` | — |
+| FRAX | Gate | spot | `FRAX_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/FRAX/2026-12-15/FRAX_USDT-2026121514.csv.gz` | 278048 | `dd130953f1c7` | — |
+| FRAX | Gate | spot | `FRAX_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/FRAX/2026-12-15/FRAX_USDT-2026121515.csv.gz` | 181906 | `074281c473b6` | — |
+| FRAX | Gate | spot | `FRAX_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/FRAX/2026-12-15/FRAX_USDT-2026121516.csv.gz` | 157886 | `faf6d0881a34` | — |
+| FRAX | Gate | spot | `FRAX_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/FRAX/2026-12-15/FRAX_USDT-2026121517.csv.gz` | 140579 | `eca0b1331047` | — |
+| FRAX | Gate | spot | `FRAX_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/FRAX/2026-12-15/FRAX_USDT-2026121518.csv.gz` | 161061 | `dff7e2652c13` | — |
+| FRAX | Gate | spot | `FRAX_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/FRAX/2026-12-15/FRAX_USDT-2026121519.csv.gz` | 147574 | `896b219587cd` | — |
+| FRAX | Gate | spot | `FRAX_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/FRAX/2026-12-15/FRAX_USDT-2026121520.csv.gz` | 285415 | `0ce606a17ac0` | — |
+| FRAX | Gate | spot | `FRAX_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/FRAX/2026-12-15/FRAX_USDT-2026121521.csv.gz` | 254028 | `a19eec4cd3a0` | — |
+| FRAX | Gate | spot | `FRAX_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/FRAX/2026-12-15/FRAX_USDT-2026121522.csv.gz` | 206793 | `4128d564f8b8` | — |
+| FRAX | Gate | spot | `FRAX_USDT` | hourly full-L2 orderbook | 2026-12-15 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/FRAX/2026-12-15/FRAX_USDT-2026121523.csv.gz` | 455841 | `d497b18a90f9` | — |
+| FRAX | Gate | spot | `FRAX_USDT` | depth summary | 2026-12-15 | — | — | — | HTTP 404; exact December archive key unavailable |
+| FRAX | Gate | spot | `FRAX_USDT` | individual trades | 2026-12-15 | — | — | — | HTTP 404; exact December archive key unavailable |
+| FRAX | KuCoin | futures | `FRAXUSDTM` | 50-level depth snapshot | 2026-12-14 | `reports/orderbook-l2-1217/archives/kucoin/futures/orderbooklv50/FRAXUSDTM/2026-12-14/FRAXUSDTM-orderbooklv50-2026-12-14.zip` | 4555990 | `20eeaf1c4281` | — |
+| FRAX | KuCoin | futures | `FRAXUSDTM` | individual trades | 2026-12-14 | `reports/orderbook-l2-1217/archives/kucoin/futures/trades/FRAXUSDTM/2026-12-14/FRAXUSDTM-trades-2026-12-14.zip` | 5378 | `d11254f0c511` | — |
+| FRAX | KuCoin | futures | `FRAXUSDTM` | 50-level depth snapshot | 2026-12-15 | `reports/orderbook-l2-1217/archives/kucoin/futures/orderbooklv50/FRAXUSDTM/2026-12-15/FRAXUSDTM-orderbooklv50-2026-12-15.zip` | 9907875 | `e60826bf8055` | — |
+| FRAX | KuCoin | futures | `FRAXUSDTM` | individual trades | 2026-12-15 | `reports/orderbook-l2-1217/archives/kucoin/futures/trades/FRAXUSDTM/2026-12-15/FRAXUSDTM-trades-2026-12-15.zip` | 149017 | `12f80b99dec4` | — |
+| FRAX | Binance | futures | `FRAXUSDT` | full L2 orderbook | 2026-12-14 | — | — | — | No dated historical book archive found in Binance Public Data |
+| FRAX | Binance | futures | `FRAXUSDT` | depth summary | 2026-12-14 | — | — | — | No dated historical book archive found in Binance Public Data |
+| FRAX | Binance | futures | `FRAXUSDT` | full L2 orderbook | 2026-12-15 | — | — | — | No dated historical book archive found in Binance Public Data |
+| FRAX | Binance | futures | `FRAXUSDT` | depth summary | 2026-12-15 | — | — | — | No dated historical book archive found in Binance Public Data |
+| FRAX | Binance | spot | `FRAXUSDT` | full L2 orderbook | 2026-12-14 | — | — | — | No dated historical book archive found in Binance Public Data |
+| FRAX | Binance | spot | `FRAXUSDT` | depth summary | 2026-12-14 | — | — | — | No dated historical book archive found in Binance Public Data |
+| FRAX | Binance | spot | `FRAXUSDT` | full L2 orderbook | 2026-12-15 | — | — | — | No dated historical book archive found in Binance Public Data |
+| FRAX | Binance | spot | `FRAXUSDT` | depth summary | 2026-12-15 | — | — | — | No dated historical book archive found in Binance Public Data |
 <!-- FILE_ROWS -->
 
 ## Per-coin venue coverage
@@ -278,4 +346,19 @@ The table records every matching venue/market combination from the saved support
 | OPENEDEN | BingX | futures | 2026-12-13, 2026-12-14, 2026-12-15 | No downloadable historical L2/depth/trade archive found. |
 | BROK | BingX | futures | 2026-12-14, 2026-12-15 | No downloadable historical L2/depth/trade archive found. |
 | BROK | MEXC | futures | 2026-12-14, 2026-12-15 | Historical spot data advertised, but no direct public file path verified; no futures archive verified. |
+| FRAX | Aster | futures | 2026-12-14, 2026-12-15 | No public downloadable archive found in developer docs. |
+| FRAX | Binance | futures | 2026-12-14, 2026-12-15 | individual trades 2026-12-14: 1 file(s); individual trades 2026-12-15: 1 file(s); no L2/depth archive found |
+| FRAX | BingX | futures | 2026-12-14, 2026-12-15 | No downloadable historical L2/depth/trade archive found. |
+| FRAX | Bitget | futures | 2026-12-14, 2026-12-15 | Download center requires login; skipped. |
+| FRAX | Bitunix | futures | 2026-12-14, 2026-12-15 | No public downloadable archive found. |
+| FRAX | Crypto.com | futures | 2026-12-14, 2026-12-15 | No public downloadable historical archive found. |
+| FRAX | Gate | futures | 2026-12-14, 2026-12-15 | futures archive keys tested returned 404 |
+| FRAX | Hotcoin | futures | 2026-12-14, 2026-12-15 | No public downloadable archive found. |
+| FRAX | KuCoin | futures | 2026-12-14, 2026-12-15 | 50-level depth snapshot 2026-12-14: 1 file(s); 50-level depth snapshot 2026-12-15: 1 file(s); individual trades 2026-12-14: 1 file(s); individual trades 2026-12-15: 1 file(s); no raw incremental L2 archive found |
+| FRAX | LBank | futures | 2026-12-14, 2026-12-15 | No public downloadable archive found. |
+| FRAX | MEXC | futures | 2026-12-14, 2026-12-15 | Historical spot data advertised, but no direct public file path verified; no futures archive verified. |
+| FRAX | Binance | spot | 2026-12-14, 2026-12-15 | individual trades 2026-12-14: 1 file(s); individual trades 2026-12-15: 1 file(s); no L2/depth archive found |
+| FRAX | Bybit | spot | 2026-12-14, 2026-12-15 | Historical download is advertised, but no direct anonymous file path verified; skipped. |
+| FRAX | Crypto.com | spot | 2026-12-14, 2026-12-15 | No public downloadable historical archive found. |
+| FRAX | Gate | spot | 2026-12-14, 2026-12-15 | hourly full-L2 orderbook 2026-12-14: 24 file(s); hourly full-L2 orderbook 2026-12-15: 24 file(s); spot hourly orderbooks checked per UTC hour; no summary/trade December keys |
 <!-- VENUE_ROWS -->
