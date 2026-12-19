@@ -35,7 +35,7 @@
 | AEON | 1 | 2026-12-16T21:44:00Z | 2026-12-15T21:44:00Z | 2026-12-16T22:44:00Z | 9 | 6 | 223 | 1.83 MiB | `aeon.jsonl.gz` | `87619f4d44f7` |
 | NOT | 1 | 2026-12-17T00:55:00Z | 2026-12-16T00:55:00Z | 2026-12-17T01:55:00Z | 18 | 10 | 408 | 4.07 MiB | `not.jsonl.gz` | `fd6e151eed4f` |
 
-| SKYAI | graph window | 18.12 16:45–19.12 09:30 UTC+4 | 2026-12-18T12:45:00Z | 2026-12-19T05:30:00Z | 11 | 5 | 300 | 1.81 MiB | `skyai.jsonl.gz` | `9ddc991a0d1a` |
+| SKYAI | graph window | 18.12 16:45–19.12 09:30 UTC+4 | 2026-12-18T12:45:00Z | 2026-12-19T05:30:00Z | 11 | 5 | 301 | 1.81 MiB | `skyai.jsonl.gz` | `569f33ad7925` |
 
 Pending in requested order: none.
 
@@ -2069,6 +2069,7 @@ Pending in requested order: none.
 | SKYAI | 1 | spot | BingX | SKYAI-USDT | orderbook_ask_bids | range=10 | — | — | 0 | — | 0 | 2 | 0 |
 | SKYAI | 1 | spot | BingX | SKYAI-USDT | price_ohlc | — | — | — | 0 | — | 0 | 2 | 0 |
 | SKYAI | 1 | spot | BingX | SKYAI-USDT | taker_buy_sell_usd | — | — | — | 0 | — | 0 | 2 | 0 |
+| SKYAI | 1 | spot | BingX | SKYAIUSDT | price_ohlc | — | — | — | 0 | — | 0 | 1 | 0 |
 | SKYAI | 1 | spot | Bitget | SKYAIUSDT | large_limit_order_history | state=2 | — | — | 0 | — | 2 | 0 | 0 |
 | SKYAI | 1 | spot | Bitget | SKYAIUSDT | large_limit_order_history | state=3 | — | — | 0 | — | 2 | 0 | 0 |
 | SKYAI | 1 | spot | Bitget | SKYAIUSDT | orderbook_ask_bids | range=1 | 2026-12-18T12:45:00Z | 2026-12-19T05:29:00Z | 1005 | 0 | 0 | 0 | 0 |
@@ -3392,7 +3393,8 @@ For each date, the BingX reference is the `open` of the 1-minute futures candle 
 
 - Image timezone and requested interval: `2026-12-18 16:45–2026-12-19 09:30 UTC+4`.
 - CoinGlass half-open UTC interval: `[2026-12-18T12:45:00Z, 2026-12-19T05:30:00Z)`.
-- Saved supported pairs: 11 futures and 4 spot instruments; added direct BingX spot `SKYAI-USDT` on user request (5 spot instruments total).
-- Data file: `skyai.jsonl.gz`, {len(all_records)} response-attempt records, {size:,} bytes, SHA-256 (12): `{sha}`.
+- Saved supported pairs: 11 futures and 4 spot; direct BingX spot probes (`SKYAI-USDT` and `SKYAIUSDT`) were attempted, but CoinGlass did not return usable market data.
+- Direct BingX spot probe: `SKYAI-USDT` returned CoinGlass code 400 (“pair does not exist”); `SKYAIUSDT` probe is preserved in the raw file, with no usable data.
+- Data file: `skyai.jsonl.gz`, 301 response-attempt records, 1,894,884 bytes, SHA-256 (12): `569f33ad7925`.
 - CoinGlass requests were paced to no more than 40 starts/minute or the lower `api-key-max-limit`; HTTP/API 429 retries used `Retry-After` or exponential backoff.
 - The API key is not stored in request metadata or body; any exact key echo was replaced with `[REDACTED]`.
