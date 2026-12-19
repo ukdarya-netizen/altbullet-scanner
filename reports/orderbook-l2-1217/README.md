@@ -721,6 +721,74 @@ Files are listed individually. `SHA-256 (12)` is the first 12 hexadecimal charac
 | NOT | Binance | spot | `NOTUSDT` | depth summary | 2026-12-16 | — | — | — | No dated historical book archive found in Binance Public Data |
 | NOT | Binance | spot | `NOTUSDT` | full L2 orderbook | 2026-12-17 | — | — | — | No dated historical book archive found in Binance Public Data |
 | NOT | Binance | spot | `NOTUSDT` | depth summary | 2026-12-17 | — | — | — | No dated historical book archive found in Binance Public Data |
+| AT | Binance | futures | `ATUSDT` | individual trades | 2026-12-10 | `reports/orderbook-l2-1217/archives/binance/futures/trades/ATUSDT/2026-12-10/ATUSDT-trades-2026-12-10.zip` | 461477 | `c66441e142d6` | — |
+| AT | Binance | futures | `ATUSDT` | individual trades | 2026-12-11 | `reports/orderbook-l2-1217/archives/binance/futures/trades/ATUSDT/2026-12-11/ATUSDT-trades-2026-12-11.zip` | 94524732 | `a7b1908dd0de` | — |
+| AT | Binance | spot | `ATUSDT` | individual trades | 2026-12-10 | `reports/orderbook-l2-1217/archives/binance/spot/trades/ATUSDT/2026-12-10/ATUSDT-trades-2026-12-10.zip` | 43822 | `a5aad68741ab` | — |
+| AT | Binance | spot | `ATUSDT` | individual trades | 2026-12-11 | `reports/orderbook-l2-1217/archives/binance/spot/trades/ATUSDT/2026-12-11/ATUSDT-trades-2026-12-11.zip` | 8195387 | `415168551ac1` | — |
+| AT | Gate | spot | `AT_USDT` | hourly full-L2 orderbook | 2026-12-10 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AT/2026-12-10/AT_USDT-2026121000.csv.gz` | 30564 | `fad21ae8a0d1` | — |
+| AT | Gate | spot | `AT_USDT` | hourly full-L2 orderbook | 2026-12-10 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AT/2026-12-10/AT_USDT-2026121001.csv.gz` | 32154 | `3f837560942f` | — |
+| AT | Gate | spot | `AT_USDT` | hourly full-L2 orderbook | 2026-12-10 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AT/2026-12-10/AT_USDT-2026121002.csv.gz` | 16302 | `c64c20a97a84` | — |
+| AT | Gate | spot | `AT_USDT` | hourly full-L2 orderbook | 2026-12-10 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AT/2026-12-10/AT_USDT-2026121003.csv.gz` | 35781 | `a73511d57b58` | — |
+| AT | Gate | spot | `AT_USDT` | hourly full-L2 orderbook | 2026-12-10 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AT/2026-12-10/AT_USDT-2026121004.csv.gz` | 18374 | `c5c749999f33` | — |
+| AT | Gate | spot | `AT_USDT` | hourly full-L2 orderbook | 2026-12-10 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AT/2026-12-10/AT_USDT-2026121005.csv.gz` | 26299 | `165e94c33d1c` | — |
+| AT | Gate | spot | `AT_USDT` | hourly full-L2 orderbook | 2026-12-10 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AT/2026-12-10/AT_USDT-2026121006.csv.gz` | 15305 | `f8d0ec9e52b6` | — |
+| AT | Gate | spot | `AT_USDT` | hourly full-L2 orderbook | 2026-12-10 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AT/2026-12-10/AT_USDT-2026121007.csv.gz` | 33703 | `8780235a7532` | — |
+| AT | Gate | spot | `AT_USDT` | hourly full-L2 orderbook | 2026-12-10 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AT/2026-12-10/AT_USDT-2026121008.csv.gz` | 29897 | `b495b9319be1` | — |
+| AT | Gate | spot | `AT_USDT` | hourly full-L2 orderbook | 2026-12-10 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AT/2026-12-10/AT_USDT-2026121009.csv.gz` | 36578 | `ddab0beb045b` | — |
+| AT | Gate | spot | `AT_USDT` | hourly full-L2 orderbook | 2026-12-10 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AT/2026-12-10/AT_USDT-2026121010.csv.gz` | 54651 | `a8599a6a8465` | — |
+| AT | Gate | spot | `AT_USDT` | hourly full-L2 orderbook | 2026-12-10 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AT/2026-12-10/AT_USDT-2026121011.csv.gz` | 33246 | `f39edb878d2e` | — |
+| AT | Gate | spot | `AT_USDT` | hourly full-L2 orderbook | 2026-12-10 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AT/2026-12-10/AT_USDT-2026121012.csv.gz` | 21541 | `b4166f1c1991` | — |
+| AT | Gate | spot | `AT_USDT` | hourly full-L2 orderbook | 2026-12-10 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AT/2026-12-10/AT_USDT-2026121013.csv.gz` | 26781 | `733e041d0286` | — |
+| AT | Gate | spot | `AT_USDT` | hourly full-L2 orderbook | 2026-12-10 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AT/2026-12-10/AT_USDT-2026121014.csv.gz` | 25308 | `9b23c680bc1f` | — |
+| AT | Gate | spot | `AT_USDT` | hourly full-L2 orderbook | 2026-12-10 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AT/2026-12-10/AT_USDT-2026121015.csv.gz` | 33642 | `9067c092d11b` | — |
+| AT | Gate | spot | `AT_USDT` | hourly full-L2 orderbook | 2026-12-10 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AT/2026-12-10/AT_USDT-2026121016.csv.gz` | 18456 | `7e73fe83f8c1` | — |
+| AT | Gate | spot | `AT_USDT` | hourly full-L2 orderbook | 2026-12-10 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AT/2026-12-10/AT_USDT-2026121017.csv.gz` | 15934 | `82b947a4b1cb` | — |
+| AT | Gate | spot | `AT_USDT` | hourly full-L2 orderbook | 2026-12-10 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AT/2026-12-10/AT_USDT-2026121018.csv.gz` | 20086 | `b8520c8c5ccc` | — |
+| AT | Gate | spot | `AT_USDT` | hourly full-L2 orderbook | 2026-12-10 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AT/2026-12-10/AT_USDT-2026121019.csv.gz` | 19772 | `c4db7b11e079` | — |
+| AT | Gate | spot | `AT_USDT` | hourly full-L2 orderbook | 2026-12-10 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AT/2026-12-10/AT_USDT-2026121020.csv.gz` | 15712 | `8c3c72407deb` | — |
+| AT | Gate | spot | `AT_USDT` | hourly full-L2 orderbook | 2026-12-10 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AT/2026-12-10/AT_USDT-2026121021.csv.gz` | 20637 | `b2b4f38ce7ff` | — |
+| AT | Gate | spot | `AT_USDT` | hourly full-L2 orderbook | 2026-12-10 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AT/2026-12-10/AT_USDT-2026121022.csv.gz` | 15615 | `a1b5f6834c27` | — |
+| AT | Gate | spot | `AT_USDT` | hourly full-L2 orderbook | 2026-12-10 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AT/2026-12-10/AT_USDT-2026121023.csv.gz` | 20092 | `b54767947abf` | — |
+| AT | Gate | spot | `AT_USDT` | depth summary | 2026-12-10 | — | — | — | HTTP 404; exact December archive key unavailable |
+| AT | Gate | spot | `AT_USDT` | individual trades | 2026-12-10 | — | — | — | HTTP 404; exact December archive key unavailable |
+| AT | Gate | spot | `AT_USDT` | hourly full-L2 orderbook | 2026-12-11 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AT/2026-12-11/AT_USDT-2026121100.csv.gz` | 29396 | `844eb00326cd` | — |
+| AT | Gate | spot | `AT_USDT` | hourly full-L2 orderbook | 2026-12-11 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AT/2026-12-11/AT_USDT-2026121101.csv.gz` | 45721 | `66ee894b8d58` | — |
+| AT | Gate | spot | `AT_USDT` | hourly full-L2 orderbook | 2026-12-11 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AT/2026-12-11/AT_USDT-2026121102.csv.gz` | 30525 | `7bcd21dc3b33` | — |
+| AT | Gate | spot | `AT_USDT` | hourly full-L2 orderbook | 2026-12-11 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AT/2026-12-11/AT_USDT-2026121103.csv.gz` | 23044 | `94b5b3a17f96` | — |
+| AT | Gate | spot | `AT_USDT` | hourly full-L2 orderbook | 2026-12-11 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AT/2026-12-11/AT_USDT-2026121104.csv.gz` | 24682 | `62d7345b9387` | — |
+| AT | Gate | spot | `AT_USDT` | hourly full-L2 orderbook | 2026-12-11 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AT/2026-12-11/AT_USDT-2026121105.csv.gz` | 338177 | `969df15cdd47` | — |
+| AT | Gate | spot | `AT_USDT` | hourly full-L2 orderbook | 2026-12-11 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AT/2026-12-11/AT_USDT-2026121106.csv.gz` | 864681 | `89a90bebaa3e` | — |
+| AT | Gate | spot | `AT_USDT` | hourly full-L2 orderbook | 2026-12-11 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AT/2026-12-11/AT_USDT-2026121107.csv.gz` | 2734330 | `c877afa45e7e` | — |
+| AT | Gate | spot | `AT_USDT` | hourly full-L2 orderbook | 2026-12-11 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AT/2026-12-11/AT_USDT-2026121108.csv.gz` | 4332197 | `a29aef0480d1` | — |
+| AT | Gate | spot | `AT_USDT` | hourly full-L2 orderbook | 2026-12-11 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AT/2026-12-11/AT_USDT-2026121109.csv.gz` | 4707052 | `97e4590d484c` | — |
+| AT | Gate | spot | `AT_USDT` | hourly full-L2 orderbook | 2026-12-11 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AT/2026-12-11/AT_USDT-2026121110.csv.gz` | 3329649 | `26011daf459e` | — |
+| AT | Gate | spot | `AT_USDT` | hourly full-L2 orderbook | 2026-12-11 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AT/2026-12-11/AT_USDT-2026121111.csv.gz` | 2673641 | `2d4738c7afc9` | — |
+| AT | Gate | spot | `AT_USDT` | hourly full-L2 orderbook | 2026-12-11 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AT/2026-12-11/AT_USDT-2026121112.csv.gz` | 5361061 | `b4c1c7a24ace` | — |
+| AT | Gate | spot | `AT_USDT` | hourly full-L2 orderbook | 2026-12-11 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AT/2026-12-11/AT_USDT-2026121113.csv.gz` | 7287743 | `484ba3137c98` | — |
+| AT | Gate | spot | `AT_USDT` | hourly full-L2 orderbook | 2026-12-11 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AT/2026-12-11/AT_USDT-2026121114.csv.gz` | 4544505 | `7e146a217efe` | — |
+| AT | Gate | spot | `AT_USDT` | hourly full-L2 orderbook | 2026-12-11 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AT/2026-12-11/AT_USDT-2026121115.csv.gz` | 4512140 | `51e4a2d96fd6` | — |
+| AT | Gate | spot | `AT_USDT` | hourly full-L2 orderbook | 2026-12-11 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AT/2026-12-11/AT_USDT-2026121116.csv.gz` | 3537136 | `4074315edcb1` | — |
+| AT | Gate | spot | `AT_USDT` | hourly full-L2 orderbook | 2026-12-11 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AT/2026-12-11/AT_USDT-2026121117.csv.gz` | 2035104 | `59143c52718e` | — |
+| AT | Gate | spot | `AT_USDT` | hourly full-L2 orderbook | 2026-12-11 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AT/2026-12-11/AT_USDT-2026121118.csv.gz` | 2066184 | `5dfe5bb5db45` | — |
+| AT | Gate | spot | `AT_USDT` | hourly full-L2 orderbook | 2026-12-11 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AT/2026-12-11/AT_USDT-2026121119.csv.gz` | 1775539 | `aaa513c85203` | — |
+| AT | Gate | spot | `AT_USDT` | hourly full-L2 orderbook | 2026-12-11 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AT/2026-12-11/AT_USDT-2026121120.csv.gz` | 2463677 | `a6fcffcc7dab` | — |
+| AT | Gate | spot | `AT_USDT` | hourly full-L2 orderbook | 2026-12-11 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AT/2026-12-11/AT_USDT-2026121121.csv.gz` | 2163884 | `e5be03a227a6` | — |
+| AT | Gate | spot | `AT_USDT` | hourly full-L2 orderbook | 2026-12-11 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AT/2026-12-11/AT_USDT-2026121122.csv.gz` | 2846657 | `c73ef63a123f` | — |
+| AT | Gate | spot | `AT_USDT` | hourly full-L2 orderbook | 2026-12-11 | `reports/orderbook-l2-1217/archives/gate/spot/orderbooks/AT/2026-12-11/AT_USDT-2026121123.csv.gz` | 5596856 | `a62aed265749` | — |
+| AT | Gate | spot | `AT_USDT` | depth summary | 2026-12-11 | — | — | — | HTTP 404; exact December archive key unavailable |
+| AT | Gate | spot | `AT_USDT` | individual trades | 2026-12-11 | — | — | — | HTTP 404; exact December archive key unavailable |
+| AT | KuCoin | futures | `ATUSDTM` | 50-level depth snapshot | 2026-12-10 | `reports/orderbook-l2-1217/archives/kucoin/futures/orderbooklv50/ATUSDTM/2026-12-10/ATUSDTM-orderbooklv50-2026-12-10.zip` | 4831640 | `1a0b278178dc` | — |
+| AT | KuCoin | futures | `ATUSDTM` | individual trades | 2026-12-10 | `reports/orderbook-l2-1217/archives/kucoin/futures/trades/ATUSDTM/2026-12-10/ATUSDTM-trades-2026-12-10.zip` | 15542 | `a03d9c1a8e96` | — |
+| AT | KuCoin | futures | `ATUSDTM` | 50-level depth snapshot | 2026-12-11 | `reports/orderbook-l2-1217/archives/kucoin/futures/orderbooklv50/ATUSDTM/2026-12-11/ATUSDTM-orderbooklv50-2026-12-11.zip` | 14574806 | `9e4c8c17b8ee` | — |
+| AT | KuCoin | futures | `ATUSDTM` | individual trades | 2026-12-11 | `reports/orderbook-l2-1217/archives/kucoin/futures/trades/ATUSDTM/2026-12-11/ATUSDTM-trades-2026-12-11.zip` | 527321 | `fc5083ea678f` | — |
+| AT | Binance | futures | `ATUSDT` | full L2 orderbook | 2026-12-10 | — | — | — | No dated historical book archive found in Binance Public Data |
+| AT | Binance | futures | `ATUSDT` | depth summary | 2026-12-10 | — | — | — | No dated historical book archive found in Binance Public Data |
+| AT | Binance | futures | `ATUSDT` | full L2 orderbook | 2026-12-11 | — | — | — | No dated historical book archive found in Binance Public Data |
+| AT | Binance | futures | `ATUSDT` | depth summary | 2026-12-11 | — | — | — | No dated historical book archive found in Binance Public Data |
+| AT | Binance | spot | `ATUSDT` | full L2 orderbook | 2026-12-10 | — | — | — | No dated historical book archive found in Binance Public Data |
+| AT | Binance | spot | `ATUSDT` | depth summary | 2026-12-10 | — | — | — | No dated historical book archive found in Binance Public Data |
+| AT | Binance | spot | `ATUSDT` | full L2 orderbook | 2026-12-11 | — | — | — | No dated historical book archive found in Binance Public Data |
+| AT | Binance | spot | `ATUSDT` | depth summary | 2026-12-11 | — | — | — | No dated historical book archive found in Binance Public Data |
 <!-- FILE_ROWS -->
 
 ## Per-coin venue coverage
@@ -943,4 +1011,16 @@ The table records every matching venue/market combination from the saved support
 | NOT | OKX | spot | 2026-12-16, 2026-12-17 | Historical L2/trade archives advertised, but no direct anonymous file path verified; skipped. |
 | NOT | Upbit | spot | 2026-12-16, 2026-12-17 | Historical trades advertised; no direct file path verified and no orderbook archive listed. |
 | NOT | Upbit | spot | 2026-12-16, 2026-12-17 | Historical trades advertised; no direct file path verified and no orderbook archive listed. |
+| AT | Aster | futures | 2026-12-10, 2026-12-11 | No public downloadable archive found in developer docs. |
+| AT | Binance | futures | 2026-12-10, 2026-12-11 | individual trades 2026-12-10: 1 file(s); individual trades 2026-12-11: 1 file(s); no L2/depth archive found |
+| AT | BingX | futures | 2026-12-10, 2026-12-11 | No downloadable historical L2/depth/trade archive found. |
+| AT | Bitget | futures | 2026-12-10, 2026-12-11 | Download center requires login; skipped. |
+| AT | Bitunix | futures | 2026-12-10, 2026-12-11 | No public downloadable archive found. |
+| AT | Bybit | futures | 2026-12-10, 2026-12-11 | Historical download is advertised, but no direct anonymous file path verified; skipped. |
+| AT | Gate | futures | 2026-12-10, 2026-12-11 | futures archive keys tested returned 404 |
+| AT | KuCoin | futures | 2026-12-10, 2026-12-11 | 50-level depth snapshot 2026-12-10: 1 file(s); 50-level depth snapshot 2026-12-11: 1 file(s); individual trades 2026-12-10: 1 file(s); individual trades 2026-12-11: 1 file(s); no raw incremental L2 archive found |
+| AT | MEXC | futures | 2026-12-10, 2026-12-11 | Historical spot data advertised, but no direct public file path verified; no futures archive verified. |
+| AT | OKX | futures | 2026-12-10, 2026-12-11 | Historical L2/trade archives advertised, but no direct anonymous file path verified; skipped. |
+| AT | Binance | spot | 2026-12-10, 2026-12-11 | individual trades 2026-12-10: 1 file(s); individual trades 2026-12-11: 1 file(s); no L2/depth archive found |
+| AT | Gate | spot | 2026-12-10, 2026-12-11 | hourly full-L2 orderbook 2026-12-10: 24 file(s); hourly full-L2 orderbook 2026-12-11: 24 file(s); spot hourly orderbooks checked per UTC hour; no summary/trade December keys |
 <!-- VENUE_ROWS -->
