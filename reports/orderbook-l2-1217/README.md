@@ -419,6 +419,16 @@ Files are listed individually. `SHA-256 (12)` is the first 12 hexadecimal charac
 | POWER | Binance | futures | `POWERUSDT` | depth summary | 2026-12-14 | — | — | — | No dated historical book archive found in Binance Public Data |
 | POWER | Binance | futures | `POWERUSDT` | full L2 orderbook | 2026-12-15 | — | — | — | No dated historical book archive found in Binance Public Data |
 | POWER | Binance | futures | `POWERUSDT` | depth summary | 2026-12-15 | — | — | — | No dated historical book archive found in Binance Public Data |
+| BASED | Binance | futures | `BASEDUSDT` | individual trades | 2026-12-14 | `reports/orderbook-l2-1217/archives/binance/futures/trades/BASEDUSDT/2026-12-14/BASEDUSDT-trades-2026-12-14.zip` | 990287 | `4ab31ddca36d` | — |
+| BASED | Binance | futures | `BASEDUSDT` | individual trades | 2026-12-15 | `reports/orderbook-l2-1217/archives/binance/futures/trades/BASEDUSDT/2026-12-15/BASEDUSDT-trades-2026-12-15.zip` | 3628597 | `01b4e72b566a` | — |
+| BASED | KuCoin | futures | `BASEDUSDTM` | 50-level depth snapshot | 2026-12-14 | `reports/orderbook-l2-1217/archives/kucoin/futures/orderbooklv50/BASEDUSDTM/2026-12-14/BASEDUSDTM-orderbooklv50-2026-12-14.zip` | 8507646 | `5925f7a9012c` | — |
+| BASED | KuCoin | futures | `BASEDUSDTM` | individual trades | 2026-12-14 | `reports/orderbook-l2-1217/archives/kucoin/futures/trades/BASEDUSDTM/2026-12-14/BASEDUSDTM-trades-2026-12-14.zip` | 233192 | `fe5b6537dc4d` | — |
+| BASED | KuCoin | futures | `BASEDUSDTM` | 50-level depth snapshot | 2026-12-15 | `reports/orderbook-l2-1217/archives/kucoin/futures/orderbooklv50/BASEDUSDTM/2026-12-15/BASEDUSDTM-orderbooklv50-2026-12-15.zip` | 10719268 | `50d1db376c77` | — |
+| BASED | KuCoin | futures | `BASEDUSDTM` | individual trades | 2026-12-15 | `reports/orderbook-l2-1217/archives/kucoin/futures/trades/BASEDUSDTM/2026-12-15/BASEDUSDTM-trades-2026-12-15.zip` | 273748 | `a1eae2d1e76d` | — |
+| BASED | Binance | futures | `BASEDUSDT` | full L2 orderbook | 2026-12-14 | — | — | — | No dated historical book archive found in Binance Public Data |
+| BASED | Binance | futures | `BASEDUSDT` | depth summary | 2026-12-14 | — | — | — | No dated historical book archive found in Binance Public Data |
+| BASED | Binance | futures | `BASEDUSDT` | full L2 orderbook | 2026-12-15 | — | — | — | No dated historical book archive found in Binance Public Data |
+| BASED | Binance | futures | `BASEDUSDT` | depth summary | 2026-12-15 | — | — | — | No dated historical book archive found in Binance Public Data |
 <!-- FILE_ROWS -->
 
 ## Per-coin venue coverage
@@ -524,4 +534,25 @@ The table records every matching venue/market combination from the saved support
 | POWER | Binance Alpha | spot | 2026-12-14, 2026-12-15 | No bulk archive; API endpoints only. |
 | POWER | Bitget | spot | 2026-12-14, 2026-12-15 | Download center requires login; skipped. |
 | POWER | Gate | spot | 2026-12-14, 2026-12-15 | hourly full-L2 orderbook 2026-12-14: 24 file(s); hourly full-L2 orderbook 2026-12-15: 24 file(s); spot hourly orderbooks checked per UTC hour; no summary/trade December keys |
+| BASED | Aster | futures | 2026-12-14, 2026-12-15 | No public downloadable archive found in developer docs. |
+| BASED | Binance | futures | 2026-12-14, 2026-12-15 | individual trades 2026-12-14: 1 file(s); individual trades 2026-12-15: 1 file(s); no L2/depth archive found |
+| BASED | BingX | futures | 2026-12-14, 2026-12-15 | No downloadable historical L2/depth/trade archive found. |
+| BASED | Bitget | futures | 2026-12-14, 2026-12-15 | Download center requires login; skipped. |
+| BASED | Bitunix | futures | 2026-12-14, 2026-12-15 | No public downloadable archive found. |
+| BASED | Bybit | futures | 2026-12-14, 2026-12-15 | Historical download is advertised, but no direct anonymous file path verified; skipped. |
+| BASED | Crypto.com | futures | 2026-12-14, 2026-12-15 | No public downloadable historical archive found. |
+| BASED | Extended | futures | 2026-12-14, 2026-12-15 | No public downloadable archive found. |
+| BASED | Gate | futures | 2026-12-14, 2026-12-15 | futures archive keys tested returned 404 |
+| BASED | Hotcoin | futures | 2026-12-14, 2026-12-15 | No public downloadable archive found. |
+| BASED | KuCoin | futures | 2026-12-14, 2026-12-15 | 50-level depth snapshot 2026-12-14: 1 file(s); 50-level depth snapshot 2026-12-15: 1 file(s); individual trades 2026-12-14: 1 file(s); individual trades 2026-12-15: 1 file(s); no raw incremental L2 archive found |
+| BASED | LBank | futures | 2026-12-14, 2026-12-15 | No public downloadable archive found. |
+| BASED | MEXC | futures | 2026-12-14, 2026-12-15 | Historical spot data advertised, but no direct public file path verified; no futures archive verified. |
+| BASED | OKX | futures | 2026-12-14, 2026-12-15 | Historical L2/trade archives advertised, but no direct anonymous file path verified; skipped. |
+| BASED | WhiteBIT | futures | 2026-12-14, 2026-12-15 | 10-minute snapshot/trade pages advertised; no direct download file path verified. |
+| BASED | Binance Alpha | spot | 2026-12-14, 2026-12-15 | No bulk archive; API endpoints only. |
+| BASED | Binance Alpha | spot | 2026-12-14, 2026-12-15 | No bulk archive; API endpoints only. |
+| BASED | Bybit | spot | 2026-12-14, 2026-12-15 | Historical download is advertised, but no direct anonymous file path verified; skipped. |
+| BASED | Crypto.com | spot | 2026-12-14, 2026-12-15 | No public downloadable historical archive found. |
+| BASED | Kraken | spot | 2026-12-14, 2026-12-15 | Trade archive cutoff 2026-09-30; requested dates are not covered; no historical book files. |
+| BASED | OKX | spot | 2026-12-14, 2026-12-15 | Historical L2/trade archives advertised, but no direct anonymous file path verified; skipped. |
 <!-- VENUE_ROWS -->
