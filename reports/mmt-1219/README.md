@@ -193,3 +193,302 @@ SHA-256 указан первыми 12 hex-символами. README исклю
 - Futures: Aster: MMTUSDT; Binance: MMTUSDT; BingX: MMT-USDT; Bitget: MMTUSDT_UMCBL; Bitunix: MMTUSDT; Bybit: MMTUSDT; Gate: MMT_USDT; KuCoin: MMTUSDTM; LBank: MMTUSDT; MEXC: MMT_USDT; OKX: MMT-USDT-SWAP; WhiteBIT: MMT_PERP.
 - Spot: Binance: MMTUSDT; Bitget: MMTUSDT; Bybit: MMTUSDT; Gate: MMT_USDT; OKX: MMT-USDT; Upbit: MMT-USDT; Upbit: MMT-KRW.
 
+## RESOLV / ETCHY — CoinGlass 1m and market-cap check
+
+- Окно CoinGlass UTC: `2026-12-18T12:00:00Z` – `2026-12-20T05:49:34.926661Z`; interval `1m`; конец зафиксирован перед первым запросом.
+- Ключ CoinGlass использовался только в HTTP-заголовке и не записывался; сохранённые тела проверялись на замену ключа на `[REDACTED]`.
+- Источник пар: живые ответы `supported-exchange-pairs`; полные исходные ответы сохранены в каждом JSONL как `supported_exchange_pairs_snapshot`.
+
+#### Файлы и реальные счётчики
+
+| Монета | Пары futures / spot | История: запросы | JSONL: запросы в файле | Записи = строки | Строки данных | Пустые ответы | Ошибки финальных ответов | Размер, байт | SHA-256 (12) |
+|---|---:|---:|---:|---:|---:|---:|---|---:|---|
+| RESOLV | 13 / 5 | 480 | 482 | 485 | 342867 | 49 | HTTP 200 / API 400: 6 | 6510597 | `d14836b153cd` |
+
+- RESOLV фактический timestamp данных: `2026-12-18T12:00:00Z` – `2026-12-20T05:49:00Z`.
+| ETCHY | 2 / 0 | 94 | 96 | 96 | 51554 | 25 | HTTP 200 / API 400: 6 | 799390 | `25597918f524` |
+
+- ETCHY фактический timestamp данных: `2026-12-18T12:00:00Z` – `2026-12-20T05:49:00Z`.
+
+- Итого по файлам: 574 уникальных history-запросов, 578 уникальных запросов, представленных в файлах, 581 JSONL-записей/строк и 394421 строк данных. Два снимка supported-pairs продублированы в обоих файлах.
+
+В каждой JSONL-строке находится одна попытка запроса и её сырой ответ; повторные попытки остаются отдельными строками. Поддерживаемые пары записаны в обоих файлах для локальной проверяемости; поэтому пара-снимки повторяются между файлами.
+
+#### Поддерживаемые пары по биржам
+
+##### RESOLV
+- **futures: 13 точных пар.**
+  - Aster: `RESOLVUSDT (USDT)`
+  - Binance: `RESOLVUSDT (USDT)`
+  - BingX: `RESOLV-USDT (USDT)`
+  - Bitget: `RESOLVUSDT_UMCBL (USDT)`
+  - Bitunix: `RESOLVUSDT (USDT)`
+  - Bybit: `RESOLVPERP (USDC)`
+  - Deribit: `RESOLV_USDC-PERPETUAL (USDC)`
+  - Gate: `RESOLV_USDT (USDT)`
+  - Hyperliquid: `RESOLV-USD (USD)`
+  - KuCoin: `RESOLVUSDTM (USDT)`
+  - LBank: `RESOLVUSDT (USDT)`
+  - MEXC: `RESOLV_USDT (USDT)`
+  - OKX: `RESOLV-USDT-SWAP (USDT)`
+- **spot: 5 точных пар.**
+  - Binance: `RESOLVUSDT (USDT)`
+  - Bitget: `RESOLVUSDT (USDT)`
+  - Bybit: `RESOLVUSDT (USDT)`
+  - Gate: `RESOLV_USDT (USDT)`
+  - OKX: `RESOLV-USDT (USDT)`
+
+##### ETCHY
+- **futures: 2 точных пар.**
+  - BingX: `ETCHY-USDT (USDT)`
+  - MEXC: `ETCHY_USDT (USDT)`
+- **spot: 0 точных пар.**
+  - CoinGlass supported-pairs ответ: HTTP 200, API code `0`; совпадений по точному `base_asset=ETCHY` нет, полный ответ находится в `etchy.jsonl.gz`.
+
+#### Серии CoinGlass
+
+| Монета | Рынок | Набор | Область / range / state | Запросы | Строки данных | Пустые | Ошибки | Повторы |
+|---|---|---|---|---:|---:|---:|---|---:|
+| RESOLV | futures | `large_limit_order_history` | Aster / state=2 | 1 | 0 | 1 | нет | 0 |
+| RESOLV | futures | `large_limit_order_history` | Aster / state=3 | 1 | 0 | 1 | нет | 0 |
+| RESOLV | futures | `liquidation_usd` | Aster | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `open_interest_ohlc_usd` | Aster | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `orderbook_ask_bids` | Aster / r=1 | 3 | 2072 | 0 | нет | 0 |
+| RESOLV | futures | `orderbook_ask_bids` | Aster / r=10 | 3 | 2072 | 0 | нет | 0 |
+| RESOLV | futures | `orderbook_ask_bids` | Aster / r=2 | 3 | 2072 | 0 | нет | 0 |
+| RESOLV | futures | `orderbook_ask_bids` | Aster / r=5 | 3 | 2072 | 0 | нет | 0 |
+| RESOLV | futures | `price_ohlc` | Aster | 3 | 2126 | 0 | нет | 0 |
+| RESOLV | futures | `taker_buy_sell_usd` | Aster | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `large_limit_order_history` | Binance / state=2 | 1 | 181 | 0 | нет | 0 |
+| RESOLV | futures | `large_limit_order_history` | Binance / state=3 | 1 | 59 | 0 | нет | 0 |
+| RESOLV | futures | `liquidation_usd` | Binance | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `open_interest_ohlc_usd` | Binance | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `orderbook_ask_bids` | Binance / r=1 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `orderbook_ask_bids` | Binance / r=10 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `orderbook_ask_bids` | Binance / r=2 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `orderbook_ask_bids` | Binance / r=5 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `price_ohlc` | Binance | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `taker_buy_sell_usd` | Binance | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `large_limit_order_history` | BingX / state=2 | 1 | 0 | 1 | нет | 0 |
+| RESOLV | futures | `large_limit_order_history` | BingX / state=3 | 1 | 1000 | 0 | нет | 0 |
+| RESOLV | futures | `liquidation_usd` | BingX | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `open_interest_ohlc_usd` | BingX | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `orderbook_ask_bids` | BingX / r=1 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `orderbook_ask_bids` | BingX / r=10 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `orderbook_ask_bids` | BingX / r=2 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `orderbook_ask_bids` | BingX / r=5 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `price_ohlc` | BingX | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `taker_buy_sell_usd` | BingX | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `large_limit_order_history` | Bitget / state=2 | 1 | 0 | 1 | нет | 0 |
+| RESOLV | futures | `large_limit_order_history` | Bitget / state=3 | 1 | 0 | 1 | нет | 0 |
+| RESOLV | futures | `liquidation_usd` | Bitget | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `open_interest_ohlc_usd` | Bitget | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `orderbook_ask_bids` | Bitget / r=1 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `orderbook_ask_bids` | Bitget / r=10 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `orderbook_ask_bids` | Bitget / r=2 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `orderbook_ask_bids` | Bitget / r=5 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `price_ohlc` | Bitget | 3 | 2497 | 0 | нет | 0 |
+| RESOLV | futures | `taker_buy_sell_usd` | Bitget | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `large_limit_order_history` | Bitunix / state=2 | 1 | 0 | 1 | нет | 0 |
+| RESOLV | futures | `large_limit_order_history` | Bitunix / state=3 | 1 | 1000 | 0 | нет | 0 |
+| RESOLV | futures | `liquidation_usd` | Bitunix | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `open_interest_ohlc_usd` | Bitunix | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `orderbook_ask_bids` | Bitunix / r=1 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `orderbook_ask_bids` | Bitunix / r=10 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `orderbook_ask_bids` | Bitunix / r=2 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `orderbook_ask_bids` | Bitunix / r=5 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `price_ohlc` | Bitunix | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `taker_buy_sell_usd` | Bitunix | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `large_limit_order_history` | Bybit / state=2 | 1 | 0 | 1 | нет | 0 |
+| RESOLV | futures | `large_limit_order_history` | Bybit / state=3 | 1 | 0 | 1 | нет | 0 |
+| RESOLV | futures | `liquidation_usd` | Bybit | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `open_interest_ohlc_usd` | Bybit | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `orderbook_ask_bids` | Bybit / r=1 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `orderbook_ask_bids` | Bybit / r=10 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `orderbook_ask_bids` | Bybit / r=2 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `orderbook_ask_bids` | Bybit / r=5 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `price_ohlc` | Bybit | 3 | 2405 | 0 | нет | 0 |
+| RESOLV | futures | `taker_buy_sell_usd` | Bybit | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `large_limit_order_history` | Deribit / state=2 | 1 | 0 | 1 | нет | 0 |
+| RESOLV | futures | `large_limit_order_history` | Deribit / state=3 | 1 | 0 | 1 | нет | 0 |
+| RESOLV | futures | `liquidation_usd` | Deribit | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `open_interest_ohlc_usd` | Deribit | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `orderbook_ask_bids` | Deribit / r=1 | 3 | 0 | 3 | нет | 0 |
+| RESOLV | futures | `orderbook_ask_bids` | Deribit / r=10 | 3 | 0 | 3 | нет | 0 |
+| RESOLV | futures | `orderbook_ask_bids` | Deribit / r=2 | 3 | 0 | 3 | нет | 0 |
+| RESOLV | futures | `orderbook_ask_bids` | Deribit / r=5 | 3 | 0 | 3 | нет | 0 |
+| RESOLV | futures | `price_ohlc` | Deribit | 3 | 2361 | 0 | нет | 0 |
+| RESOLV | futures | `taker_buy_sell_usd` | Deribit | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `large_limit_order_history` | Gate / state=2 | 1 | 0 | 1 | нет | 0 |
+| RESOLV | futures | `large_limit_order_history` | Gate / state=3 | 1 | 0 | 1 | нет | 0 |
+| RESOLV | futures | `liquidation_usd` | Gate | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `open_interest_ohlc_usd` | Gate | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `orderbook_ask_bids` | Gate / r=1 | 3 | 121 | 2 | нет | 0 |
+| RESOLV | futures | `orderbook_ask_bids` | Gate / r=10 | 3 | 121 | 2 | нет | 0 |
+| RESOLV | futures | `orderbook_ask_bids` | Gate / r=2 | 3 | 121 | 2 | нет | 0 |
+| RESOLV | futures | `orderbook_ask_bids` | Gate / r=5 | 3 | 121 | 2 | нет | 0 |
+| RESOLV | futures | `price_ohlc` | Gate | 3 | 2505 | 0 | нет | 0 |
+| RESOLV | futures | `taker_buy_sell_usd` | Gate | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `large_limit_order_history` | Hyperliquid / state=2 | 1 | 0 | 1 | нет | 0 |
+| RESOLV | futures | `large_limit_order_history` | Hyperliquid / state=3 | 1 | 106 | 0 | нет | 0 |
+| RESOLV | futures | `liquidation_usd` | Hyperliquid | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `open_interest_ohlc_usd` | Hyperliquid | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `orderbook_ask_bids` | Hyperliquid / r=1 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `orderbook_ask_bids` | Hyperliquid / r=10 | 3 | 2510 | 0 | нет | 2 |
+| RESOLV | futures | `orderbook_ask_bids` | Hyperliquid / r=2 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `orderbook_ask_bids` | Hyperliquid / r=5 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `price_ohlc` | Hyperliquid | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `taker_buy_sell_usd` | Hyperliquid | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `large_limit_order_history` | KuCoin / state=2 | 1 | 0 | 1 | нет | 0 |
+| RESOLV | futures | `large_limit_order_history` | KuCoin / state=3 | 1 | 0 | 1 | нет | 0 |
+| RESOLV | futures | `liquidation_usd` | KuCoin | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `open_interest_ohlc_usd` | KuCoin | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `orderbook_ask_bids` | KuCoin / r=1 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `orderbook_ask_bids` | KuCoin / r=10 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `orderbook_ask_bids` | KuCoin / r=2 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `orderbook_ask_bids` | KuCoin / r=5 | 3 | 2510 | 0 | нет | 1 |
+| RESOLV | futures | `price_ohlc` | KuCoin | 3 | 2506 | 0 | нет | 0 |
+| RESOLV | futures | `taker_buy_sell_usd` | KuCoin | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `large_limit_order_history` | LBank / state=2 | 1 | 0 | 1 | нет | 0 |
+| RESOLV | futures | `large_limit_order_history` | LBank / state=3 | 1 | 1000 | 0 | нет | 0 |
+| RESOLV | futures | `liquidation_usd` | LBank | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `open_interest_ohlc_usd` | LBank | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `orderbook_ask_bids` | LBank / r=1 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `orderbook_ask_bids` | LBank / r=10 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `orderbook_ask_bids` | LBank / r=2 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `orderbook_ask_bids` | LBank / r=5 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `price_ohlc` | LBank | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `taker_buy_sell_usd` | LBank | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `large_limit_order_history` | MEXC / state=2 | 1 | 0 | 1 | нет | 0 |
+| RESOLV | futures | `large_limit_order_history` | MEXC / state=3 | 1 | 1000 | 0 | нет | 0 |
+| RESOLV | futures | `liquidation_usd` | MEXC | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `open_interest_ohlc_usd` | MEXC | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `orderbook_ask_bids` | MEXC / r=1 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `orderbook_ask_bids` | MEXC / r=10 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `orderbook_ask_bids` | MEXC / r=2 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `orderbook_ask_bids` | MEXC / r=5 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `price_ohlc` | MEXC | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `taker_buy_sell_usd` | MEXC | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `large_limit_order_history` | OKX / state=2 | 1 | 0 | 1 | нет | 0 |
+| RESOLV | futures | `large_limit_order_history` | OKX / state=3 | 1 | 0 | 1 | нет | 0 |
+| RESOLV | futures | `liquidation_usd` | OKX | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `open_interest_ohlc_usd` | OKX | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `orderbook_ask_bids` | OKX / r=1 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `orderbook_ask_bids` | OKX / r=10 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `orderbook_ask_bids` | OKX / r=2 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `orderbook_ask_bids` | OKX / r=5 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `price_ohlc` | OKX | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `taker_buy_sell_usd` | OKX | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `liquidation_aggregated_usd` | aggregated | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `open_interest_aggregated_usd` | aggregated | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `orderbook_aggregated_ask_bids` | aggregated / r=1 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `orderbook_aggregated_ask_bids` | aggregated / r=10 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `orderbook_aggregated_ask_bids` | aggregated / r=2 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `orderbook_aggregated_ask_bids` | aggregated / r=5 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | futures | `price_ohlc_aggregated_probe` | aggregated | 3 | 0 | 0 | HTTP 200 / API 400: 3 | 0 |
+| RESOLV | futures | `taker_buy_sell_aggregated_usd` | aggregated | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | spot | `large_limit_order_history` | Binance / state=2 | 1 | 0 | 1 | нет | 0 |
+| RESOLV | spot | `large_limit_order_history` | Binance / state=3 | 1 | 0 | 1 | нет | 0 |
+| RESOLV | spot | `orderbook_ask_bids` | Binance / r=1 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | spot | `orderbook_ask_bids` | Binance / r=10 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | spot | `orderbook_ask_bids` | Binance / r=2 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | spot | `orderbook_ask_bids` | Binance / r=5 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | spot | `price_ohlc` | Binance | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | spot | `taker_buy_sell_usd` | Binance | 3 | 1685 | 0 | нет | 0 |
+| RESOLV | spot | `large_limit_order_history` | Bitget / state=2 | 1 | 0 | 1 | нет | 0 |
+| RESOLV | spot | `large_limit_order_history` | Bitget / state=3 | 1 | 0 | 1 | нет | 0 |
+| RESOLV | spot | `orderbook_ask_bids` | Bitget / r=1 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | spot | `orderbook_ask_bids` | Bitget / r=10 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | spot | `orderbook_ask_bids` | Bitget / r=2 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | spot | `orderbook_ask_bids` | Bitget / r=5 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | spot | `price_ohlc` | Bitget | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | spot | `taker_buy_sell_usd` | Bitget | 3 | 555 | 0 | нет | 0 |
+| RESOLV | spot | `large_limit_order_history` | Bybit / state=2 | 1 | 0 | 1 | нет | 0 |
+| RESOLV | spot | `large_limit_order_history` | Bybit / state=3 | 1 | 0 | 1 | нет | 0 |
+| RESOLV | spot | `orderbook_ask_bids` | Bybit / r=1 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | spot | `orderbook_ask_bids` | Bybit / r=10 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | spot | `orderbook_ask_bids` | Bybit / r=2 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | spot | `orderbook_ask_bids` | Bybit / r=5 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | spot | `price_ohlc` | Bybit | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | spot | `taker_buy_sell_usd` | Bybit | 3 | 1740 | 0 | нет | 0 |
+| RESOLV | spot | `large_limit_order_history` | Gate / state=2 | 1 | 0 | 1 | нет | 0 |
+| RESOLV | spot | `large_limit_order_history` | Gate / state=3 | 1 | 0 | 1 | нет | 0 |
+| RESOLV | spot | `orderbook_ask_bids` | Gate / r=1 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | spot | `orderbook_ask_bids` | Gate / r=10 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | spot | `orderbook_ask_bids` | Gate / r=2 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | spot | `orderbook_ask_bids` | Gate / r=5 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | spot | `price_ohlc` | Gate | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | spot | `taker_buy_sell_usd` | Gate | 3 | 632 | 0 | нет | 0 |
+| RESOLV | spot | `large_limit_order_history` | OKX / state=2 | 1 | 0 | 1 | нет | 0 |
+| RESOLV | spot | `large_limit_order_history` | OKX / state=3 | 1 | 0 | 1 | нет | 0 |
+| RESOLV | spot | `orderbook_ask_bids` | OKX / r=1 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | spot | `orderbook_ask_bids` | OKX / r=10 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | spot | `orderbook_ask_bids` | OKX / r=2 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | spot | `orderbook_ask_bids` | OKX / r=5 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | spot | `price_ohlc` | OKX | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | spot | `taker_buy_sell_usd` | OKX | 3 | 2007 | 0 | нет | 0 |
+| RESOLV | spot | `orderbook_aggregated_ask_bids` | aggregated / r=1 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | spot | `orderbook_aggregated_ask_bids` | aggregated / r=10 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | spot | `orderbook_aggregated_ask_bids` | aggregated / r=2 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | spot | `orderbook_aggregated_ask_bids` | aggregated / r=5 | 3 | 2510 | 0 | нет | 0 |
+| RESOLV | spot | `price_ohlc_aggregated_probe` | aggregated | 3 | 0 | 0 | HTTP 200 / API 400: 3 | 0 |
+| RESOLV | spot | `taker_buy_sell_aggregated_usd` | aggregated | 3 | 2510 | 0 | нет | 0 |
+| ETCHY | futures | `large_limit_order_history` | BingX / state=2 | 1 | 0 | 1 | нет | 0 |
+| ETCHY | futures | `large_limit_order_history` | BingX / state=3 | 1 | 0 | 1 | нет | 0 |
+| ETCHY | futures | `liquidation_usd` | BingX | 3 | 2510 | 0 | нет | 0 |
+| ETCHY | futures | `open_interest_ohlc_usd` | BingX | 3 | 2510 | 0 | нет | 0 |
+| ETCHY | futures | `orderbook_ask_bids` | BingX / r=1 | 3 | 2230 | 0 | нет | 0 |
+| ETCHY | futures | `orderbook_ask_bids` | BingX / r=10 | 3 | 2230 | 0 | нет | 0 |
+| ETCHY | futures | `orderbook_ask_bids` | BingX / r=2 | 3 | 2230 | 0 | нет | 0 |
+| ETCHY | futures | `orderbook_ask_bids` | BingX / r=5 | 3 | 2230 | 0 | нет | 0 |
+| ETCHY | futures | `price_ohlc` | BingX | 3 | 0 | 3 | нет | 0 |
+| ETCHY | futures | `taker_buy_sell_usd` | BingX | 3 | 2510 | 0 | нет | 0 |
+| ETCHY | futures | `large_limit_order_history` | MEXC / state=2 | 1 | 0 | 1 | нет | 0 |
+| ETCHY | futures | `large_limit_order_history` | MEXC / state=3 | 1 | 0 | 1 | нет | 0 |
+| ETCHY | futures | `liquidation_usd` | MEXC | 3 | 2510 | 0 | нет | 0 |
+| ETCHY | futures | `open_interest_ohlc_usd` | MEXC | 3 | 2510 | 0 | нет | 0 |
+| ETCHY | futures | `orderbook_ask_bids` | MEXC / r=1 | 3 | 2501 | 0 | нет | 0 |
+| ETCHY | futures | `orderbook_ask_bids` | MEXC / r=10 | 3 | 2501 | 0 | нет | 0 |
+| ETCHY | futures | `orderbook_ask_bids` | MEXC / r=2 | 3 | 2501 | 0 | нет | 0 |
+| ETCHY | futures | `orderbook_ask_bids` | MEXC / r=5 | 3 | 2501 | 0 | нет | 0 |
+| ETCHY | futures | `price_ohlc` | MEXC | 3 | 2510 | 0 | нет | 0 |
+| ETCHY | futures | `taker_buy_sell_usd` | MEXC | 3 | 2510 | 0 | нет | 0 |
+| ETCHY | futures | `liquidation_aggregated_usd` | aggregated | 3 | 0 | 3 | нет | 0 |
+| ETCHY | futures | `open_interest_aggregated_usd` | aggregated | 3 | 2510 | 0 | нет | 0 |
+| ETCHY | futures | `orderbook_aggregated_ask_bids` | aggregated / r=1 | 3 | 2510 | 0 | нет | 0 |
+| ETCHY | futures | `orderbook_aggregated_ask_bids` | aggregated / r=10 | 3 | 2510 | 0 | нет | 0 |
+| ETCHY | futures | `orderbook_aggregated_ask_bids` | aggregated / r=2 | 3 | 2510 | 0 | нет | 0 |
+| ETCHY | futures | `orderbook_aggregated_ask_bids` | aggregated / r=5 | 3 | 2510 | 0 | нет | 0 |
+| ETCHY | futures | `price_ohlc_aggregated_probe` | aggregated | 3 | 0 | 0 | HTTP 200 / API 400: 3 | 0 |
+| ETCHY | futures | `taker_buy_sell_aggregated_usd` | aggregated | 3 | 2510 | 0 | нет | 0 |
+| ETCHY | spot | `orderbook_aggregated_ask_bids` | aggregated / r=1 | 3 | 0 | 3 | нет | 0 |
+| ETCHY | spot | `orderbook_aggregated_ask_bids` | aggregated / r=10 | 3 | 0 | 3 | нет | 0 |
+| ETCHY | spot | `orderbook_aggregated_ask_bids` | aggregated / r=2 | 3 | 0 | 3 | нет | 0 |
+| ETCHY | spot | `orderbook_aggregated_ask_bids` | aggregated / r=5 | 3 | 0 | 3 | нет | 0 |
+| ETCHY | spot | `price_ohlc_aggregated_probe` | aggregated | 3 | 0 | 0 | HTTP 200 / API 400: 3 | 0 |
+| ETCHY | spot | `taker_buy_sell_aggregated_usd` | aggregated | 3 | 0 | 3 | нет | 0 |
+
+- Финальные ответы с ошибками: HTTP 200 / API 400: 12.
+- Повторные ответы с кодами: HTTP 200 / API 429: 3.
+- `api-key-max-limit` в ответах: 300.
+- CoinGlass не предоставляет отдельные spot OI и spot liquidation серии; эти серии запрашиваются только для futures.
+
+#### Ошибки финальных ответов
+
+| Монета | Рынок | Биржа / область | Набор | HTTP | API code | Число | Сообщение API |
+|---|---|---|---|---:|---:|---:|---|
+| ETCHY | futures | aggregated | `price_ohlc_aggregated_probe` | 200 | 400 | 3 | The requested pair does not exist on the exchange. Please check the documentation to view supported exchanges and trading pairs: https://docs.coinglass.com/reference/instruments or https://docs.coinglass.com/reference/spot-suported-exchange-pairs |
+| ETCHY | spot | aggregated | `price_ohlc_aggregated_probe` | 200 | 400 | 3 | The requested pair does not exist on the exchange. Please check the documentation to view supported exchanges and trading pairs: https://docs.coinglass.com/reference/instruments or https://docs.coinglass.com/reference/spot-suported-exchange-pairs |
+| RESOLV | futures | aggregated | `price_ohlc_aggregated_probe` | 200 | 400 | 3 | The requested pair does not exist on the exchange. Please check the documentation to view supported exchanges and trading pairs: https://docs.coinglass.com/reference/instruments or https://docs.coinglass.com/reference/spot-suported-exchange-pairs |
+| RESOLV | spot | aggregated | `price_ohlc_aggregated_probe` | 200 | 400 | 3 | The requested pair does not exist on the exchange. Please check the documentation to view supported exchanges and trading pairs: https://docs.coinglass.com/reference/instruments or https://docs.coinglass.com/reference/spot-suported-exchange-pairs |
+
+### CoinGecko circulating market cap
+
+| Монета | Дата UTC | CoinGecko id | Market cap, USD | CoinGecko price, USD | Цена CoinGecko UTC | Market cap UTC | Цена сравнения, USD | Источник цены | Время цены UTC | Расхождение |
+|---|---|---|---:|---:|---|---|---:|---|---|---:|
+| RESOLV | 2026-12-19 | `resolv` | 5031434.76125763 | 0.00956038522949475 | 2026-12-19T00:00:00Z | 2026-12-19T00:00:00Z | 0.00957 | CoinGlass Binance spot | 2026-12-19T00:00:00Z | 0.1004678214% |
+| RESOLV | 2026-12-20 | `resolv` | 4616824.42055755 | 0.00877257126284122 | 2026-12-20T00:00:00Z | 2026-12-20T00:00:00Z | 0.00883 | CoinGlass Binance spot | 2026-12-20T00:00:00Z | 0.6503820743% |
+| ETCHY | 2026-12-19 | `etchy` | 5136135.30187048 | 0.00599363920766083 | 2026-12-19T00:00:00Z | 2026-12-19T00:00:00Z | 0.00605 | CoinGlass MEXC futures | 2026-12-19T00:00:00Z | 0.9315833444% |
+| ETCHY | 2026-12-20 | `etchy` | 3805919.9053018 | 0.00444513407343895 | 2026-12-20T00:00:00Z | 2026-12-20T00:00:00Z | 0.00444 | CoinGlass MEXC futures | 2026-12-20T00:00:00Z | 0.1156322847% |
+
+- В таблицу включены только даты, где точная CoinGecko-кандидатура совпала с ценой сравнения не хуже 3%.
