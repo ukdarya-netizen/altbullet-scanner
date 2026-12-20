@@ -5779,6 +5779,15 @@ app.listen(port, async (err) => {
     setTimeout(runSpotShadow, 200_000);
     setInterval(runSpotShadow, 5 * 60 * 1000);
 
+    // Owner 2026-12-20, record only (dashboard «Stealth live», no Telegram, no trading bot, no tracked_signals):
+    // trade feeds of all reachable exchanges for all BingX coins, minute data, two detections (quiet / active coin,
+    // layers «до импульса» / «подтверждение»), candidate order books every minute (lib/stealth-live, own tables).
+    setTimeout(() => {
+      import("./lib/stealth-live/index.js")
+        .then((m) => m.startStealthLive())
+        .catch((err) => logger.warn({ err }, "stealth-live start failed (non-critical)"));
+    }, 240_000);
+
     // Fills historical OI/CVD/taker at the crossing time of Stealth arms
     // (separate field, never mixed with live captures).
     const runStealthBackfill = () =>

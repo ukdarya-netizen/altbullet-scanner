@@ -294,6 +294,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
       ownerOnly: true,
     },
     {
+      href: "/stealth-live",
+      label: "Stealth live",
+      sub: "запись · тихая / активная · стаканы",
+      icon: Coins,
+      ownerOnly: true,
+    },
+    {
       href: "/bot-health",
       label: "Bot Health",
       sub: "статус джобов · CG · БД",

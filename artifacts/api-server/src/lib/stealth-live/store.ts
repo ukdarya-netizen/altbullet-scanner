@@ -1,0 +1,272 @@
+/**
+ * Stealth live: own tables (created here, existing tables are not touched — owner 2026-12-20).
+ *
+ *  stealth_live_minutes       per coin and market per minute, all direct exchanges (per-exchange JSON), CoinGlass OI
+ *                             and market cap on the futures row. Kept 50 h.
+ *  stealth_live_book_minutes  order book per candidate, exchange and market per minute (bands, spread, large orders),
+ *                             plus CoinGlass aggregates (ex = 'cg'). Kept 50 h.
+ *  stealth_live_daily         per coin per UTC day: CoinGlass all-exchange turnover (spot / futures), direct-exchange
+ *                             turnover, median minute, trade-size histograms.
+ *  stealth_live_signals       signals of both detections (quiet / active) and both layers (pre / confirm) with outcomes.
+ *  stealth_live_windows       per signal (failed ones too): gzip JSON of minutes and book ±24 h.
+ */
+import { gzipSync } from "node:zlib";
+import { db } from "@workspace/db";
+import { sql, type SQL } from "drizzle-orm";
+import type { CoinMin, ExMin } from "./feeds.js";
+
+export const KEEP_HOURS = 50;
+
+let ready = false;
+export async function ensureStealthLiveSchema(): Promise<void> {
+  if (ready) return;
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS stealth_live_minutes (
+      minute_at     timestamptz NOT NULL,
+      coin          text NOT NULL,
+      market        text NOT NULL,
+      n             integer NOT NULL DEFAULT 0,
+      buy_usd       double precision NOT NULL DEFAULT 0,
+      sell_usd      double precision NOT NULL DEFAULT 0,
+      max_trade_usd double precision,
+      big_buy_n     integer NOT NULL DEFAULT 0,
+      big_buy_usd   double precision NOT NULL DEFAULT 0,
+      big_sell_n    integer NOT NULL DEFAULT 0,
+      big_sell_usd  double precision NOT NULL DEFAULT 0,
+      o double precision, h double precision, l double precision, c double precision,
+      price_ex      text,
+      oi_usd        double precision,
+      mcap_usd      double precision,
+      by_ex         jsonb,
+      PRIMARY KEY (coin, market, minute_at)
+    )`);
+  await db.execute(sql`CREATE INDEX IF NOT EXISTS stealth_live_minutes_at ON stealth_live_minutes (minute_at)`);
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS stealth_live_book_minutes (
+      minute_at   timestamptz NOT NULL,
+      coin        text NOT NULL,
+      market      text NOT NULL,
+      ex          text NOT NULL,
+      mid         double precision,
+      spread_bps  double precision,
+      bands       jsonb,
+      orders      jsonb,
+      extra       jsonb,
+      PRIMARY KEY (coin, market, ex, minute_at)
+    )`);
+  await db.execute(sql`CREATE INDEX IF NOT EXISTS stealth_live_book_minutes_at ON stealth_live_book_minutes (minute_at)`);
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS stealth_live_daily (
+      coin                 text NOT NULL,
+      day                  date NOT NULL,
+      cg_spot_usd          double precision,
+      cg_fut_usd           double precision,
+      direct_spot_usd      double precision,
+      direct_fut_usd       double precision,
+      direct_minute_median double precision,
+      direct_trades        integer,
+      hist                 jsonb,
+      updated_at           timestamptz NOT NULL DEFAULT now(),
+      PRIMARY KEY (coin, day)
+    )`);
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS stealth_live_signals (
+      id           serial PRIMARY KEY,
+      coin         text NOT NULL,
+      layer        text NOT NULL,
+      branch       text NOT NULL,
+      minute_at    timestamptz NOT NULL,
+      detected_at  timestamptz NOT NULL DEFAULT now(),
+      entry_price  double precision NOT NULL,
+      metrics      jsonb NOT NULL,
+      status       text NOT NULL DEFAULT 'open',
+      last_price   double precision,
+      last_at      timestamptz,
+      peak_price   double precision,
+      peak_at      timestamptz,
+      min_price    double precision,
+      min_at       timestamptz,
+      firsts       jsonb NOT NULL DEFAULT '{}'::jsonb,
+      done_at      timestamptz,
+      window_saved boolean NOT NULL DEFAULT false,
+      UNIQUE (coin, layer, minute_at)
+    )`);
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS stealth_live_windows (
+      signal_id    integer PRIMARY KEY,
+      created_at   timestamptz NOT NULL DEFAULT now(),
+      rows_minutes integer NOT NULL,
+      rows_book    integer NOT NULL,
+      data         bytea NOT NULL
+    )`);
+  ready = true;
+}
+
+const r2 = (v: number) => Math.round(v * 100) / 100;
+const exJson = (b: ExMin) => [b.n, r2(b.buy), r2(b.sell), r2(b.max), b.bbN, r2(b.bbU), b.bsN, r2(b.bsU), b.c];
+/** Order of the per-exchange arrays in by_ex (documented for the dashboard and later analysis). */
+export const BY_EX_FIELDS = ["n", "buy_usd", "sell_usd", "max_trade_usd", "big_buy_n", "big_buy_usd", "big_sell_n", "big_sell_usd", "close"];
+
+export interface OiMcap {
+  oiUsd: number | null;
+  mcapUsd: number | null;
+}
+
+/** Writes one minute for all coins (futures row always when OI is known, so OI is per minute for every coin). */
+export async function writeMinute(minuteMs: number, data: Map<string, CoinMin>, oi: Map<string, OiMcap>): Promise<number> {
+  const at = new Date(minuteMs).toISOString();
+  const rows: SQL[] = [];
+  const coins = new Set<string>([...data.keys(), ...oi.keys()]);
+  for (const coin of coins) {
+    const c = data.get(coin);
+    const om = oi.get(coin);
+    for (const market of ["spot", "fut"] as const) {
+      const m = c?.[market] ?? null;
+      if (!m && !(market === "fut" && om?.oiUsd != null)) continue;
+      const byEx: Record<string, unknown> = {};
+      if (m) for (const [ex, b] of Object.entries(m.byEx)) byEx[ex] = exJson(b);
+      rows.push(sql`(${at}::timestamptz, ${coin}, ${market}, ${m?.n ?? 0}, ${m ? r2(m.buy) : 0}, ${m ? r2(m.sell) : 0},
+        ${m ? r2(m.max) : null}, ${m?.bbN ?? 0}, ${m ? r2(m.bbU) : 0}, ${m?.bsN ?? 0}, ${m ? r2(m.bsU) : 0},
+        ${m?.o || null}, ${m?.h || null}, ${m?.l || null}, ${m?.c || null}, ${m?.priceEx ?? null},
+        ${market === "fut" ? (om?.oiUsd ?? null) : null}, ${om?.mcapUsd ?? null}, ${JSON.stringify(byEx)}::jsonb)`);
+    }
+  }
+  for (let i = 0; i < rows.length; i += 500) {
+    await db.execute(sql`
+      INSERT INTO stealth_live_minutes (minute_at, coin, market, n, buy_usd, sell_usd, max_trade_usd, big_buy_n, big_buy_usd,
+        big_sell_n, big_sell_usd, o, h, l, c, price_ex, oi_usd, mcap_usd, by_ex)
+      VALUES ${sql.join(rows.slice(i, i + 500), sql`, `)}
+      ON CONFLICT (coin, market, minute_at) DO NOTHING`);
+  }
+  return rows.length;
+}
+
+export interface BookRow {
+  coin: string;
+  market: string;
+  ex: string;
+  mid: number | null;
+  spreadBps: number | null;
+  bands: unknown;
+  orders: unknown;
+  extra: unknown;
+}
+export async function writeBookRows(minuteMs: number, rows: BookRow[]): Promise<void> {
+  if (rows.length === 0) return;
+  const at = new Date(minuteMs).toISOString();
+  const vals = rows.map(
+    (r) => sql`(${at}::timestamptz, ${r.coin}, ${r.market}, ${r.ex}, ${r.mid}, ${r.spreadBps},
+      ${JSON.stringify(r.bands ?? null)}::jsonb, ${JSON.stringify(r.orders ?? null)}::jsonb, ${JSON.stringify(r.extra ?? null)}::jsonb)`,
+  );
+  for (let i = 0; i < vals.length; i += 300) {
+    await db.execute(sql`
+      INSERT INTO stealth_live_book_minutes (minute_at, coin, market, ex, mid, spread_bps, bands, orders, extra)
+      VALUES ${sql.join(vals.slice(i, i + 300), sql`, `)}
+      ON CONFLICT (coin, market, ex, minute_at) DO NOTHING`);
+  }
+}
+
+export async function pruneOld(): Promise<void> {
+  await db.execute(sql`DELETE FROM stealth_live_minutes WHERE minute_at < now() - make_interval(hours => ${KEEP_HOURS})`);
+  await db.execute(sql`DELETE FROM stealth_live_book_minutes WHERE minute_at < now() - make_interval(hours => ${KEEP_HOURS})`);
+}
+
+type Rows = { rows: Record<string, unknown>[] };
+
+export async function upsertDaily(
+  coin: string,
+  day: string,
+  patch: {
+    cgSpot?: number | null;
+    cgFut?: number | null;
+    directSpot?: number | null;
+    directFut?: number | null;
+    minuteMedian?: number | null;
+    trades?: number | null;
+    hist?: Record<string, number[]> | null;
+  },
+): Promise<void> {
+  await db.execute(sql`
+    INSERT INTO stealth_live_daily (coin, day, cg_spot_usd, cg_fut_usd, direct_spot_usd, direct_fut_usd, direct_minute_median, direct_trades, hist)
+    VALUES (${coin}, ${day}::date, ${patch.cgSpot ?? null}, ${patch.cgFut ?? null}, ${patch.directSpot ?? null}, ${patch.directFut ?? null},
+      ${patch.minuteMedian ?? null}, ${patch.trades ?? null}, ${patch.hist ? JSON.stringify(patch.hist) : null}::jsonb)
+    ON CONFLICT (coin, day) DO UPDATE SET
+      cg_spot_usd = COALESCE(EXCLUDED.cg_spot_usd, stealth_live_daily.cg_spot_usd),
+      cg_fut_usd = COALESCE(EXCLUDED.cg_fut_usd, stealth_live_daily.cg_fut_usd),
+      direct_spot_usd = COALESCE(EXCLUDED.direct_spot_usd, stealth_live_daily.direct_spot_usd),
+      direct_fut_usd = COALESCE(EXCLUDED.direct_fut_usd, stealth_live_daily.direct_fut_usd),
+      direct_minute_median = COALESCE(EXCLUDED.direct_minute_median, stealth_live_daily.direct_minute_median),
+      direct_trades = COALESCE(EXCLUDED.direct_trades, stealth_live_daily.direct_trades),
+      hist = COALESCE(EXCLUDED.hist, stealth_live_daily.hist),
+      updated_at = now()`);
+}
+
+export async function loadDaily(sinceDay: string): Promise<Record<string, unknown>[]> {
+  const r = (await db.execute(sql`SELECT * FROM stealth_live_daily WHERE day >= ${sinceDay}::date ORDER BY coin, day`)) as unknown as Rows;
+  return r.rows;
+}
+
+/** Last 24 h of minute turnover per coin from the table (spot + futures), to warm the in-memory norms after a restart. */
+export async function loadRecentMinutes(hours: number): Promise<Record<string, unknown>[]> {
+  const r = (await db.execute(sql`
+    SELECT coin, market, extract(epoch from minute_at) * 1000 AS t, n, buy_usd, sell_usd, big_buy_n, big_buy_usd, o, h, l, c, oi_usd, mcap_usd
+    FROM stealth_live_minutes WHERE minute_at >= now() - make_interval(hours => ${hours})
+    ORDER BY minute_at`)) as unknown as Rows;
+  return r.rows;
+}
+
+export async function insertSignal(s: {
+  coin: string;
+  layer: string;
+  branch: string;
+  minuteMs: number;
+  entryPrice: number;
+  metrics: unknown;
+}): Promise<number | null> {
+  const r = (await db.execute(sql`
+    INSERT INTO stealth_live_signals (coin, layer, branch, minute_at, entry_price, metrics, last_price, last_at, peak_price, peak_at, min_price, min_at)
+    VALUES (${s.coin}, ${s.layer}, ${s.branch}, ${new Date(s.minuteMs).toISOString()}::timestamptz, ${s.entryPrice},
+      ${JSON.stringify(s.metrics)}::jsonb, ${s.entryPrice}, now(), ${s.entryPrice}, now(), ${s.entryPrice}, now())
+    ON CONFLICT (coin, layer, minute_at) DO NOTHING
+    RETURNING id`)) as unknown as Rows;
+  const id = r.rows[0]?.id;
+  return id == null ? null : Number(id);
+}
+
+export async function openSignals(): Promise<Record<string, unknown>[]> {
+  const r = (await db.execute(sql`
+    SELECT id, coin, layer, branch, extract(epoch from minute_at) * 1000 AS t, entry_price, peak_price, min_price, firsts, window_saved, status
+    FROM stealth_live_signals WHERE status = 'open' OR window_saved = false`)) as unknown as Rows;
+  return r.rows;
+}
+
+export async function updateSignal(
+  id: number,
+  p: { last: number; lastAt: number; peak: number; peakAt: number | null; min: number; minAt: number | null; firsts: Record<string, number>; done: boolean },
+): Promise<void> {
+  await db.execute(sql`
+    UPDATE stealth_live_signals SET
+      last_price = ${p.last}, last_at = ${new Date(p.lastAt).toISOString()}::timestamptz,
+      peak_price = ${p.peak}, peak_at = COALESCE(${p.peakAt == null ? null : new Date(p.peakAt).toISOString()}::timestamptz, peak_at),
+      min_price = ${p.min}, min_at = COALESCE(${p.minAt == null ? null : new Date(p.minAt).toISOString()}::timestamptz, min_at),
+      firsts = ${JSON.stringify(p.firsts)}::jsonb,
+      status = ${p.done ? "done" : "open"},
+      done_at = ${p.done ? new Date(p.lastAt).toISOString() : null}::timestamptz
+    WHERE id = ${id}`);
+}
+
+/** Saves the ±24 h window of a signal (minutes + book) as gzip JSON; marks the signal. */
+export async function saveWindow(id: number, coin: string, minuteMs: number): Promise<void> {
+  const from = new Date(minuteMs - 24 * 3_600_000).toISOString();
+  const to = new Date(minuteMs + 24 * 3_600_000).toISOString();
+  const m = (await db.execute(sql`
+    SELECT * FROM stealth_live_minutes WHERE coin = ${coin} AND minute_at BETWEEN ${from}::timestamptz AND ${to}::timestamptz ORDER BY minute_at, market`)) as unknown as Rows;
+  const b = (await db.execute(sql`
+    SELECT * FROM stealth_live_book_minutes WHERE coin = ${coin} AND minute_at BETWEEN ${from}::timestamptz AND ${to}::timestamptz ORDER BY minute_at, market, ex`)) as unknown as Rows;
+  const data = gzipSync(Buffer.from(JSON.stringify({ byExFields: BY_EX_FIELDS, minutes: m.rows, book: b.rows })));
+  await db.execute(sql`
+    INSERT INTO stealth_live_windows (signal_id, rows_minutes, rows_book, data)
+    VALUES (${id}, ${m.rows.length}, ${b.rows.length}, ${data})
+    ON CONFLICT (signal_id) DO NOTHING`);
+  await db.execute(sql`UPDATE stealth_live_signals SET window_saved = true WHERE id = ${id}`);
+}
