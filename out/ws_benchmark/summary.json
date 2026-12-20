@@ -1,0 +1,890 @@
+{
+ "started_utc": "2026-12-20 10:13:27",
+ "minutes_planned": 60.0,
+ "zstd_available": true,
+ "probes": {
+  "binance_spot": {
+   "http": 451,
+   "error": "{\n  \"code\": 0,\n  \"msg\": \"Service unavailable from a restricted location according to 'b. Eligibility' in https://www.binance.com/en/terms. Please contact customer service if you believe you received this message in error.\"\n}"
+  },
+  "binance_fut": {
+   "http": 451,
+   "error": "{\n  \"code\": 0,\n  \"msg\": \"Service unavailable from a restricted location according to 'b. Eligibility' in https://www.binance.com/en/terms. Please contact customer service if you believe you received this message in error.\"\n}"
+  },
+  "bybit": {
+   "http": 403,
+   "error": "{\n    error:The Amazon CloudFront distribution is configured to block access from your country\n}"
+  },
+  "okx": {
+   "http": 200,
+   "error": null
+  },
+  "bitget": {
+   "http": 200,
+   "error": null
+  },
+  "gate": {
+   "http": 200,
+   "error": null
+  },
+  "mexc_spot": {
+   "http": 200,
+   "error": null
+  },
+  "mexc_fut": {
+   "http": 200,
+   "error": null
+  },
+  "kucoin": {
+   "http": 200,
+   "error": null
+  },
+  "bingx": {
+   "http": 200,
+   "error": null
+  }
+ },
+ "bingx_universe_size": 851,
+ "instrument_counts": {
+  "binance": {
+   "fut": 0,
+   "spot": 0
+  },
+  "bybit": {
+   "fut": 0,
+   "spot": 0
+  },
+  "okx": {
+   "fut": 556,
+   "spot": 500
+  },
+  "bitget": {
+   "fut": 922,
+   "spot": 3580
+  },
+  "gate": {
+   "fut": 1036,
+   "spot": 1968
+  },
+  "mexc": {
+   "fut": 1097,
+   "spot": 1238
+  }
+ },
+ "exchanges_used": [
+  "bitget",
+  "gate",
+  "mexc",
+  "okx"
+ ],
+ "coins": [
+  {
+   "coin": "SOL",
+   "tier": "liquid",
+   "bingx_quote_vol_24h": 88414803.47,
+   "fut_exchanges": [
+    "okx",
+    "bitget",
+    "gate",
+    "mexc"
+   ],
+   "bingx_rank": 4,
+   "spot_exchanges": [
+    "okx",
+    "bitget",
+    "gate",
+    "mexc"
+   ]
+  },
+  {
+   "coin": "HYPE",
+   "tier": "liquid",
+   "bingx_quote_vol_24h": 34336144.53,
+   "fut_exchanges": [
+    "okx",
+    "bitget",
+    "gate",
+    "mexc"
+   ],
+   "bingx_rank": 8,
+   "spot_exchanges": [
+    "okx",
+    "bitget",
+    "gate",
+    "mexc"
+   ]
+  },
+  {
+   "coin": "NEO",
+   "tier": "mid",
+   "bingx_quote_vol_24h": 349269.98,
+   "fut_exchanges": [
+    "okx",
+    "bitget",
+    "gate",
+    "mexc"
+   ],
+   "bingx_rank": 204,
+   "spot_exchanges": [
+    "okx",
+    "bitget",
+    "gate",
+    "mexc"
+   ]
+  },
+  {
+   "coin": "BASED",
+   "tier": "mid",
+   "bingx_quote_vol_24h": 321444.71,
+   "fut_exchanges": [
+    "okx",
+    "bitget",
+    "gate",
+    "mexc"
+   ],
+   "bingx_rank": 214,
+   "spot_exchanges": [
+    "okx",
+    "mexc"
+   ]
+  },
+  {
+   "coin": "KITE",
+   "tier": "mid",
+   "bingx_quote_vol_24h": 291524.63,
+   "fut_exchanges": [
+    "okx",
+    "bitget",
+    "gate",
+    "mexc"
+   ],
+   "bingx_rank": 229,
+   "spot_exchanges": [
+    "okx",
+    "bitget",
+    "gate",
+    "mexc"
+   ]
+  },
+  {
+   "coin": "NIGHT",
+   "tier": "mid",
+   "bingx_quote_vol_24h": 247576.79,
+   "fut_exchanges": [
+    "okx",
+    "bitget",
+    "gate",
+    "mexc"
+   ],
+   "bingx_rank": 261,
+   "spot_exchanges": [
+    "okx",
+    "bitget",
+    "gate",
+    "mexc"
+   ]
+  },
+  {
+   "coin": "PARTI",
+   "tier": "small",
+   "bingx_quote_vol_24h": 62400.32,
+   "fut_exchanges": [
+    "okx",
+    "bitget",
+    "gate",
+    "mexc"
+   ],
+   "bingx_rank": 516,
+   "spot_exchanges": [
+    "okx",
+    "bitget",
+    "gate",
+    "mexc"
+   ]
+  },
+  {
+   "coin": "AVNT",
+   "tier": "small",
+   "bingx_quote_vol_24h": 56452.57,
+   "fut_exchanges": [
+    "okx",
+    "bitget",
+    "gate",
+    "mexc"
+   ],
+   "bingx_rank": 534,
+   "spot_exchanges": [
+    "okx",
+    "bitget",
+    "gate",
+    "mexc"
+   ]
+  },
+  {
+   "coin": "VANA",
+   "tier": "small",
+   "bingx_quote_vol_24h": 50849.61,
+   "fut_exchanges": [
+    "okx",
+    "bitget",
+    "gate",
+    "mexc"
+   ],
+   "bingx_rank": 559,
+   "spot_exchanges": [
+    "bitget",
+    "gate",
+    "mexc"
+   ]
+  },
+  {
+   "coin": "KMNO",
+   "tier": "small",
+   "bingx_quote_vol_24h": 44731.77,
+   "fut_exchanges": [
+    "okx",
+    "bitget",
+    "gate",
+    "mexc"
+   ],
+   "bingx_rank": 586,
+   "spot_exchanges": [
+    "okx",
+    "bitget",
+    "gate",
+    "mexc"
+   ]
+  }
+ ],
+ "connections_planned": 9,
+ "derived": {
+  "bbo_1s": {
+   "rows": 240334,
+   "raw_bytes": 11227077,
+   "gzip_bytes": 1063746
+  },
+  "bands_10s": {
+   "rows": 24048,
+   "raw_bytes": 3417959,
+   "gzip_bytes": 826466
+  },
+  "minute_features": {
+   "rows": 2349,
+   "raw_bytes": 127315,
+   "gzip_bytes": 33051
+  },
+  "oi_1m": {
+   "rows": 0,
+   "raw_bytes": 0,
+   "gzip_bytes": 54
+  }
+ },
+ "partial": false,
+ "duration_sec": 3605.8,
+ "connections": {
+  "okx_fut_5623": {
+   "ex": "okx",
+   "mkt": "fut",
+   "connects": 1,
+   "errors": 0,
+   "last_error": null,
+   "n_subs": 4,
+   "coins": [
+    "AVNT",
+    "BASED",
+    "HYPE",
+    "KITE",
+    "KMNO",
+    "NEO",
+    "NIGHT",
+    "PARTI",
+    "SOL",
+    "VANA"
+   ]
+  },
+  "okx_spot_6881": {
+   "ex": "okx",
+   "mkt": "spot",
+   "connects": 1,
+   "errors": 0,
+   "last_error": null,
+   "n_subs": 3,
+   "coins": [
+    "AVNT",
+    "BASED",
+    "HYPE",
+    "KITE",
+    "KMNO",
+    "NEO",
+    "NIGHT",
+    "PARTI",
+    "SOL"
+   ]
+  },
+  "bitget_fut_5640": {
+   "ex": "bitget",
+   "mkt": "fut",
+   "connects": 1,
+   "errors": 0,
+   "last_error": null,
+   "n_subs": 3,
+   "coins": [
+    "AVNT",
+    "BASED",
+    "HYPE",
+    "KITE",
+    "KMNO",
+    "NEO",
+    "NIGHT",
+    "PARTI",
+    "SOL",
+    "VANA"
+   ]
+  },
+  "bitget_spot_6774": {
+   "ex": "bitget",
+   "mkt": "spot",
+   "connects": 1,
+   "errors": 0,
+   "last_error": null,
+   "n_subs": 3,
+   "coins": [
+    "AVNT",
+    "HYPE",
+    "KITE",
+    "KMNO",
+    "NEO",
+    "NIGHT",
+    "PARTI",
+    "SOL",
+    "VANA"
+   ]
+  },
+  "gate_fut_8428": {
+   "ex": "gate",
+   "mkt": "fut",
+   "connects": 1,
+   "errors": 0,
+   "last_error": null,
+   "n_subs": 24,
+   "coins": [
+    "AVNT",
+    "BASED",
+    "HYPE",
+    "KITE",
+    "KMNO",
+    "NEO",
+    "NIGHT",
+    "PARTI",
+    "SOL",
+    "VANA"
+   ]
+  },
+  "gate_spot_5255": {
+   "ex": "gate",
+   "mkt": "spot",
+   "connects": 1,
+   "errors": 0,
+   "last_error": null,
+   "n_subs": 21,
+   "coins": [
+    "AVNT",
+    "HYPE",
+    "KITE",
+    "KMNO",
+    "NEO",
+    "NIGHT",
+    "PARTI",
+    "SOL",
+    "VANA"
+   ]
+  },
+  "mexc_fut_3509": {
+   "ex": "mexc",
+   "mkt": "fut",
+   "connects": 1,
+   "errors": 0,
+   "last_error": null,
+   "n_subs": 40,
+   "coins": [
+    "AVNT",
+    "BASED",
+    "HYPE",
+    "KITE",
+    "KMNO",
+    "NEO",
+    "NIGHT",
+    "PARTI",
+    "SOL",
+    "VANA"
+   ]
+  },
+  "mexc_spot_9864": {
+   "ex": "mexc",
+   "mkt": "spot",
+   "connects": 1,
+   "errors": 0,
+   "last_error": null,
+   "n_subs": 1,
+   "coins": [
+    "BASED",
+    "HYPE",
+    "KITE",
+    "NEO",
+    "NIGHT",
+    "PARTI",
+    "SOL"
+   ]
+  },
+  "mexc_spot_3896": {
+   "ex": "mexc",
+   "mkt": "spot",
+   "connects": 1,
+   "errors": 0,
+   "last_error": null,
+   "n_subs": 1,
+   "coins": [
+    "AVNT",
+    "KMNO",
+    "VANA"
+   ]
+  }
+ },
+ "errors": {},
+ "error_examples": {},
+ "total_msgs": 2530403,
+ "total_raw_bytes": 1111378691,
+ "avg_in_bytes_per_sec": 308221.7,
+ "peak_in_bytes_per_sec_10s": 454709.3,
+ "perf": {
+  "cpu_sec": 902.481188,
+  "max_rss_mb": 214.3,
+  "loop_lag_max_sec": 0.083,
+  "loop_lag_avg_sec": 0.0009
+ },
+ "streams": {
+  "mexc|spot|control": {
+   "msgs": 360,
+   "raw_bytes": 12774,
+   "zstd_bytes": 1241,
+   "gzip_bytes": 1781,
+   "raw_mb_per_hour": 0.013,
+   "gzip_mb_per_hour": 0.002,
+   "zstd_mb_per_hour": 0.001
+  },
+  "mexc|spot|depth_raw": {
+   "msgs": 85909,
+   "raw_bytes": 20781721,
+   "zstd_bytes": 4283245,
+   "gzip_bytes": 4415290,
+   "raw_mb_per_hour": 20.748,
+   "gzip_mb_per_hour": 4.408,
+   "zstd_mb_per_hour": 4.276
+  },
+  "mexc|spot|bbo": {
+   "msgs": 18370,
+   "raw_bytes": 2329950,
+   "zstd_bytes": 383309,
+   "gzip_bytes": 371464,
+   "raw_mb_per_hour": 2.326,
+   "gzip_mb_per_hour": 0.371,
+   "zstd_mb_per_hour": 0.383
+  },
+  "mexc|spot|trades": {
+   "msgs": 2919,
+   "raw_bytes": 716469,
+   "zstd_bytes": 135226,
+   "gzip_bytes": 138643,
+   "raw_mb_per_hour": 0.715,
+   "gzip_mb_per_hour": 0.138,
+   "zstd_mb_per_hour": 0.135
+  },
+  "mexc|spot|depth_top": {
+   "msgs": 71974,
+   "raw_bytes": 61996531,
+   "zstd_bytes": 2435692,
+   "gzip_bytes": 2681616,
+   "raw_mb_per_hour": 61.897,
+   "gzip_mb_per_hour": 2.677,
+   "zstd_mb_per_hour": 2.432
+  },
+  "okx|spot|control": {
+   "msgs": 189,
+   "raw_bytes": 4722,
+   "zstd_bytes": 1062,
+   "gzip_bytes": 1135,
+   "raw_mb_per_hour": 0.005,
+   "gzip_mb_per_hour": 0.001,
+   "zstd_mb_per_hour": 0.001
+  },
+  "okx|spot|meta": {
+   "msgs": 104061,
+   "raw_bytes": 38837950,
+   "zstd_bytes": 1550920,
+   "gzip_bytes": 1358121,
+   "raw_mb_per_hour": 38.776,
+   "gzip_mb_per_hour": 1.356,
+   "zstd_mb_per_hour": 1.548
+  },
+  "okx|spot|bbo": {
+   "msgs": 46717,
+   "raw_bytes": 8293445,
+   "zstd_bytes": 1053776,
+   "gzip_bytes": 920224,
+   "raw_mb_per_hour": 8.28,
+   "gzip_mb_per_hour": 0.919,
+   "zstd_mb_per_hour": 1.052
+  },
+  "okx|spot|depth_raw": {
+   "msgs": 91894,
+   "raw_bytes": 32730295,
+   "zstd_bytes": 5574502,
+   "gzip_bytes": 5220750,
+   "raw_mb_per_hour": 32.678,
+   "gzip_mb_per_hour": 5.212,
+   "zstd_mb_per_hour": 5.566
+  },
+  "okx|spot|depth_top": {
+   "msgs": 53685,
+   "raw_bytes": 23212431,
+   "zstd_bytes": 2058630,
+   "gzip_bytes": 1868283,
+   "raw_mb_per_hour": 23.175,
+   "gzip_mb_per_hour": 1.865,
+   "zstd_mb_per_hour": 2.055
+  },
+  "bitget|fut|control": {
+   "msgs": 169,
+   "raw_bytes": 5171,
+   "zstd_bytes": 905,
+   "gzip_bytes": 998,
+   "raw_mb_per_hour": 0.005,
+   "gzip_mb_per_hour": 0.001,
+   "zstd_mb_per_hour": 0.001
+  },
+  "bitget|spot|control": {
+   "msgs": 164,
+   "raw_bytes": 4337,
+   "zstd_bytes": 845,
+   "gzip_bytes": 951,
+   "raw_mb_per_hour": 0.004,
+   "gzip_mb_per_hour": 0.001,
+   "zstd_mb_per_hour": 0.001
+  },
+  "okx|fut|control": {
+   "msgs": 215,
+   "raw_bytes": 7528,
+   "zstd_bytes": 1326,
+   "gzip_bytes": 1370,
+   "raw_mb_per_hour": 0.008,
+   "gzip_mb_per_hour": 0.001,
+   "zstd_mb_per_hour": 0.001
+  },
+  "bitget|fut|depth_raw": {
+   "msgs": 232357,
+   "raw_bytes": 64735923,
+   "zstd_bytes": 10419640,
+   "gzip_bytes": 9346971,
+   "raw_mb_per_hour": 64.632,
+   "gzip_mb_per_hour": 9.332,
+   "zstd_mb_per_hour": 10.403
+  },
+  "bitget|spot|depth_raw": {
+   "msgs": 73846,
+   "raw_bytes": 18831790,
+   "zstd_bytes": 3079719,
+   "gzip_bytes": 2804951,
+   "raw_mb_per_hour": 18.802,
+   "gzip_mb_per_hour": 2.8,
+   "zstd_mb_per_hour": 3.075
+  },
+  "bitget|fut|depth_top": {
+   "msgs": 108236,
+   "raw_bytes": 81428500,
+   "zstd_bytes": 4652202,
+   "gzip_bytes": 5042216,
+   "raw_mb_per_hour": 81.298,
+   "gzip_mb_per_hour": 5.034,
+   "zstd_mb_per_hour": 4.645
+  },
+  "bitget|fut|meta": {
+   "msgs": 336904,
+   "raw_bytes": 196876490,
+   "zstd_bytes": 4883787,
+   "gzip_bytes": 5016048,
+   "raw_mb_per_hour": 196.561,
+   "gzip_mb_per_hour": 5.008,
+   "zstd_mb_per_hour": 4.876
+  },
+  "bitget|spot|bbo": {
+   "msgs": 57485,
+   "raw_bytes": 12703089,
+   "zstd_bytes": 1425672,
+   "gzip_bytes": 1223793,
+   "raw_mb_per_hour": 12.683,
+   "gzip_mb_per_hour": 1.222,
+   "zstd_mb_per_hour": 1.423
+  },
+  "bitget|spot|depth_top": {
+   "msgs": 54005,
+   "raw_bytes": 42950484,
+   "zstd_bytes": 2235377,
+   "gzip_bytes": 2507123,
+   "raw_mb_per_hour": 42.882,
+   "gzip_mb_per_hour": 2.503,
+   "zstd_mb_per_hour": 2.232
+  },
+  "bitget|fut|bbo": {
+   "msgs": 108540,
+   "raw_bytes": 24600431,
+   "zstd_bytes": 2713594,
+   "gzip_bytes": 2327015,
+   "raw_mb_per_hour": 24.561,
+   "gzip_mb_per_hour": 2.323,
+   "zstd_mb_per_hour": 2.709
+  },
+  "okx|fut|meta": {
+   "msgs": 136737,
+   "raw_bytes": 49125048,
+   "zstd_bytes": 2198546,
+   "gzip_bytes": 1955813,
+   "raw_mb_per_hour": 49.046,
+   "gzip_mb_per_hour": 1.953,
+   "zstd_mb_per_hour": 2.195
+  },
+  "okx|fut|bbo": {
+   "msgs": 98009,
+   "raw_bytes": 17444029,
+   "zstd_bytes": 2103091,
+   "gzip_bytes": 1814551,
+   "raw_mb_per_hour": 17.416,
+   "gzip_mb_per_hour": 1.812,
+   "zstd_mb_per_hour": 2.1
+  },
+  "okx|fut|depth_raw": {
+   "msgs": 143535,
+   "raw_bytes": 53162298,
+   "zstd_bytes": 9480765,
+   "gzip_bytes": 9017097,
+   "raw_mb_per_hour": 53.077,
+   "gzip_mb_per_hour": 9.003,
+   "zstd_mb_per_hour": 9.466
+  },
+  "okx|fut|depth_top": {
+   "msgs": 90016,
+   "raw_bytes": 37243881,
+   "zstd_bytes": 3129387,
+   "gzip_bytes": 2783650,
+   "raw_mb_per_hour": 37.184,
+   "gzip_mb_per_hour": 2.779,
+   "zstd_mb_per_hour": 3.124
+  },
+  "okx|fut|trades": {
+   "msgs": 14299,
+   "raw_bytes": 3094651,
+   "zstd_bytes": 311727,
+   "gzip_bytes": 290131,
+   "raw_mb_per_hour": 3.09,
+   "gzip_mb_per_hour": 0.29,
+   "zstd_mb_per_hour": 0.311
+  },
+  "bitget|spot|meta": {
+   "msgs": 106973,
+   "raw_bytes": 44831098,
+   "zstd_bytes": 1726962,
+   "gzip_bytes": 1524755,
+   "raw_mb_per_hour": 44.759,
+   "gzip_mb_per_hour": 1.522,
+   "zstd_mb_per_hour": 1.724
+  },
+  "bitget|fut|trades": {
+   "msgs": 4521,
+   "raw_bytes": 1218554,
+   "zstd_bytes": 130105,
+   "gzip_bytes": 127695,
+   "raw_mb_per_hour": 1.217,
+   "gzip_mb_per_hour": 0.127,
+   "zstd_mb_per_hour": 0.13
+  },
+  "okx|spot|trades": {
+   "msgs": 3485,
+   "raw_bytes": 728255,
+   "zstd_bytes": 85133,
+   "gzip_bytes": 81293,
+   "raw_mb_per_hour": 0.727,
+   "gzip_mb_per_hour": 0.081,
+   "zstd_mb_per_hour": 0.085
+  },
+  "bitget|spot|trades": {
+   "msgs": 1581,
+   "raw_bytes": 399202,
+   "zstd_bytes": 49579,
+   "gzip_bytes": 48812,
+   "raw_mb_per_hour": 0.399,
+   "gzip_mb_per_hour": 0.049,
+   "zstd_mb_per_hour": 0.049
+  },
+  "gate|spot|control": {
+   "msgs": 200,
+   "raw_bytes": 35906,
+   "zstd_bytes": 2597,
+   "gzip_bytes": 3047,
+   "raw_mb_per_hour": 0.036,
+   "gzip_mb_per_hour": 0.003,
+   "zstd_mb_per_hour": 0.003
+  },
+  "gate|spot|bbo": {
+   "msgs": 17497,
+   "raw_bytes": 3456214,
+   "zstd_bytes": 472855,
+   "gzip_bytes": 423594,
+   "raw_mb_per_hour": 3.451,
+   "gzip_mb_per_hour": 0.423,
+   "zstd_mb_per_hour": 0.472
+  },
+  "gate|spot|meta": {
+   "msgs": 5143,
+   "raw_bytes": 1589251,
+   "zstd_bytes": 121036,
+   "gzip_bytes": 119312,
+   "raw_mb_per_hour": 1.587,
+   "gzip_mb_per_hour": 0.119,
+   "zstd_mb_per_hour": 0.121
+  },
+  "gate|spot|depth_top": {
+   "msgs": 53873,
+   "raw_bytes": 50925708,
+   "zstd_bytes": 1971166,
+   "gzip_bytes": 2595614,
+   "raw_mb_per_hour": 50.844,
+   "gzip_mb_per_hour": 2.591,
+   "zstd_mb_per_hour": 1.968
+  },
+  "gate|spot|depth_raw": {
+   "msgs": 53868,
+   "raw_bytes": 14723014,
+   "zstd_bytes": 2048079,
+   "gzip_bytes": 1942667,
+   "raw_mb_per_hour": 14.699,
+   "gzip_mb_per_hour": 1.94,
+   "zstd_mb_per_hour": 2.045
+  },
+  "gate|spot|trades": {
+   "msgs": 2225,
+   "raw_bytes": 764062,
+   "zstd_bytes": 88940,
+   "gzip_bytes": 91466,
+   "raw_mb_per_hour": 0.763,
+   "gzip_mb_per_hour": 0.091,
+   "zstd_mb_per_hour": 0.089
+  },
+  "gate|fut|control": {
+   "msgs": 203,
+   "raw_bytes": 28005,
+   "zstd_bytes": 2648,
+   "gzip_bytes": 3076,
+   "raw_mb_per_hour": 0.028,
+   "gzip_mb_per_hour": 0.003,
+   "zstd_mb_per_hour": 0.003
+  },
+  "gate|fut|bbo": {
+   "msgs": 61410,
+   "raw_bytes": 11827833,
+   "zstd_bytes": 1412850,
+   "gzip_bytes": 1260047,
+   "raw_mb_per_hour": 11.809,
+   "gzip_mb_per_hour": 1.258,
+   "zstd_mb_per_hour": 1.411
+  },
+  "gate|fut|depth_top": {
+   "msgs": 106355,
+   "raw_bytes": 115785083,
+   "zstd_bytes": 3907052,
+   "gzip_bytes": 4930655,
+   "raw_mb_per_hour": 115.6,
+   "gzip_mb_per_hour": 4.923,
+   "zstd_mb_per_hour": 3.901
+  },
+  "gate|fut|meta": {
+   "msgs": 3449,
+   "raw_bytes": 2190951,
+   "zstd_bytes": 144058,
+   "gzip_bytes": 146967,
+   "raw_mb_per_hour": 2.187,
+   "gzip_mb_per_hour": 0.147,
+   "zstd_mb_per_hour": 0.144
+  },
+  "gate|fut|depth_raw": {
+   "msgs": 106349,
+   "raw_bytes": 28560414,
+   "zstd_bytes": 4187986,
+   "gzip_bytes": 3724856,
+   "raw_mb_per_hour": 28.515,
+   "gzip_mb_per_hour": 3.719,
+   "zstd_mb_per_hour": 4.181
+  },
+  "gate|fut|trades": {
+   "msgs": 3624,
+   "raw_bytes": 794793,
+   "zstd_bytes": 72282,
+   "gzip_bytes": 71986,
+   "raw_mb_per_hour": 0.794,
+   "gzip_mb_per_hour": 0.072,
+   "zstd_mb_per_hour": 0.072
+  },
+  "mexc|fut|control": {
+   "msgs": 279,
+   "raw_bytes": 16392,
+   "zstd_bytes": 2830,
+   "gzip_bytes": 3356,
+   "raw_mb_per_hour": 0.016,
+   "gzip_mb_per_hour": 0.003,
+   "zstd_mb_per_hour": 0.003
+  },
+  "mexc|fut|depth_top": {
+   "msgs": 22532,
+   "raw_bytes": 18507709,
+   "zstd_bytes": 1380732,
+   "gzip_bytes": 1592121,
+   "raw_mb_per_hour": 18.478,
+   "gzip_mb_per_hour": 1.59,
+   "zstd_mb_per_hour": 1.379
+  },
+  "mexc|fut|depth_raw": {
+   "msgs": 26373,
+   "raw_bytes": 14538941,
+   "zstd_bytes": 3941359,
+   "gzip_bytes": 3952698,
+   "raw_mb_per_hour": 14.516,
+   "gzip_mb_per_hour": 3.946,
+   "zstd_mb_per_hour": 3.935
+  },
+  "mexc|fut|meta": {
+   "msgs": 15508,
+   "raw_bytes": 8581989,
+   "zstd_bytes": 373161,
+   "gzip_bytes": 417731,
+   "raw_mb_per_hour": 8.568,
+   "gzip_mb_per_hour": 0.417,
+   "zstd_mb_per_hour": 0.373
+  },
+  "mexc|fut|trades": {
+   "msgs": 4360,
+   "raw_bytes": 745379,
+   "zstd_bytes": 117758,
+   "gzip_bytes": 109850,
+   "raw_mb_per_hour": 0.744,
+   "gzip_mb_per_hour": 0.11,
+   "zstd_mb_per_hour": 0.118
+  }
+ },
+ "band_reach_pct_median_by_exchange": {
+  "okx|spot": 99.663,
+  "bitget|fut": 0.376,
+  "bitget|spot": 0.783,
+  "okx|fut": 85.384,
+  "gate|spot": 0.957,
+  "gate|fut": 1.163,
+  "mexc|fut": 0.367
+ }
+}
