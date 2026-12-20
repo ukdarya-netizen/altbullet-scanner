@@ -68,15 +68,26 @@ export interface CgCandidateMinute {
   spotSell: number | null;
   liqLong: number | null;
   liqShort: number | null;
-  futBook1: { bids: number | null; asks: number | null } | null;
-  futBook5: { bids: number | null; asks: number | null } | null;
-  spotBook1: { bids: number | null; asks: number | null } | null;
+  /** Minute of the bars used (null = none); behind the requested minute when CoinGlass lagged. */
+  futAt: number | null;
+  spotAt: number | null;
+  futBook1: { bids: number | null; asks: number | null; at: number } | null;
+  futBook5: { bids: number | null; asks: number | null; at: number } | null;
+  spotBook1: { bids: number | null; asks: number | null; at: number } | null;
 }
 
-/** The last closed 1m bar (time = minuteMs) of an aggregated series, or the newest one. */
+/**
+ * The bar of minute `minuteMs`, or — when CoinGlass has not finished it yet — the newest earlier bar (its time is
+ * recorded, so a lagging value is visible as such).
+ */
 function pick(rows: Row[] | null, minuteMs: number): Row | null {
   if (!rows || rows.length === 0) return null;
-  return rows.find((r) => tms(r.time) === minuteMs) ?? null;
+  let best: Row | null = null;
+  for (const r of rows) {
+    const t = tms(r.time);
+    if (t <= minuteMs && (!best || t > tms(best.time))) best = r;
+  }
+  return best;
 }
 
 export async function candidateMinute(coin: string, minuteMs: number): Promise<CgCandidateMinute | null> {
@@ -95,8 +106,8 @@ export async function candidateMinute(coin: string, minuteMs: number): Promise<C
   const s = pick(spot, minuteMs);
   const l = pick(liq, minuteMs);
   const book = (rows: Row[] | null) => {
-    const r = pick(rows, minuteMs) ?? (rows && rows.length ? rows[rows.length - 1]! : null);
-    return r ? { bids: n(r.aggregated_bids_usd), asks: n(r.aggregated_asks_usd) } : null;
+    const r = pick(rows, minuteMs);
+    return r ? { bids: n(r.aggregated_bids_usd), asks: n(r.aggregated_asks_usd), at: tms(r.time) } : null;
   };
   return {
     futBuy: f ? n(f.aggregated_buy_volume_usd ?? f.taker_buy_volume_usd) : null,
@@ -105,6 +116,8 @@ export async function candidateMinute(coin: string, minuteMs: number): Promise<C
     spotSell: s ? n(s.aggregated_sell_volume_usd ?? s.taker_sell_volume_usd) : null,
     liqLong: l ? n(l.aggregated_long_liquidation_usd) : null,
     liqShort: l ? n(l.aggregated_short_liquidation_usd) : null,
+    futAt: f ? tms(f.time) : null,
+    spotAt: s ? tms(s.time) : null,
     futBook1: book(fb1),
     futBook5: book(fb5),
     spotBook1: book(sb1),

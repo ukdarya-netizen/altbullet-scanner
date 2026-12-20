@@ -24,7 +24,8 @@ router.get("/stealth-live", requireDashboardOwner, async (req, res) => {
         min_price, min_at, firsts, done_at, window_saved,
         metrics->'mcapUsd' AS mcap, metrics->'oi1Pct' AS oi1, metrics->'oi15Pct' AS oi15,
         metrics->'window15' AS w15, metrics->'minute' AS m1, metrics->'quiet' AS quiet, metrics->'norms' AS norms,
-        metrics->'byEx' AS by_ex
+        metrics->'byEx' AS by_ex,
+        metrics->'secondsIntoMinute' AS sec, metrics->>'direction' AS direction, metrics->'checks' AS checks
       FROM stealth_live_signals ORDER BY minute_at DESC LIMIT ${limit}`)) as unknown as Rows;
     res.json({ status: getLiveStatus(), thresholds: TH, rows: r.rows });
   } catch (err) {

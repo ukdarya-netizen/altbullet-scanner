@@ -53,7 +53,7 @@ const DAY = 86_400_000;
 const HB = 110;
 const LOGB = Math.log(1.25);
 const BIG_Q = 0.995;
-const BIG_MIN_TRADES = 500;
+const BIG_MIN_TRADES = 300;
 const BIG_DAYS = 3;
 const WATCHDOG_MS = 120_000;
 
@@ -69,6 +69,25 @@ const hist = new Map<Key, Map<number, Float64Array>>();
 /** 99.5th-percentile trade USD per key (null until enough trades). */
 const bigThreshold = new Map<Key, number>();
 let lateTrades = 0;
+/**
+ * Fallback large-trade size per coin while its own history on an exchange is short (fewer than BIG_MIN_TRADES trades
+ * in 3 days): set by the runner from the market cap and the coin's normal turnover.
+ */
+const fallbackBig = new Map<string, number>();
+export function setFallbackBig(coin: string, usd: number | null): void {
+  if (usd != null && usd > 0) fallbackBig.set(coin, usd);
+  else fallbackBig.delete(coin);
+}
+/** High / low traded per key since the last book snapshot of that key (filled vs cancelled between two snapshots). */
+const rangeSince = new Map<Key, { h: number; l: number }>();
+export function takeRange(ex: string, market: Market, coin: string): { h: number; l: number } | null {
+  const k = keyOf(ex, market, coin);
+  const r = rangeSince.get(k) ?? null;
+  rangeSince.delete(k);
+  return r;
+}
+/** Last time each adapter had a connection not open (reconnecting / failed). */
+const downAt = new Map<string, number>();
 
 const status = new Map<string, AdapterStatus>();
 const instByAdapter = new Map<string, Map<string, Inst>>(); // adapterKey → sym → inst
@@ -206,7 +225,12 @@ function onTrade(inst: Inst, t: Trade): void {
   if (price > b.h) b.h = price;
   if (price < b.l) b.l = price;
   b.c = price;
-  const thr = bigThreshold.get(key);
+  const thr = bigThreshold.get(key) ?? fallbackBig.get(inst.coin);
+  const rg = rangeSince.get(key);
+  if (rg) {
+    if (price > rg.h) rg.h = price;
+    if (price < rg.l) rg.l = price;
+  } else rangeSince.set(key, { h: price, l: price });
   if (thr != null && usd >= thr) {
     if (t.buy) {
       b.bbN++;
@@ -219,20 +243,22 @@ function onTrade(inst: Inst, t: Trade): void {
   histAdd(key, usd, Math.floor(ts / DAY));
 }
 
+/** Feeds one trade (used by the sockets; exported for offline checks). */
+export const ingestTrade = onTrade;
+
 /** Minute index fully flushed (trades for it or earlier are dropped as late). */
 let flushedThrough = 0;
 
-/**
- * Closes minute `m` (index = ms / 60000) for all keys and returns it per coin. Later trades for `m` are dropped.
- */
-export function flushMinute(m: number): Map<string, CoinMin> {
-  flushedThrough = Math.max(flushedThrough, m);
+/** Folds the buckets of minute `m` into per-coin, per-market totals; `take` removes them (minute close). */
+function aggregate(m: number, take: boolean): Map<string, CoinMin> {
   const out = new Map<string, CoinMin>();
   for (const [key, mm] of buckets) {
-    for (const k of [...mm.keys()]) if (k < m) mm.delete(k);
-    const b = mm.get(m);
-    if (!b) continue;
-    mm.delete(m);
+    if (take) for (const k of [...mm.keys()]) if (k < m) mm.delete(k);
+    const src = mm.get(m);
+    if (!src) continue;
+    if (take) mm.delete(m);
+    const b: ExMin = take ? src : { ...src };
+    if (b.l === Infinity) b.l = b.c;
     const [ex, market, coin] = key.split("|") as [string, Market, string];
     let c = out.get(coin);
     if (!c) {
@@ -244,7 +270,6 @@ export function flushMinute(m: number): Map<string, CoinMin> {
       agg = { ...newEx(), byEx: {}, priceEx: null };
       c[market] = agg;
     }
-    if (b.l === Infinity) b.l = b.c;
     agg.byEx[ex] = b;
     agg.n += b.n;
     agg.buy += b.buy;
@@ -255,12 +280,13 @@ export function flushMinute(m: number): Map<string, CoinMin> {
     agg.bsN += b.bsN;
     agg.bsU += b.bsU;
   }
-  // Prices: BingX for the futures when it traded (the bot trades there), otherwise the exchange with the largest turnover.
+  // Prices of the market row: BingX when it traded (the bot trades there), otherwise the exchange with the largest
+  // turnover. The detections use BingX futures prices only (detect.ts); this is just the row's reference.
   for (const c of out.values()) {
     for (const market of ["spot", "fut"] as const) {
       const agg = c[market];
       if (!agg) continue;
-      let pick: string | null = market === "fut" && agg.byEx.bingx ? "bingx" : null;
+      let pick: string | null = agg.byEx.bingx ? "bingx" : null;
       if (!pick) {
         let best = -1;
         for (const [ex, b] of Object.entries(agg.byEx)) {
@@ -280,6 +306,30 @@ export function flushMinute(m: number): Map<string, CoinMin> {
         agg.priceEx = pick;
       }
     }
+  }
+  return out;
+}
+
+/** Closes minute `m` (index = ms / 60000) for all keys and returns it per coin. Later trades for `m` are dropped. */
+export function flushMinute(m: number): Map<string, CoinMin> {
+  flushedThrough = Math.max(flushedThrough, m);
+  return aggregate(m, true);
+}
+
+/** The still-open minute `m` so far (copies; nothing removed) — for the intra-minute «confirm» check. */
+export function peekMinute(m: number): Map<string, CoinMin> {
+  return aggregate(m, false);
+}
+
+/**
+ * Adapters that were not fully connected at any moment since the start of minute `m` (their minute is incomplete:
+ * such minutes are kept out of the norms).
+ */
+export function unhealthyAdapters(m: number): Set<string> {
+  const out = new Set<string>();
+  for (const [k, s] of status) {
+    if (s.instruments === 0) continue;
+    if (s.open < s.connections || (downAt.get(k) ?? 0) >= m * MIN) out.add(k);
   }
   return out;
 }
@@ -326,6 +376,7 @@ function openConn(a: Adapter, syms: string[]): { close: () => void } {
     if (watchdog) clearInterval(watchdog);
     pingTimer = null;
     watchdog = null;
+    downAt.set(k, Date.now());
     if (isOpen) {
       isOpen = false;
       const s = status.get(k);
@@ -439,6 +490,7 @@ async function discoverAdapter(a: Adapter, coins: Set<string>): Promise<void> {
     return;
   }
   const map = new Map(insts.map((i) => [i.sym, i]));
+  downAt.set(k, Date.now());
   const old = instByAdapter.get(k);
   const same = old && old.size === map.size && [...map.keys()].every((s) => old.has(s));
   instByAdapter.set(k, map);

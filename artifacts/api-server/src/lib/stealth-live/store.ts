@@ -113,7 +113,13 @@ export interface OiMcap {
 }
 
 /** Writes one minute for all coins (futures row always when OI is known, so OI is per minute for every coin). */
-export async function writeMinute(minuteMs: number, data: Map<string, CoinMin>, oi: Map<string, OiMcap>): Promise<number> {
+export async function writeMinute(
+  minuteMs: number,
+  data: Map<string, CoinMin>,
+  oi: Map<string, OiMcap>,
+  /** Exchange feeds of the coin that were down during the minute (kept in by_ex._gap; such minutes stay out of norms). */
+  gaps: Map<string, string[]> = new Map(),
+): Promise<number> {
   const at = new Date(minuteMs).toISOString();
   const rows: SQL[] = [];
   const coins = new Set<string>([...data.keys(), ...oi.keys()]);
@@ -125,6 +131,8 @@ export async function writeMinute(minuteMs: number, data: Map<string, CoinMin>, 
       if (!m && !(market === "fut" && om?.oiUsd != null)) continue;
       const byEx: Record<string, unknown> = {};
       if (m) for (const [ex, b] of Object.entries(m.byEx)) byEx[ex] = exJson(b);
+      const g = gaps.get(coin);
+      if (g?.length) byEx._gap = g;
       rows.push(sql`(${at}::timestamptz, ${coin}, ${market}, ${m?.n ?? 0}, ${m ? r2(m.buy) : 0}, ${m ? r2(m.sell) : 0},
         ${m ? r2(m.max) : null}, ${m?.bbN ?? 0}, ${m ? r2(m.bbU) : 0}, ${m?.bsN ?? 0}, ${m ? r2(m.bsU) : 0},
         ${m?.o || null}, ${m?.h || null}, ${m?.l || null}, ${m?.c || null}, ${m?.priceEx ?? null},

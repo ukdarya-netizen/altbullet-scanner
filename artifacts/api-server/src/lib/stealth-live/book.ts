@@ -2,22 +2,26 @@
  * Stealth live: order book of the candidates, once a minute, on every exchange and market where the coin trades
  * (REST depth snapshots: deepest public book of each exchange). Per snapshot: mid, spread, bid / ask USD within
  * ±0.1 / 0.5 / 1 / 2 / 5 %, how far the returned book reaches, and the large limit orders — every level at or above
- * the coin's large-order size (0.005% of market cap; without a cap 2% of its hourly turnover).
+ * the coin's large-order size = the larger of 0.01% of market cap and 5% of its normal hourly turnover (direct
+ * exchanges); without a cap only the turnover part. Snapshots start right at the minute close, all exchanges in
+ * parallel; the fetch time of each snapshot is kept (extra.at).
  *
  * Large orders are compared with the previous minute's snapshot of the same exchange and market:
  *   placed     a new large level;
- *   filled     a large level gone (or cut by more than half) and the exchange traded through its price that minute;
+ *   filled     a large level gone (or cut by more than half) and the exchange traded through its price between the
+ *              two snapshots;
  *   cancelled  gone without trades at its price (removed by its owner).
  * Limits: a minute snapshot does not see orders placed and removed inside the same minute.
  */
 import type { Depth, Inst, Level } from "./exchanges.js";
 import { ADAPTERS } from "./exchanges.js";
 import { toUsd } from "./exchanges.js";
-import type { CoinMin } from "./feeds.js";
+import { takeRange } from "./feeds.js";
 import type { BookRow } from "./store.js";
 
 export const BANDS = [0.1, 0.5, 1, 2, 5];
-export const BIG_LEVEL_PCT_MCAP = 0.005;
+export const BIG_LEVEL_PCT_MCAP = 0.01;
+export const BIG_LEVEL_PCT_HOURLY_TURNOVER = 5;
 const PER_EXCHANGE_PARALLEL = 2;
 const DEPTH_TIMEOUT_MS = 9_000;
 
@@ -116,18 +120,16 @@ function analyse(inst: Inst, d: Depth, bigUsd: number, traded: { h: number; l: n
       cancelled: cancelled.slice(0, 50),
       firstSnapshot: !old,
     },
-    extra: null,
+    extra: { at: Date.now() },
   };
 }
 
 /**
- * Snapshots the books of `coins` on all their instruments. `traded` gives the minute just closed per coin
- * (high / low per exchange) for the filled / cancelled split.
+ * Snapshots the books of `coins` on all their instruments.
  */
 export async function bookMinute(
   coins: { coin: string; bigUsd: number }[],
   instsByCoin: Map<string, Inst[]>,
-  traded: Map<string, CoinMin>,
   stats: BookStats,
 ): Promise<BookRow[]> {
   const jobsByEx = new Map<string, { inst: Inst; bigUsd: number }[]>();
@@ -152,8 +154,8 @@ export async function bookMinute(
           try {
             const d = await withTimeout(ad.depth(inst), DEPTH_TIMEOUT_MS);
             if (!d) throw new Error("empty");
-            const t = traded.get(inst.coin)?.[inst.market]?.byEx[inst.ex] ?? null;
-            const r = analyse(inst, d, bigUsd, t ? { h: t.h, l: t.l } : null);
+            // Traded range of this exchange and market since its previous snapshot (filled vs cancelled).
+            const r = analyse(inst, d, bigUsd, takeRange(inst.ex, inst.market, inst.coin));
             rows.push({ coin: inst.coin, market: inst.market, ex: inst.ex, ...r });
             stats.ok++;
           } catch {

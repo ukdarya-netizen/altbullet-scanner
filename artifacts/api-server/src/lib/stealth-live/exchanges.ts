@@ -854,3 +854,165 @@ export function toUsd(price: number, quote: Inst["quote"]): number {
   if (quote !== "KRW") return price;
   return krwPerUsd > 0 ? price / krwPerUsd : NaN;
 }
+
+// ───────────────────────────────────────────────────────────────── 1-minute candles (norm seed after the first start)
+/** [open time ms, turnover USD, close USD] of closed 1-minute candles, oldest first; up to ~24 h where the API allows. */
+export type K = [number, number, number];
+const MINUTE = 60_000;
+const nowMin = () => Math.floor(Date.now() / MINUTE) * MINUTE;
+const closedOnly = (k: K[]) => k.filter((x) => x[0] < nowMin() && x[1] >= 0 && x[2] > 0).sort((a, b) => a[0] - b[0]);
+const secOrMs = (v: unknown) => {
+  const x = num(v);
+  return x < 1e12 ? x * 1000 : x;
+};
+
+export const KLINES: Record<string, (inst: Inst) => Promise<K[]>> = {
+  "bingx|fut": async (i) => {
+    const j = obj(await getJson(`https://open-api.bingx.com/openApi/swap/v3/quote/klines?symbol=${i.sym}&interval=1m&limit=1440`));
+    return closedOnly(arr(j.data).map(obj).map((x) => [num(x.time), num(x.volume) * num(x.close), num(x.close)] as K));
+  },
+  "bingx|spot": async (i) => {
+    const j = obj(await getJson(`https://open-api.bingx.com/openApi/spot/v2/market/kline?symbol=${i.sym}&interval=1m&limit=1440`));
+    return closedOnly(
+      arr(j.data).map((r) => {
+        const a = arr(r);
+        const q = num(a[7]);
+        return [num(a[0]), Number.isFinite(q) ? q : num(a[5]) * num(a[4]), num(a[4])] as K;
+      }),
+    );
+  },
+  "okx|fut": (i) => okxK(i),
+  "okx|spot": (i) => okxK(i),
+  "bitget|fut": async (i) => {
+    const out: K[] = [];
+    let end = nowMin();
+    for (let p = 0; p < 2; p++) {
+      const j = obj(await getJson(`https://api.bitget.com/api/v2/mix/market/candles?symbol=${i.sym}&productType=usdt-futures&granularity=1m&limit=1000&endTime=${end}`));
+      const rows = arr(j.data).map((r) => arr(r));
+      if (!rows.length) break;
+      for (const a of rows) out.push([num(a[0]), num(a[6]), num(a[4])]);
+      end = Math.min(...rows.map((a) => num(a[0]))) - 1;
+    }
+    return closedOnly(out);
+  },
+  "bitget|spot": async (i) => {
+    const j = obj(await getJson(`https://api.bitget.com/api/v2/spot/market/candles?symbol=${i.sym}&granularity=1min&limit=1000`));
+    return closedOnly(arr(j.data).map((r) => {
+      const a = arr(r);
+      return [num(a[0]), num(a[6]), num(a[4])] as K;
+    }));
+  },
+  "gate|fut": async (i) => {
+    const j = arr(await getJson(`https://api.gateio.ws/api/v4/futures/usdt/candlesticks?contract=${i.sym}&interval=1m&limit=1440`));
+    return closedOnly(j.map(obj).map((x) => [secOrMs(x.t), num(x.sum), num(x.c)] as K));
+  },
+  "gate|spot": async (i) => {
+    const j = arr(await getJson(`https://api.gateio.ws/api/v4/spot/candlesticks?currency_pair=${i.sym}&interval=1m&limit=1000`));
+    return closedOnly(j.map((r) => {
+      const a = arr(r);
+      return [secOrMs(a[0]), num(a[1]), num(a[2])] as K;
+    }));
+  },
+  "mexc|fut": async (i) => {
+    const end = Math.floor(Date.now() / 1000);
+    const j = obj(obj(await getJson(`https://contract.mexc.com/api/v1/contract/kline/${i.sym}?interval=Min1&start=${end - 86_400}&end=${end}`)).data);
+    const t = arr(j.time);
+    const amount = arr(j.amount);
+    const close = arr(j.close);
+    return closedOnly(t.map((x, k) => [secOrMs(x), num(amount[k]), num(close[k])] as K));
+  },
+  "mexc|spot": async (i) => {
+    const j = arr(await getJson(`https://api.mexc.com/api/v3/klines?symbol=${i.sym}&interval=1m&limit=1000`));
+    return closedOnly(j.map((r) => {
+      const a = arr(r);
+      return [num(a[0]), num(a[7]), num(a[4])] as K;
+    }));
+  },
+  "kucoin|spot": async (i) => {
+    const end = Math.floor(Date.now() / 1000);
+    const j = obj(await getJson(`https://api.kucoin.com/api/v1/market/candles?type=1min&symbol=${i.sym}&startAt=${end - 86_400}&endAt=${end}`));
+    return closedOnly(arr(j.data).map((r) => {
+      const a = arr(r);
+      return [secOrMs(a[0]), num(a[6]), num(a[2])] as K;
+    }));
+  },
+  "kucoin|fut": async (i) => {
+    const out: K[] = [];
+    const now = Date.now();
+    for (let p = 0; p < 3; p++) {
+      const to = now - p * 480 * MINUTE;
+      const j = obj(await getJson(`https://api-futures.kucoin.com/api/v1/kline/query?symbol=${i.sym}&granularity=1&from=${to - 480 * MINUTE}&to=${to}`));
+      for (const r of arr(j.data)) {
+        const a = arr(r);
+        out.push([num(a[0]), num(a[5]) * i.mult * num(a[4]), num(a[4])]);
+      }
+    }
+    return closedOnly(out);
+  },
+  "kraken|spot": async (i) => {
+    const r = obj(obj(await getJson(`https://api.kraken.com/0/public/OHLC?pair=${i.sym.replace("/", "")}&interval=1`)).result);
+    const rows = arr(Object.entries(r).find(([k]) => k !== "last")?.[1]);
+    return closedOnly(rows.map((x) => {
+      const a = arr(x);
+      return [secOrMs(a[0]), num(a[6]) * num(a[5]), num(a[4])] as K;
+    }));
+  },
+  "coinbase|spot": async (i) => {
+    const out: K[] = [];
+    let end = nowMin();
+    for (let p = 0; p < 5; p++) {
+      const start = end - 300 * MINUTE;
+      const rows = arr(await getJson(`https://api.exchange.coinbase.com/products/${i.sym}/candles?granularity=60&start=${new Date(start).toISOString()}&end=${new Date(end).toISOString()}`));
+      for (const r of rows) {
+        const a = arr(r);
+        out.push([secOrMs(a[0]), num(a[5]) * num(a[4]), num(a[4])]);
+      }
+      end = start;
+    }
+    return closedOnly(out);
+  },
+  "binanceus|spot": async (i) => {
+    const out: K[] = [];
+    let end = nowMin();
+    for (let p = 0; p < 2; p++) {
+      const rows = arr(await getJson(`https://api.binance.us/api/v3/klines?symbol=${i.sym}&interval=1m&limit=1000&endTime=${end}`));
+      if (!rows.length) break;
+      for (const r of rows) {
+        const a = arr(r);
+        out.push([num(a[0]), num(a[7]), num(a[4])]);
+      }
+      end = num(arr(rows[0])[0]) - 1;
+    }
+    return closedOnly(out);
+  },
+  "cryptocom|spot": async (i) => {
+    const r = obj(obj(await getJson(`https://api.crypto.com/exchange/v1/public/get-candlestick?instrument_name=${i.sym}&timeframe=1m&count=300`)).result);
+    return closedOnly(arr(r.data).map(obj).map((x) => [num(x.t), num(x.v) * num(x.c), num(x.c)] as K));
+  },
+  "upbit|spot": async (i) => {
+    const rate = krwPerUsd;
+    if (!(rate > 0)) return [];
+    const out: K[] = [];
+    let to = "";
+    for (let p = 0; p < 2; p++) {
+      const rows = arr(await getJson(`https://api.upbit.com/v1/candles/minutes/1?market=${i.sym}&count=200${to ? `&to=${encodeURIComponent(to)}` : ""}`)).map(obj);
+      if (!rows.length) break;
+      for (const x of rows) out.push([Date.parse(`${str(x.candle_date_time_utc)}Z`), num(x.candle_acc_trade_price) / rate, num(x.trade_price) / rate]);
+      to = str(rows[rows.length - 1]!.candle_date_time_utc).replace("T", " ");
+    }
+    return closedOnly(out);
+  },
+};
+
+async function okxK(i: Inst): Promise<K[]> {
+  const out: K[] = [];
+  let after = "";
+  for (let p = 0; p < 5; p++) {
+    const j = obj(await getJson(`https://www.okx.com/api/v5/market/candles?instId=${i.sym}&bar=1m&limit=300${after ? `&after=${after}` : ""}`));
+    const rows = arr(j.data).map((r) => arr(r));
+    if (!rows.length) break;
+    for (const a of rows) out.push([num(a[0]), num(a[7]), num(a[4])]);
+    after = str(rows[rows.length - 1]![0]);
+  }
+  return closedOnly(out);
+}

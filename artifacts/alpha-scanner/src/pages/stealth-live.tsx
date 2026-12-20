@@ -31,8 +31,11 @@ type Row = {
   id: number;
   coin: string;
   layer: "pre" | "confirm";
-  branch: "quiet" | "active";
+  branch: "quiet" | "active" | "unknown";
   minute_at: string;
+  detected_at: string | null;
+  sec: number | null;
+  direction: string | null;
   entry_price: number;
   status: string;
   last_price: number | null;
@@ -77,7 +80,7 @@ type Status = {
 type Resp = { status: Status; rows: Row[] };
 
 const LAYER: Record<string, string> = { pre: "До импульса", confirm: "Подтверждение" };
-const BRANCH: Record<string, string> = { quiet: "Тихая", active: "Активная" };
+const BRANCH: Record<string, string> = { quiet: "Тихая", active: "Активная", unknown: "Нет дневных данных" };
 const EX: Record<string, string> = {
   bingx: "BingX",
   okx: "OKX",
@@ -255,8 +258,9 @@ export default function StealthLivePage() {
       <div>
         <h1 className="text-lg font-semibold">Stealth live</h1>
         <div className="text-xs text-muted-foreground">
-          Только запись: без Telegram и без торгового бота. Две детекции — тихая и активная монета, в каждой слой «до импульса» (без условия на рост цены)
-          и «подтверждение» (первая минута импульса). Вход — закрытие минуты, стоп −15%. Суммы — в % капитализации и в × к своей норме. Binance и Bybit —
+          Только запись: без Telegram и без торгового бота. Две детекции — тихая и активная монета, в каждой слой «до импульса» (без условия на рост цены
+          и без условия на направление; «погл.» — поглощение: оборот вырос, цена стоит, идут продажи) и «подтверждение» (проверка каждые 5 секунд внутри
+          минуты). Цена, вход и исходы — по фьючерсам BingX, стоп −15%. Суммы — в % капитализации и в × к своей норме. Binance и Bybit —
           только через сводные данные CoinGlass (с сервера Replit они недоступны).
         </div>
       </div>
@@ -359,6 +363,7 @@ export default function StealthLivePage() {
               <th className="text-left">Монета</th>
               <th>Детекция</th>
               <th>Слой</th>
+              <th title="«подтверждение»: секунда минуты, на которой вышел сигнал; «до импульса»: на закрытии минуты">сек</th>
               <th>Сейчас</th>
               <th>Пик</th>
               <th>Мин</th>
@@ -384,7 +389,11 @@ export default function StealthLivePage() {
                     <td>{dubai(r.minute_at)}</td>
                     <td className="font-medium">{r.coin}</td>
                     <td className="text-center">{BRANCH[r.branch]}</td>
-                    <td className="text-center">{LAYER[r.layer]}</td>
+                    <td className="text-center" title={r.direction ?? ""}>
+                      {LAYER[r.layer]}
+                      {r.direction?.startsWith("поглощение") ? " · погл." : ""}
+                    </td>
+                    <td className="text-center">{r.sec != null ? r.sec : r.layer === "confirm" ? "закр." : "—"}</td>
                     <td className={`text-center ${tone(rel(r.last_price, r.entry_price))}`}>{pct(rel(r.last_price, r.entry_price))}</td>
                     <td className="text-center text-green-400">{pct(rel(r.peak_price, r.entry_price))}</td>
                     <td className="text-center text-red-400">{pct(rel(r.min_price, r.entry_price))}</td>
@@ -403,7 +412,7 @@ export default function StealthLivePage() {
                   </tr>
                   {open === r.id && (
                     <tr>
-                      <td colSpan={13} className="bg-muted/20">
+                      <td colSpan={14} className="bg-muted/20">
                         <Detail id={r.id} mcap={r.mcap} />
                       </td>
                     </tr>
