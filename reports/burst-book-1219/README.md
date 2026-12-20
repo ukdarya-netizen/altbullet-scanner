@@ -131,6 +131,11 @@
 | `reports/burst-book-1219/llo/B2.jsonl.gz` | 3334 | 18 | 2026-12-16T16:21:53Z | 2026-12-18T20:37:39Z | `71d893554121` |
 | `reports/burst-book-1219/llo/BASED.jsonl.gz` | 8492 | 22 | 2026-12-13T17:22:57Z | 2026-12-19T20:34:48Z | `441cfb2ea787` |
 | `reports/burst-book-1219/llo/BLESS.jsonl.gz` | 4767295 | 210 | 2026-12-05T01:28:50Z | 2026-12-19T23:57:41Z | `bf1e7ee09eee` |
+| `reports/burst-book-1219/llo/CLO.jsonl.gz` | 20070 | 14 | 2026-12-15T10:37:31Z | 2026-12-19T08:58:58Z | `a3d0d9baa121` |
+| `reports/burst-book-1219/llo/DOOD.jsonl.gz` | 2482 | 22 | 2026-12-13T16:28:23Z | 2026-12-17T12:15:10Z | `42d55a4bef2c` |
+| `reports/burst-book-1219/llo/FRAX.jsonl.gz` | 455833 | 34 | 2026-12-07T23:52:15Z | 2026-12-19T23:25:33Z | `db7c5b581b35` |
+| `reports/burst-book-1219/llo/NOT.jsonl.gz` | 301502 | 39 | 2026-12-05T15:35:33Z | 2026-12-19T22:56:11Z | `1ae2014861a8` |
+| `reports/burst-book-1219/llo/PHAROS.jsonl.gz` | 2054 | 14 | 2026-12-17T13:01:35Z | 2026-12-19T03:45:10Z | `cfa1beb62785` |
 | `reports/burst-book-1219/manifest_book.csv` | 2945420 | 20384 | 2026-09-18 | 2026-12-17 | `4bdf1ac6dddc` |
 | `reports/burst-book-1219/market_caps.csv` | 269597 | 3185 | 2026-09-18 | 2026-12-17 | `6b0548cd4a39` |
 | `reports/burst-book-1219/metrics/1000PEPE.csv.gz` | 738213 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `7fd2c7b1d83a` |
@@ -243,7 +248,7 @@
 | `reports/burst-book-1219/metrics/ZETA.csv.gz` | 711157 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `ab9f86c3ec5d` |
 | `reports/burst-book-1219/metrics/ZM.csv.gz` | 516133 | 22330 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `9b32558960d3` |
 
-**Files:** 225; **total size:** 633831459 bytes. SHA values for Git LFS files are the LFS content SHA-256.
+**Files:** 230; **total size:** 634613400 bytes. SHA values for Git LFS files are the LFS content SHA-256.
 The README is excluded from its own file table.
 
 ## Book and metrics request outcomes
@@ -456,11 +461,11 @@ An identity qualifies only when CoinGecko USD price is within 3% of the last ava
 ## CoinGlass large-limit-order history
 
 Order counts are unique IDs per coin/market/exchange. Only the 46 explicitly requested symbols are in the current LLO sequence. New narrowed-scope files are marked complete or incomplete; HTTP/API errors, empty replies, and retries are shown per exchange.
-- Reduced-scope files finalized: 6/46 ordered LLO coins.
+- Reduced-scope files finalized: 11/46 ordered LLO coins.
 - Coin order: the explicit priority list followed by the explicit control list; no other `minutes/` symbols are included.
 - Explicit priority/control coins absent from `minutes/` but still retained in the LLO order: MIRANETWORK, OPENEDEN, FLOAT, AGENC, BROK, VRAX, NAIWA, MMT, RESOLV.
 - LLO processing sequence: AEON, ARK, AT, B2, BASED, BLESS, CLO, DOOD, FRAX, NOT, PHAROS, POWER, TAIKO, TAKE, SKYAI, SENT, MIRANETWORK, OPENEDEN, FLOAT, AGENC, BROK, VRAX, NAIWA, ZETA, GUA, MMT, RESOLV, ASTR, C, CHIP, ELSA, FIDA, GPS, ILV, ORDI, QTUM, RIF, SLX, SNX, SOMI, STAR, STONK, W, XNY, YGG, ZEREBRO.
-- Summary: 6 coin files; 44 coin/market/exchange groups; 79413 exchange-level order IDs; 288 final query pages; 26 empty replies; 0 rate-limit retries; 0 error response records; 0 unresolved 1-minute limits.
+- Summary: 11 coin files; 84 coin/market/exchange groups; 85262 exchange-level order IDs; 358 final query pages; 46 empty replies; 3 rate-limit retries; 0 error response records; 0 unresolved 1-minute limits.
 
 | Coin | Market | Exchange | Pairs | First order UTC | Last order UTC | Orders | Coverage | Coverage through UTC | Empty replies | 429 retries | Rate-limit codes | Max-limit header | Range splits | Limit splits | Unresolved limits | Out-of-window rows | HTTP/API errors |
 |---|---|---|---|---|---|---:|---|---|---:|---:|---|---|---:|---:|---:|---:|---|
@@ -508,6 +513,46 @@ Order counts are unique IDs per coin/market/exchange. Only the 46 explicitly req
 | BLESS | spot | Bitget | BLESSUSDT | — | — | 0 | not_started_time_limit | — | 0 | 0 | — | — | 0 | 0 | 0 | 0 | — |
 | BLESS | spot | Bybit | — | — | — | 0 | no_supported_USDT_pair | — | 0 | 0 | — | — | 0 | 0 | 0 | 0 | — |
 | BLESS | spot | OKX | — | — | — | 0 | no_supported_USDT_pair | — | 0 | 0 | — | — | 0 | 0 | 0 | 0 | — |
+| CLO | futures | Binance | CLOUSDT | 2026-12-15T10:37:31Z | 2026-12-19T08:58:58Z | 406 | complete | 2026-12-20T00:00:00Z | 0 | 0 | — | 300 | 0 | 0 | 0 | 0 | — |
+| CLO | futures | Bitget | — | — | — | 0 | no_supported_USDT_pair | — | 0 | 0 | — | — | 0 | 0 | 0 | 0 | — |
+| CLO | futures | Bybit | CLOUSDT | 2026-12-16T13:29:48Z | 2026-12-18T08:05:40Z | 7 | complete | 2026-12-20T00:00:00Z | 1 | 0 | — | 300 | 0 | 0 | 0 | 0 | — |
+| CLO | futures | OKX | — | — | — | 0 | no_supported_USDT_pair | — | 0 | 0 | — | — | 0 | 0 | 0 | 0 | — |
+| CLO | spot | Binance | — | — | — | 0 | no_supported_USDT_pair | — | 0 | 0 | — | — | 0 | 0 | 0 | 0 | — |
+| CLO | spot | Bitget | — | — | — | 0 | no_supported_USDT_pair | — | 0 | 0 | — | — | 0 | 0 | 0 | 0 | — |
+| CLO | spot | Bybit | — | — | — | 0 | no_supported_USDT_pair | — | 0 | 0 | — | — | 0 | 0 | 0 | 0 | — |
+| CLO | spot | OKX | — | — | — | 0 | no_supported_USDT_pair | — | 0 | 0 | — | — | 0 | 0 | 0 | 0 | — |
+| DOOD | futures | Binance | DOODUSDT | 2026-12-13T16:28:23Z | 2026-12-17T12:15:10Z | 2 | complete | 2026-12-20T00:00:00Z | 1 | 0 | — | 300 | 0 | 0 | 0 | 0 | — |
+| DOOD | futures | Bitget | DOODUSDT_UMCBL | — | — | 0 | complete | 2026-12-20T00:00:00Z | 2 | 0 | — | 300 | 0 | 0 | 0 | 0 | — |
+| DOOD | futures | Bybit | DOODUSDT | 2026-12-15T18:04:49Z | 2026-12-15T18:04:49Z | 1 | complete | 2026-12-20T00:00:00Z | 1 | 0 | — | 300 | 0 | 0 | 0 | 0 | — |
+| DOOD | futures | OKX | DOOD-USDT-SWAP | — | — | 0 | complete | 2026-12-20T00:00:00Z | 2 | 0 | — | 300 | 0 | 0 | 0 | 0 | — |
+| DOOD | spot | Binance | — | — | — | 0 | no_supported_USDT_pair | — | 0 | 0 | — | — | 0 | 0 | 0 | 0 | — |
+| DOOD | spot | Bitget | — | — | — | 0 | no_supported_USDT_pair | — | 0 | 0 | — | — | 0 | 0 | 0 | 0 | — |
+| DOOD | spot | Bybit | DOODUSDT | 2026-12-16T12:16:24Z | 2026-12-16T12:16:24Z | 1 | complete | 2026-12-20T00:00:00Z | 1 | 0 | — | 300 | 0 | 0 | 0 | 0 | — |
+| DOOD | spot | OKX | DOOD-USDT | — | — | 0 | complete | 2026-12-20T00:00:00Z | 2 | 0 | — | 300 | 0 | 0 | 0 | 0 | — |
+| FRAX | futures | Binance | FRAXUSDT | 2026-12-07T23:52:15Z | 2026-12-19T23:25:33Z | 3348 | complete | 2026-12-20T00:00:00Z | 0 | 0 | — | 300 | 0 | 8 | 0 | 0 | — |
+| FRAX | futures | Bitget | FRAXUSDT_UMCBL | 2026-12-16T00:41:38Z | 2026-12-17T06:28:06Z | 4 | complete | 2026-12-20T00:00:00Z | 1 | 0 | — | 300 | 0 | 0 | 0 | 0 | — |
+| FRAX | futures | Bybit | — | — | — | 0 | no_supported_USDT_pair | — | 0 | 0 | — | — | 0 | 0 | 0 | 0 | — |
+| FRAX | futures | OKX | — | — | — | 0 | no_supported_USDT_pair | — | 0 | 0 | — | — | 0 | 0 | 0 | 0 | — |
+| FRAX | spot | Binance | FRAXUSDT | 2026-12-15T13:33:45Z | 2026-12-19T12:08:47Z | 51 | complete | 2026-12-20T00:00:00Z | 0 | 0 | — | 300 | 0 | 0 | 0 | 0 | — |
+| FRAX | spot | Bitget | — | — | — | 0 | no_supported_USDT_pair | — | 0 | 0 | — | — | 0 | 0 | 0 | 0 | — |
+| FRAX | spot | Bybit | FRAXUSDT | — | — | 0 | complete | 2026-12-20T00:00:00Z | 2 | 0 | — | 300 | 0 | 0 | 0 | 0 | — |
+| FRAX | spot | OKX | — | — | — | 0 | no_supported_USDT_pair | — | 0 | 0 | — | — | 0 | 0 | 0 | 0 | — |
+| NOT | futures | Binance | NOTUSDT | 2026-12-05T15:35:33Z | 2026-12-19T22:56:11Z | 1826 | complete | 2026-12-20T00:00:00Z | 0 | 0 | — | 300 | 0 | 5 | 0 | 0 | — |
+| NOT | futures | Bitget | NOTUSDT_UMCBL | — | — | 0 | complete | 2026-12-20T00:00:00Z | 2 | 0 | — | 300 | 0 | 0 | 0 | 0 | — |
+| NOT | futures | Bybit | NOTUSDT | 2026-12-13T17:33:29Z | 2026-12-19T10:40:23Z | 74 | complete | 2026-12-20T00:00:00Z | 0 | 0 | — | 300 | 0 | 0 | 0 | 0 | — |
+| NOT | futures | OKX | NOT-USDT-SWAP | 2026-12-17T02:31:48Z | 2026-12-18T03:11:08Z | 25 | complete | 2026-12-20T00:00:00Z | 0 | 1 | API 429 ×1 | 300 | 0 | 0 | 0 | 0 | — |
+| NOT | spot | Binance | NOTUSDT | 2026-12-17T02:30:18Z | 2026-12-18T03:00:43Z | 77 | complete | 2026-12-20T00:00:00Z | 0 | 0 | — | 300 | 0 | 0 | 0 | 0 | — |
+| NOT | spot | Bitget | NOTUSDT | 2026-12-17T02:40:12Z | 2026-12-17T03:43:27Z | 4 | complete | 2026-12-20T00:00:00Z | 1 | 1 | API 429 ×1 | 300 | 0 | 0 | 0 | 0 | — |
+| NOT | spot | Bybit | NOTUSDT | 2026-12-17T02:30:17Z | 2026-12-17T05:30:28Z | 9 | complete | 2026-12-20T00:00:00Z | 1 | 1 | API 429 ×1 | 300 | 0 | 0 | 0 | 0 | — |
+| NOT | spot | OKX | NOT-USDT | 2026-12-17T02:30:42Z | 2026-12-17T06:05:36Z | 7 | complete | 2026-12-20T00:00:00Z | 0 | 0 | — | 300 | 0 | 0 | 0 | 0 | — |
+| PHAROS | futures | Binance | PHAROSUSDT | 2026-12-17T13:01:35Z | 2026-12-19T03:45:10Z | 7 | complete | 2026-12-20T00:00:00Z | 1 | 0 | — | 300 | 0 | 0 | 0 | 0 | — |
+| PHAROS | futures | Bitget | — | — | — | 0 | no_supported_USDT_pair | — | 0 | 0 | — | — | 0 | 0 | 0 | 0 | — |
+| PHAROS | futures | Bybit | PHAROSUSDT | — | — | 0 | complete | 2026-12-20T00:00:00Z | 2 | 0 | — | 300 | 0 | 0 | 0 | 0 | — |
+| PHAROS | futures | OKX | — | — | — | 0 | no_supported_USDT_pair | — | 0 | 0 | — | — | 0 | 0 | 0 | 0 | — |
+| PHAROS | spot | Binance | — | — | — | 0 | no_supported_USDT_pair | — | 0 | 0 | — | — | 0 | 0 | 0 | 0 | — |
+| PHAROS | spot | Bitget | — | — | — | 0 | no_supported_USDT_pair | — | 0 | 0 | — | — | 0 | 0 | 0 | 0 | — |
+| PHAROS | spot | Bybit | — | — | — | 0 | no_supported_USDT_pair | — | 0 | 0 | — | — | 0 | 0 | 0 | 0 | — |
+| PHAROS | spot | OKX | — | — | — | 0 | no_supported_USDT_pair | — | 0 | 0 | — | — | 0 | 0 | 0 | 0 | — |
 
 ## CoinGlass supported-pair source snapshot
 
