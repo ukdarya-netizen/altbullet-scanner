@@ -128,13 +128,17 @@
 | `reports/burst-book-1219/llo/AEON.jsonl.gz` | 11311 | 14 | 2026-12-13T11:37:32Z | 2026-12-18T15:52:51Z | `88f7519a33fa` |
 | `reports/burst-book-1219/llo/AGENC.jsonl.gz` | 838 | 10 | — | — | `3d6bb6b1a04c` |
 | `reports/burst-book-1219/llo/ARK.jsonl.gz` | 7558 | 18 | 2026-12-13T09:02:31Z | 2026-12-19T14:56:15Z | `56c321d61cb2` |
+| `reports/burst-book-1219/llo/ASTR.jsonl.gz` | 6341 | 22 | 2026-12-13T02:18:24Z | 2026-12-19T20:46:04Z | `c2936a13c0c7` |
 | `reports/burst-book-1219/llo/AT.jsonl.gz` | 1257820 | 62 | 2026-12-08T08:00:18Z | 2026-12-19T20:19:14Z | `a49b8d7cd74d` |
 | `reports/burst-book-1219/llo/B2.jsonl.gz` | 3334 | 18 | 2026-12-16T16:21:53Z | 2026-12-18T20:37:39Z | `71d893554121` |
 | `reports/burst-book-1219/llo/BASED.jsonl.gz` | 8492 | 22 | 2026-12-13T17:22:57Z | 2026-12-19T20:34:48Z | `441cfb2ea787` |
 | `reports/burst-book-1219/llo/BLESS.jsonl.gz` | 4767295 | 210 | 2026-12-05T01:28:50Z | 2026-12-19T23:57:41Z | `bf1e7ee09eee` |
 | `reports/burst-book-1219/llo/BROK.jsonl.gz` | 835 | 10 | — | — | `edc4b660a00e` |
+| `reports/burst-book-1219/llo/C.jsonl.gz` | 2425 | 20 | 2026-12-14T21:06:21Z | 2026-12-16T03:29:00Z | `b17a235828f6` |
+| `reports/burst-book-1219/llo/CHIP.jsonl.gz` | 329051 | 39 | 2026-12-06T01:32:59Z | 2026-12-19T22:56:52Z | `8386b8b305cf` |
 | `reports/burst-book-1219/llo/CLO.jsonl.gz` | 20070 | 14 | 2026-12-15T10:37:31Z | 2026-12-19T08:58:58Z | `a3d0d9baa121` |
 | `reports/burst-book-1219/llo/DOOD.jsonl.gz` | 2482 | 22 | 2026-12-13T16:28:23Z | 2026-12-17T12:15:10Z | `42d55a4bef2c` |
+| `reports/burst-book-1219/llo/ELSA.jsonl.gz` | 2165 | 18 | 2026-12-13T08:48:37Z | 2026-12-16T08:07:55Z | `c12b4143e23f` |
 | `reports/burst-book-1219/llo/FLOAT.jsonl.gz` | 837 | 10 | — | — | `7a20a3c16e8e` |
 | `reports/burst-book-1219/llo/FRAX.jsonl.gz` | 455833 | 34 | 2026-12-07T23:52:15Z | 2026-12-19T23:25:33Z | `db7c5b581b35` |
 | `reports/burst-book-1219/llo/GUA.jsonl.gz` | 830 | 10 | — | — | `eedb380854ce` |
@@ -145,6 +149,7 @@
 | `reports/burst-book-1219/llo/OPENEDEN.jsonl.gz` | 847 | 10 | — | — | `2ee0972258c3` |
 | `reports/burst-book-1219/llo/PHAROS.jsonl.gz` | 2054 | 14 | 2026-12-17T13:01:35Z | 2026-12-19T03:45:10Z | `cfa1beb62785` |
 | `reports/burst-book-1219/llo/POWER.jsonl.gz` | 56154 | 18 | 2026-12-13T01:56:39Z | 2026-12-19T20:15:01Z | `60c5f8544486` |
+| `reports/burst-book-1219/llo/RESOLV.jsonl.gz` | 4233 | 24 | 2026-12-13T06:04:27Z | 2026-12-19T23:58:23Z | `3e735d83e2de` |
 | `reports/burst-book-1219/llo/SENT.jsonl.gz` | 5493727 | 210 | 2026-12-05T00:00:16Z | 2026-12-19T23:33:37Z | `e69277e05986` |
 | `reports/burst-book-1219/llo/SKYAI.jsonl.gz` | 15078 | 16 | 2026-12-13T01:24:36Z | 2026-12-19T23:35:31Z | `eeb86771ccf1` |
 | `reports/burst-book-1219/llo/TAIKO.jsonl.gz` | 4061 | 20 | 2026-12-13T12:44:37Z | 2026-12-17T16:40:43Z | `e8cd0c028f85` |
@@ -263,7 +268,7 @@
 | `reports/burst-book-1219/metrics/ZETA.csv.gz` | 711157 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `ab9f86c3ec5d` |
 | `reports/burst-book-1219/metrics/ZM.csv.gz` | 516133 | 22330 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `9b32558960d3` |
 
-**Files:** 245; **total size:** 643496220 bytes. SHA values for Git LFS files are the LFS content SHA-256.
+**Files:** 250; **total size:** 643840435 bytes. SHA values for Git LFS files are the LFS content SHA-256.
 The README is excluded from its own file table.
 
 ## Book and metrics request outcomes
@@ -476,11 +481,11 @@ An identity qualifies only when CoinGecko USD price is within 3% of the last ava
 ## CoinGlass large-limit-order history
 
 Order counts are unique IDs per coin/market/exchange. Only the 46 explicitly requested symbols are in the current LLO sequence. New narrowed-scope files are marked complete or incomplete; HTTP/API errors, empty replies, and retries are shown per exchange.
-- Reduced-scope files finalized: 26/46 ordered LLO coins.
+- Reduced-scope files finalized: 31/46 ordered LLO coins.
 - Coin order: the explicit priority list followed by the explicit control list; no other `minutes/` symbols are included.
 - Explicit priority/control coins absent from `minutes/` but still retained in the LLO order: MIRANETWORK, OPENEDEN, FLOAT, AGENC, BROK, VRAX, NAIWA, MMT, RESOLV.
 - LLO processing sequence: AEON, ARK, AT, B2, BASED, BLESS, CLO, DOOD, FRAX, NOT, PHAROS, POWER, TAIKO, TAKE, SKYAI, SENT, MIRANETWORK, OPENEDEN, FLOAT, AGENC, BROK, VRAX, NAIWA, ZETA, GUA, MMT, RESOLV, ASTR, C, CHIP, ELSA, FIDA, GPS, ILV, ORDI, QTUM, RIF, SLX, SNX, SOMI, STAR, STONK, W, XNY, YGG, ZEREBRO.
-- Summary: 26 coin files; 204 coin/market/exchange groups; 194037 exchange-level order IDs; 740 final query pages; 76 empty replies; 3 rate-limit retries; 0 error response records; 0 unresolved 1-minute limits.
+- Summary: 31 coin files; 244 coin/market/exchange groups; 197996 exchange-level order IDs; 812 final query pages; 122 empty replies; 4 rate-limit retries; 0 error response records; 0 unresolved 1-minute limits.
 
 | Coin | Market | Exchange | Pairs | First order UTC | Last order UTC | Orders | Coverage | Coverage through UTC | Empty replies | 429 retries | Rate-limit codes | Max-limit header | Range splits | Limit splits | Unresolved limits | Out-of-window rows | HTTP/API errors |
 |---|---|---|---|---|---|---:|---|---|---:|---:|---|---|---:|---:|---:|---:|---|
@@ -504,6 +509,14 @@ Order counts are unique IDs per coin/market/exchange. Only the 46 explicitly req
 | ARK | spot | Bitget | — | — | — | 0 | no_supported_USDT_pair | — | 0 | 0 | — | — | 0 | 0 | 0 | 0 | — |
 | ARK | spot | Bybit | — | — | — | 0 | no_supported_USDT_pair | — | 0 | 0 | — | — | 0 | 0 | 0 | 0 | — |
 | ARK | spot | OKX | — | — | — | 0 | no_supported_USDT_pair | — | 0 | 0 | — | — | 0 | 0 | 0 | 0 | — |
+| ASTR | futures | Binance | ASTRUSDT | 2026-12-13T02:18:24Z | 2026-12-19T20:46:04Z | 82 | complete | 2026-12-20T00:00:00Z | 1 | 0 | — | 300 | 0 | 0 | 0 | 0 | — |
+| ASTR | futures | Bitget | ASTRUSDT_UMCBL | — | — | 0 | complete | 2026-12-20T00:00:00Z | 2 | 0 | — | 300 | 0 | 0 | 0 | 0 | — |
+| ASTR | futures | Bybit | ASTRUSDT | — | — | 0 | complete | 2026-12-20T00:00:00Z | 2 | 0 | — | 300 | 0 | 0 | 0 | 0 | — |
+| ASTR | futures | OKX | — | — | — | 0 | no_supported_USDT_pair | — | 0 | 0 | — | — | 0 | 0 | 0 | 0 | — |
+| ASTR | spot | Binance | ASTRUSDT | — | — | 0 | complete | 2026-12-20T00:00:00Z | 2 | 0 | — | 300 | 0 | 0 | 0 | 0 | — |
+| ASTR | spot | Bitget | ASTRUSDT | 2026-12-15T06:57:25Z | 2026-12-19T09:36:03Z | 2 | complete | 2026-12-20T00:00:00Z | 1 | 0 | — | 300 | 0 | 0 | 0 | 0 | — |
+| ASTR | spot | Bybit | — | — | — | 0 | no_supported_USDT_pair | — | 0 | 0 | — | — | 0 | 0 | 0 | 0 | — |
+| ASTR | spot | OKX | ASTR-USDT | — | — | 0 | complete | 2026-12-20T00:00:00Z | 2 | 0 | — | 300 | 0 | 0 | 0 | 0 | — |
 | AT | futures | Binance | ATUSDT | 2026-12-08T08:00:18Z | 2026-12-19T20:19:14Z | 12028 | complete | 2026-12-20T00:00:00Z | 2 | 0 | — | 300 | 0 | 21 | 0 | 0 | — |
 | AT | futures | Bitget | ATUSDT_UMCBL | 2026-12-13T09:14:28Z | 2026-12-18T23:56:15Z | 5 | complete | 2026-12-20T00:00:00Z | 1 | 0 | — | 300 | 0 | 0 | 0 | 0 | — |
 | AT | futures | Bybit | ATUSDT | 2026-12-13T02:28:07Z | 2026-12-18T13:55:16Z | 20 | complete | 2026-12-20T00:00:00Z | 0 | 0 | — | 300 | 0 | 0 | 0 | 0 | — |
@@ -544,6 +557,22 @@ Order counts are unique IDs per coin/market/exchange. Only the 46 explicitly req
 | BROK | spot | Bitget | — | — | — | 0 | no_supported_USDT_pair | — | 0 | 0 | — | — | 0 | 0 | 0 | 0 | — |
 | BROK | spot | Bybit | — | — | — | 0 | no_supported_USDT_pair | — | 0 | 0 | — | — | 0 | 0 | 0 | 0 | — |
 | BROK | spot | OKX | — | — | — | 0 | no_supported_USDT_pair | — | 0 | 0 | — | — | 0 | 0 | 0 | 0 | — |
+| C | futures | Binance | CUSDT | — | — | 0 | complete | 2026-12-20T00:00:00Z | 2 | 0 | — | 300 | 0 | 0 | 0 | 0 | — |
+| C | futures | Bitget | CUSDT_UMCBL | — | — | 0 | complete | 2026-12-20T00:00:00Z | 2 | 0 | — | 300 | 0 | 0 | 0 | 0 | — |
+| C | futures | Bybit | CUSDT | — | — | 0 | complete | 2026-12-20T00:00:00Z | 2 | 0 | — | 300 | 0 | 0 | 0 | 0 | — |
+| C | futures | OKX | — | — | — | 0 | no_supported_USDT_pair | — | 0 | 0 | — | — | 0 | 0 | 0 | 0 | — |
+| C | spot | Binance | CUSDT | 2026-12-14T21:06:21Z | 2026-12-16T03:29:00Z | 7 | complete | 2026-12-20T00:00:00Z | 1 | 0 | — | 300 | 0 | 0 | 0 | 0 | — |
+| C | spot | Bitget | CUSDT | — | — | 0 | complete | 2026-12-20T00:00:00Z | 2 | 0 | — | 300 | 0 | 0 | 0 | 0 | — |
+| C | spot | Bybit | — | — | — | 0 | no_supported_USDT_pair | — | 0 | 0 | — | — | 0 | 0 | 0 | 0 | — |
+| C | spot | OKX | — | — | — | 0 | no_supported_USDT_pair | — | 0 | 0 | — | — | 0 | 0 | 0 | 0 | — |
+| CHIP | futures | Binance | CHIPUSDT | 2026-12-06T01:32:59Z | 2026-12-19T22:56:52Z | 1094 | complete | 2026-12-20T00:00:00Z | 1 | 0 | — | 300 | 0 | 2 | 0 | 0 | — |
+| CHIP | futures | Bitget | CHIPUSDT_UMCBL | — | — | 0 | complete | 2026-12-20T00:00:00Z | 2 | 0 | — | 300 | 0 | 0 | 0 | 0 | — |
+| CHIP | futures | Bybit | CHIPUSDT | 2026-12-13T20:39:59Z | 2026-12-19T07:43:39Z | 4 | complete | 2026-12-20T00:00:00Z | 1 | 0 | — | 300 | 0 | 0 | 0 | 0 | — |
+| CHIP | futures | OKX | CHIP-USDT-SWAP | 2026-12-18T12:58:53Z | 2026-12-19T06:26:06Z | 3 | complete | 2026-12-20T00:00:00Z | 0 | 0 | — | 300 | 0 | 0 | 0 | 0 | — |
+| CHIP | spot | Binance | CHIPUSDT | 2026-12-14T01:31:25Z | 2026-12-19T11:59:44Z | 6 | complete | 2026-12-20T00:00:00Z | 0 | 0 | — | 300 | 0 | 0 | 0 | 0 | — |
+| CHIP | spot | Bitget | — | — | — | 0 | no_supported_USDT_pair | — | 0 | 0 | — | — | 0 | 0 | 0 | 0 | — |
+| CHIP | spot | Bybit | CHIPUSDT | 2026-12-16T12:32:07Z | 2026-12-18T15:22:02Z | 2727 | complete | 2026-12-20T00:00:00Z | 3 | 1 | API 429 ×1 | 300 | 0 | 5 | 0 | 0 | — |
+| CHIP | spot | OKX | CHIP-USDT | — | — | 0 | complete | 2026-12-20T00:00:00Z | 2 | 0 | — | 300 | 0 | 0 | 0 | 0 | — |
 | CLO | futures | Binance | CLOUSDT | 2026-12-15T10:37:31Z | 2026-12-19T08:58:58Z | 406 | complete | 2026-12-20T00:00:00Z | 0 | 0 | — | 300 | 0 | 0 | 0 | 0 | — |
 | CLO | futures | Bitget | — | — | — | 0 | no_supported_USDT_pair | — | 0 | 0 | — | — | 0 | 0 | 0 | 0 | — |
 | CLO | futures | Bybit | CLOUSDT | 2026-12-16T13:29:48Z | 2026-12-18T08:05:40Z | 7 | complete | 2026-12-20T00:00:00Z | 1 | 0 | — | 300 | 0 | 0 | 0 | 0 | — |
@@ -560,6 +589,14 @@ Order counts are unique IDs per coin/market/exchange. Only the 46 explicitly req
 | DOOD | spot | Bitget | — | — | — | 0 | no_supported_USDT_pair | — | 0 | 0 | — | — | 0 | 0 | 0 | 0 | — |
 | DOOD | spot | Bybit | DOODUSDT | 2026-12-16T12:16:24Z | 2026-12-16T12:16:24Z | 1 | complete | 2026-12-20T00:00:00Z | 1 | 0 | — | 300 | 0 | 0 | 0 | 0 | — |
 | DOOD | spot | OKX | DOOD-USDT | — | — | 0 | complete | 2026-12-20T00:00:00Z | 2 | 0 | — | 300 | 0 | 0 | 0 | 0 | — |
+| ELSA | futures | Binance | ELSAUSDT | 2026-12-13T08:48:37Z | 2026-12-16T08:07:55Z | 4 | complete | 2026-12-20T00:00:00Z | 1 | 0 | — | 300 | 0 | 0 | 0 | 0 | — |
+| ELSA | futures | Bitget | ELSAUSDT_UMCBL | — | — | 0 | complete | 2026-12-20T00:00:00Z | 2 | 0 | — | 300 | 0 | 0 | 0 | 0 | — |
+| ELSA | futures | Bybit | ELSAUSDT | — | — | 0 | complete | 2026-12-20T00:00:00Z | 2 | 0 | — | 300 | 0 | 0 | 0 | 0 | — |
+| ELSA | futures | OKX | — | — | — | 0 | no_supported_USDT_pair | — | 0 | 0 | — | — | 0 | 0 | 0 | 0 | — |
+| ELSA | spot | Binance | — | — | — | 0 | no_supported_USDT_pair | — | 0 | 0 | — | — | 0 | 0 | 0 | 0 | — |
+| ELSA | spot | Bitget | — | — | — | 0 | no_supported_USDT_pair | — | 0 | 0 | — | — | 0 | 0 | 0 | 0 | — |
+| ELSA | spot | Bybit | ELSAUSDT | — | — | 0 | complete | 2026-12-20T00:00:00Z | 2 | 0 | — | 300 | 0 | 0 | 0 | 0 | — |
+| ELSA | spot | OKX | — | — | — | 0 | no_supported_USDT_pair | — | 0 | 0 | — | — | 0 | 0 | 0 | 0 | — |
 | FLOAT | futures | Binance | — | — | — | 0 | no_supported_USDT_pair | — | 0 | 0 | — | — | 0 | 0 | 0 | 0 | — |
 | FLOAT | futures | Bitget | — | — | — | 0 | no_supported_USDT_pair | — | 0 | 0 | — | — | 0 | 0 | 0 | 0 | — |
 | FLOAT | futures | Bybit | — | — | — | 0 | no_supported_USDT_pair | — | 0 | 0 | — | — | 0 | 0 | 0 | 0 | — |
@@ -640,6 +677,14 @@ Order counts are unique IDs per coin/market/exchange. Only the 46 explicitly req
 | POWER | spot | Bitget | POWERUSDT | 2026-12-13T04:13:45Z | 2026-12-19T20:03:53Z | 13 | complete | 2026-12-20T00:00:00Z | 1 | 0 | — | 300 | 0 | 0 | 0 | 0 | — |
 | POWER | spot | Bybit | — | — | — | 0 | no_supported_USDT_pair | — | 0 | 0 | — | — | 0 | 0 | 0 | 0 | — |
 | POWER | spot | OKX | — | — | — | 0 | no_supported_USDT_pair | — | 0 | 0 | — | — | 0 | 0 | 0 | 0 | — |
+| RESOLV | futures | Binance | RESOLVUSDT | 2026-12-19T14:55:42Z | 2026-12-19T23:58:23Z | 29 | complete | 2026-12-20T00:00:00Z | 0 | 0 | — | 300 | 0 | 0 | 0 | 0 | — |
+| RESOLV | futures | Bitget | RESOLVUSDT_UMCBL | — | — | 0 | complete | 2026-12-20T00:00:00Z | 2 | 0 | — | 300 | 0 | 0 | 0 | 0 | — |
+| RESOLV | futures | Bybit | — | — | — | 0 | no_supported_USDT_pair | — | 0 | 0 | — | — | 0 | 0 | 0 | 0 | — |
+| RESOLV | futures | OKX | RESOLV-USDT-SWAP | — | — | 0 | complete | 2026-12-20T00:00:00Z | 2 | 0 | — | 300 | 0 | 0 | 0 | 0 | — |
+| RESOLV | spot | Binance | RESOLVUSDT | 2026-12-13T06:04:27Z | 2026-12-13T06:04:27Z | 1 | complete | 2026-12-20T00:00:00Z | 1 | 0 | — | 300 | 0 | 0 | 0 | 0 | — |
+| RESOLV | spot | Bitget | RESOLVUSDT | — | — | 0 | complete | 2026-12-20T00:00:00Z | 2 | 0 | — | 300 | 0 | 0 | 0 | 0 | — |
+| RESOLV | spot | Bybit | RESOLVUSDT | — | — | 0 | complete | 2026-12-20T00:00:00Z | 2 | 0 | — | 300 | 0 | 0 | 0 | 0 | — |
+| RESOLV | spot | OKX | RESOLV-USDT | — | — | 0 | complete | 2026-12-20T00:00:00Z | 2 | 0 | — | 300 | 0 | 0 | 0 | 0 | — |
 | SENT | futures | Binance | SENTUSDT | 2026-12-13T01:11:40Z | 2026-12-19T23:33:37Z | 650 | complete | 2026-12-20T00:00:00Z | 0 | 0 | — | 300 | 0 | 0 | 0 | 0 | — |
 | SENT | futures | Bitget | SENTUSDT_UMCBL | — | — | 0 | complete | 2026-12-20T00:00:00Z | 2 | 0 | — | 300 | 0 | 0 | 0 | 0 | — |
 | SENT | futures | Bybit | SENTUSDT | 2026-12-05T00:00:16Z | 2026-12-19T21:48:14Z | 60892 | complete | 2026-12-20T00:00:00Z | 0 | 0 | — | 300 | 0 | 93 | 0 | 0 | — |
