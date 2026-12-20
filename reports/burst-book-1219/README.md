@@ -1,0 +1,471 @@
+# Burst book research export
+
+- Branch: `burst-book-1219` (based on published `github/main`; `main` was not changed).
+- Branch link: https://github.com/ukdarya-netizen/altbullet-scanner/tree/burst-book-1219
+- Coin universe: **112** symbols from `burst-minutes-1219/reports/burst-minutes-1219/minutes/*.csv.gz`.
+- Source script: `research/book_minutes.py` from `stealth-burst-1219`; required SHA-256 prefix `1e79c7a26f43` was verified; the script was not edited.
+- Public Binance USDT-M archives only; no production database access, schema changes, or tests.
+- The source script removes raw Binance ZIPs after processing; this branch contains the script's derived CSV.GZ outputs and request manifest.
+- Book output is the script's last snapshot per minute at ±0.2%, 1%, 2%, and 5% bands. Binance `metrics` is a 5-minute series, as defined by the source script.
+- Book/metrics requested dates: **2026-09-18 through 2026-12-17 UTC**, inclusive (91 calendar days).
+- Reduced CoinGlass large-limit-order history window: **2026-12-05T00:00:00Z through 2026-12-20T00:00:00Z**, end exclusive; states 2=Filled and 3=Revoked.
+- CoinGlass supported-pair snapshot: 2026-12-20T00:19:59.104051Z; request headers store `CG-API-KEY: [REDACTED]`.
+- Reduced CoinGlass LLO scope: 2026-12-05 through 2026-12-19 UTC inclusive; only the 46 explicitly listed symbols; USDT-quoted futures and spot; Binance, OKX, Bybit, and Bitget; 10-minute per-coin limit, at most three 429 retries, and push after each five coins.
+- AEON was reused from its completed local capture and filtered offline to this window and exchange set; no new CoinGlass requests were made for AEON.
+
+## Files
+
+| File | Size (bytes) | Rows / JSONL records | First UTC | Last UTC | SHA-256 (12) |
+|---|---:|---:|---|---|---|
+| `reports/burst-book-1219/book/1000PEPE.csv.gz` | 5213784 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `de9cc95e3362` |
+| `reports/burst-book-1219/book/1000XEC.csv.gz` | 5340672 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `61d6bd4c301b` |
+| `reports/burst-book-1219/book/AKAM.csv.gz` | 3728814 | 101609 | 2026-10-06T09:15:00Z | 2026-12-17T23:59:00Z | `e7fb379b53a0` |
+| `reports/burst-book-1219/book/AMC.csv.gz` | 4966276 | 127539 | 2026-09-18T09:05:00Z | 2026-12-17T23:59:00Z | `b186158f4580` |
+| `reports/burst-book-1219/book/AMDL.csv.gz` | 1478906 | 35601 | 2026-11-23T06:38:00Z | 2026-12-17T23:59:00Z | `6f9b340d5031` |
+| `reports/burst-book-1219/book/ARK.csv.gz` | 5323952 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `3be9f06a19c3` |
+| `reports/burst-book-1219/book/ASTR.csv.gz` | 5346273 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `21144fbf457b` |
+| `reports/burst-book-1219/book/AT.csv.gz` | 5330032 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `4eceb705d2a4` |
+| `reports/burst-book-1219/book/AWE.csv.gz` | 5333389 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `b795082fcb3e` |
+| `reports/burst-book-1219/book/B2.csv.gz` | 5324352 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `18a81fca77e7` |
+| `reports/burst-book-1219/book/BABA.csv.gz` | 5262252 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `a3782f466a18` |
+| `reports/burst-book-1219/book/BAN.csv.gz` | 5318521 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `6f8ab3553c09` |
+| `reports/burst-book-1219/book/BASED.csv.gz` | 5361051 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `fd7ce4a8e5da` |
+| `reports/burst-book-1219/book/BE.csv.gz` | 5308048 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `b3b7ccc0d060` |
+| `reports/burst-book-1219/book/BICO.csv.gz` | 5326180 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `9af461902bb0` |
+| `reports/burst-book-1219/book/BIO.csv.gz` | 5243618 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `81b5bdadc6ec` |
+| `reports/burst-book-1219/book/BLESS.csv.gz` | 5374412 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `89331dcbdb95` |
+| `reports/burst-book-1219/book/BNT.csv.gz` | 5323781 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `3b44514ac8b1` |
+| `reports/burst-book-1219/book/BTW.csv.gz` | 5386966 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `3592c6e85f78` |
+| `reports/burst-book-1219/book/BWET.csv.gz` | 4459710 | 111699 | 2026-09-29T09:05:00Z | 2026-12-17T23:59:00Z | `23643705d2c9` |
+| `reports/burst-book-1219/book/BZ.csv.gz` | 5046026 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `bb3ace19029a` |
+| `reports/burst-book-1219/book/C.csv.gz` | 5372051 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `4f5f7d9c4ef3` |
+| `reports/burst-book-1219/book/CHIP.csv.gz` | 5347898 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `8e93e5b956de` |
+| `reports/burst-book-1219/book/CIEN.csv.gz` | 5209177 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `7abe12f88a92` |
+| `reports/burst-book-1219/book/CLO.csv.gz` | 5354791 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `7ed7ed1e4fe8` |
+| `reports/burst-book-1219/book/CSOPSAMSUNG2L.csv.gz` | 5215030 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `7ecde3f327c8` |
+| `reports/burst-book-1219/book/CSOPSKHYNIX2L.csv.gz` | 5308480 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `5d15a4ad69bb` |
+| `reports/burst-book-1219/book/CXMT.csv.gz` | 5292315 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `5b0c035a17f9` |
+| `reports/burst-book-1219/book/DEXE.csv.gz` | 5288899 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `9a133fca53d0` |
+| `reports/burst-book-1219/book/DOOD.csv.gz` | 5350327 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `15a855e55fa5` |
+| `reports/burst-book-1219/book/DYDX.csv.gz` | 5329830 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `d7ca8bf47388` |
+| `reports/burst-book-1219/book/ELSA.csv.gz` | 5377333 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `ac61d0dbf380` |
+| `reports/burst-book-1219/book/EPIC.csv.gz` | 1825558 | 43678 | 2026-09-18T00:00:00Z | 2026-10-20T09:12:00Z | `b3fe407b12fe` |
+| `reports/burst-book-1219/book/ETHFI.csv.gz` | 5322306 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `6f8803e91d63` |
+| `reports/burst-book-1219/book/EVAA.csv.gz` | 5378353 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `cf1474c9fd4e` |
+| `reports/burst-book-1219/book/EWZ.csv.gz` | 5132670 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `c7a7bcce26a9` |
+| `reports/burst-book-1219/book/FIDA.csv.gz` | 5337378 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `7767911ff186` |
+| `reports/burst-book-1219/book/FIL.csv.gz` | 5105969 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `4a35b5c0f774` |
+| `reports/burst-book-1219/book/FLUX.csv.gz` | 5332984 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `5c86df99f571` |
+| `reports/burst-book-1219/book/FRAX.csv.gz` | 5270928 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `526a5b6c1b67` |
+| `reports/burst-book-1219/book/GALA.csv.gz` | 5296571 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `86d54e04c297` |
+| `reports/burst-book-1219/book/GPS.csv.gz` | 5347895 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `21d33ba25f64` |
+| `reports/burst-book-1219/book/GUA.csv.gz` | 5283736 | 127185 | 2026-09-18T00:00:00Z | 2026-12-17T09:00:00Z | `18d9c92dc80d` |
+| `reports/burst-book-1219/book/HANA.csv.gz` | 5357739 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `b6f3216aca94` |
+| `reports/burst-book-1219/book/ILV.csv.gz` | 5337575 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `bf42ef259680` |
+| `reports/burst-book-1219/book/IREN.csv.gz` | 5320287 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `e39cae014a3c` |
+| `reports/burst-book-1219/book/JELLYJELLY.csv.gz` | 5338802 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `51d2021ff227` |
+| `reports/burst-book-1219/book/JNJ.csv.gz` | 1363832 | 35601 | 2026-11-23T06:38:00Z | 2026-12-17T23:59:00Z | `1aab204dab70` |
+| `reports/burst-book-1219/book/KGEN.csv.gz` | 5324489 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `9b07418a062a` |
+| `reports/burst-book-1219/book/KNC.csv.gz` | 5307226 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `a485274ca18b` |
+| `reports/burst-book-1219/book/KUAISHOU.csv.gz` | 4582357 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `dc26495ef432` |
+| `reports/burst-book-1219/book/LINEA.csv.gz` | 5276614 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `80e1395c3f8a` |
+| `reports/burst-book-1219/book/LISTA.csv.gz` | 5362415 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `940d12ae7395` |
+| `reports/burst-book-1219/book/LRCX.csv.gz` | 5329267 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `ac5fa18863c8` |
+| `reports/burst-book-1219/book/LUNA2.csv.gz` | 5277245 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `e40048e0d879` |
+| `reports/burst-book-1219/book/MAVIA.csv.gz` | 5342524 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `0ade0320e56e` |
+| `reports/burst-book-1219/book/MINA.csv.gz` | 5299953 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `840555178c51` |
+| `reports/burst-book-1219/book/MOCA.csv.gz` | 5363511 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `a9fde2b47729` |
+| `reports/burst-book-1219/book/MOODENG.csv.gz` | 5246064 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `78df7901fd8b` |
+| `reports/burst-book-1219/book/MOVE.csv.gz` | 5303871 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `a99a6236b2bf` |
+| `reports/burst-book-1219/book/MTL.csv.gz` | 5304425 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `b27d64255abf` |
+| `reports/burst-book-1219/book/NAVER.csv.gz` | 4572656 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `78fdb6cff129` |
+| `reports/burst-book-1219/book/NOT.csv.gz` | 5340745 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `c782e160e941` |
+| `reports/burst-book-1219/book/ORDI.csv.gz` | 5260408 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `fc9b55166425` |
+| `reports/burst-book-1219/book/PENG.csv.gz` | 5265968 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `63ce19ea3f5d` |
+| `reports/burst-book-1219/book/PHAROS.csv.gz` | 5334924 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `5d1b1b92add3` |
+| `reports/burst-book-1219/book/PLTR.csv.gz` | 5246426 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `0be0a3c64d2c` |
+| `reports/burst-book-1219/book/POPCAT.csv.gz` | 5336587 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `ef860794ffa9` |
+| `reports/burst-book-1219/book/POWER.csv.gz` | 5353852 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `22f47792fe78` |
+| `reports/burst-book-1219/book/PYTH.csv.gz` | 5298481 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `5ff585240a01` |
+| `reports/burst-book-1219/book/QTUM.csv.gz` | 5262837 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `53580ed04b72` |
+| `reports/burst-book-1219/book/RDDT.csv.gz` | 5199125 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `82b3edadb8a5` |
+| `reports/burst-book-1219/book/RDW.csv.gz` | 3452174 | 95924 | 2026-10-12T09:15:00Z | 2026-12-17T23:59:00Z | `c89efdb87644` |
+| `reports/burst-book-1219/book/RE.csv.gz` | 5352257 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `057d3ae2bce6` |
+| `reports/burst-book-1219/book/RIF.csv.gz` | 5326214 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `0eea946c92c1` |
+| `reports/burst-book-1219/book/SAMSUNGEM.csv.gz` | 4950031 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `667b9b170602` |
+| `reports/burst-book-1219/book/SENT.csv.gz` | 5376541 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `e85cda9bc752` |
+| `reports/burst-book-1219/book/SIREN.csv.gz` | 5361752 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `eceab18f3301` |
+| `reports/burst-book-1219/book/SKHYNIX.csv.gz` | 5175609 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `f94319721752` |
+| `reports/burst-book-1219/book/SKY.csv.gz` | 5270945 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `78fb03020d41` |
+| `reports/burst-book-1219/book/SKYAI.csv.gz` | 5365295 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `aac01f69bf1c` |
+| `reports/burst-book-1219/book/SLX.csv.gz` | 5342837 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `706eb9b0ec72` |
+| `reports/burst-book-1219/book/SMH.csv.gz` | 5221612 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `fc6d85832e1b` |
+| `reports/burst-book-1219/book/SNX.csv.gz` | 5329737 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `348b98b91cb2` |
+| `reports/burst-book-1219/book/SOMI.csv.gz` | 5293303 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `9c7a89d42326` |
+| `reports/burst-book-1219/book/SPY.csv.gz` | 5055324 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `fdfe321cdc3d` |
+| `reports/burst-book-1219/book/SSV.csv.gz` | 5357783 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `d3037775be72` |
+| `reports/burst-book-1219/book/STAR.csv.gz` | 5364850 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `6c1273ed5bd3` |
+| `reports/burst-book-1219/book/TAIKO.csv.gz` | 5348051 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `7c3db457d435` |
+| `reports/burst-book-1219/book/TAKE.csv.gz` | 5376548 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `7b0a6cb0249d` |
+| `reports/burst-book-1219/book/TENCENT.csv.gz` | 5080054 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `0db4a9a08211` |
+| `reports/burst-book-1219/book/TNSR.csv.gz` | 5328583 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `17c3b21a95c7` |
+| `reports/burst-book-1219/book/TWT.csv.gz` | 5348204 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `f1ce38820094` |
+| `reports/burst-book-1219/book/UMA.csv.gz` | 5316739 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `8c518b3bd9d1` |
+| `reports/burst-book-1219/book/UNI.csv.gz` | 5190193 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `2a991ad343a8` |
+| `reports/burst-book-1219/book/UNITREE.csv.gz` | 5283093 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `aa8b35b18873` |
+| `reports/burst-book-1219/book/US.csv.gz` | 5372939 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `8d85de7d27ba` |
+| `reports/burst-book-1219/book/USDEX.csv.gz` | 3870748 | 101624 | 2026-10-06T09:00:00Z | 2026-12-17T23:59:00Z | `f3d69438ac58` |
+| `reports/burst-book-1219/book/VRT.csv.gz` | 5222006 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `24fa1c1bc4fc` |
+| `reports/burst-book-1219/book/W.csv.gz` | 5317577 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `ab4dd7dd34d6` |
+| `reports/burst-book-1219/book/XBI.csv.gz` | 4682418 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `a8d1fb296d01` |
+| `reports/burst-book-1219/book/XNY.csv.gz` | 5361737 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `fa10f9aa0f79` |
+| `reports/burst-book-1219/book/XPD.csv.gz` | 5198301 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `b1dd135bd1c4` |
+| `reports/burst-book-1219/book/YFI.csv.gz` | 5187877 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `f8bc45d25831` |
+| `reports/burst-book-1219/book/YGG.csv.gz` | 5343228 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `1b6156e16ffe` |
+| `reports/burst-book-1219/book/ZEREBRO.csv.gz` | 5345586 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `d328d0baaa06` |
+| `reports/burst-book-1219/book/ZETA.csv.gz` | 5326778 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `f84a9bd3ce70` |
+| `reports/burst-book-1219/book/ZM.csv.gz` | 5159235 | 128084 | 2026-09-18T00:00:00Z | 2026-12-17T23:59:00Z | `cc890afbd614` |
+| `reports/burst-book-1219/llo/AEON.jsonl.gz` | 11311 | 14 | 2026-12-13T11:37:32Z | 2026-12-18T15:52:51Z | `88f7519a33fa` |
+| `reports/burst-book-1219/manifest_book.csv` | 2945420 | 20384 | 2026-09-18 | 2026-12-17 | `4bdf1ac6dddc` |
+| `reports/burst-book-1219/market_caps.csv` | 269597 | 3185 | 2026-09-18 | 2026-12-17 | `6b0548cd4a39` |
+| `reports/burst-book-1219/metrics/1000PEPE.csv.gz` | 738213 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `7fd2c7b1d83a` |
+| `reports/burst-book-1219/metrics/1000XEC.csv.gz` | 714616 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `d4a65abf2625` |
+| `reports/burst-book-1219/metrics/AKAM.csv.gz` | 312166 | 14278 | 2026-10-06T09:15:00Z | 2026-12-17T23:50:00Z | `079d81f6f833` |
+| `reports/burst-book-1219/metrics/AMC.csv.gz` | 510763 | 21299 | 2026-09-18T09:10:00Z | 2026-12-17T23:55:00Z | `b7f6145b7241` |
+| `reports/burst-book-1219/metrics/AMDL.csv.gz` | 201614 | 7665 | 2026-11-20T09:40:00Z | 2026-12-17T23:55:00Z | `88e3dfc57cb9` |
+| `reports/burst-book-1219/metrics/ARK.csv.gz` | 721214 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `a61ca38646ae` |
+| `reports/burst-book-1219/metrics/ASTR.csv.gz` | 709807 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `f2dc5b1bbc8b` |
+| `reports/burst-book-1219/metrics/AT.csv.gz` | 743731 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `f5bc3418364b` |
+| `reports/burst-book-1219/metrics/AWE.csv.gz` | 708148 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `fe8bb4c083d6` |
+| `reports/burst-book-1219/metrics/B2.csv.gz` | 700460 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `f15f99f2dd81` |
+| `reports/burst-book-1219/metrics/BABA.csv.gz` | 691579 | 26072 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `bf78c1034294` |
+| `reports/burst-book-1219/metrics/BAN.csv.gz` | 687754 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `1b64787fb967` |
+| `reports/burst-book-1219/metrics/BASED.csv.gz` | 720962 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `5d10e01256c1` |
+| `reports/burst-book-1219/metrics/BE.csv.gz` | 724550 | 26205 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `cca987314d7d` |
+| `reports/burst-book-1219/metrics/BICO.csv.gz` | 720619 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `876facc20369` |
+| `reports/burst-book-1219/metrics/BIO.csv.gz` | 726047 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `c54eb1fe1ae7` |
+| `reports/burst-book-1219/metrics/BLESS.csv.gz` | 734215 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `b1fd7c7b4086` |
+| `reports/burst-book-1219/metrics/BNT.csv.gz` | 681422 | 26204 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `6332086e085a` |
+| `reports/burst-book-1219/metrics/BTW.csv.gz` | 741635 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `7f46a83744b1` |
+| `reports/burst-book-1219/metrics/BWET.csv.gz` | 502980 | 20701 | 2026-09-29T09:10:00Z | 2026-12-17T23:55:00Z | `474209cabfdf` |
+| `reports/burst-book-1219/metrics/BZ.csv.gz` | 728214 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `121434ae5d92` |
+| `reports/burst-book-1219/metrics/C.csv.gz` | 715027 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `3b387508ab1d` |
+| `reports/burst-book-1219/metrics/CHIP.csv.gz` | 743943 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `6b8d9e3b91e3` |
+| `reports/burst-book-1219/metrics/CIEN.csv.gz` | 568738 | 23393 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `584e746480bc` |
+| `reports/burst-book-1219/metrics/CLO.csv.gz` | 731834 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `99f6e4ed6546` |
+| `reports/burst-book-1219/metrics/CSOPSAMSUNG2L.csv.gz` | 673251 | 25115 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `accbd594d7d2` |
+| `reports/burst-book-1219/metrics/CSOPSKHYNIX2L.csv.gz` | 713580 | 25949 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `c62d5a9a2b40` |
+| `reports/burst-book-1219/metrics/CXMT.csv.gz` | 713864 | 25864 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `936efdb6b03f` |
+| `reports/burst-book-1219/metrics/DEXE.csv.gz` | 722403 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `d95e6d920753` |
+| `reports/burst-book-1219/metrics/DOOD.csv.gz` | 718452 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `204a64363d81` |
+| `reports/burst-book-1219/metrics/DYDX.csv.gz` | 724263 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `cf6d4642cad9` |
+| `reports/burst-book-1219/metrics/ELSA.csv.gz` | 719363 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `840f3f9049d6` |
+| `reports/burst-book-1219/metrics/EPIC.csv.gz` | 265919 | 9410 | 2026-09-18T00:00:00Z | 2026-12-17T01:55:00Z | `b252647a3805` |
+| `reports/burst-book-1219/metrics/ETHFI.csv.gz` | 728511 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `61eb9261c232` |
+| `reports/burst-book-1219/metrics/EVAA.csv.gz` | 735602 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `8d88b9b2bc10` |
+| `reports/burst-book-1219/metrics/EWZ.csv.gz` | 575402 | 23973 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `d91fef634682` |
+| `reports/burst-book-1219/metrics/FIDA.csv.gz` | 720999 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `b421e96a2ad6` |
+| `reports/burst-book-1219/metrics/FIL.csv.gz` | 728387 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `d3779d8e9b0a` |
+| `reports/burst-book-1219/metrics/FLUX.csv.gz` | 711584 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `c1cd9835cf67` |
+| `reports/burst-book-1219/metrics/FRAX.csv.gz` | 688304 | 26207 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `eced04e1ed60` |
+| `reports/burst-book-1219/metrics/GALA.csv.gz` | 735666 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `1ee066e550b3` |
+| `reports/burst-book-1219/metrics/GPS.csv.gz` | 739628 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `14ba5eedce6b` |
+| `reports/burst-book-1219/metrics/GUA.csv.gz` | 701386 | 26000 | 2026-09-18T00:00:00Z | 2026-12-17T09:05:00Z | `cfd6377338e7` |
+| `reports/burst-book-1219/metrics/HANA.csv.gz` | 731003 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `ce92cb40d7cb` |
+| `reports/burst-book-1219/metrics/ILV.csv.gz` | 699802 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `734a8cc378cd` |
+| `reports/burst-book-1219/metrics/IREN.csv.gz` | 721659 | 26086 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `4936c09bc87c` |
+| `reports/burst-book-1219/metrics/JD.csv.gz` | 6664 | 245 | 2026-12-17T02:40:00Z | 2026-12-17T23:55:00Z | `05e8f1c8d2fa` |
+| `reports/burst-book-1219/metrics/JELLYJELLY.csv.gz` | 703007 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `82bff0553123` |
+| `reports/burst-book-1219/metrics/JNJ.csv.gz` | 116292 | 5562 | 2026-11-20T09:35:00Z | 2026-12-17T23:55:00Z | `18f026383af4` |
+| `reports/burst-book-1219/metrics/KGEN.csv.gz` | 706603 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `bc96152a488f` |
+| `reports/burst-book-1219/metrics/KNC.csv.gz` | 683401 | 26200 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `96a9d1bd45aa` |
+| `reports/burst-book-1219/metrics/KUAISHOU.csv.gz` | 453604 | 19726 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `203e1fdc51f3` |
+| `reports/burst-book-1219/metrics/LINEA.csv.gz` | 728981 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `f9d5b6b3e5a6` |
+| `reports/burst-book-1219/metrics/LISTA.csv.gz` | 714371 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `255a14a5d35f` |
+| `reports/burst-book-1219/metrics/LRCX.csv.gz` | 642160 | 25721 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `9584771eebe3` |
+| `reports/burst-book-1219/metrics/LUNA2.csv.gz` | 716540 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `aa3c8e172b01` |
+| `reports/burst-book-1219/metrics/MAVIA.csv.gz` | 697518 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `c1dedd2b425a` |
+| `reports/burst-book-1219/metrics/MINA.csv.gz` | 725385 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `b8d46356f8b8` |
+| `reports/burst-book-1219/metrics/MOCA.csv.gz` | 702052 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `9596473f2f2e` |
+| `reports/burst-book-1219/metrics/MOODENG.csv.gz` | 715088 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `23e4802c0ab3` |
+| `reports/burst-book-1219/metrics/MOVE.csv.gz` | 721772 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `5c8fec631a1f` |
+| `reports/burst-book-1219/metrics/MTL.csv.gz` | 692691 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `68cf83728c06` |
+| `reports/burst-book-1219/metrics/NAVER.csv.gz` | 354439 | 16510 | 2026-09-18T00:00:00Z | 2026-12-17T23:50:00Z | `c70e1843c446` |
+| `reports/burst-book-1219/metrics/NOT.csv.gz` | 718494 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `befcdb7b3662` |
+| `reports/burst-book-1219/metrics/ORDI.csv.gz` | 728762 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `9f68483e65a4` |
+| `reports/burst-book-1219/metrics/PENG.csv.gz` | 653888 | 25405 | 2026-09-18T00:05:00Z | 2026-12-17T23:55:00Z | `ff98e969911d` |
+| `reports/burst-book-1219/metrics/PHAROS.csv.gz` | 701745 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `2206188d7c6f` |
+| `reports/burst-book-1219/metrics/PLTR.csv.gz` | 707347 | 26193 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `674e1d4d555f` |
+| `reports/burst-book-1219/metrics/POPCAT.csv.gz` | 706440 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `4cba49de4ad4` |
+| `reports/burst-book-1219/metrics/POWER.csv.gz` | 720959 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `d92ec27dfd61` |
+| `reports/burst-book-1219/metrics/PYTH.csv.gz` | 740063 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `51d6dad1f360` |
+| `reports/burst-book-1219/metrics/QTUM.csv.gz` | 704233 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `5f4ef2c0126f` |
+| `reports/burst-book-1219/metrics/RDDT.csv.gz` | 555508 | 23399 | 2026-09-18T00:00:00Z | 2026-12-17T23:50:00Z | `ed226214d991` |
+| `reports/burst-book-1219/metrics/RDW.csv.gz` | 349140 | 15132 | 2026-10-12T09:15:00Z | 2026-12-17T23:55:00Z | `f05014ddd6ec` |
+| `reports/burst-book-1219/metrics/RE.csv.gz` | 728594 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `fb3cb370793e` |
+| `reports/burst-book-1219/metrics/RIF.csv.gz` | 708277 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `0897f5f66aed` |
+| `reports/burst-book-1219/metrics/SAMSUNGEM.csv.gz` | 507871 | 21199 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `56c113993647` |
+| `reports/burst-book-1219/metrics/SENT.csv.gz` | 742257 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `ab15c2cadca1` |
+| `reports/burst-book-1219/metrics/SIREN.csv.gz` | 734062 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `2ff3db80db12` |
+| `reports/burst-book-1219/metrics/SKHYNIX.csv.gz` | 760934 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `97ac69d658a3` |
+| `reports/burst-book-1219/metrics/SKY.csv.gz` | 728913 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `f474c902e48c` |
+| `reports/burst-book-1219/metrics/SKYAI.csv.gz` | 721845 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `c31da8c568a7` |
+| `reports/burst-book-1219/metrics/SLX.csv.gz` | 716660 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `dab9970ea528` |
+| `reports/burst-book-1219/metrics/SMH.csv.gz` | 583469 | 24629 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `fa7cc0e687f2` |
+| `reports/burst-book-1219/metrics/SNX.csv.gz` | 708265 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `60d892cfbe17` |
+| `reports/burst-book-1219/metrics/SOMI.csv.gz` | 707841 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `809ca7283b25` |
+| `reports/burst-book-1219/metrics/SPY.csv.gz` | 700711 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `852e6ef2853d` |
+| `reports/burst-book-1219/metrics/SSV.csv.gz` | 725783 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `4c7ffab892e1` |
+| `reports/burst-book-1219/metrics/STAR.csv.gz` | 730020 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `cec33b9d2572` |
+| `reports/burst-book-1219/metrics/TAIKO.csv.gz` | 701569 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `b86bca66bb61` |
+| `reports/burst-book-1219/metrics/TAKE.csv.gz` | 714435 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `8a53d4c05667` |
+| `reports/burst-book-1219/metrics/TENCENT.csv.gz` | 535089 | 22313 | 2026-09-18T00:05:00Z | 2026-12-17T23:55:00Z | `d7487b8c4030` |
+| `reports/burst-book-1219/metrics/TNSR.csv.gz` | 717109 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `db5d53a98de8` |
+| `reports/burst-book-1219/metrics/TWT.csv.gz` | 700946 | 26207 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `384cdea45082` |
+| `reports/burst-book-1219/metrics/UMA.csv.gz` | 700618 | 26207 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `9ac2fb0b8086` |
+| `reports/burst-book-1219/metrics/UNI.csv.gz` | 727740 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `b290a8d8c17f` |
+| `reports/burst-book-1219/metrics/UNITREE.csv.gz` | 686601 | 25798 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `1ccec5360ba4` |
+| `reports/burst-book-1219/metrics/US.csv.gz` | 737856 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `9996a9791c79` |
+| `reports/burst-book-1219/metrics/USDEX.csv.gz` | 477492 | 19039 | 2026-10-06T09:00:00Z | 2026-12-17T23:55:00Z | `64a6e46b9df9` |
+| `reports/burst-book-1219/metrics/VRT.csv.gz` | 567664 | 23633 | 2026-09-18T00:05:00Z | 2026-12-17T23:55:00Z | `c833e980ae89` |
+| `reports/burst-book-1219/metrics/W.csv.gz` | 734637 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `5887a8573df6` |
+| `reports/burst-book-1219/metrics/XBI.csv.gz` | 358887 | 17164 | 2026-09-18T00:00:00Z | 2026-12-17T23:40:00Z | `096f6952ae80` |
+| `reports/burst-book-1219/metrics/XNY.csv.gz` | 710495 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `cddad59fbadf` |
+| `reports/burst-book-1219/metrics/XPD.csv.gz` | 684960 | 26045 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `59c0a026f5fc` |
+| `reports/burst-book-1219/metrics/YFI.csv.gz` | 688383 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `0cf9e99ec65c` |
+| `reports/burst-book-1219/metrics/YGG.csv.gz` | 713595 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `b76d3806987f` |
+| `reports/burst-book-1219/metrics/ZEREBRO.csv.gz` | 709480 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `eca17a03f3e2` |
+| `reports/burst-book-1219/metrics/ZETA.csv.gz` | 711157 | 26208 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `ab9f86c3ec5d` |
+| `reports/burst-book-1219/metrics/ZM.csv.gz` | 516133 | 22330 | 2026-09-18T00:00:00Z | 2026-12-17T23:55:00Z | `9b32558960d3` |
+
+**Files:** 220; **total size:** 627786960 bytes. SHA values for Git LFS files are the LFS content SHA-256.
+The README is excluded from its own file table.
+
+## Book and metrics request outcomes
+
+| Series | HTTP 200 | HTTP 404 | Other errors |
+|---|---:|---:|---:|
+| book | 9462 | 730 | 0 |
+| metrics | 9632 | 560 | 0 |
+
+Manifest rows: 20384 total attempts / 20384 unique coin-date-series requests. `manifest_book.csv` records each request URL, response status, row count, and source-archive SHA-256 prefix.
+
+## CoinGecko market-cap validation
+
+An identity qualifies only when CoinGecko USD price is within 3% of the last available `px` minute of the UTC day on at least **73/91** days (80%). `market_caps.csv` contains only qualifying IDs; rows retain daily cap, CoinGecko price, local price, and difference.
+- CoinGecko collection was **intentionally stopped** while processing `BWET` (last completed status: `BTW`) at 2026-12-20T07:10:40Z; 53 saved statuses (35 accepted, 18 no_data). `market_caps.csv` was preserved unchanged with 3185 data rows.
+- Exact no_data API bodies were retained for 6 of 18 statuses. Older statuses without saved bodies were not re-requested after the stop.
+- Summary: 35 IDs passed validation; 18 coins have no cap rows; 59 coins are not processed yet; 3185 daily rows written.
+
+| Coin | Status | CoinGecko ID | Price matches / observed | Cap rows | Missing cap dates | Reason if excluded |
+|---|---|---|---:|---:|---:|---|
+| 1000PEPE | no_data | — | —/— | — | 0 | CoinGecko returned no exact-symbol candidate |
+| 1000XEC | no_data | — | —/— | — | 0 | CoinGecko returned no exact-symbol candidate |
+| AEON | accepted | aeon-3 | 86/91 | 91 | 0 | — |
+| AKAM | no_data | — | —/— | — | 0 | CoinGecko returned no exact-symbol candidate |
+| AMC | accepted | amc-entertainment-holdings-inc-robinhood-token | 91/91 | 91 | 0 | — |
+| AMDL | no_data | — | —/— | — | 0 | CoinGecko returned no exact-symbol candidate |
+| ARK | accepted | ark | 87/91 | 91 | 0 | — |
+| ASTR | accepted | astar | 91/91 | 91 | 0 | — |
+| AT | no_data | — | —/— | — | 0 | CoinGecko returned no exact-symbol candidate |
+| AWE | accepted | stp-network | 91/91 | 91 | 0 | — |
+| B2 | accepted | bsquared-network | 91/91 | 91 | 0 | — |
+| BABA | accepted | alibaba-robinhood-tokenized-stock | 91/91 | 91 | 0 | — |
+| BAN | accepted | comedian | 90/91 | 91 | 0 | — |
+| BASED | accepted | based-one | 89/91 | 91 | 0 | — |
+| BE | no_data | — | —/— | — | 0 | CoinGecko returned no exact-symbol candidate |
+| BICO | accepted | biconomy | 89/91 | 91 | 0 | — |
+| BIO | accepted | bio-protocol | 91/91 | 91 | 0 | — |
+| BLESS | accepted | bless-2 | 87/91 | 91 | 0 | — |
+| BNT | accepted | bancor | 91/91 | 91 | 0 | — |
+| BTW | accepted | bitway | 79/91 | 91 | 0 | — |
+| BWET | no_data | — | —/— | — | 0 | CoinGecko returned no exact-symbol candidate |
+| BZ | no_data | — | —/— | — | 0 | CoinGecko returned no exact-symbol candidate |
+| C | no_data | — | —/— | — | 0 | CoinGecko returned no exact-symbol candidate |
+| CHIP | accepted | chip-2 | 89/91 | 91 | 0 | — |
+| CIEN | no_data | — | —/— | — | 0 | best exact-symbol candidate ciena-corporation-robinhood-token matched 17/91 days within 3%; required 73 |
+| CLO | accepted | yei-finance | 90/91 | 91 | 0 | — |
+| CSOPSAMSUNG2L | no_data | — | —/— | — | 0 | CoinGecko returned no exact-symbol candidate |
+| CSOPSKHYNIX2L | no_data | — | —/— | — | 0 | CoinGecko returned no exact-symbol candidate |
+| CXMT | no_data | — | —/— | — | 0 | CoinGecko returned no exact-symbol candidate |
+| DEXE | accepted | dexe | 91/91 | 91 | 0 | — |
+| DOOD | accepted | doodles | 89/91 | 91 | 0 | — |
+| DYDX | accepted | dydx-chain | 91/91 | 91 | 0 | — |
+| ELSA | accepted | elsa | 85/91 | 91 | 0 | — |
+| EPIC | no_data | — | —/— | — | 0 | best exact-symbol candidate epic-chain matched 37/91 days within 3%; required 73 |
+| ETHFI | accepted | ether-fi | 91/91 | 91 | 0 | — |
+| EVAA | accepted | evaa-protocol | 83/91 | 91 | 0 | — |
+| EWZ | no_data | — | —/— | — | 0 | CoinGecko returned no exact-symbol candidate |
+| FIDA | accepted | bonfida | 90/91 | 91 | 0 | — |
+| FIL | accepted | filecoin | 91/91 | 91 | 0 | — |
+| FLUX | accepted | zelcash | 91/91 | 91 | 0 | — |
+| FRAX | accepted | frax-share | 89/91 | 91 | 0 | — |
+| GALA | accepted | gala | 91/91 | 91 | 0 | — |
+| GPS | accepted | goplus-security | 89/91 | 91 | 0 | — |
+| GUA | accepted | superfortune | 85/91 | 91 | 0 | — |
+| HANA | accepted | hana-network | 88/91 | 91 | 0 | — |
+| ILV | accepted | illuvium | 91/91 | 91 | 0 | — |
+| IREN | no_data | — | —/— | — | 0 | best exact-symbol candidate iren-limited-robinhood-tokenized-stock matched 69/91 days within 3%; required 73 |
+| JD | no_data | — | —/— | — | 0 | best exact-symbol candidate jd-com-dinari-tokenized-stock matched 4/91 days within 3%; required 73 |
+| JELLYJELLY | accepted | jelly-my-jelly | 91/91 | 91 | 0 | — |
+| JNJ | accepted | johnson-johnson-robinhood-token | 91/91 | 91 | 0 | — |
+| KGEN | accepted | kgen | 87/91 | 91 | 0 | — |
+| KNC | accepted | kyber-network-crystal | 90/91 | 91 | 0 | — |
+| KUAISHOU | no_data | — | —/— | — | 0 | CoinGecko returned no exact-symbol candidate |
+| LINEA | pending | — | —/— | — | 0 | CoinGecko collection has not reached this coin yet |
+| LISTA | pending | — | —/— | — | 0 | CoinGecko collection has not reached this coin yet |
+| LRCX | pending | — | —/— | — | 0 | CoinGecko collection has not reached this coin yet |
+| LUNA2 | pending | — | —/— | — | 0 | CoinGecko collection has not reached this coin yet |
+| MAVIA | pending | — | —/— | — | 0 | CoinGecko collection has not reached this coin yet |
+| MINA | pending | — | —/— | — | 0 | CoinGecko collection has not reached this coin yet |
+| MOCA | pending | — | —/— | — | 0 | CoinGecko collection has not reached this coin yet |
+| MOODENG | pending | — | —/— | — | 0 | CoinGecko collection has not reached this coin yet |
+| MOVE | pending | — | —/— | — | 0 | CoinGecko collection has not reached this coin yet |
+| MTL | pending | — | —/— | — | 0 | CoinGecko collection has not reached this coin yet |
+| NAVER | pending | — | —/— | — | 0 | CoinGecko collection has not reached this coin yet |
+| NOT | pending | — | —/— | — | 0 | CoinGecko collection has not reached this coin yet |
+| ORDI | pending | — | —/— | — | 0 | CoinGecko collection has not reached this coin yet |
+| PENG | pending | — | —/— | — | 0 | CoinGecko collection has not reached this coin yet |
+| PHAROS | pending | — | —/— | — | 0 | CoinGecko collection has not reached this coin yet |
+| PLTR | pending | — | —/— | — | 0 | CoinGecko collection has not reached this coin yet |
+| POPCAT | pending | — | —/— | — | 0 | CoinGecko collection has not reached this coin yet |
+| POWER | pending | — | —/— | — | 0 | CoinGecko collection has not reached this coin yet |
+| PYTH | pending | — | —/— | — | 0 | CoinGecko collection has not reached this coin yet |
+| QTUM | pending | — | —/— | — | 0 | CoinGecko collection has not reached this coin yet |
+| RDDT | pending | — | —/— | — | 0 | CoinGecko collection has not reached this coin yet |
+| RDW | pending | — | —/— | — | 0 | CoinGecko collection has not reached this coin yet |
+| RE | pending | — | —/— | — | 0 | CoinGecko collection has not reached this coin yet |
+| RIF | pending | — | —/— | — | 0 | CoinGecko collection has not reached this coin yet |
+| SAMSUNGEM | pending | — | —/— | — | 0 | CoinGecko collection has not reached this coin yet |
+| SENT | pending | — | —/— | — | 0 | CoinGecko collection has not reached this coin yet |
+| SIREN | pending | — | —/— | — | 0 | CoinGecko collection has not reached this coin yet |
+| SKHYNIX | pending | — | —/— | — | 0 | CoinGecko collection has not reached this coin yet |
+| SKY | pending | — | —/— | — | 0 | CoinGecko collection has not reached this coin yet |
+| SKYAI | pending | — | —/— | — | 0 | CoinGecko collection has not reached this coin yet |
+| SLX | pending | — | —/— | — | 0 | CoinGecko collection has not reached this coin yet |
+| SMH | pending | — | —/— | — | 0 | CoinGecko collection has not reached this coin yet |
+| SNT | pending | — | —/— | — | 0 | CoinGecko collection has not reached this coin yet |
+| SNX | pending | — | —/— | — | 0 | CoinGecko collection has not reached this coin yet |
+| SOMI | pending | — | —/— | — | 0 | CoinGecko collection has not reached this coin yet |
+| SPY | pending | — | —/— | — | 0 | CoinGecko collection has not reached this coin yet |
+| SSV | pending | — | —/— | — | 0 | CoinGecko collection has not reached this coin yet |
+| STAR | pending | — | —/— | — | 0 | CoinGecko collection has not reached this coin yet |
+| STONK | pending | — | —/— | — | 0 | CoinGecko collection has not reached this coin yet |
+| TAIKO | pending | — | —/— | — | 0 | CoinGecko collection has not reached this coin yet |
+| TAKE | pending | — | —/— | — | 0 | CoinGecko collection has not reached this coin yet |
+| TENCENT | pending | — | —/— | — | 0 | CoinGecko collection has not reached this coin yet |
+| TNSR | pending | — | —/— | — | 0 | CoinGecko collection has not reached this coin yet |
+| TWT | pending | — | —/— | — | 0 | CoinGecko collection has not reached this coin yet |
+| UMA | pending | — | —/— | — | 0 | CoinGecko collection has not reached this coin yet |
+| UNI | pending | — | —/— | — | 0 | CoinGecko collection has not reached this coin yet |
+| UNITREE | pending | — | —/— | — | 0 | CoinGecko collection has not reached this coin yet |
+| US | pending | — | —/— | — | 0 | CoinGecko collection has not reached this coin yet |
+| USDEX | pending | — | —/— | — | 0 | CoinGecko collection has not reached this coin yet |
+| VRT | pending | — | —/— | — | 0 | CoinGecko collection has not reached this coin yet |
+| W | pending | — | —/— | — | 0 | CoinGecko collection has not reached this coin yet |
+| XBI | pending | — | —/— | — | 0 | CoinGecko collection has not reached this coin yet |
+| XNY | pending | — | —/— | — | 0 | CoinGecko collection has not reached this coin yet |
+| XPD | pending | — | —/— | — | 0 | CoinGecko collection has not reached this coin yet |
+| YFI | pending | — | —/— | — | 0 | CoinGecko collection has not reached this coin yet |
+| YGG | pending | — | —/— | — | 0 | CoinGecko collection has not reached this coin yet |
+| ZEREBRO | pending | — | —/— | — | 0 | CoinGecko collection has not reached this coin yet |
+| ZETA | pending | — | —/— | — | 0 | CoinGecko collection has not reached this coin yet |
+| ZM | pending | — | —/— | — | 0 | CoinGecko collection has not reached this coin yet |
+
+### CoinGecko no_data: точные ответы API
+
+Для каждого исключённого токена ниже приведены URL и сохранённое тело ответа CoinGecko; если запрос не выполнялся, это указано явно.
+
+#### `1000PEPE`
+- Причина: CoinGecko returned no exact-symbol candidate
+- Endpoint: `—`; HTTP 200; ответ сохранён ниже.
+
+#### `1000XEC`
+- Причина: CoinGecko returned no exact-symbol candidate
+- Endpoint: `—`; HTTP 200; ответ сохранён ниже.
+
+#### `AKAM`
+- Причина: CoinGecko returned no exact-symbol candidate
+- Endpoint: `—`; HTTP 200; ответ сохранён ниже.
+
+#### `AMDL`
+- Причина: CoinGecko returned no exact-symbol candidate
+- Endpoint: `—`; HTTP 200; ответ сохранён ниже.
+
+#### `AT`
+- Причина: CoinGecko returned no exact-symbol candidate
+- Endpoint: `—`; HTTP 200; ответ сохранён ниже.
+
+#### `BE`
+- Причина: CoinGecko returned no exact-symbol candidate
+- Endpoint: `—`; HTTP 200; ответ сохранён ниже.
+
+#### `BWET`
+- Причина: CoinGecko returned no exact-symbol candidate
+- Точное тело ответа отсутствует в сохранённом статусе предыдущего запуска; после намеренной остановки повторный запрос не выполнялся.
+
+#### `BZ`
+- Причина: CoinGecko returned no exact-symbol candidate
+- Точное тело ответа отсутствует в сохранённом статусе предыдущего запуска; после намеренной остановки повторный запрос не выполнялся.
+
+#### `C`
+- Причина: CoinGecko returned no exact-symbol candidate
+- Точное тело ответа отсутствует в сохранённом статусе предыдущего запуска; после намеренной остановки повторный запрос не выполнялся.
+
+#### `CIEN`
+- Причина: best exact-symbol candidate ciena-corporation-robinhood-token matched 17/91 days within 3%; required 73
+- Точное тело ответа отсутствует в сохранённом статусе предыдущего запуска; после намеренной остановки повторный запрос не выполнялся.
+
+#### `CSOPSAMSUNG2L`
+- Причина: CoinGecko returned no exact-symbol candidate
+- Точное тело ответа отсутствует в сохранённом статусе предыдущего запуска; после намеренной остановки повторный запрос не выполнялся.
+
+#### `CSOPSKHYNIX2L`
+- Причина: CoinGecko returned no exact-symbol candidate
+- Точное тело ответа отсутствует в сохранённом статусе предыдущего запуска; после намеренной остановки повторный запрос не выполнялся.
+
+#### `CXMT`
+- Причина: CoinGecko returned no exact-symbol candidate
+- Точное тело ответа отсутствует в сохранённом статусе предыдущего запуска; после намеренной остановки повторный запрос не выполнялся.
+
+#### `EPIC`
+- Причина: best exact-symbol candidate epic-chain matched 37/91 days within 3%; required 73
+- Точное тело ответа отсутствует в сохранённом статусе предыдущего запуска; после намеренной остановки повторный запрос не выполнялся.
+
+#### `EWZ`
+- Причина: CoinGecko returned no exact-symbol candidate
+- Точное тело ответа отсутствует в сохранённом статусе предыдущего запуска; после намеренной остановки повторный запрос не выполнялся.
+
+#### `IREN`
+- Причина: best exact-symbol candidate iren-limited-robinhood-tokenized-stock matched 69/91 days within 3%; required 73
+- Точное тело ответа отсутствует в сохранённом статусе предыдущего запуска; после намеренной остановки повторный запрос не выполнялся.
+
+#### `JD`
+- Причина: best exact-symbol candidate jd-com-dinari-tokenized-stock matched 4/91 days within 3%; required 73
+- Точное тело ответа отсутствует в сохранённом статусе предыдущего запуска; после намеренной остановки повторный запрос не выполнялся.
+
+#### `KUAISHOU`
+- Причина: CoinGecko returned no exact-symbol candidate
+- Точное тело ответа отсутствует в сохранённом статусе предыдущего запуска; после намеренной остановки повторный запрос не выполнялся.
+
+## CoinGlass large-limit-order history
+
+Order counts are unique IDs per coin/market/exchange. Only the 46 explicitly requested symbols are in the current LLO sequence. New narrowed-scope files are marked complete or incomplete; HTTP/API errors, empty replies, and retries are shown per exchange.
+- Reduced-scope files finalized: 1/46 ordered LLO coins.
+- Coin order: the explicit priority list followed by the explicit control list; no other `minutes/` symbols are included.
+- Explicit priority/control coins absent from `minutes/` but still retained in the LLO order: MIRANETWORK, OPENEDEN, FLOAT, AGENC, BROK, VRAX, NAIWA, MMT, RESOLV.
+- LLO processing sequence: AEON, ARK, AT, B2, BASED, BLESS, CLO, DOOD, FRAX, NOT, PHAROS, POWER, TAIKO, TAKE, SKYAI, SENT, MIRANETWORK, OPENEDEN, FLOAT, AGENC, BROK, VRAX, NAIWA, ZETA, GUA, MMT, RESOLV, ASTR, C, CHIP, ELSA, FIDA, GPS, ILV, ORDI, QTUM, RIF, SLX, SNX, SOMI, STAR, STONK, W, XNY, YGG, ZEREBRO.
+- Summary: 1 coin files; 4 coin/market/exchange groups; 485 exchange-level order IDs; 8 final query pages; 6 empty replies; 0 rate-limit retries; 0 error response records; 0 unresolved 1-minute limits.
+
+| Coin | Market | Exchange | Pairs | First order UTC | Last order UTC | Orders | Coverage | Coverage through UTC | Empty replies | 429 retries | Rate-limit codes | Max-limit header | Range splits | Limit splits | Unresolved limits | Out-of-window rows | HTTP/API errors |
+|---|---|---|---|---|---|---:|---|---|---:|---:|---|---|---:|---:|---:|---:|---|
+| AEON | futures | Bitget | AEONUSDT_UMCBL | — | — | 0 | complete | 2026-12-20T00:00:00Z | 2 | 0 | — | 300 | 0 | 0 | 0 | 0 | — |
+| AEON | futures | OKX | AEON-USDT-SWAP | — | — | 0 | complete | 2026-12-20T00:00:00Z | 2 | 0 | — | 300 | 0 | 0 | 0 | 0 | — |
+| AEON | spot | Bitget | AEONUSDT | 2026-12-15T19:27:09Z | 2026-12-18T15:52:51Z | 3 | complete | 2026-12-20T00:00:00Z | 1 | 0 | — | 300 | 0 | 0 | 0 | 0 | — |
+| AEON | spot | OKX | AEON-USDT | 2026-12-13T11:37:32Z | 2026-12-16T21:53:15Z | 482 | complete | 2026-12-20T00:00:00Z | 1 | 0 | — | 300 | 0 | 0 | 0 | 0 | — |
+
+## CoinGlass supported-pair source snapshot
+
+This cached source snapshot is broader than the collection. LLO requests are filtered to Binance, OKX, Bybit, and Bitget, with `quote_asset=USDT` only.
+- futures: 28 exchanges, 13553 pairs; `api-key-max-limit=300`.
+- spot: 11 exchanges, 9838 pairs; `api-key-max-limit=300`.
