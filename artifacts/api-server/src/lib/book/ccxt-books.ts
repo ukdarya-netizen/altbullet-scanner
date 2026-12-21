@@ -122,12 +122,14 @@ export async function loadBookMarkets(force = false): Promise<void> {
   loading = (async () => {
     await refreshKrwRate();
     const next = new Map<string, BookMarket[]>();
-    await Promise.all(
-      EXCHANGES.map(async (cfg) => {
+    // Owner 2026-12-21: one exchange at a time, and each exchange keeps only the markets we use (one USDT/USD/USDC/KRW
+    // spot and linear swap per coin) — loading all 13 exchanges' full market lists at once pushed the recorder past
+    // its memory limit within 15 s of every start.
+    for (const cfg of EXCHANGES) {
         try {
           const e = await instance(cfg.id);
           if (!e) throw new Error("not in this CCXT version");
-          const markets = await e.loadMarkets(force);
+          const markets = await e.loadMarkets(true);
           const best = new Map<string, BookMarket>();
           for (const m of Object.values(markets)) {
             if (m.active === false) continue;
@@ -147,12 +149,14 @@ export async function loadBookMarkets(force = false): Promise<void> {
             const coin = key.split("|")[0]!;
             next.set(coin, [...(next.get(coin) ?? []), bm]);
           }
+          const keep = new Set([...best.values()].map((bm) => bm.symbol));
+          const setMarkets = (e as unknown as { setMarkets?: (m: unknown[]) => unknown }).setMarkets;
+          if (typeof setMarkets === "function") setMarkets.call(e, Object.values(markets).filter((m) => keep.has(m.symbol)));
           marketStatus[cfg.id] = { markets: best.size, error: null, at: Date.now() };
         } catch (err) {
           marketStatus[cfg.id] = { markets: 0, error: err instanceof Error ? err.message.slice(0, 200) : String(err), at: Date.now() };
         }
-      }),
-    );
+    }
     if (next.size) {
       byCoin.clear();
       for (const [k, v] of next) byCoin.set(k, v);
