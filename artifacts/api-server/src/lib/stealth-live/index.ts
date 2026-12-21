@@ -552,6 +552,13 @@ const bookRefreshed = new Set<number>();
 function tick(): void {
   const m = Math.floor(Date.now() / MIN) - 1;
   void refreshPositions();
+  if (!RECORD_TRADES) {
+    void bookAndCg(m, true);
+    if (m % 5 === 0) void cgBooks(m).catch((e) => err("cg book", e));
+    if (m % 60 === 7) void pruneOld().catch((e) => err("prune", e));
+    if (m % 1440 === 380) void runBybitArchiveNight().catch((e) => err("bybit archive", e));
+    return;
+  }
   const gaps = unhealthyAdapters(m);
   pending.push({ m, data: flushMinute(m), gaps });
   // Order books start right at the minute close, in parallel with everything else.
@@ -646,12 +653,21 @@ function intra(): void {
 /** Last minute pushed into the ring (the intra-minute check needs the previous minute there). */
 let ringThrough = 0;
 
+/**
+ * Owner 2026-12-21 (night): the trade feeds of every coin on every exchange do not fit next to the bot in the Replit
+ * machine's memory (the recorder passed 520 MB RSS ~2 min after each start, exactly when the feeds and the norm seed
+ * start). Order books come first: with this off the recorder runs only the order books of every open trade and every
+ * candidate (plus Binance/Bybit via CoinGlass). Turned back on once the trade recording is made to fit.
+ */
+const RECORD_TRADES = false;
+
 async function rediscover(): Promise<void> {
   try {
     const coins = await loadCoins();
     if (coins.size === 0) return;
     coinSet = coins;
     st.coins = coins.size;
+    if (!RECORD_TRADES) return;
     await startFeeds(coins);
     const by = new Map<string, Inst[]>();
     for (const i of getInstruments()) by.set(i.coin, [...(by.get(i.coin) ?? []), i]);
@@ -674,17 +690,19 @@ export async function startStealthLive(): Promise<void> {
     await ensureStealthLiveSchema();
     await refreshPositions();
     await rediscover();
-    await warmFromDb();
-    refreshNorms(Math.floor(Date.now() / MIN) - 1);
+    if (RECORD_TRADES) {
+      await warmFromDb();
+      refreshNorms(Math.floor(Date.now() / MIN) - 1);
+    }
   } catch (e) {
     err("start", e);
   }
-  void seedNorms().catch((e) => err("seed", e));
+  if (RECORD_TRADES) void seedNorms().catch((e) => err("seed", e));
   setTimeout(() => {
     tick();
     setInterval(tick, MIN);
   }, MIN - (Date.now() % MIN) + CLOSE_DELAY_MS);
-  setInterval(intra, INTRA_MS);
+  if (RECORD_TRADES) setInterval(intra, INTRA_MS);
   setInterval(() => void rediscover(), 6 * 3_600_000);
   logger.info({ coins: coinSet.size }, "stealth-live started");
 }
