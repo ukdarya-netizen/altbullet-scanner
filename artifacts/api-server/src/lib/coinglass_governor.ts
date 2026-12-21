@@ -30,8 +30,9 @@ type ResponseSnapshot = {
 };
 
 const MAX_IN_FLIGHT = 6;
-// Plan STANDARD: 300 req/min per key. One start per 250 ms = 240/min = 80%.
-const MIN_START_GAP_MS = 250;
+// Plan STANDARD: 300 req/min per key. Owner 2026-12-21: the order-book / trade recorder runs in its own child
+// process with its own governor, so the key is split: bot 300 ms (200/min) + recorder 800 ms (75/min) = 275/min.
+const MIN_START_GAP_MS = process.env.CAB_RECORDER_CHILD === "1" ? 800 : 300;
 const MAX_COOLDOWN_MS = 60_000;
 const AGING_MS = 2_000;
 let active = 0;

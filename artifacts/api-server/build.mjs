@@ -40,7 +40,8 @@ async function buildAll() {
   await rm(distDir, { recursive: true, force: true });
 
   await esbuild({
-    entryPoints: [path.resolve(artifactDir, "src/index.ts")],
+    // Owner 2026-12-21: recorder.mjs is the order-book / trade recorder child process (lib/recorder/parent.ts).
+    entryPoints: [path.resolve(artifactDir, "src/index.ts"), path.resolve(artifactDir, "src/recorder.ts")],
     platform: "node",
     bundle: true,
     format: "esm",
@@ -147,13 +148,15 @@ globalThis.__dirname = __bannerPath.dirname(globalThis.__filename);
   });
   // iconv-lite's decorative comment dividers contain "=======" and are
   // mistaken for unresolved conflicts by the merge verifier.
-  const entryFile = path.join(distDir, "index.mjs");
-  const bundle = await readFile(entryFile, "utf8");
-  const safeBundle = bundle.replace(
-    /^( +\/\/ == (?:Japanese\/ShiftJIS|Chinese\/GBK|Korean|Big5\/Taiwan\/Hong Kong)) ={7,}$/gm,
-    "$1",
-  );
-  if (safeBundle !== bundle) await writeFile(entryFile, safeBundle);
+  for (const name of ["index.mjs", "recorder.mjs"]) {
+    const entryFile = path.join(distDir, name);
+    const bundle = await readFile(entryFile, "utf8");
+    const safeBundle = bundle.replace(
+      /^( +\/\/ == (?:Japanese\/ShiftJIS|Chinese\/GBK|Korean|Big5\/Taiwan\/Hong Kong)) ={7,}$/gm,
+      "$1",
+    );
+    if (safeBundle !== bundle) await writeFile(entryFile, safeBundle);
+  }
 }
 
 buildAll().catch((err) => {

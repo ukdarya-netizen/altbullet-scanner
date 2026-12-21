@@ -922,7 +922,7 @@ export async function broadcastPhotoWithText(
 // queue or a CoinGlass failure the update went out with «н/д». Now: critical priority, 10 s; a coin without
 // spot data (or a failed spot read) takes the delta from aggregated futures takers; when CoinGlass fails, the
 // last good reading of the coin (≤ 60 min) is shown with its age.
-const MILESTONE_HEALTH_TIMEOUT_MS = 10_000;
+const MILESTONE_HEALTH_TIMEOUT_MS = 5_000;
 const lastGoodHealth = new Map<string, { health: SpotHealth; at: number }>();
 
 /** A promise or null after `ms` (a part that is late is left out, the rest is kept). */
@@ -936,19 +936,15 @@ function withinMs<T>(p: Promise<T>, ms: number): Promise<T | null> {
 const healthEmpty = (h: SpotHealth | null) =>
   !h || (h.oiPct == null && h.cvd15m == null && h.cvd30m == null && h.cvd1h == null);
 /** Owner 2026-11-17 (NES +21 % went out with OI / CVD «н/д»): one more try after this pause when nothing came. */
-const MILESTONE_HEALTH_RETRY_MS = 20_000;
 
 async function fetchMilestoneHealth(
   symbol: string,
   price: number,
 ): Promise<SpotHealth | null> {
-  let fresh: SpotHealth | null = await _fetchSignalHealth(symbol, price).catch(() => null);
-  if (healthEmpty(fresh)) {
-    logger.warn({ symbol }, "milestone health: OI / CVD empty, retrying once");
-    await new Promise((r) => setTimeout(r, MILESTONE_HEALTH_RETRY_MS));
-    fresh = await _fetchSignalHealth(symbol, price).catch(() => null);
-    if (healthEmpty(fresh)) logger.warn({ symbol }, "milestone health: OI / CVD still empty after retry");
-  }
+  // Owner 2026-12-21 (HOME #4195): a milestone message never waits for OI / CVD — one attempt within the time
+  // limit, otherwise the last known values (was: up to 10 s + 20 s pause + 10 s, while the whole fast cycle waited).
+  const fresh: SpotHealth | null = await _fetchSignalHealth(symbol, price).catch(() => null);
+  if (healthEmpty(fresh)) logger.warn({ symbol }, "milestone health: OI / CVD empty — sending with the last known values");
   return mergeWithLastGoodHealth(symbol, fresh, Date.now(), lastGoodHealth);
 }
 
@@ -1869,7 +1865,32 @@ async function sendMilestoneNotification(
     : broadcastMilestoneText(tracked, kind, milestone, text);
 }
 
+/**
+ * Milestones being sent by this process right now. A pending «sending» milestone that is NOT in this set was claimed
+ * but its send never started or never finished here — e.g. the claim UPDATE committed on the server while the client
+ * timed out (HOME #4195, 21.12: the +5% stayed «sending» and blocked +10% and everything after it). Such an orphan is
+ * sent again at once; the outbox event key is idempotent, so a repeat cannot duplicate a message that was queued.
+ */
+const _milestoneSendInFlight = new Set<string>();
+const milestoneFlightKey = (id: number, kind: string, milestone: number) => `${id}:${kind}:${milestone}`;
+
 async function finishMilestoneNotification(
+  tracked: TrackedSignal,
+  kind: PendingMilestoneKind,
+  milestone: number,
+  currentPrice: number,
+  trailingStop: number,
+): Promise<boolean> {
+  const flight = milestoneFlightKey(tracked.id, kind, milestone);
+  _milestoneSendInFlight.add(flight);
+  try {
+    return await finishMilestoneNotificationInner(tracked, kind, milestone, currentPrice, trailingStop);
+  } finally {
+    _milestoneSendInFlight.delete(flight);
+  }
+}
+
+async function finishMilestoneNotificationInner(
   tracked: TrackedSignal,
   kind: PendingMilestoneKind,
   milestone: number,
@@ -2028,6 +2049,11 @@ async function retryPendingMilestoneNotification(
   if (!milestone || !isPendingMilestoneKind(kind)) return false;
 
   const now = new Date();
+  const orphan =
+    tracked.pendingMilestoneStatus === "sending" &&
+    tracked.pendingMilestoneLeaseUntil != null &&
+    tracked.pendingMilestoneLeaseUntil > now &&
+    !_milestoneSendInFlight.has(milestoneFlightKey(tracked.id, kind, milestone));
   if (
     !canRetryPendingMilestone(
       tracked.pendingMilestoneStatus,
@@ -2036,9 +2062,10 @@ async function retryPendingMilestoneNotification(
     )
   ) {
     if (
-      tracked.pendingMilestoneStatus === "failed" ||
-      (tracked.pendingMilestoneLeaseUntil &&
-        tracked.pendingMilestoneLeaseUntil > now)
+      !orphan &&
+      (tracked.pendingMilestoneStatus === "failed" ||
+        (tracked.pendingMilestoneLeaseUntil &&
+          tracked.pendingMilestoneLeaseUntil > now))
     ) {
       return true;
     }
@@ -2061,7 +2088,14 @@ async function retryPendingMilestoneNotification(
       );
       return true;
     }
+    if (orphan && hasLegacyLedger) return true;
     if (!hasLegacyLedger) {
+      if (orphan) {
+        logger.warn(
+          { trackedSignalId: tracked.id, symbol: tracked.symbol, kind, milestone },
+          "Pending milestone is «sending» but no send is running in this process — sending it now",
+        );
+      }
       const [reclaimed] = await dbWriteStrict(
         "trackedSignal/milestone-outbox-recovery-claim",
         () =>
@@ -2083,10 +2117,12 @@ async function retryPendingMilestoneNotification(
                   isNull(trackedSignalsTable.pendingMilestoneStatus),
                   eq(trackedSignalsTable.pendingMilestoneStatus, "sending"),
                 ),
-                or(
-                  isNull(trackedSignalsTable.pendingMilestoneLeaseUntil),
-                  lt(trackedSignalsTable.pendingMilestoneLeaseUntil, now),
-                ),
+                orphan
+                  ? sql`true`
+                  : or(
+                      isNull(trackedSignalsTable.pendingMilestoneLeaseUntil),
+                      lt(trackedSignalsTable.pendingMilestoneLeaseUntil, now),
+                    ),
               ),
             )
             .returning({ id: trackedSignalsTable.id }),

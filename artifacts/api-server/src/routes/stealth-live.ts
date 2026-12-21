@@ -5,7 +5,7 @@ import { sql } from "drizzle-orm";
 import { logger } from "../lib/logger.js";
 import { requireDashboardOwner } from "../middleware/dashboardAccess.js";
 import { ensureStealthLiveSchema, BY_EX_FIELDS } from "../lib/stealth-live/store.js";
-import { getLiveStatus } from "../lib/stealth-live/index.js";
+import { recorderStatus } from "../lib/recorder/parent.js";
 import { TH } from "../lib/stealth-live/detect.js";
 
 const router = Router();
@@ -27,7 +27,8 @@ router.get("/stealth-live", requireDashboardOwner, async (req, res) => {
         metrics->'byEx' AS by_ex,
         metrics->'secondsIntoMinute' AS sec, metrics->>'direction' AS direction, metrics->'checks' AS checks
       FROM stealth_live_signals ORDER BY minute_at DESC LIMIT ${limit}`)) as unknown as Rows;
-    res.json({ status: getLiveStatus(), thresholds: TH, rows: r.rows });
+    const rec = await recorderStatus();
+    res.json({ status: rec.status ?? { recorderDown: true }, recorder: rec.process, thresholds: TH, rows: r.rows });
   } catch (err) {
     logger.error({ err }, "GET /stealth-live failed");
     res.status(500).json({ error: "stealth_live_failed" });

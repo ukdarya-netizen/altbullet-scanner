@@ -18,6 +18,8 @@ import type { CoinMin, ExMin } from "./feeds.js";
 export const KEEP_HOURS = 50;
 /** The book record is kept longer: the nightly Bybit archive arrives up to ~54 h after a signal (window refresh at 56 h). */
 export const KEEP_BOOK_HOURS = 80;
+/** Books recorded while the coin was an open trade of any pattern (owner 2026-12-21). */
+export const KEEP_POSITION_BOOK_HOURS = 8 * 24;
 
 let ready = false;
 export async function ensureStealthLiveSchema(): Promise<void> {
@@ -179,7 +181,10 @@ export async function writeBookRows(minuteMs: number, rows: BookRow[]): Promise<
 
 export async function pruneOld(): Promise<void> {
   await db.execute(sql`DELETE FROM stealth_live_minutes WHERE minute_at < now() - make_interval(hours => ${KEEP_HOURS})`);
-  await db.execute(sql`DELETE FROM stealth_live_book_minutes WHERE minute_at < now() - make_interval(hours => ${KEEP_BOOK_HOURS})`);
+  // Owner 2026-12-21: books of open trades (extra.watch has "position") are kept for the life of a trade (≤ 7 days).
+  await db.execute(sql`DELETE FROM stealth_live_book_minutes
+    WHERE minute_at < now() - make_interval(hours => ${KEEP_BOOK_HOURS})
+      AND (minute_at < now() - make_interval(hours => ${KEEP_POSITION_BOOK_HOURS}) OR NOT COALESCE(extra->'watch' @> '["position"]'::jsonb, false))`);
 }
 
 type Rows = { rows: Record<string, unknown>[] };

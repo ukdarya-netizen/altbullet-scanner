@@ -180,6 +180,19 @@ function toLevels(rows: [number, number][], bm: BookMarket): Lv[] {
   return out;
 }
 
+/** Live books are compared at most this often (placed-and-removed within a second is not seen as such). */
+const LIVE_PROCESS_MS = 1_000;
+const NEAR_PCT = 10;
+/** Levels within ±10% of the best price only (CCXT books are sorted best first). */
+function toLevelsNear(rows: [number, number][], bm: BookMarket, side: "bid" | "ask"): Lv[] {
+  const best = rows[0]?.[0];
+  if (!(best && best > 0)) return [];
+  const lim = side === "bid" ? best * (1 - NEAR_PCT / 100) : best * (1 + NEAR_PCT / 100);
+  let n = 0;
+  while (n < rows.length && (side === "bid" ? rows[n]![0] >= lim : rows[n]![0] <= lim)) n++;
+  return toLevels(rows.slice(0, n), bm);
+}
+
 function withTimeout<T>(p: Promise<T>, ms: number): Promise<T> {
   return Promise.race([p, new Promise<T>((_, rej) => setTimeout(() => rej(new Error(`timeout ${ms} ms`)), ms))]);
 }
@@ -271,13 +284,23 @@ async function liveLoop(key: string): Promise<void> {
     return;
   }
   let backoff = 2_000;
+  let lastProcessed = 0;
   while (!st.stop) {
     try {
       const ob = await e.watchOrderBook(st.bm.symbol);
-      const book: SourceBook = { ex: st.bm.ex, market: st.bm.market, kind: "levels", via: "live", at: Date.now(), bids: toLevels(ob.bids, st.bm), asks: toLevels(ob.asks, st.bm) };
+      st.events.updates++;
+      // Owner 2026-12-21 (HOME: the bot choked during the impulse): CCXT keeps the book current on every update, but
+      // our comparison runs at most once a second and only on levels within ±10% of the price — converting the whole
+      // book on every update of hundreds of books was the CPU and memory load.
+      const now = Date.now();
+      if (now - lastProcessed < LIVE_PROCESS_MS) {
+        if (st.book) st.book.at = now;
+        continue;
+      }
+      lastProcessed = now;
+      const book: SourceBook = { ex: st.bm.ex, market: st.bm.market, kind: "levels", via: "live", at: now, bids: toLevelsNear(ob.bids, st.bm, "bid"), asks: toLevelsNear(ob.asks, st.bm, "ask") };
       diffLive(st, book);
       st.book = book;
-      st.events.updates++;
       st.error = null;
       backoff = 2_000;
     } catch (err) {

@@ -11,6 +11,8 @@
  *                no multi-hour wait; later restarts warm the ring from the table.
  * Minute processing is queued: a slow minute never loses the next one. Not started in development.
  */
+import { db } from "@workspace/db";
+import { sql } from "drizzle-orm";
 import { logger } from "../logger.js";
 import { getFutureTickers } from "../bingx.js";
 import { KLINES, type Inst } from "./exchanges.js";
@@ -31,7 +33,7 @@ import {
 import { oiSnapshot, candidateMinute, dailyTurnover } from "./cg-minute.js";
 import { bookMinute, cgBookRows, forgetBooks, type BookStats } from "./book.js";
 import { bigLevelUsd as bigLevelFor } from "../book/metrics.js";
-import { setBookNormProvider } from "../book/snapshot.js";
+import { setBookNormProvider } from "../book/snapshot-local.js";
 import { liveStatus, marketStatus } from "../book/ccxt-books.js";
 import { cgBookStats } from "../book/coinglass-books.js";
 import { runBybitArchiveNight, archiveStatus } from "./archive-bybit.js";
@@ -115,6 +117,10 @@ export interface LiveStatus {
   /** Binance heatmap / Bybit bands through CoinGlass for the candidates (every 5 min; 24 h back for new ones). */
   cgBook: { coins: number; rows: number; backfilled: number; at: number | null };
   cg: { coins: number; ok: number; at: number | null };
+  /** Coins whose book is recorded every minute and why (owner 2026-12-21: every candidate of every pattern and every open trade). */
+  watch: { positions: number; stealth: number; candidates: number; total: number; candidatesAt: number | null };
+  /** Minutes of the last hour: written, dropped because processing fell behind (should be 60 / 0). */
+  health: { written60: number; dropped60: number; bookSkipped60: number; rssMb: number; heapMb: number };
   dailyQueue: number;
   errors: string[];
 }
@@ -133,6 +139,8 @@ const st: LiveStatus = {
   book: { requests: 0, ok: 0, live: 0, rest: 0, failed: {}, coins: 0, rows: 0, at: null, ms: 0 },
   cgBook: { coins: 0, rows: 0, backfilled: 0, at: null },
   cg: { coins: 0, ok: 0, at: null },
+  watch: { positions: 0, stealth: 0, candidates: 0, total: 0, candidatesAt: null },
+  health: { written60: 0, dropped60: 0, bookSkipped60: 0, rssMb: 0, heapMb: 0 },
   dailyQueue: 0,
   errors: [],
 };
@@ -142,7 +150,69 @@ function err(where: string, e: unknown): void {
   logger.warn({ err: e }, `stealth-live ${where} failed`);
 }
 
+/** Minute stamps of the last hour, for the health line. */
+const writtenAt: number[] = [];
+const droppedAt: number[] = [];
+const bookSkippedAt: number[] = [];
+function lastHour(a: number[]): number {
+  const from = Date.now() - 3_600_000;
+  while (a.length && a[0]! < from) a.shift();
+  return a.length;
+}
+
+// ───────────────────────────────────────────── watch list (owner 2026-12-21)
+/** Scanner candidates of every pattern, pushed by the bot process every minute (BingX symbols → coins). */
+let externalWatch: string[] = [];
+export function setExternalWatch(symbols: string[]): void {
+  externalWatch = [...new Set(symbols.map((s) => s.replace(/-?USDT$/i, "").toUpperCase()).filter(Boolean))];
+  st.watch.candidatesAt = Date.now();
+}
+/** Open trades of every pattern (tracked_signals active / in_run), read every minute. */
+let positionCoins: string[] = [];
+async function refreshPositions(): Promise<void> {
+  try {
+    const r = (await db.execute(sql`SELECT DISTINCT symbol FROM tracked_signals WHERE status IN ('active', 'in_run')`)) as unknown as {
+      rows: { symbol: string }[];
+    };
+    positionCoins = r.rows.map((x) => String(x.symbol).replace(/-?USDT$/i, "").toUpperCase());
+  } catch (e) {
+    err("positions", e);
+  }
+}
+type WatchWhy = "position" | "stealth" | "candidate";
+/** Every coin to record, open trades first, then Stealth live candidates, then the scanner candidates. */
+function watchList(): { coin: string; why: WatchWhy[] }[] {
+  const out = new Map<string, WatchWhy[]>();
+  const add = (coin: string, why: WatchWhy) => {
+    if (!coinSet.has(coin)) return;
+    const w = out.get(coin);
+    if (w) {
+      if (!w.includes(why)) w.push(why);
+    } else out.set(coin, [why]);
+  };
+  for (const c of positionCoins) add(c, "position");
+  for (const c of getCandidates().slice(0, BOOK_COINS)) add(c.coin, "stealth");
+  for (const c of externalWatch) add(c, "candidate");
+  const list = [...out.entries()].map(([coin, why]) => ({ coin, why }));
+  st.watch = {
+    ...st.watch,
+    positions: list.filter((x) => x.why.includes("position")).length,
+    stealth: list.filter((x) => x.why.includes("stealth")).length,
+    candidates: list.filter((x) => x.why.includes("candidate")).length,
+    total: list.length,
+  };
+  return list;
+}
+
 export function getLiveStatus() {
+  const mu = process.memoryUsage();
+  st.health = {
+    written60: lastHour(writtenAt),
+    dropped60: lastHour(droppedAt),
+    bookSkipped60: lastHour(bookSkippedAt),
+    rssMb: Math.round(mu.rss / 2 ** 20),
+    heapMb: Math.round(mu.heapUsed / 2 ** 20),
+  };
   return {
     ...st,
     adapters: getAdapterStatus(),
@@ -155,31 +225,45 @@ export function getLiveStatus() {
   };
 }
 
-/** Binance heatmap + Bybit bands (CoinGlass) for the top candidates: last 5 minutes every 5 min; 24 h back once. */
-const CG_BOOK_COINS = 10;
+/**
+ * Binance heatmap + Bybit bands (CoinGlass) for every watched coin (one request returns up to 100 one-minute snapshots):
+ * open trades and Stealth live candidates every 5 min (last 5 minutes; 24 h back once when the coin is new), scanner
+ * candidates every 60 min (last 65 minutes). Rows of the same minute are written once (primary key).
+ */
+const CG_PRIO_EVERY_MS = 5 * MIN;
+const CG_REST_EVERY_MS = 60 * MIN;
 const cgBackfilled = new Map<string, number>();
+const cgLastAt = new Map<string, number>();
 let cgBookBusy = false;
 async function cgBooks(m: number): Promise<void> {
   if (cgBookBusy) return;
   cgBookBusy = true;
   try {
-    const cands = getCandidates().slice(0, CG_BOOK_COINS);
     let rows = 0;
-    for (const c of cands) {
-      const big = bigLevelUsd(c.coin);
-      const fresh = (cgBackfilled.get(c.coin) ?? 0) < Date.now() - 24 * 3_600_000;
-      const part = await cgBookRows(c.coin, big, fresh ? 1440 : 5).catch((e) => {
+    let coins = 0;
+    for (const w of watchList()) {
+      const prio = w.why.includes("position") || w.why.includes("stealth");
+      const last = cgLastAt.get(w.coin) ?? 0;
+      if (Date.now() - last < (prio ? CG_PRIO_EVERY_MS : CG_REST_EVERY_MS) - 30_000) continue;
+      const big = bigLevelUsd(w.coin);
+      const fresh = prio && (cgBackfilled.get(w.coin) ?? 0) < Date.now() - 24 * 3_600_000;
+      const minutes = fresh ? 1440 : prio ? Math.min(100, Math.max(5, Math.ceil((Date.now() - last) / MIN) + 1)) : 65;
+      const part = await cgBookRows(w.coin, big, minutes).catch((e) => {
         err("cg book", e);
         return [];
       });
+      cgLastAt.set(w.coin, Date.now());
       if (fresh && part.length) {
-        cgBackfilled.set(c.coin, Date.now());
+        cgBackfilled.set(w.coin, Date.now());
         st.cgBook.backfilled++;
       }
+      for (const r of part) r.extra = { ...((r.extra as Record<string, unknown>) ?? {}), watch: w.why };
       await writeBookRows(m * MIN, part);
       rows += part.length;
+      coins++;
     }
-    st.cgBook = { ...st.cgBook, coins: cands.length, rows, at: Date.now() };
+    for (const k of [...cgLastAt.keys()]) if (!coinSet.has(k)) cgLastAt.delete(k);
+    st.cgBook = { ...st.cgBook, coins, rows, at: Date.now() };
   } finally {
     cgBookBusy = false;
   }
@@ -367,14 +451,19 @@ function bigLevelUsd(coin: string): number {
 
 async function bookAndCg(m: number, atClose: boolean): Promise<void> {
   if (bookBusy) {
-    if (atClose) err("book", new Error("previous snapshot round still running — this minute's snapshot skipped"));
+    if (atClose) {
+      bookSkippedAt.push(Date.now());
+      err("book", new Error("previous snapshot round still running — this minute's snapshot skipped"));
+    }
     return;
   }
   bookBusy = true;
   const t0 = Date.now();
   try {
     const cands = getCandidates();
-    const bookCoins = cands.slice(0, BOOK_COINS).map((c) => ({ coin: c.coin, bigUsd: bigLevelUsd(c.coin) }));
+    const list = watchList();
+    const why = new Map(list.map((w) => [w.coin, w.why]));
+    const bookCoins = list.map((w) => ({ coin: w.coin, bigUsd: bigLevelUsd(w.coin) }));
     forgetBooks(new Set(bookCoins.map((c) => c.coin)));
     const stats: BookStats = { requests: 0, ok: 0, live: 0, rest: 0, failed: {} };
     const cgCoins = cands.slice(0, CG_COINS);
@@ -388,6 +477,7 @@ async function bookAndCg(m: number, atClose: boolean): Promise<void> {
       ),
     ]);
     const all = [...rows, ...cgRows];
+    for (const r of all) r.extra = { ...((r.extra as Record<string, unknown>) ?? {}), watch: why.get(r.coin) ?? ["stealth"] };
     await writeBookRows(m * MIN, all);
     st.book = { ...stats, coins: bookCoins.length, rows: rows.length, at: Date.now(), ms: Date.now() - t0 };
     st.cg = { coins: cgCoins.length, ok: cgRows.filter((r) => !(r.extra as { unavailable?: boolean }).unavailable).length, at: Date.now() };
@@ -461,11 +551,16 @@ const bookRefreshed = new Set<number>();
 
 function tick(): void {
   const m = Math.floor(Date.now() / MIN) - 1;
+  void refreshPositions();
   const gaps = unhealthyAdapters(m);
   pending.push({ m, data: flushMinute(m), gaps });
   // Order books start right at the minute close, in parallel with everything else.
   void bookAndCg(m, true);
-  if (pending.length > 10) err("tick", new Error(`${pending.splice(0, pending.length - 10).length} minute(s) dropped: processing fell behind`));
+  if (pending.length > 10) {
+    const lost = pending.splice(0, pending.length - 10);
+    for (const _ of lost) droppedAt.push(Date.now());
+    err("tick", new Error(`${lost.length} minute(s) dropped: processing fell behind`));
+  }
   if (!tickBusy) void drain();
 }
 
@@ -504,6 +599,7 @@ async function processMinute(m: number, data: Map<string, CoinMin>, gaps: Set<st
     }
     st.lastRows = await writeMinute(m * MIN, data, oi, gapCoins);
     st.lastMinute = m * MIN;
+    writtenAt.push(Date.now());
     st.coinsWithTrades = data.size;
     st.lateTrades = getLateTrades();
     if (m % 10 === 0) refreshNorms(m);
@@ -519,10 +615,9 @@ async function processMinute(m: number, data: Map<string, CoinMin>, gaps: Set<st
           cgDailyBusy = false;
         });
     }
-    if (m % 10 === 0) {
-      recomputeBigThresholds();
-      await pruneOld().catch((e) => err("prune", e));
-    }
+    if (m % 10 === 0) recomputeBigThresholds();
+    // Hourly: the book table is large now (every candidate of every pattern) and the delete scans it.
+    if (m % 60 === 7) void pruneOld().catch((e) => err("prune", e));
     if (m % 30 === 0) await saveTodayHist(m);
     if (m % 5 === 0) void cgBooks(m).catch((e) => err("cg book", e));
     // 06:20 UTC: the free Bybit archive of the previous day (full book + trades) for the coins with signals.
@@ -577,6 +672,7 @@ export async function startStealthLive(): Promise<void> {
   setBookNormProvider((coin) => norms.get(coin)?.minuteUsd ?? null);
   try {
     await ensureStealthLiveSchema();
+    await refreshPositions();
     await rediscover();
     await warmFromDb();
     refreshNorms(Math.floor(Date.now() / MIN) - 1);
