@@ -34,7 +34,7 @@ import { oiSnapshot, candidateMinute, dailyTurnover } from "./cg-minute.js";
 import { bookMinute, cgBookRows, forgetBooks, type BookStats } from "./book.js";
 import { bigLevelUsd as bigLevelFor } from "../book/metrics.js";
 import { setBookNormProvider } from "../book/snapshot-local.js";
-import { liveStatus, marketStatus } from "../book/ccxt-books.js";
+import { liveStatus, marketStatus, memStage } from "../book/ccxt-books.js";
 import { cgBookStats } from "../book/coinglass-books.js";
 import { runBybitArchiveNight, archiveStatus } from "./archive-bybit.js";
 import {
@@ -165,6 +165,7 @@ function lastHour(a: number[]): number {
 let externalWatch: string[] = [];
 /** How many watched coins get live WebSocket books (adapted to the recorder's memory every minute). */
 let liveLimit = 30;
+let firstRoundLogged = false;
 export function setExternalWatch(symbols: string[]): void {
   externalWatch = [...new Set(symbols.map((s) => s.replace(/-?USDT$/i, "").toUpperCase()).filter(Boolean))];
   st.watch.candidatesAt = Date.now();
@@ -482,6 +483,7 @@ async function bookAndCg(m: number, atClose: boolean): Promise<void> {
     forgetBooks(new Set(ranked.map((c) => c.coin)));
     const stats: BookStats = { requests: 0, ok: 0, live: 0, rest: 0, failed: {} };
     const cgCoins = cands.slice(0, CG_COINS);
+    if (!firstRoundLogged) memStage(`book round start: live ${bookCoins.length}, rest ${restCoins.length}`);
     const [rows, cgRows] = await Promise.all([
       bookMinute(bookCoins, stats, restCoins),
       Promise.all(
@@ -493,6 +495,10 @@ async function bookAndCg(m: number, atClose: boolean): Promise<void> {
     ]);
     const all = [...rows, ...cgRows];
     for (const r of all) r.extra = { ...((r.extra as Record<string, unknown>) ?? {}), watch: why.get(r.coin) ?? ["stealth"] };
+    if (!firstRoundLogged) {
+      firstRoundLogged = true;
+      memStage(`book round done: ${all.length} rows`);
+    }
     await writeBookRows(m * MIN, all);
     st.book = { ...stats, coins: bookCoins.length, rows: rows.length, at: Date.now(), ms: Date.now() - t0 };
     st.cg = { coins: cgCoins.length, ok: cgRows.filter((r) => !(r.extra as { unavailable?: boolean }).unavailable).length, at: Date.now() };
@@ -701,10 +707,12 @@ export async function startStealthLive(): Promise<void> {
   running = true;
   st.startedAt = Date.now();
   setBookNormProvider((coin) => norms.get(coin)?.minuteUsd ?? null);
+  memStage("start");
   try {
     await ensureStealthLiveSchema();
     await refreshPositions();
     await rediscover();
+    memStage("coins loaded");
     if (RECORD_TRADES) {
       await warmFromDb();
       refreshNorms(Math.floor(Date.now() / MIN) - 1);

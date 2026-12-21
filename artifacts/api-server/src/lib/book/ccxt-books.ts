@@ -109,6 +109,10 @@ async function instance(id: string): Promise<CcxtExchange | null> {
   const Cls = pro?.[id] ?? (c[id] as (new (o: Record<string, unknown>) => CcxtExchange) | undefined);
   if (!Cls) return null;
   const e = new Cls({ enableRateLimit: true, timeout: 10_000, options: { defaultType: "spot" } });
+  // Owner 2026-12-21: no currency lists (networks, fees of every coin — the largest responses of loadMarkets on
+  // KuCoin / Gate / MEXC / Bitget); order books need markets only.
+  const has = (e as unknown as { has?: Record<string, unknown> }).has;
+  if (has) has.fetchCurrencies = false;
   instances.set(id, e);
   return e;
 }
@@ -153,6 +157,7 @@ export async function loadBookMarkets(force = false): Promise<void> {
           const setMarkets = (e as unknown as { setMarkets?: (m: unknown[]) => unknown }).setMarkets;
           if (typeof setMarkets === "function") setMarkets.call(e, Object.values(markets).filter((m) => keep.has(m.symbol)));
           marketStatus[cfg.id] = { markets: best.size, error: null, at: Date.now() };
+          memStage(`markets ${cfg.id}`);
         } catch (err) {
           marketStatus[cfg.id] = { markets: 0, error: err instanceof Error ? err.message.slice(0, 200) : String(err), at: Date.now() };
         }
@@ -182,6 +187,13 @@ function toLevels(rows: [number, number][], bm: BookMarket): Lv[] {
     if (price > 0 && qty > 0) out.push([price, qty]);
   }
   return out;
+}
+
+/** Memory after a step of the recorder, in the logs (owner 2026-12-21: find which step pushes it past its limit). */
+export function memStage(stage: string): void {
+  (globalThis as unknown as { gc?: () => void }).gc?.();
+  const mu = process.memoryUsage();
+  logger.info({ stage, rssMb: Math.round(mu.rss / 2 ** 20), heapMb: Math.round(mu.heapUsed / 2 ** 20) }, "recorder: stage");
 }
 
 /** Live books are compared at most this often (placed-and-removed within a second is not seen as such). */

@@ -85,7 +85,7 @@ function spawn(): void {
   startedAt = Date.now();
   ready = false;
   const c = fork(file, [], {
-    execArgv: ["--enable-source-maps", `--max-old-space-size=${CHILD_HEAP_MB}`],
+    execArgv: ["--enable-source-maps", "--expose-gc", `--max-old-space-size=${CHILD_HEAP_MB}`],
     env: { ...process.env, CAB_RECORDER_CHILD: "1", DB_POOL_MAX: String(CHILD_DB_POOL) },
     stdio: ["ignore", "inherit", "inherit", "ipc"],
   });

@@ -10,7 +10,7 @@
  *    between two minutes are «removed» (filled and cancelled cannot be told apart: no Binance trades here).
  * Large order = larger of 0.01% of market cap and 5% of the coin's normal hourly turnover (book/metrics.ts).
  */
-import { fetchBooks, syncLiveBooks, takeLive } from "../book/ccxt-books.js";
+import { fetchBooks, memStage, syncLiveBooks, takeLive } from "../book/ccxt-books.js";
 import { binanceHeatmap, binanceHeatmapRange, bybitBands } from "../book/coinglass-books.js";
 import { sourceMetrics, type SourceBook } from "../book/metrics.js";
 import { takeRange } from "./feeds.js";
@@ -103,6 +103,7 @@ function row(coin: string, b: SourceBook, bigUsd: number, events: Record<string,
 /** At most this many coins are fetched over REST at the same time (the first minute after a start used to fetch every
  * coin on every exchange at once — thousands of parallel requests, the recorder's memory spike, owner 2026-12-21). */
 const REST_PARALLEL = 6;
+let syncLogged = false;
 async function inPool<T>(items: T[], n: number, fn: (x: T) => Promise<void>): Promise<void> {
   let i = 0;
   await Promise.all(
@@ -118,6 +119,10 @@ async function inPool<T>(items: T[], n: number, fn: (x: T) => Promise<void>): Pr
  */
 export async function bookMinute(coins: { coin: string; bigUsd: number }[], stats: BookStats, rest: { coin: string; bigUsd: number }[] = []): Promise<BookRow[]> {
   await syncLiveBooks(coins);
+  if (!syncLogged) {
+    syncLogged = true;
+    memStage(`live books subscribed: ${coins.length} coins`);
+  }
   const rows: BookRow[] = [];
   const restOnly = new Set(rest.map((c) => c.coin));
   await inPool(
