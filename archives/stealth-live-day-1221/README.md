@@ -17,6 +17,12 @@
 | [stealth_live_signals.csv.gz](stealth_live_signals.csv.gz) | 5 | `1aa2f4a267ec4a7418f650e4a5eeff2b896002a868a708b4be9a7985e6598bc9` |
 | [tracked_signals_INIT-USDT_2026-12-19_to_21_Dubai.csv.gz](tracked_signals_INIT-USDT_2026-12-19_to_21_Dubai.csv.gz) | 2 | `92b1352dd66c2f5b077e6bf8889495cb12e518d170b68d5ef896ffa47debfb5d` |
 
+## Runtime diagnostic capture
+
+| File | Contents | SHA-256 |
+| --- | --- | --- |
+| [stealth-restarts-2026-12-21.txt](stealth-restarts-2026-12-21.txt) | 747 unique log entries, 6 delivery rows, API response, deployment excerpts, and 60 metric points | `7c506cb28413761b4413472c1b04ae62bb4145c82fa92a2ca92990bbe432a67e` |
+
 ## Production table sizes at capture
 
 Sizes are `pg_total_relation_size` in bytes.
