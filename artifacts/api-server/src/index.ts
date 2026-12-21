@@ -54,6 +54,7 @@ import {
   startWatchdog,
 } from "./lib/watcher.js";
 import { repairImpulseRunnerCanonicalAccounting } from "./lib/impulse-runner-accounting-repair.js";
+import { reclassifyDecember2026ClosedStopLosses } from "./lib/december-2026-stop-loss-reclassification.js";
 import { backfillOpenStealthBreakoutVolume } from "./lib/stealth-open-breakout-volume-backfill.js";
 import { startRangeDeviationFollowup } from "./lib/range-deviation-followup.js";
 import {
@@ -5476,6 +5477,14 @@ app.listen(port, async (err) => {
         "Impulse runner canonical accounting repair unavailable — watcher will not start",
       );
       process.exit(1);
+    }
+    try {
+      await reclassifyDecember2026ClosedStopLosses();
+    } catch (err) {
+      logger.error(
+        { err },
+        "December 2026 stop-loss statistics exclusion failed; review before retrying",
+      );
     }
   }
   tradingCorrectionsReady = true;
