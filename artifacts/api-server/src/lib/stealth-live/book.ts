@@ -100,12 +100,31 @@ function row(coin: string, b: SourceBook, bigUsd: number, events: Record<string,
 }
 
 /** Minute record of the reachable exchanges for the candidates (live books, REST fallback). */
-export async function bookMinute(coins: { coin: string; bigUsd: number }[], stats: BookStats): Promise<BookRow[]> {
+/** At most this many coins are fetched over REST at the same time (the first minute after a start used to fetch every
+ * coin on every exchange at once — thousands of parallel requests, the recorder's memory spike, owner 2026-12-21). */
+const REST_PARALLEL = 6;
+async function inPool<T>(items: T[], n: number, fn: (x: T) => Promise<void>): Promise<void> {
+  let i = 0;
+  await Promise.all(
+    Array.from({ length: Math.min(n, items.length) }, async () => {
+      while (i < items.length) await fn(items[i++]!);
+    }),
+  );
+}
+
+/**
+ * One minute of order books: `live` coins from the live WebSocket books (REST for sources without a fresh live book),
+ * `rest` coins from one REST snapshot of every exchange (the scanner candidates beyond the live budget, in rotation).
+ */
+export async function bookMinute(coins: { coin: string; bigUsd: number }[], stats: BookStats, rest: { coin: string; bigUsd: number }[] = []): Promise<BookRow[]> {
   await syncLiveBooks(coins);
   const rows: BookRow[] = [];
-  await Promise.all(
-    coins.map(async ({ coin, bigUsd }) => {
-      const lives = takeLive(coin);
+  const restOnly = new Set(rest.map((c) => c.coin));
+  await inPool(
+    [...coins, ...rest],
+    REST_PARALLEL,
+    async ({ coin, bigUsd }) => {
+      const lives = restOnly.has(coin) ? [] : takeLive(coin);
       const missing = new Set<string>();
       for (const l of lives) {
         const k = `${l.ex}/${l.market}`;
@@ -141,7 +160,7 @@ export async function bookMinute(coins: { coin: string; bigUsd: number }[], stat
           rows.push(row(coin, b, bigUsd, { placed: d.placed.slice(0, 50), filled: d.filled.slice(0, 50), cancelled: d.cancelled.slice(0, 50), firstSnapshot: d.firstSnapshot, split: "between-snapshots" }));
         }
       }
-    }),
+    },
   );
   return rows;
 }

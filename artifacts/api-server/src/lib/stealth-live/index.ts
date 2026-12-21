@@ -118,7 +118,7 @@ export interface LiveStatus {
   cgBook: { coins: number; rows: number; backfilled: number; at: number | null };
   cg: { coins: number; ok: number; at: number | null };
   /** Coins whose book is recorded every minute and why (owner 2026-12-21: every candidate of every pattern and every open trade). */
-  watch: { positions: number; stealth: number; candidates: number; total: number; candidatesAt: number | null };
+  watch: { positions: number; stealth: number; candidates: number; total: number; candidatesAt: number | null; live?: number; restPerMinute?: number; rssMb?: number };
   /** Minutes of the last hour: written, dropped because processing fell behind (should be 60 / 0). */
   health: { written60: number; dropped60: number; bookSkipped60: number; rssMb: number; heapMb: number };
   dailyQueue: number;
@@ -163,6 +163,8 @@ function lastHour(a: number[]): number {
 // ───────────────────────────────────────────── watch list (owner 2026-12-21)
 /** Scanner candidates of every pattern, pushed by the bot process every minute (BingX symbols → coins). */
 let externalWatch: string[] = [];
+/** How many watched coins get live WebSocket books (adapted to the recorder's memory every minute). */
+let liveLimit = 30;
 export function setExternalWatch(symbols: string[]): void {
   externalWatch = [...new Set(symbols.map((s) => s.replace(/-?USDT$/i, "").toUpperCase()).filter(Boolean))];
   st.watch.candidatesAt = Date.now();
@@ -246,7 +248,9 @@ async function cgBooks(m: number): Promise<void> {
       const last = cgLastAt.get(w.coin) ?? 0;
       if (Date.now() - last < (prio ? CG_PRIO_EVERY_MS : CG_REST_EVERY_MS) - 30_000) continue;
       const big = bigLevelUsd(w.coin);
-      const fresh = prio && (cgBackfilled.get(w.coin) ?? 0) < Date.now() - 24 * 3_600_000;
+      // No 24 h backfill for now: 1440 full-book heatmap snapshots per market in memory at once is a spike the recorder
+      // cannot afford next to the bot (owner 2026-12-21); new coins start with the last 100 minutes.
+      const fresh = false;
       const minutes = fresh ? 1440 : prio ? Math.min(100, Math.max(5, Math.ceil((Date.now() - last) / MIN) + 1)) : 65;
       const part = await cgBookRows(w.coin, big, minutes).catch((e) => {
         err("cg book", e);
@@ -463,12 +467,23 @@ async function bookAndCg(m: number, atClose: boolean): Promise<void> {
     const cands = getCandidates();
     const list = watchList();
     const why = new Map(list.map((w) => [w.coin, w.why]));
-    const bookCoins = list.map((w) => ({ coin: w.coin, bigUsd: bigLevelUsd(w.coin) }));
-    forgetBooks(new Set(bookCoins.map((c) => c.coin)));
+    // Live books cost memory: open trades and Stealth candidates first, then scanner candidates while the recorder's
+    // memory allows (grows by 10 coins a minute under 300 MB RSS, shrinks by 20 above 420 MB). The rest of the scanner
+    // candidates get one REST snapshot of every exchange every 5 minutes, in rotation (owner 2026-12-21).
+    const rssMb = process.memoryUsage().rss / 2 ** 20;
+    const must = list.filter((w) => w.why.includes("position") || w.why.includes("stealth")).length;
+    if (rssMb > 420) liveLimit = Math.max(must, liveLimit - 20);
+    else if (rssMb < 300) liveLimit = Math.min(list.length, liveLimit + 10);
+    liveLimit = Math.max(liveLimit, must);
+    const ranked = list.map((w) => ({ coin: w.coin, bigUsd: bigLevelUsd(w.coin) }));
+    const bookCoins = ranked.slice(0, liveLimit);
+    const restCoins = ranked.slice(liveLimit).filter((_, i) => i % 5 === m % 5);
+    st.watch = { ...st.watch, live: bookCoins.length, restPerMinute: restCoins.length, rssMb: Math.round(rssMb) } as typeof st.watch;
+    forgetBooks(new Set(ranked.map((c) => c.coin)));
     const stats: BookStats = { requests: 0, ok: 0, live: 0, rest: 0, failed: {} };
     const cgCoins = cands.slice(0, CG_COINS);
     const [rows, cgRows] = await Promise.all([
-      bookMinute(bookCoins, stats),
+      bookMinute(bookCoins, stats, restCoins),
       Promise.all(
         cgCoins.map(async (c) => {
           const r = await candidateMinute(c.coin, m * MIN).catch(() => null);
