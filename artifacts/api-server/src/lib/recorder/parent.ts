@@ -32,7 +32,8 @@ const READY_GRACE_MS = 30_000;
 type FromChild =
   | { t: "ready" }
   | { t: "reply"; id: number; kind: "quick" | "full" | "status"; data: unknown }
-  | { t: "mem"; rssMb: number; heapMb: number };
+  | { t: "mem"; rssMb: number; heapMb: number }
+  | { t: "log"; line: string };
 
 let child: ChildProcess | null = null;
 let ready = false;
@@ -97,6 +98,8 @@ function spawn(): void {
       logger.info({ pid: c.pid, restarts }, "recorder: child ready");
     } else if (m.t === "reply") {
       waiters.get(`${m.id}:${m.kind}`)?.(m.data);
+    } else if (m.t === "log") {
+      if (typeof m.line === "string") process.stdout.write(m.line.endsWith("\n") ? m.line : `${m.line}\n`);
     } else if (m.t === "mem") {
       mem = { rssMb: m.rssMb, heapMb: m.heapMb, at: Date.now() };
       if (m.rssMb > CHILD_RSS_LIMIT_MB) {
