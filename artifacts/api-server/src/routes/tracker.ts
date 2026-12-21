@@ -1097,6 +1097,12 @@ router.get("/tracker", async (req, res) => {
               db3?.lastWhaleIndex ??
               null,
             obRatio: positionLive?.obRatio ?? live?.obRatio ?? null,
+            // Owner 2026-12-20: order book ±2% of every reachable exchange (replaces OB).
+            bookAsks2PctCap: positionLive?.bookAsks2PctCap ?? null,
+            bookBids2PctCap: positionLive?.bookBids2PctCap ?? null,
+            bookAsks2Min: positionLive?.bookAsks2Min ?? null,
+            bookBids2Min: positionLive?.bookBids2Min ?? null,
+            bookSources: positionLive?.bookSources ?? null,
             snf1h: positionLive?.snf1h ?? null,
             snf4h: positionLive?.snf4h ?? null,
             snf24h: positionLive?.snf24h ?? null,
@@ -4822,8 +4828,13 @@ router.get("/tracker/signal-history", async (req, res) => {
           entryLiqLong24h: trackedSignalsTable.entryLiqLong24h,
           entryLiqRatio: trackedSignalsTable.entryLiqRatio,
           entryLiqReason: trackedSignalsTable.entryLiqReason,
-          // Orderbook
+          // Orderbook (old single ratio; empty from 2026-12-20) and the new book of every reachable exchange
           entryObRatio: trackedSignalsTable.entryObRatio,
+          entryBookAsks2PctCap: sql<number | null>`(${trackedSignalsTable.decisionMetrics}->'orderBook'->'total'->'asksPctCap'->>'2')::float8`,
+          entryBookBids2PctCap: sql<number | null>`(${trackedSignalsTable.decisionMetrics}->'orderBook'->'total'->'bidsPctCap'->>'2')::float8`,
+          entryBookAsks2Min: sql<number | null>`(${trackedSignalsTable.decisionMetrics}->'orderBook'->'total'->'asksMinutes'->>'2')::float8`,
+          entryBookBids2Min: sql<number | null>`(${trackedSignalsTable.decisionMetrics}->'orderBook'->'total'->'bidsMinutes'->>'2')::float8`,
+          entryBookSources: sql<number | null>`jsonb_array_length(COALESCE(${trackedSignalsTable.decisionMetrics}->'orderBook'->'sources', '[]'::jsonb))`,
           // Volume context for bid wall % calculation (joined from signals table)
           entryFutVol24h: signalsTable.volume24h,
           // ── Exit metrics: снапшот в момент закрытия (2026-07-30) ──────────
@@ -5465,6 +5476,8 @@ router.get("/tracker/altbullet-indicator-relations", async (req, res) => {
         orderBookBidUsd: trackedSignalsTable.entryObBids,
         orderBookAskUsd: trackedSignalsTable.entryObAsks,
         orderBookRatio: trackedSignalsTable.entryObRatio,
+        bookAsks2PctCap: sql<number | null>`(${trackedSignalsTable.decisionMetrics}->'orderBook'->'total'->'asksPctCap'->>'2')::float8`,
+        bookBids2PctCap: sql<number | null>`(${trackedSignalsTable.decisionMetrics}->'orderBook'->'total'->'bidsPctCap'->>'2')::float8`,
         spotVolume24h: trackedSignalsTable.entrySpotVol24h,
         spotVolumeMarketCapPct: trackedSignalsTable.entrySpotMcapPct,
         marketCapUsd: trackedSignalsTable.marketCapUsd,
@@ -5670,6 +5683,8 @@ router.get("/tracker/altbullet-indicator-relations", async (req, res) => {
           "ratio",
           "entryObRatio",
         ],
+        ["bookAsks2PctCap", numeric(row.bookAsks2PctCap), "% of market cap", "decision_metrics.orderBook.total.asksPctCap.2"],
+        ["bookBids2PctCap", numeric(row.bookBids2PctCap), "% of market cap", "decision_metrics.orderBook.total.bidsPctCap.2"],
         ["spotVolume24h", numeric(row.spotVolume24h), "USD", "entrySpotVol24h"],
         [
           "spotVolumeMarketCapPct",

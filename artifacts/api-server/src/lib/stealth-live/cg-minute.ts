@@ -3,7 +3,7 @@
  * comes only through these all-exchange aggregates:
  *  - every minute, all coins: aggregated OI and market cap (coins-markets, ~7 requests — shared with the scanner);
  *  - every minute, the top candidates: futures and spot aggregated taker buy / sell (1m), aggregated liquidations
- *    (1m), aggregated order book bid / ask USD within ±1% and ±5% (futures) and ±1% (spot);
+ *    (1m) — the order books of Binance / Bybit come from book/coinglass-books.ts;
  *  - once a day per coin: aggregated daily turnover, spot and futures, for the «quiet coin» norm (20 days).
  * Every request is low priority in the shared CoinGlass queue; when the queue is backlogged the minute is skipped
  * and the gap is visible in the data (extra.cg = null).
@@ -71,9 +71,6 @@ export interface CgCandidateMinute {
   /** Minute of the bars used (null = none); behind the requested minute when CoinGlass lagged. */
   futAt: number | null;
   spotAt: number | null;
-  futBook1: { bids: number | null; asks: number | null; at: number } | null;
-  futBook5: { bids: number | null; asks: number | null; at: number } | null;
-  spotBook1: { bids: number | null; asks: number | null; at: number } | null;
 }
 
 /**
@@ -94,21 +91,16 @@ export async function candidateMinute(coin: string, minuteMs: number): Promise<C
   if (coinglassBacklogged()) return null;
   const symbol = applyCgAlias(coin).toUpperCase();
   const base = { symbol, interval: "1m", limit: "3" };
-  const [fut, spot, liq, fb1, fb5, sb1] = await Promise.all([
+  // Owner 2026-12-20: the aggregated CoinGlass book (one bid/ask number per range) is no longer asked — Binance comes
+  // as a full book (heatmap) and Bybit as bands (book/coinglass-books.ts), the other exchanges directly.
+  const [fut, spot, liq] = await Promise.all([
     cgGet("/api/futures/aggregated-taker-buy-sell-volume/history", { ...base, exchange_list: getAggFuturesTakerExchanges() }, "stealth-live/fut-taker-1m"),
     cgGet("/api/spot/aggregated-taker-buy-sell-volume/history", { ...base, exchange_list: getAllSpotExchanges() }, "stealth-live/spot-taker-1m"),
     cgGet("/api/futures/liquidation/aggregated-history", { ...base, exchange_list: getAllFuturesExchanges() }, "stealth-live/liq-1m"),
-    cgGet("/api/futures/orderbook/aggregated-ask-bids-history", { ...base, exchange_list: getAggFuturesTakerExchanges(), range: "1" }, "stealth-live/fut-book-1"),
-    cgGet("/api/futures/orderbook/aggregated-ask-bids-history", { ...base, exchange_list: getAggFuturesTakerExchanges(), range: "5" }, "stealth-live/fut-book-5"),
-    cgGet("/api/spot/orderbook/aggregated-ask-bids-history", { ...base, exchange_list: getAllSpotExchanges(), range: "1" }, "stealth-live/spot-book-1"),
   ]);
   const f = pick(fut, minuteMs);
   const s = pick(spot, minuteMs);
   const l = pick(liq, minuteMs);
-  const book = (rows: Row[] | null) => {
-    const r = pick(rows, minuteMs);
-    return r ? { bids: n(r.aggregated_bids_usd), asks: n(r.aggregated_asks_usd), at: tms(r.time) } : null;
-  };
   return {
     futBuy: f ? n(f.aggregated_buy_volume_usd ?? f.taker_buy_volume_usd) : null,
     futSell: f ? n(f.aggregated_sell_volume_usd ?? f.taker_sell_volume_usd) : null,
@@ -118,9 +110,6 @@ export async function candidateMinute(coin: string, minuteMs: number): Promise<C
     liqShort: l ? n(l.aggregated_short_liquidation_usd) : null,
     futAt: f ? tms(f.time) : null,
     spotAt: s ? tms(s.time) : null,
-    futBook1: book(fb1),
-    futBook5: book(fb5),
-    spotBook1: book(sb1),
   };
 }
 

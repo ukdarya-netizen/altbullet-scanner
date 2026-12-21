@@ -2,7 +2,8 @@
  * ABNeon money gate (owner 2026-12-05, variant 2 of the study reports/abneon-vsa-1205 + abneon-all-1205):
  * an ABNeon signal fires only when at least 6 of these 7 readings at the fire show money coming in:
  *   OI 4h > 0, OI 24h > 0 (CoinGlass aggregated), SNF 4h > 0, SNF 24h > 0 (spot taker net buy), spot takers > 0,
- *   futures takers > 0, order book bids > asks (BingX, 20 levels).
+ *   futures takers > 0, order book bids > asks — since 2026-12-20 (owner: the old OB is replaced everywhere) bids within
+ *   −2% > asks within +2% summed over every reachable exchange (book/snapshot.ts, quick part ≤ 3 s; was BingX 20 levels).
  * A reading that is not available counts as not positive (no data = no pass). Same sources and priority as the
  * entry_* metrics written for every signal (watcher.ts trackSignal), so the recorded metrics reproduce the decision.
  * 469 ABNeon 12.09–05.12 (one exit rule for all): 6 of 7 — Sep–Oct 23 trades −0.72% a trade, Nov–Dec 26 trades
@@ -14,10 +15,10 @@ import { getCoinglassTakerFlow } from "./coinglass_taker.js";
 import { getAggFuturesVolumeByInterval } from "./coinglass_taker.js";
 import { getAggSpotVolumeByInterval, getSpotTakerFlow } from "./coinglass_spot_taker.js";
 import { getSpotNetflowEntry } from "./spot-netflow-cache.js";
-import { getOrderBookAnalysis } from "./bingx.js";
+import { getBookSnapshot } from "./book/snapshot.js";
 import { lucyColour, LUCY_LONG_BARS } from "./abneon-volume-gate.js";
 
-export const ABNEON_MONEY_GATE_VERSION = "abneon-money-6of7-v1";
+export const ABNEON_MONEY_GATE_VERSION = "abneon-money-6of7-v2";
 export const ABNEON_MONEY_MIN_POSITIVE = 6;
 
 export type AbneonMoneyReadings = {
@@ -27,6 +28,7 @@ export type AbneonMoneyReadings = {
   snf24h: number | null;
   spotTakers: number | null;
   futTakers: number | null;
+  /** Bids within −2% / asks within +2%, all reachable exchanges (named obRatio for the stored records' continuity). */
   obRatio: number | null;
 };
 
@@ -75,7 +77,7 @@ export async function loadAbneonMoneyReadings(input: {
     oi4h === null || oi24h === null ? t(getCoinglassOI(input.symbol, input.price)) : Promise.resolve(null),
     t(getSpotTakerFlow(input.symbol, 96)),
     t(getCoinglassTakerFlow(input.symbol)),
-    t(getOrderBookAnalysis(input.symbol, 20)),
+    t(getBookSnapshot(input.symbol, 3_000, { coinglass: false }).quick),
   ]);
   if (oi) {
     if (oi4h === null) oi4h = num(oi.oiChange4h);
@@ -95,7 +97,9 @@ export async function loadAbneonMoneyReadings(input: {
     }
   }
   const futTakers = fut?.available ? num(fut.netBuyPct) : null;
-  const obRatio = ob ? num(ob.bidAskRatio) : null;
+  const b2 = ob?.total.bids["2"] ?? null;
+  const a2 = ob?.total.asks["2"] ?? null;
+  const obRatio = ob && ob.answered > 0 && b2 != null && a2 != null && a2 > 0 ? Math.round((b2 / a2) * 1000) / 1000 : null;
   return { oi4h, oi24h, snf4h, snf24h, spotTakers, futTakers, obRatio };
 }
 

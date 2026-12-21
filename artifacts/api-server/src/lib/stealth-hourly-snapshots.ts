@@ -14,7 +14,8 @@ import {
 } from "./coinglass_taker.js";
 import { getSpotCvdMtf } from "./coinglass_spot_cvd.js";
 import { getSpotVolume } from "./coinglass_spot_volume.js";
-import { getFundingRate, getOrderBookAnalysis } from "./bingx.js";
+import { getFundingRate } from "./bingx.js";
+import { getBookSnapshot } from "./book/snapshot.js";
 import { getTokenWhaleIndex } from "./whale_index.js";
 import { getGlobalAccountRatio } from "./coinglass_global_ratio.js";
 import { getCoinglassCurrentFunding } from "./coinglass_funding.js";
@@ -127,7 +128,8 @@ export async function maybeRecordStealthHourlySnapshot(
     // liquidations, SNF 1h/4h/24h) so in-trade changes can be compared with the entry readings.
     const [wi, ob, crowd, fundingBingx, fundingCg, spotFlow] = await Promise.all([
       withTimeout(getTokenWhaleIndex(tracked.symbol, { priority: "low" })),
-      withTimeout(getOrderBookAnalysis(tracked.symbol, 20)),
+      // Owner 2026-12-20: order book of every reachable exchange instead of the BingX 20-level OB.
+      withTimeout(getBookSnapshot(tracked.symbol, 3_000, { coinglass: false }).quick),
       withTimeout(getGlobalAccountRatio(tracked.symbol)),
       withTimeout(getFundingRate(tracked.symbol)),
       withTimeout(getCoinglassCurrentFunding(tracked.symbol)),
@@ -161,9 +163,7 @@ export async function maybeRecordStealthHourlySnapshot(
       distanceToBrokenZoneTopPct:
         _lvlTop != null && currentPrice > 0 ? Math.round(((currentPrice - _lvlTop) / _lvlTop) * 10000) / 100 : null,
       whaleIndex: num(wi),
-      orderBookBidsUsd: num(ob?.bidVolumeUsd),
-      orderBookAsksUsd: num(ob?.askVolumeUsd),
-      orderBookRatio: num(ob?.bidAskRatio),
+      orderBook: ob ?? null,
       crowdLongPct: num(crowd?.longPct),
       crowdSource: crowd ? "Binance" : null,
       fundingRateBingx: fundingBingxRate,

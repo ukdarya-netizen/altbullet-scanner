@@ -9,7 +9,8 @@ import {
   prefetchNetflowBatch,
   type TakerFlowResult,
 } from "./coinglass_taker.js";
-import { getOrderBookAnalysis } from "./bingx.js";
+import { getBookSnapshot } from "./book/snapshot.js";
+import { bookShort } from "./book/metrics.js";
 import {
   ensureSpotNetflowForSymbols,
   getSpotNetflowEntry,
@@ -44,6 +45,11 @@ function emptyMetrics(fetchedAt: number): OpenPositionLiveMetrics {
     snf24h: null,
     whaleIndex: null,
     obRatio: null,
+    bookAsks2PctCap: null,
+    bookBids2PctCap: null,
+    bookAsks2Min: null,
+    bookBids2Min: null,
+    bookSources: null,
   };
 }
 
@@ -114,7 +120,7 @@ export class ProductionPositionMetricProvider implements PositionMetricProvider 
         runBounded(uniqueSymbols, (symbol) => getTakerFlowCached(symbol)),
         runBounded(uniqueSymbols, (symbol) => getSpotTakerFlow(symbol, 4)),
         runBounded(uniqueSymbols, (symbol) => getTokenWhaleIndex(symbol)),
-        runBounded(uniqueSymbols, (symbol) => getOrderBookAnalysis(symbol)),
+        runBounded(uniqueSymbols, (symbol) => getBookSnapshot(symbol, 3_000, { coinglass: false }).quick),
       ]);
 
     for (const symbol of uniqueSymbols) {
@@ -146,7 +152,13 @@ export class ProductionPositionMetricProvider implements PositionMetricProvider 
       metrics.snf4h = snfEntry?.netPct4h ?? null;
       metrics.snf24h = snfEntry?.netPct24h ?? null;
       metrics.whaleIndex = wi ?? null;
-      metrics.obRatio = ob?.bidAskRatio ?? null;
+      const bs = bookShort(ob as Parameters<typeof bookShort>[0]);
+      metrics.obRatio = null;
+      metrics.bookAsks2PctCap = bs?.asks2PctCap ?? null;
+      metrics.bookBids2PctCap = bs?.bids2PctCap ?? null;
+      metrics.bookAsks2Min = bs?.asks2Min ?? null;
+      metrics.bookBids2Min = bs?.bids2Min ?? null;
+      metrics.bookSources = bs?.sources ?? null;
     }
     return result;
   }

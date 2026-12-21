@@ -1,6 +1,8 @@
 import { sql } from "drizzle-orm";
 import { db } from "@workspace/db";
-import { getKlinesRange, getOrderBookAnalysis } from "./bingx.js";
+import { getKlinesRange } from "./bingx.js";
+import { getBookSnapshot } from "./book/snapshot.js";
+import type { BookSnapshot } from "./book/metrics.js";
 import { getAggFuturesTakerHistory } from "./coinglass_taker.js";
 import { getAggSpotTakerHistory } from "./coinglass_spot_taker.js";
 import { getAggLiqHistory } from "./coinglass_liquidation.js";
@@ -57,7 +59,7 @@ export async function computeLcDefenseMetrics(input: {
   symbol: string;
   detectedAt: number;
   cascadeCandleTime: number | null;
-  orderBook: Awaited<ReturnType<typeof getOrderBookAnalysis>> | null;
+  orderBook: BookSnapshot | null;
   priceAtDecision: number | null;
 }): Promise<Record<string, unknown>> {
   const detStart = Math.floor(input.detectedAt / M15) * M15;
@@ -225,19 +227,8 @@ export async function computeLcDefenseMetrics(input: {
     candles30m: { cascade: vsa30(cascadeT), rebound: vsa30(reboundT) },
     lucyAtDecision: { "1h": lucyHtf("1h", fut1h, spot1h), "4h": lucyHtf("4h", fut4h, spot4h) },
     btcRule,
-    orderBookAtDecision: ob
-      ? {
-          bidVolumeUsd: Math.round(ob.bidVolumeUsd),
-          askVolumeUsd: Math.round(ob.askVolumeUsd),
-          bidAskRatio: r2(ob.bidAskRatio),
-          largestBidWallUsd: Math.round(ob.largestBidWallUsd),
-          largestBidWallDistancePct:
-            input.priceAtDecision && ob.largestBidWallPrice > 0
-              ? r2(((input.priceAtDecision - ob.largestBidWallPrice) / input.priceAtDecision) * 100)
-              : null,
-          bidWallCount: ob.bidWallCount,
-        }
-      : null,
+    // Owner 2026-12-20: order book of every reachable exchange (book/metrics.ts) instead of the BingX 100-level OB.
+    orderBookAtDecision: ob ?? null,
   };
 }
 
@@ -257,7 +248,7 @@ export function scheduleLcDefenseMetrics(input: {
   done.add(input.watchId);
   if (done.size > 20_000) done.clear();
   void (async () => {
-    const orderBook = await getOrderBookAnalysis(input.symbol, 100).catch(() => null);
+    const orderBook = await getBookSnapshot(input.symbol, 3_000).full.catch(() => null);
     const detStart = Math.floor(input.detectedAt / M15) * M15;
     const reboundClose = (input.cascadeCandleTime ?? detStart) + 2 * M15;
     const wait = Math.max(0, reboundClose + SETTLE_MS - Date.now());

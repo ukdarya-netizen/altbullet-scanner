@@ -229,13 +229,13 @@ import {
   getKlinesRange,
   fetchCVD,
   getFundingRate,
-  getOrderBookAnalysis,
   createBingXLastPriceStream,
   type BingXKline,
   type BingXLastPriceStream,
   type BingXLastPriceUpdate,
-  type OrderBookAnalysis,
 } from "./bingx.js";
+import { getBookSnapshot, attachBookToTrackedSignal, type BookRequest } from "./book/snapshot.js";
+import type { BookSnapshot } from "./book/metrics.js";
 import {
   buildEntryVolumeContext,
   type EntryVolumeContext,
@@ -277,7 +277,6 @@ import {
 import { getCoinglassOI, getCoinglassOi15mChange } from "./coinglass_oi.js";
 import { SPOT_TAKER_SELL_DOMINANCE } from "./scanner-patterns.js";
 import { calcLcScore } from "./lc-score.js";
-import { getCgAskBids } from "./coinglass_orderbook.js";
 import { getAggFuturesTakerHistory, getCoinglassTakerFlow } from "./coinglass_taker.js";
 import { futuresCvdFromTakers, mergeWithLastGoodHealth } from "./milestone-health.js";
 import { missingAggregatedFireData } from "./aggregated-fire-gate.js";
@@ -497,10 +496,11 @@ import {
 const SERVER_STARTED_AT = Date.now();
 const RESTART_GRACE_MS = 30 * 60_000; // 30 минут
 
-// ── OB snapshot cache — trackSignal сохраняет orderbook при выстреле, fire path читает consumeObAtFire ──
+// ── Order book snapshot cache — trackSignal stores the book (all exchanges, book/snapshot.ts; owner 2026-12-20 —
+// replaces the old OB) at the fire; the fire path reads it with consumeObAtFire for the Telegram line.
 // Consume-once: вызов удаляет запись (избегаем stalе данных если сигналы быстро идут подряд).
-const _obAtFire = new Map<string, OrderBookAnalysis | null>();
-export function consumeObAtFire(symbol: string): OrderBookAnalysis | null {
+const _obAtFire = new Map<string, BookSnapshot | null>();
+export function consumeObAtFire(symbol: string): BookSnapshot | null {
   const v = _obAtFire.get(symbol) ?? null;
   _obAtFire.delete(symbol);
   return v;
@@ -1106,14 +1106,15 @@ async function fetchSplitFillMarketContext(
       }),
     ),
     timeout(getSpotCvdMtf(symbol, { bypassCache: true })),
-    timeout(getOrderBookAnalysis(symbol, 20)),
+    // Owner 2026-12-20: the order book of every reachable exchange instead of the BingX 20-level OB ratio.
+    getBookSnapshot(symbol, 3_000, { coinglass: false }).quick.catch(() => null),
   ]);
 
   return {
     oi30m: oi?.oiChange30m ?? null,
     spotCvdStrength1h: cvd?.cvdStrength1h ?? null,
     spotCvd1h: cvd?.cvd1h ?? null,
-    obRatio: ob?.bidAskRatio ?? null,
+    book: ob,
   };
 }
 
@@ -2966,9 +2967,13 @@ async function trackSignalUnserialized(params: {
     let entryFundingRate: number | null = null;
     let entryWhaleIndex: number | null = null;
     let entryGlobalLongPct: number | null = null;
-    let entryObBids: number | null = null;
-    let entryObAsks: number | null = null;
-    let entryObRatio: number | null = null;
+    // Owner 2026-12-20: entry_ob_* (BingX 20-level ratio) are no longer written — the order book of every reachable
+    // exchange goes into decision_metrics.orderBook (quick part now, full part after the insert).
+    const entryObBids: number | null = null;
+    const entryObAsks: number | null = null;
+    const entryObRatio: number | null = null;
+    const entryBookReq: BookRequest = getBookSnapshot(params.symbol, 3_000);
+    let entryBookQuick: BookSnapshot | null = null;
     let entryFutTakerNetBuy: number | null = params.entryFutTakerNetBuy ?? null;
     let entrySpotVol24h: number | null = params.entrySpotVol24h ?? null;
     let entrySpotMcapPct: number | null = params.entrySpotMcapPct ?? null;
@@ -2985,12 +2990,6 @@ async function trackSignalUnserialized(params: {
           p.catch(() => null),
           new Promise<null>((res) => setTimeout(() => res(null), 8000)),
         ]);
-      // OB: запускаем независимо с таймаутом 8s (вместо 4s) — BingX быстрый, но под нагрузкой
-      // event loop может тормозить. Параллельно с основным Promise.all, не блокирует его.
-      const _obRace = Promise.race([
-        getOrderBookAnalysis(params.symbol, 20).catch(() => null),
-        new Promise<null>((res) => setTimeout(() => res(null), 8000)),
-      ]);
       const [
         funding,
         tokenWi,
@@ -3040,8 +3039,8 @@ async function trackSignalUnserialized(params: {
             )
           : Promise.resolve(null),
       ]);
-      // OB: ждём результат (уже работает ~4s параллельно с Promise.all, максимум ещё 4s)
-      const obResult = await _obRace;
+      // Order book: the quick part (≤ 3 s, started before the Promise.all above).
+      entryBookQuick = await entryBookReq.quick.catch(() => null);
       if (funding?.lastFundingRate != null) {
         const fr = parseFloat(funding.lastFundingRate); // raw decimal: 0.0001 = 0.01%
         if (Number.isFinite(fr)) entryFundingRate = fr;
@@ -3076,13 +3075,8 @@ async function trackSignalUnserialized(params: {
         if (entryOi4h === null) entryOi4h = liveOI.oiChange4h ?? null;
         if (entryOi24h === null) entryOi24h = liveOI.oiChange24h ?? null;
       }
-      // OB snapshot: кэш для fire path + DB-значения
-      _obAtFire.set(params.symbol, obResult ?? null);
-      if (obResult) {
-        entryObBids = obResult.bidVolumeUsd;
-        entryObAsks = obResult.askVolumeUsd;
-        entryObRatio = obResult.bidAskRatio;
-      }
+      // Order book snapshot: cache for the fire path (Telegram line).
+      _obAtFire.set(params.symbol, entryBookQuick);
       // Futures taker net buy %: universal fallback (background job сигналы где prescanE = null)
       if (liveTaker?.available && entryFutTakerNetBuy === null) {
         entryFutTakerNetBuy = liveTaker.netBuyPct ?? null;
@@ -3221,6 +3215,7 @@ async function trackSignalUnserialized(params: {
       ...(params.decisionMetrics ?? {}),
       entryVolume: entryVolumeContext,
       rangeDeviation: rangeDeviationContext,
+      orderBook: entryBookQuick,
     };
 
     // BTC.D is observational only: do not allow a provider delay to block a
@@ -3397,6 +3392,8 @@ async function trackSignalUnserialized(params: {
     );
     const trackedSignalId = inserted[0]?.id;
     if (trackedSignalId != null) {
+      // Full order book (CoinGlass Binance / Bybit included) written in afterwards; never delays the signal.
+      void attachBookToTrackedSignal(trackedSignalId, entryBookReq.full);
       if (params.signalId != null) {
         try {
           await Promise.race([
@@ -10025,12 +10022,11 @@ async function runInRunFastCycle(
             tracked.symbol,
             currentPrice,
           );
-          // Aggregated CoinGlass order book (all futures exchanges); unavailable
-          // book is never treated as bearish (no cancel reason from it).
-          const obCheck = await getCgAskBids(tracked.symbol).catch(() => null);
+          // Owner 2026-12-20: the CoinGlass OB (one bid/ask number) is removed — it is no longer a cancel reason.
+          // (This normal-stale path runs for no live pattern: ABNeon / Stealth have no automatic cancel, LC / IB skip it.)
           const isVolumeDead =
             healthCheck.cgTurnover !== null && healthCheck.cgTurnover < 0.15;
-          const isBearishOB = obCheck !== null && obCheck.bias === "bear";
+          const isBearishOB = false;
           // 3.4: если фьюч-оборот упал, но спот объём ещё активен (≥0.8x) — не отменяем
           const _stalePreE = getPrescanEntry(tracked.symbol);
           const _staleSpotMult =
@@ -10066,12 +10062,10 @@ async function runInRunFastCycle(
               .limit(1);
             const scOiPct = scSettings?.smartCancelOiPct ?? 5.0;
 
-            const [scOB, scCgOI] = await Promise.all([
-              getCgAskBids(tracked.symbol).catch(() => null),
-              getCoinglassOI(tracked.symbol, currentPrice).catch(() => null),
-            ]);
+            const scCgOI = await getCoinglassOI(tracked.symbol, currentPrice).catch(() => null);
 
-            const hasStrongBidWall = scOB?.bias === "strong_bull";
+            // Owner 2026-12-20: the CoinGlass OB «strong bid wall» override is removed with the OB.
+            const hasStrongBidWall = false;
             const oi4h = scCgOI?.oiChange4h ?? null;
             const isOiGrowing4h = oi4h !== null && oi4h >= scOiPct;
             // NetChange / mCap — финальная страховка от отмены при значительном притоке
@@ -10098,7 +10092,6 @@ async function runInRunFastCycle(
                     : isOiGrowing4h
                       ? "oi_growing_4h"
                       : "net_change_mcap",
-                  obBias: scOB?.bias ?? null,
                   oi4h,
                   scOiPct,
                   netChangePctMcap: scNetChangePctMcap?.toFixed(2) ?? null,
@@ -12821,10 +12814,9 @@ export async function runOiWatchCycle(): Promise<void> {
         const bpSpotVol24h = bpEntry?.spotVol24h ?? null;
         const bpMcapUsd = bpEntry?.mcapUsd ?? null;
 
-        // Снимок стакана BingX перед отправкой сигнала (PATH B: broadcast идёт до trackSignal)
-        const obAtFireB = await getOrderBookAnalysis(w.symbol, 20).catch(
-          () => null,
-        );
+        // Order book of every reachable exchange before the signal is sent (PATH B: broadcast before trackSignal);
+        // owner 2026-12-20 — replaces the BingX 20-level OB. At most 3 s.
+        const obAtFireB = await getBookSnapshot(w.symbol, 3_000).quick.catch(() => null);
 
         // Если payload с полным AlphaResult сохранён — используем полный формат с OI по ТФ.
         // Доставку ставим только после INSERT signals, чтобы event key был стабильным

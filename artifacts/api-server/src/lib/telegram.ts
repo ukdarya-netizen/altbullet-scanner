@@ -1,7 +1,6 @@
 import { logger } from "./logger.js";
 import { withPrimarySignalTiming } from "./telegram-signal-timing.js";
-import type { CgAskBidsResult } from "./coinglass_orderbook.js";
-import type { OrderBookAnalysis } from "./bingx.js";
+import { formatBookLine, formatBookCompact, type BookSnapshot } from "./book/metrics.js";
 import { getFundingRate } from "./bingx.js";
 import type { Signal } from "@workspace/db";
 import {
@@ -1086,8 +1085,6 @@ export interface AlphaResult {
   indexPrice?: number | null;
   /** Насколько цена уже выросла с момента обнаружения до момента выстрела (%) */
   priceConfirmPct?: number | null;
-  /** Анализ стакана (CoinGlass/Binance): bidAskRatio, bias, scoreBonus */
-  obImbalance?: CgAskBidsResult | null;
   /** MTF Spot CVD: 1h/4h таймфреймы не подтверждают — только скальп */
   isScalpOnly?: boolean;
   /** Spot CVD знак по ТФ (CoinGlass aggregated): true = +, false = −, null = нет данных. */
@@ -1137,9 +1134,9 @@ export interface AlphaResult {
   /** Через какой OI Watch путь прошёл сигнал (A = price gate, B = vol/CVD gate).
    *  Undefined = прямой сигнал без OI Watch. Тег #path_a/#path_b в Telegram. */
   _oiWatchPath?: "A" | "B";
-  /** BingX orderbook snapshot в момент выстрела сигнала (top-20 уровней).
-   *  Снимается в trackSignal для всех паттернов. null = не удалось получить (fail-open). */
-  entryOb?: OrderBookAnalysis | null;
+  /** Order book of every reachable exchange at the fire (book/snapshot.ts, quick part ≤ 3 s; owner 2026-12-20 —
+   *  replaces the OB ratio). null = no source answered in time. */
+  entryOb?: BookSnapshot | null;
   /** Краткая расшифровка Bullet Score для Telegram: OI/Vol/CVD/Taker/FR/ctx компоненты */
   scoreBreakdown?: string;
   /** Immutable 3h price change evaluated at decision time. */
@@ -1656,17 +1653,8 @@ export function formatAlphaSignal(
     _compactParts.push(`Толпа ${s.globalLongPct.toFixed(0)}% лонг (Binance)`);
   }
 
-  // OB ratio (BingX стакан при детекте; CoinGlass если доступен)
-  const _obData = s.obImbalance ?? s.entryOb;
-  if (_obData != null && _obData.bidAskRatio > 0) {
-    const _obEmoji =
-      _obData.bidAskRatio >= 1.5
-        ? "🟢"
-        : _obData.bidAskRatio <= 0.7
-          ? "🔴"
-          : "⚪";
-    _compactParts.push(`OB ${_obData.bidAskRatio.toFixed(2)}x${_obEmoji}`);
-  }
+  // Order book ±2% of every reachable exchange (owner 2026-12-20, replaces «OB 1.23x»).
+  const bookLine = formatBookLine(s.entryOb) ?? "";
 
   const compactMetricsLine =
     _compactParts.length > 0 ? `📊 ${_compactParts.join(" · ")}` : "";
@@ -1717,6 +1705,7 @@ export function formatAlphaSignal(
     ``,
     whaleIndexLine,
     compactMetricsLine,
+    bookLine,
     snfLine,
     fundingLine,
     extremeFundingLine,
@@ -1866,7 +1855,6 @@ export function formatCompactAlphaSignal(
   ].filter((part): part is string => Boolean(part));
   const riskLine = riskParts.length > 0 ? riskParts.join(" · ") : null;
 
-  const compactOb = s.obImbalance ?? s.entryOb;
   const metricParts = [
     s.tokenWhaleIndex != null
       ? `WI ${s.tokenWhaleIndex >= 0 ? "+" : ""}${s.tokenWhaleIndex.toFixed(1)}${s.tokenWhaleIndex >= 10 ? "🟢" : s.tokenWhaleIndex <= -10 ? "🔴" : "⚪"}`
@@ -1874,9 +1862,7 @@ export function formatCompactAlphaSignal(
     s.globalLongPct != null
       ? `Толпа ${s.globalLongPct.toFixed(0)}% лонг (Binance)`
       : null,
-    compactOb != null && compactOb.bidAskRatio > 0
-      ? `OB ${compactOb.bidAskRatio.toFixed(2)}x${compactOb.bidAskRatio >= 1.5 ? "🟢" : compactOb.bidAskRatio <= 0.7 ? "🔴" : "⚪"}`
-      : null,
+    formatBookCompact(s.entryOb),
     s.snf1h != null
       ? `SNF ${s.snf1h >= 0 ? "+" : ""}${s.snf1h.toFixed(1)}%/1ч${s.snf1h >= 3 ? "🟢" : s.snf1h >= 1 ? "🔵" : s.snf1h <= -3 ? "🔴" : s.snf1h <= -1 ? "🟠" : "⚪"}`
       : null,

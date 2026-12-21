@@ -1,176 +1,170 @@
 /**
- * Stealth live: order book of the candidates, once a minute, on every exchange and market where the coin trades
- * (REST depth snapshots: deepest public book of each exchange). Per snapshot: mid, spread, bid / ask USD within
- * ±0.1 / 0.5 / 1 / 2 / 5 %, how far the returned book reaches, and the large limit orders — every level at or above
- * the coin's large-order size = the larger of 0.01% of market cap and 5% of its normal hourly turnover (direct
- * exchanges); without a cap only the turnover part. Snapshots start right at the minute close, all exchanges in
- * parallel; the fetch time of each snapshot is kept (extra.at).
+ * Stealth live: minute order book record of the candidates (owner 2026-12-20, «пишем стаканы сами»).
  *
- * Large orders are compared with the previous minute's snapshot of the same exchange and market:
- *   placed     a new large level;
- *   filled     a large level gone (or cut by more than half) and the exchange traded through its price between the
- *              two snapshots;
- *   cancelled  gone without trades at its price (removed by its owner).
- * Limits: a minute snapshot does not see orders placed and removed inside the same minute.
+ *  Reachable exchanges (CCXT): live WebSocket books (book/ccxt-books.ts) — every update is compared with the previous
+ *    one, so large orders placed / filled / cancelled inside the minute are counted, and «flash» = a large order placed
+ *    and cancelled within a minute. If a live book is not there, a REST snapshot is taken and compared with the
+ *    previous minute's snapshot instead (marked split = between-snapshots).
+ *  Binance (CoinGlass heatmap, full book per level) and Bybit (CoinGlass ±1/2/5 % bands): every 5 minutes the last 5
+ *    one-minute snapshots, and 24 h back when a coin becomes a candidate (cgBookRows). For Binance, large orders gone
+ *    between two minutes are «removed» (filled and cancelled cannot be told apart: no Binance trades here).
+ * Large order = larger of 0.01% of market cap and 5% of the coin's normal hourly turnover (book/metrics.ts).
  */
-import type { Depth, Inst, Level } from "./exchanges.js";
-import { ADAPTERS } from "./exchanges.js";
-import { toUsd } from "./exchanges.js";
+import { fetchBooks, syncLiveBooks, takeLive } from "../book/ccxt-books.js";
+import { binanceHeatmap, binanceHeatmapRange, bybitBands } from "../book/coinglass-books.js";
+import { sourceMetrics, type SourceBook } from "../book/metrics.js";
 import { takeRange } from "./feeds.js";
 import type { BookRow } from "./store.js";
 
-export const BANDS = [0.1, 0.5, 1, 2, 5];
-export const BIG_LEVEL_PCT_MCAP = 0.01;
-export const BIG_LEVEL_PCT_HOURLY_TURNOVER = 5;
-const PER_EXCHANGE_PARALLEL = 2;
-const DEPTH_TIMEOUT_MS = 9_000;
-
-interface Snap {
-  big: Map<string, number>; // `${side}|${price}` → usd
-}
-const prev = new Map<string, Snap>();
-
-const adapterOf = (i: Inst) => ADAPTERS.find((a) => a.ex === i.ex && a.market === i.market);
-
-function withTimeout<T>(p: Promise<T>, ms: number): Promise<T> {
-  return Promise.race([p, new Promise<T>((_, rej) => setTimeout(() => rej(new Error("timeout")), ms))]);
-}
+export { BIG_LEVEL_PCT_MCAP, BIG_LEVEL_PCT_HOURLY_TURNOVER } from "../book/metrics.js";
+const LIVE_FRESH_MS = 90_000;
 
 export interface BookStats {
   requests: number;
   ok: number;
+  live: number;
+  rest: number;
   failed: Record<string, number>;
 }
 
-function analyse(inst: Inst, d: Depth, bigUsd: number, traded: { h: number; l: number } | null): Omit<BookRow, "coin" | "market" | "ex"> {
-  const conv = (ls: Level[]) => ls.map(([p, q]) => [toUsd(p, inst.quote), q] as Level).filter(([p]) => p > 0);
-  const bids = conv(d.bids).sort((a, b) => b[0] - a[0]);
-  const asks = conv(d.asks).sort((a, b) => a[0] - b[0]);
-  const bb = bids[0]?.[0];
-  const ba = asks[0]?.[0];
-  if (!bb || !ba || ba <= bb) return { mid: null, spreadBps: null, bands: null, orders: null, extra: { empty: true } };
-  const mid = (bb + ba) / 2;
-  const b: number[] = [];
-  const a: number[] = [];
-  for (const band of BANDS) {
-    const lo = mid * (1 - band / 100);
-    const hi = mid * (1 + band / 100);
-    let sb = 0;
-    let sa = 0;
-    for (const [p, q] of bids) if (p >= lo) sb += p * q;
-    for (const [p, q] of asks) if (p <= hi) sa += p * q;
-    b.push(Math.round(sb));
-    a.push(Math.round(sa));
-  }
-  const reachBid = ((mid - bids[bids.length - 1]![0]) / mid) * 100;
-  const reachAsk = ((asks[asks.length - 1]![0] - mid) / mid) * 100;
+type Ev = [string, number, number, number];
+/** Previous snapshot's large levels per source (REST fallback and Binance heatmap diffs). */
+const prev = new Map<string, Map<string, number>>();
 
-  // Large levels and their changes against the previous snapshot.
-  const key = `${inst.ex}|${inst.market}|${inst.coin}`;
+function bigLevels(b: SourceBook, bigUsd: number): { big: Map<string, number>; mid: number | null } {
+  const bids = b.bids ?? [];
+  const asks = b.asks ?? [];
+  const bb = bids.reduce((m, l) => Math.max(m, l[0]), 0);
+  const ba = asks.reduce((m, l) => (m === 0 ? l[0] : Math.min(m, l[0])), 0);
   const big = new Map<string, number>();
-  const standing = { bid: [0, 0], ask: [0, 0] } as Record<"bid" | "ask", [number, number]>;
-  let ladderBid = 0;
-  let ladderAsk = 0;
-  const placed: [string, number, number, number][] = [];
+  if (!(bb > 0) || !(ba > bb)) return { big, mid: null };
+  const mid = (bb + ba) / 2;
   for (const [side, ls] of [["bid", bids], ["ask", asks]] as const) {
     for (const [p, q] of ls) {
-      const usd = p * q;
-      if (usd < bigUsd) continue;
-      const k = `${side}|${p}`;
-      big.set(k, usd);
-      standing[side][0]++;
-      standing[side][1] += usd;
-      const dist = (Math.abs(p - mid) / mid) * 100;
-      if (dist <= 2) side === "bid" ? ladderBid++ : ladderAsk++;
+      const u = p * q;
+      if (u >= bigUsd && Math.abs(p - mid) / mid <= 0.05) big.set(`${side}|${p}`, u);
     }
   }
+  return { big, mid };
+}
+
+/** Diff of large levels against the previous snapshot of the same source. splitFilled = false → «removed» only. */
+function diffPrev(key: string, b: SourceBook, bigUsd: number, traded: { h: number; l: number } | null, splitFilled: boolean) {
+  const { big, mid } = bigLevels(b, bigUsd);
   const old = prev.get(key);
-  const filled: [string, number, number, number][] = [];
-  const cancelled: [string, number, number, number][] = [];
-  if (old) {
-    for (const [k, usd] of big) {
-      if (!old.big.has(k)) {
-        const [side, ps] = k.split("|") as [string, string];
-        const p = Number(ps);
-        placed.push([side, p, Math.round(usd), Math.round((Math.abs(p - mid) / mid) * 10000) / 100]);
-      }
-    }
-    for (const [k, usd] of old.big) {
-      const now = big.get(k);
-      if (now != null && now >= usd * 0.5) continue;
-      const [side, ps] = k.split("|") as [string, string];
-      const p = Number(ps);
-      const gone = Math.round(usd - (now ?? 0));
-      const dist = Math.round((Math.abs(p - mid) / mid) * 10000) / 100;
-      const hit = traded != null && (side === "bid" ? traded.l <= p : traded.h >= p);
-      (hit ? filled : cancelled).push([side, p, gone, dist]);
-    }
+  prev.set(key, big);
+  const placed: Ev[] = [];
+  const filled: Ev[] = [];
+  const cancelled: Ev[] = [];
+  const removed: Ev[] = [];
+  if (!old || mid == null) return { placed, filled, cancelled, removed, firstSnapshot: !old };
+  const dist = (p: number) => Math.round((Math.abs(p - mid) / mid) * 10000) / 100;
+  for (const [k, u] of big) {
+    if (old.has(k)) continue;
+    const [side, ps] = k.split("|") as [string, string];
+    placed.push([side, Number(ps), Math.round(u), dist(Number(ps))]);
   }
-  prev.set(key, { big });
+  for (const [k, u] of old) {
+    const now = big.get(k);
+    if (now != null && now >= u * 0.5) continue;
+    const [side, ps] = k.split("|") as [string, string];
+    const p = Number(ps);
+    const ev: Ev = [side, p, Math.round(u - (now ?? 0)), dist(p)];
+    if (!splitFilled) removed.push(ev);
+    else if (traded != null && (side === "bid" ? traded.l <= p : traded.h >= p)) filled.push(ev);
+    else cancelled.push(ev);
+  }
+  return { placed, filled, cancelled, removed, firstSnapshot: false };
+}
+
+function row(coin: string, b: SourceBook, bigUsd: number, events: Record<string, unknown>): BookRow {
+  const m = sourceMetrics(b, bigUsd);
   return {
-    mid,
-    spreadBps: Math.round(((ba - bb) / mid) * 1e5) / 10,
-    bands: { b, a, reach: [Math.round(reachBid * 100) / 100, Math.round(reachAsk * 100) / 100], lv: [bids.length, asks.length] },
+    coin,
+    market: b.market,
+    ex: b.ex,
+    mid: m.mid,
+    spreadBps: m.spreadBps,
+    bands: { bids: m.bids, asks: m.asks, reach: [m.reachBidPct, m.reachAskPct], lv: m.levels, kind: m.kind },
     orders: {
       bigUsd: Math.round(bigUsd),
-      standing,
-      ladder: [ladderBid, ladderAsk],
-      placed: placed.slice(0, 50),
-      filled: filled.slice(0, 50),
-      cancelled: cancelled.slice(0, 50),
-      firstSnapshot: !old,
+      bigBid: m.bigBid,
+      bigAsk: m.bigAsk,
+      ladder: [m.ladderBid, m.ladderAsk],
+      wallAsk: m.wallAsk,
+      wallBid: m.wallBid,
+      ...events,
     },
-    extra: { at: Date.now() },
+    extra: { at: b.at, via: b.via },
   };
 }
 
-/**
- * Snapshots the books of `coins` on all their instruments.
- */
-export async function bookMinute(
-  coins: { coin: string; bigUsd: number }[],
-  instsByCoin: Map<string, Inst[]>,
-  stats: BookStats,
-): Promise<BookRow[]> {
-  const jobsByEx = new Map<string, { inst: Inst; bigUsd: number }[]>();
-  for (const c of coins) {
-    for (const inst of instsByCoin.get(c.coin) ?? []) {
-      const k = `${inst.ex}|${inst.market}`;
-      const l = jobsByEx.get(k) ?? [];
-      l.push({ inst, bigUsd: c.bigUsd });
-      jobsByEx.set(k, l);
-    }
-  }
+/** Minute record of the reachable exchanges for the candidates (live books, REST fallback). */
+export async function bookMinute(coins: { coin: string; bigUsd: number }[], stats: BookStats): Promise<BookRow[]> {
+  await syncLiveBooks(coins);
   const rows: BookRow[] = [];
   await Promise.all(
-    [...jobsByEx.values()].map(async (jobs) => {
-      let i = 0;
-      const worker = async () => {
-        while (i < jobs.length) {
-          const { inst, bigUsd } = jobs[i++]!;
-          const ad = adapterOf(inst);
-          if (!ad) continue;
-          stats.requests++;
-          try {
-            const d = await withTimeout(ad.depth(inst), DEPTH_TIMEOUT_MS);
-            if (!d) throw new Error("empty");
-            // Traded range of this exchange and market since its previous snapshot (filled vs cancelled).
-            const r = analyse(inst, d, bigUsd, takeRange(inst.ex, inst.market, inst.coin));
-            rows.push({ coin: inst.coin, market: inst.market, ex: inst.ex, ...r });
-            stats.ok++;
-          } catch {
-            const k = `${inst.ex}/${inst.market}`;
-            stats.failed[k] = (stats.failed[k] ?? 0) + 1;
-          }
+    coins.map(async ({ coin, bigUsd }) => {
+      const lives = takeLive(coin);
+      const missing = new Set<string>();
+      for (const l of lives) {
+        const k = `${l.ex}/${l.market}`;
+        if (l.book && l.ageMs != null && l.ageMs < LIVE_FRESH_MS) {
+          stats.live++;
+          stats.ok++;
+          rows.push(
+            row(coin, l.book, bigUsd, {
+              placed: l.events.placed.slice(-50),
+              filled: l.events.filled.slice(-50),
+              cancelled: l.events.cancelled.slice(-50),
+              flash: l.events.flash,
+              updates: l.events.updates,
+              split: "live",
+            }),
+          );
+        } else {
+          missing.add(k);
+          if (l.error) stats.failed[k] = (stats.failed[k] ?? 0) + 1;
         }
-      };
-      await Promise.all(Array.from({ length: PER_EXCHANGE_PARALLEL }, worker));
+      }
+      // REST fallback for sources without a fresh live book (and while live books are still starting).
+      if (lives.length === 0 || missing.size) {
+        stats.requests++;
+        const r = await fetchBooks(coin, 9_000);
+        for (const k of Object.keys(r.failed)) stats.failed[k] = (stats.failed[k] ?? 0) + 1;
+        for (const b of r.books) {
+          const k = `${b.ex}/${b.market}`;
+          if (lives.length && !missing.has(k)) continue;
+          stats.rest++;
+          stats.ok++;
+          const d = diffPrev(`${coin}|${k}`, b, bigUsd, takeRange(b.ex, b.market, coin), true);
+          rows.push(row(coin, b, bigUsd, { placed: d.placed.slice(0, 50), filled: d.filled.slice(0, 50), cancelled: d.cancelled.slice(0, 50), firstSnapshot: d.firstSnapshot, split: "between-snapshots" }));
+        }
+      }
     }),
   );
   return rows;
 }
 
-/** Forgets previous snapshots of coins that left the candidate list (their next snapshot starts fresh). */
+/** Binance heatmap and Bybit bands for one coin: the last `minutes` one-minute snapshots as book rows (per minute). */
+export async function cgBookRows(coin: string, bigUsd: number, minutes: number): Promise<BookRow[]> {
+  const rows: BookRow[] = [];
+  for (const market of ["fut", "spot"] as const) {
+    const snaps = minutes > 100 ? await binanceHeatmapRange(coin, market, minutes) : ((await binanceHeatmap(coin, market, { limit: minutes })) ?? []);
+    for (const b of snaps) {
+      const d = diffPrev(`${coin}|binance/${market}`, b, bigUsd, null, false);
+      rows.push({
+        ...row(coin, b, bigUsd, { placed: d.placed.slice(0, 50), removed: d.removed.slice(0, 50), firstSnapshot: d.firstSnapshot, split: "removed-only (no Binance trades)" }),
+        minuteMs: Math.floor(b.at / 60_000) * 60_000,
+      });
+    }
+  }
+  const bands = (await bybitBands(coin, "fut", Math.min(1000, minutes))) ?? [];
+  for (const b of bands) rows.push({ ...row(coin, b, bigUsd, {}), minuteMs: Math.floor(b.at / 60_000) * 60_000 });
+  return rows;
+}
+
+/** Forgets previous snapshots of coins that left the candidate list. */
 export function forgetBooks(keep: Set<string>): void {
-  for (const k of [...prev.keys()]) if (!keep.has(k.split("|")[2]!)) prev.delete(k);
+  for (const k of [...prev.keys()]) if (!keep.has(k.split("|")[0]!)) prev.delete(k);
 }

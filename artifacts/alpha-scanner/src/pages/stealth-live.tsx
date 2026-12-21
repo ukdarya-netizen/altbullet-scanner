@@ -70,7 +70,10 @@ type Status = {
   coins: number;
   coinsWithTrades: number;
   lateTrades: number;
-  book: { requests: number; ok: number; failed: Record<string, number>; coins: number; rows: number; at: number | null };
+  book: { requests: number; ok: number; live?: number; rest?: number; failed: Record<string, number>; coins: number; rows: number; at: number | null };
+  cgBook?: { coins: number; rows: number; backfilled: number; at: number | null };
+  liveBooks?: { books: number; withData: number; errors: Record<string, number> };
+  coinglassBooks?: { requests: number; ok: number; empty: number; failed: number; bytes: number; lastError: string | null };
   cg: { coins: number; ok: number; at: number | null };
   dailyQueue: number;
   errors: string[];
@@ -166,17 +169,20 @@ function Detail({ id, mcap }: { id: number; mcap: number | null }) {
       </div>
       {books.length > 0 && (
         <div className="overflow-x-auto max-h-80">
-          <div className="text-muted-foreground mb-1">Стакан (−60…+60 мин): полосы ±1% и ±5% в % капы, крупные заявки</div>
+          <div className="text-muted-foreground mb-1">
+            Стакан (−60…+60 мин): полосы ±2% и ±5% в % капы, крупные заявки. Binance — через CoinGlass (полный стакан; «ушло» = исполнена или снята, без
+            разделения), Bybit — только полосы; «миг» — крупная заявка поставлена и снята в пределах минуты.
+          </div>
           <table className="w-full">
             <thead className="text-muted-foreground sticky top-0 bg-background">
               <tr>
                 <th className="text-left">Минута</th>
                 <th className="text-left">Биржа</th>
                 <th>спред</th>
-                <th>bid ±1%</th>
-                <th>ask ±1%</th>
-                <th>bid ±5%</th>
-                <th>ask ±5%</th>
+                <th>bid −2%</th>
+                <th>ask +2%</th>
+                <th>bid −5%</th>
+                <th>ask +5%</th>
                 <th>поставлено</th>
                 <th>исполнено</th>
                 <th>снято</th>
@@ -184,8 +190,8 @@ function Detail({ id, mcap }: { id: number; mcap: number | null }) {
             </thead>
             <tbody>
               {books.map((b, i) => {
-                const bands = (b.bands ?? {}) as { b?: number[]; a?: number[] };
-                const o = (b.orders ?? {}) as { placed?: unknown[]; filled?: unknown[]; cancelled?: unknown[] };
+                const bands = (b.bands ?? {}) as { bids?: Record<string, number | null>; asks?: Record<string, number | null> };
+                const o = (b.orders ?? {}) as { placed?: unknown[]; filled?: unknown[]; cancelled?: unknown[]; removed?: unknown[]; flash?: number };
                 return (
                   <tr key={i} className="border-t border-border/30">
                     <td>{dubai(String(b.minute_at))}</td>
@@ -193,13 +199,17 @@ function Detail({ id, mcap }: { id: number; mcap: number | null }) {
                       {EX[String(b.ex)] ?? String(b.ex)}/{String(b.market)}
                     </td>
                     <td className="text-center">{b.spread_bps != null ? `${Number(b.spread_bps).toFixed(1)} bps` : "—"}</td>
-                    <td className="text-center">{cap(capOf(bands.b?.[2]))}</td>
-                    <td className="text-center">{cap(capOf(bands.a?.[2]))}</td>
-                    <td className="text-center">{cap(capOf(bands.b?.[4]))}</td>
-                    <td className="text-center">{cap(capOf(bands.a?.[4]))}</td>
+                    <td className="text-center">{cap(capOf(bands.bids?.["2"] ?? undefined))}</td>
+                    <td className="text-center">{cap(capOf(bands.asks?.["2"] ?? undefined))}</td>
+                    <td className="text-center">{cap(capOf(bands.bids?.["5"] ?? undefined))}</td>
+                    <td className="text-center">{cap(capOf(bands.asks?.["5"] ?? undefined))}</td>
                     <td className="text-center">{o.placed?.length || ""}</td>
                     <td className="text-center">{o.filled?.length || ""}</td>
-                    <td className="text-center">{o.cancelled?.length || ""}</td>
+                    <td className="text-center">
+                      {o.cancelled?.length || ""}
+                      {o.removed?.length ? ` ушло ${o.removed.length}` : ""}
+                      {o.flash ? ` (миг ${o.flash})` : ""}
+                    </td>
                   </tr>
                 );
               })}
@@ -312,7 +322,16 @@ export default function StealthLivePage() {
               {Object.keys(st.book.failed).length > 0 && ` · ошибки: ${Object.entries(st.book.failed).map(([k, v]) => `${k} ${v}`).join(", ")}`}
             </div>
             <div>
-              CoinGlass по кандидатам: {st.cg.ok} из {st.cg.coins} · дневной оборот в очереди: {st.dailyQueue}
+              Живые стаканы (WebSocket): {st.liveBooks?.withData ?? 0} из {st.liveBooks?.books ?? 0} · из них за минуту живых {st.book.live ?? 0}, по REST{" "}
+              {st.book.rest ?? 0}
+            </div>
+            <div>
+              Binance / Bybit через CoinGlass: монет {st.cgBook?.coins ?? 0}, строк {st.cgBook?.rows ?? 0}, догружено 24ч назад {st.cgBook?.backfilled ?? 0} ·
+              запросов {st.coinglassBooks?.requests ?? 0}, пустых {st.coinglassBooks?.empty ?? 0}, ошибок {st.coinglassBooks?.failed ?? 0}
+              {st.coinglassBooks?.lastError ? ` (${st.coinglassBooks.lastError})` : ""} · трафик {Math.round((st.coinglassBooks?.bytes ?? 0) / 1e6)} МБ
+            </div>
+            <div>
+              CoinGlass по кандидатам (покупки/продажи, ликвидации): {st.cg.ok} из {st.cg.coins} · дневной оборот в очереди: {st.dailyQueue}
             </div>
             <div className="font-medium pt-1">Кандидаты (стакан и CoinGlass поминутно)</div>
             <div className="flex flex-wrap gap-1">

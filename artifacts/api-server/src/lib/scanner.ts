@@ -25,7 +25,6 @@ import {
   type BingXTicker,
   type BingXKline,
 } from "./bingx.js";
-import { getCgAskBids } from "./coinglass_orderbook.js";
 import {
   broadcastBatchAlert,
   broadcastRawAlert,
@@ -5804,37 +5803,9 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
   // This DB save belongs to the bounded scan-end fence below. Starting it here
   // as `void` used to leave an orphaned Neon write when the cycle was aborted.
 
-  // Fetch order-book data under the cycle signal; the endpoint's own deadline
-  // composes with it, so no caller-side race can leave HTTP running behind us.
-  // firstObRatio будет null при первом savePrescanToDb() этого цикла, но запишется
-  // в следующем цикле через COALESCE в conflict SET.
-  if (_newPrescanSyms.length > 0) {
-    markCycleStep("prescan-orderbook");
-    await trackScannerOperation("network:prescan-orderbook", async () => {
-      try {
-        const toFetch = _newPrescanSyms.slice(0, 15);
-        await runConcurrent(
-          toFetch,
-          4,
-          async (sym: string) => {
-            const ob = await getOrderBookAnalysis(sym, 20).catch(() => null);
-            if (ob?.bidAskRatio != null) {
-              const pe = prescanTracker.get(sym);
-              if (pe) {
-                if (pe.firstObRatio == null) {
-                  pe.firstObRatio = ob.bidAskRatio;
-                }
-                pe.lastObRatio = ob.bidAskRatio;
-              }
-            }
-          },
-          lease.signal,
-        );
-      } catch {
-        // best-effort enrichment
-      }
-    });
-  }
+  // Owner 2026-12-20: the BingX 20-level OB ratio of new prescan symbols (first_ob_ratio / ob_ratio) is no longer
+  // fetched — the order book of every reachable exchange is taken at signals (book/snapshot.ts) and for the
+  // Stealth live candidates; the prescan columns stay empty from now on.
 
   // ── Phase 1: CoinGlass OI universe уже загружен на этапе OI Discovery ────────
   // coinglassOIMap содержит данные для всех ~500 токенов (из кэша или API).
@@ -7694,40 +7665,9 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
         }
       }
 
-      // ── STEP 6: Order Book Imbalance (CoinGlass агрегированный стакан Binance) ──
-      // Запрашиваем только для финальных кандидатов (прошли CVD и все фильтры).
-      // Буллиш стакан → бонус до +2 к alpha score.
-      // Медвежий стакан → hard gate для volume_breakout.
-      const obImbalance = await getCgAskBids(symbol);
-      let bulletScore = alphaScore;
-
-      if (obImbalance) {
-        bulletScore = Math.min(10, alphaScore + obImbalance.scoreBonus);
-
-        const biasLabel =
-          obImbalance.bias === "strong_bull"
-            ? "🟢🟢 STRONG BULL"
-            : obImbalance.bias === "bull"
-              ? "🟢 BULL"
-              : obImbalance.bias === "bear"
-                ? "🔴 BEAR"
-                : "⚪ NEUTRAL";
-
-        logger.info(
-          {
-            symbol,
-            bidAskRatio: obImbalance.bidAskRatio.toFixed(2),
-            bidsUsd: obImbalance.bidsUsd.toFixed(0),
-            asksUsd: obImbalance.asksUsd.toFixed(0),
-            bias: biasLabel,
-            scoreBonus:
-              obImbalance.scoreBonus > 0 ? `+${obImbalance.scoreBonus}` : "0",
-          },
-          "📚 Order book (CoinGlass/Binance)",
-        );
-      } else {
-        logger.warn({ symbol }, "📚 Order book: данные недоступны");
-      }
+      // Owner 2026-12-20: the CoinGlass OB step (one bid/ask number, +0..2 to a score that no longer gates anything)
+      // is removed; the order book of every reachable exchange is taken at the fire (book/snapshot.ts).
+      const bulletScore = alphaScore;
 
       // Диагностика: паттерны, прошедшие свой гейт в loop1 для этого символа — теперь
       // известны bulletScore и итоговый det.key, пишем оба в pattern_debug_log,
@@ -7746,16 +7686,6 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
         }
       }
 
-      // Пересчёт grade с учётом OB бонуса
-      if (obImbalance && obImbalance.scoreBonus > 0) {
-        gradeDecision = classifyAlphaGrade(
-          bulletScore,
-          oiTfCount,
-          base.oiChangePercent,
-        );
-        grade = gradeDecision.grade;
-        gradeReason = gradeDecision.reason;
-      }
 
       // WI + OB двойной медвежий фильтр удалён по решению пользователя (2026-07-28).
       // OB и WI по-прежнему пишутся в сигнал и видны в UI — но больше не блокируют.
@@ -8024,7 +7954,6 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
         fundingRate,
         markPrice,
         indexPrice,
-        obImbalance,
         cvdDivergence: false,
         isScalpOnly: base.isScalpOnly,
         alphaScore: bulletScore,

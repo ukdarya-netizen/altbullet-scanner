@@ -10,12 +10,14 @@
  *  stealth_live_signals       signals of both detections (quiet / active) and both layers (pre / confirm) with outcomes.
  *  stealth_live_windows       per signal (failed ones too): gzip JSON of minutes and book ±24 h.
  */
-import { gzipSync } from "node:zlib";
+import { gzipSync, gunzipSync } from "node:zlib";
 import { db } from "@workspace/db";
 import { sql, type SQL } from "drizzle-orm";
 import type { CoinMin, ExMin } from "./feeds.js";
 
 export const KEEP_HOURS = 50;
+/** The book record is kept longer: the nightly Bybit archive arrives up to ~54 h after a signal (window refresh at 56 h). */
+export const KEEP_BOOK_HOURS = 80;
 
 let ready = false;
 export async function ensureStealthLiveSchema(): Promise<void> {
@@ -158,12 +160,13 @@ export interface BookRow {
   bands: unknown;
   orders: unknown;
   extra: unknown;
+  /** Minute of this row when it is not the current one (Binance / Bybit history from CoinGlass). */
+  minuteMs?: number;
 }
 export async function writeBookRows(minuteMs: number, rows: BookRow[]): Promise<void> {
   if (rows.length === 0) return;
-  const at = new Date(minuteMs).toISOString();
   const vals = rows.map(
-    (r) => sql`(${at}::timestamptz, ${r.coin}, ${r.market}, ${r.ex}, ${r.mid}, ${r.spreadBps},
+    (r) => sql`(${new Date(r.minuteMs ?? minuteMs).toISOString()}::timestamptz, ${r.coin}, ${r.market}, ${r.ex}, ${r.mid}, ${r.spreadBps},
       ${JSON.stringify(r.bands ?? null)}::jsonb, ${JSON.stringify(r.orders ?? null)}::jsonb, ${JSON.stringify(r.extra ?? null)}::jsonb)`,
   );
   for (let i = 0; i < vals.length; i += 300) {
@@ -176,7 +179,7 @@ export async function writeBookRows(minuteMs: number, rows: BookRow[]): Promise<
 
 export async function pruneOld(): Promise<void> {
   await db.execute(sql`DELETE FROM stealth_live_minutes WHERE minute_at < now() - make_interval(hours => ${KEEP_HOURS})`);
-  await db.execute(sql`DELETE FROM stealth_live_book_minutes WHERE minute_at < now() - make_interval(hours => ${KEEP_HOURS})`);
+  await db.execute(sql`DELETE FROM stealth_live_book_minutes WHERE minute_at < now() - make_interval(hours => ${KEEP_BOOK_HOURS})`);
 }
 
 type Rows = { rows: Record<string, unknown>[] };
@@ -277,4 +280,24 @@ export async function saveWindow(id: number, coin: string, minuteMs: number): Pr
     VALUES (${id}, ${m.rows.length}, ${b.rows.length}, ${data})
     ON CONFLICT (signal_id) DO NOTHING`);
   await db.execute(sql`UPDATE stealth_live_signals SET window_saved = true WHERE id = ${id}`);
+}
+
+/**
+ * Replaces the book part of a saved window with the book record now in the table (±24 h) — run 56 h after the
+ * signal, once the nightly Bybit archive of its last day is in.
+ */
+export async function refreshWindowBook(id: number, coin: string, minuteMs: number): Promise<void> {
+  const w = (await db.execute(sql`SELECT data FROM stealth_live_windows WHERE signal_id = ${id}`)) as unknown as Rows;
+  const data = w.rows[0]?.data;
+  if (!data) return;
+  const j = JSON.parse(gunzipSync(Buffer.from(data as Buffer)).toString("utf8")) as Record<string, unknown>;
+  if (j.bookRefreshedAt) return;
+  const from = new Date(minuteMs - 24 * 3_600_000).toISOString();
+  const to = new Date(minuteMs + 24 * 3_600_000).toISOString();
+  const b = (await db.execute(sql`
+    SELECT * FROM stealth_live_book_minutes WHERE coin = ${coin} AND minute_at BETWEEN ${from}::timestamptz AND ${to}::timestamptz ORDER BY minute_at, market, ex`)) as unknown as Rows;
+  j.book = b.rows;
+  j.bookRefreshedAt = new Date().toISOString();
+  await db.execute(sql`
+    UPDATE stealth_live_windows SET data = ${gzipSync(Buffer.from(JSON.stringify(j)))}, rows_book = ${b.rows.length} WHERE signal_id = ${id}`);
 }

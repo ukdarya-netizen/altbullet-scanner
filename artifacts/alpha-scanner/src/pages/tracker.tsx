@@ -728,6 +728,50 @@ function LiqShortCell({ value }: { value: number | null | undefined }) {
 }
 
 
+// Owner 2026-12-20: order book ±2% of every reachable exchange (asks / bids as % of market cap, or minutes of normal
+// turnover when the cap is unknown) instead of the old single OB ratio; old signals show their old ratio, greyed.
+type BookFields = {
+  bookAsks2PctCap?: number | null;
+  bookBids2PctCap?: number | null;
+  bookAsks2Min?: number | null;
+  bookBids2Min?: number | null;
+  bookSources?: number | null;
+  entryBookAsks2PctCap?: number | null;
+  entryBookBids2PctCap?: number | null;
+  entryBookAsks2Min?: number | null;
+  entryBookBids2Min?: number | null;
+  entryBookSources?: number | null;
+};
+const fmtCapPct = (v: number) => (v >= 0.1 ? v.toFixed(2) : v >= 0.001 ? v.toFixed(3) : v.toFixed(4));
+function BookCell({ row, entry, legacy }: { row: unknown; entry: boolean; legacy: number | null | undefined }) {
+  const r = (row ?? {}) as BookFields;
+  const a = entry ? r.entryBookAsks2PctCap : r.bookAsks2PctCap;
+  const b = entry ? r.entryBookBids2PctCap : r.bookBids2PctCap;
+  const am = entry ? r.entryBookAsks2Min : r.bookAsks2Min;
+  const bm = entry ? r.entryBookBids2Min : r.bookBids2Min;
+  const n = entry ? r.entryBookSources : r.bookSources;
+  const title = `Стакан ±2% по всем доступным биржам${n ? ` (${n})` : ""}: а — аски до +2%, б — биды до −2%`;
+  if (a != null && b != null)
+    return (
+      <span className={`font-mono text-[10px] ${b > a ? "text-green-400" : b < a ? "text-red-400" : "text-muted-foreground"}`} title={`${title}, % капы`}>
+        а {fmtCapPct(a)} / б {fmtCapPct(b)}%
+      </span>
+    );
+  if (am != null && bm != null)
+    return (
+      <span className="font-mono text-[10px] text-muted-foreground" title={`${title}, минут обычного оборота (капы нет)`}>
+        а {Math.round(am)}м / б {Math.round(bm)}м
+      </span>
+    );
+  if (legacy != null)
+    return (
+      <span className="font-mono text-[10px] text-muted-foreground/40" title="Старый OB (одно число бид/аск, до 20.12.2026)">
+        {legacy.toFixed(1)}x
+      </span>
+    );
+  return <span className="text-muted-foreground/30">—</span>;
+}
+
 function ObCell({ value }: { value: number | null | undefined }) {
   if (value == null) return <span className="text-muted-foreground/30">—</span>;
   const cls =
@@ -1464,9 +1508,9 @@ function OpenPositions({
             </th>
             <th
               className="px-2 py-2 font-medium text-right"
-              title="Текущий BingX orderbook bid/ask ratio (>1 = биды давят, <1 = аски давят)"
+              title="Стакан ±2% сейчас по всем доступным биржам: а — аски до +2%, б — биды до −2%, % капы (зелёный — бидов больше)"
             >
-              OB
+              Стакан ±2%
             </th>
             <th
               className="px-2 py-2 font-medium text-right"
@@ -1708,7 +1752,7 @@ function OpenPositions({
                   )}
                 </td>
                 <td className="px-2 py-3 text-right">
-                  <ObCell value={s.obRatio} />
+                  <BookCell row={s} entry={false} legacy={s.obRatio} />
                 </td>
                 <td className="px-2 py-3 text-right">
                   <LiqCell value={s.liveLiqLong1h} />
@@ -1810,7 +1854,7 @@ function SignalLog({
               className="mt-1 max-w-[720px] text-[10px] leading-relaxed text-muted-foreground/70"
             >
               Метрики входа (BTC 24h, P24h, OI, CVD, объёмы, Fund, WI,
-              OB, ликвидации и SNF) зафиксированы на момент открытия сигнала.
+              стакан ±2%, ликвидации и SNF) зафиксированы на момент открытия сигнала.
               P&amp;L, ПИК% и статус — текущее состояние для активных и итоговое
               состояние на момент закрытия для завершённых сигналов.
             </p>
@@ -2067,9 +2111,9 @@ function SignalLog({
                   </th>
                   <th
                     className="px-2 py-2 font-medium text-right"
-                    title="BingX orderbook bid/ask ratio при входе (>1 = биды давят, <1 = аски давят)"
+                    title="Стакан ±2% при входе по всем доступным биржам: а — аски до +2%, б — биды до −2%, % капы. Серым — старый OB (до 20.12)"
                   >
-                    OB
+                    Стакан ±2%
                   </th>
                   <th
                     className="px-2 py-2 font-medium text-right"
@@ -2355,7 +2399,7 @@ function SignalLog({
                           )}
                         </td>
                         <td className="px-2 py-2 text-right">
-                          <ObCell value={s.entryObRatio} />
+                          <BookCell row={s} entry legacy={s.entryObRatio} />
                         </td>
                         <td className="px-2 py-2 text-right font-mono text-[10px]">
                           {s.stopLossPct != null ? (
@@ -2909,9 +2953,9 @@ export default function Tracker() {
                     </th>
                     <th
                       className="px-2 py-2 text-right"
-                      title="BingX orderbook bid/ask ratio при входе (>1 = биды давят, <1 = аски давят)"
+                      title="Стакан ±2% при входе по всем доступным биржам: а — аски до +2%, б — биды до −2%, % капы. Серым — старый OB (до 20.12)"
                     >
-                      OB
+                      Стакан ±2%
                     </th>
                     <th
                       className="px-2 py-2 text-right"
@@ -3111,7 +3155,7 @@ export default function Tracker() {
                           )}
                         </td>
                         <td className="px-2 py-2 text-right">
-                          <ObCell value={s.entryObRatio} />
+                          <BookCell row={s} entry legacy={s.entryObRatio} />
                         </td>
                         <td className="px-2 py-2 text-right">
                           <LiqCell
@@ -3243,9 +3287,9 @@ export default function Tracker() {
                       </th>
                       <th
                         className="px-2 py-2 text-right"
-                        title="BingX orderbook bid/ask ratio при входе (>1 = биды давят, <1 = аски давят)"
+                        title="Стакан ±2% при входе по всем доступным биржам: а — аски до +2%, б — биды до −2%, % капы. Серым — старый OB (до 20.12)"
                       >
-                        OB
+                        Стакан ±2%
                       </th>
                       <th
                         className="px-2 py-2 text-right"
@@ -3443,7 +3487,7 @@ export default function Tracker() {
                             )}
                           </td>
                           <td className="px-2 py-2 text-right">
-                            <ObCell value={s.entryObRatio} />
+                            <BookCell row={s} entry legacy={s.entryObRatio} />
                           </td>
                           <td className="px-2 py-2 text-right">
                             <LiqCell

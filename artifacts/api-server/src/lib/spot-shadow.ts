@@ -30,7 +30,8 @@
 import { db } from "@workspace/db";
 import { sql } from "drizzle-orm";
 import { logger } from "./logger.js";
-import { getFutureTickers, getKlines, getFundingRate, getOrderBookAnalysis, type BingXKline } from "./bingx.js";
+import { getFutureTickers, getKlines, getFundingRate, type BingXKline } from "./bingx.js";
+import { getBookSnapshot } from "./book/snapshot.js";
 import { getAggFuturesVolumeByInterval, getAggFuturesTakerHistory, getAggregatedFuturesTakerNetBuyPct15m } from "./coinglass_taker.js";
 import { getAggSpotVolumeByInterval, getSpotTakerFlow, getAggSpotTakerHistory } from "./coinglass_spot_taker.js";
 import { white4hColour } from "./abneon-white-4h.js";
@@ -191,7 +192,8 @@ export async function collectSpotMetrics(
       withTimeout(getSpotVolume(symbol, { priority: "low" })),
       withTimeout(getAggFuturesTakerHistory(symbol, 24)),
       withTimeout(getTokenWhaleIndex(symbol, { priority: "low" })),
-      withTimeout(getOrderBookAnalysis(symbol, 20)),
+      // Owner 2026-12-20: order book of every reachable exchange (book/metrics.ts) instead of the BingX 20-level OB.
+      withTimeout(getBookSnapshot(symbol, 3_000, { coinglass: false }).quick),
       withTimeout(getGlobalAccountRatio(symbol)),
       withTimeout(getFundingRate(symbol)),
       withTimeout(getCoinglassCurrentFunding(symbol)),

@@ -54,6 +54,8 @@ async function buildAll() {
     // - use path traversal to read files (e.g. @google-cloud/secret-manager loads sibling .proto files)
     external: [
       "*.node",
+      // Owner 2026-12-20: CCXT (exchange order books) is large and loaded lazily — not bundled.
+      "ccxt",
       "sharp",
       "better-sqlite3",
       "sqlite3",

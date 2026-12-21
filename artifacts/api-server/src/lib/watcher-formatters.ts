@@ -2,6 +2,7 @@
 // Pure functions: string formatting, P&L math, Telegram message builders.
 // No side effects, no DB calls, no in-memory state.
 
+import { formatBookLine, type BookSnapshot } from "./book/metrics.js";
 import type { TrackedSignal } from "@workspace/db";
 import { getProtectedBuStopExit } from "./raw-pnl.js";
 import {
@@ -293,7 +294,8 @@ export type SplitFillMarketContext = {
   oi30m?: number | null;
   spotCvdStrength1h?: number | null;
   spotCvd1h?: boolean | null;
-  obRatio?: number | null;
+  /** Order book of every reachable exchange (book/metrics.ts; replaces the OB ratio, owner 2026-12-20). */
+  book?: BookSnapshot | null;
 };
 
 export function fmtSplitFillMarketContext(
@@ -317,15 +319,12 @@ export function fmtSplitFillMarketContext(
   }
 
   const book: string[] = [];
-  if (context.obRatio != null && Number.isFinite(context.obRatio)) {
-    const emoji =
-      context.obRatio >= 1.5 ? "🟢" : context.obRatio <= 0.7 ? "🔴" : "⚪";
-    book.push(`OB ${context.obRatio.toFixed(2)}x ${emoji}`);
-  }
+  const bookLine = formatBookLine(context.book);
+  if (bookLine) book.push(bookLine);
 
   return [
     flow.length > 0 ? `📊 ${flow.join(" · ")}` : "",
-    book.length > 0 ? `📚 Стакан: ${book.join(" · ")}` : "",
+    book.length > 0 ? book.join(" · ") : "",
   ].filter(Boolean);
 }
 export function scoreBar(s: number) {

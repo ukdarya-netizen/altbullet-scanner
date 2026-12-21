@@ -2,7 +2,6 @@
 // Pure functions: sentiment detection, alpha scoring, pattern evaluation.
 // No side effects, no DB calls, no in-memory state.
 
-import type { CgAskBidsResult } from "./coinglass_orderbook.js";
 
 /** Missing spot volume blocks a confirmed fire unless Stealth confirmed it. */
 export function shouldBlockConfirmedFireForMissingSpotVolume(params: {
@@ -268,7 +267,6 @@ export interface AlphaResult {
   /** Index price (спотовый агрегат) */
   indexPrice?: number | null;
   /** Анализ стакана (CoinGlass/Binance): bidAskRatio, bias, scoreBonus */
-  obImbalance?: CgAskBidsResult | null;
   /** Bear Trap CVD дивергенция: цена падает, но покупатели перевешивают → подтверждённая ловушка */
   cvdDivergence?: boolean;
   /** MTF Spot CVD: старшие ТФ (1h/4h) не подтверждают — только скальп */

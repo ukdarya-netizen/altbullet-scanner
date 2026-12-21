@@ -86,6 +86,14 @@ export function takeRange(ex: string, market: Market, coin: string): { h: number
   rangeSince.delete(k);
   return r;
 }
+/** Same, per live book update (book/ccxt-books.ts): traded range since the previous update of that book. */
+const rangeLive = new Map<Key, { h: number; l: number }>();
+export function takeLiveRange(ex: string, market: Market, coin: string): { h: number; l: number } | null {
+  const k = keyOf(ex, market, coin);
+  const r = rangeLive.get(k) ?? null;
+  rangeLive.delete(k);
+  return r;
+}
 /** Last time each adapter had a connection not open (reconnecting / failed). */
 const downAt = new Map<string, number>();
 
@@ -231,6 +239,11 @@ function onTrade(inst: Inst, t: Trade): void {
     if (price > rg.h) rg.h = price;
     if (price < rg.l) rg.l = price;
   } else rangeSince.set(key, { h: price, l: price });
+  const rl = rangeLive.get(key);
+  if (rl) {
+    if (price > rl.h) rl.h = price;
+    if (price < rl.l) rl.l = price;
+  } else rangeLive.set(key, { h: price, l: price });
   if (thr != null && usd >= thr) {
     if (t.buy) {
       b.bbN++;

@@ -28,7 +28,14 @@ export interface OpenPositionLiveMetrics {
   snf4h: number | null;
   snf24h: number | null;
   whaleIndex: number | null;
+  /** Kept for the stored shape; no longer filled (owner 2026-12-20 — the old OB is replaced). */
   obRatio: number | null;
+  /** Asks within +2% / bids within −2% of every reachable exchange, % of market cap (book/metrics.ts). */
+  bookAsks2PctCap: number | null;
+  bookBids2PctCap: number | null;
+  bookAsks2Min: number | null;
+  bookBids2Min: number | null;
+  bookSources: number | null;
 }
 
 export type LiveMetricMap = Map<string, OpenPositionLiveMetrics>;

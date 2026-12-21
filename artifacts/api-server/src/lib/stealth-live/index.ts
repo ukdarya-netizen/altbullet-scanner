@@ -29,7 +29,12 @@ import {
   type CoinMin,
 } from "./feeds.js";
 import { oiSnapshot, candidateMinute, dailyTurnover } from "./cg-minute.js";
-import { bookMinute, forgetBooks, BIG_LEVEL_PCT_MCAP, BIG_LEVEL_PCT_HOURLY_TURNOVER, type BookStats } from "./book.js";
+import { bookMinute, cgBookRows, forgetBooks, type BookStats } from "./book.js";
+import { bigLevelUsd as bigLevelFor } from "../book/metrics.js";
+import { setBookNormProvider } from "../book/snapshot.js";
+import { liveStatus, marketStatus } from "../book/ccxt-books.js";
+import { cgBookStats } from "../book/coinglass-books.js";
+import { runBybitArchiveNight, archiveStatus } from "./archive-bybit.js";
 import {
   pushMinute,
   setOi,
@@ -61,6 +66,7 @@ import {
   openSignals,
   updateSignal,
   saveWindow,
+  refreshWindowBook,
   type BookRow,
   type OiMcap,
 } from "./store.js";
@@ -106,6 +112,8 @@ export interface LiveStatus {
   seed: { state: "idle" | "running" | "done" | "skipped"; coins: number; sources: number; failed: Record<string, number>; at: number | null };
   intra: { lastAt: number | null; ms: number };
   book: BookStats & { coins: number; rows: number; at: number | null; ms: number };
+  /** Binance heatmap / Bybit bands through CoinGlass for the candidates (every 5 min; 24 h back for new ones). */
+  cgBook: { coins: number; rows: number; backfilled: number; at: number | null };
   cg: { coins: number; ok: number; at: number | null };
   dailyQueue: number;
   errors: string[];
@@ -122,7 +130,8 @@ const st: LiveStatus = {
   gapAdapters: [],
   seed: { state: "idle", coins: 0, sources: 0, failed: {}, at: null },
   intra: { lastAt: null, ms: 0 },
-  book: { requests: 0, ok: 0, failed: {}, coins: 0, rows: 0, at: null, ms: 0 },
+  book: { requests: 0, ok: 0, live: 0, rest: 0, failed: {}, coins: 0, rows: 0, at: null, ms: 0 },
+  cgBook: { coins: 0, rows: 0, backfilled: 0, at: null },
   cg: { coins: 0, ok: 0, at: null },
   dailyQueue: 0,
   errors: [],
@@ -134,7 +143,46 @@ function err(where: string, e: unknown): void {
 }
 
 export function getLiveStatus() {
-  return { ...st, adapters: getAdapterStatus(), candidates: getCandidates().slice(0, 50), knownCoins: knownCoins() };
+  return {
+    ...st,
+    adapters: getAdapterStatus(),
+    candidates: getCandidates().slice(0, 50),
+    knownCoins: knownCoins(),
+    liveBooks: liveStatus(),
+    bookMarkets: marketStatus,
+    coinglassBooks: cgBookStats,
+    bybitArchive: archiveStatus,
+  };
+}
+
+/** Binance heatmap + Bybit bands (CoinGlass) for the top candidates: last 5 minutes every 5 min; 24 h back once. */
+const CG_BOOK_COINS = 10;
+const cgBackfilled = new Map<string, number>();
+let cgBookBusy = false;
+async function cgBooks(m: number): Promise<void> {
+  if (cgBookBusy) return;
+  cgBookBusy = true;
+  try {
+    const cands = getCandidates().slice(0, CG_BOOK_COINS);
+    let rows = 0;
+    for (const c of cands) {
+      const big = bigLevelUsd(c.coin);
+      const fresh = (cgBackfilled.get(c.coin) ?? 0) < Date.now() - 24 * 3_600_000;
+      const part = await cgBookRows(c.coin, big, fresh ? 1440 : 5).catch((e) => {
+        err("cg book", e);
+        return [];
+      });
+      if (fresh && part.length) {
+        cgBackfilled.set(c.coin, Date.now());
+        st.cgBook.backfilled++;
+      }
+      await writeBookRows(m * MIN, part);
+      rows += part.length;
+    }
+    st.cgBook = { ...st.cgBook, coins: cands.length, rows, at: Date.now() };
+  } finally {
+    cgBookBusy = false;
+  }
 }
 
 const dayStr = (ms: number) => new Date(ms).toISOString().slice(0, 10);
@@ -314,11 +362,7 @@ async function cgDailyStep(): Promise<void> {
 }
 
 function bigLevelUsd(coin: string): number {
-  const mcap = mcaps.get(coin);
-  const nm = norms.get(coin);
-  const byCap = mcap && mcap > 0 ? (mcap * BIG_LEVEL_PCT_MCAP) / 100 : 0;
-  const byTurnover = nm ? (nm.minuteUsd * 60 * BIG_LEVEL_PCT_HOURLY_TURNOVER) / 100 : 0;
-  return Math.max(byCap, byTurnover) || 5_000;
+  return bigLevelFor(mcaps.get(coin) ?? null, norms.get(coin)?.minuteUsd ?? null);
 }
 
 async function bookAndCg(m: number, atClose: boolean): Promise<void> {
@@ -332,10 +376,10 @@ async function bookAndCg(m: number, atClose: boolean): Promise<void> {
     const cands = getCandidates();
     const bookCoins = cands.slice(0, BOOK_COINS).map((c) => ({ coin: c.coin, bigUsd: bigLevelUsd(c.coin) }));
     forgetBooks(new Set(bookCoins.map((c) => c.coin)));
-    const stats: BookStats = { requests: 0, ok: 0, failed: {} };
+    const stats: BookStats = { requests: 0, ok: 0, live: 0, rest: 0, failed: {} };
     const cgCoins = cands.slice(0, CG_COINS);
     const [rows, cgRows] = await Promise.all([
-      bookCoins.length ? bookMinute(bookCoins, instsByCoin, stats) : Promise.resolve([] as BookRow[]),
+      bookMinute(bookCoins, stats),
       Promise.all(
         cgCoins.map(async (c) => {
           const r = await candidateMinute(c.coin, m * MIN).catch(() => null);
@@ -405,10 +449,15 @@ async function trackOutcomes(m: number): Promise<void> {
       }
     }
     if (s.window_saved === false && m * MIN - t >= 24 * 3_600_000) await saveWindow(id, coin, t).catch((e) => err("window", e));
+    else if (s.window_saved === true && m * MIN - t >= 56 * 3_600_000 && !bookRefreshed.has(id)) {
+      bookRefreshed.add(id);
+      await refreshWindowBook(id, coin, t).catch((e) => err("window book", e));
+    }
   }
 }
 
 const pending: { m: number; data: Map<string, CoinMin>; gaps: Set<string> }[] = [];
+const bookRefreshed = new Set<number>();
 
 function tick(): void {
   const m = Math.floor(Date.now() / MIN) - 1;
@@ -475,6 +524,9 @@ async function processMinute(m: number, data: Map<string, CoinMin>, gaps: Set<st
       await pruneOld().catch((e) => err("prune", e));
     }
     if (m % 30 === 0) await saveTodayHist(m);
+    if (m % 5 === 0) void cgBooks(m).catch((e) => err("cg book", e));
+    // 06:20 UTC: the free Bybit archive of the previous day (full book + trades) for the coins with signals.
+    if (m % 1440 === 380) void runBybitArchiveNight().catch((e) => err("bybit archive", e));
     if ((m * MIN) % DAY === 0) await dayRoll(m);
   } catch (e) {
     err("tick", e);
@@ -522,6 +574,7 @@ export async function startStealthLive(): Promise<void> {
   }
   running = true;
   st.startedAt = Date.now();
+  setBookNormProvider((coin) => norms.get(coin)?.minuteUsd ?? null);
   try {
     await ensureStealthLiveSchema();
     await rediscover();
