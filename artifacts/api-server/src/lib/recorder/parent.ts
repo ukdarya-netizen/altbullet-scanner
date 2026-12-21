@@ -17,7 +17,15 @@ import { fileURLToPath } from "node:url";
 import { logger } from "../logger.js";
 import type { BookSnapshot } from "../book/metrics.js";
 
-const CHILD_HEAP_MB = 640;
+const CHILD_HEAP_MB = 400;
+/**
+ * Owner 2026-12-21 (after publish 15:05 UTC the whole deployment restarted every ~16 min, memory climbing to ~75% each
+ * time, while the recorder itself never exited): the recorder's RSS (heap + sockets + buffers, not only the heap) is
+ * watched by the bot every 15 s — above this it is killed and restarted, so it can never take the bot down with it.
+ */
+const CHILD_RSS_LIMIT_MB = 450;
+const MEM_LOG_EVERY_MS = 60_000;
+const STATUS_LOG_EVERY_MS = 5 * 60_000;
 const CHILD_DB_POOL = 3;
 const READY_GRACE_MS = 30_000;
 
@@ -34,6 +42,7 @@ let restarts = 0;
 let startedAt = 0;
 let lastExit: { code: number | null; signal: string | null; at: number; uptimeS: number } | null = null;
 let mem: { rssMb: number; heapMb: number; at: number } | null = null;
+let killedForMemory = 0;
 const waiters = new Map<string, (data: unknown) => void>();
 
 function settleAll(): void {
@@ -90,6 +99,11 @@ function spawn(): void {
       waiters.get(`${m.id}:${m.kind}`)?.(m.data);
     } else if (m.t === "mem") {
       mem = { rssMb: m.rssMb, heapMb: m.heapMb, at: Date.now() };
+      if (m.rssMb > CHILD_RSS_LIMIT_MB) {
+        killedForMemory++;
+        logger.error({ pid: c.pid, rssMb: m.rssMb, heapMb: m.heapMb, limitMb: CHILD_RSS_LIMIT_MB }, "recorder: child memory over the limit — killing it (it restarts)");
+        c.kill("SIGKILL");
+      }
     }
   });
   c.on("exit", (code, signal) => {
@@ -120,6 +134,34 @@ export function startRecorder(): void {
   started = true;
   spawn();
   process.once("exit", () => child?.kill());
+  // Memory of both processes in the logs every minute, the recorder status every 5 min (the status route needs the
+  // owner session; the logs are readable without it).
+  setInterval(() => {
+    const mu = process.memoryUsage();
+    logger.info(
+      {
+        botRssMb: Math.round(mu.rss / 2 ** 20),
+        botHeapMb: Math.round(mu.heapUsed / 2 ** 20),
+        recorderRssMb: mem?.rssMb ?? null,
+        recorderHeapMb: mem?.heapMb ?? null,
+        recorderReady: ready,
+        recorderRestarts: restarts,
+        killedForMemory,
+      },
+      "recorder: memory",
+    );
+  }, MEM_LOG_EVERY_MS).unref?.();
+  setInterval(() => {
+    void recorderStatus()
+      .then((r) => {
+        const s = (r.status ?? {}) as Record<string, unknown>;
+        logger.info(
+          { health: s.health, watch: s.watch, book: s.book, liveBooks: s.liveBooks, cgBook: s.cgBook, errors: Array.isArray(s.errors) ? s.errors.slice(-5) : s.errors },
+          "recorder: status",
+        );
+      })
+      .catch(() => undefined);
+  }, STATUS_LOG_EVERY_MS).unref?.();
 }
 
 /** Order book snapshot from the recorder; null when it does not answer in time (the caller marks it). */
@@ -141,7 +183,7 @@ export function recorderWatch(symbols: string[]): void {
 
 /** Process state plus the recorder's own status (Stealth live, books, health). */
 export async function recorderStatus(): Promise<Record<string, unknown>> {
-  const proc = { running: Boolean(child), ready, pid: child?.pid ?? null, restarts, lastExit, mem, heapCeilingMb: CHILD_HEAP_MB };
+  const proc = { running: Boolean(child), ready, pid: child?.pid ?? null, restarts, lastExit, mem, heapCeilingMb: CHILD_HEAP_MB, rssLimitMb: CHILD_RSS_LIMIT_MB, killedForMemory };
   if (!ready) return { process: proc, status: null };
   const id = ++seq;
   const p = wait<Record<string, unknown>>(id, "status", 5_000);

@@ -53,7 +53,7 @@ setInterval(() => {
   } catch {
     /* parent gone */
   }
-}, 30_000).unref?.();
+}, 15_000).unref?.();
 
 process.send?.({ t: "ready" });
 // Order book snapshots are answered at once; the trade feeds start 2 min later so the bot boots without competition.
