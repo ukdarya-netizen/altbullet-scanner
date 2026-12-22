@@ -7,7 +7,6 @@
  * (a log histogram per day; kept in stealth_live_daily so a restart does not reset it).
  */
 import { logger } from "../logger.js";
-import { cpu } from "./cpu.js";
 import { ADAPTERS, refreshKrwRate, toUsd, type Adapter, type ExId, type Inst, type Market, type Trade } from "./exchanges.js";
 
 export interface ExMin {
@@ -430,8 +429,6 @@ function openConn(a: Adapter, syms: string[]): { close: () => void } {
     }
     ws.binaryType = "arraybuffer";
     const sock = ws;
-    // Owner 2026-12-22: a parser per connection where the feed's ids are per connection (Bitfinex).
-    const parse = a.ws.newParser ? a.ws.newParser() : a.ws.parse;
     sock.onopen = () => {
       isOpen = true;
       backoff = 2_000;
@@ -468,7 +465,7 @@ function openConn(a: Adapter, syms: string[]): { close: () => void } {
       frameCount.set(k, (frameCount.get(k) ?? 0) + 1);
       const d = typeof ev.data === "string" ? ev.data : Buffer.from(ev.data as ArrayBuffer);
       try {
-        const reply = cpu(`ws:${k}`, () => parse(d, emit));
+        const reply = a.ws.parse(d, emit);
         if (reply && sock.readyState === WebSocket.OPEN) sock.send(reply);
       } catch (err) {
         fail(a, err);

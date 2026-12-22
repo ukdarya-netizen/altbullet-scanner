@@ -15,7 +15,6 @@ import { binanceHeatmap, binanceHeatmapRange, bybitBands } from "../book/coingla
 import { sourceMetrics, type SourceBook } from "../book/metrics.js";
 import { takeRange } from "./feeds.js";
 import type { BookRow } from "./store.js";
-import { cpu } from "./cpu.js";
 
 export { BIG_LEVEL_PCT_MCAP, BIG_LEVEL_PCT_HOURLY_TURNOVER } from "../book/metrics.js";
 const LIVE_FRESH_MS = 90_000;
@@ -79,7 +78,7 @@ function diffPrev(key: string, b: SourceBook, bigUsd: number, traded: { h: numbe
 }
 
 function row(coin: string, b: SourceBook, bigUsd: number, events: Record<string, unknown>): BookRow {
-  const m = cpu(`bookMetrics:${b.ex}`, () => sourceMetrics(b, bigUsd));
+  const m = sourceMetrics(b, bigUsd);
   return {
     coin,
     market: b.market,
@@ -162,7 +161,7 @@ export async function bookMinute(coins: { coin: string; bigUsd: number }[], stat
           if (lives.length && !missing.has(k)) continue;
           stats.rest++;
           stats.ok++;
-          const d = cpu("bookDiff", () => diffPrev(`${coin}|${k}`, b, bigUsd, takeRange(b.ex, b.market, coin), true));
+          const d = diffPrev(`${coin}|${k}`, b, bigUsd, takeRange(b.ex, b.market, coin), true);
           rows.push(row(coin, b, bigUsd, { placed: d.placed.slice(0, 50), filled: d.filled.slice(0, 50), cancelled: d.cancelled.slice(0, 50), firstSnapshot: d.firstSnapshot, split: "between-snapshots" }));
         }
       }

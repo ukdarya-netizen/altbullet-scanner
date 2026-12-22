@@ -11,7 +11,6 @@
  *                no multi-hour wait; later restarts warm the ring from the table.
  * Minute processing is queued: a slow minute never loses the next one. Not started in development.
  */
-import { createHash } from "node:crypto";
 import { db } from "@workspace/db";
 import { sql } from "drizzle-orm";
 import { logger } from "../logger.js";
@@ -35,13 +34,9 @@ import { oiSnapshot, candidateMinute, dailyTurnover } from "./cg-minute.js";
 import { bookMinute, cgBookRows, forgetBooks, type BookStats } from "./book.js";
 import { bigLevelUsd as bigLevelFor } from "../book/metrics.js";
 import { setBookNormProvider } from "../book/snapshot-local.js";
-import { liveStatus, marketStatus, memStage, krakenInstsFor } from "../book/lite-books.js";
-import { setKrakenWatch } from "../book/kraken-ws-books.js";
+import { liveStatus, marketStatus, memStage } from "../book/lite-books.js";
 import { cgBookStats } from "../book/coinglass-books.js";
 import { runBybitArchiveNight, archiveStatus } from "./archive-bybit.js";
-import { lloStep, lloStatus } from "./llo.js";
-import { cpu } from "./cpu.js";
-import { ADAPTERS } from "./exchanges.js";
 import {
   pushMinute,
   setOi,
@@ -53,9 +48,6 @@ import {
   detectClose,
   getCandidates,
   ringNorms,
-  dayNorms,
-  loadBucket,
-  RING,
   minuteHLC,
   markSignalSeen,
   knownCoins,
@@ -72,7 +64,6 @@ import {
   upsertDaily,
   loadDaily,
   loadRecentMinutes,
-  loadHourBuckets,
   insertSignal,
   openSignals,
   updateSignal,
@@ -125,7 +116,6 @@ export interface LiveStatus {
   book: BookStats & { coins: number; rows: number; at: number | null; ms: number };
   /** Binance heatmap / Bybit bands through CoinGlass for the candidates (every 5 min; 24 h back for new ones). */
   cgBook: { coins: number; rows: number; backfilled: number; at: number | null };
-  normSince?: number | null;
   cg: { coins: number; ok: number; at: number | null };
   /** Coins whose book is recorded every minute and why (owner 2026-12-21: every candidate of every pattern and every open trade). */
   watch: { positions: number; stealth: number; candidates: number; total: number; candidatesAt: number | null; live?: number; restPerMinute?: number; rssMb?: number };
@@ -234,7 +224,6 @@ export function getLiveStatus() {
     liveBooks: liveStatus(),
     bookMarkets: marketStatus,
     coinglassBooks: cgBookStats,
-    largeOrders: lloStatus,
     bybitArchive: archiveStatus,
   };
 }
@@ -309,27 +298,7 @@ function setQuiet(coin: string, list: { day: string; v: number }[]): void {
   quiet.set(coin, { quiet: med != null ? y.v < med : null, yesterdayUsd: Math.round(y.v), median20Usd: med != null ? Math.round(med) : null, days: Math.min(20, sorted.length - 1) });
 }
 
-/**
- * Owner 2026-12-22: the norms are comparable with the live turnover only over the same set of exchanges. When the
- * set changes (new adapters), the time of the change is kept (marker `stealth_live_exchanges:<set hash>`): daily
- * norms of days before it and minutes before it are not used — the norm is rebuilt from minutes with the new set
- * (no norm for the first 6 h → no false «×N turnover» from exchanges the old norm did not have).
- */
-let normSince = 0;
-async function loadNormSince(): Promise<void> {
-  const set = ADAPTERS.map((a) => `${a.ex}/${a.market}`).sort().join(",");
-  const name = `stealth_live_exchanges:${createHash("sha1").update(set).digest("hex").slice(0, 12)}`;
-  await db.execute(sql`CREATE TABLE IF NOT EXISTS neon_recalc_markers (name text PRIMARY KEY, applied_at timestamptz NOT NULL DEFAULT now())`);
-  await db.execute(sql`INSERT INTO neon_recalc_markers (name) VALUES (${name}) ON CONFLICT (name) DO NOTHING`);
-  const r = (await db.execute(sql`SELECT applied_at FROM neon_recalc_markers WHERE name = ${name}`)) as unknown as { rows: { applied_at: Date | string }[] };
-  normSince = r.rows[0] ? new Date(r.rows[0].applied_at).getTime() : 0;
-  st.normSince = normSince || null;
-}
-/** First UTC day fully on the current exchange set. */
-const firstFullDay = () => Math.ceil(normSince / DAY) * DAY;
-
 async function warmFromDb(): Promise<void> {
-  await loadNormSince().catch((e) => err("norm since", e));
   const rows = await loadDaily(dayStr(Date.now() - 25 * DAY));
   const today = Math.floor(Date.now() / DAY);
   const cg = new Map<string, { day: string; v: number }[]>();
@@ -339,26 +308,13 @@ async function warmFromDb(): Promise<void> {
     const dIdx = Math.floor(Date.parse(day) / DAY);
     // direct_minute_median holds the trimmed mean minute (see detect.ts) — the column name is historical.
     const mean = Number(r.direct_minute_median);
-    if (Number.isFinite(mean) && mean > 0 && dIdx * DAY >= firstFullDay()) dailyMeans.set(coin, [...(dailyMeans.get(coin) ?? []), mean].slice(-20));
+    if (Number.isFinite(mean) && mean > 0) dailyMeans.set(coin, [...(dailyMeans.get(coin) ?? []), mean].slice(-20));
     if (r.cg_spot_usd != null || r.cg_fut_usd != null) cg.set(coin, [...(cg.get(coin) ?? []), { day, v: (Number(r.cg_spot_usd) || 0) + (Number(r.cg_fut_usd) || 0) }]);
     if (r.hist && today - dIdx <= 3) importHist(dIdx, r.hist as Record<string, number[]>);
   }
   for (const [coin, l] of cg) setQuiet(coin, l);
   recomputeBigThresholds();
-  // Norms: hour buckets computed in the DB; the detection ring: only its last RING minutes (owner 2026-12-22, memory).
-  for (const b of await loadHourBuckets(25, normSince)) {
-    const top = Array.isArray(b.top) ? (b.top as unknown[]).map(Number).filter(Number.isFinite) : [];
-    loadBucket(String(b.coin), Number(b.h), {
-      cnt: Number(b.cnt) || 0,
-      sum: Number(b.sum) || 0,
-      spot: Number(b.spot) || 0,
-      fut: Number(b.fut) || 0,
-      trades: Number(b.n) || 0,
-      top,
-    });
-  }
-  memStage("warm: hour buckets");
-  const mins = await loadRecentMinutes(RING);
+  const mins = await loadRecentMinutes(24);
   const byKey = new Map<string, { spot: Record<string, unknown> | null; fut: Record<string, unknown> | null }>();
   for (const r of mins) {
     const k = `${r.coin}|${Math.round(Number(r.t) / MIN)}`;
@@ -372,7 +328,7 @@ async function warmFromDb(): Promise<void> {
     const sp = e.spot;
     const fu = e.fut;
     const bingx = fu && fu.price_ex === "bingx" && num(fu.c) > 0 ? { c: num(fu.c), h: num(fu.h), l: num(fu.l) } : null;
-    const gap = Boolean(fu?.gap || sp?.gap);
+    const gap = Boolean((fu?.by_ex as Record<string, unknown> | undefined)?._gap || (sp?.by_ex as Record<string, unknown> | undefined)?._gap);
     pushMinute(coin, Number(ms), {
       spot: sp ? num(sp.buy_usd) + num(sp.sell_usd) : 0,
       fut: fu ? num(fu.buy_usd) + num(fu.sell_usd) : 0,
@@ -387,7 +343,7 @@ async function warmFromDb(): Promise<void> {
       bingx,
       anyClose: num(fu?.c) || num(sp?.c) || null,
       gap,
-    }, false);
+    });
   }
   for (const s of await openSignals()) markSignalSeen(String(s.coin), String(s.layer), Number(s.t));
 }
@@ -464,7 +420,7 @@ async function dayRoll(m: number): Promise<void> {
   const day = dayStr(yesterday * DAY);
   const hists = exportHist(yesterday);
   for (const coin of coinSet) {
-    const rn = dayNorms(coin, yesterday);
+    const rn = ringNorms(coin, m);
     await upsertDaily(coin, day, {
       directSpot: rn?.spotSum ?? null,
       directFut: rn?.futSum ?? null,
@@ -472,7 +428,7 @@ async function dayRoll(m: number): Promise<void> {
       trades: rn ? Math.round(rn.tradesSum) : null,
       hist: hists.get(coin) ? Object.fromEntries(hists.get(coin)!) : null,
     }).catch((e) => err("daily", e));
-    if (rn && rn.minuteUsd > 0 && yesterday * DAY >= firstFullDay()) dailyMeans.set(coin, [...(dailyMeans.get(coin) ?? []), rn.minuteUsd].slice(-20));
+    if (rn && rn.minuteUsd > 0) dailyMeans.set(coin, [...(dailyMeans.get(coin) ?? []), rn.minuteUsd].slice(-20));
   }
 }
 
@@ -628,19 +584,12 @@ function tick(): void {
   if (!RECORD_TRADES) {
     void bookAndCg(m, true);
     if (m % 5 === 0) void cgBooks(m).catch((e) => err("cg book", e));
-    // Owner 2026-12-22: live Kraken books for every watched coin listed on Kraken.
-    try {
-      setKrakenWatch(krakenInstsFor(watchList().map((w) => w.coin)));
-    } catch (e) {
-      err("kraken ws", e);
-    }
-    void lloStep(m, watchList(), (c) => mcaps.get(c) ?? null).catch((e) => err("llo", e));
     if (m % 60 === 7) void pruneOld().catch((e) => err("prune", e));
     if (m % 1440 === 380) void runBybitArchiveNight().catch((e) => err("bybit archive", e));
     return;
   }
   const gaps = unhealthyAdapters(m);
-  pending.push({ m, data: cpu("flushMinute", () => flushMinute(m)), gaps });
+  pending.push({ m, data: flushMinute(m), gaps });
   // Order books start right at the minute close, in parallel with everything else.
   void bookAndCg(m, true);
   if (pending.length > 10) {
@@ -675,9 +624,7 @@ async function processMinute(m: number, data: Map<string, CoinMin>, gaps: Set<st
     }
     st.gapAdapters = [...gaps];
     // Into the ring first (the intra-minute check of the next minute needs it); OI is added when CoinGlass answers.
-    cpu("pushMinute", () => {
-      for (const coin of coinSet) pushMinute(coin, m, toLive(data.get(coin), null, gapCoins.has(coin)));
-    });
+    for (const coin of coinSet) pushMinute(coin, m, toLive(data.get(coin), null, gapCoins.has(coin)));
     ringThrough = m;
     const oi = await Promise.race([oiSnapshot(coinSet), new Promise<Map<string, OiMcap>>((res) => setTimeout(() => res(new Map()), 25_000))]);
     if (oi.size === 0) err("oi", new Error("CoinGlass OI snapshot unavailable for this minute"));
@@ -691,8 +638,8 @@ async function processMinute(m: number, data: Map<string, CoinMin>, gaps: Set<st
     writtenAt.push(Date.now());
     st.coinsWithTrades = data.size;
     st.lateTrades = getLateTrades();
-    if (m % 10 === 0) cpu("refreshNorms", () => refreshNorms(m));
-    const sigs = cpu("detectClose", () => detectClose(m, data, norms, quiet, mcaps));
+    if (m % 10 === 0) refreshNorms(m);
+    const sigs = detectClose(m, data, norms, quiet, mcaps);
     st.lastSignals = sigs.length;
     await saveSignals(sigs);
     await trackOutcomes(m);
@@ -709,14 +656,6 @@ async function processMinute(m: number, data: Map<string, CoinMin>, gaps: Set<st
     if (m % 60 === 7) void pruneOld().catch((e) => err("prune", e));
     if (m % 30 === 0) await saveTodayHist(m);
     if (m % 5 === 0) void cgBooks(m).catch((e) => err("cg book", e));
-    // Owner 2026-12-22: large orders of Bybit / Binance through CoinGlass (llo.ts) — one coin a minute.
-    // Owner 2026-12-22: live Kraken books for every watched coin listed on Kraken.
-    try {
-      setKrakenWatch(krakenInstsFor(watchList().map((w) => w.coin)));
-    } catch (e) {
-      err("kraken ws", e);
-    }
-    void lloStep(m, watchList(), (c) => mcaps.get(c) ?? null).catch((e) => err("llo", e));
     // 06:20 UTC: the free Bybit archive of the previous day (full book + trades) for the coins with signals.
     if (m % 1440 === 380) void runBybitArchiveNight().catch((e) => err("bybit archive", e));
     if ((m * MIN) % DAY === 0) await dayRoll(m);
@@ -733,7 +672,7 @@ function intra(): void {
   if (sec < 3 || ringThrough !== m - 1) return;
   const t0 = Date.now();
   try {
-    const sigs = cpu("detectIntra", () => detectIntra(m, peekMinute(m), norms, quiet, mcaps, sec));
+    const sigs = detectIntra(m, peekMinute(m), norms, quiet, mcaps, sec);
     if (sigs.length) void saveSignals(sigs);
   } catch (e) {
     err("intra", e);

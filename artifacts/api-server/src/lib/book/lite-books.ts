@@ -9,14 +9,11 @@
  *
  *  fetchBooks(coin)   REST snapshot of the coin's book on every exchange / market (signals of all patterns and the
  *                     minute record). Levels within ±10% of the best price; contracts converted to coins; KRW to USD.
- * Kraken (≈1 REST request a second) keeps live WebSocket books of the watched coins (kraken-ws-books.ts). Elsewhere
- * changes inside a minute are seen only as the difference between two snapshots.
+ * No WebSocket books for now: changes inside a minute are seen only as the difference between two snapshots.
  */
 import { logger } from "../logger.js";
 import { ADAPTERS, getJson, refreshKrwRate, toUsd, type Adapter, type Inst, type Level } from "../stealth-live/exchanges.js";
 import type { Lv, SourceBook } from "./metrics.js";
-import { krakenLiveBook, krakenWsStatus } from "./kraken-ws-books.js";
-import { cpu } from "../stealth-live/cpu.js";
 
 type Market = "spot" | "fut";
 interface Src {
@@ -31,7 +28,7 @@ export const marketStatus: Record<string, { markets: number; error: string | nul
 
 /** Requests at the same time per exchange and the minimum gap between their starts (Kraken allows ~1 a second). */
 const PER_EX_PARALLEL = 3;
-const GAP_MS: Record<string, number> = { kraken: 1_100, coinbase: 120, upbit: 120, bithumb: 120, bitfinex: 700, bitmart: 200, bitstamp: 100, hyperliquid: 100, htx: 60 };
+const GAP_MS: Record<string, number> = { kraken: 1_100, coinbase: 120, upbit: 120 };
 const DEFAULT_GAP_MS = 40;
 const gates = new Map<string, { busy: number; last: number }>();
 /** A slot of the exchange before `deadline`, or null (the request is skipped this time — it never holds a slot). */
@@ -89,13 +86,6 @@ export async function loadBookMarkets(force = false, coins?: Set<string>): Promi
   return loading;
 }
 
-/** Kraken instruments of these coins (for the live Kraken books). */
-export function krakenInstsFor(coins: Iterable<string>): Inst[] {
-  const out: Inst[] = [];
-  for (const c of coins) for (const s of byCoin.get(c) ?? []) if (s.a.ex === "kraken") out.push(s.inst);
-  return out;
-}
-
 export function bookSourcesFor(coin: string): { ex: string; market: Market; sym: string }[] {
   return (byCoin.get(coin) ?? []).map((s) => ({ ex: s.a.ex, market: s.a.market, sym: s.inst.sym }));
 }
@@ -133,23 +123,12 @@ export async function fetchBooks(coin: string, timeoutMs: number): Promise<{ boo
       const k = `${a.ex}/${a.market}`;
       let release: (() => void) | null = null;
       try {
-        // Owner 2026-12-22: Kraken from its live WebSocket book (kraken-ws-books.ts) — REST only without one.
-        if (a.ex === "kraken") {
-          const live = cpu("kraken-book:take", () => krakenLiveBook(a.market, inst.sym));
-          if (live) {
-            const n = near(live.bids, live.asks, inst);
-            if (n.bids.length || n.asks.length) {
-              books.push({ ex: a.ex, market: a.market, kind: "levels", via: "live", at: Date.now(), bids: n.bids, asks: n.asks });
-              return;
-            }
-          }
-        }
         const deadline = Date.now() + timeoutMs;
         release = await acquire(a.ex, deadline);
         if (!release) throw new Error("exchange busy — skipped this time");
         const d = await withTimeout(a.depth(inst), Math.max(1_000, deadline - Date.now()));
         if (!d) throw new Error("empty book");
-        const n = cpu(`rest-near:${a.ex}`, () => near(d.bids, d.asks, inst));
+        const n = near(d.bids, d.asks, inst);
         if (!n.bids.length && !n.asks.length) throw new Error("no levels");
         books.push({ ex: a.ex, market: a.market, kind: "levels", via: "rest", at: Date.now(), bids: n.bids, asks: n.asks });
       } catch (err) {
@@ -187,8 +166,8 @@ export async function syncLiveBooks(_coins: { coin: string; bigUsd: number }[]):
 export function takeLive(_coin: string): { book: SourceBook | null; ex: string; market: Market; events: { placed: unknown[]; filled: unknown[]; cancelled: unknown[]; flash: number; updates: number }; error: string | null; ageMs: number | null }[] {
   return [];
 }
-export function liveStatus(): { books: number; withData: number; errors: Record<string, number>; kraken: typeof krakenWsStatus } {
-  return { books: krakenWsStatus.books, withData: krakenWsStatus.synced, errors: {}, kraken: krakenWsStatus };
+export function liveStatus(): { books: number; withData: number; errors: Record<string, number> } {
+  return { books: 0, withData: 0, errors: {} };
 }
 
 /** Memory after a step of the recorder, in the logs. */

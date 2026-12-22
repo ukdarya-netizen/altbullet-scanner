@@ -30,79 +30,7 @@
 import type { CoinMin } from "./feeds.js";
 import type { OiMcap } from "./store.js";
 
-/**
- * Owner 2026-12-22 (memory of the recorder): the per-minute ring keeps only the last RING minutes — the detections
- * look back at most 31 minutes. Was 1440 minutes for every coin (≈ 85 MB) only to compute the 24 h norms; those now
- * come from hourly accumulators (NormBucket: count, sums and the 15 largest minutes of each hour — enough for the
- * trimmed mean, which drops the largest 1% ≤ 14 of 1440 minutes, so the result is exactly the same as over the ring).
- */
-export const RING = 64;
-const TOPK = 15;
-const HOUR_MIN = 60;
-interface NormBucket {
-  h: number;
-  cnt: number;
-  sum: number;
-  spot: number;
-  fut: number;
-  liveN: number;
-  liveTrades: number;
-  /** Largest minute totals of the hour, descending, ≤ TOPK. */
-  top: number[];
-}
-const buckets = new Map<string, NormBucket[]>();
-/** First live minute pushed per coin (seeded candles after it are not added: they would count twice). */
-const firstLive = new Map<string, number>();
-function bucketFor(coin: string, h: number): NormBucket {
-  let list = buckets.get(coin);
-  if (!list) {
-    list = [];
-    buckets.set(coin, list);
-  }
-  let b = list.find((x) => x.h === h);
-  if (!b) {
-    b = { h, cnt: 0, sum: 0, spot: 0, fut: 0, liveN: 0, liveTrades: 0, top: [] };
-    list.push(b);
-    list.sort((a, c) => a.h - c.h);
-    while (list.length > 26) list.shift();
-  }
-  return b;
-}
-function addTop(top: number[], v: number): void {
-  if (top.length >= TOPK && v <= top[top.length - 1]!) return;
-  let i = top.length;
-  while (i > 0 && top[i - 1]! < v) i--;
-  top.splice(i, 0, v);
-  if (top.length > TOPK) top.pop();
-}
-/** One usable (no feed gap) minute into its hour bucket. */
-function accumulate(coin: string, m: number, tot: number, spot: number, fut: number, live: boolean, trades: number): void {
-  const b = bucketFor(coin, Math.floor(m / HOUR_MIN));
-  b.cnt++;
-  b.sum += tot;
-  b.spot += spot;
-  b.fut += fut;
-  if (live) {
-    b.liveN++;
-    b.liveTrades += trades;
-  }
-  addTop(b.top, tot);
-}
-/** An hour bucket loaded from the DB (warm start). */
-export function loadBucket(
-  coin: string,
-  hourMs: number,
-  v: { cnt: number; sum: number; spot: number; fut: number; trades: number; top: number[] },
-): void {
-  const b = bucketFor(coin, Math.floor(hourMs / (HOUR_MIN * 60_000)));
-  b.cnt = v.cnt;
-  b.sum = v.sum;
-  b.spot = v.spot;
-  b.fut = v.fut;
-  b.liveN = v.cnt;
-  b.liveTrades = v.trades;
-  b.top = [...v.top].sort((a, c) => c - a).slice(0, TOPK);
-}
+export const RING = 1440;
 const F = { tot: 0, spot: 1, fut: 2, buy: 3, sell: 4, n: 5, bbN: 6, bbU: 7, c: 8, h: 9, l: 10, oi: 11, spotBuy: 12, futBuy: 13, flags: 14 } as const;
 const NF = 15;
 const FL_SEED = 1;
@@ -177,11 +105,7 @@ export interface LiveMinute {
 }
 
 /** A live minute into the ring (replaces a seeded one). */
-export function pushMinute(coin: string, m: number, v: LiveMinute, toNorms = true): void {
-  if (toNorms) {
-    if (!firstLive.has(coin)) firstLive.set(coin, m);
-    if (!v.gap) accumulate(coin, m, v.spot + v.fut, v.spot, v.fut, true, v.n);
-  }
+export function pushMinute(coin: string, m: number, v: LiveMinute): void {
   const s = state(coin);
   const i = slot(m);
   s.minute[i] = m;
@@ -229,69 +153,52 @@ export function setOi(coin: string, m: number, oi: number | null): void {
   if (s.minute[i] === m) s.data[i * NF + F.oi] = oi;
 }
 
-/**
- * Seeded candle minutes of coins without norms (first start of a coin, or after the exchange set changed — then every
- * coin): one Float32Array of SEED_MIN × 4 (total, spot, futures, BingX close) per coin, ≈ 23 KB; ~21 MB for all coins
- * at once, freed by finishSeed (an object per minute was ~100 MB).
- */
-const SEED_MIN = 1440;
-const seeds = new Map<string, { base: number; a: Float32Array }>();
 /** Seeds turnover from 1-minute candles (adds per source; never over a live minute). */
 export function seedMinute(coin: string, m: number, market: "spot" | "fut", usd: number, bingxClose: number | null): void {
-  let e = seeds.get(coin);
-  if (!e) {
-    e = { base: Math.floor(Date.now() / 60_000) - SEED_MIN, a: new Float32Array(SEED_MIN * 4) };
-    seeds.set(coin, e);
-  }
-  const k = m - e.base;
-  if (k < 0 || k >= SEED_MIN) return;
-  const o = k * 4;
-  e.a[o] += usd;
-  e.a[o + (market === "spot" ? 1 : 2)] += usd;
-  if (bingxClose && bingxClose > 0) e.a[o + 3] = bingxClose;
-}
-
-/**
- * Seeded minutes → hour buckets (only before the coin's first live minute); the last RING of them also into the ring
- * with the BingX close carried forward (the 30-minute checks work right after a start); sets the last BingX close.
- */
-export function finishSeed(coin: string, nowMinute: number): void {
-  const e = seeds.get(coin);
-  seeds.delete(coin);
-  if (!e) return;
-  const live0 = firstLive.get(coin) ?? Infinity;
   const s = state(coin);
-  let last = 0;
-  for (let k = 0; k < SEED_MIN; k++) {
-    const m = e.base + k;
-    const o4 = k * 4;
-    const tot = e.a[o4]!;
-    const c0 = e.a[o4 + 3]!;
-    if (c0 > 0) last = c0;
-    if (!(tot > 0) && !(c0 > 0)) continue; // no candle from any source this minute
-    if (m >= live0 || m > nowMinute) continue;
-    accumulate(coin, m, tot, e.a[o4 + 1]!, e.a[o4 + 2]!, false, 0);
-    if (m <= nowMinute - RING) continue;
-    const i = slot(m);
-    if (s.minute[i] === m) continue; // a live minute is already there
-    const o = i * NF;
+  const i = slot(m);
+  const o = i * NF;
+  if (s.minute[i] !== m) {
     s.minute[i] = m;
     s.data.fill(0, o, o + NF);
-    s.data[o + F.tot] = tot;
-    s.data[o + F.spot] = e.a[o4 + 1]!;
-    s.data[o + F.fut] = e.a[o4 + 2]!;
     s.data[o + F.oi] = NaN;
-    const c = c0 > 0 ? c0 : last;
-    s.data[o + F.c] = s.data[o + F.h] = s.data[o + F.l] = c;
-    s.data[o + F.flags] = FL_SEED | (c > 0 ? FL_BINGX_PX : 0);
+    s.data[o + F.flags] = FL_SEED;
+  } else if (((s.data[o + F.flags]! | 0) & FL_SEED) === 0) return;
+  s.data[o + F.tot] += usd;
+  s.data[o + (market === "spot" ? F.spot : F.fut)] += usd;
+  if (bingxClose && bingxClose > 0) {
+    s.data[o + F.c] = bingxClose;
+    s.data[o + F.h] = bingxClose;
+    s.data[o + F.l] = bingxClose;
+    s.data[o + F.flags] = (s.data[o + F.flags]! | 0) | FL_BINGX_PX;
+  }
+}
+
+/** Fills seeded minutes without a BingX close with the previous one, and sets the last BingX close. */
+export function finishSeed(coin: string, nowMinute: number): void {
+  const s = coins.get(coin);
+  if (!s) return;
+  let last = 0;
+  for (let m = nowMinute - RING + 1; m <= nowMinute; m++) {
+    const i = slot(m);
+    if (s.minute[i] !== m) continue;
+    const o = i * NF;
+    const fl = s.data[o + F.flags]! | 0;
+    if (fl & FL_BINGX_PX) last = s.data[o + F.c]!;
+    else if (fl & FL_SEED && last > 0) {
+      s.data[o + F.c] = s.data[o + F.h] = s.data[o + F.l] = last;
+      s.data[o + F.flags] = fl | FL_BINGX_PX;
+    }
   }
   if (last > 0 && !(s.lastBingxClose > 0)) s.lastBingxClose = last;
 }
 
-/** Usable minutes of the coin in the last 24 h (hour buckets). */
 export function ringMinutes(coin: string, nowMinute: number): number {
-  const h = Math.floor(nowMinute / HOUR_MIN);
-  return (buckets.get(coin) ?? []).filter((b) => b.h > h - 24 && b.h <= h).reduce((a, b) => a + b.cnt, 0);
+  const s = coins.get(coin);
+  if (!s) return 0;
+  let n = 0;
+  for (let m = nowMinute - RING + 1; m <= nowMinute; m++) if (s.minute[slot(m)] === m) n++;
+  return n;
 }
 
 export function toLive(c: CoinMin | undefined, oi: number | null, gap: boolean): LiveMinute {
@@ -316,45 +223,49 @@ export function toLive(c: CoinMin | undefined, oi: number | null, gap: boolean):
   };
 }
 
-type NormOut = { minuteUsd: number; trades: number | null; minutes: number; liveMinutes: number; sum: number; spotSum: number; futSum: number; tradesSum: number };
-function normsOf(list: NormBucket[]): NormOut | null {
-  let cnt = 0, sum = 0, spot = 0, fut = 0, liveN = 0, liveTrades = 0;
-  const top: number[] = [];
-  for (const b of list) {
-    cnt += b.cnt; sum += b.sum; spot += b.spot; fut += b.fut; liveN += b.liveN; liveTrades += b.liveTrades;
-    for (const v of b.top) addTop(top, v);
+/**
+ * Norm from the ring: trimmed mean of minute turnover (top 1% and gap minutes out; seeded minutes count), mean trades
+ * of live minutes. Null below TH.normMinMinutes usable minutes.
+ */
+export function ringNorms(
+  coin: string,
+  m: number,
+): { minuteUsd: number; trades: number | null; minutes: number; liveMinutes: number; sum: number; spotSum: number; futSum: number; tradesSum: number } | null {
+  const s = coins.get(coin);
+  if (!s) return null;
+  const tot: number[] = [];
+  let liveN = 0;
+  let liveTrades = 0;
+  let sum = 0;
+  let spotSum = 0;
+  let futSum = 0;
+  for (let k = m - RING + 1; k <= m; k++) {
+    const fl = flags(s, k);
+    if (fl == null || fl & FL_GAP) continue;
+    const v = get(s, k, F.tot)!;
+    tot.push(v);
+    sum += v;
+    spotSum += get(s, k, F.spot) ?? 0;
+    futSum += get(s, k, F.fut) ?? 0;
+    if (!(fl & FL_SEED)) {
+      liveN++;
+      liveTrades += get(s, k, F.n) ?? 0;
+    }
   }
-  if (cnt < TH.normMinMinutes) return null;
-  // Same trim as before over the minute list: keep the smallest max(1, floor(N × 0.99)) minutes.
-  const keep = Math.max(1, Math.floor(cnt * (1 - TH.normTrimTop)));
-  const drop = Math.min(cnt - keep, top.length);
-  let dropped = 0;
-  for (let i = 0; i < drop; i++) dropped += top[i]!;
+  if (tot.length < TH.normMinMinutes) return null;
+  tot.sort((a, b) => a - b);
+  const keep = tot.slice(0, Math.max(1, Math.floor(tot.length * (1 - TH.normTrimTop))));
+  const mean = keep.reduce((a, b) => a + b, 0) / keep.length;
   return {
-    minuteUsd: (sum - dropped) / (cnt - drop),
+    minuteUsd: mean,
     trades: liveN >= TH.tradesNormMinMinutes ? liveTrades / liveN : null,
-    minutes: cnt,
+    minutes: tot.length,
     liveMinutes: liveN,
     sum,
-    spotSum: spot,
-    futSum: fut,
+    spotSum,
+    futSum,
     tradesSum: liveTrades,
   };
-}
-
-/**
- * Norm of the last 24 h (hour buckets): trimmed mean of minute turnover (top 1% and gap minutes out; seeded minutes
- * count), mean trades of live minutes. Null below TH.normMinMinutes usable minutes.
- */
-export function ringNorms(coin: string, m: number): NormOut | null {
-  const h = Math.floor(m / HOUR_MIN);
-  return normsOf((buckets.get(coin) ?? []).filter((b) => b.h > h - 24 && b.h <= h));
-}
-
-/** The same norm over one UTC day exactly (day roll: the stored daily value). */
-export function dayNorms(coin: string, dayIdx: number): NormOut | null {
-  const h0 = dayIdx * 24;
-  return normsOf((buckets.get(coin) ?? []).filter((b) => b.h >= h0 && b.h < h0 + 24));
 }
 
 export interface Norms {
