@@ -8,6 +8,7 @@
  * Quantities are returned in coins (contract multipliers applied), prices in USD (KRW converted for Upbit).
  */
 import { gunzipSync, inflateRawSync } from "node:zlib";
+import { cpu } from "./cpu.js";
 
 export type Market = "spot" | "fut";
 export type ExId =
@@ -87,7 +88,8 @@ export async function getJson(url: string, init: RequestInit = {}, timeoutMs = 1
     signal: AbortSignal.timeout(timeoutMs),
   });
   if (!res.ok) throw new Error(`HTTP ${res.status} ${url.split("?")[0]}`);
-  return res.json();
+  const body = await res.text();
+  return cpu(`rest-json:${new URL(url).hostname}`, () => JSON.parse(body) as unknown);
 }
 
 type J = Record<string, unknown>;

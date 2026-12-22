@@ -16,6 +16,7 @@ import { logger } from "../logger.js";
 import { ADAPTERS, getJson, refreshKrwRate, toUsd, type Adapter, type Inst, type Level } from "../stealth-live/exchanges.js";
 import type { Lv, SourceBook } from "./metrics.js";
 import { krakenLiveBook, krakenWsStatus } from "./kraken-ws-books.js";
+import { cpu } from "../stealth-live/cpu.js";
 
 type Market = "spot" | "fut";
 interface Src {
@@ -134,7 +135,7 @@ export async function fetchBooks(coin: string, timeoutMs: number): Promise<{ boo
       try {
         // Owner 2026-12-22: Kraken from its live WebSocket book (kraken-ws-books.ts) — REST only without one.
         if (a.ex === "kraken") {
-          const live = krakenLiveBook(a.market, inst.sym);
+          const live = cpu("kraken-book:take", () => krakenLiveBook(a.market, inst.sym));
           if (live) {
             const n = near(live.bids, live.asks, inst);
             if (n.bids.length || n.asks.length) {
@@ -148,7 +149,7 @@ export async function fetchBooks(coin: string, timeoutMs: number): Promise<{ boo
         if (!release) throw new Error("exchange busy — skipped this time");
         const d = await withTimeout(a.depth(inst), Math.max(1_000, deadline - Date.now()));
         if (!d) throw new Error("empty book");
-        const n = near(d.bids, d.asks, inst);
+        const n = cpu(`rest-near:${a.ex}`, () => near(d.bids, d.asks, inst));
         if (!n.bids.length && !n.asks.length) throw new Error("no levels");
         books.push({ ex: a.ex, market: a.market, kind: "levels", via: "rest", at: Date.now(), bids: n.bids, asks: n.asks });
       } catch (err) {

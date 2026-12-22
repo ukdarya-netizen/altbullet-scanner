@@ -11,6 +11,7 @@
  * from the mid are dropped (memory). fetchBooks (lite-books.ts) takes these books instead of REST when fresh.
  */
 import { logger } from "../logger.js";
+import { cpu } from "../stealth-live/cpu.js";
 import type { Inst } from "../stealth-live/exchanges.js";
 
 type Side = Map<string, number>; // price string → qty (coins)
@@ -253,8 +254,8 @@ function open(c: Conn): void {
   };
   ws.onmessage = (ev: MessageEvent) => {
     const raw = typeof ev.data === "string" ? ev.data : String(ev.data);
-    if (c.market === "spot") onSpot(c, raw);
-    else onFut(c, raw);
+    if (c.market === "spot") cpu("kraken-book:spot", () => onSpot(c, raw));
+    else cpu("kraken-book:fut", () => onFut(c, raw));
   };
   ws.onerror = (ev: Event) => fail(c, (ev as unknown as { message?: string }).message ?? "socket error");
   ws.onclose = () => {

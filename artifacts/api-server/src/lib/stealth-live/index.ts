@@ -40,6 +40,7 @@ import { setKrakenWatch } from "../book/kraken-ws-books.js";
 import { cgBookStats } from "../book/coinglass-books.js";
 import { runBybitArchiveNight, archiveStatus } from "./archive-bybit.js";
 import { lloStep, lloStatus } from "./llo.js";
+import { cpu } from "./cpu.js";
 import { ADAPTERS } from "./exchanges.js";
 import {
   pushMinute,
@@ -639,7 +640,7 @@ function tick(): void {
     return;
   }
   const gaps = unhealthyAdapters(m);
-  pending.push({ m, data: flushMinute(m), gaps });
+  pending.push({ m, data: cpu("flushMinute", () => flushMinute(m)), gaps });
   // Order books start right at the minute close, in parallel with everything else.
   void bookAndCg(m, true);
   if (pending.length > 10) {
@@ -674,7 +675,9 @@ async function processMinute(m: number, data: Map<string, CoinMin>, gaps: Set<st
     }
     st.gapAdapters = [...gaps];
     // Into the ring first (the intra-minute check of the next minute needs it); OI is added when CoinGlass answers.
-    for (const coin of coinSet) pushMinute(coin, m, toLive(data.get(coin), null, gapCoins.has(coin)));
+    cpu("pushMinute", () => {
+      for (const coin of coinSet) pushMinute(coin, m, toLive(data.get(coin), null, gapCoins.has(coin)));
+    });
     ringThrough = m;
     const oi = await Promise.race([oiSnapshot(coinSet), new Promise<Map<string, OiMcap>>((res) => setTimeout(() => res(new Map()), 25_000))]);
     if (oi.size === 0) err("oi", new Error("CoinGlass OI snapshot unavailable for this minute"));
@@ -688,8 +691,8 @@ async function processMinute(m: number, data: Map<string, CoinMin>, gaps: Set<st
     writtenAt.push(Date.now());
     st.coinsWithTrades = data.size;
     st.lateTrades = getLateTrades();
-    if (m % 10 === 0) refreshNorms(m);
-    const sigs = detectClose(m, data, norms, quiet, mcaps);
+    if (m % 10 === 0) cpu("refreshNorms", () => refreshNorms(m));
+    const sigs = cpu("detectClose", () => detectClose(m, data, norms, quiet, mcaps));
     st.lastSignals = sigs.length;
     await saveSignals(sigs);
     await trackOutcomes(m);
@@ -730,7 +733,7 @@ function intra(): void {
   if (sec < 3 || ringThrough !== m - 1) return;
   const t0 = Date.now();
   try {
-    const sigs = detectIntra(m, peekMinute(m), norms, quiet, mcaps, sec);
+    const sigs = cpu("detectIntra", () => detectIntra(m, peekMinute(m), norms, quiet, mcaps, sec));
     if (sigs.length) void saveSignals(sigs);
   } catch (e) {
     err("intra", e);
