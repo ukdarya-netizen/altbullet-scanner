@@ -34,7 +34,7 @@ import { oiSnapshot, candidateMinute, dailyTurnover } from "./cg-minute.js";
 import { bookMinute, cgBookRows, forgetBooks, type BookStats } from "./book.js";
 import { bigLevelUsd as bigLevelFor } from "../book/metrics.js";
 import { setBookNormProvider } from "../book/snapshot-local.js";
-import { liveStatus, marketStatus, memStage } from "../book/ccxt-books.js";
+import { liveStatus, marketStatus, memStage } from "../book/lite-books.js";
 import { cgBookStats } from "../book/coinglass-books.js";
 import { runBybitArchiveNight, archiveStatus } from "./archive-bybit.js";
 import {

@@ -13,7 +13,7 @@ import { db } from "@workspace/db";
 import { sql } from "drizzle-orm";
 import { logger } from "../logger.js";
 import { getCoinsMarketsOiRow, aggregatedVolume24hUsd } from "../coinglass_vol24h.js";
-import { fetchBooks } from "./ccxt-books.js";
+import { fetchBooks } from "./lite-books.js";
 import { binanceHeatmap, bybitBands } from "./coinglass-books.js";
 import { buildSnapshot, type BookSnapshot, type SourceBook } from "./metrics.js";
 

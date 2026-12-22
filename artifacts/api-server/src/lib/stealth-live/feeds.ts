@@ -86,7 +86,7 @@ export function takeRange(ex: string, market: Market, coin: string): { h: number
   rangeSince.delete(k);
   return r;
 }
-/** Same, per live book update (book/ccxt-books.ts): traded range since the previous update of that book. */
+/** Same, per live book update (book/lite-books.ts): traded range since the previous update of that book. */
 const rangeLive = new Map<Key, { h: number; l: number }>();
 export function takeLiveRange(ex: string, market: Market, coin: string): { h: number; l: number } | null {
   const k = keyOf(ex, market, coin);

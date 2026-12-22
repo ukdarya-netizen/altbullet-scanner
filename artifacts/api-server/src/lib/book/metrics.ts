@@ -25,7 +25,7 @@ export interface SourceBook {
   market: "spot" | "fut";
   /** "levels" = full book per price (CCXT, Binance heatmap); "bands" = only ±range sums (Bybit via CoinGlass). */
   kind: "levels" | "bands";
-  via: "ccxt" | "coinglass-heatmap" | "coinglass-bands" | "live";
+  via: "ccxt" | "rest" | "coinglass-heatmap" | "coinglass-bands" | "live";
   at: number;
   bids?: Lv[];
   asks?: Lv[];

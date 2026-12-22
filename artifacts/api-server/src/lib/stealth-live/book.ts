@@ -1,7 +1,7 @@
 /**
  * Stealth live: minute order book record of the candidates (owner 2026-12-20, «пишем стаканы сами»).
  *
- *  Reachable exchanges (CCXT): live WebSocket books (book/ccxt-books.ts) — every update is compared with the previous
+ *  Reachable exchanges (own REST clients, book/lite-books.ts; earlier CCXT live WebSocket books) — every update is compared with the previous
  *    one, so large orders placed / filled / cancelled inside the minute are counted, and «flash» = a large order placed
  *    and cancelled within a minute. If a live book is not there, a REST snapshot is taken and compared with the
  *    previous minute's snapshot instead (marked split = between-snapshots).
@@ -10,7 +10,7 @@
  *    between two minutes are «removed» (filled and cancelled cannot be told apart: no Binance trades here).
  * Large order = larger of 0.01% of market cap and 5% of the coin's normal hourly turnover (book/metrics.ts).
  */
-import { fetchBooks, memStage, syncLiveBooks, takeLive } from "../book/ccxt-books.js";
+import { fetchBooks, memStage, syncLiveBooks, takeLive } from "../book/lite-books.js";
 import { binanceHeatmap, binanceHeatmapRange, bybitBands } from "../book/coinglass-books.js";
 import { sourceMetrics, type SourceBook } from "../book/metrics.js";
 import { takeRange } from "./feeds.js";
