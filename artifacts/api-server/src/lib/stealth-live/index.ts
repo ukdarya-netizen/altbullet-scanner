@@ -385,7 +385,12 @@ async function seedNorms(): Promise<void> {
     }
   };
   await run("bingx|fut", byEx.get("bingx|fut") ?? []);
-  await Promise.all([...byEx.entries()].filter(([k]) => k !== "bingx|fut").map(([k, l]) => run(k, l)));
+  memStage("seed: bingx done");
+  // One exchange at a time (owner 2026-12-22: no start-up spike next to the bot).
+  for (const [k, l] of [...byEx.entries()].filter(([k]) => k !== "bingx|fut")) {
+    await run(k, l);
+    memStage(`seed: ${k} done`);
+  }
   for (const coin of need) finishSeed(coin, nowM);
   refreshNorms(nowM);
   st.seed.state = "done";
@@ -681,9 +686,10 @@ let ringThrough = 0;
  * Owner 2026-12-21 (night): the trade feeds of every coin on every exchange do not fit next to the bot in the Replit
  * machine's memory (the recorder passed 520 MB RSS ~2 min after each start, exactly when the feeds and the norm seed
  * start). Order books come first: with this off the recorder runs only the order books of every open trade and every
- * candidate (plus Binance/Bybit via CoinGlass). Turned back on once the trade recording is made to fit.
+ * candidate (plus Binance/Bybit via CoinGlass). Owner 2026-12-22: back on — the spike was CCXT (loaded in the same
+ * minute), now replaced by light clients; the norm seed runs one exchange at a time.
  */
-const RECORD_TRADES = false;
+const RECORD_TRADES = true;
 
 async function rediscover(): Promise<void> {
   try {
@@ -693,6 +699,7 @@ async function rediscover(): Promise<void> {
     st.coins = coins.size;
     if (!RECORD_TRADES) return;
     await startFeeds(coins);
+    memStage("trade feeds started");
     const by = new Map<string, Inst[]>();
     for (const i of getInstruments()) by.set(i.coin, [...(by.get(i.coin) ?? []), i]);
     instsByCoin = by;
