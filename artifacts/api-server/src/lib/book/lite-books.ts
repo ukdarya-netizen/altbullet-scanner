@@ -30,7 +30,7 @@ export const marketStatus: Record<string, { markets: number; error: string | nul
 
 /** Requests at the same time per exchange and the minimum gap between their starts (Kraken allows ~1 a second). */
 const PER_EX_PARALLEL = 3;
-const GAP_MS: Record<string, number> = { kraken: 1_100, coinbase: 120, upbit: 120 };
+const GAP_MS: Record<string, number> = { kraken: 1_100, coinbase: 120, upbit: 120, bithumb: 120, bitfinex: 700, bitmart: 200, bitstamp: 100, hyperliquid: 100, htx: 60 };
 const DEFAULT_GAP_MS = 40;
 const gates = new Map<string, { busy: number; last: number }>();
 /** A slot of the exchange before `deadline`, or null (the request is skipped this time — it never holds a slot). */
