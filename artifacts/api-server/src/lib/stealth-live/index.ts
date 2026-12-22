@@ -34,7 +34,8 @@ import { oiSnapshot, candidateMinute, dailyTurnover } from "./cg-minute.js";
 import { bookMinute, cgBookRows, forgetBooks, type BookStats } from "./book.js";
 import { bigLevelUsd as bigLevelFor } from "../book/metrics.js";
 import { setBookNormProvider } from "../book/snapshot-local.js";
-import { liveStatus, marketStatus, memStage } from "../book/lite-books.js";
+import { liveStatus, marketStatus, memStage, krakenInstsFor } from "../book/lite-books.js";
+import { setKrakenWatch } from "../book/kraken-ws-books.js";
 import { cgBookStats } from "../book/coinglass-books.js";
 import { runBybitArchiveNight, archiveStatus } from "./archive-bybit.js";
 import { lloStep, lloStatus } from "./llo.js";
@@ -603,6 +604,12 @@ function tick(): void {
   if (!RECORD_TRADES) {
     void bookAndCg(m, true);
     if (m % 5 === 0) void cgBooks(m).catch((e) => err("cg book", e));
+    // Owner 2026-12-22: live Kraken books for every watched coin listed on Kraken.
+    try {
+      setKrakenWatch(krakenInstsFor(watchList().map((w) => w.coin)));
+    } catch (e) {
+      err("kraken ws", e);
+    }
     void lloStep(m, watchList(), (c) => mcaps.get(c) ?? null).catch((e) => err("llo", e));
     if (m % 60 === 7) void pruneOld().catch((e) => err("prune", e));
     if (m % 1440 === 380) void runBybitArchiveNight().catch((e) => err("bybit archive", e));
@@ -677,6 +684,12 @@ async function processMinute(m: number, data: Map<string, CoinMin>, gaps: Set<st
     if (m % 30 === 0) await saveTodayHist(m);
     if (m % 5 === 0) void cgBooks(m).catch((e) => err("cg book", e));
     // Owner 2026-12-22: large orders of Bybit / Binance through CoinGlass (llo.ts) — one coin a minute.
+    // Owner 2026-12-22: live Kraken books for every watched coin listed on Kraken.
+    try {
+      setKrakenWatch(krakenInstsFor(watchList().map((w) => w.coin)));
+    } catch (e) {
+      err("kraken ws", e);
+    }
     void lloStep(m, watchList(), (c) => mcaps.get(c) ?? null).catch((e) => err("llo", e));
     // 06:20 UTC: the free Bybit archive of the previous day (full book + trades) for the coins with signals.
     if (m % 1440 === 380) void runBybitArchiveNight().catch((e) => err("bybit archive", e));
