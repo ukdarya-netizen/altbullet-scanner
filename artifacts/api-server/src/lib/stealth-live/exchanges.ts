@@ -1321,6 +1321,45 @@ export const KLINES: Record<string, (inst: Inst) => Promise<K[]>> = {
     }
     return closedOnly(out);
   },
+  // Owner 2026-12-22: the new exchanges, so their share is in the start norm of a new coin too.
+  "htx|spot": async (i) => {
+    const rows = arr(obj(await getJson(`https://api.huobi.pro/market/history/kline?period=1min&size=1440&symbol=${i.sym}`)).data).map(obj);
+    return closedOnly(rows.map((x) => [num(x.id) * 1000, num(x.vol), num(x.close)] as K).sort((a, b) => a[0] - b[0]));
+  },
+  "htx|fut": async (i) => {
+    const rows = arr(obj(await getJson(`https://api.hbdm.com/linear-swap-ex/market/history/kline?contract_code=${i.sym}&period=1min&size=1440`)).data).map(obj);
+    return closedOnly(rows.map((x) => [num(x.id) * 1000, num(x.trade_turnover), num(x.close)] as K).sort((a, b) => a[0] - b[0]));
+  },
+  "bitfinex|spot": async (i) => {
+    const rows = arr(await getJson(`https://api-pub.bitfinex.com/v2/candles/trade:1m:${i.sym}/hist?limit=1440`));
+    return closedOnly(rows.map((x) => { const a = arr(x); return [num(a[0]), num(a[5]) * num(a[2]), num(a[2])] as K; }).sort((a, b) => a[0] - b[0]));
+  },
+  "bitstamp|spot": async (i) => {
+    const rows = arr(obj(obj(await getJson(`https://www.bitstamp.net/api/v2/ohlc/${i.sym}/?step=60&limit=1000`)).data).ohlc).map(obj);
+    return closedOnly(rows.map((x) => [num(x.timestamp) * 1000, num(x.volume) * num(x.close), num(x.close)] as K).sort((a, b) => a[0] - b[0]));
+  },
+  "bitmart|spot": async (i) => {
+    const rows = arr(obj(await getJson(`https://api-cloud.bitmart.com/spot/quotation/v3/lite-klines?symbol=${i.sym}&step=1&limit=200`)).data);
+    return closedOnly(rows.map((x) => { const a = arr(x); return [secOrMs(a[0]), num(a[6]), num(a[4])] as K; }).sort((a, b) => a[0] - b[0]));
+  },
+  "bithumb|spot": async (i) => {
+    const rate = krwPerUsd;
+    if (!(rate > 0)) return [];
+    const out: K[] = [];
+    let to = "";
+    for (let p = 0; p < 2; p++) {
+      const rows = arr(await getJson(`https://api.bithumb.com/v1/candles/minutes/1?market=${i.sym}&count=200${to ? `&to=${encodeURIComponent(to)}` : ""}`)).map(obj);
+      if (!rows.length) break;
+      for (const x of rows) out.push([Date.parse(`${str(x.candle_date_time_utc)}Z`), num(x.candle_acc_trade_price) / rate, num(x.trade_price) / rate]);
+      to = str(rows[rows.length - 1]!.candle_date_time_utc).replace("T", " ");
+    }
+    return closedOnly(out.sort((a, b) => a[0] - b[0]));
+  },
+  "hyperliquid|fut": async (i) => {
+    const end = Date.now();
+    const rows = arr(await hlInfo({ type: "candleSnapshot", req: { coin: i.sym, interval: "1m", startTime: end - 1440 * 60_000, endTime: end } })).map(obj);
+    return closedOnly(rows.map((x) => [num(x.t), num(x.v) * num(x.c), num(x.c)] as K).sort((a, b) => a[0] - b[0]));
+  },
 };
 
 async function okxK(i: Inst): Promise<K[]> {

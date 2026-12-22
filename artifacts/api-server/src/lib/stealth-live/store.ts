@@ -237,7 +237,7 @@ export async function loadRecentMinutes(minutes: number): Promise<Record<string,
  * Owner 2026-12-22: the 24 h norms at a warm start, computed in the DB per coin and UTC hour (minutes with a feed gap
  * out): minutes, turnover sums, trades and the 15 largest minute totals — not 1.7 M rows into the recorder's memory.
  */
-export async function loadHourBuckets(hours: number): Promise<Record<string, unknown>[]> {
+export async function loadHourBuckets(hours: number, sinceMs = 0): Promise<Record<string, unknown>[]> {
   const r = (await db.execute(sql`
     WITH m AS (
       SELECT coin, minute_at,
@@ -248,6 +248,7 @@ export async function loadHourBuckets(hours: number): Promise<Record<string, unk
         bool_or(COALESCE(by_ex ? '_gap', false)) AS gap
       FROM stealth_live_minutes
       WHERE minute_at >= date_trunc('hour', now()) - make_interval(hours => ${hours})
+        AND minute_at >= ${new Date(sinceMs).toISOString()}::timestamptz
       GROUP BY coin, minute_at
     ), r AS (
       SELECT coin, tot, spot, fut, n, date_trunc('hour', minute_at) AS hr,

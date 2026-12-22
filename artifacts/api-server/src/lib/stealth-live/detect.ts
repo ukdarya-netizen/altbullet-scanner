@@ -229,21 +229,26 @@ export function setOi(coin: string, m: number, oi: number | null): void {
   if (s.minute[i] === m) s.data[i * NF + F.oi] = oi;
 }
 
-/** Seeded candle minutes of coins without norms (first start of a coin): folded into the buckets by finishSeed. */
-const seeds = new Map<string, Map<number, { tot: number; spot: number; fut: number; c: number }>>();
+/**
+ * Seeded candle minutes of coins without norms (first start of a coin, or after the exchange set changed — then every
+ * coin): one Float32Array of SEED_MIN × 4 (total, spot, futures, BingX close) per coin, ≈ 23 KB; ~21 MB for all coins
+ * at once, freed by finishSeed (an object per minute was ~100 MB).
+ */
+const SEED_MIN = 1440;
+const seeds = new Map<string, { base: number; a: Float32Array }>();
 /** Seeds turnover from 1-minute candles (adds per source; never over a live minute). */
 export function seedMinute(coin: string, m: number, market: "spot" | "fut", usd: number, bingxClose: number | null): void {
-  let map = seeds.get(coin);
-  if (!map) {
-    map = new Map();
-    seeds.set(coin, map);
+  let e = seeds.get(coin);
+  if (!e) {
+    e = { base: Math.floor(Date.now() / 60_000) - SEED_MIN, a: new Float32Array(SEED_MIN * 4) };
+    seeds.set(coin, e);
   }
-  const e = map.get(m) ?? { tot: 0, spot: 0, fut: 0, c: 0 };
-  e.tot += usd;
-  if (market === "spot") e.spot += usd;
-  else e.fut += usd;
-  if (bingxClose && bingxClose > 0) e.c = bingxClose;
-  map.set(m, e);
+  const k = m - e.base;
+  if (k < 0 || k >= SEED_MIN) return;
+  const o = k * 4;
+  e.a[o] += usd;
+  e.a[o + (market === "spot" ? 1 : 2)] += usd;
+  if (bingxClose && bingxClose > 0) e.a[o + 3] = bingxClose;
 }
 
 /**
@@ -251,28 +256,32 @@ export function seedMinute(coin: string, m: number, market: "spot" | "fut", usd:
  * with the BingX close carried forward (the 30-minute checks work right after a start); sets the last BingX close.
  */
 export function finishSeed(coin: string, nowMinute: number): void {
-  const map = seeds.get(coin);
+  const e = seeds.get(coin);
   seeds.delete(coin);
-  if (!map) return;
+  if (!e) return;
   const live0 = firstLive.get(coin) ?? Infinity;
   const s = state(coin);
   let last = 0;
-  for (const m of [...map.keys()].sort((x, y) => x - y)) {
-    const e = map.get(m)!;
-    if (e.c > 0) last = e.c;
+  for (let k = 0; k < SEED_MIN; k++) {
+    const m = e.base + k;
+    const o4 = k * 4;
+    const tot = e.a[o4]!;
+    const c0 = e.a[o4 + 3]!;
+    if (c0 > 0) last = c0;
+    if (!(tot > 0) && !(c0 > 0)) continue; // no candle from any source this minute
     if (m >= live0 || m > nowMinute) continue;
-    accumulate(coin, m, e.tot, e.spot, e.fut, false, 0);
+    accumulate(coin, m, tot, e.a[o4 + 1]!, e.a[o4 + 2]!, false, 0);
     if (m <= nowMinute - RING) continue;
     const i = slot(m);
     if (s.minute[i] === m) continue; // a live minute is already there
     const o = i * NF;
     s.minute[i] = m;
     s.data.fill(0, o, o + NF);
-    s.data[o + F.tot] = e.tot;
-    s.data[o + F.spot] = e.spot;
-    s.data[o + F.fut] = e.fut;
+    s.data[o + F.tot] = tot;
+    s.data[o + F.spot] = e.a[o4 + 1]!;
+    s.data[o + F.fut] = e.a[o4 + 2]!;
     s.data[o + F.oi] = NaN;
-    const c = e.c > 0 ? e.c : last;
+    const c = c0 > 0 ? c0 : last;
     s.data[o + F.c] = s.data[o + F.h] = s.data[o + F.l] = c;
     s.data[o + F.flags] = FL_SEED | (c > 0 ? FL_BINGX_PX : 0);
   }
