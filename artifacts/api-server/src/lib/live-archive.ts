@@ -9,6 +9,8 @@
  *   cab-live/<YYYY-MM-DD>/<HH>/manifest.json                        — rows per table, UTC window, SQL
  *   cab-live/bybit-archive/<YYYY-MM-DD UTC>.jsonl.gz               — Bybit book minutes rebuilt next day from Bybit's
  *                                                                    own archive (extra.via = bybit-archive)
+ *   cab-live/large-orders/<YYYY-MM-DD UTC>.jsonl.gz                — large orders (Bybit, Binance) that ended that day
+ *                                                                    (stealth-live/llo.ts, extra.via = coinglass-llo-ended)
  *
  * Hour H goes out once H + 1 h + 5 min has passed (books of a minute are written ~40 s after it, CoinGlass rows with
  * the last ready minute a few minutes late). Missing hours are caught up oldest first, back to the DB retention
@@ -149,7 +151,9 @@ async function exportHour(hourStart: number): Promise<{ commit: string; rows: Re
   const rows: Record<string, number> = {};
   for (const table of TABLES) {
     // Bybit minutes rebuilt next day from Bybit's archive go to cab-live/bybit-archive (they are not there yet).
-    const extra = table === "stealth_live_book_minutes" ? ` AND COALESCE(extra->>'via', '') <> 'bybit-archive'` : "";
+    // Large orders that ended (written next day for the day before) go to cab-live/large-orders.
+    const extra =
+      table === "stealth_live_book_minutes" ? ` AND COALESCE(extra->>'via', '') NOT IN ('bybit-archive', 'coinglass-llo-ended')` : "";
     const r = await exportRange(table, hourStart, hourStart + HOUR, extra);
     rows[table] = r.rows;
     tables[table] = { rows: r.rows, sql: r.sql, file: r.content ? `${table}.jsonl.gz` : null };
@@ -169,17 +173,21 @@ async function exportHour(hourStart: number): Promise<{ commit: string; rows: Re
   return { commit, rows };
 }
 
-/** Bybit book minutes of one UTC day from Bybit's own archive (written by archive-bybit.ts after 06:20 UTC). */
-async function exportBybitDay(dayStartUtc: number): Promise<{ commit: string | null; rows: number }> {
+/**
+ * Rows of one UTC day written the next day: Bybit book minutes from Bybit's own archive (archive-bybit.ts, after
+ * 06:20 UTC) → cab-live/bybit-archive/<day>.jsonl.gz; large orders that ended (stealth-live/llo.ts, after its
+ * `llo_day:<day>:done` marker) → cab-live/large-orders/<day>.jsonl.gz.
+ */
+async function exportNextDay(dayStartUtc: number, via: "bybit-archive" | "coinglass-llo-ended", folder: string): Promise<{ commit: string | null; rows: number }> {
   const label = new Date(dayStartUtc).toISOString().slice(0, 10);
   const gz = gzipCollector();
   let rows = 0;
   for (let h = dayStartUtc; h < dayStartUtc + DAY; h += HOUR) {
     const res = await pool.query(
       `SELECT * FROM stealth_live_book_minutes
-        WHERE minute_at >= $1 AND minute_at < $2 AND ex = 'bybit' AND extra->>'via' = 'bybit-archive'
-        ORDER BY minute_at, coin, market`,
-      [new Date(h), new Date(h + HOUR)],
+        WHERE minute_at >= $1 AND minute_at < $2 AND extra->>'via' = $3
+        ORDER BY minute_at, coin, market, ex`,
+      [new Date(h), new Date(h + HOUR), via],
     );
     if (res.rows.length === 0) continue;
     let chunk = "";
@@ -190,8 +198,8 @@ async function exportBybitDay(dayStartUtc: number): Promise<{ commit: string | n
   const content = await gz.end();
   if (rows === 0) return { commit: null, rows };
   const commit = await pushFiles(
-    [{ path: `${PREFIX}/bybit-archive/${label}.jsonl.gz`, content }],
-    `cab-live bybit-archive ${label} UTC: ${rows} rows`,
+    [{ path: `${PREFIX}/${folder}/${label}.jsonl.gz`, content }],
+    `cab-live ${folder} ${label} UTC: ${rows} rows`,
   );
   return { commit, rows };
 }
@@ -228,18 +236,30 @@ export async function runLiveArchive(now = Date.now()): Promise<void> {
       }
     }
     // Bybit's archive of UTC day D is written after 06:20 UTC of D+1; export D from 12:00 UTC of D+1 (last 2 days).
+    // Large orders of D: once llo.ts marked the day done (from 01:00 UTC of D+1, one coin a minute).
     const todayUtc = Math.floor(now / DAY) * DAY;
     for (const d of [todayUtc - 2 * DAY, todayUtc - DAY]) {
-      if (now < d + DAY + 12 * HOUR) continue;
-      const marker = `live_archive:bybit:${new Date(d).toISOString().slice(0, 10)}`;
-      if (!(await claim(marker))) continue;
-      try {
-        const r = await exportBybitDay(d);
-        await finish(marker);
-        logger.info({ dayUtc: new Date(d).toISOString().slice(0, 10), ...r }, "Live archive: Bybit archive day pushed");
-      } catch (err) {
-        await release(marker);
-        logger.error({ err }, "Live archive: Bybit archive day failed (will retry)");
+      const label = new Date(d).toISOString().slice(0, 10);
+      const jobs: { via: "bybit-archive" | "coinglass-llo-ended"; folder: string; ready: boolean }[] = [
+        { via: "bybit-archive", folder: "bybit-archive", ready: now >= d + DAY + 12 * HOUR },
+        {
+          via: "coinglass-llo-ended",
+          folder: "large-orders",
+          ready: ((await pool.query(`SELECT 1 FROM neon_recalc_markers WHERE name = $1`, [`llo_day:${label}:done`])).rowCount ?? 0) > 0,
+        },
+      ];
+      for (const job of jobs) {
+        if (!job.ready) continue;
+        const marker = `live_archive:${job.folder}:${label}`;
+        if (!(await claim(marker))) continue;
+        try {
+          const r = await exportNextDay(d, job.via, job.folder);
+          await finish(marker);
+          logger.info({ dayUtc: label, folder: job.folder, ...r }, "Live archive: next-day rows pushed");
+        } catch (err) {
+          await release(marker);
+          logger.error({ err, folder: job.folder }, "Live archive: next-day rows failed (will retry)");
+        }
       }
     }
   } finally {
