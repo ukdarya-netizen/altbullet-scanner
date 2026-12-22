@@ -63,6 +63,7 @@ import {
   type IbPumpPending,
 } from "./ib-pump-impulse.js";
 import { recordPatternDecisionEvent } from "./pattern-decision-history.js";
+import { bingxPriceMismatch } from "./price-integrity.js";
 import { isAnalysisBlockedSymbol as isIbSeqBlockedSymbol } from "./excluded-signal-symbols.js";
 import {
   evaluateLcLiqDecay,
@@ -2499,6 +2500,14 @@ export function takeTrackSignalError(symbol: string): string {
  */
 const trackSignalSymbolQueue = new Map<string, Promise<unknown>>();
 
+/** Why trackSignal refused a symbol last (read once by the fire paths so their decision names the real reason). */
+const trackRefusals = new Map<string, string>();
+export function takeTrackRefusal(symbol: string): string | null {
+  const r = trackRefusals.get(symbol) ?? null;
+  trackRefusals.delete(symbol);
+  return r;
+}
+
 export async function trackSignal(
   params: Parameters<typeof trackSignalUnserialized>[0],
 ): ReturnType<typeof trackSignalUnserialized> {
@@ -2578,6 +2587,25 @@ async function trackSignalUnserialized(params: {
   /** Legacy caller hint; duplicate checks still apply to every open pattern on this symbol. */
   allowConcurrentOtherPatternSameSymbol?: boolean;
 }): Promise<"new" | "reentry" | "skip" | false> {
+  // Owner 2026-12-22: BingX's price must be the analysed coin's price (CoinGlass aggregate) within 3 %.
+  const mismatch = bingxPriceMismatch(params.symbol, params.entryPrice);
+  if (mismatch) {
+    trackRefusals.set(params.symbol, "bingx_price_mismatch");
+    logger.warn({ symbol: params.symbol, pattern: params.sentimentKey, bingxPrice: params.entryPrice, ...mismatch }, "Signal refused: BingX price differs from the coin's aggregated price");
+    void recordPatternDecisionEvent({
+      eventKey: `bingx_price_mismatch:${params.symbol}:${params.signalId ?? Date.now()}`,
+      symbol: params.symbol,
+      patternKey: params.sentimentKey ?? "unknown",
+      decisionKind: "rejected",
+      reason: "bingx_price_mismatch",
+      decisionAt: new Date(),
+      entryPrice: params.entryPrice,
+      metrics: { bingxPrice: params.entryPrice, coinglassPrice: mismatch.cgPrice, diffPct: Number(mismatch.pct.toFixed(2)) },
+      source: "track_signal_price_check",
+      signalId: params.signalId,
+    }).catch(() => undefined);
+    return false;
+  }
   if (isSignalSymbolExcluded(params.symbol)) {
     logger.info(
       { symbol: params.symbol, signalType: params.signalType },
@@ -17340,8 +17368,9 @@ async function fireIbPumpImpulse(
     decisionMetrics: { ibPumpImpulse: metrics, ibDetection: "pump_impulse", ibDetectionTf: "1h", lucy1hColour: colourRu },
   } as Parameters<typeof trackSignal>[0]);
   if (trackResult === false || trackResult === "skip") {
-    await discardUntrackedSignal(inserted.id, trackResult === "skip" ? "ib_pump_active_signal_exists" : "ib_pump_tracker_failed");
-    ibPumpDecision(key, symbol, "rejected", trackResult === "skip" ? "same_symbol_position_open" : "tracker_failed", entryPrice, metrics);
+    const refusal = trackResult === false ? takeTrackRefusal(symbol) : null;
+    await discardUntrackedSignal(inserted.id, refusal ?? (trackResult === "skip" ? "ib_pump_active_signal_exists" : "ib_pump_tracker_failed"));
+    ibPumpDecision(key, symbol, "rejected", refusal ?? (trackResult === "skip" ? "same_symbol_position_open" : "tracker_failed"), entryPrice, metrics);
     return;
   }
   await broadcastBatchAlert([{ ...alphaResult, signalId: inserted.id } as AlphaResult], { eventKey: `signal:${inserted.id}` });
@@ -17443,8 +17472,9 @@ async function fireLcCapitulation(
     decisionMetrics: { lcCapitulation: metrics, lcDetection: "capitulation", lucy1hColour: colourRu },
   } as Parameters<typeof trackSignal>[0]);
   if (trackResult === false || trackResult === "skip") {
-    await discardUntrackedSignal(inserted.id, trackResult === "skip" ? "lc_cap_active_signal_exists" : "lc_cap_tracker_failed");
-    lcCapDecision(key, symbol, "rejected", trackResult === "skip" ? "same_symbol_position_open" : "tracker_failed", entryPrice, metrics);
+    const refusal = trackResult === false ? takeTrackRefusal(symbol) : null;
+    await discardUntrackedSignal(inserted.id, refusal ?? (trackResult === "skip" ? "lc_cap_active_signal_exists" : "lc_cap_tracker_failed"));
+    lcCapDecision(key, symbol, "rejected", refusal ?? (trackResult === "skip" ? "same_symbol_position_open" : "tracker_failed"), entryPrice, metrics);
     return;
   }
   await broadcastBatchAlert([{ ...alphaResult, signalId: inserted.id } as AlphaResult], { eventKey: `signal:${inserted.id}` });

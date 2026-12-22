@@ -86,6 +86,7 @@ const row = (oiUsd: number) => ({
   oiChange1h: 2,
   oiChange4h: 3,
   oiChange24h: 4,
+  price: null,
 });
 
 test("snapshot mode: every symbol's OI is the snapshot's; history never substitutes", async () => {

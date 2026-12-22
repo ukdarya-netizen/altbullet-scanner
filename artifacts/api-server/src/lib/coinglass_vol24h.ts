@@ -30,6 +30,8 @@ const MAX_PAGES = 15;
 export interface CoinsMarketsOiRow {
   oiUsd: number;
   mcapUsd: number | null;
+  /** CoinGlass aggregated price of the coin (owner 2026-12-22: checked against BingX before a signal). */
+  price: number | null;
   oiChange30m: number | null;
   oiChange1h: number | null;
   oiChange4h: number | null;
@@ -69,6 +71,7 @@ type CoinsMarketsPageJson = {
   data?: Array<{
     symbol?: string;
     open_interest_usd?: number;
+    current_price?: number;
     open_interest_volume_ratio?: number;
     market_cap_usd?: number;
     open_interest_change_percent_30m?: number;
@@ -147,6 +150,7 @@ async function load(trigger: string, fresh: boolean): Promise<void> {
           rowsByBase.set(row.symbol.toUpperCase(), {
             oiUsd: oi,
             mcapUsd: mcap != null && mcap > 0 ? mcap : null,
+            price: (() => { const p = num(row.current_price); return p != null && p > 0 ? p : null; })(),
             oiChange30m: num(row.open_interest_change_percent_30m),
             oiChange1h: num(row.open_interest_change_percent_1h),
             oiChange4h: num(row.open_interest_change_percent_4h),
