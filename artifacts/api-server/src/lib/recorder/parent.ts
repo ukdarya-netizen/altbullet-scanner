@@ -32,7 +32,7 @@ const READY_GRACE_MS = 30_000;
 type FromChild =
   | { t: "ready" }
   | { t: "reply"; id: number; kind: "quick" | "full" | "status"; data: unknown }
-  | { t: "mem"; rssMb: number; heapMb: number }
+  | { t: "mem"; rssMb: number; heapMb: number; externalMb?: number; arrayBuffersMb?: number; lagP99Ms?: number; lagMaxMs?: number }
   | { t: "log"; line: string };
 
 let child: ChildProcess | null = null;
@@ -42,7 +42,7 @@ let seq = 0;
 let restarts = 0;
 let startedAt = 0;
 let lastExit: { code: number | null; signal: string | null; at: number; uptimeS: number } | null = null;
-let mem: { rssMb: number; heapMb: number; at: number } | null = null;
+let mem: { rssMb: number; heapMb: number; externalMb?: number; arrayBuffersMb?: number; lagP99Ms?: number; lagMaxMs?: number; at: number } | null = null;
 let killedForMemory = 0;
 const waiters = new Map<string, (data: unknown) => void>();
 
@@ -87,7 +87,8 @@ function spawn(): void {
   ready = false;
   const c = fork(file, [], {
     execArgv: ["--enable-source-maps", "--expose-gc", `--max-old-space-size=${CHILD_HEAP_MB}`],
-    env: { ...process.env, CAB_RECORDER_CHILD: "1", DB_POOL_MAX: String(CHILD_DB_POOL) },
+    // MALLOC_ARENA_MAX=2: fewer glibc malloc arenas — less memory held outside the JS heap by sockets and zlib.
+    env: { ...process.env, CAB_RECORDER_CHILD: "1", DB_POOL_MAX: String(CHILD_DB_POOL), MALLOC_ARENA_MAX: "2" },
     stdio: ["ignore", "inherit", "inherit", "ipc"],
   });
   child = c;
@@ -101,7 +102,7 @@ function spawn(): void {
     } else if (m.t === "log") {
       if (typeof m.line === "string") process.stdout.write(m.line.endsWith("\n") ? m.line : `${m.line}\n`);
     } else if (m.t === "mem") {
-      mem = { rssMb: m.rssMb, heapMb: m.heapMb, at: Date.now() };
+      mem = { rssMb: m.rssMb, heapMb: m.heapMb, externalMb: m.externalMb, arrayBuffersMb: m.arrayBuffersMb, lagP99Ms: m.lagP99Ms, lagMaxMs: m.lagMaxMs, at: Date.now() };
       if (m.rssMb > CHILD_RSS_LIMIT_MB) {
         killedForMemory++;
         logger.error({ pid: c.pid, rssMb: m.rssMb, heapMb: m.heapMb, limitMb: CHILD_RSS_LIMIT_MB }, "recorder: child memory over the limit — killing it (it restarts)");
@@ -147,6 +148,10 @@ export function startRecorder(): void {
         botHeapMb: Math.round(mu.heapUsed / 2 ** 20),
         recorderRssMb: mem?.rssMb ?? null,
         recorderHeapMb: mem?.heapMb ?? null,
+        recorderExternalMb: mem?.externalMb ?? null,
+        recorderArrayBuffersMb: mem?.arrayBuffersMb ?? null,
+        recorderLagP99Ms: mem?.lagP99Ms ?? null,
+        recorderLagMaxMs: mem?.lagMaxMs ?? null,
         recorderReady: ready,
         recorderRestarts: restarts,
         killedForMemory,

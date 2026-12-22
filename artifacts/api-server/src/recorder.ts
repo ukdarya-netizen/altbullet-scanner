@@ -4,6 +4,7 @@
  * candidate of every pattern and of every open trade; answers the bot's order book snapshot and status requests.
  * CAB_RECORDER_CHILD and DB_POOL_MAX come from the parent's environment (they must be set before any module loads).
  */
+import { monitorEventLoopDelay } from "node:perf_hooks";
 import { logger } from "./lib/logger.js";
 import { startStealthLive, setExternalWatch, getLiveStatus } from "./lib/stealth-live/index.js";
 import { getBookSnapshotLocal } from "./lib/book/snapshot-local.js";
@@ -46,10 +47,26 @@ process.on("uncaughtException", (err) => {
   setTimeout(() => process.exit(1), 500).unref?.();
 });
 
+// Owner 2026-12-22: RSS grew ~11 MB a minute with the heap flat — memory outside the JS heap (socket / zlib buffers)
+// or frames piling up behind a busy event loop. These show which.
+const lag = monitorEventLoopDelay({ resolution: 20 });
+lag.enable();
 setInterval(() => {
   const mu = process.memoryUsage();
+  const lagP99Ms = Math.round(lag.percentile(99) / 1e6);
+  const lagMaxMs = Math.round(lag.max / 1e6);
+  lag.reset();
   try {
-    if (process.connected) process.send?.({ t: "mem", rssMb: Math.round(mu.rss / 2 ** 20), heapMb: Math.round(mu.heapUsed / 2 ** 20) });
+    if (process.connected)
+      process.send?.({
+        t: "mem",
+        rssMb: Math.round(mu.rss / 2 ** 20),
+        heapMb: Math.round(mu.heapUsed / 2 ** 20),
+        externalMb: Math.round(mu.external / 2 ** 20),
+        arrayBuffersMb: Math.round(mu.arrayBuffers / 2 ** 20),
+        lagP99Ms,
+        lagMaxMs,
+      });
   } catch {
     /* parent gone */
   }
