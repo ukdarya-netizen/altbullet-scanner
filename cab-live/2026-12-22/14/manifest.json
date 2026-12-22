@@ -1,0 +1,23 @@
+{
+  "bot": "cab",
+  "dubaiDay": "2026-12-22",
+  "dubaiHour": "14",
+  "windowUtc": [
+    "2026-12-22T10:00:00.000Z",
+    "2026-12-22T11:00:00.000Z"
+  ],
+  "exportedAt": "2026-12-22T20:20:12.656Z",
+  "note": "by_ex field order: n, buy_usd, sell_usd, max_trade_usd, big_buy_n, big_buy_usd, big_sell_n, big_sell_usd, close",
+  "tables": {
+    "stealth_live_minutes": {
+      "rows": 80651,
+      "sql": "SELECT * FROM \"stealth_live_minutes\" WHERE minute_at = $1 — every minute of the window",
+      "file": "stealth_live_minutes.jsonl.gz"
+    },
+    "stealth_live_book_minutes": {
+      "rows": 77963,
+      "sql": "SELECT * FROM \"stealth_live_book_minutes\" WHERE minute_at = $1 AND COALESCE(extra->>'via', '') NOT IN ('bybit-archive', 'coinglass-llo-ended') — every minute of the window",
+      "file": "stealth_live_book_minutes.jsonl.gz"
+    }
+  }
+}
