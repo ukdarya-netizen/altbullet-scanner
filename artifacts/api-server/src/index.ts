@@ -63,6 +63,7 @@ import {
   backfillOpenRangeDeviation,
 } from "./lib/open-range-deviation-backfill.js";
 import { runDataArchive } from "./lib/data-archive.js";
+import { runLiveArchive } from "./lib/live-archive.js";
 import { runLevelTakeTracking } from "./lib/level-takes-tracking.js";
 import { quarantineExpiredMilestoneRecipients } from "./lib/milestone-delivery-db.js";
 import { ensureAltBulletSnapshotRetrySchema } from "./lib/altbullet-snapshot-schema.js";
@@ -5457,6 +5458,13 @@ app.listen(port, async (err) => {
       tick();
       setInterval(tick, 30 * 60_000).unref?.();
     }, 10 * 60_000).unref?.();
+    // Owner 2026-12-22: Stealth live minute tables (trades, order books) go to GitHub every hour (branch data-live,
+    // lib/live-archive.ts); every 5 min it pushes the ready hours, oldest first, catching up the last 49 h.
+    setTimeout(() => {
+      const tick = () => void runLiveArchive().catch((err) => logger.error({ err }, "Live archive run failed"));
+      tick();
+      setInterval(tick, 5 * 60_000).unref?.();
+    }, 3 * 60_000).unref?.();
     try {
       // Same table in every environment, so dev and prod schemas match and a
       // publish has nothing to drop (on 29.10 it did, and the 25.10 recalc ran again).

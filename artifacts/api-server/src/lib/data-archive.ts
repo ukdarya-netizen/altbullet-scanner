@@ -23,7 +23,7 @@ import { logger } from "./logger.js";
 
 /** Owner 2026-12-08: into the bot's own repo (no new repo), on its own branch — never main. */
 const DEFAULT_REPO = "ukdarya-netizen/altbullet-scanner";
-const archiveRepo = () => process.env.DATA_ARCHIVE_REPO || DEFAULT_REPO;
+export const archiveRepo = () => process.env.DATA_ARCHIVE_REPO || DEFAULT_REPO;
 const archiveBranch = () => process.env.DATA_ARCHIVE_BRANCH || "data-archive";
 /** A GitHub token from a secret, if one is set. */
 const secretToken = () =>
@@ -34,7 +34,7 @@ let connectorToken: { value: string; at: number } | null = null;
  * Owner 2026-12-08: no new token — the GitHub connection the Replit project already has (Replit connectors, the same
  * account the project syncs to GitHub with); a secret, if set, wins. Re-read every 30 min (the OAuth token rotates).
  */
-async function archiveToken(): Promise<string> {
+export async function archiveToken(): Promise<string> {
   const fromSecret = secretToken();
   if (fromSecret) return fromSecret;
   if (connectorToken && Date.now() - connectorToken.at < 30 * 60_000) return connectorToken.value;
@@ -73,6 +73,13 @@ const EXCLUDE = [
   "markers", "migration", "drizzle", "backup", "lease",
 ];
 
+/**
+ * Owner 2026-12-22: the minute tables of Stealth live (≈1.5–1.8 M rows a day each since the 22.12 recorder) go out
+ * hourly through live-archive.ts (branch data-live) — not here: here they were read with OFFSET pages on a non-unique
+ * order (rows could repeat or drop between pages) and a whole day sat in this process's memory.
+ */
+const EXCLUDE_EXACT = new Set(["stealth_live_minutes", "stealth_live_book_minutes"]);
+
 /** Time column preference (first present wins). */
 const TIME_COLUMNS = [
   "detected_at", "opened_at", "signal_at", "cycle_at", "snapshot_at", "observed_at", "logged_at", "recorded_at", "created_at", "captured_at",
@@ -100,7 +107,7 @@ async function listTables(): Promise<{ table: string; timeCol: Col | null; hasId
   }
   const out: { table: string; timeCol: Col | null; hasId: boolean; closedAt: boolean }[] = [];
   for (const [table, cols] of [...byTable].sort((a, b) => a[0].localeCompare(b[0]))) {
-    if (EXCLUDE.some((x) => table.toLowerCase().includes(x))) continue;
+    if (EXCLUDE.some((x) => table.toLowerCase().includes(x)) || EXCLUDE_EXACT.has(table)) continue;
     let timeCol: Col | null = null;
     for (const name of TIME_COLUMNS) {
       const c = cols.find((x) => x.column === name);
@@ -198,7 +205,7 @@ async function exportTable(
   return { parts, rows: total, sql };
 }
 
-async function gh(path: string, init: RequestInit = {}): Promise<any> {
+export async function gh(path: string, init: RequestInit = {}): Promise<any> {
   const token = await archiveToken();
   const res = await fetch(`https://api.github.com${path}`, {
     ...init,
