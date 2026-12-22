@@ -62,7 +62,8 @@ export const RELAY_PATTERN_RULES = Object.fromEntries(
               runnerBreakevenAtCoreTake: true,
               runnerTrailingActivationPct: 50,
               runnerTrailingGapPercentagePoints: 30,
-              noBreakevenBeforeCoreTake: true,
+              // Owner 2026-12-22 (Stealth R): B.U. of the whole position at +5% before the take.
+              noBreakevenBeforeCoreTake: false,
             }
           : {}),
         breakevenAtPct: getBuStopMilestone(key),
@@ -223,9 +224,12 @@ export const CAPTURE_CONFIRMED_SIGNALS_SQL = `
            WHEN replace(upper(s.symbol), '-', '') = 'BTCUSDT'
              THEN $7::jsonb -> s.sentiment_key
            -- Owner 2026-12-12: Stealth v3 — the per-signal 50% take price (½ impulse).
+           -- Owner 2026-12-22: Stealth R — entry +10% (decision_metrics.stealthR.takePrice), v3 rows keep theirs.
            WHEN s.sentiment_key = 'stealth_breakout'
              THEN ($3::jsonb -> s.sentiment_key)
-               || jsonb_build_object('coreTakePrice', t.decision_metrics -> 'stealthV3' -> 'takePrice')
+               || jsonb_build_object('coreTakePrice', COALESCE(
+                    t.decision_metrics -> 'stealthR' -> 'takePrice',
+                    t.decision_metrics -> 'stealthV3' -> 'takePrice'))
            ELSE $3::jsonb -> s.sentiment_key
          END
         )

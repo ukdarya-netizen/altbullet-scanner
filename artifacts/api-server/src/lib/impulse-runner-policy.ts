@@ -4,6 +4,8 @@ export const IMPULSE_RUNNER_POLICY_VERSION = "impulse_runner_v1" as const;
  * 50% of the position is taken at a per-signal price (½ of the 7-day impulse above the broken level, stored in
  * decision_metrics.stealthV3.takePrice), the other 50% (runner) moves to B.U. at that take and trails from +50% at
  * 30 p.p. under the peak; the whole position lives at most 7 days. Before the take: stop −15%, no B.U.
+ * Owner 2026-12-22 (Stealth R, stealth-resistance.ts): same machinery, the take is entry +10% (stealthR.takePrice) and
+ * the whole position moves to B.U. at +5% before the take (getBuStopMilestone("stealth_breakout") = 5).
  * Canonical P&L of a Stealth runner row is the weighted position: 50% core + 50% runner (unlike the legacy IB runner,
  * whose canonical P&L is the runner alone).
  */
@@ -58,13 +60,19 @@ export function runnerPolicyParams(policyVersion: string | null | undefined): Ru
   };
 }
 
-/** Stealth v3 take price (½ impulse) persisted at the fire in decision_metrics.stealthV3.takePrice; null if absent. */
+/**
+ * Stealth 50% take price persisted at the fire: Stealth R (since 2026-12-22) — decision_metrics.stealthR.takePrice
+ * (entry +10%); Stealth v3 positions — decision_metrics.stealthV3.takePrice (½ impulse). null if absent.
+ */
 export function stealthRunnerTakePrice(decisionMetrics: unknown): number | null {
   if (!decisionMetrics || typeof decisionMetrics !== "object") return null;
-  const v3 = (decisionMetrics as Record<string, unknown>).stealthV3;
-  if (!v3 || typeof v3 !== "object") return null;
-  const take = Number((v3 as Record<string, unknown>).takePrice);
-  return Number.isFinite(take) && take > 0 ? take : null;
+  for (const key of ["stealthR", "stealthV3"]) {
+    const block = (decisionMetrics as Record<string, unknown>)[key];
+    if (!block || typeof block !== "object") continue;
+    const take = Number((block as Record<string, unknown>).takePrice);
+    if (Number.isFinite(take) && take > 0) return take;
+  }
+  return null;
 }
 
 export const IMPULSE_RUNNER_ACCOUNTING_CORRECTION_VERSION =

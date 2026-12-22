@@ -142,7 +142,8 @@ export function buildSignalManagementLine(
       stealthV3 && Number.isFinite(stealthV3.takePrice) && stealthV3.takePrice > 0
         ? `тейк 50% позиции $${stealthV3.takePrice.toPrecision(6)} (+${stealthV3.takePct.toFixed(1)}%)`
         : "тейк 50% позиции по цене тейка";
-    return `🛡 Сопровождение: ${take} · до тейка Б/У нет · после тейка остаток: стоп в Б/У, трейлинг с +50% на 30 п.п. ниже пика · максимум 7 дней`;
+    // Owner 2026-12-22 (Stealth R): B.U. of the whole position at +5%, 50% at +10%.
+    return `🛡 Сопровождение: при +5% стоп в Б/У · ${take} · остаток: стоп в Б/У, трейлинг с +50% на 30 п.п. ниже пика · максимум 7 дней`;
   }
   if (
     sentimentKey === "stealth_breakout" &&
@@ -1363,8 +1364,8 @@ export function formatLucyVsaLine(v: AlphaResult["lucyVsa"]): string {
 async function resolveLucyVsa(s: AlphaResult): Promise<NonNullable<AlphaResult["lucyVsa"]>> {
   const dm = ((s as unknown as { decisionMetrics?: Record<string, any> }).decisionMetrics ?? {}) as Record<string, any>;
   // Owner 2026-12-12: Stealth v3 — the 4H breakout candle's colour.
-  if (s.sentimentKey === "stealth_breakout" && dm.stealthV3) {
-    const c = dm.stealthV3.lucy4hColour;
+  if (s.sentimentKey === "stealth_breakout" && (dm.stealthR || dm.stealthV3)) {
+    const c = (dm.stealthR ?? dm.stealthV3).lucy4hColour;
     return { tf: "4h", colour: typeof c === "string" && /^[WMOAYNG]$/.test(c) ? c : null };
   }
   if (s.sentimentKey === "stealth_breakout" && dm.stealthNeonLevel) {
@@ -1577,7 +1578,8 @@ export function formatAlphaSignal(
   } else {
     stopLine = `🛑 <b>Стоп:</b> $${fmtPrice(s.price * (1 - _patternStopPct / 100))} (−${_patternStopPct}%)`;
   }
-  const _v3dm = ((s as unknown as { decisionMetrics?: Record<string, any> }).decisionMetrics ?? {}).stealthV3 as
+  const _v3dm = (((s as unknown as { decisionMetrics?: Record<string, any> }).decisionMetrics ?? {}).stealthR ??
+    ((s as unknown as { decisionMetrics?: Record<string, any> }).decisionMetrics ?? {}).stealthV3) as
     | { takePrice?: number; takePct?: number }
     | undefined;
   const managementLine = buildSignalManagementLine(
@@ -1792,7 +1794,8 @@ export function formatCompactAlphaSignal(
         ? s.liqStopPrice
         : s.price * (1 - stopPct / 100);
   const protectionLine = `🛑 <b>Стоп:</b> $${_formatCompactPrice(stopPrice)} (−${Math.abs(stopPct).toFixed(1)}%)`;
-  const _v3dmB = ((s as unknown as { decisionMetrics?: Record<string, any> }).decisionMetrics ?? {}).stealthV3 as
+  const _v3dmB = (((s as unknown as { decisionMetrics?: Record<string, any> }).decisionMetrics ?? {}).stealthR ??
+    ((s as unknown as { decisionMetrics?: Record<string, any> }).decisionMetrics ?? {}).stealthV3) as
     | { takePrice?: number; takePct?: number }
     | undefined;
   const managementLine = buildSignalManagementLine(

@@ -26,6 +26,17 @@ export type StealthNeonLevelQueueEvent = NeonLevelBreakout & {
     retestPrice?: number | null;
     cmf?: number | null;
   } | null;
+  /**
+   * Owner 2026-12-22 (stealth-resistance.ts): Stealth R — breakout of a real resistance. The event waits only for the
+   * settled CoinGlass volume of the breakout candle (CMF), then the Stealth cycle fires at once.
+   */
+  r?: {
+    version: string;
+    rejections: number;
+    pivots: number;
+    lookbackDays: number;
+    breakPct: number;
+  } | null;
 };
 
 export type PersistedStealthNeonLevelEvent = {
@@ -262,6 +273,24 @@ export async function listAwaitingStealthV3Events(
   return (result.rows as QueueRow[]).map(fromRow);
 }
 
+/** Owner 2026-12-22: Stealth R breakouts waiting for the CMF read (not fired, not blocked). */
+export async function listAwaitingStealthREvents(
+  limit = 200,
+): Promise<PersistedStealthNeonLevelEvent[]> {
+  const boundedLimit = Math.max(1, Math.min(500, Math.floor(limit)));
+  const result = await db.execute(sql`
+    SELECT ${RETURNING_QUEUE_COLUMNS}
+    FROM stealth_abneon_shadow_candidates
+    WHERE detection_method IN ('neon_level_4h_breakout', 'neon_level_1d_breakout')
+      AND status = 'queued'
+      AND live_eligible = true
+      AND jsonb_typeof(volume_evidence #> '{stealthNeonLevelEvent,r}') = 'object'
+    ORDER BY trigger_candle_at ASC NULLS FIRST, id ASC
+    LIMIT ${boundedLimit}
+  `);
+  return (result.rows as QueueRow[]).map(fromRow);
+}
+
 export async function finishStealthNeonLevelCandidate(input: {
   id: number;
   status: "fired" | "blocked";
@@ -327,6 +356,28 @@ export async function retireNonV3QueuedStealthEvents(): Promise<number> {
     WHERE detection_method IN ('neon_level_4h_breakout', 'neon_level_1d_breakout')
       AND status = 'queued'
       AND COALESCE(jsonb_typeof(volume_evidence #> '{stealthNeonLevelEvent,v3}'), 'null') <> 'object'
+    RETURNING id
+  `);
+  return result.rows.length;
+}
+
+/**
+ * Owner 2026-12-22: Stealth R replaces v3 in live mode. Every queued breakout that is not a Stealth R event (v3 waiting
+ * for its retest, older detections) is closed instead of firing on the old rules. Returns the number of rows closed.
+ */
+export async function retireNonRQueuedStealthEvents(): Promise<number> {
+  const result = await db.execute(sql`
+    UPDATE stealth_abneon_shadow_candidates
+    SET status = 'blocked',
+        terminal_reason = 'stealth_r_replaces_v3',
+        live_eligible = false,
+        fire_claim_owner = NULL,
+        fire_claim_token = NULL,
+        fire_claim_expires_at = NULL,
+        updated_at = now()
+    WHERE detection_method IN ('neon_level_4h_breakout', 'neon_level_1d_breakout')
+      AND status = 'queued'
+      AND COALESCE(jsonb_typeof(volume_evidence #> '{stealthNeonLevelEvent,r}'), 'null') <> 'object'
     RETURNING id
   `);
   return result.rows.length;

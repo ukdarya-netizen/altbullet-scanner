@@ -196,6 +196,16 @@ export const REJECT_LABELS: Record<string, string> = {
   flow_observed_spot_cvd_negative: "ABNeon: CVD спота отрицательный (только запись)",
   flow_observed_spot_cvd_unknown: "ABNeon: нет CVD спота (только запись)",
   neon_claim_lost_or_stealth_precedence: "ABNeon: по монете уже сработал Stealth",
+  // Stealth R (owner 2026-12-22)
+  stealth_r_not_real_resistance: "Stealth: закрытие 4ч выше зоны на 2%, но зона не настоящее сопротивление (меньше 2 отбоев за 240 дней или цена уже закрывалась выше)",
+  stealth_r_no_real_resistance_broken: "Stealth: пробита зона, но не настоящее сопротивление на +2%",
+  stealth_r_waiting_cmf: "Stealth: пробой есть, ждём устоявшийся объём свечи для CMF (несколько минут)",
+  stealth_r_cmf_below_0_15: "Stealth: CMF 4ч не выше 0,15 — нет притока денег",
+  stealth_r_cmf_volume_unavailable: "Stealth: нет агрегированного объёма 4ч для CMF — ждём данных",
+  stealth_r_cmf_volume_unavailable_60m: "Stealth: объёма для CMF нет час после закрытия — сигнала нет",
+  stealth_r_found_too_late: "Stealth: пробой найден позже часа после закрытия 4ч (перезапуск) — сигнала нет",
+  stealth_r_replaces_v3: "Stealth: событие v3 снято (с 22.12 — Stealth R)",
+  stealth_r_signal_already_inserted: "Stealth: сигнал по этому пробою уже выдан",
   // Stealth (v3, owner 2026-12-12)
   stealth_v3_rise7d_below_60: "Stealth: монета выросла за 7 дней меньше чем на 60%",
   stealth_v3_history_unavailable: "Stealth: нет истории 4ч свечей за 7 дней",

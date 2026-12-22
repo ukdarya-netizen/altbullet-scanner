@@ -19,6 +19,7 @@ import {
   getFutureTickers,
   getFutureTicker,
   getKlines,
+  getKlinesRange,
   getOrderBookAnalysis,
   getAllFundingRates,
   testConnection as testBingX,
@@ -301,8 +302,8 @@ import {
 } from "./stealth-neon-level-breakout.js";
 import {
   finishStealthNeonLevelCandidate,
-  listAwaitingStealthV3Events,
-  retireNonV3QueuedStealthEvents,
+  listAwaitingStealthREvents,
+  retireNonRQueuedStealthEvents,
   persistStealthNeonLevelEvent,
   persistStealthNeonLevelReject,
   stealthNeonLevelEventCloseAt,
@@ -311,19 +312,26 @@ import {
   type StealthNeonLevelQueueEvent,
 } from "./stealth-neon-level-queue.js";
 import {
-  STEALTH_V3_MIN_CMF,
-  STEALTH_V3_MIN_RISE7D_PCT,
-  STEALTH_V3_MIN_TAKE_PCT,
-  STEALTH_V3_RETEST_PCT,
-  STEALTH_V3_RETEST_WINDOW_MS,
-  STEALTH_V3_STOP_PCT,
-  STEALTH_V3_TAKE_SHARE,
-  STEALTH_V3_VERSION,
   loadStealthV3Volumes,
   stealthV3Cmf,
   stealthV3Rise7dPct,
-  stealthV3TakePrice,
 } from "./stealth-v3.js";
+import {
+  STEALTH_R_BREAK_PCT,
+  STEALTH_R_LOOKBACK_DAYS,
+  STEALTH_R_MAX_FIRE_DELAY_MS,
+  STEALTH_R_MIN_CMF,
+  STEALTH_R_STOP_PCT,
+  STEALTH_R_BE_PCT,
+  STEALTH_R_TAKE_PCT,
+  STEALTH_R_TAKE_SHARE,
+  STEALTH_R_VERSION,
+  lastClosedDayIndex,
+  stealthRBreakout,
+  stealthRCovers,
+  stealthRDailyZones,
+  type RCandle,
+} from "./stealth-resistance.js";
 
 // Owner 2026-10-28: Stealth fires from the fresh-24H-high
 // detection (live, no shadow). The quiet-zone / Range arm detection no longer
@@ -647,23 +655,45 @@ async function runStealthNeonLevel(now = Date.now()): Promise<void> {
             const riseFrom24hLow = cross ? neonLevelRiseFrom24hLowPct(candles, h4Start) : null;
             const wickPct = cross ? upperWickPct(lastBar) : null;
             const atrExpansion = cross ? neonLevelAtrExpansionPct(candles, h4Start) : null;
-            // Owner 2026-12-12: the coin must already be in a strong move — +60% over 7 days.
+            // Owner 2026-12-22 (stealth-resistance.ts): Stealth R replaces v3 — a REAL resistance (240 days, ≥2
+            // rejections, never closed above on 1D or 4H) broken by a 4H close > top +2%. rise7d is recorded only.
             const rise7d = cross ? stealthV3Rise7dPct(candles, h4Start) : null;
-            const v3Take = cross ? stealthV3TakePrice(candles, h4Start, cross.level.top) : null;
+            const rDayIdx = lastClosedDayIndex(zoneDays, h4Start);
+            const rDaily = rDayIdx >= 0 ? stealthRDailyZones(zoneDays, rDayIdx) : { zones: [], lookbackStart: 0 };
+            const prevBar = candles.find((c) => c.time === h4Start - NL_H4_MS);
+            const rCrossing =
+              prevBar != null &&
+              rDaily.zones.some((zr) => {
+                const lim = zr.top * (1 + STEALTH_R_BREAK_PCT / 100);
+                return lastBar.close > lim && prevBar.close <= lim;
+              });
+            let rHit: ReturnType<typeof stealthRBreakout> = null;
+            if (rCrossing) {
+              // The 4H check needs the whole lookback (240 days ≈ 1440 bars; the shared cache holds 700).
+              let full: RCandle[] = candles;
+              if (!stealthRCovers(candles, rDaily.lookbackStart)) {
+                const rows = await getKlinesRange(symbol, "4h", rDaily.lookbackStart - NL_H4_MS, h4Start + NL_H4_MS - 1);
+                full = rows.map(toNl).filter((c) => c.time <= h4Start);
+              }
+              if (!stealthRCovers(full, rDaily.lookbackStart) && full.length < 400) {
+                throw new Error("stealth_r_4h_history_unavailable");
+              }
+              rHit = stealthRBreakout(zoneDays, full, h4Start);
+            }
             // Owner 2026-11-30: who broke the level — every zone crossing (passed or not), record only.
             {
               const _crossAny = cross ?? (prevDayClose != null ? neonLevelCrossing4h(candles, h4Start, dayZones) : null);
-              if (_crossAny) {
+              if (_crossAny || rHit) {
                 const _h4 = 4 * 60 * 60_000;
                 const _h1 = 60 * 60_000;
-                const _verdict = !cross
-                  ? "stealth_neon_level_zone_was_support"
-                  : rise7d == null
-                    ? "stealth_v3_history_unavailable"
-                    : rise7d < STEALTH_V3_MIN_RISE7D_PCT
-                      ? "stealth_v3_rise7d_below_60"
-                      : "passed_detection_filters";
-                const _lvl = (_crossAny as { level?: { top?: number; bottom?: number } }).level;
+                const _verdict = rHit
+                  ? "passed_detection_filters"
+                  : rCrossing
+                    ? "stealth_r_not_real_resistance"
+                    : !cross
+                      ? "stealth_neon_level_zone_was_support"
+                      : "stealth_r_no_real_resistance_broken";
+                const _lvl = rHit ? rHit.zone : (_crossAny as { level?: { top?: number; bottom?: number } } | null)?.level;
                 scheduleCandleFlowLog({
                   pattern: "stealth_breakout",
                   key: `${symbol}:4h:${new Date(h4Start).toISOString()}:${_lvl?.top ?? "?"}`,
@@ -680,7 +710,7 @@ async function runStealthNeonLevel(now = Date.now()): Promise<void> {
                     atrExpansionPct: atrExpansion,
                     upperWickPct: wickPct,
                     rise7dPct: rise7d,
-                    takePrice: v3Take?.takePrice ?? null,
+                    rejections: rHit?.zone.rejections ?? null,
                   },
                   windows: [
                     {
@@ -708,58 +738,81 @@ async function runStealthNeonLevel(now = Date.now()): Promise<void> {
                 });
               }
             }
-            if (cross && (rise7d == null || v3Take == null)) {
-              await recordNeonLevelReject(symbol, "stealth_v3_history_unavailable", {
+            if (rCrossing && !rHit) {
+              await recordNeonLevelReject(symbol, "stealth_r_not_real_resistance", {
+                candle4hAt: new Date(h4Start).toISOString(),
+                close: lastBar.close,
+              });
+            } else if (cross && !rHit) {
+              await recordNeonLevelReject(symbol, "stealth_r_no_real_resistance_broken", {
                 candle4hAt: new Date(h4Start).toISOString(),
                 close: lastBar.close,
                 level: cross.level,
               });
-            } else if (cross && rise7d != null && rise7d < STEALTH_V3_MIN_RISE7D_PCT) {
-              await recordNeonLevelReject(symbol, "stealth_v3_rise7d_below_60", {
+            }
+            if (rHit && now > closeAt + STEALTH_R_MAX_FIRE_DELAY_MS) {
+              // History entered right at the 4H close; a breakout found an hour later (restart) is not entered.
+              await recordNeonLevelReject(symbol, "stealth_r_found_too_late", {
                 candle4hAt: new Date(h4Start).toISOString(),
-                close: lastBar.close,
-                rise7dPct: Math.round(rise7d * 10) / 10,
-                level: cross.level,
+                minutesAfterClose: Math.round((now - closeAt) / 60_000),
               });
-            } else if (cross && rise7d != null && v3Take) {
+            } else if (rHit) {
+              const zr = rHit.zone;
+              const zt = { top: zr.top, bottom: zr.bottom, count: zr.pivots };
               const event: StealthNeonLevelQueueEvent = {
-                ...cross,
+                tf: "4h",
+                method: NEON_LEVEL_4H_METHOD,
+                candleTime: h4Start,
+                open: lastBar.open,
+                close: lastBar.close,
+                prevClose: rHit.prevClose,
+                level: zt,
+                crossed: [zt],
+                nextResistance: (() => {
+                  const nx = dayZones.filter((x) => x.top > lastBar.close).sort((a, b) => a.bottom - b.bottom)[0];
+                  return nx ? { top: nx.top, bottom: nx.bottom, count: nx.count } : null;
+                })(),
+                zones: [...dayZones].sort((a, b) => a.bottom - b.bottom).map((x) => ({ top: x.top, bottom: x.bottom, count: x.count })),
+                stopPrice: lastBar.close * (1 - STEALTH_R_STOP_PCT / 100),
                 symbol,
                 detectedAt: now,
                 quoteVolume24h: Number.isFinite(qv) ? qv : null,
                 volumeColour: null,
-                v3: {
-                  version: STEALTH_V3_VERSION,
-                  rise7dPct: Math.round(rise7d * 100) / 100,
-                  takePrice: v3Take.takePrice,
-                  impulseLow: v3Take.impulseLow,
-                  retestAt: null,
-                  retestPrice: null,
-                  cmf: null,
+                r: {
+                  version: STEALTH_R_VERSION,
+                  rejections: zr.rejections,
+                  pivots: zr.pivots,
+                  lookbackDays: STEALTH_R_LOOKBACK_DAYS,
+                  breakPct: STEALTH_R_BREAK_PCT,
                 },
               };
               rememberNeonLevelBreakout(event);
               const queued = await persistStealthNeonLevelEvent({ event, nowMs: now });
               if (queued.status === "queued" && queued.volumeReadCount === 0 && !queued.readyToFire) {
-                // Parked for the retest: never due for the volume path, never «ready» for the old fire paths.
+                // Parked for the CMF read: never due for the old volume path, never «ready» for the old fire paths.
                 await updateStealthNeonLevelVolumeState({
                   candidate: queued,
                   event: queued.event ?? event,
                   readyToFire: false,
                   volumeReadCount: 1,
                   nextVolumeCheckAtMs: null,
-                  lastVolumeColour: "v3:await_retest",
+                  lastVolumeColour: "r:await_cmf",
                 });
                 stats.breakoutsQueued++;
-                passes.push(`${symbol}:${cross.tf}:rise7d=${Math.round(rise7d)}`);
-                setStealthV2Verdict(symbol, "stealth_v3_waiting_retest", "deferred", {
+                passes.push(`${symbol}:4h:R:rej=${zr.rejections}`);
+                setStealthV2Verdict(symbol, "stealth_r_waiting_cmf", "deferred", {
                   candle4hAt: new Date(h4Start).toISOString(),
                   close: lastBar.close,
-                  levelTop: cross.level.top,
-                  levelBottom: cross.level.bottom,
-                  rise7dPct: Math.round(rise7d * 10) / 10,
-                  takePrice: v3Take.takePrice,
+                  levelTop: zr.top,
+                  levelBottom: zr.bottom,
+                  rejections: zr.rejections,
                 });
+                // Fire as soon as the volume is settled — not after the rest of this scan (the Stealth cycle runs the
+                // queue only once the scan is done).
+                setTimeout(
+                  () => void processStealthRQueue().catch(() => undefined),
+                  Math.max(0, closeAt + STEALTH_R_CMF_SETTLE_MS - Date.now()) + 5_000,
+                ).unref?.();
               }
             }
             stats.candlesChecked++;
@@ -806,66 +859,40 @@ async function runStealthNeonLevel(now = Date.now()): Promise<void> {
 
 async function runStealthNeonLevelWork(now = Date.now()): Promise<void> {
   if (!STEALTH_NEON_LEVEL_LIVE) return;
-  // Owner 2026-12-12: old-detection queued breakouts never fire again (v3 replaces them).
-  const retiredOld = await retireNonV3QueuedStealthEvents().catch(() => 0);
-  if (retiredOld > 0) logger.info({ retired: retiredOld }, "Stealth v3: queued breakouts of the old detection retired");
+  // Owner 2026-12-22: Stealth R replaces v3 in live mode — every queued non-R breakout (v3 waiting for its retest,
+  // older detections) is closed instead of firing on the old rules.
+  const retiredOld = await retireNonRQueuedStealthEvents().catch(() => 0);
+  if (retiredOld > 0) logger.info({ retired: retiredOld }, "Stealth R: queued breakouts of v3 / older detections retired");
   await runStealthNeonLevel(now);
-  // Owner 2026-12-12: v3 — breakouts waiting for the retest of the level fire from here.
-  await processStealthV3Retests();
+  await processStealthRQueue();
 }
 const STEALTH_FH_SCAN_DELAY_MS = 45_000;
 /**
- * Owner 2026-12-12 (stealth-v3.ts): v3 breakouts wait here for the retest of the broken level. Every Stealth cycle
- * (30 s): a 1H close under the zone bottom since the 4H close → cancelled (false breakout); no retest within 48 h →
- * expired; live price ≤ zone top +1% (and not under the zone) → CMF check (aggregated 4H volume, settled data) →
- * signal at the live price, stop −15%, 50% take at ½ impulse (stealthV3.takePrice), runner on the Stealth runner
- * policy. No waiting for the main scan.
+ * Owner 2026-12-22 (stealth-resistance.ts): a Stealth R breakout waits only for the settled CoinGlass volume of its
+ * 4H candle (CMF of 20 4H candles, futures + spot USD, read from STEALTH_R_CMF_SETTLE_MS after the close, as history
+ * used settled data). CMF > 0.15 → signal at the live price, stop −15%, B.U. at +5%, 50% take at entry +10%, the rest
+ * on the Stealth runner (trailing from +50% at 30 p.p.), 7 days. CMF ≤ 0.15 → no signal. No volume by
+ * STEALTH_R_MAX_FIRE_DELAY_MS after the close → no signal (history entered at the close).
  */
-let stealthV3Running = false;
-const STEALTH_V3_H1_MS = 60 * 60_000;
-/** Candidate id → number of closed 1H candles already checked for a close under the zone (one kline read per hour). */
-const stealthV3H1Checked = new Map<number, number>();
-async function processStealthV3Retests(): Promise<void> {
-  if (!STEALTH_NEON_LEVEL_LIVE || stealthV3Running) return;
-  stealthV3Running = true;
+let stealthRRunning = false;
+const STEALTH_R_CMF_SETTLE_MS = 4 * 60_000;
+async function processStealthRQueue(): Promise<void> {
+  if (!STEALTH_NEON_LEVEL_LIVE || stealthRRunning) return;
+  stealthRRunning = true;
   try {
-    const waiting = await listAwaitingStealthV3Events(200).catch(() => [] as PersistedStealthNeonLevelEvent[]);
+    const waiting = await listAwaitingStealthREvents(200).catch(() => [] as PersistedStealthNeonLevelEvent[]);
     for (const queued of waiting) {
       const ev = queued.event;
-      const v3 = ev?.v3;
-      if (!ev || !v3) continue;
+      if (!ev || !ev.r) continue;
       try {
         const closeAt = stealthNeonLevelEventCloseAt(ev);
         const now = Date.now();
-        if (now > closeAt + STEALTH_V3_RETEST_WINDOW_MS) {
-          await finishStealthNeonLevelCandidate({ id: queued.id, status: "blocked", reason: "stealth_v3_no_retest_48h" });
-          await recordNeonLevelReject(ev.symbol, "stealth_v3_no_retest_48h", { levelTop: ev.level.top, close: ev.close });
+        if (now > closeAt + STEALTH_R_MAX_FIRE_DELAY_MS) {
+          await finishStealthNeonLevelCandidate({ id: queued.id, status: "blocked", reason: "stealth_r_cmf_volume_unavailable_60m" });
+          await recordNeonLevelReject(ev.symbol, "stealth_r_cmf_volume_unavailable_60m", { levelTop: ev.level.top });
           continue;
         }
-        // False breakout: a closed 1H candle since the 4H close finished under the zone bottom.
-        const hoursClosed = Math.floor((now - closeAt) / STEALTH_V3_H1_MS);
-        if (hoursClosed >= 1 && stealthV3H1Checked.get(queued.id) !== hoursClosed) {
-          const rows = await getKlines(ev.symbol, "1h", Math.min(60, hoursClosed + 2), closeAt, now).catch(() => null);
-          if (!rows) continue; // no candles — try next cycle
-          const underZone = rows.find(
-            (k) => Number(k.time) >= closeAt && Number(k.time) + STEALTH_V3_H1_MS <= now && Number(k.close) < ev.level.bottom,
-          );
-          if (underZone) {
-            await finishStealthNeonLevelCandidate({ id: queued.id, status: "blocked", reason: "stealth_v3_closed_under_zone" });
-            await recordNeonLevelReject(ev.symbol, "stealth_v3_closed_under_zone", {
-              levelBottom: ev.level.bottom,
-              candle1hAt: new Date(Number(underZone.time)).toISOString(),
-              close1h: Number(underZone.close),
-            });
-            continue;
-          }
-          if (stealthV3H1Checked.size > 2000) stealthV3H1Checked.clear();
-          stealthV3H1Checked.set(queued.id, hoursClosed);
-        }
-        const price = await getFreshPrice(ev.symbol, Number.NaN);
-        if (!(price > 0)) continue;
-        if (price > ev.level.top * (1 + STEALTH_V3_RETEST_PCT / 100)) continue; // not back at the level yet
-        if (price < ev.level.bottom) continue; // under the zone now — the 1H close decides
+        if (now < closeAt + STEALTH_R_CMF_SETTLE_MS) continue; // CoinGlass still aggregating the breakout candle
         // One active Stealth per coin.
         const active = await db
           .select({ id: trackedSignalsTable.id })
@@ -883,31 +910,32 @@ async function processStealthV3Retests(): Promise<void> {
           await recordNeonLevelReject(ev.symbol, "stealth_neon_level_active_stealth_duplicate");
           continue;
         }
-        // Money flow: CMF over the 20 4H candles ending with the breakout candle (settled, re-read volumes).
         const vols = await loadStealthV3Volumes(ev.symbol);
         const candles4h = await neonLevel4hCandles(ev.symbol, ev.candleTime);
         const cmf = stealthV3Cmf(candles4h, ev.candleTime, vols.fut, vols.spot);
         if (cmf == null) {
-          await recordNeonLevelReject(ev.symbol, "stealth_v3_cmf_volume_unavailable");
-          continue; // retried next cycle while the retest window lasts
+          await recordNeonLevelReject(ev.symbol, "stealth_r_cmf_volume_unavailable");
+          continue; // retried next cycle until STEALTH_R_MAX_FIRE_DELAY_MS
         }
-        if (!(cmf > STEALTH_V3_MIN_CMF)) {
-          await finishStealthNeonLevelCandidate({ id: queued.id, status: "blocked", reason: "stealth_v3_cmf_below_0_15" });
-          await recordNeonLevelReject(ev.symbol, "stealth_v3_cmf_below_0_15", { cmf: Math.round(cmf * 1000) / 1000 });
+        if (!(cmf > STEALTH_R_MIN_CMF)) {
+          await finishStealthNeonLevelCandidate({ id: queued.id, status: "blocked", reason: "stealth_r_cmf_below_0_15" });
+          await recordNeonLevelReject(ev.symbol, "stealth_r_cmf_below_0_15", { cmf: Math.round(cmf * 1000) / 1000 });
           continue;
         }
+        const price = await getFreshPrice(ev.symbol, Number.NaN);
+        if (!(price > 0)) continue;
         const lucy4h = white4hColour(ev.candleTime, vols.fut, vols.spot);
-        await fireStealthV3({ queued, ev, entryPrice: price, cmf, lucy4h });
+        await fireStealthR({ queued, ev, entryPrice: price, cmf, lucy4h });
       } catch (err) {
-        logger.error({ err, symbol: ev.symbol, candidateId: queued.id }, "Stealth v3 retest check failed; retrying next cycle");
+        logger.error({ err, symbol: ev.symbol, candidateId: queued.id }, "Stealth R check failed; retrying next cycle");
       }
     }
   } finally {
-    stealthV3Running = false;
+    stealthRRunning = false;
   }
 }
 
-async function fireStealthV3(input: {
+async function fireStealthR(input: {
   queued: PersistedStealthNeonLevelEvent;
   ev: StealthNeonLevelQueueEvent;
   entryPrice: number;
@@ -915,15 +943,11 @@ async function fireStealthV3(input: {
   lucy4h: string | null;
 }): Promise<void> {
   const { queued, ev, entryPrice, cmf } = input;
-  // Owner 2026-12-12: the take is at least +10% from the entry (½ impulse when farther).
-  const v3 = { ...ev.v3!, takePrice: Math.max(ev.v3!.takePrice, entryPrice * (1 + STEALTH_V3_MIN_TAKE_PCT / 100)) };
-  const stopPrice = entryPrice * (1 - STEALTH_V3_STOP_PCT / 100);
-  const takePct = ((v3.takePrice - entryPrice) / entryPrice) * 100;
-  if (!(entryPrice > 0) || !(v3.takePrice > entryPrice)) {
-    await finishStealthNeonLevelCandidate({ id: queued.id, status: "blocked", reason: "stealth_v3_take_not_above_entry" });
-    await recordNeonLevelReject(ev.symbol, "stealth_v3_take_not_above_entry", { entryPrice, takePrice: v3.takePrice });
-    return;
-  }
+  const rr = ev.r!;
+  // Owner 2026-12-22: stop −15%, B.U. at +5%, 50% at entry +10%.
+  const stopPrice = entryPrice * (1 - STEALTH_R_STOP_PCT / 100);
+  const takePrice = entryPrice * (1 + STEALTH_R_TAKE_PCT / 100);
+  const takePct = STEALTH_R_TAKE_PCT;
   const oiRow = getCoinsMarketsOiRow(ev.symbol, 30 * 60_000);
   let oi1h: number | null = prescanTracker.get(ev.symbol)?.lastOi1h ?? oiRow?.oiChange1h ?? null;
   if (oi1h == null || !Number.isFinite(oi1h)) {
@@ -961,27 +985,30 @@ async function fireStealthV3(input: {
       detectedAt: new Date(ev.detectedAt).toISOString(),
       queueCandidateId: queued.id,
       queueCandidateKey: queued.candidateKey,
-      firedBy: "stealth_v3_retest",
+      firedBy: "stealth_r_breakout",
       oi1hAtFire: oi1h,
     },
-    stealthV3: {
-      version: v3.version,
-      rise7dPct: v3.rise7dPct,
+    stealthR: {
+      version: rr.version,
+      rejections: rr.rejections,
+      pivots: rr.pivots,
+      lookbackDays: rr.lookbackDays,
+      breakPct: rr.breakPct,
+      closeAboveTopPct: Math.round(((ev.close - ev.level.top) / ev.level.top) * 10000) / 100,
       cmf: Math.round(cmf * 1000) / 1000,
-      takePrice: v3.takePrice,
-      takePct: Math.round(takePct * 100) / 100,
-      takeShare: STEALTH_V3_TAKE_SHARE,
-      impulseLow: v3.impulseLow,
-      retestPrice: entryPrice,
-      retestAt: new Date(retestAt).toISOString(),
+      takePrice,
+      takePct,
+      takeShare: STEALTH_R_TAKE_SHARE,
+      bePct: STEALTH_R_BE_PCT,
+      stopPct: STEALTH_R_STOP_PCT,
+      entryVsClosePct: Math.round(((entryPrice - ev.close) / ev.close) * 10000) / 100,
       minutesAfterClose: Math.round((retestAt - stealthNeonLevelEventCloseAt(ev)) / 6_000) / 10,
-      stopPct: STEALTH_V3_STOP_PCT,
       lucy4hColour: input.lucy4h,
     },
   };
-  const traderAction = `LONG (ретест пробитой дневной зоны ABNeon ${pr(ev.level.bottom)}–${pr(ev.level.top)}; монета выросла за 7 дней на ${Math.round(v3.rise7dPct)}%; вход ${pr(entryPrice)}; стоп −${STEALTH_V3_STOP_PCT}% ${pr(stopPrice)}; тейк ${Math.round(STEALTH_V3_TAKE_SHARE * 100)}% позиции ${pr(v3.takePrice)} (+${takePct.toFixed(1)}%), остаток — стоп в Б/У, трейлинг с +50% на 30 п.п. ниже пика; максимум 7 дней)`;
+  const traderAction = `LONG (пробой сопротивления ${pr(ev.level.bottom)}–${pr(ev.level.top)}; вход ${pr(entryPrice)}; стоп −${STEALTH_R_STOP_PCT}% ${pr(stopPrice)}; при +${STEALTH_R_BE_PCT}% стоп в Б/У; тейк ${Math.round(STEALTH_R_TAKE_SHARE * 100)}% позиции ${pr(takePrice)} (+${takePct}%), остаток — стоп в Б/У, трейлинг с +50% на 30 п.п. ниже пика; максимум 7 дней)`;
   const bwKey = `${ev.symbol}:stealth-neon-level:${queued.id}`;
-  const rows = await dbWriteStrict("signals/stealth-v3-insert", () =>
+  const rows = await dbWriteStrict("signals/stealth-r-insert", () =>
     db
       .insert(signalsTable)
       .values({
@@ -1010,7 +1037,7 @@ async function fireStealthV3(input: {
       .returning(),
   );
   if (rows.length === 0) {
-    await finishStealthNeonLevelCandidate({ id: queued.id, status: "fired", reason: "stealth_v3_signal_already_inserted" }).catch(() => false);
+    await finishStealthNeonLevelCandidate({ id: queued.id, status: "fired", reason: "stealth_r_signal_already_inserted" }).catch(() => false);
     return;
   }
   const inserted = rows[0]!;
@@ -1025,7 +1052,7 @@ async function fireStealthV3(input: {
     // Owner 2026-11-27 (firm): no second signal on a coin with an active signal of another CAB pattern.
     allowConcurrentOtherPatternSameSymbol: false,
     alphaScore: 0,
-    entrySource: "scan:stealth_v3_retest",
+    entrySource: "scan:stealth_r_breakout",
     entryPrice,
     decisionMetrics,
     entryOi: oiRow?.oiUsd && oiRow.oiUsd > 0 ? oiRow.oiUsd : null,
@@ -1077,10 +1104,10 @@ async function fireStealthV3(input: {
   const enqueued = await broadcastBatchAlert([alpha], { eventKey: `signal:${inserted.id}` });
   scheduleAltBulletIndicatorSnapshot({ signalId: inserted.id, symbol: ev.symbol, sentimentKey: "stealth_breakout" });
   if (enqueued <= 0) {
-    logger.error({ symbol: ev.symbol, signalId: inserted.id }, "Stealth v3 fire: Telegram enqueue returned zero");
+    logger.error({ symbol: ev.symbol, signalId: inserted.id }, "Stealth R fire: Telegram enqueue returned zero");
     return;
   }
-  await finishStealthNeonLevelCandidate({ id: queued.id, status: "fired", reason: `signal:${inserted.id}:telegram_outbox_queued:v3_retest` }).catch(() => false);
+  await finishStealthNeonLevelCandidate({ id: queued.id, status: "fired", reason: `signal:${inserted.id}:telegram_outbox_queued:stealth_r` }).catch(() => false);
   await dbWriteStrict("signals/alert-queued", () =>
     db.update(signalsTable).set({ telegramAlertQueued: true }).where(eq(signalsTable.id, inserted.id)),
   );
@@ -1089,15 +1116,14 @@ async function fireStealthV3(input: {
       symbol: ev.symbol,
       entryPrice,
       stopPrice,
-      takePrice: v3.takePrice,
-      takePct: Math.round(takePct * 10) / 10,
-      rise7dPct: v3.rise7dPct,
+      takePrice,
+      rejections: rr.rejections,
       cmf: Math.round(cmf * 1000) / 1000,
       candidateId: queued.id,
       signalId: inserted.id,
-      minutesAfterClose: decisionMetrics.stealthV3.minutesAfterClose,
+      minutesAfterClose: decisionMetrics.stealthR.minutesAfterClose,
     },
-    "✅ STEALTH v3 fire on the retest of the level",
+    "✅ STEALTH R fire on the breakout of a real resistance",
   );
 }
 /**

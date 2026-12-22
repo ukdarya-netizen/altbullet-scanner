@@ -65,36 +65,31 @@ export const PDB_CATALOG: PdbPatternDef[] = [
   },
   {
     key: "stealth_breakout",
-    rule: "С 12.12 (v3): 4ч свеча закрылась над верхом дневной зоны ABNeon, которая была сопротивлением (любое число пивотов); монета выросла за 7 дней на 60% и больше (закрытие свечи пробоя к закрытию 42 свечи 4ч назад). Вход не на пробое: до 48 ч ждём возврата цены к уровню (≤ верх зоны +1%), тогда проверяем CMF(20) 4ч по агрегированному объёму CoinGlass (фьючерсы + спот) > 0,15 и выдаём сигнал по текущей цене. Закрытие 1ч под зоной до ретеста — отмена; нет ретеста за 48 ч — сигнала нет. Выход: стоп −15%, до тейка Б/У нет; 50% позиции в тейк = верх зоны + ½ импульса за 7 дней; остаток — Б/У, трейлинг с +50% на 30 п.п., 7 дней. Пара 1ч свечей, тень и пивоты ≥2 больше не проверяются.",
+    rule: "С 22.12 (Stealth R): настоящее сопротивление — зона дневных пивотов (кластер 3%) за 240 дней выше вчерашнего дневного закрытия, ≥2 отдельных отбоя (хай дня дошёл до зоны, закрытие ниже), ни одного закрытия 1д и 4ч выше верха зоны за 240 дней. Пробой: 4ч свеча закрылась выше верха зоны на 2% (предыдущая — нет). Деньги: CMF(20) 4ч по агрегированному объёму CoinGlass (фьючерсы + спот, устоявшиеся данные через ~4 мин) > 0,15. Вход сразу, по текущей цене. Выход: стоп −15%, при +5% стоп в Б/У, 50% позиции в тейк на +10%, остаток — Б/У, трейлинг с +50% на 30 п.п., 7 дней. Позиции v3 доживают со своим тейком, Б/У с +5% и у них.",
     stages: [
       {
-        title: "Пробой дневной зоны на закрытии 4ч",
+        title: "Пробой настоящего сопротивления на закрытии 4ч (+2%)",
         reasons: [
           r("stealth_v2_no_4h_close_above_zone"),
           r("stealth_neon_level_zone_was_support"),
+          r("stealth_r_no_real_resistance_broken"),
+          r("stealth_r_not_real_resistance"),
+          r("stealth_r_found_too_late"),
         ],
       },
       {
-        title: "Сильное движение: рост за 7 дней ≥60%",
-        reasons: [r("stealth_v3_rise7d_below_60"), r("stealth_v3_history_unavailable")],
-      },
-      {
-        title: "Ретест уровня (до 48 ч)",
+        title: "Деньги: CMF 4ч",
         reasons: [
-          r("stealth_v3_waiting_retest", "deferred"),
-          r("stealth_v3_closed_under_zone"),
-          r("stealth_v3_no_retest_48h"),
+          r("stealth_r_waiting_cmf", "deferred"),
+          r("stealth_r_cmf_below_0_15"),
+          r("stealth_r_cmf_volume_unavailable", "deferred"),
+          r("stealth_r_cmf_volume_unavailable_60m"),
         ],
-      },
-      {
-        title: "Деньги на ретесте: CMF 4ч",
-        reasons: [r("stealth_v3_cmf_below_0_15"), r("stealth_v3_cmf_volume_unavailable", "deferred")],
       },
       {
         title: "Перед входом",
         reasons: [
           r("stealth_neon_level_active_stealth_duplicate"),
-          r("stealth_v3_take_not_above_entry"),
           r("confirmed_fire_duplicate_or_post_pump"),
         ],
       },
@@ -105,6 +100,7 @@ export const PDB_CATALOG: PdbPatternDef[] = [
           p("stealth_neon_level_scan_retry_expired_after_24h"),
           r("stealth_neon_level_queue_payload_invalid"),
           r("stealth_v3_old_detection_retired"),
+          r("stealth_r_replaces_v3"),
           r("confirmed_fire_signal_persist_failed"),
         ],
       },

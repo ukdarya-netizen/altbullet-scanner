@@ -278,8 +278,10 @@ export function getBuStopMilestone(
   // Owner 2026-11-11 / 2026-11-13: Neon Support B.U. only at +10% (a +8% B.U. was hit by wicks before INIT +154%).
   // Owner 2026-11-27: Stealth B.U. only at +10% too (same as ABNeon).
   // Owner 2026-12-12 (Stealth v3): no B.U. before the 50% take — the runner goes to B.U. at the take (runner policy).
+  // Owner 2026-12-22 (Stealth R, stealth-resistance.ts): the whole position moves to B.U. at +5%, before the +10% take
+  // (history 01.01–22.12.2026: 64 trades, win rate 76 / 75 % by halves, +4.21 % a trade). Applies to open v3 rows too.
   if (sentimentKey === "stealth_breakout") {
-    return 100000;
+    return 5;
   }
   if (sentimentKey === "neon_support_bounce") {
     return 10;

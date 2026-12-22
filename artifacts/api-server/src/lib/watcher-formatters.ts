@@ -39,7 +39,7 @@ export function fmtImpulseRunnerPolicyLine(signal: {
   if (!isImpulseRunnerPolicy(signal.policyVersion)) return "";
   // Owner 2026-12-12: Stealth v3 — the position plan in plain text (no HTML).
   if (isStealthRunnerPolicy(signal.policyVersion)) {
-    return `✂️ Тейк ${Math.round(STEALTH_RUNNER_CORE_WEIGHT * 100)}% позиции по цене тейка · остаток: стоп в Б/У, трейлинг с +${STEALTH_RUNNER_TRAILING_ACTIVATION_PCT}% на ${STEALTH_RUNNER_TRAILING_GAP_PCT} п.п. ниже пика · максимум 7 дней`;
+    return `🛡 При +${getBuStopMilestone("stealth_breakout")}% стоп в Б/У · ✂️ тейк ${Math.round(STEALTH_RUNNER_CORE_WEIGHT * 100)}% позиции по цене тейка · остаток: стоп в Б/У, трейлинг с +${STEALTH_RUNNER_TRAILING_ACTIVATION_PCT}% на ${STEALTH_RUNNER_TRAILING_GAP_PCT} п.п. ниже пика · максимум 7 дней`;
   }
   return [
     `🧊 <b>Exit policy ${IMPULSE_RUNNER_POLICY_VERSION}</b>`,
@@ -650,6 +650,13 @@ function nextStepAfterBu(t: TrackedSignal): string {
   const exitProfile = getExitProfile(t.sentimentKey, t.symbol);
   // Owner 2026-11-26 / 2026-11-29: IB core (50%) is taken at +10% — only positions opened on the runner policy
   // (since 2026-12-11 new IB have no core/runner; 2026-12-12 exit: B.U. +5%, trailing from +10% at 5 p.p.).
+  // Owner 2026-12-22 (Stealth R): after the +5% B.U. the next step is the 50% take.
+  if (isStealthRunnerPolicy(t.policyVersion)) {
+    const take = stealthRunnerTakePrice(t.decisionMetrics);
+    return take != null
+      ? `⏳ Дальше: тейк ${Math.round(STEALTH_RUNNER_CORE_WEIGHT * 100)}% позиции ${fmtP(take)} (${fmtPct(((take - t.entryPrice) / t.entryPrice) * 100)}), остаток — Б/У, трейлинг с +${STEALTH_RUNNER_TRAILING_ACTIVATION_PCT}% на ${STEALTH_RUNNER_TRAILING_GAP_PCT} п.п.`
+      : `⏳ Дальше: тейк ${Math.round(STEALTH_RUNNER_CORE_WEIGHT * 100)}% позиции по цене тейка`;
+  }
   if (t.sentimentKey === "impulse_buy" && isImpulseRunnerPolicy(t.policyVersion)) {
     return `⏳ На +10% фиксация ${Math.round(IMPULSE_RUNNER_CORE_WEIGHT * 100)}% позиции, остаток ${Math.round(IMPULSE_RUNNER_RUNNER_WEIGHT * 100)}% — стоп в Б/У`;
   }
@@ -1028,7 +1035,7 @@ export function msgPartialTakeProfit(
           // Owner 2026-10-29: the B.U. level is not a take-profit; fixing is optional.
           fmtPositionProtectionLine(t, { milestone }),
           // Owner 2026-11-26: IB fixes its core (50% since 2026-11-29) at +10%, no optional take at +5%.
-          ...(t.sentimentKey === "impulse_buy"
+          ...(t.sentimentKey === "impulse_buy" || isStealthRunnerPolicy(t.policyVersion)
             ? []
             : [`✂️ По желанию: можно зафиксировать 20-25%`]),
           nextStepAfterBu(t),
@@ -1055,15 +1062,16 @@ export function msgPreTargetMilestone(
     : milestone < 8
       ? 8
       : getBuStopMilestone(t.sentimentKey, t.symbol);
-  // Owner 2026-12-12: Stealth v3 has no B.U. before its 50% take — the notice names the take instead.
+  // Owner 2026-12-12: Stealth notices name the 50% take. Owner 2026-12-22 (Stealth R): B.U. at +5% before the take.
   const stealthTake = isStealthRunnerPolicy(t.policyVersion) ? stealthRunnerTakePrice(t.decisionMetrics) : null;
   if (stealthTake != null) {
+    const bu = getBuStopMilestone(t.sentimentKey, t.symbol);
     return buildPositionUpdate(t, {
       event: `📈 ПОЗИЦИЯ В ПРОФИТЕ +${milestone}%`,
       price: `${fmtP(t.entryPrice)} → ${fmtP(currentPrice)} (${fmtPct(pnl)}) | ${dur.str}`,
       context: [
         `🎯 Тейк ${Math.round(STEALTH_RUNNER_CORE_WEIGHT * 100)}% позиции: ${fmtP(stealthTake)} (${fmtPct(((stealthTake - t.entryPrice) / t.entryPrice) * 100)})`,
-        `🛡 До тейка стоп без изменений, Б/У нет`,
+        milestone < bu ? `🛡 Стоп в Б/У при +${bu}%` : fmtPositionProtectionLine(t, { milestone }),
       ],
       health,
       liqCtx,
