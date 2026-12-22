@@ -72,7 +72,15 @@ type Status = {
   lateTrades: number;
   book: { requests: number; ok: number; live?: number; rest?: number; failed: Record<string, number>; coins: number; rows: number; at: number | null };
   cgBook?: { coins: number; rows: number; backfilled: number; at: number | null };
-  liveBooks?: { books: number; withData: number; errors: Record<string, number> };
+  liveBooks?: { books: number; withData: number; errors: Record<string, number>; kraken?: { spotConn: string; futConn: string; resyncs: number; checksumBad: number; lastError: string | null } };
+  largeOrders?: {
+    openCoins: number;
+    day: string | null;
+    dayCoins: number;
+    dayLeft: number;
+    dayDone: boolean;
+    stats: { requests: number; ok: number; empty: number; failed: number; lastError: string | null };
+  };
   coinglassBooks?: { requests: number; ok: number; empty: number; failed: number; bytes: number; lastError: string | null };
   cg: { coins: number; ok: number; at: number | null };
   dailyQueue: number;
@@ -96,6 +104,12 @@ const EX: Record<string, string> = {
   binanceus: "Binance.US",
   cryptocom: "Crypto.com",
   upbit: "Upbit",
+  htx: "HTX",
+  bitfinex: "Bitfinex",
+  bitstamp: "Bitstamp",
+  bitmart: "BitMart",
+  bithumb: "Bithumb",
+  hyperliquid: "Hyperliquid",
 };
 
 const dubai = (v: string | number | null | undefined) =>
@@ -322,8 +336,15 @@ export default function StealthLivePage() {
               {Object.keys(st.book.failed).length > 0 && ` · ошибки: ${Object.entries(st.book.failed).map(([k, v]) => `${k} ${v}`).join(", ")}`}
             </div>
             <div>
-              Живые стаканы (WebSocket): {st.liveBooks?.withData ?? 0} из {st.liveBooks?.books ?? 0} · из них за минуту живых {st.book.live ?? 0}, по REST{" "}
-              {st.book.rest ?? 0}
+              Живые стаканы Kraken (WebSocket): {st.liveBooks?.withData ?? 0} из {st.liveBooks?.books ?? 0} · спот {st.liveBooks?.kraken?.spotConn ?? "—"}, фьючерсы{" "}
+              {st.liveBooks?.kraken?.futConn ?? "—"} · пересинхронизаций {st.liveBooks?.kraken?.resyncs ?? 0}
+              {st.liveBooks?.kraken?.lastError ? ` (${st.liveBooks.kraken.lastError})` : ""} · по REST за минуту {st.book.rest ?? 0}
+            </div>
+            <div>
+              Крупные заявки Bybit / Binance (CoinGlass): открытые — монет {st.largeOrders?.openCoins ?? 0}; закончившиеся за {st.largeOrders?.day ?? "—"} —{" "}
+              {st.largeOrders?.dayDone ? "готово" : `осталось ${st.largeOrders?.dayLeft ?? 0} из ${st.largeOrders?.dayCoins ?? 0}`} · запросов{" "}
+              {st.largeOrders?.stats.requests ?? 0}, пустых {st.largeOrders?.stats.empty ?? 0}, ошибок {st.largeOrders?.stats.failed ?? 0}
+              {st.largeOrders?.stats.lastError ? ` (${st.largeOrders.stats.lastError})` : ""}
             </div>
             <div>
               Binance / Bybit через CoinGlass: монет {st.cgBook?.coins ?? 0}, строк {st.cgBook?.rows ?? 0}, догружено 24ч назад {st.cgBook?.backfilled ?? 0} ·
