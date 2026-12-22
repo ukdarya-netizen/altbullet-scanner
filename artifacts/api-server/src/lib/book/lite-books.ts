@@ -30,20 +30,24 @@ export const marketStatus: Record<string, { markets: number; error: string | nul
 const PER_EX_PARALLEL = 3;
 const GAP_MS: Record<string, number> = { kraken: 1_100, coinbase: 120, upbit: 120 };
 const DEFAULT_GAP_MS = 40;
-const gates = new Map<string, { busy: number; last: number; queue: (() => void)[] }>();
-async function acquire(ex: string): Promise<() => void> {
-  const g = gates.get(ex) ?? { busy: 0, last: 0, queue: [] };
+const gates = new Map<string, { busy: number; last: number }>();
+/** A slot of the exchange before `deadline`, or null (the request is skipped this time — it never holds a slot). */
+async function acquire(ex: string, deadline: number): Promise<(() => void) | null> {
+  const g = gates.get(ex) ?? { busy: 0, last: 0 };
   gates.set(ex, g);
-  while (g.busy >= PER_EX_PARALLEL) await new Promise<void>((r) => g.queue.push(r));
-  g.busy++;
   const gap = GAP_MS[ex] ?? DEFAULT_GAP_MS;
-  const wait = g.last + gap - Date.now();
-  if (wait > 0) await new Promise((r) => setTimeout(r, wait));
-  g.last = Date.now();
-  return () => {
-    g.busy--;
-    g.queue.shift()?.();
-  };
+  for (;;) {
+    const now = Date.now();
+    if (g.busy < PER_EX_PARALLEL && now >= g.last + gap) {
+      g.busy++;
+      g.last = now;
+      return () => {
+        g.busy--;
+      };
+    }
+    if (now > deadline) return null;
+    await new Promise((r) => setTimeout(r, Math.min(50, Math.max(5, g.last + gap - now))));
+  }
 }
 
 /** Coins of the bot (BingX USDT perpetuals). */
@@ -119,8 +123,10 @@ export async function fetchBooks(coin: string, timeoutMs: number): Promise<{ boo
       const k = `${a.ex}/${a.market}`;
       let release: (() => void) | null = null;
       try {
-        release = await withTimeout(acquire(a.ex), timeoutMs);
-        const d = await withTimeout(a.depth(inst), timeoutMs);
+        const deadline = Date.now() + timeoutMs;
+        release = await acquire(a.ex, deadline);
+        if (!release) throw new Error("exchange busy — skipped this time");
+        const d = await withTimeout(a.depth(inst), Math.max(1_000, deadline - Date.now()));
         if (!d) throw new Error("empty book");
         const n = near(d.bids, d.asks, inst);
         if (!n.bids.length && !n.asks.length) throw new Error("no levels");
@@ -132,7 +138,27 @@ export async function fetchBooks(coin: string, timeoutMs: number): Promise<{ boo
       }
     }),
   );
+  // Same ticker, different token or a dead book (INIT, 22.12: ~0.116 on most exchanges, 0.230 MEXC spot, 0.209
+  // Crypto.com, 0.147 Kraken): a source whose mid is more than 5% from the median of the sources is dropped.
+  const mids = books.map((b) => ({ b, mid: midOf(b) })).filter((x) => x.mid > 0);
+  if (mids.length >= 3) {
+    const sorted = mids.map((x) => x.mid).sort((x, y) => x - y);
+    const med = sorted.length % 2 ? sorted[(sorted.length - 1) / 2]! : (sorted[sorted.length / 2 - 1]! + sorted[sorted.length / 2]!) / 2;
+    for (const { b, mid } of mids) {
+      if (Math.abs(mid / med - 1) > MAX_MID_OFF) {
+        failed[`${b.ex}/${b.market}`] = `price ${mid.toPrecision(5)} is ${(((mid / med) - 1) * 100).toFixed(1)}% from the median ${med.toPrecision(5)} — other token or dead book`;
+        books.splice(books.indexOf(b), 1);
+      }
+    }
+  }
   return { books, failed, asked: list.length };
+}
+
+const MAX_MID_OFF = 0.05;
+function midOf(b: SourceBook): number {
+  const bid = b.bids?.[0]?.[0] ?? 0;
+  const ask = b.asks?.[0]?.[0] ?? 0;
+  return bid > 0 && ask > 0 ? (bid + ask) / 2 : bid || ask;
 }
 
 // No live books in this version: kept so callers need no change (bookMinute falls back to REST for every coin).

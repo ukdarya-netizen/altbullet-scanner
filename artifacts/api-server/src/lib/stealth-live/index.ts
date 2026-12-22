@@ -473,8 +473,11 @@ async function bookAndCg(m: number, atClose: boolean): Promise<void> {
     // candidates get one REST snapshot of every exchange every 5 minutes, in rotation (owner 2026-12-21).
     const rssMb = process.memoryUsage().rss / 2 ** 20;
     const must = list.filter((w) => w.why.includes("position") || w.why.includes("stealth")).length;
-    if (rssMb > 420) liveLimit = Math.max(must, liveLimit - 20);
-    else if (rssMb < 300) liveLimit = Math.min(list.length, liveLimit + 10);
+    // Also by time (owner 2026-12-22): a minute of books must end inside the minute — shrink when the last round took
+    // more than 45 s, grow only when it took less than 35 s.
+    const lastMs = st.book.ms || 0;
+    if (rssMb > 420 || lastMs > 45_000) liveLimit = Math.max(must, liveLimit - (rssMb > 420 ? 20 : 10));
+    else if (rssMb < 300 && lastMs < 35_000) liveLimit = Math.min(list.length, liveLimit + 10);
     liveLimit = Math.max(liveLimit, must);
     const ranked = list.map((w) => ({ coin: w.coin, bigUsd: bigLevelUsd(w.coin) }));
     const bookCoins = ranked.slice(0, liveLimit);

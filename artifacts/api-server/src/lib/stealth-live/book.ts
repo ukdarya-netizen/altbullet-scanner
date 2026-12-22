@@ -102,7 +102,7 @@ function row(coin: string, b: SourceBook, bigUsd: number, events: Record<string,
 /** Minute record of the reachable exchanges for the candidates (live books, REST fallback). */
 /** At most this many coins are fetched over REST at the same time (the first minute after a start used to fetch every
  * coin on every exchange at once — thousands of parallel requests, the recorder's memory spike, owner 2026-12-21). */
-const REST_PARALLEL = 6;
+const REST_PARALLEL = 10;
 let syncLogged = false;
 async function inPool<T>(items: T[], n: number, fn: (x: T) => Promise<void>): Promise<void> {
   let i = 0;
