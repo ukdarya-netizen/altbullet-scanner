@@ -23,7 +23,7 @@ const CHILD_HEAP_MB = 400;
  * time, while the recorder itself never exited): the recorder's RSS (heap + sockets + buffers, not only the heap) is
  * watched by the bot every 15 s — above this it is killed and restarted, so it can never take the bot down with it.
  */
-const CHILD_RSS_LIMIT_MB = 520;
+const CHILD_RSS_LIMIT_MB = 560;
 const MEM_LOG_EVERY_MS = 60_000;
 const STATUS_LOG_EVERY_MS = 5 * 60_000;
 const CHILD_DB_POOL = 3;

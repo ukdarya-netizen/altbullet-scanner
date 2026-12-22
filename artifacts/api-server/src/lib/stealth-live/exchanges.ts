@@ -273,7 +273,7 @@ function okxAdapter(market: Market): Adapter {
       },
     },
     async depth(inst) {
-      const j = obj(await getJson(`https://www.okx.com/api/v5/market/books-full?instId=${inst.sym}&sz=5000`));
+      const j = obj(await getJson(`https://www.okx.com/api/v5/market/books-full?instId=${inst.sym}&sz=1000`));
       const d = obj(arr(j.data)[0]);
       return { bids: levels(d.bids, inst.mult), asks: levels(d.asks, inst.mult) };
     },
@@ -528,7 +528,7 @@ const mexcSpot: Adapter = {
     },
   },
   async depth(inst) {
-    const d = obj(await getJson(`https://api.mexc.com/api/v3/depth?symbol=${inst.sym}&limit=5000`));
+    const d = obj(await getJson(`https://api.mexc.com/api/v3/depth?symbol=${inst.sym}&limit=1000`));
     return { bids: levels(d.bids), asks: levels(d.asks) };
   },
 };

@@ -62,7 +62,7 @@ export const TH = {
 
 interface CoinState {
   data: Float32Array;
-  minute: Float64Array;
+  minute: Int32Array;
   lastBingxClose: number;
   lastAnyClose: number;
 }
@@ -70,7 +70,7 @@ const coins = new Map<string, CoinState>();
 function state(coin: string): CoinState {
   let s = coins.get(coin);
   if (!s) {
-    s = { data: new Float32Array(RING * NF), minute: new Float64Array(RING), lastBingxClose: 0, lastAnyClose: 0 };
+    s = { data: new Float32Array(RING * NF), minute: new Int32Array(RING), lastBingxClose: 0, lastAnyClose: 0 };
     coins.set(coin, s);
   }
   return s;
