@@ -268,8 +268,15 @@ function open(c: Conn): void {
   };
 }
 
+/**
+ * Owner 2026-12-23: OFF. Measured in production (recorder: cpu, 23.12 00:37–00:39 Dubai): 256 Kraken books = 160–350
+ * thousand messages a minute, 15–36 s of every minute on the recorder's loop — the minute and book writes timed out
+ * (2 minutes written in an hour). Kraken goes back to REST until a light variant (few coins, small depth) is measured.
+ */
+export const KRAKEN_WS_BOOKS = false;
 /** The instruments to keep live (watched coins on Kraken). Called every minute; adds at once, drops after 30 min. */
 export function setKrakenWatch(insts: Inst[]): void {
+  if (!KRAKEN_WS_BOOKS) return;
   const now = Date.now();
   for (const i of insts) {
     const k = `${i.market}|${i.sym}`;

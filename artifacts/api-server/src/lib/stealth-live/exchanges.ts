@@ -877,7 +877,7 @@ const htxSpot: Adapter = {
     },
   },
   async depth(inst) {
-    const t = obj(obj(await getJson(`https://api.huobi.pro/market/depth?symbol=${inst.sym}&type=step0&depth=150`)).tick);
+    const t = obj(obj(await getJson(`https://api.huobi.pro/market/depth?symbol=${inst.sym}&type=step0`)).tick);
     return { bids: levels(t.bids), asks: levels(t.asks) };
   },
 };
