@@ -1,0 +1,33 @@
+{
+  "coin": "TOWNS",
+  "fromUtc": "2026-12-22T20:00:00.000Z",
+  "toUtc": "2026-12-23T00:00:00.000Z",
+  "files": {
+    "cg_fut_taker_1m": 240,
+    "cg_spot_taker_1m": 240,
+    "cg_liq_1m": 240,
+    "cg_oi_1m": 240,
+    "binance_book_fut": 240,
+    "binance_book_spot": 240,
+    "bybit_bands_fut": 0,
+    "llo": 4,
+    "klines_bingx_fut": 240,
+    "klines_bingx_spot": 240,
+    "klines_bitget_fut": 240,
+    "klines_bitget_spot": 240,
+    "klines_gate_fut": 240,
+    "klines_gate_spot": 240,
+    "klines_mexc_fut": 240,
+    "klines_mexc_spot": 133,
+    "klines_kucoin_fut": 57,
+    "klines_kucoin_spot": 240,
+    "klines_coinbase_spot": 170,
+    "bybit_trades_fut_2026-12-22": 0,
+    "bybit_trades_spot_2026-12-22": 2172,
+    "bybit_book_spot_2026-12-22": 240
+  },
+  "failed": [
+    "bybit trades fut 2026-12-22: not published",
+    "bybit book fut 2026-12-22: not published"
+  ]
+}
