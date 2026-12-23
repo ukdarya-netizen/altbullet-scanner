@@ -11,7 +11,7 @@
  *                no multi-hour wait; later restarts warm the ring from the table.
  * Minute processing is queued: a slow minute never loses the next one. Not started in development.
  */
-import { db } from "@workspace/db";
+import { db, pool } from "@workspace/db";
 import { sql } from "drizzle-orm";
 import { logger } from "../logger.js";
 import { getFutureTickers } from "../bingx.js";
@@ -635,7 +635,22 @@ async function drain(): Promise<void> {
   }
 }
 
+/**
+ * Owner 2026-12-23: minutes are dropped («processing fell behind», 40 of 60) with memory fine and the DB not busy —
+ * each step of the minute is timed (ms) and logged once a minute as «recorder: minute», to fix the slow step by
+ * measurement.
+ */
+const stepMs: Record<string, number> = {};
+let stepAt = 0;
+const step = (name: string) => {
+  const now = Date.now();
+  stepMs[name] = (stepMs[name] ?? 0) + (now - stepAt);
+  stepAt = now;
+};
 async function processMinute(m: number, data: Map<string, CoinMin>, gaps: Set<string>): Promise<void> {
+  const t0 = Date.now();
+  stepAt = t0;
+  for (const k of Object.keys(stepMs)) delete stepMs[k];
   try {
     // A coin's minute is incomplete when any exchange feed of the coin was down during it: kept out of the norms.
     const gapCoins = new Map<string, string[]>();
@@ -649,6 +664,7 @@ async function processMinute(m: number, data: Map<string, CoinMin>, gaps: Set<st
     // Into the ring first (the intra-minute check of the next minute needs it); OI is added when CoinGlass answers.
     for (const coin of coinSet) pushMinute(coin, m, toLive(data.get(coin), null, gapCoins.has(coin)));
     ringThrough = m;
+    step("ring");
     const oi = await Promise.race([oiSnapshot(coinSet), new Promise<Map<string, OiMcap>>((res) => setTimeout(() => res(new Map()), 25_000))]);
     if (oi.size === 0) err("oi", new Error("CoinGlass OI snapshot unavailable for this minute"));
     for (const [c, v] of oi) {
@@ -656,7 +672,9 @@ async function processMinute(m: number, data: Map<string, CoinMin>, gaps: Set<st
       if (v.mcapUsd && v.mcapUsd > 0) mcaps.set(c, v.mcapUsd);
       setOi(c, m, v.oiUsd);
     }
+    step("oi");
     st.lastRows = await writeMinute(m * MIN, data, oi, gapCoins);
+    step("write");
     st.lastMinute = m * MIN;
     writtenAt.push(Date.now());
     st.coinsWithTrades = data.size;
@@ -664,8 +682,11 @@ async function processMinute(m: number, data: Map<string, CoinMin>, gaps: Set<st
     if (m % 10 === 0) refreshNorms(m);
     const sigs = detectClose(m, data, norms, quiet, mcaps);
     st.lastSignals = sigs.length;
+    step("detect");
     await saveSignals(sigs);
+    step("saveSignals");
     await trackOutcomes(m);
+    step("outcomes");
     if (!cgDailyBusy) {
       cgDailyBusy = true;
       void cgDailyStep()
@@ -678,13 +699,30 @@ async function processMinute(m: number, data: Map<string, CoinMin>, gaps: Set<st
     // Hourly: the book table is large now (every candidate of every pattern) and the delete scans it.
     if (m % 60 === 7) void pruneOld().catch((e) => err("prune", e));
     if (m % 30 === 0) await saveTodayHist(m);
+    step("hist");
     if (m % 5 === 0) void cgBooks(m).catch((e) => err("cg book", e));
     // 06:20 UTC: the free Bybit archive of the previous day (full book + trades) for the coins with signals.
     if (m % 1440 === 380) void runBybitArchiveNight().catch((e) => err("bybit archive", e));
     if ((m * MIN) % DAY === 0) await dayRoll(m);
+    step("dayRoll");
   } catch (e) {
+    step("failed");
     err("tick", e);
   }
+  logger.info(
+    {
+      minute: new Date(m * MIN).toISOString(),
+      totalMs: Date.now() - t0,
+      lagMs: Date.now() - (m + 1) * MIN,
+      pending: pending.length,
+      rows: st.lastRows,
+      steps: { ...stepMs },
+      // DB pool of this process: connections in use / waiting for one (contention with the book writes).
+      pool: { total: pool.totalCount, idle: pool.idleCount, waiting: pool.waitingCount },
+      bookBusy,
+    },
+    "recorder: minute",
+  );
 }
 
 /** Every 5 s: «confirm» on the still-open minute. Skipped in the first 3 s (the previous minute must be in the ring). */
