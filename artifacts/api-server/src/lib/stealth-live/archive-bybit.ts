@@ -40,7 +40,7 @@ export const archiveStatus = {
   error: null as string | null,
 };
 
-async function download(url: string, to: string): Promise<number | null> {
+export async function download(url: string, to: string): Promise<number | null> {
   const res = await fetch(url, { signal: AbortSignal.timeout(10 * 60_000) });
   if (res.status === 404 || res.status === 403) return null;
   if (!res.ok || !res.body) throw new Error(`HTTP ${res.status} ${url}`);
