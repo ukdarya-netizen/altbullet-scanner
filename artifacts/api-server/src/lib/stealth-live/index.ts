@@ -39,6 +39,7 @@ import { liveStatus, marketStatus, memStage } from "../book/lite-books.js";
 import { cgBookStats } from "../book/coinglass-books.js";
 import { runBybitArchiveNight, archiveStatus } from "./archive-bybit.js";
 import { ADAPTERS } from "./exchanges.js";
+import { lloStep, lloStatus } from "./llo.js";
 import {
   pushMinute,
   setOi,
@@ -231,6 +232,7 @@ export function getLiveStatus() {
     liveBooks: liveStatus(),
     bookMarkets: marketStatus,
     coinglassBooks: cgBookStats,
+    largeOrders: lloStatus,
     bybitArchive: archiveStatus,
   };
 }
@@ -753,6 +755,8 @@ async function processMinute(m: number, data: Map<string, CoinMin>, gaps: Set<st
     if (m % 30 === 0) await saveTodayHist(m);
     step("hist");
     if (m % 5 === 0) void cgBooks(m).catch((e) => err("cg book", e));
+    // Owner 2026-12-22: large orders of Bybit / Binance through CoinGlass (llo.ts) — one coin a minute, beside the minute.
+    void lloStep(m, watchList(), (c) => mcaps.get(c) ?? null).catch((e) => err("llo", e));
     // 06:20 UTC: the free Bybit archive of the previous day (full book + trades) for the coins with signals.
     if (m % 1440 === 380) void runBybitArchiveNight().catch((e) => err("bybit archive", e));
     if ((m * MIN) % DAY === 0) await dayRoll(m);

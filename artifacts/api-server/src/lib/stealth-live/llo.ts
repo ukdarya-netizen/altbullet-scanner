@@ -8,7 +8,8 @@
  *         canceled that day — for every coin that was watched that day (open trades, candidates of every pattern,
  *         Stealth live) plus the day's 50 biggest movers by BingX futures range (growth leaders are known only after the
  *         fact; CoinGlass keeps the ended orders, so they are fetched afterwards — 8 requests a coin instead of
- *         polling hundreds of coins every few minutes). One row per coin × market × exchange at the day start,
+ *         polling hundreds of coins every few minutes; the day's list is built without scanning the big tables).
+ *         One row per coin × market × exchange at the day start,
  *         orders = { ended: [...] } (empty when CoinGlass had none: the coin was checked). extra.via = coinglass-llo-ended.
  *         Starts at 01:00 UTC, one coin a minute (the CoinGlass key is shared with the bot), marker
  *         `llo_day:<day>:done` when the day is complete (the GitHub archive waits for it).
@@ -69,22 +70,52 @@ async function openStep(watch: { coin: string; why: string[] }[], mcap: (coin: s
   lloStatus.openAt = Date.now();
 }
 
+/** Coins watched (open trades, candidates of every pattern, Stealth live) per UTC day — filled every minute. */
+const watchedByDay = new Map<number, Set<string>>();
+function noteWatched(watch: { coin: string }[]): void {
+  const d = Math.floor(Date.now() / DAY) * DAY;
+  let set = watchedByDay.get(d);
+  if (!set) {
+    set = new Set();
+    watchedByDay.set(d, set);
+    for (const k of [...watchedByDay.keys()]) if (k < d - 2 * DAY) watchedByDay.delete(k);
+  }
+  for (const w of watch) set.add(w.coin);
+}
+
+/**
+ * Owner 2026-12-23: the DB is slow (read timeouts every minute) — no scans of the big tables here. The day's coins:
+ * watched coins kept in memory, CAB signals of that day (small table), and the 50 biggest movers by BingX futures
+ * 24 h high / low at 01:00 UTC (≈ the day before).
+ */
 async function buildDay(day: number): Promise<string[]> {
   const from = new Date(day).toISOString();
   const to = new Date(day + DAY).toISOString();
-  const watched = (await db.execute(sql`
-    SELECT DISTINCT coin FROM stealth_live_book_minutes
-    WHERE minute_at >= ${from}::timestamptz AND minute_at < ${to}::timestamptz AND extra ? 'watch'`)) as unknown as Rows;
-  const movers = (await db.execute(sql`
-    SELECT coin FROM stealth_live_minutes
-    WHERE minute_at >= ${from}::timestamptz AND minute_at < ${to}::timestamptz AND market = 'fut' AND price_ex = 'bingx' AND l > 0
-    GROUP BY coin ORDER BY max(h) / min(l) DESC LIMIT ${TOP_MOVERS}`)) as unknown as Rows;
+  const coins = new Set<string>(watchedByDay.get(day) ?? []);
+  try {
+    const sig = (await db.execute(sql`
+      SELECT DISTINCT replace(symbol, '-USDT', '') AS coin FROM tracked_signals
+      WHERE detected_at >= ${from}::timestamptz AND detected_at < ${to}::timestamptz`)) as unknown as Rows;
+    for (const r of sig.rows) coins.add(String(r.coin));
+  } catch {
+    /* the watched set is enough */
+  }
+  try {
+    const res = await fetch("https://open-api.bingx.com/openApi/swap/v2/quote/ticker", { signal: AbortSignal.timeout(15_000) });
+    const j = (await res.json()) as { data?: { symbol?: string; highPrice?: string; lowPrice?: string }[] };
+    const movers = (j.data ?? [])
+      .filter((x) => String(x.symbol ?? "").endsWith("-USDT") && Number(x.lowPrice) > 0)
+      .map((x) => ({ coin: String(x.symbol).replace("-USDT", ""), r: Number(x.highPrice) / Number(x.lowPrice) }))
+      .sort((x, y) => y.r - x.r)
+      .slice(0, TOP_MOVERS);
+    for (const m of movers) coins.add(m.coin);
+  } catch {
+    /* movers are an addition */
+  }
   const done = (await db.execute(sql`
     SELECT DISTINCT coin FROM stealth_live_book_minutes
     WHERE minute_at = ${from}::timestamptz AND ex IN ('bybit-llo', 'binance-llo')`)) as unknown as Rows;
   const skip = new Set(done.rows.map((r) => String(r.coin)));
-  const coins = new Set<string>();
-  for (const r of [...movers.rows, ...watched.rows]) coins.add(String(r.coin));
   return [...coins].filter((c) => !skip.has(c));
 }
 
@@ -156,6 +187,7 @@ export async function lloStep(
   watch: { coin: string; why: string[] }[],
   mcap: (coin: string) => number | null,
 ): Promise<void> {
+  noteWatched(watch);
   if (busy) return;
   busy = true;
   try {
