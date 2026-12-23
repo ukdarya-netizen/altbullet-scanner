@@ -223,11 +223,40 @@ export async function loadDaily(sinceDay: string): Promise<Record<string, unknow
 }
 
 /** Last 24 h of minute turnover per coin from the table (spot + futures), to warm the in-memory norms after a restart. */
-export async function loadRecentMinutes(hours: number): Promise<Record<string, unknown>[]> {
+/** Rows of the last `minutes` minutes (warm start of the detection ring). price_ex and the feed-gap mark included. */
+export async function loadRecentMinutes(minutes: number): Promise<Record<string, unknown>[]> {
   const r = (await db.execute(sql`
-    SELECT coin, market, extract(epoch from minute_at) * 1000 AS t, n, buy_usd, sell_usd, big_buy_n, big_buy_usd, o, h, l, c, oi_usd, mcap_usd
-    FROM stealth_live_minutes WHERE minute_at >= now() - make_interval(hours => ${hours})
+    SELECT coin, market, extract(epoch from minute_at) * 1000 AS t, n, buy_usd, sell_usd, big_buy_n, big_buy_usd, o, h, l, c, oi_usd, mcap_usd,
+      price_ex, (by_ex ? '_gap') AS gap
+    FROM stealth_live_minutes WHERE minute_at >= now() - make_interval(mins => ${minutes})
     ORDER BY minute_at`)) as unknown as Rows;
+  return r.rows;
+}
+
+/**
+ * Owner 2026-12-22: the 24 h norms at a warm start, computed in the DB per coin and UTC hour (minutes with a feed gap
+ * out): minutes, turnover sums, trades and the 15 largest minute totals — not 1.7 M rows into the recorder's memory.
+ */
+export async function loadHourBuckets(hours: number): Promise<Record<string, unknown>[]> {
+  const r = (await db.execute(sql`
+    WITH m AS (
+      SELECT coin, minute_at,
+        sum(buy_usd + sell_usd) AS tot,
+        sum(CASE WHEN market = 'spot' THEN buy_usd + sell_usd ELSE 0 END) AS spot,
+        sum(CASE WHEN market = 'spot' THEN 0 ELSE buy_usd + sell_usd END) AS fut,
+        sum(n) AS n,
+        bool_or(COALESCE(by_ex ? '_gap', false)) AS gap
+      FROM stealth_live_minutes
+      WHERE minute_at >= date_trunc('hour', now()) - make_interval(hours => ${hours})
+      GROUP BY coin, minute_at
+    ), r AS (
+      SELECT coin, tot, spot, fut, n, date_trunc('hour', minute_at) AS hr,
+        row_number() OVER (PARTITION BY coin, date_trunc('hour', minute_at) ORDER BY tot DESC) AS rn
+      FROM m WHERE NOT gap
+    )
+    SELECT coin, extract(epoch from hr) * 1000 AS h, count(*)::int AS cnt, sum(tot) AS sum, sum(spot) AS spot, sum(fut) AS fut,
+      sum(n) AS n, array_agg(tot) FILTER (WHERE rn <= 15) AS top
+    FROM r GROUP BY coin, hr`)) as unknown as Rows;
   return r.rows;
 }
 

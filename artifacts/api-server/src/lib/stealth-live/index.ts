@@ -48,6 +48,9 @@ import {
   detectClose,
   getCandidates,
   ringNorms,
+  dayNorms,
+  loadBucket,
+  RING,
   minuteHLC,
   markSignalSeen,
   knownCoins,
@@ -64,6 +67,7 @@ import {
   upsertDaily,
   loadDaily,
   loadRecentMinutes,
+  loadHourBuckets,
   insertSignal,
   openSignals,
   updateSignal,
@@ -314,7 +318,26 @@ async function warmFromDb(): Promise<void> {
   }
   for (const [coin, l] of cg) setQuiet(coin, l);
   recomputeBigThresholds();
-  const mins = await loadRecentMinutes(24);
+  // Norms: hour buckets computed in the DB; the detection ring: only its last RING minutes (owner 2026-12-22, memory).
+  // The DB can be slow (23.12: «Query read timeout» every minute): without the buckets the norms come from the daily
+  // values and the live minutes; the ring below is loaded either way.
+  try {
+    for (const b of await loadHourBuckets(25)) {
+      const top = Array.isArray(b.top) ? (b.top as unknown[]).map(Number).filter(Number.isFinite) : [];
+      loadBucket(String(b.coin), Number(b.h), {
+        cnt: Number(b.cnt) || 0,
+        sum: Number(b.sum) || 0,
+        spot: Number(b.spot) || 0,
+        fut: Number(b.fut) || 0,
+        trades: Number(b.n) || 0,
+        top,
+      });
+    }
+  } catch (e) {
+    err("warm buckets", e);
+  }
+  memStage("warm: hour buckets");
+  const mins = await loadRecentMinutes(RING);
   const byKey = new Map<string, { spot: Record<string, unknown> | null; fut: Record<string, unknown> | null }>();
   for (const r of mins) {
     const k = `${r.coin}|${Math.round(Number(r.t) / MIN)}`;
@@ -328,7 +351,7 @@ async function warmFromDb(): Promise<void> {
     const sp = e.spot;
     const fu = e.fut;
     const bingx = fu && fu.price_ex === "bingx" && num(fu.c) > 0 ? { c: num(fu.c), h: num(fu.h), l: num(fu.l) } : null;
-    const gap = Boolean((fu?.by_ex as Record<string, unknown> | undefined)?._gap || (sp?.by_ex as Record<string, unknown> | undefined)?._gap);
+    const gap = Boolean(fu?.gap || sp?.gap);
     pushMinute(coin, Number(ms), {
       spot: sp ? num(sp.buy_usd) + num(sp.sell_usd) : 0,
       fut: fu ? num(fu.buy_usd) + num(fu.sell_usd) : 0,
@@ -343,7 +366,7 @@ async function warmFromDb(): Promise<void> {
       bingx,
       anyClose: num(fu?.c) || num(sp?.c) || null,
       gap,
-    });
+    }, false);
   }
   for (const s of await openSignals()) markSignalSeen(String(s.coin), String(s.layer), Number(s.t));
 }
@@ -420,7 +443,7 @@ async function dayRoll(m: number): Promise<void> {
   const day = dayStr(yesterday * DAY);
   const hists = exportHist(yesterday);
   for (const coin of coinSet) {
-    const rn = ringNorms(coin, m);
+    const rn = dayNorms(coin, yesterday);
     await upsertDaily(coin, day, {
       directSpot: rn?.spotSum ?? null,
       directFut: rn?.futSum ?? null,
