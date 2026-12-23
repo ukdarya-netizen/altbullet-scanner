@@ -560,32 +560,61 @@ function bookAndCgSoon(): void {
   }, 500);
 }
 
-async function trackOutcomes(m: number): Promise<void> {
+/**
+ * Owner 2026-12-23 (measured, «recorder: minute»): outcomes took 80–130 s of every minute (one DB update per open
+ * signal, plus the ±24 h windows read from the DB) and the minute writes waited behind them — 40 of 60 minutes were
+ * dropped. Now they run beside the minute pipeline (never in it): each run covers every minute since the previous
+ * run from the ring (no minute's high / low is lost when a run takes long), one run at a time.
+ */
+let outcomesBusy = false;
+let outcomesThrough = 0;
+function startOutcomes(m: number): void {
+  if (outcomesBusy) return;
+  outcomesBusy = true;
+  const from = Math.max(outcomesThrough + 1, m - (RING - 4));
+  void trackOutcomes(from, m)
+    .then(() => {
+      outcomesThrough = m;
+    })
+    .catch((e) => err("outcomes", e))
+    .finally(() => {
+      outcomesBusy = false;
+    });
+}
+
+async function trackOutcomes(from: number, m: number): Promise<void> {
   for (const s of await openSignals()) {
     const id = Number(s.id);
     const t = Number(s.t);
     const coin = String(s.coin);
     if (s.status === "open" && m * MIN >= t) {
       const entry = Number(s.entry_price);
-      const p = minuteHLC(coin, m);
       const done = m * MIN - t >= TRACK_MS;
-      if (p && entry > 0) {
-        let peak = Number(s.peak_price) || entry;
-        let min = Number(s.min_price) || entry;
-        let peakAt: number | null = null;
-        let minAt: number | null = null;
+      let peak = Number(s.peak_price) || entry;
+      let min = Number(s.min_price) || entry;
+      let peakAt: number | null = null;
+      let minAt: number | null = null;
+      let last: number | null = null;
+      let lastAt = 0;
+      const firsts = { ...((s.firsts as Record<string, number>) ?? {}) };
+      for (let k = Math.max(from, Math.floor(t / MIN)); k <= m; k++) {
+        const p = minuteHLC(coin, k);
+        if (!p || !(entry > 0)) continue;
         if (p.h > peak) {
           peak = p.h;
-          peakAt = m * MIN;
+          peakAt = k * MIN;
         }
         if (p.l < min) {
           min = p.l;
-          minAt = m * MIN;
+          minAt = k * MIN;
         }
-        const firsts = { ...((s.firsts as Record<string, number>) ?? {}) };
-        for (const u of UPS) if (firsts[`up${u}`] == null && p.h >= entry * (1 + u / 100)) firsts[`up${u}`] = m * MIN;
-        if (firsts[`stop${STOP_PCT}`] == null && p.l <= entry * (1 - STOP_PCT / 100)) firsts[`stop${STOP_PCT}`] = m * MIN;
-        await updateSignal(id, { last: p.c, lastAt: m * MIN, peak, peakAt, min, minAt, firsts, done }).catch((e) => err("outcome", e));
+        for (const u of UPS) if (firsts[`up${u}`] == null && p.h >= entry * (1 + u / 100)) firsts[`up${u}`] = k * MIN;
+        if (firsts[`stop${STOP_PCT}`] == null && p.l <= entry * (1 - STOP_PCT / 100)) firsts[`stop${STOP_PCT}`] = k * MIN;
+        last = p.c;
+        lastAt = k * MIN;
+      }
+      if (last != null) {
+        await updateSignal(id, { last, lastAt, peak, peakAt, min, minAt, firsts, done }).catch((e) => err("outcome", e));
       } else if (done) {
         await updateSignal(id, { last: Number(s.entry_price), lastAt: m * MIN, peak: Number(s.peak_price), peakAt: null, min: Number(s.min_price), minAt: null, firsts: (s.firsts as Record<string, number>) ?? {}, done: true }).catch((e) => err("outcome", e));
       }
@@ -685,7 +714,7 @@ async function processMinute(m: number, data: Map<string, CoinMin>, gaps: Set<st
     step("detect");
     await saveSignals(sigs);
     step("saveSignals");
-    await trackOutcomes(m);
+    startOutcomes(m);
     step("outcomes");
     if (!cgDailyBusy) {
       cgDailyBusy = true;
