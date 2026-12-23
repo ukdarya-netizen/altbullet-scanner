@@ -1602,6 +1602,8 @@ export async function backfillPatternDecisionTrajectories(): Promise<number> {
   return written;
 }
 
+let lowValueRequeueRestUntil = 0;
+
 export async function classifyUnfillablePatternDecisionTrajectories(): Promise<{
   missingEntryPrice: number;
   duplicateOpportunity: number;
@@ -1641,7 +1643,14 @@ export async function classifyUnfillablePatternDecisionTrajectories(): Promise<{
   // Owner policy (2026-10-10): every priced decision of a trajectory pattern
   // gets a full price path. Rows earlier demoted as "low value" since the
   // cutoff are re-queued gradually instead of being demoted.
-  const lowValue = await db.execute(sql`
+  // Owner 2026-12-23: the only query of the bot that hit the 20 s DB timeout (12 of 12 timeouts in 2 h, production
+  // logs): with no row left to re-queue it reads the whole 5.6 GB table (no index on trajectory_last_error) on every
+  // run, and its failure also skipped the «retired pattern» step below. Now: when a run re-queues nothing or times
+  // out, the step rests for 24 h; the other steps always run.
+  let lowValue: { rowCount?: number | null } = { rowCount: 0 };
+  if (Date.now() >= lowValueRequeueRestUntil) {
+    try {
+      lowValue = await db.execute(sql`
     WITH candidates AS (
       SELECT d.id
       FROM pattern_decision_snapshots d
@@ -1660,6 +1669,12 @@ export async function classifyUnfillablePatternDecisionTrajectories(): Promise<{
     FROM candidates c
     WHERE d.id = c.id
   `);
+      if ((lowValue.rowCount ?? 0) === 0) lowValueRequeueRestUntil = Date.now() + 24 * 3_600_000;
+    } catch (err) {
+      lowValueRequeueRestUntil = Date.now() + 24 * 3_600_000;
+      logger.warn({ err }, "pattern decisions: low-value re-queue timed out — resting 24 h (other steps continue)");
+    }
+  }
 
   const retired = await db.execute(sql`
     WITH candidates AS (
