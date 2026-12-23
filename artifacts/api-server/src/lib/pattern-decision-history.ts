@@ -1603,6 +1603,7 @@ export async function backfillPatternDecisionTrajectories(): Promise<number> {
 }
 
 let lowValueRequeueRestUntil = 0;
+const classifyRestUntil = { missing: 0, retired: 0 };
 
 export async function classifyUnfillablePatternDecisionTrajectories(): Promise<{
   missingEntryPrice: number;
@@ -1610,7 +1611,12 @@ export async function classifyUnfillablePatternDecisionTrajectories(): Promise<{
   lowValueReject: number;
   retiredPattern: number;
 }> {
-  const missing = await db.execute(sql`
+  // Owner 2026-12-23: every step rests 24 h after a run that changed nothing or timed out (20 s), so one slow full
+  // scan of the 5.6 GB table can no longer fail every ~40 s (78 timeouts/h from the «retired» step after c3dbe843).
+  let missing: { rowCount?: number | null } = { rowCount: 0 };
+  if (Date.now() >= classifyRestUntil.missing) {
+    try {
+      missing = await db.execute(sql`
     WITH candidates AS (
       SELECT id
       FROM pattern_decision_snapshots
@@ -1639,6 +1645,12 @@ export async function classifyUnfillablePatternDecisionTrajectories(): Promise<{
         OR d.trajectory_claim_expires_at <= now()
       )
   `);
+      if ((missing.rowCount ?? 0) === 0) classifyRestUntil.missing = Date.now() + 24 * 3_600_000;
+    } catch (err) {
+      classifyRestUntil.missing = Date.now() + 24 * 3_600_000;
+      logger.warn({ err }, "pattern decisions: missing-entry classification timed out — resting 24 h");
+    }
+  }
 
   // Owner policy (2026-10-10): every priced decision of a trajectory pattern
   // gets a full price path. Rows earlier demoted as "low value" since the
@@ -1676,7 +1688,10 @@ export async function classifyUnfillablePatternDecisionTrajectories(): Promise<{
     }
   }
 
-  const retired = await db.execute(sql`
+  let retired: { rowCount?: number | null } = { rowCount: 0 };
+  if (Date.now() >= classifyRestUntil.retired) {
+    try {
+      retired = await db.execute(sql`
     WITH candidates AS (
       SELECT d.id
       FROM pattern_decision_snapshots d
@@ -1686,7 +1701,6 @@ export async function classifyUnfillablePatternDecisionTrajectories(): Promise<{
           d.trajectory_claim_expires_at IS NULL
           OR d.trajectory_claim_expires_at <= now()
         )
-      ORDER BY d.id ASC
       LIMIT ${CLASSIFY_PER_RUN}
     )
     UPDATE pattern_decision_snapshots d
@@ -1705,6 +1719,12 @@ export async function classifyUnfillablePatternDecisionTrajectories(): Promise<{
         OR d.trajectory_claim_expires_at <= now()
       )
   `);
+      if ((retired.rowCount ?? 0) === 0) classifyRestUntil.retired = Date.now() + 24 * 3_600_000;
+    } catch (err) {
+      classifyRestUntil.retired = Date.now() + 24 * 3_600_000;
+      logger.warn({ err }, "pattern decisions: retired-pattern classification timed out — resting 24 h");
+    }
+  }
 
   return {
     missingEntryPrice: missing.rowCount ?? 0,

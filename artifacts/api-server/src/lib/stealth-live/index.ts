@@ -480,6 +480,8 @@ async function dayRoll(m: number): Promise<void> {
   }
 }
 
+let histBusy = false;
+
 async function saveTodayHist(m: number): Promise<void> {
   const today = Math.floor((m * MIN) / DAY);
   for (const [coin, keys] of exportHist(today)) await upsertDaily(coin, dayStr(today * DAY), { hist: Object.fromEntries(keys) }).catch((e) => err("hist", e));
@@ -752,7 +754,16 @@ async function processMinute(m: number, data: Map<string, CoinMin>, gaps: Set<st
     if (m % 10 === 0) recomputeBigThresholds();
     // Hourly: the book table is large now (every candidate of every pattern) and the delete scans it.
     if (m % 60 === 7) void pruneOld().catch((e) => err("prune", e));
-    if (m % 30 === 0) await saveTodayHist(m);
+    // Owner 2026-12-23: the half-hour save of today's histograms (one upsert per coin, ~530) took 270–280 s and held the
+    // minute pipeline at :00 and :30 (queue up to 5 minutes). It now runs beside the pipeline; one save at a time.
+    if (m % 30 === 0 && !histBusy) {
+      histBusy = true;
+      void saveTodayHist(m)
+        .catch((e) => err("hist", e))
+        .finally(() => {
+          histBusy = false;
+        });
+    }
     step("hist");
     if (m % 5 === 0) void cgBooks(m).catch((e) => err("cg book", e));
     // Owner 2026-12-22: large orders of Bybit / Binance through CoinGlass (llo.ts) — one coin a minute, beside the minute.
