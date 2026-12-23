@@ -7,7 +7,8 @@
  * Coins are the BingX USDT perpetuals (the bot trades there); each exchange is matched by base asset.
  * Quantities are returned in coins (contract multipliers applied), prices in USD (KRW converted for Upbit).
  */
-import { gunzipSync } from "node:zlib";
+import { gunzipSync, inflateRawSync } from "node:zlib";
+import { cpu } from "./cpu.js";
 
 export type Market = "spot" | "fut";
 export type ExId =
@@ -21,7 +22,14 @@ export type ExId =
   | "coinbase"
   | "binanceus"
   | "cryptocom"
-  | "upbit";
+  | "upbit"
+  // Owner 2026-12-22: every exchange where the coin trades — added HTX, Bitfinex, Bitstamp, BitMart, Bithumb, Hyperliquid.
+  | "htx"
+  | "bitfinex"
+  | "bitstamp"
+  | "bitmart"
+  | "bithumb"
+  | "hyperliquid";
 
 export interface Inst {
   ex: ExId;
@@ -59,6 +67,8 @@ export interface WsSpec {
   parse: (data: string | Buffer, emit: (sym: string, t: Trade) => void) => string | null;
   /** Delay after open before subscribing (Crypto.com asks for 1 s). */
   openDelayMs?: number;
+  /** A parser per connection, for feeds whose messages refer to per-connection channel ids (Bitfinex). */
+  newParser?: () => WsSpec["parse"];
 }
 
 export interface Adapter {
@@ -78,7 +88,8 @@ export async function getJson(url: string, init: RequestInit = {}, timeoutMs = 1
     signal: AbortSignal.timeout(timeoutMs),
   });
   if (!res.ok) throw new Error(`HTTP ${res.status} ${url.split("?")[0]}`);
-  return res.json();
+  const body = await res.text();
+  return cpu(`rest-json:${new URL(url).hostname}`, () => JSON.parse(body) as unknown);
 }
 
 type J = Record<string, unknown>;
@@ -828,6 +839,309 @@ const upbit: Adapter = {
   },
 };
 
+
+// ───────────────────────────────────────────────────────────────── HTX (spot + USDT-margined swaps; gzip frames)
+const htxPing = (j: J): string | null => (j.ping != null ? JSON.stringify({ pong: j.ping }) : null);
+const htxSpot: Adapter = {
+  ex: "htx",
+  market: "spot",
+  async discover(coins) {
+    const j = obj(await getJson("https://api.huobi.pro/v1/common/symbols"));
+    const best = new Map<string, Inst>();
+    for (const x of arr(j.data).map(obj)) {
+      const q = str(x["quote-currency"]).toUpperCase();
+      const coin = str(x["base-currency"]).toUpperCase();
+      if (x.state !== "online" || q !== "USDT" || !coins.has(coin)) continue;
+      best.set(coin, { ex: "htx", market: "spot", coin, sym: str(x.symbol), mult: 1, quote: "USDT" });
+    }
+    return [...best.values()];
+  },
+  ws: {
+    url: fixed("wss://api.huobi.pro/ws"),
+    perConn: 100,
+    subscribe: (syms) => syms.map((s) => JSON.stringify({ sub: `market.${s}.trade.detail`, id: nextId() })),
+    parse(d, emit) {
+      const j = parseJson(gunzipText(d));
+      if (!j || Array.isArray(j)) return null;
+      const pong = htxPing(j);
+      if (pong) return pong;
+      const ch = str(j.ch);
+      if (!ch.endsWith(".trade.detail")) return null;
+      const sym = ch.split(".")[1]!;
+      for (const t of arr(obj(j.tick).data).map(obj)) {
+        const price = num(t.price);
+        const qty = num(t.amount);
+        if (price > 0 && qty > 0) emit(sym, { ts: num(t.ts) || Date.now(), price, qty, buy: t.direction === "buy" });
+      }
+      return null;
+    },
+  },
+  async depth(inst) {
+    const t = obj(obj(await getJson(`https://api.huobi.pro/market/depth?symbol=${inst.sym}&type=step0`)).tick);
+    return { bids: levels(t.bids), asks: levels(t.asks) };
+  },
+};
+const htxFut: Adapter = {
+  ex: "htx",
+  market: "fut",
+  async discover(coins) {
+    const j = obj(await getJson("https://api.hbdm.com/linear-swap-api/v1/swap_contract_info?business_type=swap"));
+    return arr(j.data)
+      .map(obj)
+      .filter((x) => num(x.contract_status) === 1 && str(x.contract_code).endsWith("-USDT") && coins.has(str(x.symbol).toUpperCase()))
+      .map((x) => ({ ex: "htx", market: "fut", coin: str(x.symbol).toUpperCase(), sym: str(x.contract_code), mult: num(x.contract_size) || 1, quote: "USDT" }) as Inst);
+  },
+  ws: {
+    url: fixed("wss://api.hbdm.com/linear-swap-ws"),
+    perConn: 100,
+    subscribe: (syms) => syms.map((s) => JSON.stringify({ sub: `market.${s}.trade.detail`, id: nextId() })),
+    parse(d, emit) {
+      const j = parseJson(gunzipText(d));
+      if (!j || Array.isArray(j)) return null;
+      const pong = htxPing(j);
+      if (pong) return pong;
+      const ch = str(j.ch);
+      if (!ch.endsWith(".trade.detail")) return null;
+      const sym = ch.split(".")[1]!;
+      for (const t of arr(obj(j.tick).data).map(obj)) {
+        const price = num(t.price);
+        // «quantity» is in coins; «amount» in contracts (× contract size, applied by the feed through mult when emitted
+        // as contracts) — the coin quantity is used when present, converted back to contracts for one code path.
+        const coinsQty = num(t.quantity);
+        const contracts = num(t.amount);
+        const qty = coinsQty > 0 ? coinsQty / (contractSize.get(sym) || 1) : contracts;
+        if (price > 0 && qty > 0) emit(sym, { ts: num(t.ts) || Date.now(), price, qty, buy: t.direction === "buy" });
+      }
+      return null;
+    },
+  },
+  async depth(inst) {
+    const t = obj(obj(await getJson(`https://api.hbdm.com/linear-swap-ex/market/depth?contract_code=${inst.sym}&type=step0`)).tick);
+    return { bids: levels(t.bids, inst.mult), asks: levels(t.asks, inst.mult) };
+  },
+};
+/** HTX swap contract sizes (coin quantity → contracts for the trade path). */
+const contractSize = new Map<string, number>();
+const htxFutDiscover = htxFut.discover;
+htxFut.discover = async (coins) => {
+  const list = await htxFutDiscover(coins);
+  for (const i of list) contractSize.set(i.sym, i.mult);
+  return list;
+};
+
+// ───────────────────────────────────────────────────────────────── Bitfinex (channel ids per connection)
+const bitfinex: Adapter = {
+  ex: "bitfinex",
+  market: "spot",
+  async discover(coins) {
+    const j = arr(await getJson("https://api-pub.bitfinex.com/v2/conf/pub:list:pair:exchange"));
+    const pairs = arr(j[0]).map(str);
+    const best = new Map<string, Inst>();
+    for (const p of pairs) {
+      // «BTCUSD», «TESTA:TESTB» for long names; Bitfinex calls USDT «UST».
+      const [b, q] = p.includes(":") ? (p.split(":") as [string, string]) : [p.slice(0, -3), p.slice(-3)];
+      const quote = q === "USD" ? "USD" : q === "UST" ? "USDT" : null;
+      if (!quote || !coins.has(b)) continue;
+      if (!best.has(b) || quote === "USD") best.set(b, { ex: "bitfinex", market: "spot", coin: b, sym: `t${p}`, mult: 1, quote });
+    }
+    return [...best.values()];
+  },
+  ws: {
+    url: fixed("wss://api-pub.bitfinex.com/ws/2"),
+    // Bitfinex allows 25 public channel subscriptions a connection.
+    perConn: 24,
+    subscribe: (syms) => syms.map((s) => JSON.stringify({ event: "subscribe", channel: "trades", symbol: s })),
+    ping: { msg: () => JSON.stringify({ event: "ping", cid: Date.now() }), everyMs: 30_000 },
+    parse: () => null,
+    newParser: () => {
+      const chans = new Map<number, string>();
+      return (d, emit) => {
+        const j = parseJson(text(d));
+        if (!j) return null;
+        if (!Array.isArray(j)) {
+          if (j.event === "subscribed" && j.channel === "trades") chans.set(num(j.chanId), str(j.symbol));
+          return null;
+        }
+        const sym = chans.get(num(j[0]));
+        // [chanId, "te", [id, mts, amount, price]] — amount > 0 the taker bought.
+        if (!sym || j[1] !== "te" || !Array.isArray(j[2])) return null;
+        const [, mts, amount, price] = j[2] as number[];
+        const qty = Math.abs(num(amount));
+        if (num(price) > 0 && qty > 0) emit(sym, { ts: num(mts) || Date.now(), price: num(price), qty, buy: num(amount) > 0 });
+        return null;
+      };
+    },
+  },
+  async depth(inst) {
+    const j = arr(await getJson(`https://api-pub.bitfinex.com/v2/book/${inst.sym}/P0?len=100`));
+    const bids: Level[] = [];
+    const asks: Level[] = [];
+    for (const l of j) {
+      if (!Array.isArray(l)) continue;
+      const p = num(l[0]);
+      const amount = num(l[2]);
+      if (!(p > 0) || !amount) continue;
+      (amount > 0 ? bids : asks).push([p, Math.abs(amount)]);
+    }
+    return { bids, asks };
+  },
+};
+
+// ───────────────────────────────────────────────────────────────── Bitstamp
+const bitstamp: Adapter = {
+  ex: "bitstamp",
+  market: "spot",
+  async discover(coins) {
+    const j = arr(await getJson("https://www.bitstamp.net/api/v2/trading-pairs-info/"));
+    const best = new Map<string, Inst>();
+    for (const x of j.map(obj)) {
+      const [b, q] = str(x.name).split("/");
+      if (x.trading !== "Enabled" || !b || !(q === "USD" || q === "USDT") || !coins.has(b)) continue;
+      if (!best.has(b) || q === "USD") best.set(b, { ex: "bitstamp", market: "spot", coin: b, sym: str(x.url_symbol), mult: 1, quote: q as "USD" | "USDT" });
+    }
+    return [...best.values()];
+  },
+  ws: {
+    url: fixed("wss://ws.bitstamp.net"),
+    perConn: 100,
+    subscribe: (syms) => syms.map((s) => JSON.stringify({ event: "bts:subscribe", data: { channel: `live_trades_${s}` } })),
+    ping: { msg: () => JSON.stringify({ event: "bts:heartbeat" }), everyMs: 30_000 },
+    parse(d, emit) {
+      const j = parseJson(text(d));
+      if (!j || Array.isArray(j) || j.event !== "trade") return null;
+      const t = obj(j.data);
+      const sym = str(j.channel).replace("live_trades_", "");
+      const price = num(t.price);
+      const qty = num(t.amount);
+      // type 0 = buy (the taker bought), 1 = sell.
+      if (price > 0 && qty > 0) emit(sym, { ts: Math.floor(num(t.microtimestamp) / 1000) || Date.now(), price, qty, buy: num(t.type) === 0 });
+      return null;
+    },
+  },
+  async depth(inst) {
+    const d = obj(await getJson(`https://www.bitstamp.net/api/v2/order_book/${inst.sym}/`));
+    return { bids: levels(d.bids), asks: levels(d.asks) };
+  },
+};
+
+// ───────────────────────────────────────────────────────────────── BitMart (spot; binary frames are raw deflate)
+const bitmart: Adapter = {
+  ex: "bitmart",
+  market: "spot",
+  async discover(coins) {
+    const j = obj(obj(await getJson("https://api-cloud.bitmart.com/spot/v1/symbols/details")).data);
+    const best = new Map<string, Inst>();
+    for (const x of arr(j.symbols).map(obj)) {
+      const coin = str(x.base_currency);
+      if (x.trade_status !== "trading" || str(x.quote_currency) !== "USDT" || !coins.has(coin)) continue;
+      best.set(coin, { ex: "bitmart", market: "spot", coin, sym: str(x.symbol), mult: 1, quote: "USDT" });
+    }
+    return [...best.values()];
+  },
+  ws: {
+    url: fixed("wss://ws-manager-compress.bitmart.com/api?protocol=1.1"),
+    // 115 channels a connection, ≤ 20 topics a message, ≤ 100 messages per 10 s.
+    perConn: 100,
+    subscribe: (syms) => chunks(syms, 20).map((c) => JSON.stringify({ op: "subscribe", args: c.map((s) => `spot/trade:${s}`) })),
+    ping: { msg: () => "ping", everyMs: 15_000 },
+    parse(d, emit) {
+      const s = typeof d === "string" ? d : inflateRawSync(d).toString("utf8");
+      const j = parseJson(s);
+      if (!j || Array.isArray(j) || j.table !== "spot/trade") return null;
+      for (const t of arr(j.data).map(obj)) {
+        const price = num(t.price);
+        const qty = num(t.size);
+        if (price > 0 && qty > 0) emit(str(t.symbol), { ts: num(t.ms_t) || num(t.s_t) * 1000 || Date.now(), price, qty, buy: t.side === "buy" });
+      }
+      return null;
+    },
+  },
+  async depth(inst) {
+    const d = obj(obj(await getJson(`https://api-cloud.bitmart.com/spot/quotation/v3/books?symbol=${inst.sym}&limit=50`)).data);
+    return { bids: levels(d.bids), asks: levels(d.asks) };
+  },
+};
+
+// ───────────────────────────────────────────────────────────────── Bithumb (KRW; the v1 API has Upbit's format)
+const bithumb: Adapter = {
+  ex: "bithumb",
+  market: "spot",
+  async discover(coins) {
+    const j = arr(await getJson("https://api.bithumb.com/v1/market/all"));
+    return j
+      .map(obj)
+      .map((x) => str(x.market))
+      .filter((m) => m.startsWith("KRW-") && coins.has(m.slice(4)))
+      .map((m) => ({ ex: "bithumb", market: "spot", coin: m.slice(4), sym: m, mult: 1, quote: "KRW" }) as Inst);
+  },
+  ws: {
+    url: fixed("wss://ws-api.bithumb.com/websocket/v1"),
+    // From 29.12.2026 Bithumb allows at most 250 codes a session.
+    perConn: 200,
+    subscribe: (syms) => [JSON.stringify([{ ticket: `stealth-${nextId()}` }, { type: "trade", codes: syms }])],
+    ping: { msg: () => "PING", everyMs: 60_000 },
+    parse(d, emit) {
+      const j = parseJson(text(d));
+      if (!j || Array.isArray(j) || j.type !== "trade") return null;
+      const price = num(j.trade_price);
+      const qty = num(j.trade_volume);
+      if (price > 0 && qty > 0) emit(str(j.code), { ts: num(j.trade_timestamp) || Date.now(), price, qty, buy: j.ask_bid === "BID" });
+      return null;
+    },
+  },
+  async depth(inst) {
+    const j = arr(await getJson(`https://api.bithumb.com/v1/orderbook?markets=${inst.sym}`));
+    const units = arr(obj(j[0]).orderbook_units).map(obj);
+    return {
+      bids: units.map((u) => [num(u.bid_price), num(u.bid_size)] as Level).filter((l) => l[0] > 0 && l[1] > 0),
+      asks: units.map((u) => [num(u.ask_price), num(u.ask_size)] as Level).filter((l) => l[0] > 0 && l[1] > 0),
+    };
+  },
+};
+
+// ───────────────────────────────────────────────────────────────── Hyperliquid (perpetuals, USDC)
+const hlInfo = (body: unknown) =>
+  getJson("https://api.hyperliquid.xyz/info", { method: "POST", body: JSON.stringify(body), headers: { "Content-Type": "application/json" } });
+const hyperliquid: Adapter = {
+  ex: "hyperliquid",
+  market: "fut",
+  async discover(coins) {
+    const j = obj(await hlInfo({ type: "meta" }));
+    const out: Inst[] = [];
+    for (const x of arr(j.universe).map(obj)) {
+      if (x.isDelisted === true) continue;
+      const name = str(x.name);
+      // «kPEPE» = 1000 PEPE, the same unit as BingX «1000PEPE».
+      const coin = name.startsWith("k") && /^k[A-Z0-9]+$/.test(name) ? `1000${name.slice(1)}` : name;
+      if (!coins.has(coin)) continue;
+      out.push({ ex: "hyperliquid", market: "fut", coin, sym: name, mult: 1, quote: "USDC" });
+    }
+    return out;
+  },
+  ws: {
+    url: fixed("wss://api.hyperliquid.xyz/ws"),
+    perConn: 200,
+    subscribe: (syms) => syms.map((s) => JSON.stringify({ method: "subscribe", subscription: { type: "trades", coin: s } })),
+    ping: { msg: () => JSON.stringify({ method: "ping" }), everyMs: 50_000 },
+    parse(d, emit) {
+      const j = parseJson(text(d));
+      if (!j || Array.isArray(j) || j.channel !== "trades") return null;
+      for (const t of arr(j.data).map(obj)) {
+        const price = num(t.px);
+        const qty = num(t.sz);
+        // side «B» = the taker bought, «A» = sold.
+        if (price > 0 && qty > 0) emit(str(t.coin), { ts: num(t.time) || Date.now(), price, qty, buy: t.side === "B" });
+      }
+      return null;
+    },
+  },
+  async depth(inst) {
+    const j = obj(await hlInfo({ type: "l2Book", coin: inst.sym }));
+    const lv = arr(j.levels);
+    return { bids: levels(lv[0], 1, "px", "sz"), asks: levels(lv[1], 1, "px", "sz") };
+  },
+};
+
 export const ADAPTERS: Adapter[] = [
   bingxFut,
   bingxSpot,
@@ -847,6 +1161,13 @@ export const ADAPTERS: Adapter[] = [
   binanceUs,
   cryptoCom,
   upbit,
+  htxFut,
+  htxSpot,
+  bitfinex,
+  bitstamp,
+  bitmart,
+  bithumb,
+  hyperliquid,
 ];
 
 /** Price in USD for an instrument quote (USDT / USDC taken as USD; KRW converted). NaN while the KRW rate is unknown. */
@@ -1001,6 +1322,45 @@ export const KLINES: Record<string, (inst: Inst) => Promise<K[]>> = {
       to = str(rows[rows.length - 1]!.candle_date_time_utc).replace("T", " ");
     }
     return closedOnly(out);
+  },
+  // Owner 2026-12-22: the new exchanges, so their share is in the start norm of a new coin too.
+  "htx|spot": async (i) => {
+    const rows = arr(obj(await getJson(`https://api.huobi.pro/market/history/kline?period=1min&size=1440&symbol=${i.sym}`)).data).map(obj);
+    return closedOnly(rows.map((x) => [num(x.id) * 1000, num(x.vol), num(x.close)] as K).sort((a, b) => a[0] - b[0]));
+  },
+  "htx|fut": async (i) => {
+    const rows = arr(obj(await getJson(`https://api.hbdm.com/linear-swap-ex/market/history/kline?contract_code=${i.sym}&period=1min&size=1440`)).data).map(obj);
+    return closedOnly(rows.map((x) => [num(x.id) * 1000, num(x.trade_turnover), num(x.close)] as K).sort((a, b) => a[0] - b[0]));
+  },
+  "bitfinex|spot": async (i) => {
+    const rows = arr(await getJson(`https://api-pub.bitfinex.com/v2/candles/trade:1m:${i.sym}/hist?limit=1440`));
+    return closedOnly(rows.map((x) => { const a = arr(x); return [num(a[0]), num(a[5]) * num(a[2]), num(a[2])] as K; }).sort((a, b) => a[0] - b[0]));
+  },
+  "bitstamp|spot": async (i) => {
+    const rows = arr(obj(obj(await getJson(`https://www.bitstamp.net/api/v2/ohlc/${i.sym}/?step=60&limit=1000`)).data).ohlc).map(obj);
+    return closedOnly(rows.map((x) => [num(x.timestamp) * 1000, num(x.volume) * num(x.close), num(x.close)] as K).sort((a, b) => a[0] - b[0]));
+  },
+  "bitmart|spot": async (i) => {
+    const rows = arr(obj(await getJson(`https://api-cloud.bitmart.com/spot/quotation/v3/lite-klines?symbol=${i.sym}&step=1&limit=200`)).data);
+    return closedOnly(rows.map((x) => { const a = arr(x); return [secOrMs(a[0]), num(a[6]), num(a[4])] as K; }).sort((a, b) => a[0] - b[0]));
+  },
+  "bithumb|spot": async (i) => {
+    const rate = krwPerUsd;
+    if (!(rate > 0)) return [];
+    const out: K[] = [];
+    let to = "";
+    for (let p = 0; p < 2; p++) {
+      const rows = arr(await getJson(`https://api.bithumb.com/v1/candles/minutes/1?market=${i.sym}&count=200${to ? `&to=${encodeURIComponent(to)}` : ""}`)).map(obj);
+      if (!rows.length) break;
+      for (const x of rows) out.push([Date.parse(`${str(x.candle_date_time_utc)}Z`), num(x.candle_acc_trade_price) / rate, num(x.trade_price) / rate]);
+      to = str(rows[rows.length - 1]!.candle_date_time_utc).replace("T", " ");
+    }
+    return closedOnly(out.sort((a, b) => a[0] - b[0]));
+  },
+  "hyperliquid|fut": async (i) => {
+    const end = Date.now();
+    const rows = arr(await hlInfo({ type: "candleSnapshot", req: { coin: i.sym, interval: "1m", startTime: end - 1440 * 60_000, endTime: end } })).map(obj);
+    return closedOnly(rows.map((x) => [num(x.t), num(x.v) * num(x.c), num(x.c)] as K).sort((a, b) => a[0] - b[0]));
   },
 };
 

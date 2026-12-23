@@ -11,6 +11,7 @@
  *                no multi-hour wait; later restarts warm the ring from the table.
  * Minute processing is queued: a slow minute never loses the next one. Not started in development.
  */
+import { createHash } from "node:crypto";
 import { db, pool } from "@workspace/db";
 import { sql } from "drizzle-orm";
 import { logger } from "../logger.js";
@@ -37,6 +38,7 @@ import { setBookNormProvider } from "../book/snapshot-local.js";
 import { liveStatus, marketStatus, memStage } from "../book/lite-books.js";
 import { cgBookStats } from "../book/coinglass-books.js";
 import { runBybitArchiveNight, archiveStatus } from "./archive-bybit.js";
+import { ADAPTERS } from "./exchanges.js";
 import {
   pushMinute,
   setOi,
@@ -120,6 +122,7 @@ export interface LiveStatus {
   book: BookStats & { coins: number; rows: number; at: number | null; ms: number };
   /** Binance heatmap / Bybit bands through CoinGlass for the candidates (every 5 min; 24 h back for new ones). */
   cgBook: { coins: number; rows: number; backfilled: number; at: number | null };
+  normSince?: number | null;
   cg: { coins: number; ok: number; at: number | null };
   /** Coins whose book is recorded every minute and why (owner 2026-12-21: every candidate of every pattern and every open trade). */
   watch: { positions: number; stealth: number; candidates: number; total: number; candidatesAt: number | null; live?: number; restPerMinute?: number; rssMb?: number };
@@ -302,7 +305,27 @@ function setQuiet(coin: string, list: { day: string; v: number }[]): void {
   quiet.set(coin, { quiet: med != null ? y.v < med : null, yesterdayUsd: Math.round(y.v), median20Usd: med != null ? Math.round(med) : null, days: Math.min(20, sorted.length - 1) });
 }
 
+/**
+ * Owner 2026-12-22: the norms are comparable with the live turnover only over the same set of exchanges. When the
+ * set changes (new adapters), the time of the change is kept (marker `stealth_live_exchanges:<set hash>`): daily
+ * norms of days before it and minutes before it are not used — the norm is rebuilt from candles of every exchange and
+ * the live minutes (no false «×N turnover» from exchanges the old norm did not have).
+ */
+let normSince = 0;
+async function loadNormSince(): Promise<void> {
+  const set = ADAPTERS.map((a) => `${a.ex}/${a.market}`).sort().join(",");
+  const name = `stealth_live_exchanges:${createHash("sha1").update(set).digest("hex").slice(0, 12)}`;
+  await db.execute(sql`CREATE TABLE IF NOT EXISTS neon_recalc_markers (name text PRIMARY KEY, applied_at timestamptz NOT NULL DEFAULT now())`);
+  await db.execute(sql`INSERT INTO neon_recalc_markers (name) VALUES (${name}) ON CONFLICT (name) DO NOTHING`);
+  const r = (await db.execute(sql`SELECT applied_at FROM neon_recalc_markers WHERE name = ${name}`)) as unknown as { rows: { applied_at: Date | string }[] };
+  normSince = r.rows[0] ? new Date(r.rows[0].applied_at).getTime() : 0;
+  st.normSince = normSince || null;
+}
+/** First UTC day fully on the current exchange set. */
+const firstFullDay = () => Math.ceil(normSince / DAY) * DAY;
+
 async function warmFromDb(): Promise<void> {
+  await loadNormSince().catch((e) => err("norm since", e));
   const rows = await loadDaily(dayStr(Date.now() - 25 * DAY));
   const today = Math.floor(Date.now() / DAY);
   const cg = new Map<string, { day: string; v: number }[]>();
@@ -312,7 +335,7 @@ async function warmFromDb(): Promise<void> {
     const dIdx = Math.floor(Date.parse(day) / DAY);
     // direct_minute_median holds the trimmed mean minute (see detect.ts) — the column name is historical.
     const mean = Number(r.direct_minute_median);
-    if (Number.isFinite(mean) && mean > 0) dailyMeans.set(coin, [...(dailyMeans.get(coin) ?? []), mean].slice(-20));
+    if (Number.isFinite(mean) && mean > 0 && dIdx * DAY >= firstFullDay()) dailyMeans.set(coin, [...(dailyMeans.get(coin) ?? []), mean].slice(-20));
     if (r.cg_spot_usd != null || r.cg_fut_usd != null) cg.set(coin, [...(cg.get(coin) ?? []), { day, v: (Number(r.cg_spot_usd) || 0) + (Number(r.cg_fut_usd) || 0) }]);
     if (r.hist && today - dIdx <= 3) importHist(dIdx, r.hist as Record<string, number[]>);
   }
@@ -322,7 +345,7 @@ async function warmFromDb(): Promise<void> {
   // The DB can be slow (23.12: «Query read timeout» every minute): without the buckets the norms come from the daily
   // values and the live minutes; the ring below is loaded either way.
   try {
-    for (const b of await loadHourBuckets(25)) {
+    for (const b of await loadHourBuckets(25, normSince)) {
       const top = Array.isArray(b.top) ? (b.top as unknown[]).map(Number).filter(Number.isFinite) : [];
       loadBucket(String(b.coin), Number(b.h), {
         cnt: Number(b.cnt) || 0,
@@ -451,7 +474,7 @@ async function dayRoll(m: number): Promise<void> {
       trades: rn ? Math.round(rn.tradesSum) : null,
       hist: hists.get(coin) ? Object.fromEntries(hists.get(coin)!) : null,
     }).catch((e) => err("daily", e));
-    if (rn && rn.minuteUsd > 0) dailyMeans.set(coin, [...(dailyMeans.get(coin) ?? []), rn.minuteUsd].slice(-20));
+    if (rn && rn.minuteUsd > 0 && yesterday * DAY >= firstFullDay()) dailyMeans.set(coin, [...(dailyMeans.get(coin) ?? []), rn.minuteUsd].slice(-20));
   }
 }
 
