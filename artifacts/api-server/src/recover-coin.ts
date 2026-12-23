@@ -94,9 +94,10 @@ for (const market of ["fut", "spot"] as const) {
     await save(
       `binance_book_${market}`,
       books.map((b) => {
-        const bb = b.bids?.[0]?.[0] ?? 0;
-        const ba = b.asks?.[0]?.[0] ?? 0;
-        const mid = bb > 0 && ba > 0 ? (bb + ba) / 2 : bb || ba;
+        // Heatmap levels are not sorted best-first: the best bid is the highest, the best ask the lowest.
+        const bb = Math.max(0, ...(b.bids ?? []).map((l) => l[0]));
+        const ba = Math.min(Infinity, ...(b.asks ?? []).map((l) => l[0]));
+        const mid = bb > 0 && ba < Infinity ? (bb + ba) / 2 : bb || (ba < Infinity ? ba : 0);
         const near = (l: [number, number][] | undefined) => (l ?? []).filter(([p]) => mid > 0 && Math.abs(p / mid - 1) <= 0.1);
         return { t: b.at, mid, bids: near(b.bids as [number, number][]), asks: near(b.asks as [number, number][]) };
       }),
