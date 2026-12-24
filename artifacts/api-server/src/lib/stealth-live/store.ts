@@ -238,27 +238,41 @@ export async function loadRecentMinutes(minutes: number): Promise<Record<string,
  * out): minutes, turnover sums, trades and the 15 largest minute totals — not 1.7 M rows into the recorder's memory.
  */
 export async function loadHourBuckets(hours: number, sinceMs = 0): Promise<Record<string, unknown>[]> {
-  const r = (await db.execute(sql`
-    WITH m AS (
-      SELECT coin, minute_at,
-        sum(buy_usd + sell_usd) AS tot,
-        sum(CASE WHEN market = 'spot' THEN buy_usd + sell_usd ELSE 0 END) AS spot,
-        sum(CASE WHEN market = 'spot' THEN 0 ELSE buy_usd + sell_usd END) AS fut,
-        sum(n) AS n,
-        bool_or(COALESCE(by_ex ? '_gap', false)) AS gap
-      FROM stealth_live_minutes
-      WHERE minute_at >= date_trunc('hour', now()) - make_interval(hours => ${hours})
-        AND minute_at >= ${new Date(sinceMs).toISOString()}::timestamptz
-      GROUP BY coin, minute_at
-    ), r AS (
-      SELECT coin, tot, spot, fut, n, date_trunc('hour', minute_at) AS hr,
-        row_number() OVER (PARTITION BY coin, date_trunc('hour', minute_at) ORDER BY tot DESC) AS rn
-      FROM m WHERE NOT gap
-    )
-    SELECT coin, extract(epoch from hr) * 1000 AS h, count(*)::int AS cnt, sum(tot) AS sum, sum(spot) AS spot, sum(fut) AS fut,
-      sum(n) AS n, array_agg(tot) FILTER (WHERE rn <= 15) AS top
-    FROM r GROUP BY coin, hr`)) as unknown as Rows;
-  return r.rows;
+  // Owner 2026-12-24: one query over 25 h of minutes (~2 M rows) hit the 20 s DB timeout at the warm start (08:47 UTC),
+  // and the 24 h norms then started empty. Now one hour per query; a failed hour is skipped, the others still load.
+  const HOUR = 3_600_000;
+  const top = Math.floor(Date.now() / HOUR) * HOUR;
+  const out: Record<string, unknown>[] = [];
+  for (let h = top - hours * HOUR; h <= top; h += HOUR) {
+    const from = Math.max(h, sinceMs);
+    if (from >= h + HOUR) continue;
+    try {
+      const r = (await db.execute(sql`
+        WITH m AS (
+          SELECT coin, minute_at,
+            sum(buy_usd + sell_usd) AS tot,
+            sum(CASE WHEN market = 'spot' THEN buy_usd + sell_usd ELSE 0 END) AS spot,
+            sum(CASE WHEN market = 'spot' THEN 0 ELSE buy_usd + sell_usd END) AS fut,
+            sum(n) AS n,
+            bool_or(COALESCE(by_ex ? '_gap', false)) AS gap
+          FROM stealth_live_minutes
+          WHERE minute_at >= ${new Date(from).toISOString()}::timestamptz
+            AND minute_at < ${new Date(h + HOUR).toISOString()}::timestamptz
+          GROUP BY coin, minute_at
+        ), r AS (
+          SELECT coin, tot, spot, fut, n,
+            row_number() OVER (PARTITION BY coin ORDER BY tot DESC) AS rn
+          FROM m WHERE NOT gap
+        )
+        SELECT coin, ${h}::float8 AS h, count(*)::int AS cnt, sum(tot) AS sum, sum(spot) AS spot, sum(fut) AS fut,
+          sum(n) AS n, array_agg(tot) FILTER (WHERE rn <= 15) AS top
+        FROM r GROUP BY coin`)) as unknown as Rows;
+      out.push(...r.rows);
+    } catch {
+      // this hour stays out of the warm start; it is rebuilt from live minutes only if still inside the 24 h window
+    }
+  }
+  return out;
 }
 
 export async function insertSignal(s: {
