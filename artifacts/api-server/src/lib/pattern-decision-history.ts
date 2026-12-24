@@ -1479,8 +1479,22 @@ export async function claimPatternDecisionTrajectories(
   `);
   return { claimToken, candidates: candidates.rows };
 }
+// Owner 2026-12-24: after the classify steps stopped failing, the claim query below became the bot's only 20 s DB
+// timeout (48 an hour, about once a minute). Until it is rebuilt from a measured plan, a timed-out claim pauses the
+// backfill for 30 min instead of hitting the 5.6 GB table again on the next run.
+let claimRestUntil = 0;
+
 export async function backfillPatternDecisionTrajectories(): Promise<number> {
-  const { claimToken, candidates } = await claimPatternDecisionTrajectories();
+  if (Date.now() < claimRestUntil) return 0;
+  let claimed: PatternTrajectoryClaim;
+  try {
+    claimed = await claimPatternDecisionTrajectories();
+  } catch (err) {
+    claimRestUntil = Date.now() + 30 * 60_000;
+    logger.warn({ err }, "pattern decisions: trajectory claim timed out — backfill paused 30 min");
+    return 0;
+  }
+  const { claimToken, candidates } = claimed;
   let written = 0;
   for (let cursor = 0; cursor < candidates.length; cursor += CONCURRENCY) {
     const batch = candidates.slice(cursor, cursor + CONCURRENCY);
