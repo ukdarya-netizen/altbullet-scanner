@@ -55,6 +55,7 @@ import {
 } from "./lib/watcher.js";
 import { repairImpulseRunnerCanonicalAccounting } from "./lib/impulse-runner-accounting-repair.js";
 import { reclassifyDecember2026ClosedStopLosses } from "./lib/december-2026-stop-loss-reclassification.js";
+import { deleteUselessTrackedSignal } from "./lib/useless-signal-deletion.js";
 import { backfillOpenStealthBreakoutVolume } from "./lib/stealth-open-breakout-volume-backfill.js";
 import { startRangeDeviationFollowup } from "./lib/range-deviation-followup.js";
 import {
@@ -5547,6 +5548,14 @@ app.listen(port, async (err) => {
         "Invalid Stealth quiet-zone deletion correction failed — scanner will not start",
       );
       process.exit(1);
+    }
+    try {
+      await deleteUselessTrackedSignal();
+    } catch (err) {
+      logger.error(
+        { err },
+        "USELESS tracked-signal deletion correction failed; tracker remains unchanged",
+      );
     }
   }
   try {
