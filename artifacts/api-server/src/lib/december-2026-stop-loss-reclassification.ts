@@ -1,7 +1,9 @@
 import { pool } from "@workspace/db";
 import { logger } from "./logger.js";
+
 const REASON = "owner_december_2026_stop_losses_removed_from_statistics";
 const AUDIT_KEY = "december2026StopLossExclusion";
+
 type Target = {
   id: number;
   signalId: number;
@@ -9,6 +11,7 @@ type Target = {
   pattern: string;
   closedAtUtc: string;
 };
+
 // Exact production rows observed before this correction was prepared. The
 // fixed identity list means later December stop losses are not included.
 const TARGETS: readonly Target[] = [
@@ -90,6 +93,7 @@ const TARGETS: readonly Target[] = [
     closedAtUtc: "2026-12-20 08:01:40.520",
   },
 ];
+
 type ProductionRow = {
   id: number;
   signal_id: number | null;
@@ -103,6 +107,7 @@ type ProductionRow = {
   core_closed_at: Date | null;
   core_pnl_percent: number | null;
 };
+
 /**
  * Remove the reviewed, already-closed December stop losses from both strategy
  * statistics and the personal calculator. Source signal rows remain untouched;
@@ -110,6 +115,7 @@ type ProductionRow = {
  */
 export async function reclassifyDecember2026ClosedStopLosses(): Promise<number> {
   if (process.env.NODE_ENV !== "production") return 0;
+
   const client = await pool.connect();
   try {
     await client.query("BEGIN");
@@ -117,6 +123,7 @@ export async function reclassifyDecember2026ClosedStopLosses(): Promise<number> 
     await client.query(
       "SELECT pg_advisory_xact_lock(hashtext('december_2026_closed_stop_loss_statistics_exclusion'))",
     );
+
     const rows = (
       await client.query<ProductionRow>(
         `SELECT id, signal_id, symbol, sentiment_key, status::text AS status,
@@ -133,22 +140,26 @@ export async function reclassifyDecember2026ClosedStopLosses(): Promise<number> 
         [TARGETS.map((target) => target.id), AUDIT_KEY],
       )
     ).rows;
+
     if (rows.length !== TARGETS.length) {
       throw new Error(
         `Expected ${TARGETS.length} reviewed rows, found ${rows.length}`,
       );
     }
+
     const byId = new Map(rows.map((row) => [row.id, row]));
     const matchesIdentity = (target: Target, row: ProductionRow) =>
       row.signal_id === target.signalId &&
       row.symbol === target.symbol &&
       row.sentiment_key === target.pattern;
+
     for (const target of TARGETS) {
       const row = byId.get(target.id);
       if (!row || !matchesIdentity(target, row)) {
         throw new Error(`Reviewed tracker identity mismatch for ${target.id}`);
       }
     }
+
     const alreadyApplied = TARGETS.every((target) => {
       const row = byId.get(target.id)!;
       return (
@@ -166,6 +177,7 @@ export async function reclassifyDecember2026ClosedStopLosses(): Promise<number> 
       );
       return 0;
     }
+
     for (const target of TARGETS) {
       const row = byId.get(target.id)!;
       if (
@@ -180,6 +192,7 @@ export async function reclassifyDecember2026ClosedStopLosses(): Promise<number> 
         );
       }
     }
+
     const updated = await client.query<{ id: number }>(
       `UPDATE tracked_signals AS t
           SET decision_metrics = COALESCE(t.decision_metrics, '{}'::jsonb) ||
@@ -211,11 +224,13 @@ export async function reclassifyDecember2026ClosedStopLosses(): Promise<number> 
         RETURNING t.id`,
       [TARGETS.map((target) => target.id), REASON],
     );
+
     if (updated.rows.length !== TARGETS.length) {
       throw new Error(
         `Expected to reclassify ${TARGETS.length} rows, updated ${updated.rows.length}`,
       );
     }
+
     await client.query("COMMIT");
     logger.info(
       { count: updated.rows.length, ids: updated.rows.map((row) => row.id) },
