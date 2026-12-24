@@ -1,0 +1,25 @@
+{
+  "coin": "BABY",
+  "pct": 21.9,
+  "detectedUtc": "2026-12-24T14:08:00.000Z",
+  "lowUtc": "2026-12-24T13:14:00.000Z",
+  "windowUtc": [
+    "2026-12-22T13:14:00.000Z",
+    "2026-12-24T16:08:00.000Z"
+  ],
+  "capturedUtc": "2026-12-24T16:11:00.823Z",
+  "files": {
+    "cg_fut_taker_1m": 3054,
+    "cg_spot_taker_1m": 3054,
+    "cg_liq_1m": 3054,
+    "cg_oi_1m": 3054,
+    "binance_book_fut": 3054,
+    "binance_book_spot": 3054,
+    "bybit_bands_fut": 997,
+    "llo": 4
+  },
+  "failed": [
+    "bybit_bands_fut: CoinGlass gives the last 1000 minutes only — earlier part of the window not covered"
+  ],
+  "note": "Our own minute trades / books of this window: cab-live/<Dubai day>/<hour>/; full Bybit book and trades: cab-live/bybit-archive/<UTC day>."
+}
