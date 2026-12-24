@@ -1,6 +1,7 @@
 // Our signals with every metric as a CSV file (owner 2026-11-04: analysis on our own signals, by name).
 // «;» between columns and a decimal comma, so it opens as a table in Excel / Numbers.
 import { useState } from "react";
+import { getPatternTgLabel } from "@/lib/pattern-labels";
 import { useQuery } from "@tanstack/react-query";
 
 const API_BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -17,12 +18,6 @@ type Coverage = {
   restoreOnly?: boolean;
   restoreEnv?: string;
   loops?: Record<string, { mode: string; passes: number; lastPassAt: string | null; lastTried: number; lastWritten: number; running: boolean; lastError: string | null }>;
-};
-const NAMES: Record<string, string> = {
-  impulse_buy: "Impulse Buy",
-  stealth_breakout: "Stealth Breakout",
-  neon_support_bounce: "ABNeon",
-  liquidation_cascade: "Liquidation Cascade",
 };
 
 /** VSA and Wyckoff at the entry: how many signals already have them (restored in the background). */
@@ -54,7 +49,7 @@ function CoverageLine() {
       <p className="font-semibold">VSA, Вайкофф и параметры пробоя / IB на входе за {d.days} дней (восстанавливаются в фоне по одному сигналу: сначала IB и Stealth, потом ABNeon и LC):</p>
       {d.patterns.map((p) => (
         <p key={p.key} className="tabular-nums">
-          {NAMES[p.key] ?? p.key}: сигналов {p.total} · VSA {p.vsa} · Вайкофф {p.wyckoff}
+          {getPatternTgLabel(p.key)}: сигналов {p.total} · VSA {p.vsa} · Вайкофф {p.wyckoff}
           {p.extras !== null && p.extras !== undefined ? ` · параметры ${p.key === "impulse_buy" ? "IB" : "пробоя"} ${p.extras}` : ""}
           {p.colors !== null && p.colors !== undefined ? ` · цвета объёма 48ч ${p.colors}` : ""}
         </p>

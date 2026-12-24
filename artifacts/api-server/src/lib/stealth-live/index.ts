@@ -463,6 +463,8 @@ function refreshNorms(m: number): void {
   st.coinsWithNorm = n;
 }
 
+let dayRollBusy = false;
+
 async function dayRoll(m: number): Promise<void> {
   const yesterday = Math.floor((m * MIN) / DAY) - 1;
   const day = dayStr(yesterday * DAY);
@@ -770,7 +772,15 @@ async function processMinute(m: number, data: Map<string, CoinMin>, gaps: Set<st
     void lloStep(m, watchList(), (c) => mcaps.get(c) ?? null).catch((e) => err("llo", e));
     // 06:20 UTC: the free Bybit archive of the previous day (full book + trades) for the coins with signals.
     if (m % 1440 === 380) void runBybitArchiveNight().catch((e) => err("bybit archive", e));
-    if ((m * MIN) % DAY === 0) await dayRoll(m);
+    // Owner 2026-12-24: the day roll (one upsert per coin) held the minute pipeline 389 s at 00:00 UTC; now beside it.
+    if ((m * MIN) % DAY === 0 && !dayRollBusy) {
+      dayRollBusy = true;
+      void dayRoll(m)
+        .catch((e) => err("daily", e))
+        .finally(() => {
+          dayRollBusy = false;
+        });
+    }
     step("dayRoll");
   } catch (e) {
     step("failed");

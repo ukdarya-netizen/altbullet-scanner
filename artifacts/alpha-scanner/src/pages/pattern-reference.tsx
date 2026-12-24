@@ -56,7 +56,7 @@ const GROUPS: GroupDef[] = [
       {
         key: "stealth_breakout",
         name: getPatternTgLabel("stealth_breakout"),
-        englishName: "Stealth Breakout",
+        englishName: "",
         icon: CandlestickChart,
         accent: "text-blue-300",
         tint: "from-blue-500/15 via-blue-500/5 to-transparent",
@@ -84,7 +84,7 @@ const GROUPS: GroupDef[] = [
       {
         key: "neon_support_bounce",
         name: getPatternTgLabel("neon_support_bounce"),
-        englishName: "Neon Support",
+        englishName: "",
         icon: ShieldCheck,
         accent: "text-pink-300",
         tint: "from-pink-500/15 via-pink-500/5 to-transparent",
@@ -119,8 +119,8 @@ const GROUPS: GroupDef[] = [
     patterns: [
       {
         key: "liquidation_cascade",
-        name: "Каскад ликвидаций",
-        englishName: "Liquidation Cascade",
+        name: getPatternTgLabel("liquidation_cascade"),
+        englishName: "",
         icon: CircleDollarSign,
         accent: "text-orange-300",
         tint: "from-orange-500/15 via-orange-500/5 to-transparent",
@@ -152,8 +152,8 @@ const GROUPS: GroupDef[] = [
       },
       {
         key: "impulse_buy",
-        name: "Импульсная покупка",
-        englishName: "Impulse Buy",
+        name: getPatternTgLabel("impulse_buy"),
+        englishName: "",
         icon: Zap,
         accent: "text-cyan-300",
         tint: "from-cyan-500/15 via-cyan-500/5 to-transparent",
@@ -226,9 +226,11 @@ function PatternCard({ pattern }: { pattern: PatternDef }) {
                   </Badge>
                 ) : null}
               </div>
-              <p className="text-xs font-medium text-muted-foreground/70">
-                {pattern.englishName}
-              </p>
+              {pattern.englishName ? (
+                <p className="text-xs font-medium text-muted-foreground/70">
+                  {pattern.englishName}
+                </p>
+              ) : null}
             </div>
           </div>
           <Target

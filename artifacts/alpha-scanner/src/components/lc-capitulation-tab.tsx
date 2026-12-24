@@ -75,7 +75,7 @@ export default function LcCapitulationTab({
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center gap-2 text-xs">
-        <span className="font-medium text-orange-300">Каскад ликвидаций · Капитуляция · 1ч</span>
+        <span className="font-medium text-orange-300">Liquidation Cascade — Каскад ликвидаций · Капитуляция · 1ч</span>
         <span className="text-muted-foreground">
           ждут {counts.waiting ?? 0} · сигналов {counts.fired ?? 0} · отмен {(counts.fell_10pct ?? 0) + (counts.expired ?? 0)} · не прошли {counts.rejected ?? 0}
         </span>

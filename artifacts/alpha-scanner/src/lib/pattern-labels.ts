@@ -1,8 +1,8 @@
 // ── Canonical pattern label map ───────────────────────────────────────────────
 // Single source of truth for all pattern display names (frontend mirror).
 // Backend source: artifacts/api-server/src/lib/pattern-labels.ts
-// Format: {emoji} {Русское название} · {English name} #{sentimentKey}
-// Both files must stay in sync — update both when adding/changing patterns.
+// Format (owner 2026-12-24, the same everywhere in the interface): {emoji} {English name} — {Русское название} #{sentimentKey}
+// The backend file feeds Telegram only and keeps its own format.
 
 // ── Active patterns — currently firing in the scanner ─────────────────────────
 export const ACTIVE_PATTERN_KEYS: string[] = [
@@ -78,19 +78,19 @@ export const RETIRED_PATTERN_KEYS: string[] = [
 export const PATTERN_LABELS: Record<string, string> = {
   // ── Active and legacy-compatible labels ───────────────────────────────────
   bullish_accumulation:
-    "📊 Бычье накопление · Bullish Accum #bullish_accumulation",
-  balanced_grind: "🟡 Умеренный широкий рост · Balanced Grind #balanced_grind",
+    "📊 Bullish Accumulation — Бычье накопление #bullish_accumulation",
+  balanced_grind: "🟡 Balanced Grind — Умеренный широкий рост #balanced_grind",
   stealth_breakout: "🔵 Stealth Breakout — Пробой узкого ренджа #stealth_breakout",
   neon_support_bounce:
     "🩷 Neon Support — Отскок от поддержки #neon_support_bounce",
   price_led_momentum:
-    "💫 Цена лидирует без OI · Price Led Momentum #price_led_momentum",
-  impulse_buy: "⚡ Импульсная покупка · Impulse Buy #impulse_buy",
+    "💫 Price Led Momentum — Цена лидирует без OI #price_led_momentum",
+  impulse_buy: "⚡ Impulse Buy — Импульсная покупка #impulse_buy",
   liquidation_cascade:
-    "💥🔄 Каскад ликвидаций · Liquidation Cascade #liquidation_cascade",
-  whale_watch: "🐋 Киты на фьючерсах · Whale Futures #whale_watch",
+    "💥🔄 Liquidation Cascade — Каскад ликвидаций #liquidation_cascade",
+  whale_watch: "🐋 Whale Futures — Киты на фьючерсах #whale_watch",
   liquidation_cascade_bg:
-    "💥🔄 Каскад ликвидаций [L10·фон] · Liq Cascade Job #liquidation_cascade_bg",
+    "💥🔄 Liq Cascade Job — Каскад ликвидаций [L10·фон] #liquidation_cascade_bg",
 };
 
 export const STEALTH_PATTERN_TG_LABEL =
@@ -109,10 +109,8 @@ export function getPatternTgLabel(key: string | null | undefined): string {
   return full.split(" #")[0];
 }
 
-/** Badge label for UI — emoji + Russian name only, no English suffix, no hashtag */
+/** Badge label for UI — the same «English — Русское» name as everywhere else (owner 2026-12-24), no hashtag. */
 export function getPatternBadgeLabel(key: string | null | undefined): string {
   if (!key) return "—";
-  if (key === "stealth_breakout") return STEALTH_PATTERN_TG_LABEL;
-  const full = PATTERN_LABELS[key] ?? key;
-  return full.split(" · ")[0].split(" #")[0];
+  return getPatternTgLabel(key);
 }
