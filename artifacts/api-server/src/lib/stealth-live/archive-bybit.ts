@@ -233,9 +233,17 @@ export async function runBybitArchiveNight(now = Date.now()): Promise<void> {
     SELECT DISTINCT s.coin,
       (SELECT m.mcap_usd FROM stealth_live_minutes m WHERE m.coin = s.coin AND m.mcap_usd IS NOT NULL ORDER BY m.minute_at DESC LIMIT 1) AS mcap,
       (SELECT d.direct_minute_median FROM stealth_live_daily d WHERE d.coin = s.coin AND d.direct_minute_median IS NOT NULL ORDER BY d.day DESC LIMIT 1) AS minute_usd
-    FROM stealth_live_signals s
-    WHERE s.minute_at >= ${new Date(dayStart - DAY).toISOString()}::timestamptz
-      AND s.minute_at <  ${new Date(dayStart + 2 * DAY).toISOString()}::timestamptz`)) as unknown as Rows;
+    FROM (
+      SELECT coin FROM stealth_live_signals
+       WHERE minute_at >= ${new Date(dayStart - DAY).toISOString()}::timestamptz
+         AND minute_at <  ${new Date(dayStart + 2 * DAY).toISOString()}::timestamptz
+      UNION
+      -- Owner 2026-12-24: coins with an impulse (stealth-live/impulse.ts) that day or the next get the archive too.
+      SELECT split_part(name, ':', 2) AS coin FROM neon_recalc_markers
+       WHERE name LIKE 'impulse:%'
+         AND applied_at >= ${new Date(dayStart).toISOString()}::timestamptz
+         AND applied_at <  ${new Date(dayStart + 2 * DAY).toISOString()}::timestamptz
+    ) s`)) as unknown as Rows;
   const tmp = await fs.mkdtemp(path.join(os.tmpdir(), "bybit-archive-"));
   try {
     for (const r of sig.rows) {

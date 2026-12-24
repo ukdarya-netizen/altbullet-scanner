@@ -64,6 +64,7 @@ import {
 } from "./lib/open-range-deviation-backfill.js";
 import { runDataArchive } from "./lib/data-archive.js";
 import { runLiveArchive } from "./lib/live-archive.js";
+import { runImpulseCapture } from "./lib/impulse-capture.js";
 import { runLevelTakeTracking } from "./lib/level-takes-tracking.js";
 import { quarantineExpiredMilestoneRecipients } from "./lib/milestone-delivery-db.js";
 import { ensureAltBulletSnapshotRetrySchema } from "./lib/altbullet-snapshot-schema.js";
@@ -5461,7 +5462,11 @@ app.listen(port, async (err) => {
     // Owner 2026-12-22: Stealth live minute tables (trades, order books) go to GitHub every hour (branch data-live,
     // lib/live-archive.ts); every 5 min it pushes the ready hours, oldest first, catching up the last 49 h.
     setTimeout(() => {
-      const tick = () => void runLiveArchive().catch((err) => logger.error({ err }, "Live archive run failed"));
+      const tick = () => {
+        void runLiveArchive().catch((err) => logger.error({ err }, "Live archive run failed"));
+        // Owner 2026-12-24: CoinGlass minute data of every impulse, while CoinGlass still serves it (impulse-capture.ts).
+        void runImpulseCapture().catch((err) => logger.error({ err }, "Impulse capture run failed"));
+      };
       tick();
       setInterval(tick, 5 * 60_000).unref?.();
     }, 3 * 60_000).unref?.();

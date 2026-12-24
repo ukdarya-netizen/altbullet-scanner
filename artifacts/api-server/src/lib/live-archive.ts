@@ -41,7 +41,7 @@ const dubaiLabel = (utcMs: number) => {
 };
 
 /** Streamed gzip of JSON lines; returns the compressed bytes. */
-function gzipCollector() {
+export function gzipCollector() {
   const gz = createGzip({ level: 6 });
   const out: Buffer[] = [];
   gz.on("data", (c: Buffer) => out.push(c));
@@ -62,7 +62,7 @@ function gzipCollector() {
   };
 }
 
-const line = (r: Record<string, unknown>) =>
+export const line = (r: Record<string, unknown>) =>
   JSON.stringify(r, (_k, v) => (typeof v === "bigint" ? v.toString() : v)) + "\n";
 
 async function exportRange(
@@ -87,7 +87,7 @@ async function exportRange(
 }
 
 /** One commit on the data branch; the branch is created orphan (data only) the first time. Retries a moved ref. */
-async function pushFiles(files: { path: string; content: Buffer }[], message: string): Promise<string> {
+export async function pushFiles(files: { path: string; content: Buffer }[], message: string): Promise<string> {
   const repo = archiveRepo();
   const branch = BRANCH();
   const blobs: { path: string; mode: string; type: string; sha: string }[] = [];
@@ -132,16 +132,16 @@ async function pushFiles(files: { path: string; content: Buffer }[], message: st
  * `<marker>:done` = pushed. `<marker>` = claimed by a run; a claim older than 30 min without «done» (the process
  * died mid-export) is taken over, so a crash never loses an hour.
  */
-async function claim(marker: string): Promise<boolean> {
+export async function claim(marker: string): Promise<boolean> {
   const done = await pool.query(`SELECT 1 FROM neon_recalc_markers WHERE name = $1`, [`${marker}:done`]);
   if ((done.rowCount ?? 0) > 0) return false;
   await pool.query(`DELETE FROM neon_recalc_markers WHERE name = $1 AND applied_at < now() - interval '30 minutes'`, [marker]);
   const r = await pool.query(`INSERT INTO neon_recalc_markers (name) VALUES ($1) ON CONFLICT (name) DO NOTHING`, [marker]);
   return (r.rowCount ?? 0) > 0;
 }
-const finish = (marker: string) =>
+export const finish = (marker: string) =>
   pool.query(`INSERT INTO neon_recalc_markers (name) VALUES ($1) ON CONFLICT (name) DO NOTHING`, [`${marker}:done`]);
-const release = (marker: string) => pool.query(`DELETE FROM neon_recalc_markers WHERE name = $1`, [marker]).catch(() => null);
+export const release = (marker: string) => pool.query(`DELETE FROM neon_recalc_markers WHERE name = $1`, [marker]).catch(() => null);
 
 async function exportHour(hourStart: number): Promise<{ commit: string; rows: Record<string, number> }> {
   const { day, hour } = dubaiLabel(hourStart);
@@ -182,12 +182,15 @@ async function exportNextDay(dayStartUtc: number, via: "bybit-archive" | "coingl
   const label = new Date(dayStartUtc).toISOString().slice(0, 10);
   const gz = gzipCollector();
   let rows = 0;
-  for (let h = dayStartUtc; h < dayStartUtc + DAY; h += HOUR) {
+  // Owner 2026-12-24: one hour of the book table per query (~75k rows, every jsonb read for the «via» filter) can pass
+  // the 20 s DB timeout; 10-minute windows keep each query small.
+  const STEP = 10 * 60_000;
+  for (let h = dayStartUtc; h < dayStartUtc + DAY; h += STEP) {
     const res = await pool.query(
       `SELECT * FROM stealth_live_book_minutes
         WHERE minute_at >= $1 AND minute_at < $2 AND extra->>'via' = $3
         ORDER BY minute_at, coin, market, ex`,
-      [new Date(h), new Date(h + HOUR), via],
+      [new Date(h), new Date(h + STEP), via],
     );
     if (res.rows.length === 0) continue;
     let chunk = "";

@@ -164,7 +164,7 @@ export function startRecorder(): void {
       .then((r) => {
         const s = (r.status ?? {}) as Record<string, unknown>;
         logger.info(
-          { health: s.health, watch: s.watch, book: s.book, liveBooks: s.liveBooks, cgBook: s.cgBook, largeOrders: s.largeOrders, errors: Array.isArray(s.errors) ? s.errors.slice(-5) : s.errors },
+          { health: s.health, watch: s.watch, book: s.book, liveBooks: s.liveBooks, cgBook: s.cgBook, largeOrders: s.largeOrders, impulses: s.impulses, errors: Array.isArray(s.errors) ? s.errors.slice(-5) : s.errors },
           "recorder: status",
         );
       })
