@@ -1413,7 +1413,10 @@ export async function claimPatternDecisionTrajectories(
             AND d.trajectory_status IN ('pending', 'partial', 'retry')
             AND (d.trajectory_next_attempt_at IS NULL OR d.trajectory_next_attempt_at <= now())
             AND (d.trajectory_claim_expires_at IS NULL OR d.trajectory_claim_expires_at <= now())
-          ORDER BY d.decision_at ASC, d.id ASC
+          -- Owner 2026-12-24 (production EXPLAIN): ordered by decision_at the planner walked decision_at_idx from the
+          -- oldest row of the 5.6 GB table (cost 1.9M per pattern) — the 20 s timeout. «+ interval '0'» keeps the same
+          -- order but makes it take the (trajectory_status, pattern_key, …) index like the fired branch (cost ~0.1M).
+          ORDER BY d.decision_at + interval '0 seconds' ASC, d.id ASC
           LIMIT ${limit * 2}
         )
       ) x
