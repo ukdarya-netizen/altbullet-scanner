@@ -33,6 +33,7 @@ import {
 } from "./telegram.js";
 import {
   trackSignal,
+  takeTrackRefusal,
   takeTrackSignalError,
   discardUntrackedSignal,
   cancelUndeliveredTrackedSignal,
@@ -1144,7 +1145,10 @@ async function fireStealthR(input: {
  */
 async function fireStealthFlow(ev: StealthFlowEvent): Promise<boolean> {
   const entryPrice = await getFreshPrice(ev.symbol, ev.price);
-  if (!(entryPrice > 0)) return false;
+  if (!(entryPrice > 0)) {
+    logger.warn({ symbol: ev.symbol }, "Stealth flow (test) not fired: no live BingX price");
+    return false;
+  }
   const stopPrice = entryPrice * (1 - STEALTH_R_STOP_PCT / 100);
   const takePrice = entryPrice * (1 + STEALTH_R_TAKE_PCT / 100);
   const oiRow = getCoinsMarketsOiRow(ev.symbol, 30 * 60_000);
@@ -1232,7 +1236,10 @@ async function fireStealthFlow(ev: StealthFlowEvent): Promise<boolean> {
       .onConflictDoNothing()
       .returning(),
   );
-  if (rows.length === 0) return false;
+  if (rows.length === 0) {
+    logger.warn({ symbol: ev.symbol, bwKey }, "Stealth flow (test) not fired: signal row already exists");
+    return false;
+  }
   const inserted = rows[0]!;
   const tracked = await trackSignal({
     symbol: ev.symbol,
@@ -1255,6 +1262,8 @@ async function fireStealthFlow(ev: StealthFlowEvent): Promise<boolean> {
     entrySpotMcapPct: spotVol24h !== null && marketCapUsd ? (spotVol24h / marketCapUsd) * 100 : null,
   } as Parameters<typeof trackSignal>[0]);
   if (tracked === false || tracked === "skip") {
+    // Owner 2026-12-25: BIRB passed the check at 12:43 UTC but no signal came and nothing said why.
+    logger.warn({ symbol: ev.symbol, tracked, refusal: takeTrackRefusal(ev.symbol) }, "Stealth flow (test) not fired: tracker refused the signal");
     await discardUntrackedSignal(inserted.id, tracked === "skip" ? "duplicate_or_post_pump" : "tracker_persist_failed");
     return false;
   }
