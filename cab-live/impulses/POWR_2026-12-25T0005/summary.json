@@ -1,0 +1,25 @@
+{
+  "coin": "POWR",
+  "pct": 21.2,
+  "detectedUtc": "2026-12-25T00:05:00.000Z",
+  "lowUtc": "2026-12-24T20:12:00.000Z",
+  "windowUtc": [
+    "2026-12-22T20:12:00.000Z",
+    "2026-12-25T02:05:00.000Z"
+  ],
+  "capturedUtc": "2026-12-25T02:10:31.882Z",
+  "files": {
+    "cg_fut_taker_1m": 3233,
+    "cg_spot_taker_1m": 3233,
+    "cg_liq_1m": 3233,
+    "cg_oi_1m": 3233,
+    "binance_book_fut": 3233,
+    "binance_book_spot": 3233,
+    "bybit_bands_fut": 994,
+    "llo": 4
+  },
+  "failed": [
+    "bybit_bands_fut: CoinGlass gives the last 1000 minutes only — earlier part of the window not covered"
+  ],
+  "note": "Our own minute trades / books of this window: cab-live/<Dubai day>/<hour>/; full Bybit book and trades: cab-live/bybit-archive/<UTC day>."
+}
