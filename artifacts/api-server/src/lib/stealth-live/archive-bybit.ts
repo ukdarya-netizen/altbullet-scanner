@@ -225,25 +225,35 @@ export async function replayBybitDay(
 const dayStr = (ms: number) => new Date(ms).toISOString().slice(0, 10);
 
 /** Previous UTC day for coins with a signal window touching it. */
-export async function runBybitArchiveNight(now = Date.now()): Promise<void> {
-  const dayStart = Math.floor(now / DAY) * DAY - DAY;
+export async function runBybitArchiveNight(now = Date.now(), dayOverride?: number): Promise<void> {
+  const dayStart = dayOverride ?? Math.floor(now / DAY) * DAY - DAY;
   const day = dayStr(dayStart);
   Object.assign(archiveStatus, { lastRun: now, day, coins: 0, files: 0, missing: [], bytes: 0, rows: 0, stoppedByCap: false, error: null });
-  const sig = (await db.execute(sql`
-    SELECT DISTINCT s.coin,
-      (SELECT m.mcap_usd FROM stealth_live_minutes m WHERE m.coin = s.coin AND m.mcap_usd IS NOT NULL ORDER BY m.minute_at DESC LIMIT 1) AS mcap,
-      (SELECT d.direct_minute_median FROM stealth_live_daily d WHERE d.coin = s.coin AND d.direct_minute_median IS NOT NULL ORDER BY d.day DESC LIMIT 1) AS minute_usd
-    FROM (
-      SELECT coin FROM stealth_live_signals
-       WHERE minute_at >= ${new Date(dayStart - DAY).toISOString()}::timestamptz
-         AND minute_at <  ${new Date(dayStart + 2 * DAY).toISOString()}::timestamptz
-      UNION
-      -- Owner 2026-12-24: coins with an impulse (stealth-live/impulse.ts) that day or the next get the archive too.
-      SELECT split_part(name, ':', 2) AS coin FROM neon_recalc_markers
-       WHERE name LIKE 'impulse:%'
-         AND applied_at >= ${new Date(dayStart).toISOString()}::timestamptz
-         AND applied_at <  ${new Date(dayStart + 2 * DAY).toISOString()}::timestamptz
-    ) s`)) as unknown as Rows;
+  // Owner 2026-12-25: the one query with per-coin subqueries over the minutes table timed out (24.12 06:22 UTC, the
+  // 23.12 archive was lost). Coins, caps and minute turnover now come from three small queries; impulse coins first,
+  // so the size cap never drops them.
+  const from = new Date(dayStart - DAY).toISOString();
+  const to = new Date(dayStart + 2 * DAY).toISOString();
+  const imp = (await db.execute(sql`
+    SELECT DISTINCT split_part(name, ':', 2) AS coin FROM neon_recalc_markers
+     WHERE name LIKE 'impulse:%'
+       AND split_part(name, ':', 3) >= ${new Date(dayStart).toISOString().slice(0, 10)}
+       AND split_part(name, ':', 3) <  ${new Date(dayStart + 2 * DAY).toISOString().slice(0, 10)}`)) as unknown as Rows;
+  const sigCoins = (await db.execute(sql`
+    SELECT DISTINCT coin FROM stealth_live_signals
+     WHERE minute_at >= ${from}::timestamptz AND minute_at < ${to}::timestamptz`)) as unknown as Rows;
+  const caps = (await db.execute(sql`
+    SELECT DISTINCT ON (coin) coin, mcap_usd FROM stealth_live_minutes
+     WHERE minute_at >= now() - interval '15 minutes' AND mcap_usd IS NOT NULL
+     ORDER BY coin, minute_at DESC`)) as unknown as Rows;
+  const med = (await db.execute(sql`
+    SELECT DISTINCT ON (coin) coin, direct_minute_median FROM stealth_live_daily
+     WHERE direct_minute_median IS NOT NULL AND day >= ${new Date(dayStart - 7 * DAY).toISOString().slice(0, 10)}
+     ORDER BY coin, day DESC`)) as unknown as Rows;
+  const capOf = new Map(caps.rows.map((r) => [String(r.coin), Number(r.mcap_usd)]));
+  const medOf = new Map(med.rows.map((r) => [String(r.coin), Number(r.direct_minute_median)]));
+  const order = [...new Set([...imp.rows.map((r) => String(r.coin)), ...sigCoins.rows.map((r) => String(r.coin))])].filter(Boolean);
+  const sig = { rows: order.map((coin) => ({ coin, mcap: capOf.get(coin) ?? null, minute_usd: medOf.get(coin) ?? null })) };
   const tmp = await fs.mkdtemp(path.join(os.tmpdir(), "bybit-archive-"));
   try {
     for (const r of sig.rows) {
@@ -255,6 +265,7 @@ export async function runBybitArchiveNight(now = Date.now()): Promise<void> {
       for (const market of ["fut", "spot"] as const) {
         if (archiveStatus.bytes > NIGHT_BYTES_MAX) {
           archiveStatus.stoppedByCap = true;
+          await db.execute(sql`INSERT INTO neon_recalc_markers (name) VALUES (${`bybit_archive_night:${day}:done`}) ON CONFLICT (name) DO NOTHING`);
           return;
         }
         const bookUrls =
@@ -298,6 +309,8 @@ export async function runBybitArchiveNight(now = Date.now()): Promise<void> {
         }
       }
     }
+    // Owner 2026-12-25: the day is exported to GitHub only after this marker (no half-built day).
+    await db.execute(sql`INSERT INTO neon_recalc_markers (name) VALUES (${`bybit_archive_night:${day}:done`}) ON CONFLICT (name) DO NOTHING`);
   } finally {
     await fs.rm(tmp, { recursive: true, force: true });
   }

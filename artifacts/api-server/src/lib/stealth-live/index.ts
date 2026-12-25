@@ -670,7 +670,11 @@ function tick(): void {
     void bookAndCg(m, true);
     if (m % 5 === 0) void cgBooks(m).catch((e) => err("cg book", e));
     if (m % 60 === 7) void pruneOld().catch((e) => err("prune", e));
-    if (m % 1440 === 380) void runBybitArchiveNight().catch((e) => err("bybit archive", e));
+    if (m % 1440 === 380)
+      void runBybitArchiveNight()
+        // Owner 2026-12-25: the 23.12 archive was lost to a timeout; Bybit keeps its files, so it is rebuilt once.
+        .then(() => (Date.now() < Date.UTC(2026, 11, 26, 12) ? runBybitArchiveNight(Date.now(), Date.UTC(2026, 11, 23)) : undefined))
+        .catch((e) => err("bybit archive", e));
     return;
   }
   const gaps = unhealthyAdapters(m);
@@ -777,7 +781,11 @@ async function processMinute(m: number, data: Map<string, CoinMin>, gaps: Set<st
     // Owner 2026-12-24: impulses of every coin are marked for lib/impulse-capture.ts (impulse.ts).
     void impulseStep(m, data).catch((e) => err("impulse", e));
     // 06:20 UTC: the free Bybit archive of the previous day (full book + trades) for the coins with signals.
-    if (m % 1440 === 380) void runBybitArchiveNight().catch((e) => err("bybit archive", e));
+    if (m % 1440 === 380)
+      void runBybitArchiveNight()
+        // Owner 2026-12-25: the 23.12 archive was lost to a timeout; Bybit keeps its files, so it is rebuilt once.
+        .then(() => (Date.now() < Date.UTC(2026, 11, 26, 12) ? runBybitArchiveNight(Date.now(), Date.UTC(2026, 11, 23)) : undefined))
+        .catch((e) => err("bybit archive", e));
     // Owner 2026-12-24: the day roll (one upsert per coin) held the minute pipeline 389 s at 00:00 UTC; now beside it.
     if ((m * MIN) % DAY === 0 && !dayRollBusy) {
       dayRollBusy = true;

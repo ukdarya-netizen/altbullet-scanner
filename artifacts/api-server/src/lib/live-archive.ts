@@ -244,7 +244,11 @@ export async function runLiveArchive(now = Date.now()): Promise<void> {
     for (const d of [todayUtc - 2 * DAY, todayUtc - DAY]) {
       const label = new Date(d).toISOString().slice(0, 10);
       const jobs: { via: "bybit-archive" | "coinglass-llo-ended"; folder: string; ready: boolean }[] = [
-        { via: "bybit-archive", folder: "bybit-archive", ready: now >= d + DAY + 12 * HOUR },
+        {
+          via: "bybit-archive",
+          folder: "bybit-archive",
+          ready: ((await pool.query(`SELECT 1 FROM neon_recalc_markers WHERE name = $1`, [`bybit_archive_night:${label}:done`])).rowCount ?? 0) > 0,
+        },
         {
           via: "coinglass-llo-ended",
           folder: "large-orders",
@@ -253,10 +257,16 @@ export async function runLiveArchive(now = Date.now()): Promise<void> {
       ];
       for (const job of jobs) {
         if (!job.ready) continue;
-        const marker = `live_archive:${job.folder}:${label}`;
+        // Owner 2026-12-25: «v2» — the 23.12 Bybit file was marked done with 0 rows (the night archive had failed);
+        // an empty Bybit day is now retried on the next run instead of being closed.
+        const marker = job.folder === "bybit-archive" ? `live_archive:bybit-archive-v2:${label}` : `live_archive:${job.folder}:${label}`;
         if (!(await claim(marker))) continue;
         try {
           const r = await exportNextDay(d, job.via, job.folder);
+          if (job.via === "bybit-archive" && r.rows === 0) {
+            await release(marker);
+            continue;
+          }
           await finish(marker);
           logger.info({ dayUtc: label, folder: job.folder, ...r }, "Live archive: next-day rows pushed");
         } catch (err) {
