@@ -1,0 +1,44 @@
+{
+  "kind": "control",
+  "forImpulse": "impulse:TOSHI:2026-12-24T02:30:00.000Z:2026-12-23T23:23:00.000Z:21.5",
+  "coin": "RIF",
+  "pct": 0,
+  "detectedUtc": "2026-12-24T02:30:00.000Z",
+  "lowUtc": "2026-12-23T23:23:00.000Z",
+  "windowUtc": [
+    "2026-12-21T23:23:00.000Z",
+    "2026-12-24T04:30:00.000Z"
+  ],
+  "capturedUtc": "2026-12-25T16:57:34.142Z",
+  "files": {
+    "cg_fut_taker_1m": 3187,
+    "cg_spot_taker_1m": 3187,
+    "cg_liq_1m": 3187,
+    "cg_oi_1m": 3187,
+    "binance_book_fut": 2133,
+    "binance_book_spot": 2132,
+    "bybit_bands_fut": 0,
+    "llo": 4,
+    "bingx_klines_15m": 1000,
+    "cg_fut_taker_15m": 1000,
+    "cg_spot_taker_15m": 1000,
+    "cg_oi_15m": 1000,
+    "cg_liq_15m": 1000,
+    "bingx_klines_1h": 1000,
+    "cg_fut_taker_1h": 1000,
+    "cg_spot_taker_1h": 1000,
+    "cg_oi_1h": 1000,
+    "cg_liq_1h": 1000,
+    "bingx_klines_4h": 1000,
+    "cg_fut_taker_4h": 1000,
+    "cg_spot_taker_4h": 1000,
+    "cg_oi_4h": 1000,
+    "cg_liq_4h": 1000
+  },
+  "failed": [
+    "binance_book_fut: CoinGlass keeps ≤ 3 days — window start not covered",
+    "binance_book_spot: CoinGlass keeps ≤ 3 days — window start not covered",
+    "bybit_bands_fut: CoinGlass gives the last 1000 minutes only — earlier part of the window not covered"
+  ],
+  "note": "Our own minute trades / books of this window: cab-live/<Dubai day>/<hour>/; full Bybit book and trades: cab-live/bybit-archive/<UTC day>."
+}
