@@ -22,6 +22,7 @@ import { getAggFuturesTakerExchanges } from "./coinglass_taker.js";
 import { getAllFuturesExchanges, getAllSpotExchanges } from "./coinglass-exchanges.js";
 import { binanceHeatmapRange, bybitBands } from "./book/coinglass-books.js";
 import { lloEnded } from "./book/coinglass-llo.js";
+import { getKlinesRange } from "./bingx.js";
 import { archiveToken } from "./data-archive.js";
 import { claim, finish, gzipCollector, line, pushFiles, release } from "./live-archive.js";
 
@@ -59,20 +60,21 @@ async function gzRows(rows: unknown[]): Promise<Buffer> {
   return gz.end();
 }
 
-async function capture(coin: string, detectedAt: number, lowAt: number, pct: number): Promise<{ commit: string; files: Record<string, number>; failed: string[] }> {
+async function capture(coin: string, detectedAt: number, lowAt: number, pct: number, kind: "impulse" | "control" = "impulse", forImpulse: string | null = null, onlyTf = false): Promise<{ commit: string; files: Record<string, number>; failed: string[] }> {
   const from = lowAt - BEFORE;
   const to = detectedAt + AFTER;
   const inWin = (t: number) => t >= from && t < to;
   const failed: string[] = [];
   const files: Record<string, number> = {};
   const out: { path: string; content: Buffer }[] = [];
-  const folder = `cab-live/impulses/${coin}_${new Date(detectedAt).toISOString().slice(0, 16).replace(":", "")}`;
+  const folder = `cab-live/${kind === "impulse" ? "impulses" : "impulse-controls"}/${coin}_${new Date(detectedAt).toISOString().slice(0, 16).replace(":", "")}`;
   const add = async (name: string, rows: unknown[]) => {
     files[name] = rows.length;
     if (rows.length) out.push({ path: `${folder}/${name}.jsonl.gz`, content: await gzRows(rows) });
   };
 
   const sym = applyCgAlias(coin).toUpperCase();
+  if (!onlyTf) {
   for (const [name, p, extra] of [
     ["cg_fut_taker_1m", "/api/futures/aggregated-taker-buy-sell-volume/history", { exchange_list: getAggFuturesTakerExchanges() }],
     ["cg_spot_taker_1m", "/api/spot/aggregated-taker-buy-sell-volume/history", { exchange_list: getAllSpotExchanges() }],
@@ -127,8 +129,34 @@ async function capture(coin: string, detectedAt: number, lowAt: number, pct: num
     }
   }
   await add("llo", llo);
+  }
+
+  // Owner 2026-12-25: Lucy's VSA / Wyckoff / MFI / Williams %R on 15m–1d need long candles with the all-exchange
+  // volume: BingX price candles + CoinGlass aggregated taker volume (every exchange it covers), up to 1000 bars each.
+  for (const [tf, ms] of [["15m", 15 * MIN], ["1h", HOUR], ["4h", 4 * HOUR]] as const) {
+    try {
+      const k = await getKlinesRange(`${coin}-USDT`, tf, to - 1000 * ms, to);
+      await add(`bingx_klines_${tf}`, k.map((x) => ({ t: x.time, o: +x.open, h: +x.high, l: +x.low, c: +x.close, v: +x.volume })));
+    } catch (e) {
+      failed.push(`bingx_klines_${tf}: ${e instanceof Error ? e.message : String(e)}`);
+    }
+    for (const [name, p, extra] of [
+      [`cg_fut_taker_${tf}`, "/api/futures/aggregated-taker-buy-sell-volume/history", { exchange_list: getAggFuturesTakerExchanges() }],
+      [`cg_spot_taker_${tf}`, "/api/spot/aggregated-taker-buy-sell-volume/history", { exchange_list: getAllSpotExchanges() }],
+      [`cg_oi_${tf}`, "/api/futures/open-interest/aggregated-history", {}],
+      [`cg_liq_${tf}`, "/api/futures/liquidation/aggregated-history", { exchange_list: getAllFuturesExchanges() }],
+    ] as const) {
+      const rows = await cg(p, { symbol: sym, interval: tf, end_time: String(to), limit: "1000", ...extra }, failed).catch((err) => {
+        failed.push(`${name}: ${err instanceof Error ? err.message : String(err)}`);
+        return null;
+      });
+      await add(name, (rows ?? []).filter((r) => tms(r.time) < to));
+    }
+  }
 
   const summary = {
+    kind,
+    forImpulse,
     coin,
     pct,
     detectedUtc: new Date(detectedAt).toISOString(),
@@ -139,8 +167,8 @@ async function capture(coin: string, detectedAt: number, lowAt: number, pct: num
     failed,
     note: "Our own minute trades / books of this window: cab-live/<Dubai day>/<hour>/; full Bybit book and trades: cab-live/bybit-archive/<UTC day>.",
   };
-  out.push({ path: `${folder}/summary.json`, content: Buffer.from(JSON.stringify(summary, null, 2)) });
-  const commit = await pushFiles(out, `cab-live impulse ${coin} +${pct}% ${summary.detectedUtc}`);
+  out.push({ path: `${folder}/${onlyTf ? "summary_tf" : "summary"}.json`, content: Buffer.from(JSON.stringify(summary, null, 2)) });
+  const commit = await pushFiles(out, kind === "impulse" ? `cab-live impulse ${coin} +${pct}% ${summary.detectedUtc}` : `cab-live impulse control ${coin} for ${forImpulse}`);
   return { commit, files, failed };
 }
 
@@ -171,6 +199,58 @@ const iso = (m: string) => new Date(m + ":00.000Z").toISOString();
 const backfillNames = new Set(BACKFILL.map(([c, d, l, p]) => `impulse:${c}:${iso(d)}:${iso(l)}:${p}`));
 let backfillInserted = false;
 
+// Owner 2026-12-25: every impulse gets 2 control coins — no impulse within ±3 days, market cap within ×1/3…×3 of the
+// impulse coin, recorded in the same minutes — with the same files for the same window, so each measure can be
+// compared with coins that did NOT move (cab-live/impulse-controls/). Marker: impctrl:<COIN>:<impulse marker>.
+async function queueControls(coin: string, impulseName: string, detectedAt: number, lowAt: number): Promise<void> {
+  const cap = await pool.query(
+    `SELECT mcap_usd FROM stealth_live_minutes WHERE coin = $1 AND mcap_usd > 0 AND minute_at >= now() - interval '30 minutes' ORDER BY minute_at DESC LIMIT 1`,
+    [coin],
+  );
+  const mc = Number(cap.rows[0]?.mcap_usd);
+  if (!(mc > 0)) return;
+  const cand = await pool.query(
+    `SELECT DISTINCT ON (m.coin) m.coin FROM stealth_live_minutes m
+      WHERE m.market = 'fut' AND m.minute_at >= now() - interval '10 minutes' AND m.by_ex ? 'bingx'
+        AND m.mcap_usd BETWEEN $1 AND $2 AND m.coin <> $3 AND m.coin !~ '^NC(SK|CO|SI)'
+        AND NOT EXISTS (SELECT 1 FROM neon_recalc_markers k WHERE k.name LIKE 'impulse:' || m.coin || ':%' AND k.applied_at > now() - interval '3 days')
+      ORDER BY m.coin, m.minute_at DESC`,
+    [mc / 3, mc * 3, coin],
+  );
+  const pool2 = (cand.rows as { coin: string }[]).map((r) => r.coin);
+  for (let i = pool2.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool2[i], pool2[j]] = [pool2[j]!, pool2[i]!];
+  }
+  for (const c of pool2.slice(0, 2)) {
+    await pool.query(`INSERT INTO neon_recalc_markers (name) VALUES ($1) ON CONFLICT (name) DO NOTHING`, [`impctrl:${c}:${impulseName}`]);
+  }
+  void detectedAt;
+  void lowAt;
+}
+
+async function runControls(): Promise<boolean> {
+  const marks = await pool.query(
+    `SELECT name FROM neon_recalc_markers WHERE name LIKE 'impctrl:%' AND name NOT LIKE '%:done' AND applied_at > now() - interval '7 days' ORDER BY applied_at ASC LIMIT 50`,
+  );
+  for (const { name } of marks.rows as { name: string }[]) {
+    const m = /^impctrl:([^:]+):(impulse:[^:]+:(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z):(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z):[\d.]+)$/.exec(name);
+    if (!m) continue;
+    const marker = `capture:${name}`;
+    if (!(await claim(marker))) continue;
+    try {
+      const r = await capture(m[1]!, Date.parse(m[3]!), Date.parse(m[4]!), 0, "control", m[2]!);
+      await finish(marker);
+      logger.info({ control: name, commit: r.commit, files: r.files, failed: r.failed }, "Impulse capture: control pushed to GitHub");
+    } catch (err) {
+      await release(marker);
+      logger.error({ err, control: name }, "Impulse capture: control failed (will retry)");
+    }
+    return true;
+  }
+  return false;
+}
+
 let running = false;
 
 export async function runImpulseCapture(now = Date.now()): Promise<void> {
@@ -183,6 +263,31 @@ export async function runImpulseCapture(now = Date.now()): Promise<void> {
     if (!backfillInserted) {
       for (const name of backfillNames) await pool.query(`INSERT INTO neon_recalc_markers (name) VALUES ($1) ON CONFLICT (name) DO NOTHING`, [name]);
       backfillInserted = true;
+    }
+    // Owner 2026-12-25: impulses captured before the 15m–4h candles and the controls were added get both once.
+    const tfDone = await pool.query(
+      `SELECT c.name FROM neon_recalc_markers c
+        WHERE c.name LIKE 'capture:impulse:%:done'
+          AND NOT EXISTS (SELECT 1 FROM neon_recalc_markers t WHERE t.name = 'tf' || substr(c.name, 8))
+        ORDER BY c.applied_at ASC LIMIT 1`,
+    );
+    const old1 = (tfDone.rows[0] as { name?: string } | undefined)?.name;
+    if (old1) {
+      const name = old1.slice("capture:".length, -":done".length);
+      const m = /^impulse:([^:]+):(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z):(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z):([\d.]+)$/.exec(name);
+      const tfMarker = "tf" + old1.slice("capture".length);
+      if (m && (await claim(tfMarker.replace(/:done$/, "")))) {
+        try {
+          await capture(m[1]!, Date.parse(m[2]!), Date.parse(m[3]!), Number(m[4]), "impulse", null, true);
+          await finish(tfMarker.replace(/:done$/, ""));
+          await queueControls(m[1]!, name, Date.parse(m[2]!), Date.parse(m[3]!));
+          logger.info({ impulse: name }, "Impulse capture: 15m–4h candles + controls added to an earlier impulse");
+        } catch (err) {
+          await release(tfMarker.replace(/:done$/, ""));
+          logger.error({ err, impulse: name }, "Impulse capture: candles for an earlier impulse failed (will retry)");
+        }
+        return;
+      }
     }
     const marks = await pool.query(
       `SELECT name FROM neon_recalc_markers
@@ -200,6 +305,8 @@ export async function runImpulseCapture(now = Date.now()): Promise<void> {
       try {
         const r = await capture(m[1]!, detectedAt, Date.parse(m[3]!), Number(m[4]));
         await finish(marker);
+        await finish(`tf:${name}`); // this capture already holds the 15m–4h candles
+        await queueControls(m[1]!, name, detectedAt, Date.parse(m[3]!));
         impulseCaptureStatus.captured++;
         impulseCaptureStatus.last = name;
         logger.info({ impulse: name, commit: r.commit, files: r.files, failed: r.failed }, "Impulse capture: pushed to GitHub");
@@ -211,6 +318,7 @@ export async function runImpulseCapture(now = Date.now()): Promise<void> {
       }
       return; // one impulse per run
     }
+    await runControls();
   } finally {
     running = false;
   }
