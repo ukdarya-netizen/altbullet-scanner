@@ -6918,7 +6918,7 @@ async function closeImpulseRunnerFinalPosition(input: {
     | "operator_take_profit";
   realtimeMonitorGeneration?: number;
 }): Promise<boolean> {
-  const { tracked } = input;
+  let { tracked } = input;
   if (
     !isImpulseRunnerPolicy(tracked.policyVersion) ||
     !isImpulseRunnerCoreClosed(tracked) ||
@@ -6926,6 +6926,24 @@ async function closeImpulseRunnerFinalPosition(input: {
     input.exitPrice <= 0
   ) {
     return false;
+  }
+  // Owner 2026-12-25 (FRAX #4182, open 9 days instead of 7): the final close only claims a row with
+  // original_entry_price and core_pnl_percent set; a runner without them was refused silently on every cycle.
+  // They are filled once from the row's own entry and core exit, then the close goes on.
+  if (tracked.originalEntryPrice == null || !(tracked.originalEntryPrice > 0) || tracked.corePnlPercent == null) {
+    const entry = tracked.originalEntryPrice != null && tracked.originalEntryPrice > 0 ? tracked.originalEntryPrice : tracked.entryPrice;
+    const coreExit = tracked.coreExitPrice ?? entry;
+    const corePnl = tracked.corePnlPercent ?? (entry > 0 ? ((coreExit - entry) / entry) * 100 : 0);
+    if (entry > 0) {
+      await dbWriteBestEffort("trackedSignal/runner-close-backfill", () =>
+        db
+          .update(trackedSignalsTable)
+          .set({ originalEntryPrice: entry, corePnlPercent: corePnl })
+          .where(and(eq(trackedSignalsTable.id, tracked.id), eq(trackedSignalsTable.runnerState, "open"))),
+      );
+      logger.warn({ trackedSignalId: tracked.id, symbol: tracked.symbol, entry, corePnl }, "Runner close: original entry / core P&L were missing — filled from the row");
+      tracked = { ...tracked, originalEntryPrice: entry, corePnlPercent: corePnl };
+    }
   }
   const corePrice = tracked.coreExitPrice ?? tracked.entryPrice;
   const corePnl = tracked.corePnlPercent ?? computePnl(tracked, corePrice);
@@ -7021,7 +7039,24 @@ async function closeImpulseRunnerFinalPosition(input: {
       return persisted != null;
     },
   );
-  if (!delivery.claimed) return false;
+  if (!delivery.claimed) {
+    // Owner 2026-12-25: never silent again — a refused final close says why it could not claim the row.
+    logger.warn(
+      {
+        trackedSignalId: tracked.id,
+        symbol: tracked.symbol,
+        exitReason: input.exitReason,
+        status: tracked.status,
+        policyVersion: tracked.policyVersion,
+        runnerState: tracked.runnerState,
+        coreClosedAt: tracked.coreClosedAt,
+        corePnlPercent: tracked.corePnlPercent,
+        originalEntryPrice: tracked.originalEntryPrice,
+      },
+      "Runner close not claimed — position stays open",
+    );
+    return false;
+  }
   await recordCloseSnapshot(
     tracked,
     persistedExitPrice,
