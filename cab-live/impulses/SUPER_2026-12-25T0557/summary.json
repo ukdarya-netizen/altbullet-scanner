@@ -1,0 +1,25 @@
+{
+  "coin": "SUPER",
+  "pct": 21.2,
+  "detectedUtc": "2026-12-25T05:57:00.000Z",
+  "lowUtc": "2026-12-25T03:11:00.000Z",
+  "windowUtc": [
+    "2026-12-23T03:11:00.000Z",
+    "2026-12-25T07:57:00.000Z"
+  ],
+  "capturedUtc": "2026-12-25T08:02:08.601Z",
+  "files": {
+    "cg_fut_taker_1m": 3166,
+    "cg_spot_taker_1m": 3166,
+    "cg_liq_1m": 3166,
+    "cg_oi_1m": 3166,
+    "binance_book_fut": 3166,
+    "binance_book_spot": 3166,
+    "bybit_bands_fut": 995,
+    "llo": 4
+  },
+  "failed": [
+    "bybit_bands_fut: CoinGlass gives the last 1000 minutes only — earlier part of the window not covered"
+  ],
+  "note": "Our own minute trades / books of this window: cab-live/<Dubai day>/<hour>/; full Bybit book and trades: cab-live/bybit-archive/<UTC day>."
+}
