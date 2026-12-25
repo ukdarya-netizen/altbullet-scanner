@@ -31,6 +31,8 @@ type Row = {
   money: { obRatio?: number | null } | null;
   under_ath: number | null;
   body_pct: number | null;
+  ret3d: number | null;
+  filter3d: boolean | null;
 };
 type Resp = { trackDays: number; variants: { key: string; label: string }[]; rows: Row[] };
 
@@ -46,6 +48,7 @@ const EXIT_LABELS: [string, string][] = [
   ["trail50_30_sl15", "Трейлинг +50/30, стоп −15"],
   ["tp100_sl30_14d", "Тейк +100 / стоп −30, 14 дней"],
   ["tp150_sl30_14d", "Тейк +150 / стоп −30, 14 дней"],
+  ["trail20_10_sl30_14d", "Стоп −30, трейлинг с +20 на 10 п.п., 14 дней"],
 ];
 
 // Owner 2026-12-14: the two live spot detections, each with its own tag (like the timeframe tags of the signals).
@@ -83,6 +86,8 @@ export default function SpotPage() {
   const [status, setStatus] = useState<"open" | "done" | "all">("open");
   // Owner 2026-12-14: both live detections by default; each row carries its detection tag.
   const [variant, setVariant] = useState<string>("live");
+  // Owner 2026-12-25: shadow filter «no entry after +10 % over 3 days» — show all records or only those passing it.
+  const [only3d, setOnly3d] = useState(false);
   const [data, setData] = useState<Resp | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [open, setOpen] = useState<number | null>(null);
@@ -103,9 +108,10 @@ export default function SpotPage() {
   const rows = useMemo(
     () =>
       (data?.rows ?? []).filter((r) =>
-        variant === "all" ? true : variant === "live" ? r.variants.some((v) => LIVE_KEYS.includes(v)) : r.variants.includes(variant),
+        (variant === "all" ? true : variant === "live" ? r.variants.some((v) => LIVE_KEYS.includes(v)) : r.variants.includes(variant)) &&
+        (!only3d || r.filter3d === true),
       ),
-    [data, variant],
+    [data, variant, only3d],
   );
   const label = (k: string) => data?.variants.find((v) => v.key === k)?.label ?? k;
 
@@ -159,7 +165,7 @@ export default function SpotPage() {
       <div>
         <h1 className="text-lg font-semibold">Спот — теневая запись</h1>
         <p className="text-xs text-muted-foreground">
-          Две детекции: «Пробой у максимума» (с 13.12) и «Недельный уровень» (с 14.12); связки Lucy's VSA на 4ч остановлены, их записи — история. Только запись: без сообщений и без торговли. Вход по закрытию 4ч свечи, сопровождение{" "}
+          Две детекции: «Пробой у максимума» (с 13.12) и «Недельный уровень» (с 14.12); связки Lucy's VSA на 4ч остановлены, их записи — история (с 25.12 не сопровождаются). Тень с 25.12: фильтр «рост за 3 дня до входа &lt;10%» и выход «стоп −30, трейлинг с +20 на 10 п.п., 14 дней». Только запись: без сообщений и без торговли. Вход по закрытию 4ч свечи, сопровождение{" "}
           {data?.trackDays ?? 90} дней, снимок метрик каждые 4 часа. Время — Дубай.
         </p>
       </div>
@@ -196,6 +202,14 @@ export default function SpotPage() {
             {v.label}
           </button>
         ))}
+        <span className="mx-2 border-l border-border" />
+        <button
+          onClick={() => setOnly3d((x) => !x)}
+          title="Тень: не входить, если за 3 дня до входа рост ≥10%"
+          className={`rounded border px-2 py-1 ${only3d ? "border-primary text-primary" : "border-border text-muted-foreground"}`}
+        >
+          Фильтр: рост за 3 дня &lt;10%
+        </button>
       </div>
 
       {err && <div className="text-xs text-red-400">Ошибка загрузки: {err}</div>}
@@ -254,6 +268,8 @@ export default function SpotPage() {
               <th className="px-2 py-1 text-right">Свеча ≥10%</th>
               <th className="px-2 py-1 text-right">+20/−10</th>
               <th className="px-2 py-1 text-right">Трейл 50/30</th>
+              <th className="px-2 py-1 text-right">−30 / трейл +20/10</th>
+              <th className="px-2 py-1 text-right">Рост 3д до входа</th>
               <th className="px-2 py-1 text-right">SNF 4ч</th>
               <th className="px-2 py-1 text-right">OI 4ч</th>
               <th className="px-2 py-1 text-right">Тейкеры свечи входа фьюч / спот</th>
@@ -291,11 +307,15 @@ export default function SpotPage() {
                     <td className={`px-2 py-1 text-right font-mono ${tone(mbp)}`}>{pct(mbp)}</td>
                     <td className={`px-2 py-1 text-right font-mono ${tone(n(r.under_ath))}`}>{pct(n(r.under_ath))}</td>
                     <td className="px-2 py-1 text-right font-mono">{pct(n(r.body_pct))}</td>
-                    {["tp100_sl30_14d", "tp150_sl30_14d", "redBright10_noStop", "tp20_sl10", "trail50_30_sl15"].map((k) => (
+                    {["tp100_sl30_14d", "tp150_sl30_14d", "redBright10_noStop", "tp20_sl10", "trail50_30_sl15", "trail20_10_sl30_14d"].map((k) => (
                       <td key={k} className={`px-2 py-1 text-right font-mono ${tone(ex(k)?.pct)}`}>
                         {ex(k) ? `${pct(ex(k)!.pct)}${ex(k)!.open ? " ·" : ""}` : "—"}
                       </td>
                     ))}
+                    <td className={`px-2 py-1 text-right font-mono ${r.filter3d === true ? "text-green-400" : r.filter3d === false ? "text-red-400" : "text-muted-foreground"}`}>
+                      {pct(n(r.ret3d))}
+                      {r.filter3d === true ? " ✓" : r.filter3d === false ? " ✗" : ""}
+                    </td>
                     <td className={`px-2 py-1 text-right font-mono ${tone(n(r.snf4h))}`}>{pct(n(r.snf4h))}</td>
                     <td className={`px-2 py-1 text-right font-mono ${tone(n(r.oi4h))}`}>{pct(n(r.oi4h))}</td>
                     <td className="px-2 py-1 text-right font-mono">
@@ -309,7 +329,7 @@ export default function SpotPage() {
                   </tr>
                   {open === r.id && (
                     <tr className="border-t border-border/40 bg-muted/10">
-                      <td colSpan={21} className="whitespace-normal px-2 py-2">
+                      <td colSpan={23} className="whitespace-normal px-2 py-2">
                         <Detail row={r} detail={detail[r.id]} />
                       </td>
                     </tr>

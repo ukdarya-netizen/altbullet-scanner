@@ -30,7 +30,7 @@ router.get("/spot-shadow", requireDashboardOwner, async (req, res) => {
         entry_metrics->'fundingRateBingx' AS funding, entry_metrics->'whaleIndex' AS wi,
         context->'change7dPct' AS change7d, context->'change30dPct' AS change30d, context->'btc24hChangePct' AS btc24h,
         context->'distToZoneBelowTopPct' AS dist_zone_below, context->'distToZoneAboveBottomPct' AS dist_zone_above,
-        context->'underAthPct' AS under_ath, context->'bodyPct' AS body_pct
+        context->'underAthPct' AS under_ath, context->'bodyPct' AS body_pct, context->'ret3dPct' AS ret3d, context->'filter3dPass' AS filter3d
       FROM spot_shadow_signals ${where}
       ORDER BY candle_at DESC, symbol
       LIMIT ${limit}

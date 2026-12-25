@@ -65,6 +65,8 @@ const SPOT_ATH_DAILY_BARS = 1440;
 const SPOT_ATH_ZONE_DAYS = 700;
 /** Owner 2026-12-14: second spot detection «недельный уровень» — a buy at a weekly support zone (record only). */
 export const SPOT_WEEKLY_VERSION = "spot-weekly-level-v1";
+/** Owner 2026-12-25: spot filter (shadow) — no entry after a run-up of 10 % or more over the 3 days before it. */
+export const SPOT_FILTER_3D_MAX_PCT = 10;
 export const SPOT_WEEKLY_KEY = "weekly_level";
 export const SPOT_WEEKLY_LABEL = "Недельный уровень";
 const SPOT_WEEKLY_MIN_WEEKS = 20;
@@ -624,6 +626,25 @@ export function spotShadowOutcome(
     if (lastIn && lastIn.time + H4 >= endAt) return { pct: pct(lastIn.close), at: lastIn.time, how: "time" };
     return openExit();
   };
+  // Owner 2026-12-25 (spot review, records 06–25.12): stop −sl%, trailing from +act% at gap p.p. below the peak, no
+  // early B.U., within `days`, else the close of the last 4H candle of the window. Best of the exits checked
+  // (+3.25 % per record; with the 3-day filter +5.63 % vs random entries +1.06 %).
+  const trailWindow = (sl: number, act: number, gap: number, days: number): Exit => {
+    if (candleAt == null) return openExit();
+    const endAt = candleAt + H4 + days * D1;
+    let stop = entry * (1 - sl / 100);
+    let pk = 0;
+    let lastIn: C | null = null;
+    for (const c of after) {
+      if (c.time >= endAt) break;
+      lastIn = c;
+      if (c.low <= stop) return { pct: pct(Math.min(stop, c.open)), at: c.time, how: pk >= act ? "trail" : "stop" };
+      pk = Math.max(pk, (c.high / entry - 1) * 100);
+      if (pk >= act) stop = Math.max(stop, entry * (1 + (pk - gap) / 100));
+    }
+    if (lastIn && lastIn.time + H4 >= endAt) return { pct: pct(lastIn.close), at: lastIn.time, how: "time" };
+    return openExit();
+  };
   const isBright = (c: string | null) => c != null && BRIGHT.has(c);
   const exits: Record<string, Exit> = {
     hold: openExit(),
@@ -636,16 +657,21 @@ export function spotShadowOutcome(
     trail50_30_sl15: trail(50, 30, 15),
     tp100_sl30_14d: tpslWindow(100, 30, SPOT_ATH_EXIT_DAYS),
     tp150_sl30_14d: tpslWindow(150, 30, SPOT_ATH_EXIT_DAYS),
+    trail20_10_sl30_14d: trailWindow(30, 20, 10, SPOT_ATH_EXIT_DAYS),
   };
   return { last, peak, min, minBeforePeak, firsts, exits };
 }
 
 async function track(now: number, slotAt: number): Promise<{ updated: number; snapshots: number }> {
   const open = (await db.execute(sql`
-    SELECT id, symbol, candle_at, entry_price, seq_low, (entry_metrics ? 'entryCandleTakers') AS has_takers
+    SELECT id, symbol, candle_at, entry_price, seq_low, (entry_metrics ? 'entryCandleTakers') AS has_takers,
+      (context ? 'ret3dPct') AS has_ret3d
     FROM spot_shadow_signals WHERE status = 'open'
+      -- Owner 2026-12-25: the 4H VSA-sequence records (stopped 13.12, all past 14 days, worse than random entries) are
+      -- no longer followed; their rows stay as history.
+      AND version <> ${SPOT_SHADOW_VERSION}
   `)) as unknown as {
-    rows: { id: number; symbol: string; candle_at: string | Date; entry_price: number; seq_low: number | null; has_takers: boolean | null }[];
+    rows: { id: number; symbol: string; candle_at: string | Date; entry_price: number; seq_low: number | null; has_takers: boolean | null; has_ret3d: boolean | null }[];
   };
   const bySymbol = new Map<string, typeof open.rows>();
   for (const r of open.rows) {
@@ -661,7 +687,7 @@ async function track(now: number, slotAt: number): Promise<{ updated: number; sn
   let snapshots = 0;
   await pool([...bySymbol.entries()], CONCURRENCY, async ([symbol, rows]) => {
     const earliest = Math.min(...rows.map((r) => new Date(r.candle_at).getTime()));
-    const bars = Math.min(1000, Math.ceil((now - earliest) / H4) + 6);
+    const bars = Math.min(1000, Math.ceil((now - earliest) / H4) + 24); // + 3 days before the entry for ret3d
     const cs = await closed4h(symbol, bars, now);
     if (!cs.length) return;
     const colourAt = await colourSeries(symbol, bars, now);
@@ -682,6 +708,18 @@ async function track(now: number, slotAt: number): Promise<{ updated: number; sn
         WHERE id = ${r.id}
       `);
       updated++;
+      if (!r.has_ret3d) {
+        // Owner 2026-12-25: «don't buy after the run-up» — growth over the 3 days (18 4H candles) before the entry close.
+        const i = cs.findIndex((c) => c.time === candleAt);
+        if (i >= 18) {
+          const ret3dPct = Math.round((cs[i]!.close / cs[i - 18]!.close - 1) * 10000) / 100;
+          await db.execute(sql`
+            UPDATE spot_shadow_signals
+            SET context = COALESCE(context, '{}'::jsonb) || jsonb_build_object('ret3dPct', ${ret3dPct}::float8, 'filter3dPass', ${ret3dPct < SPOT_FILTER_3D_MAX_PCT}::boolean)
+            WHERE id = ${r.id}
+          `);
+        }
+      }
       if (!r.has_takers) {
         const takers = await entryCandleTakers(symbol, candleAt, now);
         await db.execute(sql`
