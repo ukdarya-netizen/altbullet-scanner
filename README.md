@@ -48,3 +48,34 @@ version,status,count,min,max
 spot-shadow-v1,open,123,2026-12-06 04:00:00+00,2026-12-12 12:00:00+00
 spot-weekly-level-v1,open,77,2026-12-13 00:00:00+00,2026-12-25 04:00:00+00
 ```
+
+## Follow-up: 4h candles and spot-ATH logs
+
+BingX USDT perpetual 4h candles use `getKlinesRange` from `2026-11-01T00:00:00Z` through `2026-12-25T14:26:20.066Z` (UTC), for all distinct symbols in `spot_shadow_signals` (156 symbols). Each JSONL row contains `symbol`, `time`, `open`, `high`, `low`, `close`, and `volume`.
+
+| File | Rows | Compressed bytes | SHA-256 |
+| --- | ---: | ---: | --- |
+| `spot/klines_4h.jsonl.gz` | 50,512 | 1,145,719 | `5f7e1ce8560a2d096eaa9c912da98a298fd830e12d313eb33b725cb9593e71ef` |
+| `spot/ath_logs.txt` | 14 | 5,442 | `0480960368efc34cc399692745bedeaeb13520b68ddced1432bb0f8f3f60a852` |
+
+Symbols with no returned 4h candles after retry: `FLOAT-USDT`, `HEI-USDT`.
+
+The log window is `2026-12-13T00:00:00Z` through `2026-12-26T00:00:00Z` (exclusive). `spot/ath_logs.txt` contains the matching raw production log lines for spot-ATH detection completion and any spot-shadow detection errors.
+
+Marker counts for that window:
+
+```sql
+SELECT count(*)
+FROM neon_recalc_markers
+WHERE name LIKE 'spot_shadow:%'
+  AND applied_at >= '2026-12-13 00:00:00Z'
+  AND applied_at < '2026-12-26 00:00:00Z';
+-- 0
+
+SELECT count(*)
+FROM neon_recalc_markers
+WHERE name LIKE 'spot_ath:%'
+  AND applied_at >= '2026-12-13 00:00:00Z'
+  AND applied_at < '2026-12-26 00:00:00Z';
+-- 74
+```
