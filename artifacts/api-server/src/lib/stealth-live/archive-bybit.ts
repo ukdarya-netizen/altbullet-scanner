@@ -258,6 +258,7 @@ export async function runBybitArchiveNight(now = Date.now(), dayOverride?: numbe
   const medOf = new Map(med.rows.map((r) => [String(r.coin), Number(r.direct_minute_median)]));
   const order = [...new Set([...imp.rows.map((r) => String(r.coin)), ...sigCoins.rows.map((r) => String(r.coin))])].filter(Boolean);
   const sig = { rows: order.map((coin) => ({ coin, mcap: capOf.get(coin) ?? null, minute_usd: medOf.get(coin) ?? null })) };
+  logger.info({ day, coins: order.length, impulseCoins: imp.rows.length }, "bybit archive: night run started");
   const tmp = await fs.mkdtemp(path.join(os.tmpdir(), "bybit-archive-"));
   try {
     for (const r of sig.rows) {
@@ -313,6 +314,7 @@ export async function runBybitArchiveNight(now = Date.now(), dayOverride?: numbe
         }
       }
     }
+    logger.info({ day, coins: archiveStatus.coins, files: archiveStatus.files, rows: archiveStatus.rows, bytes: archiveStatus.bytes, missing: archiveStatus.missing.length }, "bybit archive: night run done");
     // Owner 2026-12-25: the day is exported to GitHub only after this marker (no half-built day).
     await db.execute(sql`INSERT INTO neon_recalc_markers (name) VALUES (${`bybit_archive_night:${day}:done`}) ON CONFLICT (name) DO NOTHING`);
   } finally {
