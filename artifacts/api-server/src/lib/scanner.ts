@@ -1261,6 +1261,8 @@ async function fireStealthFlow(ev: StealthFlowEvent): Promise<boolean> {
     entrySpotVol24h: spotVol24h,
     entrySpotMcapPct: spotVol24h !== null && marketCapUsd ? (spotVol24h / marketCapUsd) * 100 : null,
   } as Parameters<typeof trackSignal>[0]);
+  // Owner 2026-12-25 (BIRB 12:43 UTC: signal row written, no position, no log): every step of the fire is logged.
+  logger.info({ symbol: ev.symbol, signalId: inserted.id, tracked }, "Stealth flow (test): tracker answered");
   if (tracked === false || tracked === "skip") {
     // Owner 2026-12-25: BIRB passed the check at 12:43 UTC but no signal came and nothing said why.
     logger.warn({ symbol: ev.symbol, tracked, refusal: takeTrackRefusal(ev.symbol) }, "Stealth flow (test) not fired: tracker refused the signal");
@@ -1298,6 +1300,7 @@ async function fireStealthFlow(ev: StealthFlowEvent): Promise<boolean> {
     signalId: inserted.id,
   } as unknown as Parameters<typeof broadcastBatchAlert>[0][number];
   const enqueued = await broadcastBatchAlert([alpha], { eventKey: `signal:${inserted.id}` });
+  logger.info({ symbol: ev.symbol, signalId: inserted.id, enqueued }, "Stealth flow (test): Telegram answered");
   scheduleAltBulletIndicatorSnapshot({ signalId: inserted.id, symbol: ev.symbol, sentimentKey: "stealth_breakout" });
   if (enqueued <= 0) {
     logger.error({ symbol: ev.symbol, signalId: inserted.id }, "Stealth flow (test) fire: Telegram enqueue returned zero");
