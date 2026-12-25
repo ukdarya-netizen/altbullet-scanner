@@ -40,7 +40,7 @@ import { cgBookStats } from "../book/coinglass-books.js";
 import { runBybitArchiveNight, archiveStatus } from "./archive-bybit.js";
 import { ADAPTERS } from "./exchanges.js";
 import { lloStep, lloStatus } from "./llo.js";
-import { impulseStep, impulseStatus } from "./impulse.js";
+import { impulseStep, impulseStatus, impulseWarm } from "./impulse.js";
 import {
   pushMinute,
   setOi,
@@ -363,6 +363,8 @@ async function warmFromDb(): Promise<void> {
   } catch (e) {
     err("warm buckets", e);
   }
+  // Owner 2026-12-25: the impulse window (240 min of BingX closes) is filled from the DB, so a restart misses no impulse.
+  await impulseWarm(Math.floor(Date.now() / 60_000)).catch((e) => err("impulse warm", e));
   memStage("warm: hour buckets");
   const mins = await loadRecentMinutes(RING);
   const byKey = new Map<string, { spot: Record<string, unknown> | null; fut: Record<string, unknown> | null }>();

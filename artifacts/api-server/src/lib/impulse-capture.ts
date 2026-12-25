@@ -144,6 +144,33 @@ async function capture(coin: string, detectedAt: number, lowAt: number, pct: num
   return { commit, files, failed };
 }
 
+// Owner 2026-12-25: impulses of 23.12 11:38 – 24.12 UTC that the recorder could not mark (marking started 24.12 08:47
+// UTC, and each restart emptied its 240-minute window), found in our own GitHub minute data by the same rule.
+// Captured with no age limit; what CoinGlass no longer serves is listed in each summary's «failed».
+const BACKFILL: [coin: string, detected: string, low: string, pct: number][] = [
+  ["NULLMASK", "2026-12-23T12:21", "2026-12-23T12:08", 21.3],
+  ["RVN", "2026-12-23T13:58", "2026-12-23T12:02", 26.1],
+  ["TWO", "2026-12-23T14:39", "2026-12-23T14:04", 21.6],
+  ["HOME", "2026-12-23T14:46", "2026-12-23T12:25", 21.2],
+  ["GRIFFAIN", "2026-12-23T15:41", "2026-12-23T12:51", 20.1],
+  ["TAC", "2026-12-23T15:45", "2026-12-23T12:17", 20.3],
+  ["KOMA", "2026-12-23T16:28", "2026-12-23T11:59", 20.6],
+  ["ICEBERG", "2026-12-23T17:10", "2026-12-23T12:51", 20.3],
+  ["BTW", "2026-12-23T18:50", "2026-12-23T16:22", 20.7],
+  ["Q", "2026-12-23T19:10", "2026-12-23T14:09", 21.5],
+  ["ETCHY", "2026-12-23T21:02", "2026-12-23T14:00", 24.3],
+  ["TOSHI", "2026-12-24T02:30", "2026-12-23T23:23", 21.5],
+  ["SKYAI", "2026-12-24T03:14", "2026-12-24T00:58", 20.2],
+  ["NAIWA", "2026-12-24T06:07", "2026-12-24T03:12", 21.1],
+  ["BMT", "2026-12-24T08:09", "2026-12-24T03:54", 20.2],
+  ["ZIL", "2026-12-24T11:15", "2026-12-24T08:02", 20.3],
+  ["ARPA", "2026-12-24T13:19", "2026-12-24T09:22", 22.7],
+  ["4", "2026-12-24T16:24", "2026-12-24T12:10", 21.0],
+];
+const iso = (m: string) => new Date(m + ":00.000Z").toISOString();
+const backfillNames = new Set(BACKFILL.map(([c, d, l, p]) => `impulse:${c}:${iso(d)}:${iso(l)}:${p}`));
+let backfillInserted = false;
+
 let running = false;
 
 export async function runImpulseCapture(now = Date.now()): Promise<void> {
@@ -153,17 +180,21 @@ export async function runImpulseCapture(now = Date.now()): Promise<void> {
   running = true;
   impulseCaptureStatus.lastRun = now;
   try {
+    if (!backfillInserted) {
+      for (const name of backfillNames) await pool.query(`INSERT INTO neon_recalc_markers (name) VALUES ($1) ON CONFLICT (name) DO NOTHING`, [name]);
+      backfillInserted = true;
+    }
     const marks = await pool.query(
       `SELECT name FROM neon_recalc_markers
-        WHERE name LIKE 'impulse:%' AND applied_at > now() - interval '40 hours'
-        ORDER BY applied_at ASC LIMIT 200`,
+        WHERE name LIKE 'impulse:%' AND applied_at > now() - interval '7 days'
+        ORDER BY applied_at ASC LIMIT 500`,
     );
     for (const { name } of marks.rows as { name: string }[]) {
       // name = impulse:COIN:<iso>:<iso>:<pct>; ISO strings hold «:» too, so it is parsed by pattern.
       const m = /^impulse:([^:]+):(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z):(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z):([\d.]+)$/.exec(name);
       if (!m) continue;
       const detectedAt = Date.parse(m[2]!);
-      if (now < detectedAt + AFTER || now > detectedAt + MAX_AGE) continue;
+      if (now < detectedAt + AFTER || (now > detectedAt + MAX_AGE && !backfillNames.has(name))) continue;
       const marker = `capture:${name}`;
       if (!(await claim(marker))) continue;
       try {

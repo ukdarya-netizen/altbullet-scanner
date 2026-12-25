@@ -24,6 +24,38 @@ let dayIdx = -1;
 let dayCount = 0;
 export const impulseStatus = { coins: 0, marked: 0, lastMark: null as string | null, error: null as string | null };
 
+/**
+ * Owner 2026-12-25: a restart emptied the 240-minute window, so impulses whose low came before the restart were missed
+ * (ZIL, ARPA, «4» on 24.12). At start the window is filled from the recorded minutes (BingX futures close = by_ex.bingx[8]),
+ * one hour per query.
+ */
+export async function impulseWarm(nowMinute: number): Promise<number> {
+  let n = 0;
+  for (let h = nowMinute - WINDOW; h < nowMinute; h += 60) {
+    try {
+      const r = await pool.query(
+        `SELECT coin, (extract(epoch from minute_at) / 60)::int AS m, (by_ex->'bingx'->>8)::float8 AS c
+           FROM stealth_live_minutes
+          WHERE market = 'fut' AND minute_at >= $1 AND minute_at < $2 AND by_ex ? 'bingx'`,
+        [new Date(h * 60_000), new Date(Math.min(nowMinute, h + 60) * 60_000)],
+      );
+      for (const row of r.rows as { coin: string; m: number; c: number | null }[]) {
+        if (SKIP.test(row.coin) || !(row.c && row.c > 0)) continue;
+        let ring = rings.get(row.coin);
+        if (!ring) {
+          ring = new Float32Array(WINDOW).fill(NaN);
+          rings.set(row.coin, ring);
+        }
+        ring[row.m % WINDOW] = row.c;
+        n++;
+      }
+    } catch {
+      // that hour stays empty
+    }
+  }
+  return n;
+}
+
 export async function impulseStep(m: number, data: Map<string, CoinMin>): Promise<void> {
   if (m <= lastMinute) return;
   // A skipped minute leaves its slot NaN (ignored), so a restart or a gap never yields a stale low.
