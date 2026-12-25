@@ -1,0 +1,32 @@
+{
+  "kind": "impulse",
+  "forImpulse": null,
+  "coin": "TWO",
+  "pct": 21.6,
+  "detectedUtc": "2026-12-23T14:39:00.000Z",
+  "lowUtc": "2026-12-23T14:04:00.000Z",
+  "windowUtc": [
+    "2026-12-21T14:04:00.000Z",
+    "2026-12-23T16:39:00.000Z"
+  ],
+  "capturedUtc": "2026-12-25T13:11:54.797Z",
+  "files": {
+    "bingx_klines_15m": 1000,
+    "cg_fut_taker_15m": 1000,
+    "cg_spot_taker_15m": 0,
+    "cg_oi_15m": 1000,
+    "cg_liq_15m": 0,
+    "bingx_klines_1h": 301,
+    "cg_fut_taker_1h": 1000,
+    "cg_spot_taker_1h": 0,
+    "cg_oi_1h": 317,
+    "cg_liq_1h": 0,
+    "bingx_klines_4h": 76,
+    "cg_fut_taker_4h": 1000,
+    "cg_spot_taker_4h": 0,
+    "cg_oi_4h": 80,
+    "cg_liq_4h": 0
+  },
+  "failed": [],
+  "note": "Our own minute trades / books of this window: cab-live/<Dubai day>/<hour>/; full Bybit book and trades: cab-live/bybit-archive/<UTC day>."
+}
