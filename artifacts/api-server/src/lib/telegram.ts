@@ -1500,7 +1500,9 @@ export function formatAlphaSignal(
       : "[Multi]";
   const patternName =
     patternRuName[s.sentimentKey] ?? getPatternTgLabel(s.sentimentKey);
-  const patternLine = telegramHtml`🏷 <b>Паттерн:</b> ${patternName} · ${_coverageBadge}${telegramNeonConfluence(s)}`;
+  // Owner 2026-12-25: Stealth by all-exchange flow runs in TEST mode — marked in the channel.
+  const _flowTest = Boolean(((s as unknown as { decisionMetrics?: Record<string, any> }).decisionMetrics ?? {}).stealthFlow?.test);
+  const patternLine = telegramHtml`🏷 <b>Паттерн:</b> ${patternName}${_flowTest ? " · 🧪 ТЕСТ" : ""} · ${_coverageBadge}${telegramNeonConfluence(s)}`;
   const stealthSourceLabel = telegramStealthSourceLabel(
     s.sentimentKey,
     s.stealthLevelSource,

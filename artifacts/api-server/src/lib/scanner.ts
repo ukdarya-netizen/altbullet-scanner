@@ -332,6 +332,8 @@ import {
   stealthRDailyZones,
   type RCandle,
 } from "./stealth-resistance.js";
+import { runStealthFlowStep, STEALTH_FLOW_VERSION, FLOW_MIN_NET, FLOW_MIN_OI, type StealthFlowEvent } from "./stealth-flow.js";
+import { binanceHeatmap } from "./book/coinglass-books.js";
 
 // Owner 2026-10-28: Stealth fires from the fresh-24H-high
 // detection (live, no shadow). The quiet-zone / Range arm detection no longer
@@ -875,6 +877,8 @@ const STEALTH_FH_SCAN_DELAY_MS = 45_000;
  * STEALTH_R_MAX_FIRE_DELAY_MS after the close → no signal (history entered at the close).
  */
 let stealthRRunning = false;
+/** Owner 2026-12-25: Stealth R stops firing — the flow detection (test) replaces it. */
+const STEALTH_R_FIRES = false as boolean;
 const STEALTH_R_CMF_SETTLE_MS = 4 * 60_000;
 async function processStealthRQueue(): Promise<void> {
   if (!STEALTH_NEON_LEVEL_LIVE || stealthRRunning) return;
@@ -884,6 +888,12 @@ async function processStealthRQueue(): Promise<void> {
     for (const queued of waiting) {
       const ev = queued.event;
       if (!ev || !ev.r) continue;
+      if (!STEALTH_R_FIRES) {
+        // Owner 2026-12-25: Stealth signals come from the flow detection (stealth-flow.ts, test); R breakouts are logged only.
+        await finishStealthNeonLevelCandidate({ id: queued.id, status: "blocked", reason: "stealth_r_replaced_by_flow_test" }).catch(() => false);
+        await recordNeonLevelReject(ev.symbol, "stealth_r_replaced_by_flow_test", { levelTop: ev.level.top }).catch(() => undefined);
+        continue;
+      }
       try {
         const closeAt = stealthNeonLevelEventCloseAt(ev);
         const now = Date.now();
@@ -1126,6 +1136,182 @@ async function fireStealthR(input: {
     "✅ STEALTH R fire on the breakout of a real resistance",
   );
 }
+/**
+ * Owner 2026-12-25: Stealth by all-exchange flow — TEST mode, live (stealth-flow.ts). Same position plan as Stealth R:
+ * stop −15 %, B.U. at +5 %, 50 % at +10 %, the rest on the Stealth runner, 7 days. decision_metrics.stealthR carries
+ * the plan (take, B.U.) so Telegram, the tracker and Lucy's Trading Bot handle it exactly as Stealth R;
+ * decision_metrics.stealthFlow marks the test and holds the measured flow.
+ */
+async function fireStealthFlow(ev: StealthFlowEvent): Promise<boolean> {
+  const entryPrice = await getFreshPrice(ev.symbol, ev.price);
+  if (!(entryPrice > 0)) return false;
+  const stopPrice = entryPrice * (1 - STEALTH_R_STOP_PCT / 100);
+  const takePrice = entryPrice * (1 + STEALTH_R_TAKE_PCT / 100);
+  const oiRow = getCoinsMarketsOiRow(ev.symbol, 30 * 60_000);
+  const [fsVol, mcapData, bnb] = await Promise.all([
+    getFsVolume(ev.symbol, { priority: "critical" }).catch(() => null),
+    fetchMarketCap(ev.symbol).catch(() => null),
+    binanceHeatmap(ev.symbol.replace(/-USDT$/, ""), "fut", { limit: 1, timeoutMs: 8_000 }).catch(() => null),
+  ]);
+  const spotVol24h = fsVol?.spotVolUsd24h ?? null;
+  const marketCapUsd = mcapData?.mcap ?? null;
+  let bidAsk2: number | null = null;
+  const b0 = bnb?.[bnb.length - 1];
+  if (b0) {
+    let bb = 0;
+    let ba = Infinity;
+    for (const l of b0.bids ?? []) if (l[0] > bb) bb = l[0];
+    for (const l of b0.asks ?? []) if (l[0] < ba) ba = l[0];
+    const mid = bb > 0 && ba < Infinity ? (bb + ba) / 2 : 0;
+    if (mid > 0) {
+      const bids = (b0.bids ?? []).filter((l) => l[0] >= mid * 0.98).reduce((x, l) => x + l[0] * l[1], 0);
+      const asks = (b0.asks ?? []).filter((l) => l[0] <= mid * 1.02).reduce((x, l) => x + l[0] * l[1], 0);
+      bidAsk2 = asks > 0 ? Math.round((bids / asks) * 100) / 100 : null;
+    }
+  }
+  const pr = (v: number | null | undefined) => (v == null || !Number.isFinite(v) ? "—" : v.toPrecision(6));
+  const r2 = (v: number) => Math.round(v * 100) / 100;
+  const flowTurnover = ev.buyUsd + ev.sellUsd;
+  const decisionMetrics = {
+    stealthFlow: {
+      test: true,
+      version: STEALTH_FLOW_VERSION,
+      lowAt: new Date(ev.lowAt).toISOString(),
+      low: ev.low,
+      startPct: r2(ev.startPct),
+      minutesFromLow: ev.minutesFromLow,
+      takerNetPct: r2(ev.net * 100),
+      takerBuyUsd: Math.round(ev.buyUsd),
+      takerSellUsd: Math.round(ev.sellUsd),
+      takerTurnoverMcapPct: marketCapUsd ? Math.round((flowTurnover / marketCapUsd) * 10000) / 100 : null,
+      oiSincePct: r2(ev.oiSince * 100),
+      oiAtLow: ev.oiAtLow,
+      oiNow: ev.oiNow,
+      minNetPct: FLOW_MIN_NET * 100,
+      minOiPct: FLOW_MIN_OI * 100,
+      binanceBidAsk2: bidAsk2,
+      entryVsCheckPct: r2((entryPrice / ev.price - 1) * 100),
+    },
+    stealthR: {
+      version: STEALTH_FLOW_VERSION,
+      takePrice,
+      takePct: STEALTH_R_TAKE_PCT,
+      takeShare: STEALTH_R_TAKE_SHARE,
+      bePct: STEALTH_R_BE_PCT,
+      stopPct: STEALTH_R_STOP_PCT,
+      lucy4hColour: null,
+    },
+  };
+  const traderAction = `🧪 ТЕСТ · LONG (старт импульса: +${ev.startPct.toFixed(1)}% от минимума ${pr(ev.low)} за ${ev.minutesFromLow} мин; поток всех бирж +${(ev.net * 100).toFixed(0)}% покупок, OI +${(ev.oiSince * 100).toFixed(1)}%; вход ${pr(entryPrice)}; стоп −${STEALTH_R_STOP_PCT}% ${pr(stopPrice)}; при +${STEALTH_R_BE_PCT}% стоп в Б/У; тейк ${Math.round(STEALTH_R_TAKE_SHARE * 100)}% позиции ${pr(takePrice)} (+${STEALTH_R_TAKE_PCT}%), остаток — трейлинг с +50% на 30 п.п. ниже пика; максимум 7 дней)`;
+  const bwKey = `${ev.symbol}:stealth-flow:${ev.lowAt}`;
+  const rows = await dbWriteStrict("signals/stealth-flow-insert", () =>
+    db
+      .insert(signalsTable)
+      .values({
+        symbol: ev.symbol,
+        type: "alpha",
+        value: 0,
+        threshold: 0,
+        price: entryPrice,
+        priceChangePercent: 0,
+        volume24h: ev.quoteVolume24h ?? 0,
+        avgVolume: 0,
+        openInterest: oiRow?.oiUsd ?? null,
+        oiChangePercent: oiRow?.oiChange30m ?? null,
+        tradingViewUrl: `https://www.tradingview.com/chart/?symbol=BINGX:${ev.symbol.replace("-", "")}.P`,
+        sentiment: "Stealth Breakout",
+        sentimentKey: "stealth_breakout",
+        alphaScore: 0,
+        isContinuing: false,
+        cumulativeOiChange: null,
+        broadcastWindowKey: bwKey,
+        telegramAlertQueued: false,
+        altBulletSnapshotRequestedAt: new Date(),
+        detectedAt: new Date(),
+      } as typeof signalsTable.$inferInsert)
+      .onConflictDoNothing()
+      .returning(),
+  );
+  if (rows.length === 0) return false;
+  const inserted = rows[0]!;
+  const tracked = await trackSignal({
+    symbol: ev.symbol,
+    signalId: inserted.id,
+    fixedStopPrice: stopPrice,
+    signalType: "alpha",
+    sentiment: "Stealth Breakout",
+    sentimentKey: "stealth_breakout",
+    allowConcurrentOtherPatternSameSymbol: false,
+    alphaScore: 0,
+    entrySource: "scan:stealth_flow_test",
+    entryPrice,
+    decisionMetrics,
+    entryOi: oiRow?.oiUsd && oiRow.oiUsd > 0 ? oiRow.oiUsd : null,
+    marketCapUsd,
+    entryOi30m: prescanTracker.get(ev.symbol)?.lastOi30m ?? oiRow?.oiChange30m ?? null,
+    entryOi1h: prescanTracker.get(ev.symbol)?.lastOi1h ?? oiRow?.oiChange1h ?? null,
+    entryOi4h: prescanTracker.get(ev.symbol)?.lastOi4h ?? oiRow?.oiChange4h ?? null,
+    entrySpotVol24h: spotVol24h,
+    entrySpotMcapPct: spotVol24h !== null && marketCapUsd ? (spotVol24h / marketCapUsd) * 100 : null,
+  } as Parameters<typeof trackSignal>[0]);
+  if (tracked === false || tracked === "skip") {
+    await discardUntrackedSignal(inserted.id, tracked === "skip" ? "duplicate_or_post_pump" : "tracker_persist_failed");
+    return false;
+  }
+  const alpha = {
+    symbol: ev.symbol,
+    grade: "alpha",
+    price: entryPrice,
+    priceChange30m: 0,
+    currentVolume: ev.quoteVolume24h ?? 0,
+    avgVolume: 0,
+    volumeMultiplier: 0,
+    oiChangePercent: oiRow?.oiChange30m ?? 0,
+    openInterest: oiRow?.oiUsd ?? null,
+    cmcRank: null,
+    cmcSource: null,
+    cmcAvailable: false,
+    liquidationsUsd: null,
+    liquidationsMultiple: null,
+    coinglassAvailable: true,
+    sentiment: "Stealth Breakout",
+    sentimentKey: "stealth_breakout",
+    traderAction,
+    alphaScore: 0,
+    isContinuing: false,
+    cumulativeOiChange: 0,
+    tradingViewUrl: `https://www.tradingview.com/chart/?symbol=BINGX:${ev.symbol.replace("-", "")}.P`,
+    bingxUrl: `https://bingx.com/en/perpetual/${ev.symbol.replace("-USDT", "")}-USDT/`,
+    decisionMetrics,
+    spotVol24h,
+    marketCapUsd,
+    entryOb: consumeObAtFire(ev.symbol),
+    signalId: inserted.id,
+  } as unknown as Parameters<typeof broadcastBatchAlert>[0][number];
+  const enqueued = await broadcastBatchAlert([alpha], { eventKey: `signal:${inserted.id}` });
+  scheduleAltBulletIndicatorSnapshot({ signalId: inserted.id, symbol: ev.symbol, sentimentKey: "stealth_breakout" });
+  if (enqueued <= 0) {
+    logger.error({ symbol: ev.symbol, signalId: inserted.id }, "Stealth flow (test) fire: Telegram enqueue returned zero");
+    return true;
+  }
+  await dbWriteStrict("signals/alert-queued", () =>
+    db.update(signalsTable).set({ telegramAlertQueued: true }).where(eq(signalsTable.id, inserted.id)),
+  );
+  logger.info({ symbol: ev.symbol, signalId: inserted.id, entryPrice, ...decisionMetrics.stealthFlow }, "✅ STEALTH FLOW (test) fire");
+  return true;
+}
+
+async function hasActiveStealth(symbol: string): Promise<boolean> {
+  const active = await db
+    .select({ id: trackedSignalsTable.id })
+    .from(trackedSignalsTable)
+    .where(and(eq(trackedSignalsTable.symbol, symbol), eq(trackedSignalsTable.sentimentKey, "stealth_breakout"), inArray(trackedSignalsTable.status, ["active", "in_run"])))
+    .limit(1);
+  return active.length > 0;
+}
+let stealthFlowTimer: NodeJS.Timeout | null = null;
+let stealthFlowRunning = false;
+
 /**
  * Owner 2026-12-12 (DOOD 12:00 → 12:13 Dubai): ABNeon is decided inside the main scan, after ~6.5 min of loading data
  * for every coin, so an ABNeon signal comes 7–8 min after the 4H close. Step 1 of moving it out: this fast lane runs
@@ -14474,6 +14660,23 @@ export async function startScanner(): Promise<void> {
       });
     }, 30_000);
     stealthNeonLevelTimer.unref();
+  }
+  if (!stealthFlowTimer) {
+    // Owner 2026-12-25: Stealth by all-exchange flow (test) — every 30 s, under its own lease (one instance).
+    stealthFlowTimer = setInterval(() => {
+      if (stealthFlowRunning) return;
+      stealthFlowRunning = true;
+      void withSchedulerLease("stealth-flow-test", "stealth-flow-test", async () => runStealthFlowStep(fireStealthFlow, hasActiveStealth), {
+        ttlMs: 2 * 60_000,
+        heartbeatMs: 20_000,
+        releaseTimeoutMs: 3_000,
+      })
+        .catch((error) => logger.warn({ err: error }, "Stealth flow (test) lease failed; retrying"))
+        .finally(() => {
+          stealthFlowRunning = false;
+        });
+    }, 30_000);
+    stealthFlowTimer.unref();
   }
   if (ABNEON_FAST_LANE_SHADOW && !abneonFastLaneTimer) {
     abneonFastLaneTimer = setInterval(() => {
