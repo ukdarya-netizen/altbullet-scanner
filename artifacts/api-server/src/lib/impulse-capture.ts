@@ -20,7 +20,7 @@ import { getNextCgKey } from "./coinglass_keys.js";
 import { applyCgAlias } from "./cg-symbol-alias.js";
 import { getAggFuturesTakerExchanges } from "./coinglass_taker.js";
 import { getAllFuturesExchanges, getAllSpotExchanges } from "./coinglass-exchanges.js";
-import { binanceHeatmapRange, bybitBands } from "./book/coinglass-books.js";
+import { binanceHeatmap, bybitBands } from "./book/coinglass-books.js";
 import { lloEnded } from "./book/coinglass-llo.js";
 import { getKlinesRange } from "./bingx.js";
 import { archiveToken } from "./data-archive.js";
@@ -96,18 +96,30 @@ async function capture(coin: string, detectedAt: number, lowAt: number, pct: num
   const minutesBack = Math.ceil((Date.now() - from) / MIN) + 5;
   for (const market of ["fut", "spot"] as const) {
     try {
-      const books = (await binanceHeatmapRange(coin, market, minutesBack)).filter((b) => inWin(b.at));
-      await add(
-        `binance_book_${market}`,
-        books.map((b) => {
+      // Owner 2026-12-25: the whole 3-day heatmap held in memory pushed the bot to 891 MB and the machine ran out of
+      // memory (restart 25.12 08:15 UTC, the Bybit night archive died with it). Each page of 100 minutes is cut to
+      // ±10 % of the mid right away; only the cut rows are kept.
+      const rows: { t: number; mid: number; bids: [number, number][]; asks: [number, number][] }[] = [];
+      let end = to;
+      for (let left = Math.min(minutesBack, 3 * 1440); left > 0; left -= 100) {
+        const part = await binanceHeatmap(coin, market, { limit: Math.min(100, left), endTime: end, timeoutMs: 30_000 });
+        if (!part || part.length === 0) break;
+        for (const b of part) {
+          if (!inWin(b.at)) continue;
           // Heatmap levels are not sorted best-first: the best bid is the highest, the best ask the lowest.
-          const bb = Math.max(0, ...(b.bids ?? []).map((l) => l[0]));
-          const ba = Math.min(Infinity, ...(b.asks ?? []).map((l) => l[0]));
+          let bb = 0;
+          let ba = Infinity;
+          for (const l of b.bids ?? []) if (l[0] > bb) bb = l[0];
+          for (const l of b.asks ?? []) if (l[0] < ba) ba = l[0];
           const mid = bb > 0 && ba < Infinity ? (bb + ba) / 2 : bb || (ba < Infinity ? ba : 0);
           const near = (l: [number, number][] | undefined) => (l ?? []).filter(([px]) => mid > 0 && Math.abs(px / mid - 1) <= 0.1);
-          return { t: b.at, mid, bids: near(b.bids as [number, number][]), asks: near(b.asks as [number, number][]) };
-        }),
-      );
+          rows.push({ t: b.at, mid, bids: near(b.bids as [number, number][]), asks: near(b.asks as [number, number][]) });
+        }
+        end = part[0]!.at - 1;
+        if (end < from) break;
+      }
+      const seen = new Set<number>();
+      await add(`binance_book_${market}`, rows.filter((r) => (seen.has(r.t) ? false : (seen.add(r.t), true))).sort((x, y) => x.t - y.t));
       if (minutesBack > 3 * 1440) failed.push(`binance_book_${market}: CoinGlass keeps ≤ 3 days — window start not covered`);
     } catch (e) {
       failed.push(`binance_book_${market}: ${e instanceof Error ? e.message : String(e)}`);

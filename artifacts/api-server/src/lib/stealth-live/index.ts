@@ -672,8 +672,15 @@ function tick(): void {
     if (m % 60 === 7) void pruneOld().catch((e) => err("prune", e));
     if (m % 1440 === 380)
       void runBybitArchiveNight()
-        // Owner 2026-12-25: the 23.12 archive was lost to a timeout; Bybit keeps its files, so it is rebuilt once.
-        .then(() => (Date.now() < Date.UTC(2026, 11, 26, 12) ? runBybitArchiveNight(Date.now(), Date.UTC(2026, 11, 23)) : undefined))
+        // Owner 2026-12-25: a day whose night run did not finish (timeout 24.12, machine out of memory 25.12) is rebuilt
+        // from Bybit's files on the next nights — the 4 days before yesterday, from 23.12 on, each once (done marker).
+        .then(async () => {
+          const y = Math.floor(Date.now() / 86_400_000) * 86_400_000 - 86_400_000;
+          for (let back = 1; back <= 4; back++) {
+            const d = y - back * 86_400_000;
+            if (d >= Date.UTC(2026, 11, 23)) await runBybitArchiveNight(Date.now(), d);
+          }
+        })
         .catch((e) => err("bybit archive", e));
     return;
   }
@@ -783,8 +790,15 @@ async function processMinute(m: number, data: Map<string, CoinMin>, gaps: Set<st
     // 06:20 UTC: the free Bybit archive of the previous day (full book + trades) for the coins with signals.
     if (m % 1440 === 380)
       void runBybitArchiveNight()
-        // Owner 2026-12-25: the 23.12 archive was lost to a timeout; Bybit keeps its files, so it is rebuilt once.
-        .then(() => (Date.now() < Date.UTC(2026, 11, 26, 12) ? runBybitArchiveNight(Date.now(), Date.UTC(2026, 11, 23)) : undefined))
+        // Owner 2026-12-25: a day whose night run did not finish (timeout 24.12, machine out of memory 25.12) is rebuilt
+        // from Bybit's files on the next nights — the 4 days before yesterday, from 23.12 on, each once (done marker).
+        .then(async () => {
+          const y = Math.floor(Date.now() / 86_400_000) * 86_400_000 - 86_400_000;
+          for (let back = 1; back <= 4; back++) {
+            const d = y - back * 86_400_000;
+            if (d >= Date.UTC(2026, 11, 23)) await runBybitArchiveNight(Date.now(), d);
+          }
+        })
         .catch((e) => err("bybit archive", e));
     // Owner 2026-12-24: the day roll (one upsert per coin) held the minute pipeline 389 s at 00:00 UTC; now beside it.
     if ((m * MIN) % DAY === 0 && !dayRollBusy) {

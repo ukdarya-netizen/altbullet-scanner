@@ -241,7 +241,8 @@ export async function runLiveArchive(now = Date.now()): Promise<void> {
     // Bybit's archive of UTC day D is written after 06:20 UTC of D+1; export D from 12:00 UTC of D+1 (last 2 days).
     // Large orders of D: once llo.ts marked the day done (from 01:00 UTC of D+1, one coin a minute).
     const todayUtc = Math.floor(now / DAY) * DAY;
-    for (const d of [todayUtc - 2 * DAY, todayUtc - DAY]) {
+    // Owner 2026-12-25: up to 5 days back, so a Bybit day rebuilt late (its rows are kept 7 days) is still exported.
+    for (const d of [todayUtc - 5 * DAY, todayUtc - 4 * DAY, todayUtc - 3 * DAY, todayUtc - 2 * DAY, todayUtc - DAY]) {
       const label = new Date(d).toISOString().slice(0, 10);
       const jobs: { via: "bybit-archive" | "coinglass-llo-ended"; folder: string; ready: boolean }[] = [
         {

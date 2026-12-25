@@ -184,7 +184,9 @@ export async function pruneOld(): Promise<void> {
   // Owner 2026-12-21: books of open trades (extra.watch has "position") are kept for the life of a trade (≤ 7 days).
   await db.execute(sql`DELETE FROM stealth_live_book_minutes
     WHERE minute_at < now() - make_interval(hours => ${KEEP_BOOK_HOURS})
-      AND (minute_at < now() - make_interval(hours => ${KEEP_POSITION_BOOK_HOURS}) OR NOT COALESCE(extra->'watch' @> '["position"]'::jsonb, false))`);
+      AND (minute_at < now() - make_interval(hours => ${KEEP_POSITION_BOOK_HOURS}) OR NOT COALESCE(extra->'watch' @> '["position"]'::jsonb, false))
+      -- Owner 2026-12-25: rows of the Bybit night archive stay 7 days, so a late or rebuilt day is still exported.
+      AND (minute_at < now() - interval '7 days' OR COALESCE(extra->>'via', '') <> 'bybit-archive')`);
 }
 
 type Rows = { rows: Record<string, unknown>[] };
