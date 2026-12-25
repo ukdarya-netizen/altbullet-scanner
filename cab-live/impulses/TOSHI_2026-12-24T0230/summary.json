@@ -1,0 +1,27 @@
+{
+  "coin": "TOSHI",
+  "pct": 21.5,
+  "detectedUtc": "2026-12-24T02:30:00.000Z",
+  "lowUtc": "2026-12-23T23:23:00.000Z",
+  "windowUtc": [
+    "2026-12-21T23:23:00.000Z",
+    "2026-12-24T04:30:00.000Z"
+  ],
+  "capturedUtc": "2026-12-25T06:30:11.348Z",
+  "files": {
+    "cg_fut_taker_1m": 3187,
+    "cg_spot_taker_1m": 3187,
+    "cg_liq_1m": 3187,
+    "cg_oi_1m": 3187,
+    "binance_book_fut": 2759,
+    "binance_book_spot": 0,
+    "bybit_bands_fut": 0,
+    "llo": 4
+  },
+  "failed": [
+    "binance_book_fut: CoinGlass keeps ≤ 3 days — window start not covered",
+    "binance_book_spot: CoinGlass keeps ≤ 3 days — window start not covered",
+    "bybit_bands_fut: CoinGlass gives the last 1000 minutes only — earlier part of the window not covered"
+  ],
+  "note": "Our own minute trades / books of this window: cab-live/<Dubai day>/<hour>/; full Bybit book and trades: cab-live/bybit-archive/<UTC day>."
+}
