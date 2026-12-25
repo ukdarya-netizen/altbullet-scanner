@@ -1757,8 +1757,17 @@ export function formatCompactAlphaSignal(
   );
   // Owner 2026-10-23: the pattern name is not shown (the hashtag carries it);
   // only the qualifying details remain.
+  // Owner 2026-12-25: Stealth by all-exchange flow runs in TEST mode — the mark leads the line (the first fix put it
+  // only into the long caption, which this compact signal message does not use).
+  const _flowDm = (((s as unknown as { decisionMetrics?: Record<string, any> }).decisionMetrics ?? {}).stealthFlow ?? null) as
+    | { test?: boolean; takerNetPct?: number; oiSincePct?: number; startPct?: number; minutesFromLow?: number }
+    | null;
+  const flowTestLabel = _flowDm?.test
+    ? `🧪 ТЕСТ · старт импульса +${(_flowDm.startPct ?? 0).toFixed(1)}% за ${_flowDm.minutesFromLow ?? "?"} мин · поток всех бирж +${(_flowDm.takerNetPct ?? 0).toFixed(0)}% покупок · OI +${(_flowDm.oiSincePct ?? 0).toFixed(1)}%`
+    : "";
   const patternDetails = [
-    stealthSourceLabel,
+    flowTestLabel,
+    _flowDm?.test ? "" : stealthSourceLabel,
     stealthVenueLabel,
     telegramEntryPathLabel(s.sentimentKey, s.stealthEntryPath),
     telegramReentryLabel(s).replace(/^ · /, ""),
