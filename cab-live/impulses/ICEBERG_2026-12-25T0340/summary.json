@@ -1,0 +1,25 @@
+{
+  "coin": "ICEBERG",
+  "pct": 63.2,
+  "detectedUtc": "2026-12-25T03:40:00.000Z",
+  "lowUtc": "2026-12-25T03:33:00.000Z",
+  "windowUtc": [
+    "2026-12-23T03:33:00.000Z",
+    "2026-12-25T05:40:00.000Z"
+  ],
+  "capturedUtc": "2026-12-25T05:44:36.551Z",
+  "files": {
+    "cg_fut_taker_1m": 3007,
+    "cg_spot_taker_1m": 0,
+    "cg_liq_1m": 0,
+    "cg_oi_1m": 0,
+    "binance_book_fut": 0,
+    "binance_book_spot": 0,
+    "bybit_bands_fut": 0,
+    "llo": 4
+  },
+  "failed": [
+    "bybit_bands_fut: CoinGlass gives the last 1000 minutes only — earlier part of the window not covered"
+  ],
+  "note": "Our own minute trades / books of this window: cab-live/<Dubai day>/<hour>/; full Bybit book and trades: cab-live/bybit-archive/<UTC day>."
+}
