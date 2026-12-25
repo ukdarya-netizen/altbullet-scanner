@@ -1,0 +1,35 @@
+{
+  "kind": "impulse",
+  "forImpulse": null,
+  "coin": "4",
+  "pct": 21,
+  "detectedUtc": "2026-12-24T16:24:00.000Z",
+  "lowUtc": "2026-12-24T12:10:00.000Z",
+  "windowUtc": [
+    "2026-12-22T12:10:00.000Z",
+    "2026-12-24T18:24:00.000Z"
+  ],
+  "capturedUtc": "2026-12-25T14:33:39.086Z",
+  "files": {
+    "bingx_klines_15m": 1000,
+    "cg_fut_taker_15m": 1000,
+    "cg_spot_taker_15m": 0,
+    "cg_oi_15m": 1000,
+    "cg_liq_15m": 0,
+    "bingx_klines_1h": 1000,
+    "cg_fut_taker_1h": 1000,
+    "cg_spot_taker_1h": 0,
+    "cg_oi_1h": 1000,
+    "cg_liq_1h": 1000,
+    "bingx_klines_4h": 1000,
+    "cg_fut_taker_4h": 1000,
+    "cg_spot_taker_4h": 0,
+    "cg_oi_4h": 1000,
+    "cg_liq_4h": 1000
+  },
+  "failed": [
+    "/api/futures/liquidation/aggregated-history: 200 429 Too Many Requests",
+    "/api/spot/aggregated-taker-buy-sell-volume/history: 200 429 Too Many Requests"
+  ],
+  "note": "Our own minute trades / books of this window: cab-live/<Dubai day>/<hour>/; full Bybit book and trades: cab-live/bybit-archive/<UTC day>."
+}
