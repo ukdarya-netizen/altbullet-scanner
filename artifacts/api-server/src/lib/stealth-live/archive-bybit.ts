@@ -228,6 +228,10 @@ const dayStr = (ms: number) => new Date(ms).toISOString().slice(0, 10);
 export async function runBybitArchiveNight(now = Date.now(), dayOverride?: number): Promise<void> {
   const dayStart = dayOverride ?? Math.floor(now / DAY) * DAY - DAY;
   const day = dayStr(dayStart);
+  if (dayOverride != null) {
+    const done = (await db.execute(sql`SELECT 1 FROM neon_recalc_markers WHERE name = ${`bybit_archive_night:${day}:done`}`)) as unknown as Rows;
+    if (done.rows.length) return;
+  }
   Object.assign(archiveStatus, { lastRun: now, day, coins: 0, files: 0, missing: [], bytes: 0, rows: 0, stoppedByCap: false, error: null });
   // Owner 2026-12-25: the one query with per-coin subqueries over the minutes table timed out (24.12 06:22 UTC, the
   // 23.12 archive was lost). Coins, caps and minute turnover now come from three small queries; impulse coins first,
