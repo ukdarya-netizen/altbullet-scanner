@@ -1,0 +1,25 @@
+{
+  "coin": "ARPA",
+  "pct": 22.7,
+  "detectedUtc": "2026-12-24T13:19:00.000Z",
+  "lowUtc": "2026-12-24T09:22:00.000Z",
+  "windowUtc": [
+    "2026-12-22T09:22:00.000Z",
+    "2026-12-24T15:19:00.000Z"
+  ],
+  "capturedUtc": "2026-12-25T06:55:39.320Z",
+  "files": {
+    "cg_fut_taker_1m": 3237,
+    "cg_spot_taker_1m": 3237,
+    "cg_liq_1m": 3237,
+    "cg_oi_1m": 3237,
+    "binance_book_fut": 3237,
+    "binance_book_spot": 3237,
+    "bybit_bands_fut": 63,
+    "llo": 4
+  },
+  "failed": [
+    "bybit_bands_fut: CoinGlass gives the last 1000 minutes only — earlier part of the window not covered"
+  ],
+  "note": "Our own minute trades / books of this window: cab-live/<Dubai day>/<hour>/; full Bybit book and trades: cab-live/bybit-archive/<UTC day>."
+}
