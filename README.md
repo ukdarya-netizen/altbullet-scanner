@@ -4,7 +4,7 @@ Production data was read without database changes. Each JSONL line is one comple
 
 ## Files
 
-| File | Rows | Compressed bytes | SHA-256 |
+| File | Rows | File bytes | SHA-256 |
 | --- | ---: | ---: | --- |
 | `spot/spot_shadow_signals.jsonl.gz` | 200 | 271487 | `eefbfc3513436005b450e449a64644c26b8d2cdd3232450878f7c25f6f5b340f` |
 | `spot/spot_shadow_snapshots.jsonl.gz` | 2145 | 2200592 | `b6a5fda7ee57ff2a70b56af415441ce919c25d6004512ebffc4c793bb7f0a886` |
@@ -53,7 +53,7 @@ spot-weekly-level-v1,open,77,2026-12-13 00:00:00+00,2026-12-25 04:00:00+00
 
 BingX USDT perpetual 4h candles use `getKlinesRange` from `2026-11-01T00:00:00Z` through `2026-12-25T14:26:20.066Z` (UTC), for all distinct symbols in `spot_shadow_signals` (156 symbols). Each JSONL row contains `symbol`, `time`, `open`, `high`, `low`, `close`, and `volume`.
 
-| File | Rows | Compressed bytes | SHA-256 |
+| File | Rows | File bytes | SHA-256 |
 | --- | ---: | ---: | --- |
 | `spot/klines_4h.jsonl.gz` | 50,512 | 1,145,719 | `5f7e1ce8560a2d096eaa9c912da98a298fd830e12d313eb33b725cb9593e71ef` |
 | `spot/ath_logs.txt` | 14 | 5,442 | `0480960368efc34cc399692745bedeaeb13520b68ddced1432bb0f8f3f60a852` |
