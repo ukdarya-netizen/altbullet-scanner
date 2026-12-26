@@ -372,8 +372,10 @@ export async function recordPatternDecisionEventsBatch(
   const unique = await withFlowSnapshots([
     ...new Map(inputs.map((input) => [input.eventKey, input])).values(),
   ]);
-  for (let cursor = 0; cursor < unique.length; cursor += 500) {
-    const batch = unique.slice(cursor, cursor + 500);
+  // Owner 2026-12-26: 100 rows per statement (was 500) — 26.12 the 500-row inserts into the 5.6 GB table hit the 20 s
+  // read timeout every minute under load and the unwritten batches piled up in the bot's memory.
+  for (let cursor = 0; cursor < unique.length; cursor += 100) {
+    const batch = unique.slice(cursor, cursor + 100);
     const written = await dbWriteBestEffort(
       `patternDecision:batch:${batch[0]!.source}`,
       () =>
@@ -1393,6 +1395,9 @@ export async function claimPatternDecisionTrajectories(
           WHERE d.pattern_key = k.pattern_key
             AND d.decision_kind = 'fired'
             AND d.entry_price > 0
+            -- Owner 2026-12-26: only a bounded recent window — the claim walks decision_at_idx over it instead of every
+            -- pending row of the 5.6 GB table (timeouts ~2 an hour, backfill stalled).
+            AND d.decision_at >= now() - interval '30 days'
             AND d.decision_at <= now() - interval '15 minutes'
             AND d.trajectory_status IN ('pending', 'partial', 'retry')
             AND (d.trajectory_next_attempt_at IS NULL OR d.trajectory_next_attempt_at <= now())
@@ -1409,14 +1414,15 @@ export async function claimPatternDecisionTrajectories(
           WHERE d.pattern_key = k.pattern_key
             AND d.decision_kind <> 'fired'
             AND d.entry_price > 0
+            -- Owner 2026-12-26: rejected / watched decisions older than 7 days are no longer claimed — the scan is a
+            -- range over decision_at_idx (last 7 days) instead of the whole pending set (24.12 EXPLAIN: cost 1.9M from
+            -- the oldest row; the «+ interval» workaround still timed out ~2 an hour).
+            AND d.decision_at >= now() - interval '7 days'
             AND d.decision_at <= now() - interval '15 minutes'
             AND d.trajectory_status IN ('pending', 'partial', 'retry')
             AND (d.trajectory_next_attempt_at IS NULL OR d.trajectory_next_attempt_at <= now())
             AND (d.trajectory_claim_expires_at IS NULL OR d.trajectory_claim_expires_at <= now())
-          -- Owner 2026-12-24 (production EXPLAIN): ordered by decision_at the planner walked decision_at_idx from the
-          -- oldest row of the 5.6 GB table (cost 1.9M per pattern) — the 20 s timeout. «+ interval '0'» keeps the same
-          -- order but makes it take the (trajectory_status, pattern_key, …) index like the fired branch (cost ~0.1M).
-          ORDER BY d.decision_at + interval '0 seconds' ASC, d.id ASC
+          ORDER BY d.decision_at ASC, d.id ASC
           LIMIT ${limit * 2}
         )
       ) x
@@ -1482,9 +1488,7 @@ export async function claimPatternDecisionTrajectories(
   `);
   return { claimToken, candidates: candidates.rows };
 }
-// Owner 2026-12-24: after the classify steps stopped failing, the claim query below became the bot's only 20 s DB
-// timeout (48 an hour, about once a minute). Until it is rebuilt from a measured plan, a timed-out claim pauses the
-// backfill for 30 min instead of hitting the 5.6 GB table again on the next run.
+// A timed-out claim pauses the backfill for 30 min instead of hitting the 5.6 GB table again on the next run.
 let claimRestUntil = 0;
 
 export async function backfillPatternDecisionTrajectories(): Promise<number> {

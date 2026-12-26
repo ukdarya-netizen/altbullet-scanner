@@ -12,13 +12,6 @@ import {
   STOP_LOSS,
   PATTERN_MAX_STOP,
 } from "./watcher-config.js";
-import {
-  IMPULSE_RUNNER_CORE_TAKE_PCT,
-  IMPULSE_RUNNER_CORE_WEIGHT,
-  IMPULSE_RUNNER_POLICY_VERSION,
-  IMPULSE_RUNNER_TRAILING_ACTIVATION_PCT,
-  IMPULSE_RUNNER_TRAILING_GAP_PCT,
-} from "./impulse-runner-policy.js";
 
 // The trading bot's address (owner 2026-11-03: its domain changes) — Secret TRADING_SIGNAL_ENDPOINT, else the old one.
 export const TRADING_SIGNAL_ENDPOINT =

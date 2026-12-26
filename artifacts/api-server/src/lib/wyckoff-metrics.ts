@@ -1,6 +1,4 @@
 import { computeVsa, type Ohlc, type VsaCandle } from "./vsa-metrics.js";
-
-const H1 = 3_600_000;
 export const WYCKOFF_WINDOW = 48;
 const LEVEL_LOOKBACK = 20;
 const SPRING_RECOVERY_BARS = 3;

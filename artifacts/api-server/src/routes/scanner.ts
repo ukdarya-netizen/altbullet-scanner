@@ -52,7 +52,7 @@ import { getApiConnected } from "../lib/apiHealth.js";
 import { getTelegramDeliveryHealth } from "../lib/telegram-photo-outbox.js";
 import {
   db,
-  liqCascadeWatchTable,
+  
   prescanHistoryTable,
   prescanSnapshotsTable,
   oiWatchTable,

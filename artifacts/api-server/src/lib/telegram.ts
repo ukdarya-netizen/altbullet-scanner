@@ -35,13 +35,6 @@ import {
   tickerTag,
   patternTag,
 } from "./watcher-formatters.js";
-import {
-  IMPULSE_RUNNER_CORE_WEIGHT,
-  IMPULSE_RUNNER_POLICY_VERSION,
-  IMPULSE_RUNNER_RUNNER_WEIGHT,
-  IMPULSE_RUNNER_TRAILING_ACTIVATION_PCT,
-  IMPULSE_RUNNER_TRAILING_GAP_PCT,
-} from "./impulse-runner-policy.js";
 import { isBingxExclusive, isBinanceSpotListed } from "./coinglass_listings.js";
 import { getWhaleIndexLine, getTokenWhaleIndex } from "./whale_index.js";
 import { getGlobalAccountRatio } from "./coinglass_global_ratio.js";
@@ -2138,11 +2131,6 @@ export async function getCanonicalMilestoneTargets(): Promise<CanonicalTelegramT
     await getTargets({ strict: true }),
     resolveToNumericId,
   );
-}
-
-/** Убирает HTML-теги из строки — для безопасного обрезания caption до 1024 символов. */
-function _stripHtml(s: string): string {
-  return s.replace(/<[^>]*>/g, "");
 }
 
 const ALERT_PHOTO_BROADCAST_CONCURRENCY = 4;

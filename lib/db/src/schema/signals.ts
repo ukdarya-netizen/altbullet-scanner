@@ -721,38 +721,6 @@ export const oiDailySnapshotsTable = pgTable("oi_daily_snapshots", {
 export type OiDailySnapshot = typeof oiDailySnapshotsTable.$inferSelect;
 export type InsertOiDailySnapshot = typeof oiDailySnapshotsTable.$inferInsert;
 
-// ── Whale Watch 2.0: Spot CVD Accumulation Watchlist ─────────────────────────
-// Each row = one symbol being monitored for whale accumulation via Spot CVD.
-// avgBuyPrice tracks weighted-average price of accumulation periods for Smart Cancel.
-export const whaleWatchlistTable = pgTable("whale_watchlist", {
-  id: serial("id").primaryKey(),
-  symbol: text("symbol").notNull().unique(),
-  firstSeenAt: timestamp("first_seen_at").notNull().defaultNow(),
-  updatedAt: timestamp("updated_at").notNull().defaultNow(),
-  /** Накопленный спот CVD (сумма нетто-покупок в USD) за период наблюдения */
-  accumulatedCvdUsd: real("accumulated_cvd_usd").notNull().default(0),
-  /** Количество накопительных 5m периодов подряд (или с момента добавления) */
-  accumPeriods: integer("accum_periods").notNull().default(0),
-  /** Средневзвешенная цена накопления (для Smart Cancel) */
-  avgBuyPrice: real("avg_buy_price"),
-  /** Market Cap токена USD (CoinGecko, кэш 24ч) */
-  marketCapUsd: real("market_cap_usd"),
-  /** 24h объём споте USD на момент добавления */
-  vol24hUsd: real("vol24h_usd"),
-  /** Цена при первом обнаружении */
-  priceAtEntry: real("price_at_entry"),
-  /** Последняя известная цена */
-  lastPrice: real("last_price"),
-  /** Алерт о входе в накопление уже отправлен */
-  alertedAt: timestamp("alerted_at"),
-  /** Сигнал пробоя уже отправлен (breakout fired) */
-  breakoutFiredAt: timestamp("breakout_fired_at"),
-  /** Статус: watching | accumulating | breakout | expired */
-  status: text("status").notNull().default("watching"),
-});
-
-export type WhaleWatchlistRow = typeof whaleWatchlistTable.$inferSelect;
-export type InsertWhaleWatchlist = typeof whaleWatchlistTable.$inferInsert;
 
 // ── Prescan Tracker: persist cycle counts across restarts ─────────────────────
 // Key fields saved after every scan cycle so cycleCount / firstSeenAt survive
@@ -1428,43 +1396,6 @@ export const overheatLogTable = pgTable(
 
 export type OverheatLogRow = typeof overheatLogTable.$inferSelect;
 
-// ── RSI Watch: токены с RSI 1h < 30 — зона перепроданности ──────────────────
-// Обновляется каждые ~15 мин отдельным job-ом в watcher.ts.
-// TTL: 7 дней (DELETE в runStartupMigration).
-// Статус: watching → expired (RSI поднялся выше 45 или истекло 7 дней).
-export const rsiWatchTable = pgTable(
-  "rsi_watch",
-  {
-    id: serial("id").primaryKey(),
-    symbol: text("symbol").notNull(), // BingX pair, напр. "BTC-USDT"
-    status: text("status").notNull().default("watching"), // watching | expired
-    addedAt: timestamp("added_at").notNull().defaultNow(),
-    expiresAt: timestamp("expires_at").notNull(),
-    // Снапшот при добавлении
-    priceAtAdd: real("price_at_add"),
-    price24hAtAdd: real("price_24h_at_add"),
-    rsiAtAdd: real("rsi_at_add"), // RSI 1h при добавлении (<30)
-    emaAtAdd: real("ema_at_add"), // EMA 1h при добавлении
-    macdAtAdd: real("macd_at_add"), // MACD histogram 1h при добавлении
-    // Текущие метрики (обновляются каждый цикл)
-    currentPrice: real("current_price"),
-    pctChange: real("pct_change"), // % от priceAtAdd
-    currentRsi: real("current_rsi"),
-    currentEma: real("current_ema"),
-    currentMacd: real("current_macd"),
-    lastUpdatedAt: timestamp("last_updated_at"),
-  },
-  (table) => ({
-    symbolStatusIdx: index("rsi_watch_symbol_status_idx").on(
-      table.symbol,
-      table.status,
-    ),
-    addedAtIdx: index("rsi_watch_added_at_idx").on(table.addedAt),
-  }),
-);
-
-export type RsiWatchRow = typeof rsiWatchTable.$inferSelect;
-export type InsertRsiWatch = typeof rsiWatchTable.$inferInsert;
 
 // ── Prescan Snapshots — per-cycle metric snapshot for all prescan tokens ───────
 // One row per token per scan cycle. 14-day rolling TTL.
@@ -1529,18 +1460,6 @@ export const dashboardUsersTable = pgTable(
 );
 export type DashboardUser = typeof dashboardUsersTable.$inferSelect;
 export type InsertDashboardUser = typeof dashboardUsersTable.$inferInsert;
-
-// ── TA Scanner cache — мульти-TF TA данные (MA/EMA/MACD/TD/ATR) ──────────────
-// Одна строка (id=1). Обновляется каждые 5 мин runTaScannerCycle().
-// Цель: вкладка Layer TA не пустеет после деплоя — данные подгружаются
-// из БД немедленно при старте, до первого 19-минутного цикла.
-export const taScannerCacheTable = pgTable("ta_scanner_cache", {
-  id: integer("id").primaryKey().default(1),
-  entries: jsonb("entries").$type<Record<string, unknown>[]>().notNull(),
-  updatedAt: timestamp("updated_at", { withTimezone: true })
-    .notNull()
-    .defaultNow(),
-});
 
 export const stealthBreakoutObservationsTable = pgTable(
   "stealth_breakout_observations",

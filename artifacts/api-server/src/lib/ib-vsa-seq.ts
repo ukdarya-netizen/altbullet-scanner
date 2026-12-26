@@ -42,7 +42,6 @@ export const IB_SEQ_BARS = 3;
 export const IB_SEQ_MIN_LAST_BODY_PCT = 2;
 export const IB_SEQ_BRIGHT = new Set(["O", "M", "W"]);
 export const IB_SEQ_COOLDOWN_MS = 72 * 60 * 60_000;
-const H1 = 60 * 60_000;
 
 export const LUCY_COLOUR_RU: Record<string, string> = {
   W: "белая",

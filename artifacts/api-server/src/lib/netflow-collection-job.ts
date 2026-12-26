@@ -24,8 +24,6 @@ import {
   type MarketCycleLeaseContext,
   SchedulerLeaseLostError,
 } from "./schedulerLease.js";
-
-const _JOB_NAME = "netflow_collection";
 const INTERVAL_MS = 15 * 60 * 1000; // 15 мин
 
 interface NetflowRow {

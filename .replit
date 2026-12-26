@@ -19,10 +19,6 @@ author = "agent"
 
 [[workflows.workflow.tasks]]
 task = "workflow.run"
-args = "artifacts/archetype-detector: Archetype Detector"
-
-[[workflows.workflow.tasks]]
-task = "workflow.run"
 args = "typecheck"
 
 [[workflows.workflow.tasks]]
@@ -40,17 +36,6 @@ args = "format"
 [[workflows.workflow.tasks]]
 task = "workflow.run"
 args = "test"
-
-[[workflows.workflow]]
-name = "artifacts/archetype-detector: Archetype Detector"
-author = "agent"
-
-[workflows.workflow.metadata]
-outputType = "console"
-
-[[workflows.workflow.tasks]]
-task = "shell.exec"
-args = "cd artifacts/archetype-detector && uvicorn api:app --host 0.0.0.0 --port 8000 --timeout-graceful-shutdown 3 --log-level info"
 
 [[workflows.workflow]]
 name = "typecheck"
@@ -114,10 +99,6 @@ expertMode = true
 [postMerge]
 path = "scripts/post-merge.sh"
 timeoutMs = 120000
-
-[[ports]]
-localPort = 8000
-externalPort = 8000
 
 [[ports]]
 localPort = 8080

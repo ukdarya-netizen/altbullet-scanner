@@ -55,8 +55,6 @@ Thumbs.db
 .local/
 artifacts/api-server/dist/index.mjs.map
 artifacts/api-server/.test-dist/
-artifacts/archetype-detector/archetype_detector.db-shm
-artifacts/archetype-detector/archetype_detector.db-wal
 /generated-artifacts/
 
 # v2 studies: candle cache (large, re-downloadable)

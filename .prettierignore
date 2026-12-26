@@ -15,10 +15,8 @@ node_modules/
 .local/
 
 # Python service
-artifacts/archetype-detector/
 
 # Mockup sandbox (design tool, not hand-written code)
-artifacts/mockup-sandbox/
 
 # Lock files
 pnpm-lock.yaml

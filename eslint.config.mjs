@@ -9,7 +9,6 @@ export default tseslint.config(
       "**/node_modules/**",
       "**/.tsbuildinfo",
       "**/generated/**",
-      "artifacts/mockup-sandbox/**",
       ".local/**",
       "scripts/**",
       ".pythonlibs/**",

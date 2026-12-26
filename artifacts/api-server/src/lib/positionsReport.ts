@@ -77,32 +77,8 @@ function patLabel(sentimentKey: string | null | undefined, entrySource?: string 
   return ` [${getPatternTgLabel(sentimentKey, entrySource)}]`;
 }
 
-function pnlStr(
-  pnl: number | null | undefined,
-  status?: string | null,
-  sentimentKey?: string | null,
-): string {
-  if (pnl == null) return "";
-  const normalizedPnl = normalizeClosedPnlPercent(status, pnl, sentimentKey);
-  if (normalizedPnl == null) return "";
-  return ` ${normalizedPnl >= 0 ? "+" : ""}${normalizedPnl.toFixed(1)}%`;
-}
-
 function aggregatePnl(rows: readonly TrackedSignal[]): string {
   return fmtPct(summarizeRawPnlPercent(rows).netPercent);
-}
-
-function beCountLines(rows: readonly TrackedSignal[]): string[] {
-  const counts = new Map<number, number>();
-  for (const row of rows) {
-    const take = getBuStopTakePct(row.status, row.lastMilestone);
-    const group =
-      take === 5 ? 5 : take === 8 ? 8 : take != null && take >= 10 ? 10 : null;
-    if (group != null) counts.set(group, (counts.get(group) ?? 0) + 1);
-  }
-  return ([5, 8, 10] as const).map(
-    (take) => `  • после +${take}%: ${counts.get(take) ?? 0}`,
-  );
 }
 
 // ── Closed-trade details (owner 2026-11-29: reports list only closed positions, each with all details) ──

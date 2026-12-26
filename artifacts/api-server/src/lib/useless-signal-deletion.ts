@@ -58,8 +58,6 @@ const REFERENCES: readonly ReferenceSpec[] = [
   ["trading_command_outbox", "source_signal_id", "relay"],
 ];
 
-const TABLE_NAMES = [...new Set(REFERENCES.map(([table]) => table))];
-
 function countRows(result: { rows: unknown[]; rowCount?: number | null }): number {
   return Number(result.rowCount ?? result.rows.length);
 }

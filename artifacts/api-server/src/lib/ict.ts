@@ -29,8 +29,6 @@
  *  7. Structure: last two major swing highs and lows — HH+HL bullish, LH+LL bearish, else mixed.
  */
 export type IctBar = { time: number; open: number; high: number; low: number; close: number; volume: number };
-
-const MAJOR = [14, 21] as const;
 const EQUAL_ATR = 0.2;
 
 const r2 = (v: number | null | undefined) => (v === null || v === undefined || !Number.isFinite(v) ? null : Math.round(v * 100) / 100);

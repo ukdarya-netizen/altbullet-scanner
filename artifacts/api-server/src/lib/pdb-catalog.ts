@@ -10,7 +10,6 @@ export type PdbStageDef = { title: string; reasons: PdbReasonDef[] };
 export type PdbPatternDef = { key: string; rule: string; stages: PdbStageDef[] };
 
 const r = (code: string, kind?: PdbReasonDef["kind"]): PdbReasonDef => (kind ? { code, kind } : { code });
-const p = (code: string, kind?: PdbReasonDef["kind"]): PdbReasonDef => (kind ? { code, prefix: true, kind } : { code, prefix: true });
 
 /** Synthetic: counted in memory by the IB cycle (coins whose 1H candles failed the price part), not stored per coin. */
 export const IB_PRICE_NOT_QUALIFIED = "ib_seq_price_not_qualified";

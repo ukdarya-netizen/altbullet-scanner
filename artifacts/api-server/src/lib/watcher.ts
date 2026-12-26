@@ -300,17 +300,17 @@ import {
 import {
   formatDailyClosedReport,
   formatMonthlyDigest,
-  formatOpenPositionLines,
+  
   formatWeeklyDigest,
   getPreviousDubaiMonthRange,
   loadClosedInPeriod,
 } from "./positionsReport.js";
 import {
   formatDailyPnlLine,
-  getBuStopTakePct,
+  
   getProtectedBuStopExit,
   normalizeClosedPnlPercent,
-  summarizeRawPnlPercent,
+  
   summarizePnlWithEstimatedBuStop,
 } from "./raw-pnl.js";
 import {
@@ -353,7 +353,7 @@ import { getPatternTgLabel } from "./pattern-labels.js";
 import { backfillOiHistoryAfterCollisionCleanup } from "./oiHistoryBackfill.js";
 import {
   runLiqCascadeWatcherJob,
-  getLiqCascadeLayer10Candidates,
+  
   getLiqCascadeFireCandidates,
   recordLcDecisionReason,
   type LiqCascadeL10Entry,
@@ -599,9 +599,6 @@ export async function broadcast(text: string): Promise<number> {
   }
   return sentCount;
 }
-
-const _MOONSHOT_IMG = new URL("../assets/moonshot.png", import.meta.url)
-  .pathname;
 const STOPLOSS_IMG = new URL("../assets/stoploss.png", import.meta.url)
   .pathname;
 const MILESTONE5_IMG = new URL("../assets/milestone5.png", import.meta.url)

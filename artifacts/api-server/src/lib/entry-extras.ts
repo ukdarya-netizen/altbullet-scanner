@@ -340,16 +340,6 @@ export async function entryExtrasCoverage() {
   if (lastPassError) reasons[`проход целиком упал: ${lastPassError}`] = 1;
   return { byKey: Object.fromEntries(rows.map((r) => [r.key, r.extras])) as Record<string, number>, failedNow: failures.size + (lastPassError ? 1 : 0), reasons };
 }
-
-// ── Neon levels at the Stealth breakout (owner 2026-11-05) ─────────────────────────────────────
-/**
- * Did the Stealth breakout candle cross a Neon S/R zone (same zones as ABNeon: DAILY pivots, 700 days since
- * 2026-11-14 — 4H pivots before; the source is written with the reading)?
- * crossed = a zone whose top the candle opened at/below and closed above. Also the nearest zone
- * above the close (overhead resistance). Written into signal_entry_extras.metrics.neonLevel.
- * BingX price only — no CoinGlass.
- */
-const H4 = 4 * H1;
 export function neonLevelAtBreakout(
   h4: { time: number; open: number; high: number; low: number; close: number }[],
   candle: { open: number; close: number },
