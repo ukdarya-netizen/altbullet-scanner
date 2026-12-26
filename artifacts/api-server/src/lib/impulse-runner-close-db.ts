@@ -1,6 +1,9 @@
 import { db, trackedSignalsTable } from "@workspace/db";
 import { sql } from "drizzle-orm";
-import { runnerPolicyParams, STEALTH_RUNNER_POLICY_VERSION } from "./impulse-runner-policy.js";
+import {
+  runnerPolicyParams,
+  STEALTH_RUNNER_POLICY_VERSION,
+} from "./impulse-runner-policy.js";
 
 export type ImpulseRunnerCloseTransaction = Parameters<
   Parameters<typeof db.transaction>[0]
@@ -165,26 +168,27 @@ export async function claimImpulseRunnerFinalClose(
   )`;
   // A core-closed runner has an entry-anchored BE emergency stop. At lifetime
   // close, trailing takes priority; otherwise settle the runner at its BE.
-  const effectiveRunnerExit = input.lifetimeClose && isStealth
-    ? // Owner 2026-12-12: the Stealth runner at its 7-day lifetime closes at the market (never under its B.U. stop
-      // or an armed trailing stop).
-      sql<number>`GREATEST(
+  const effectiveRunnerExit =
+    input.lifetimeClose && isStealth
+      ? // Owner 2026-12-12: the Stealth runner at its 7-day lifetime closes at the market (never under its B.U. stop
+        // or an armed trailing stop).
+        sql<number>`GREATEST(
         ${input.exitPrice},
         ${trackedSignalsTable.originalEntryPrice},
         CASE WHEN ${lifetimeTrailingActive} THEN ${effectiveTrailingStop} ELSE 0 END
       )`
-    : input.lifetimeClose
-    ? sql<number>`CASE
+      : input.lifetimeClose
+        ? sql<number>`CASE
         WHEN ${lifetimeTrailingActive} THEN GREATEST(${input.exitPrice}, ${effectiveTrailingStop})
         ELSE ${trackedSignalsTable.originalEntryPrice}
       END`
-    : input.emergencyStop === true
-      ? // Owner 2026-12-09: a stop fills exactly at its level — the B.E. runner closes at the entry, not a tick below.
-        sql<number>`GREATEST(
+        : input.emergencyStop === true
+          ? // Owner 2026-12-09: a stop fills exactly at its level — the B.E. runner closes at the entry, not a tick below.
+            sql<number>`GREATEST(
           COALESCE(${effectiveTrailingStop}, ${trackedSignalsTable.originalEntryPrice}),
           ${trackedSignalsTable.originalEntryPrice}
         )`
-      : sql<number>`GREATEST(
+          : sql<number>`GREATEST(
           ${input.exitPrice},
           COALESCE(${effectiveTrailingStop}, ${input.exitPrice})
         )`;

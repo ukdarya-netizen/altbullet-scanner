@@ -17,7 +17,11 @@
  * cut (purple only in the hours before) −0.18%, 12% profit, sum −5%.
  */
 import { LUCY_LONG_BARS, lucyColour } from "./abneon-volume-gate.js";
-import { loadClosed1h, loadIbSeqVolumes, type IbSeqCandle } from "./ib-vsa-seq.js";
+import {
+  loadClosed1h,
+  loadIbSeqVolumes,
+  type IbSeqCandle,
+} from "./ib-vsa-seq.js";
 
 export const LC_WHITE_GATE_VERSION = "lc_white_detection_hour:v3";
 /** Lucy's VSA colours that count as the selling climax (red 1H candle). */
@@ -26,14 +30,29 @@ export const LC_CLIMAX_COLOURS: ReadonlySet<string> = new Set(["W", "M"]);
 export const LC_CLIMAX_COLOURS_BEFORE: ReadonlySet<string> = new Set(["W"]);
 const H1 = 60 * 60_000;
 
-export const lcDetectionHourOpen = (detectedAt: number): number => Math.floor(detectedAt / H1) * H1;
-export const lcDetectionHourCloseAt = (detectedAt: number): number => lcDetectionHourOpen(detectedAt) + H1;
+export const lcDetectionHourOpen = (detectedAt: number): number =>
+  Math.floor(detectedAt / H1) * H1;
+export const lcDetectionHourCloseAt = (detectedAt: number): number =>
+  lcDetectionHourOpen(detectedAt) + H1;
 
 export type LcWhiteDecision =
-  | { pass: true; reason: "ok"; colour: "W" | "M"; candleOpen: number; bodyPct: number; volumeUsd: number; avg120Usd: number }
+  | {
+      pass: true;
+      reason: "ok";
+      colour: "W" | "M";
+      candleOpen: number;
+      bodyPct: number;
+      volumeUsd: number;
+      avg120Usd: number;
+    }
   | {
       pass: false;
-      reason: "white_hour_pending" | "white_hour_volume_unavailable" | "white_hour_candle_unavailable" | "detection_hour_not_white" | "detection_hour_white_green";
+      reason:
+        | "white_hour_pending"
+        | "white_hour_volume_unavailable"
+        | "white_hour_candle_unavailable"
+        | "detection_hour_not_white"
+        | "detection_hour_white_green";
       colour: string | null;
       candleOpen: number;
       bodyPct: number | null;
@@ -50,10 +69,18 @@ export function evaluateLcWhiteHour(
   now: number,
 ): LcWhiteDecision {
   const candleOpen = lcDetectionHourOpen(detectedAt);
-  const none = { colour: null, candleOpen, bodyPct: null, volumeUsd: null, avg120Usd: null };
-  if (candleOpen + H1 > now) return { pass: false, reason: "white_hour_pending", ...none };
+  const none = {
+    colour: null,
+    candleOpen,
+    bodyPct: null,
+    volumeUsd: null,
+    avg120Usd: null,
+  };
+  if (candleOpen + H1 > now)
+    return { pass: false, reason: "white_hour_pending", ...none };
   const byTime = new Map((candles ?? []).map((c) => [c.time, c]));
-  if (!byTime.has(candleOpen)) return { pass: false, reason: "white_hour_candle_unavailable", ...none };
+  if (!byTime.has(candleOpen))
+    return { pass: false, reason: "white_hour_candle_unavailable", ...none };
   let firstNotWhite: LcWhiteDecision | null = null;
   // Detection hour first, then the hours before it.
   for (let back = 0; back <= LC_WHITE_HOURS_BACK; back++) {
@@ -65,14 +92,26 @@ export function evaluateLcWhiteHour(
       if (!(v != null && v > 0)) break;
       series.push(v);
     }
-    if (!candle || !(candle.open > 0) || !(candle.close > 0) || series.length < LUCY_LONG_BARS) {
-      if (back === 0) return { pass: false, reason: "white_hour_volume_unavailable", ...none };
+    if (
+      !candle ||
+      !(candle.open > 0) ||
+      !(candle.close > 0) ||
+      series.length < LUCY_LONG_BARS
+    ) {
+      if (back === 0)
+        return {
+          pass: false,
+          reason: "white_hour_volume_unavailable",
+          ...none,
+        };
       continue;
     }
     const colour = lucyColour(series, series.length - 1);
     const bodyPct = Math.round((candle.close / candle.open - 1) * 10_000) / 100;
     const volumeUsd = Math.round(series[series.length - 1]!);
-    const avg120Usd = Math.round(series.reduce((a, b) => a + b, 0) / series.length);
+    const avg120Usd = Math.round(
+      series.reduce((a, b) => a + b, 0) / series.length,
+    );
     const base = { colour, candleOpen: open, bodyPct, volumeUsd, avg120Usd };
     const allowed = back === 0 ? LC_CLIMAX_COLOURS : LC_CLIMAX_COLOURS_BEFORE;
     if (allowed.has(colour) && candle.close < candle.open)
@@ -83,15 +122,27 @@ export function evaluateLcWhiteHour(
         : { pass: false, reason: "detection_hour_not_white", ...base };
     }
   }
-  return firstNotWhite ?? { pass: false, reason: "white_hour_volume_unavailable", ...none };
+  return (
+    firstNotWhite ?? {
+      pass: false,
+      reason: "white_hour_volume_unavailable",
+      ...none,
+    }
+  );
 }
 
 /** Loads the detection 1H BingX candle and the CoinGlass 1H aggregate volumes, then evaluates the gate. */
-export async function loadAndEvaluateLcWhiteHour(symbol: string, detectedAt: number, now = Date.now()): Promise<LcWhiteDecision> {
+export async function loadAndEvaluateLcWhiteHour(
+  symbol: string,
+  detectedAt: number,
+  now = Date.now(),
+): Promise<LcWhiteDecision> {
   const closeAt = lcDetectionHourCloseAt(detectedAt);
   if (closeAt > now) return evaluateLcWhiteHour(null, null, detectedAt, now);
   const [candles, vol] = await Promise.all([
-    loadClosed1h(symbol, closeAt, LC_WHITE_HOURS_BACK + 1).catch(() => [] as IbSeqCandle[]),
+    loadClosed1h(symbol, closeAt, LC_WHITE_HOURS_BACK + 1).catch(
+      () => [] as IbSeqCandle[],
+    ),
     loadIbSeqVolumes(symbol).catch(() => null),
   ]);
   return evaluateLcWhiteHour(candles, vol, detectedAt, now);

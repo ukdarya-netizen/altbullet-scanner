@@ -8,8 +8,16 @@
  */
 export type NeonFlowGate =
   | { pass: true; takerNetUsd: number; spotCvd1h: true }
-  | { pass: false; reason: "taker_unknown" | "taker_net_sell" | "spot_cvd_unknown" | "spot_cvd_negative";
-      takerNetUsd: number | null; spotCvd1h: boolean | null };
+  | {
+      pass: false;
+      reason:
+        | "taker_unknown"
+        | "taker_net_sell"
+        | "spot_cvd_unknown"
+        | "spot_cvd_negative";
+      takerNetUsd: number | null;
+      spotCvd1h: boolean | null;
+    };
 
 const M15 = 15 * 60 * 1000;
 const H1 = 60 * 60 * 1000;
@@ -22,7 +30,12 @@ export function reactionTakerNetUsd(
   candleMs: number = H1,
 ): number | null {
   if (!bars) return null;
-  const inside = bars.filter((b) => b.time >= reactionCandleTime && b.time < reactionCandleTime + candleMs && b.time + M15 <= now);
+  const inside = bars.filter(
+    (b) =>
+      b.time >= reactionCandleTime &&
+      b.time < reactionCandleTime + candleMs &&
+      b.time + M15 <= now,
+  );
   if (inside.length !== candleMs / M15) return null;
   return inside.reduce((sum, b) => sum + b.buy - b.sell, 0);
 }
@@ -32,9 +45,33 @@ export function evaluateNeonFlowGate(input: {
   spotCvd1h: boolean | null | undefined;
 }): NeonFlowGate {
   const spot = input.spotCvd1h ?? null;
-  if (input.takerNetUsd == null) return { pass: false, reason: "taker_unknown", takerNetUsd: null, spotCvd1h: spot };
-  if (!(input.takerNetUsd > 0)) return { pass: false, reason: "taker_net_sell", takerNetUsd: input.takerNetUsd, spotCvd1h: spot };
-  if (spot == null) return { pass: false, reason: "spot_cvd_unknown", takerNetUsd: input.takerNetUsd, spotCvd1h: null };
-  if (!spot) return { pass: false, reason: "spot_cvd_negative", takerNetUsd: input.takerNetUsd, spotCvd1h: false };
+  if (input.takerNetUsd == null)
+    return {
+      pass: false,
+      reason: "taker_unknown",
+      takerNetUsd: null,
+      spotCvd1h: spot,
+    };
+  if (!(input.takerNetUsd > 0))
+    return {
+      pass: false,
+      reason: "taker_net_sell",
+      takerNetUsd: input.takerNetUsd,
+      spotCvd1h: spot,
+    };
+  if (spot == null)
+    return {
+      pass: false,
+      reason: "spot_cvd_unknown",
+      takerNetUsd: input.takerNetUsd,
+      spotCvd1h: null,
+    };
+  if (!spot)
+    return {
+      pass: false,
+      reason: "spot_cvd_negative",
+      takerNetUsd: input.takerNetUsd,
+      spotCvd1h: false,
+    };
   return { pass: true, takerNetUsd: input.takerNetUsd, spotCvd1h: true };
 }

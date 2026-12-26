@@ -13,14 +13,18 @@ export function mergeWithLastGoodHealth(
   store: Map<string, { health: SpotHealth; at: number }>,
 ): SpotHealth | null {
   const complete = (h: SpotHealth | null) =>
-    h != null && h.oiPct != null && (h.cvd15m != null || h.cvd30m != null || h.cvd1h != null);
+    h != null &&
+    h.oiPct != null &&
+    (h.cvd15m != null || h.cvd30m != null || h.cvd1h != null);
   if (complete(fresh)) {
     store.set(symbol, { health: fresh!, at: now });
     return fresh;
   }
   const prev = store.get(symbol);
   if (!prev || now - prev.at > HEALTH_LAST_GOOD_MAX_MS) return fresh;
-  const freshCvd = fresh != null && (fresh.cvd15m != null || fresh.cvd30m != null || fresh.cvd1h != null);
+  const freshCvd =
+    fresh != null &&
+    (fresh.cvd15m != null || fresh.cvd30m != null || fresh.cvd1h != null);
   const merged: SpotHealth = {
     oiPct: fresh?.oiPct ?? prev.health.oiPct,
     cvd15m: freshCvd ? fresh!.cvd15m : prev.health.cvd15m,
@@ -39,7 +43,8 @@ export function futuresCvdFromTakers(
   const xs = (rows ?? []).filter((r) => r.buy + r.sell > 0);
   if (xs.length < 2) return null;
   const dir = (part: Array<{ buy: number; sell: number }>) => {
-    const b = part.reduce((a, r) => a + r.buy, 0), s = part.reduce((a, r) => a + r.sell, 0);
+    const b = part.reduce((a, r) => a + r.buy, 0),
+      s = part.reduce((a, r) => a + r.sell, 0);
     return b + s > 0 ? b > s : null;
   };
   // Same windows as the spot CVD: 15m = the last closed bar, 30m = the last two, 1h = the last four.
@@ -49,4 +54,3 @@ export function futuresCvdFromTakers(
     cvd1h: xs.length >= 4 ? dir(xs.slice(-4)) : null,
   };
 }
-

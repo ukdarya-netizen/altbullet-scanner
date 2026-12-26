@@ -7,11 +7,14 @@ import { usesBingxVolume } from "./bingx-volume-fallback.js";
 
 /** Owner 2026-12-08: BingX 24h quote volume of the coins on BingX volume (no CoinGlass data), from the tickers. */
 const bingxQuoteVol24h = new Map<string, number>();
-export function rememberBingxQuoteVolumes(tickers: readonly { symbol: string; quoteVolume?: string | number }[]): void {
+export function rememberBingxQuoteVolumes(
+  tickers: readonly { symbol: string; quoteVolume?: string | number }[],
+): void {
   for (const t of tickers) {
     if (!usesBingxVolume(t.symbol)) continue;
     const v = Number(t.quoteVolume);
-    if (Number.isFinite(v) && v > 0) bingxQuoteVol24h.set(t.symbol.replace(/-?USDT$/, "").toUpperCase(), v);
+    if (Number.isFinite(v) && v > 0)
+      bingxQuoteVol24h.set(t.symbol.replace(/-?USDT$/, "").toUpperCase(), v);
   }
 }
 
@@ -150,7 +153,10 @@ async function load(trigger: string, fresh: boolean): Promise<void> {
           rowsByBase.set(row.symbol.toUpperCase(), {
             oiUsd: oi,
             mcapUsd: mcap != null && mcap > 0 ? mcap : null,
-            price: (() => { const p = num(row.current_price); return p != null && p > 0 ? p : null; })(),
+            price: (() => {
+              const p = num(row.current_price);
+              return p != null && p > 0 ? p : null;
+            })(),
             oiChange30m: num(row.open_interest_change_percent_30m),
             oiChange1h: num(row.open_interest_change_percent_1h),
             oiChange4h: num(row.open_interest_change_percent_4h),
@@ -177,7 +183,8 @@ async function load(trigger: string, fresh: boolean): Promise<void> {
 }
 let oiRowsAt = 0;
 /** The last complete load that bypassed the memo (fresh = live data). */
-let lastFresh: { rows: Map<string, CoinsMarketsOiRow>; at: number } | null = null;
+let lastFresh: { rows: Map<string, CoinsMarketsOiRow>; at: number } | null =
+  null;
 const CYCLE_SNAPSHOT_REUSE_MS = 2 * 60_000;
 
 /**
@@ -215,7 +222,11 @@ export async function loadCycleCoinsMarketsSnapshot(
   const MAX_ATTEMPTS = 4;
   const RETRY_PAUSE_MS = 15_000;
   // Owner 2026-12-11: the scan start already made a fresh complete load — reuse it instead of a second set of pages.
-  if (lastFresh && Date.now() - lastFresh.at <= CYCLE_SNAPSHOT_REUSE_MS && lastFresh.rows.size > 0) {
+  if (
+    lastFresh &&
+    Date.now() - lastFresh.at <= CYCLE_SNAPSHOT_REUSE_MS &&
+    lastFresh.rows.size > 0
+  ) {
     return { rows: lastFresh.rows, loadedAt: lastFresh.at };
   }
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
@@ -265,10 +276,15 @@ export function getCoinsMarketsOiRow(
 }
 
 /** Refreshes the bulk aggregated volume map when stale. Never throws. */
-export async function refreshAggregatedVolume24h(opts: { fresh?: boolean } = {}): Promise<void> {
+export async function refreshAggregatedVolume24h(
+  opts: { fresh?: boolean } = {},
+): Promise<void> {
   if (!opts.fresh && cache && Date.now() - cache.ts < TTL_MS) return;
   if (opts.fresh) while (inflight) await inflight;
-  inflight ??= load(opts.fresh ? "scan-start" : "volume24h", opts.fresh === true)
+  inflight ??= load(
+    opts.fresh ? "scan-start" : "volume24h",
+    opts.fresh === true,
+  )
     .catch((err) =>
       logger.warn({ err }, "CoinGlass aggregated 24h volume refresh failed"),
     )
@@ -281,8 +297,13 @@ export async function refreshAggregatedVolume24h(opts: { fresh?: boolean } = {})
 /** Aggregated 24h futures volume (USD) for a BingX symbol; 0 when unknown. */
 export function aggregatedVolume24hUsd(bingxSymbol: string): number {
   const base = bingxSymbol.replace(/-?USDT$/, "").toUpperCase();
-  const cg = cache ? (cache.data.get(applyCgAlias(base).toUpperCase()) ?? cache.data.get(base) ?? 0) : 0;
+  const cg = cache
+    ? (cache.data.get(applyCgAlias(base).toUpperCase()) ??
+      cache.data.get(base) ??
+      0)
+    : 0;
   // Owner 2026-12-08: a coin without CoinGlass data counts its BingX 24h quote volume.
-  if (!(cg > 0) && usesBingxVolume(bingxSymbol)) return bingxQuoteVol24h.get(base) ?? 0;
+  if (!(cg > 0) && usesBingxVolume(bingxSymbol))
+    return bingxQuoteVol24h.get(base) ?? 0;
   return cg;
 }

@@ -1,6 +1,10 @@
 import { logger } from "./logger.js";
 import { withPrimarySignalTiming } from "./telegram-signal-timing.js";
-import { formatBookLine, formatBookCompact, type BookSnapshot } from "./book/metrics.js";
+import {
+  formatBookLine,
+  formatBookCompact,
+  type BookSnapshot,
+} from "./book/metrics.js";
 import { getFundingRate } from "./bingx.js";
 import type { Signal } from "@workspace/db";
 import {
@@ -1065,7 +1069,11 @@ export interface AlphaResult {
   stealthEntryPath?: string | null;
   stealthVolumeUnconfirmed?: boolean;
   stealthNoSpotMarket?: boolean;
-  neonSupportBounceEvent?: { confluence?: string | null; lowBounce?: boolean; resistances?: number[] };
+  neonSupportBounceEvent?: {
+    confluence?: string | null;
+    lowBounce?: boolean;
+    resistances?: number[];
+  };
   stealthRangeConfirmingVenues?: string[] | null;
   stealthBingxOnly?: boolean;
   /** Фандинг рейт в процентах (напр. -0.04 = -0.04% за 8ч; источник: CoinGlass aggregate) */
@@ -1331,7 +1339,13 @@ const LUCY_VSA_COLOUR_LABEL: Record<string, string> = {
   Y: "жёлтая",
   N: "серая",
 };
-const LUCY_VSA_TF_LABEL: Record<string, string> = { "15m": "15м", "30m": "30м", "1h": "1ч", "4h": "4ч", "1d": "1д" };
+const LUCY_VSA_TF_LABEL: Record<string, string> = {
+  "15m": "15м",
+  "30m": "30м",
+  "1h": "1ч",
+  "4h": "4ч",
+  "1d": "1д",
+};
 
 /** «🎨 Lucy's VSA 4ч: фиолетовая» — the signal candle colour; «нет данных» when the volume was not available. */
 export function formatLucyVsaLine(v: AlphaResult["lucyVsa"]): string {
@@ -1351,37 +1365,60 @@ export function formatLucyVsaLine(v: AlphaResult["lucyVsa"]): string {
  * The colour the pattern itself evaluated (Stealth: 4H breakout candle; Impulse Buy: 30m signal candle; ABNeon: 4H
  * buyer candle). Other patterns: the last closed 15m candle, computed now. Never throws.
  */
-async function resolveLucyVsa(s: AlphaResult): Promise<NonNullable<AlphaResult["lucyVsa"]>> {
-  const dm = ((s as unknown as { decisionMetrics?: Record<string, any> }).decisionMetrics ?? {}) as Record<string, any>;
+async function resolveLucyVsa(
+  s: AlphaResult,
+): Promise<NonNullable<AlphaResult["lucyVsa"]>> {
+  const dm = ((s as unknown as { decisionMetrics?: Record<string, any> })
+    .decisionMetrics ?? {}) as Record<string, any>;
   // Owner 2026-12-12: Stealth v3 — the 4H breakout candle's colour.
   if (s.sentimentKey === "stealth_breakout" && (dm.stealthR || dm.stealthV3)) {
     const c = (dm.stealthR ?? dm.stealthV3).lucy4hColour;
-    return { tf: "4h", colour: typeof c === "string" && /^[WMOAYNG]$/.test(c) ? c : null };
+    return {
+      tf: "4h",
+      colour: typeof c === "string" && /^[WMOAYNG]$/.test(c) ? c : null,
+    };
   }
   if (s.sentimentKey === "stealth_breakout" && dm.stealthNeonLevel) {
     // Owner 2026-12-05: «W» there means "hour pair confirmed", not the 4H candle colour — show the 1H pair instead
     // (one letter = the last-white-hour detection, owner 2026-12-09).
     const pair = dm.stealthNeonLevel.hourPair;
-    return { tf: "1h", colour: typeof pair === "string" && /^[WMOAYN]{1,2}$/.test(pair) ? pair : null };
+    return {
+      tf: "1h",
+      colour:
+        typeof pair === "string" && /^[WMOAYN]{1,2}$/.test(pair) ? pair : null,
+    };
   }
   if (s.sentimentKey === "impulse_buy") {
-    if (dm.ibDetection === "pump_impulse") return { tf: "1h", colour: dm.lucy1hColour ?? null };
-    const c = (s.impulseDecision as { lucy30mColour?: string | null } | undefined)?.lucy30mColour ?? dm.lucy30mColour ?? null;
+    if (dm.ibDetection === "pump_impulse")
+      return { tf: "1h", colour: dm.lucy1hColour ?? null };
+    const c =
+      (s.impulseDecision as { lucy30mColour?: string | null } | undefined)
+        ?.lucy30mColour ??
+      dm.lucy30mColour ??
+      null;
     return { tf: "30m", colour: c };
   }
   if (s.sentimentKey === "neon_support_bounce") {
     const touch = dm.neonLevel?.ruleEntry?.touchColours;
-    if (typeof touch === "string" && touch.length > 0) return { tf: "4h", colour: touch.slice(-1) };
+    if (typeof touch === "string" && touch.length > 0)
+      return { tf: "4h", colour: touch.slice(-1) };
     // Owner 2026-12-06: ABNeon v4 and the reclaim entry keep the 4H entry candle's colour.
     const entryColour = dm.neonLevel?.ruleEntry?.colour;
-    if (typeof entryColour === "string" && entryColour.length === 1) return { tf: "4h", colour: entryColour };
+    if (typeof entryColour === "string" && entryColour.length === 1)
+      return { tf: "4h", colour: entryColour };
   }
   try {
     const { computeCandleFlow } = await import("./candle-flow-metrics.js");
     const bar = 15 * 60_000;
     const t = Math.floor(Date.now() / bar) * bar - bar;
-    const flow = await computeCandleFlow({ symbol: s.symbol, interval: "15m", candles: [{ label: "signal", time: t }] });
-    const c = ((flow.candles as Record<string, unknown>[] | undefined)?.[0]?.lucyColour as string | null | undefined) ?? null;
+    const flow = await computeCandleFlow({
+      symbol: s.symbol,
+      interval: "15m",
+      candles: [{ label: "signal", time: t }],
+    });
+    const c =
+      ((flow.candles as Record<string, unknown>[] | undefined)?.[0]
+        ?.lucyColour as string | null | undefined) ?? null;
     return { tf: "15m", colour: c };
   } catch {
     return { tf: "15m", colour: null };
@@ -1456,7 +1493,8 @@ export function formatAlphaSignal(
     bullish_accumulation: is4hEarly
       ? "📊🕯 Накопление (4h Grind) — OI + цена, SpotCVD 4h за 4ч+"
       : "📊 Бычье накопление — OI + цена растут, стандартный паттерн",
-    liquidation_cascade: "💥🔄 Каскад ликвидаций · капитуляция — рынок вынес лонги, цена отскочила",
+    liquidation_cascade:
+      "💥🔄 Каскад ликвидаций · капитуляция — рынок вынес лонги, цена отскочила",
     whale_watch: s.sentiment?.includes("Smart Money OB-отскок")
       ? `🐋 Whale Futures — Smart Money OB-отскок (${
           s.sentiment.includes("(1D)") ? "1D" : "4H"
@@ -1488,14 +1526,37 @@ export function formatAlphaSignal(
     : isBinanceSpotListed(s.symbol)
       ? "[Spot]"
       : "[Multi]";
-  const _bookBranch = ((s as unknown as { decisionMetrics?: Record<string, any> }).decisionMetrics ?? {}).stealthBook?.test
-    ? String(((s as unknown as { decisionMetrics?: Record<string, any> }).decisionMetrics ?? {}).stealthBook?.branch ?? "unknown")
+  const _bookBranch = (
+    (s as unknown as { decisionMetrics?: Record<string, any> })
+      .decisionMetrics ?? {}
+  ).stealthBook?.test
+    ? String(
+        (
+          (s as unknown as { decisionMetrics?: Record<string, any> })
+            .decisionMetrics ?? {}
+        ).stealthBook?.branch ?? "unknown",
+      )
     : null;
   const patternName = _bookBranch
-    ? getPatternTgLabel(s.sentimentKey, `scan:stealth_book_test:${_bookBranch}`).replace(/^\S+\s/, "")
-    : patternRuName[s.sentimentKey] ?? getPatternTgLabel(s.sentimentKey);
+    ? getPatternTgLabel(
+        s.sentimentKey,
+        `scan:stealth_book_test:${_bookBranch}`,
+      ).replace(/^\S+\s/, "")
+    : (patternRuName[s.sentimentKey] ?? getPatternTgLabel(s.sentimentKey));
   // Owner 2026-12-25: Stealth by all-exchange flow runs in TEST mode — marked in the channel.
-  const _flowTest = Boolean(((s as unknown as { decisionMetrics?: Record<string, any> }).decisionMetrics ?? {}).stealthFlow?.test) || Boolean(((s as unknown as { decisionMetrics?: Record<string, any> }).decisionMetrics ?? {}).stealthBook?.test);
+  const _flowTest =
+    Boolean(
+      (
+        (s as unknown as { decisionMetrics?: Record<string, any> })
+          .decisionMetrics ?? {}
+      ).stealthFlow?.test,
+    ) ||
+    Boolean(
+      (
+        (s as unknown as { decisionMetrics?: Record<string, any> })
+          .decisionMetrics ?? {}
+      ).stealthBook?.test,
+    );
   const patternLine = telegramHtml`🏷 <b>Паттерн:</b> ${patternName}${_flowTest && !_bookBranch ? " · 🧪 ТЕСТ" : ""} · ${_coverageBadge}${telegramNeonConfluence(s)}`;
   const stealthSourceLabel = telegramStealthSourceLabel(
     s.sentimentKey,
@@ -1574,10 +1635,14 @@ export function formatAlphaSignal(
   } else {
     stopLine = `🛑 <b>Стоп:</b> $${fmtPrice(s.price * (1 - _patternStopPct / 100))} (−${_patternStopPct}%)`;
   }
-  const _v3dm = (((s as unknown as { decisionMetrics?: Record<string, any> }).decisionMetrics ?? {}).stealthR ??
-    ((s as unknown as { decisionMetrics?: Record<string, any> }).decisionMetrics ?? {}).stealthV3) as
-    | { takePrice?: number; takePct?: number }
-    | undefined;
+  const _v3dm = ((
+    (s as unknown as { decisionMetrics?: Record<string, any> })
+      .decisionMetrics ?? {}
+  ).stealthR ??
+    (
+      (s as unknown as { decisionMetrics?: Record<string, any> })
+        .decisionMetrics ?? {}
+    ).stealthV3) as { takePrice?: number; takePct?: number } | undefined;
   const managementLine = buildSignalManagementLine(
     s.sentimentKey,
     s.symbol,
@@ -1585,7 +1650,9 @@ export function formatAlphaSignal(
       stealthDetectionMethod: s.stealthDetectionMethod,
       stopPct: hasPersistedStop ? policy.stopLossPct : null,
     },
-    _v3dm && Number.isFinite(Number(_v3dm.takePrice)) && Number.isFinite(Number(_v3dm.takePct))
+    _v3dm &&
+      Number.isFinite(Number(_v3dm.takePrice)) &&
+      Number.isFinite(Number(_v3dm.takePct))
       ? { takePrice: Number(_v3dm.takePrice), takePct: Number(_v3dm.takePct) }
       : null,
   );
@@ -1610,7 +1677,13 @@ export function formatAlphaSignal(
       ? `📥 <b>Вход:</b> 50% по рынку $${fmtPrice(policy.originalEntryPrice ?? s.price)} · 50% лимиткой $${fmtPrice(policy.splitLimitPrice ?? s.price * 0.95)} (−5%)${policy.entryPrice != null && policy.originalEntryPrice != null && policy.entryPrice !== policy.originalEntryPrice ? ` · средняя $${fmtPrice(policy.entryPrice)}` : ""}`
       : `📥 <b>Вход:</b> $${fmtPrice(s.price)}`;
 
-  const entryBlock = [splitLine, stopLine, managementLine, impulseRunnerLine, formatLucyVsaLine(s.lucyVsa)]
+  const entryBlock = [
+    splitLine,
+    stopLine,
+    managementLine,
+    impulseRunnerLine,
+    formatLucyVsaLine(s.lucyVsa),
+  ]
     .filter(Boolean)
     .join("\n");
 
@@ -1623,7 +1696,17 @@ export function formatAlphaSignal(
       : s._oiWatchPath === "B"
         ? "#path_b"
         : null;
-  const tagsLine = [tickerTag(s.symbol), patternTag(s.sentimentKey, (s as unknown as { decisionMetrics?: Record<string, any> }).decisionMetrics?.stealthBook?.test ? "scan:stealth_book_test" : null), pathTag]
+  const tagsLine = [
+    tickerTag(s.symbol),
+    patternTag(
+      s.sentimentKey,
+      (s as unknown as { decisionMetrics?: Record<string, any> })
+        .decisionMetrics?.stealthBook?.test
+        ? "scan:stealth_book_test"
+        : null,
+    ),
+    pathTag,
+  ]
     .filter(Boolean)
     .join(" ");
 
@@ -1753,16 +1836,36 @@ export function formatCompactAlphaSignal(
   // only the qualifying details remain.
   // Owner 2026-12-25: Stealth by all-exchange flow runs in TEST mode — the mark leads the line (the first fix put it
   // only into the long caption, which this compact signal message does not use).
-  const _flowDm = (((s as unknown as { decisionMetrics?: Record<string, any> }).decisionMetrics ?? {}).stealthFlow ?? null) as
-    | { test?: boolean; takerNetPct?: number; futTakerNetPct?: number; spotTakerNetPct?: number; oiSincePct?: number; startPct?: number; minutesFromLow?: number }
-    | null;
+  const _flowDm = ((
+    (s as unknown as { decisionMetrics?: Record<string, any> })
+      .decisionMetrics ?? {}
+  ).stealthFlow ?? null) as {
+    test?: boolean;
+    takerNetPct?: number;
+    futTakerNetPct?: number;
+    spotTakerNetPct?: number;
+    oiSincePct?: number;
+    startPct?: number;
+    minutesFromLow?: number;
+  } | null;
   const flowTestLabel = _flowDm?.test
     ? `🧪 ТЕСТ · старт импульса +${(_flowDm.startPct ?? 0).toFixed(1)}% за ${_flowDm.minutesFromLow ?? "?"} мин · поток спот+фьючи +${(_flowDm.takerNetPct ?? 0).toFixed(0)}% покупок (фьючи ${(_flowDm.futTakerNetPct ?? _flowDm.takerNetPct ?? 0).toFixed(0)}%, спот ${_flowDm.spotTakerNetPct != null ? _flowDm.spotTakerNetPct.toFixed(0) + "%" : "—"}) · OI +${(_flowDm.oiSincePct ?? 0).toFixed(1)}%`
     : "";
   // Owner 2026-12-26: Stealth by order books (TEST) — spot and futures books of every exchange at the start.
-  const _bookDm = (((s as unknown as { decisionMetrics?: Record<string, any> }).decisionMetrics ?? {}).stealthBook ?? null) as
-    | { test?: boolean; branch?: string; eatenSpotAskMcapPct?: number | null; startPct?: number; minutesFromLow?: number; spotRatio2?: number | null; spotExchanges?: number; futRatio2?: number | null; futExchanges?: number }
-    | null;
+  const _bookDm = ((
+    (s as unknown as { decisionMetrics?: Record<string, any> })
+      .decisionMetrics ?? {}
+  ).stealthBook ?? null) as {
+    test?: boolean;
+    branch?: string;
+    eatenSpotAskMcapPct?: number | null;
+    startPct?: number;
+    minutesFromLow?: number;
+    spotRatio2?: number | null;
+    spotExchanges?: number;
+    futRatio2?: number | null;
+    futExchanges?: number;
+  } | null;
   const bookTestLabel = _bookDm?.test
     ? `🧪 ТЕСТ · ${_bookDm.branch === "quiet" ? `тихая монета · съедено крупных продаж на споте ${_bookDm.eatenSpotAskMcapPct ?? "?"}% капы за 30 мин` : "активная монета"} · старт импульса +${(_bookDm.startPct ?? 0).toFixed(1)}% за ${_bookDm.minutesFromLow ?? "?"} мин · стакан ±2% покупки/продажи: спот ${_bookDm.spotRatio2 != null ? _bookDm.spotRatio2.toFixed(2) : "—"} (${_bookDm.spotExchanges ?? 0} бирж), фьючи ${_bookDm.futRatio2 != null ? _bookDm.futRatio2.toFixed(2) : "—"} (${_bookDm.futExchanges ?? 0} бирж)`
     : "";
@@ -1807,15 +1910,21 @@ export function formatCompactAlphaSignal(
         ? s.liqStopPrice
         : s.price * (1 - stopPct / 100);
   const protectionLine = `🛑 <b>Стоп:</b> $${_formatCompactPrice(stopPrice)} (−${Math.abs(stopPct).toFixed(1)}%)`;
-  const _v3dmB = (((s as unknown as { decisionMetrics?: Record<string, any> }).decisionMetrics ?? {}).stealthR ??
-    ((s as unknown as { decisionMetrics?: Record<string, any> }).decisionMetrics ?? {}).stealthV3) as
-    | { takePrice?: number; takePct?: number }
-    | undefined;
+  const _v3dmB = ((
+    (s as unknown as { decisionMetrics?: Record<string, any> })
+      .decisionMetrics ?? {}
+  ).stealthR ??
+    (
+      (s as unknown as { decisionMetrics?: Record<string, any> })
+        .decisionMetrics ?? {}
+    ).stealthV3) as { takePrice?: number; takePct?: number } | undefined;
   const managementLine = buildSignalManagementLine(
     s.sentimentKey,
     s.symbol,
     { stealthDetectionMethod: s.stealthDetectionMethod, stopPct },
-    _v3dmB && Number.isFinite(Number(_v3dmB.takePrice)) && Number.isFinite(Number(_v3dmB.takePct))
+    _v3dmB &&
+      Number.isFinite(Number(_v3dmB.takePrice)) &&
+      Number.isFinite(Number(_v3dmB.takePct))
       ? { takePrice: Number(_v3dmB.takePrice), takePct: Number(_v3dmB.takePct) }
       : null,
   );
@@ -2239,20 +2348,37 @@ export async function broadcastBatchAlert(
   // second guard after trackSignal, so no path can send a Stealth without the «ТЕСТ» mark.
   {
     const bad = signals.filter(
-      (s) => s.sentimentKey === "stealth_breakout" && !((s as unknown as { decisionMetrics?: Record<string, any> }).decisionMetrics?.stealthBook?.test),
+      (s) =>
+        s.sentimentKey === "stealth_breakout" &&
+        !(s as unknown as { decisionMetrics?: Record<string, any> })
+          .decisionMetrics?.stealthBook?.test,
     );
     // A resend / recovery of a TEST signal carries no decisionMetrics: its tracker row decides (entry_source).
     const okIds = new Set<number>();
-    const ids = bad.map((s) => s.signalId).filter((id): id is number => Number.isInteger(id));
+    const ids = bad
+      .map((s) => s.signalId)
+      .filter((id): id is number => Number.isInteger(id));
     if (ids.length) {
       const r = await pool
-        .query(`SELECT signal_id FROM tracked_signals WHERE signal_id = ANY($1::int[]) AND entry_source LIKE '%stealth_book_test%'`, [ids])
+        .query(
+          `SELECT signal_id FROM tracked_signals WHERE signal_id = ANY($1::int[]) AND entry_source LIKE '%stealth_book_test%'`,
+          [ids],
+        )
         .catch(() => ({ rows: [] as { signal_id: number }[] }));
-      for (const row of r.rows as { signal_id: number }[]) okIds.add(Number(row.signal_id));
+      for (const row of r.rows as { signal_id: number }[])
+        okIds.add(Number(row.signal_id));
     }
-    const drop = bad.filter((s) => !(Number.isInteger(s.signalId) && okIds.has(s.signalId as number)));
+    const drop = bad.filter(
+      (s) => !(Number.isInteger(s.signalId) && okIds.has(s.signalId as number)),
+    );
     if (drop.length) {
-      logger.error({ symbols: drop.map((s) => s.symbol), signalIds: drop.map((s) => s.signalId ?? null) }, "Telegram: Stealth without the order-book TEST mark dropped");
+      logger.error(
+        {
+          symbols: drop.map((s) => s.symbol),
+          signalIds: drop.map((s) => s.signalId ?? null),
+        },
+        "Telegram: Stealth without the order-book TEST mark dropped",
+      );
       signals = signals.filter((s) => !drop.includes(s));
       if (signals.length === 0) return 0;
     }

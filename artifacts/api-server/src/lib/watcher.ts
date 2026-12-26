@@ -20,7 +20,10 @@ import {
   resolveFreshHighProtectionLevel,
 } from "./stealth-fresh-high.js";
 import { maybeRecordStealthHourlySnapshot } from "./stealth-hourly-snapshots.js";
-import { attachLcDefenseSignal, scheduleLcDefenseMetrics } from "./lc-defense-metrics.js";
+import {
+  attachLcDefenseSignal,
+  scheduleLcDefenseMetrics,
+} from "./lc-defense-metrics.js";
 import {
   type IbSeqCandle,
   loadClosed1h,
@@ -98,7 +101,6 @@ import {
 } from "./timeout-exit-policy.js";
 import { captureTradingSignalAtConfirmation } from "./trading-signal-relay.js";
 import { enrollIndicatorTargetCandidatesForTrackedSignal } from "./indicator-target-observations.js";
-import { requestedStopDecision } from "./requested-stop-policy.js";
 import {
   assertMarketCycleLeaseOwnership,
   runOutsideMarketCycleLease,
@@ -235,7 +237,11 @@ import {
   type BingXLastPriceStream,
   type BingXLastPriceUpdate,
 } from "./bingx.js";
-import { getBookSnapshot, attachBookToTrackedSignal, type BookRequest } from "./book/snapshot.js";
+import {
+  getBookSnapshot,
+  attachBookToTrackedSignal,
+  type BookRequest,
+} from "./book/snapshot.js";
 import type { BookSnapshot } from "./book/metrics.js";
 import {
   buildEntryVolumeContext,
@@ -278,8 +284,14 @@ import {
 import { getCoinglassOI, getCoinglassOi15mChange } from "./coinglass_oi.js";
 import { SPOT_TAKER_SELL_DOMINANCE } from "./scanner-patterns.js";
 import { calcLcScore } from "./lc-score.js";
-import { getAggFuturesTakerHistory, getCoinglassTakerFlow } from "./coinglass_taker.js";
-import { futuresCvdFromTakers, mergeWithLastGoodHealth } from "./milestone-health.js";
+import {
+  getAggFuturesTakerHistory,
+  getCoinglassTakerFlow,
+} from "./coinglass_taker.js";
+import {
+  futuresCvdFromTakers,
+  mergeWithLastGoodHealth,
+} from "./milestone-health.js";
 import { missingAggregatedFireData } from "./aggregated-fire-gate.js";
 import { getSpotTakerFlow } from "./coinglass_spot_taker.js";
 import {
@@ -300,17 +312,14 @@ import {
 import {
   formatDailyClosedReport,
   formatMonthlyDigest,
-  
   formatWeeklyDigest,
   getPreviousDubaiMonthRange,
   loadClosedInPeriod,
 } from "./positionsReport.js";
 import {
   formatDailyPnlLine,
-  
   getProtectedBuStopExit,
   normalizeClosedPnlPercent,
-  
   summarizePnlWithEstimatedBuStop,
 } from "./raw-pnl.js";
 import {
@@ -353,7 +362,6 @@ import { getPatternTgLabel } from "./pattern-labels.js";
 import { backfillOiHistoryAfterCollisionCleanup } from "./oiHistoryBackfill.js";
 import {
   runLiqCascadeWatcherJob,
-  
   getLiqCascadeFireCandidates,
   recordLcDecisionReason,
   type LiqCascadeL10Entry,
@@ -406,7 +414,6 @@ import {
   IMPULSE_RUNNER_CORE_TAKE_PCT,
   IMPULSE_RUNNER_MAX_AGE_MS,
   IMPULSE_RUNNER_POLICY_VERSION,
-  STEALTH_RUNNER_POLICY_VERSION,
   isStealthRunnerPolicy,
   stealthRunnerTakePrice,
   isImpulseRunnerFiveDaysOld,
@@ -928,11 +935,16 @@ function withinMs<T>(p: Promise<T>, ms: number): Promise<T | null> {
   let timer: NodeJS.Timeout | undefined;
   return Promise.race([
     p.catch(() => null),
-    new Promise<null>((resolve) => { timer = setTimeout(() => resolve(null), ms); }),
-  ]).finally(() => { if (timer) clearTimeout(timer); });
+    new Promise<null>((resolve) => {
+      timer = setTimeout(() => resolve(null), ms);
+    }),
+  ]).finally(() => {
+    if (timer) clearTimeout(timer);
+  });
 }
 const healthEmpty = (h: SpotHealth | null) =>
-  !h || (h.oiPct == null && h.cvd15m == null && h.cvd30m == null && h.cvd1h == null);
+  !h ||
+  (h.oiPct == null && h.cvd15m == null && h.cvd30m == null && h.cvd1h == null);
 /** Owner 2026-11-17 (NES +21 % went out with OI / CVD «н/д»): one more try after this pause when nothing came. */
 
 async function fetchMilestoneHealth(
@@ -941,8 +953,15 @@ async function fetchMilestoneHealth(
 ): Promise<SpotHealth | null> {
   // Owner 2026-12-21 (HOME #4195): a milestone message never waits for OI / CVD — one attempt within the time
   // limit, otherwise the last known values (was: up to 10 s + 20 s pause + 10 s, while the whole fast cycle waited).
-  const fresh: SpotHealth | null = await _fetchSignalHealth(symbol, price).catch(() => null);
-  if (healthEmpty(fresh)) logger.warn({ symbol }, "milestone health: OI / CVD empty — sending with the last known values");
+  const fresh: SpotHealth | null = await _fetchSignalHealth(
+    symbol,
+    price,
+  ).catch(() => null);
+  if (healthEmpty(fresh))
+    logger.warn(
+      { symbol },
+      "milestone health: OI / CVD empty — sending with the last known values",
+    );
   return mergeWithLastGoodHealth(symbol, fresh, Date.now(), lastGoodHealth);
 }
 
@@ -956,14 +975,32 @@ async function _fetchSignalHealth(
   price: number,
 ): Promise<SpotHealth> {
   const [oi, cvd, takers] = await Promise.all([
-    withinMs(getCoinglassOI(symbol, price, undefined, { priority: "critical" }), MILESTONE_HEALTH_TIMEOUT_MS),
-    withinMs(getSpotCvdMtf(symbol, { priority: "critical" }), MILESTONE_HEALTH_TIMEOUT_MS),
-    withinMs(getAggFuturesTakerHistory(symbol, 6, { priority: "critical", timeoutMs: MILESTONE_HEALTH_TIMEOUT_MS - 1_000 }), MILESTONE_HEALTH_TIMEOUT_MS),
+    withinMs(
+      getCoinglassOI(symbol, price, undefined, { priority: "critical" }),
+      MILESTONE_HEALTH_TIMEOUT_MS,
+    ),
+    withinMs(
+      getSpotCvdMtf(symbol, { priority: "critical" }),
+      MILESTONE_HEALTH_TIMEOUT_MS,
+    ),
+    withinMs(
+      getAggFuturesTakerHistory(symbol, 6, {
+        priority: "critical",
+        timeoutMs: MILESTONE_HEALTH_TIMEOUT_MS - 1_000,
+      }),
+      MILESTONE_HEALTH_TIMEOUT_MS,
+    ),
   ]);
   const spot = cvd?.available
-    ? { cvd15m: cvd.cvd15m ?? null, cvd30m: cvd.cvd30m ?? null, cvd1h: cvd.cvd1h ?? null }
+    ? {
+        cvd15m: cvd.cvd15m ?? null,
+        cvd30m: cvd.cvd30m ?? null,
+        cvd1h: cvd.cvd1h ?? null,
+      }
     : null;
-  const spotOk = spot != null && (spot.cvd15m != null || spot.cvd30m != null || spot.cvd1h != null);
+  const spotOk =
+    spot != null &&
+    (spot.cvd15m != null || spot.cvd30m != null || spot.cvd1h != null);
   const fut = spotOk ? null : futuresCvdFromTakers(takers);
   const use = spotOk ? spot : fut;
   return {
@@ -971,7 +1008,9 @@ async function _fetchSignalHealth(
     cvd15m: use?.cvd15m ?? null,
     cvd30m: use?.cvd30m ?? null,
     cvd1h: use?.cvd1h ?? null,
-    ...(use ? { cvdSource: spotOk ? ("spot" as const) : ("futures" as const) } : {}),
+    ...(use
+      ? { cvdSource: spotOk ? ("spot" as const) : ("futures" as const) }
+      : {}),
   };
 }
 
@@ -1033,8 +1072,14 @@ async function sendPhotoTo(
 }
 
 /** Report event key (owner 2026-11-30): exempt from the global Telegram mute; one per period, a manual resend gets its own. */
-function reportEventKey(kind: "daily" | "weekly" | "monthly", period: string, manual: boolean): string {
-  return manual ? `report:${kind}:${period}:manual:${Date.now()}` : `report:${kind}:${period}`;
+function reportEventKey(
+  kind: "daily" | "weekly" | "monthly",
+  period: string,
+  manual: boolean,
+): string {
+  return manual
+    ? `report:${kind}:${period}:manual:${Date.now()}`
+    : `report:${kind}:${period}`;
 }
 function samaraDateLabel(d = new Date()): string {
   return new Date(d.getTime() + 4 * 3_600_000).toISOString().slice(0, 10);
@@ -1101,7 +1146,9 @@ async function fetchSplitFillMarketContext(
     ),
     timeout(getSpotCvdMtf(symbol, { bypassCache: true })),
     // Owner 2026-12-20: the order book of every reachable exchange instead of the BingX 20-level OB ratio.
-    getBookSnapshot(symbol, 3_000, { coinglass: false }).quick.catch(() => null),
+    getBookSnapshot(symbol, 3_000, { coinglass: false }).quick.catch(
+      () => null,
+    ),
   ]);
 
   return {
@@ -1847,7 +1894,13 @@ async function sendMilestoneNotification(
     );
     // Owner 2026-11-13: every trailing activation goes with its milestone picture (ABNeon activates at +20) —
     // before, only +15 and BTC had one and the rest went as plain text.
-    return broadcastMilestonePhoto(tracked, kind, milestone, image ?? POSITION_UPDATE_IMG, text);
+    return broadcastMilestonePhoto(
+      tracked,
+      kind,
+      milestone,
+      image ?? POSITION_UPDATE_IMG,
+      text,
+    );
   }
 
   const text = msgMilestone(
@@ -1870,7 +1923,8 @@ async function sendMilestoneNotification(
  * sent again at once; the outbox event key is idempotent, so a repeat cannot duplicate a message that was queued.
  */
 const _milestoneSendInFlight = new Set<string>();
-const milestoneFlightKey = (id: number, kind: string, milestone: number) => `${id}:${kind}:${milestone}`;
+const milestoneFlightKey = (id: number, kind: string, milestone: number) =>
+  `${id}:${kind}:${milestone}`;
 
 async function finishMilestoneNotification(
   tracked: TrackedSignal,
@@ -1882,7 +1936,13 @@ async function finishMilestoneNotification(
   const flight = milestoneFlightKey(tracked.id, kind, milestone);
   _milestoneSendInFlight.add(flight);
   try {
-    return await finishMilestoneNotificationInner(tracked, kind, milestone, currentPrice, trailingStop);
+    return await finishMilestoneNotificationInner(
+      tracked,
+      kind,
+      milestone,
+      currentPrice,
+      trailingStop,
+    );
   } finally {
     _milestoneSendInFlight.delete(flight);
   }
@@ -2051,7 +2111,9 @@ async function retryPendingMilestoneNotification(
     tracked.pendingMilestoneStatus === "sending" &&
     tracked.pendingMilestoneLeaseUntil != null &&
     tracked.pendingMilestoneLeaseUntil > now &&
-    !_milestoneSendInFlight.has(milestoneFlightKey(tracked.id, kind, milestone));
+    !_milestoneSendInFlight.has(
+      milestoneFlightKey(tracked.id, kind, milestone),
+    );
   if (
     !canRetryPendingMilestone(
       tracked.pendingMilestoneStatus,
@@ -2090,7 +2152,12 @@ async function retryPendingMilestoneNotification(
     if (!hasLegacyLedger) {
       if (orphan) {
         logger.warn(
-          { trackedSignalId: tracked.id, symbol: tracked.symbol, kind, milestone },
+          {
+            trackedSignalId: tracked.id,
+            symbol: tracked.symbol,
+            kind,
+            milestone,
+          },
           "Pending milestone is «sending» but no send is running in this process — sending it now",
         );
       }
@@ -2321,7 +2388,10 @@ async function processImpulseRunnerMilestone(
  * ABNeon cancel (owner 2026-11-11): the close of the first closed 4H candle after the entry that closed
  * under the level, or null. BingX 4H candles, fetched once per new 4H close per symbol.
  */
-const _neonLevelChecked = new Map<string, { candleTime: number; close: number | null }>();
+const _neonLevelChecked = new Map<
+  string,
+  { candleTime: number; close: number | null }
+>();
 async function neonLevelLostClose(
   symbol: string,
   levelBottom: number,
@@ -2509,12 +2579,15 @@ export async function trackSignal(
   params: Parameters<typeof trackSignalUnserialized>[0],
 ): ReturnType<typeof trackSignalUnserialized> {
   const prev = trackSignalSymbolQueue.get(params.symbol) ?? Promise.resolve();
-  const run = prev.catch(() => undefined).then(() => trackSignalUnserialized(params));
+  const run = prev
+    .catch(() => undefined)
+    .then(() => trackSignalUnserialized(params));
   trackSignalSymbolQueue.set(params.symbol, run);
   try {
     return await run;
   } finally {
-    if (trackSignalSymbolQueue.get(params.symbol) === run) trackSignalSymbolQueue.delete(params.symbol);
+    if (trackSignalSymbolQueue.get(params.symbol) === run)
+      trackSignalSymbolQueue.delete(params.symbol);
   }
 }
 
@@ -2586,16 +2659,34 @@ async function trackSignalUnserialized(params: {
 }): Promise<"new" | "reentry" | "skip" | false> {
   // Owner 2026-12-26 (ZKC #4205 came as a plain Stealth from an old detection path): the only live Stealth is the
   // order-book TEST — any other Stealth entry is refused here, whatever path it comes from.
-  if (params.sentimentKey === "stealth_breakout" && !String(params.entrySource ?? "").includes("stealth_book_test")) {
+  if (
+    params.sentimentKey === "stealth_breakout" &&
+    !String(params.entrySource ?? "").includes("stealth_book_test")
+  ) {
     trackRefusals.set(params.symbol, "stealth_only_book_test");
-    logger.warn({ symbol: params.symbol, entrySource: params.entrySource ?? null, method: params.stealthDetectionMethod ?? null }, "Signal refused: Stealth comes only from the order-book test");
+    logger.warn(
+      {
+        symbol: params.symbol,
+        entrySource: params.entrySource ?? null,
+        method: params.stealthDetectionMethod ?? null,
+      },
+      "Signal refused: Stealth comes only from the order-book test",
+    );
     return false;
   }
   // Owner 2026-12-22: BingX's price must be the analysed coin's price (CoinGlass aggregate) within 3 %.
   const mismatch = bingxPriceMismatch(params.symbol, params.entryPrice);
   if (mismatch) {
     trackRefusals.set(params.symbol, "bingx_price_mismatch");
-    logger.warn({ symbol: params.symbol, pattern: params.sentimentKey, bingxPrice: params.entryPrice, ...mismatch }, "Signal refused: BingX price differs from the coin's aggregated price");
+    logger.warn(
+      {
+        symbol: params.symbol,
+        pattern: params.sentimentKey,
+        bingxPrice: params.entryPrice,
+        ...mismatch,
+      },
+      "Signal refused: BingX price differs from the coin's aggregated price",
+    );
     void recordPatternDecisionEvent({
       eventKey: `bingx_price_mismatch:${params.symbol}:${params.signalId ?? Date.now()}`,
       symbol: params.symbol,
@@ -2604,7 +2695,11 @@ async function trackSignalUnserialized(params: {
       reason: "bingx_price_mismatch",
       decisionAt: new Date(),
       entryPrice: params.entryPrice,
-      metrics: { bingxPrice: params.entryPrice, coinglassPrice: mismatch.cgPrice, diffPct: Number(mismatch.pct.toFixed(2)) },
+      metrics: {
+        bingxPrice: params.entryPrice,
+        coinglassPrice: mismatch.cgPrice,
+        diffPct: Number(mismatch.pct.toFixed(2)),
+      },
       source: "track_signal_price_check",
       signalId: params.signalId,
     }).catch(() => undefined);
@@ -4746,10 +4841,6 @@ export async function cancelDeadPatternTrackedSignals(): Promise<void> {
   }
 }
 
-// Snapshot of the seven OPEN positions confirmed below -5% on 2026-09-23.
-// Do not sweep future signals: this is an operator-requested one-time action.
-const REQUESTED_STOP_IDS = [1756, 1762, 1782, 1790, 1796, 1798, 1801];
-
 export async function runStartupReset(): Promise<void> {
   // Reconcile these durable operator-requested milestone intents independently from the
   // runner loop. It may enqueue a pending-recipient-resolution job, but never
@@ -5045,7 +5136,13 @@ export async function runStartupReset(): Promise<void> {
         resetCount++;
         continue;
       }
-      if (isImpulseRunnerFiveDaysOld(tracked.detectedAt, startupObservedAt, tracked.policyVersion)) {
+      if (
+        isImpulseRunnerFiveDaysOld(
+          tracked.detectedAt,
+          startupObservedAt,
+          tracked.policyVersion,
+        )
+      ) {
         await closeImpulseRunnerFinalPosition({
           tracked,
           exitPrice: currentPrice,
@@ -6076,23 +6173,41 @@ export async function sendDailyReport(
   const DAY_MS = 86_400_000;
   const REPORT_UTC_MS = 18 * 3_600_000;
   const lastBoundary =
-    Math.floor((Date.now() + 5 * 60_000 - REPORT_UTC_MS) / DAY_MS) * DAY_MS + REPORT_UTC_MS;
+    Math.floor((Date.now() + 5 * 60_000 - REPORT_UTC_MS) / DAY_MS) * DAY_MS +
+    REPORT_UTC_MS;
   const manualRun = Boolean(targetChatId) || bypassDedupe;
   const since = new Date(manualRun ? lastBoundary : lastBoundary - DAY_MS);
-  const until = new Date(manualRun ? Math.max(Date.now(), lastBoundary) : lastBoundary);
+  const until = new Date(
+    manualRun ? Math.max(Date.now(), lastBoundary) : lastBoundary,
+  );
 
   // Owner 2026-11-29: the daily report lists only closed positions, each with all details; open ones are not written.
   const closedToday = (
     await db
       .select()
       .from(trackedSignalsTable)
-      .where(sql`${trackedSignalsTable.closedAt} >= ${since} AND ${trackedSignalsTable.closedAt} < ${until}`)
+      .where(
+        sql`${trackedSignalsTable.closedAt} >= ${since} AND ${trackedSignalsTable.closedAt} < ${until}`,
+      )
   ).filter((s) =>
-    ["profit", "bu_stop", "breakeven", "stop_loss", "expired", "cancelled"].includes(s.status),
+    [
+      "profit",
+      "bu_stop",
+      "breakeven",
+      "stop_loss",
+      "expired",
+      "cancelled",
+    ].includes(s.status),
   );
 
   const fmtSamara = (d: Date) =>
-    d.toLocaleString("ru-RU", { timeZone: "Asia/Dubai", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+    d.toLocaleString("ru-RU", {
+      timeZone: "Asia/Dubai",
+      day: "2-digit",
+      month: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
   const reportDay = new Date(until.getTime() - 1);
   const lines: string[] = formatDailyClosedReport(
     closedToday,
@@ -6110,7 +6225,12 @@ export async function sendDailyReport(
   lines.push(``, `#ежедневный_отчет #daily_report`);
 
   const fullText = telegramReportPlainText(lines.join("\n"));
-  await sendPhotoTo(DAILY_REPORT_IMG, fullText, targetChatId, reportEventKey("daily", samaraDateLabel(reportDay), bypassDedupe));
+  await sendPhotoTo(
+    DAILY_REPORT_IMG,
+    fullText,
+    targetChatId,
+    reportEventKey("daily", samaraDateLabel(reportDay), bypassDedupe),
+  );
   logger.info("Daily report sent");
 }
 
@@ -6479,51 +6599,58 @@ async function closeImpulseRunnerCorePosition(input: {
   }
   // Owner 2026-12-26: Stealth's internal 50% take sends nothing to the channel (no other pattern has such a message);
   // the state is claimed in the same transaction without a Telegram event.
-  const claimCoreClose = async (tx: TelegramPhotoOutboxTransaction): Promise<boolean> => {
-      if (
-        input.realtimeMonitorGeneration != null &&
-        !isRealtimeTrailingMonitorCurrent(input.realtimeMonitorGeneration)
-      ) {
-        return false;
-      }
-      const claimed = await claimImpulseRunnerCoreClose(tx, {
-        trackedSignalId: tracked.id,
-        policyVersion: tracked.policyVersion ?? IMPULSE_RUNNER_POLICY_VERSION,
-        eventKey,
-        trailingStop: input.trailingStop,
-        peakPrice: input.peakPrice,
-        runnerPeakPrice,
-        runnerTrailingStop,
-        observedAt: input.observedAt,
-        closedAt,
-      });
-      if (claimed) {
-        persistedCorePrice = claimed.coreExitPrice ?? corePrice;
-        persistedCorePnl = claimed.corePnlPercent ?? corePnl;
-        persistedPeakPnl =
-          claimed.entryPrice > 0 && claimed.peakPrice != null
-            ? ((claimed.peakPrice - claimed.entryPrice) / claimed.entryPrice) *
-              100
-            : peakPnl;
-      }
-      return claimed != null;
-    };
+  const claimCoreClose = async (
+    tx: TelegramPhotoOutboxTransaction,
+  ): Promise<boolean> => {
+    if (
+      input.realtimeMonitorGeneration != null &&
+      !isRealtimeTrailingMonitorCurrent(input.realtimeMonitorGeneration)
+    ) {
+      return false;
+    }
+    const claimed = await claimImpulseRunnerCoreClose(tx, {
+      trackedSignalId: tracked.id,
+      policyVersion: tracked.policyVersion ?? IMPULSE_RUNNER_POLICY_VERSION,
+      eventKey,
+      trailingStop: input.trailingStop,
+      peakPrice: input.peakPrice,
+      runnerPeakPrice,
+      runnerTrailingStop,
+      observedAt: input.observedAt,
+      closedAt,
+    });
+    if (claimed) {
+      persistedCorePrice = claimed.coreExitPrice ?? corePrice;
+      persistedCorePnl = claimed.corePnlPercent ?? corePnl;
+      persistedPeakPnl =
+        claimed.entryPrice > 0 && claimed.peakPrice != null
+          ? ((claimed.peakPrice - claimed.entryPrice) / claimed.entryPrice) *
+            100
+          : peakPnl;
+    }
+    return claimed != null;
+  };
   const delivery = isStealthRunnerPolicy(tracked.policyVersion)
-    ? { claimed: await db.transaction(async (tx) => claimCoreClose(tx as unknown as TelegramPhotoOutboxTransaction)), queued: 0 }
+    ? {
+        claimed: await db.transaction(async (tx) =>
+          claimCoreClose(tx as unknown as TelegramPhotoOutboxTransaction),
+        ),
+        queued: 0,
+      }
     : await broadcastPhotoAfterClaim(
-    TRAILING_STOP_IMG,
-    () =>
-      msgImpulseRunnerCoreClose(
-        tracked,
-        persistedCorePrice,
-        persistedCorePnl,
-        persistedPeakPnl,
-        health,
-        input.coreTake === true,
-      ),
-    eventKey,
-    claimCoreClose,
-  );
+        TRAILING_STOP_IMG,
+        () =>
+          msgImpulseRunnerCoreClose(
+            tracked,
+            persistedCorePrice,
+            persistedCorePnl,
+            persistedPeakPnl,
+            health,
+            input.coreTake === true,
+          ),
+        eventKey,
+        claimCoreClose,
+      );
   if (!delivery.claimed) return false;
   void recordActualTrailingEvent({
     tracked,
@@ -6711,19 +6838,40 @@ async function closeImpulseRunnerFinalPosition(input: {
   // Owner 2026-12-25 (FRAX #4182, open 9 days instead of 7): the final close only claims a row with
   // original_entry_price and core_pnl_percent set; a runner without them was refused silently on every cycle.
   // They are filled once from the row's own entry and core exit, then the close goes on.
-  if (tracked.originalEntryPrice == null || !(tracked.originalEntryPrice > 0) || tracked.corePnlPercent == null) {
-    const entry = tracked.originalEntryPrice != null && tracked.originalEntryPrice > 0 ? tracked.originalEntryPrice : tracked.entryPrice;
+  if (
+    tracked.originalEntryPrice == null ||
+    !(tracked.originalEntryPrice > 0) ||
+    tracked.corePnlPercent == null
+  ) {
+    const entry =
+      tracked.originalEntryPrice != null && tracked.originalEntryPrice > 0
+        ? tracked.originalEntryPrice
+        : tracked.entryPrice;
     const coreExit = tracked.coreExitPrice ?? entry;
-    const corePnl = tracked.corePnlPercent ?? (entry > 0 ? ((coreExit - entry) / entry) * 100 : 0);
+    const corePnl =
+      tracked.corePnlPercent ??
+      (entry > 0 ? ((coreExit - entry) / entry) * 100 : 0);
     if (entry > 0) {
       await dbWriteBestEffort("trackedSignal/runner-close-backfill", () =>
         db
           .update(trackedSignalsTable)
           .set({ originalEntryPrice: entry, corePnlPercent: corePnl })
-          .where(and(eq(trackedSignalsTable.id, tracked.id), eq(trackedSignalsTable.runnerState, "open"))),
+          .where(
+            and(
+              eq(trackedSignalsTable.id, tracked.id),
+              eq(trackedSignalsTable.runnerState, "open"),
+            ),
+          ),
       );
-      logger.warn({ trackedSignalId: tracked.id, symbol: tracked.symbol, entry, corePnl }, "Runner close: original entry / core P&L were missing — filled from the row");
-      tracked = { ...tracked, originalEntryPrice: entry, corePnlPercent: corePnl };
+      logger.warn(
+        { trackedSignalId: tracked.id, symbol: tracked.symbol, entry, corePnl },
+        "Runner close: original entry / core P&L were missing — filled from the row",
+      );
+      tracked = {
+        ...tracked,
+        originalEntryPrice: entry,
+        corePnlPercent: corePnl,
+      };
     }
   }
   const corePrice = tracked.coreExitPrice ?? tracked.entryPrice;
@@ -8727,7 +8875,11 @@ async function runInRunFastCycle(
           persistedTrailingStopLevel: tracked.runnerTrailingStopLevel,
         });
         if (
-          isImpulseRunnerFiveDaysOld(tracked.detectedAt, fastPriceObservedAt, tracked.policyVersion)
+          isImpulseRunnerFiveDaysOld(
+            tracked.detectedAt,
+            fastPriceObservedAt,
+            tracked.policyVersion,
+          )
         ) {
           const closed = await closeImpulseRunnerFinalPosition({
             tracked,
@@ -8871,7 +9023,11 @@ async function runInRunFastCycle(
         tracked.pendingMilestone == null
       ) {
         const stealthTake = stealthRunnerTakePrice(tracked.decisionMetrics);
-        if (stealthTake != null && stealthTake > tracked.entryPrice && newPeak >= stealthTake) {
+        if (
+          stealthTake != null &&
+          stealthTake > tracked.entryPrice &&
+          newPeak >= stealthTake
+        ) {
           const closed = await closeImpulseRunnerCorePosition({
             tracked,
             currentPrice,
@@ -9283,12 +9439,19 @@ async function runInRunFastCycle(
         tracked.entryPrice != null &&
         tracked.entryPrice > 0 &&
         !String(
-          (tracked.decisionMetrics as { neonLevel?: { ruleEntry?: { version?: unknown } } } | null)?.neonLevel?.ruleEntry?.version ?? "",
+          (
+            tracked.decisionMetrics as {
+              neonLevel?: { ruleEntry?: { version?: unknown } };
+            } | null
+          )?.neonLevel?.ruleEntry?.version ?? "",
         ).startsWith("abneon-white-4h-v3")
       ) {
         const _nlBottom = Number(
-          (tracked.decisionMetrics as { neonLevel?: { bottom?: unknown } } | null)
-            ?.neonLevel?.bottom,
+          (
+            tracked.decisionMetrics as {
+              neonLevel?: { bottom?: unknown };
+            } | null
+          )?.neonLevel?.bottom,
         );
         const _nlClose =
           Number.isFinite(_nlBottom) && _nlBottom > 0
@@ -9361,7 +9524,13 @@ async function runInRunFastCycle(
               _nlIsStopLoss ? "stop_loss" : "cancelled",
             );
             logger.info(
-              { symbol: tracked.symbol, level: _nlBottom, close4h: _nlClose, pnl: pnl.toFixed(1), queued: delivery.queued },
+              {
+                symbol: tracked.symbol,
+                level: _nlBottom,
+                close4h: _nlClose,
+                pnl: pnl.toFixed(1),
+                queued: delivery.queued,
+              },
               "CANCEL: ABNeon 4H close under the level",
             );
           }
@@ -9942,7 +10111,10 @@ async function runInRunFastCycle(
               .limit(1);
             const scOiPct = scSettings?.smartCancelOiPct ?? 5.0;
 
-            const scCgOI = await getCoinglassOI(tracked.symbol, currentPrice).catch(() => null);
+            const scCgOI = await getCoinglassOI(
+              tracked.symbol,
+              currentPrice,
+            ).catch(() => null);
 
             // Owner 2026-12-20: the CoinGlass OB «strong bid wall» override is removed with the OB.
             const hasStrongBidWall = false;
@@ -11265,7 +11437,8 @@ async function runInRunFastCycle(
       ) {
         // Owner 2026-12-07: ABNeon no longer takes 20–25% at +8% (Stealth exit) — its +8% is a plain progress notice
         // like Stealth's; B.U. comes at +10%.
-        const milestone8Kind = _buMilestone <= 8 ? "intermediate" : "pre_target";
+        const milestone8Kind =
+          _buMilestone <= 8 ? "intermediate" : "pre_target";
         const claimed8 = await dbWriteStrict(
           "trackedSignal/fast-8pct-milestone",
           () =>
@@ -12696,7 +12869,9 @@ export async function runOiWatchCycle(): Promise<void> {
 
         // Order book of every reachable exchange before the signal is sent (PATH B: broadcast before trackSignal);
         // owner 2026-12-20 — replaces the BingX 20-level OB. At most 3 s.
-        const obAtFireB = await getBookSnapshot(w.symbol, 3_000).quick.catch(() => null);
+        const obAtFireB = await getBookSnapshot(w.symbol, 3_000).quick.catch(
+          () => null,
+        );
 
         // Если payload с полным AlphaResult сохранён — используем полный формат с OI по ТФ.
         // Доставку ставим только после INSERT signals, чтобы event key был стабильным
@@ -13549,13 +13724,6 @@ const STEALTH_FH_MAX_AGE_MS = 72 * 60 * 60 * 1000;
 let oiWatchTimer: NodeJS.Timeout | null = null; // независимый таймер OI Watch (не блокирует fast-цикл)
 let signalOutcomesTimer: NodeJS.Timeout | null = null;
 let postCloseFollowupTimer: NodeJS.Timeout | null = null;
-let breakoutAnalysisShadowTimer: NodeJS.Timeout | null = null;
-let dailyTimer: NodeJS.Timeout | null = null;
-let weeklyTimer: NodeJS.Timeout | null = null;
-let monthlyTimer: NodeJS.Timeout | null = null;
-let calculatorArchiveTimer: NodeJS.Timeout | null = null;
-let calculatorArchiveRetryTimer: NodeJS.Timeout | null = null;
-let whaleTimer: NodeJS.Timeout | null = null;
 let subscriptionExpiryTimer: NodeJS.Timeout | null = null;
 
 /** Миллисекунды до следующего HH:MM:00 UTC */
@@ -14245,10 +14413,9 @@ async function reconcileCloseTrajectorySnapshots(): Promise<void> {
         const pctFromEntry =
           normalizeClosedPnlPercent(r.status, r.pnlPercent, r.sentimentKey) ??
           0;
-        const peakEntryPrice =
-          isImpulseRunnerPolicy(r.policyVersion)
-            ? r.originalEntryPrice
-            : r.entryPrice;
+        const peakEntryPrice = isImpulseRunnerPolicy(r.policyVersion)
+          ? r.originalEntryPrice
+          : r.entryPrice;
         const peakPct =
           r.peakPrice != null && peakEntryPrice != null && peakEntryPrice > 0
             ? ((r.peakPrice - peakEntryPrice) / peakEntryPrice) * 100
@@ -15175,7 +15342,7 @@ export function startWatcher(): void {
     }
   };
   const scheduleBreakoutShadowCapture = (delayMs: number) => {
-    breakoutAnalysisShadowTimer = setTimeout(async () => {
+    setTimeout(async () => {
       await runBreakoutShadowCapture();
       scheduleBreakoutShadowCapture(30 * 60_000);
     }, delayMs);
@@ -15382,10 +15549,7 @@ export function startWatcher(): void {
     if (!isRealtimeTrailingMonitorCurrent(trailingMonitorGeneration)) {
       return;
     }
-    realtimeTrailingPriceTimer = setTimeout(
-      refreshRealtimeTrailingCandidates,
-      REALTIME_TRAILING_REFRESH_MS,
-    );
+    setTimeout(refreshRealtimeTrailingCandidates, REALTIME_TRAILING_REFRESH_MS);
   };
   void refreshRealtimeTrailingCandidates();
   logger.info(
@@ -15595,7 +15759,9 @@ export function startWatcher(): void {
     liqCascadeTimer = setTimeout(runLiqCascade, LIQ_CASCADE_INTERVAL_MS);
   };
   liqCascadeTimer = setTimeout(runLiqCascade, 5 * 60_000);
-  logger.info("Layer 10 Liq Cascade Watch disabled (owner 2026-12-11: flag timer only, no work)");
+  logger.info(
+    "Layer 10 Liq Cascade Watch disabled (owner 2026-12-11: flag timer only, no work)",
+  );
 
   // Owner 2026-11-11: the LC fire cycle has its own 1-minute timer. Before, it ran only right after the
   // watcher job, so every deferred watcher run (289 of 586 in 48h) also skipped the fire check, and the
@@ -15604,7 +15770,10 @@ export function startWatcher(): void {
   let liqCascadeFireRunning = false;
   const runLiqCascadeFire = async () => {
     if (!liqCascadeTimer) return; // stopped together with the watcher job
-    if (!liqCascadeFireRunning && !(await deferWhileScannerActive("liq-cascade-fire"))) {
+    if (
+      !liqCascadeFireRunning &&
+      !(await deferWhileScannerActive("liq-cascade-fire"))
+    ) {
       liqCascadeFireRunning = true;
       try {
         await _runLiqCascadeFireCycle();
@@ -15618,7 +15787,9 @@ export function startWatcher(): void {
   };
   // Owner 2026-12-11: the old 15m LC detection no longer fires — LC signals come from runLcCapitulationCycle only. The watch detection above keeps running for the LC tab.
   void runLiqCascadeFire;
-  logger.info("Layer 10 Liq Cascade fire cycle disabled (owner 2026-12-11: LC fires from the 1H capitulation cycle)");
+  logger.info(
+    "Layer 10 Liq Cascade fire cycle disabled (owner 2026-12-11: LC fires from the 1H capitulation cycle)",
+  );
 
   // Owner 2026-12-11: the 30m Impulse Buy VSA-sequence detection is removed — IB («импульс в пампе», ib-pump-impulse.ts)
   // runs in the hourly LC/IB cycle below.
@@ -15660,11 +15831,16 @@ export function startWatcher(): void {
       }
     }
     // Waiting events (+2% confirmation) are checked every minute, also while the main scan runs.
-    if (!lcPsRunning) await runLcCapMonitor().catch((err) => logger.error({ err }, "LC capitulation monitor error"));
+    if (!lcPsRunning)
+      await runLcCapMonitor().catch((err) =>
+        logger.error({ err }, "LC capitulation monitor error"),
+      );
     setTimeout(runLcPs, 60_000);
   };
   setTimeout(runLcPs, 6 * 60_000);
-  logger.info("Liquidation Cascade capitulation + Impulse Buy pump impulse detector scheduled (each closed 1H candle from +6 min, confirmation checked every minute)");
+  logger.info(
+    "Liquidation Cascade capitulation + Impulse Buy pump impulse detector scheduled (each closed 1H candle from +6 min, confirmation checked every minute)",
+  );
 
   // Price24h refresh every 20 min — пересчитывает lastPrice24h через 1h klines.
   // BingX ticker priceChangePercent считается от суточной свечи (UTC midnight), а не
@@ -15816,7 +15992,7 @@ export function startWatcher(): void {
     const ms = msUntilUtc(18, 0);
     const nextAt = new Date(Date.now() + ms).toISOString();
     logger.info({ nextAt }, "Daily report scheduled (22:00 Самара)");
-    dailyTimer = setTimeout(async () => {
+    setTimeout(async () => {
       try {
         await sendDailyReport();
       } catch (err) {
@@ -15944,7 +16120,7 @@ export function startWatcher(): void {
     const ms = msUntilUtc(6, 0, 0); // 0 = Sunday
     const nextAt = new Date(Date.now() + ms).toISOString();
     logger.info({ nextAt }, "Weekly digest scheduled (Вс 10:00 Самара)");
-    weeklyTimer = setTimeout(async () => {
+    setTimeout(async () => {
       try {
         await sendWeeklyDigest();
       } catch (err) {
@@ -16004,7 +16180,7 @@ export function startWatcher(): void {
         { nextAt: new Date(Date.now() + ms).toISOString(), retryIn: "23d" },
         "Monthly digest: слишком далеко, промежуточная проверка через 23 дня",
       );
-      monthlyTimer = setTimeout(scheduleMonthly, MAX_SAFE_TIMEOUT_MS);
+      setTimeout(scheduleMonthly, MAX_SAFE_TIMEOUT_MS);
       return;
     }
     const nextAt = new Date(Date.now() + ms).toISOString();
@@ -16012,7 +16188,7 @@ export function startWatcher(): void {
       { nextAt },
       "Monthly digest scheduled (1-е число, 11:00 Самара)",
     );
-    monthlyTimer = setTimeout(async () => {
+    setTimeout(async () => {
       try {
         await sendMonthlyDigest();
       } catch (err) {
@@ -16034,11 +16210,10 @@ export function startWatcher(): void {
   ): Promise<void> => {
     try {
       await archiveCalculatorMonthAtBoundary(boundary);
-      calculatorArchiveRetryTimer = null;
       if (scheduleNextOnSuccess) scheduleCalculatorArchive();
     } catch (err) {
       logger.error({ err, boundary }, "Calculator archive error; retrying");
-      calculatorArchiveRetryTimer = setTimeout(
+      setTimeout(
         () => void recoverCalculatorArchive(boundary, scheduleNextOnSuccess),
         CALCULATOR_ARCHIVE_RETRY_MS,
       );
@@ -16048,17 +16223,14 @@ export function startWatcher(): void {
     const boundary = getNextDubaiMonthBoundary(new Date());
     const delay = boundary.getTime() - Date.now();
     if (delay > MAX_SAFE_CALCULATOR_TIMEOUT_MS) {
-      calculatorArchiveTimer = setTimeout(
-        scheduleCalculatorArchive,
-        MAX_SAFE_CALCULATOR_TIMEOUT_MS,
-      );
+      setTimeout(scheduleCalculatorArchive, MAX_SAFE_CALCULATOR_TIMEOUT_MS);
       return;
     }
     logger.info(
       { boundary: boundary.toISOString() },
       "Calculator archive scheduled (00:00 Asia/Dubai)",
     );
-    calculatorArchiveTimer = setTimeout(
+    setTimeout(
       () => {
         void recoverCalculatorArchive(boundary, true);
       },
@@ -16819,7 +16991,6 @@ async function refreshNullEntryMetrics(): Promise<void> {
   }
 }
 
-
 /**
  * Owner 2026-12-11: Liquidation Cascade — the only LC detection «капитуляция» with confirmation (lc-capitulation.ts).
  * Hourly: events on the 1H candle that closed at `hourEnd`; they wait up to 24 h in `lcCapPending` (restored from the
@@ -16885,40 +17056,82 @@ const lcCapDecision = (
  *    +2% anyway. It reuses the candles the pump part loaded for the same hour.
  * The BingX ticker 24 h change is NOT used as a pre-filter: it counts from the UTC day candle, not the last 24 h.
  */
-let lcHourCandles: { hourEnd: number; bySymbol: Map<string, IbSeqCandle[]> } | null = null;
-async function runLcCapitulationCycle(hourEnd: number, part: "pump" | "crash" = "crash"): Promise<void> {
+let lcHourCandles: {
+  hourEnd: number;
+  bySymbol: Map<string, IbSeqCandle[]>;
+} | null = null;
+async function runLcCapitulationCycle(
+  hourEnd: number,
+  part: "pump" | "crash" = "crash",
+): Promise<void> {
   if (!lcCapRestored) {
     lcCapRestored = true;
-    for (const p of await restoreLcCapPending(Date.now()).catch(() => [])) lcCapPending.set(p.symbol, p);
-    for (const p of await restoreIbPumpPending(Date.now()).catch(() => [])) ibPumpPending.set(p.symbol, p);
+    for (const p of await restoreLcCapPending(Date.now()).catch(() => []))
+      lcCapPending.set(p.symbol, p);
+    for (const p of await restoreIbPumpPending(Date.now()).catch(() => []))
+      ibPumpPending.set(p.symbol, p);
   }
-  const allTickers = ((await getFutureTickers()) as { symbol: string; lastPrice: string; priceChangePercent?: string }[])
-    .filter((t) => t.symbol.endsWith("-USDT") && t.symbol !== "BTC-USDT" && !isIbSeqBlockedSymbol(t.symbol));
+  const allTickers = (
+    (await getFutureTickers()) as {
+      symbol: string;
+      lastPrice: string;
+      priceChangePercent?: string;
+    }[]
+  ).filter(
+    (t) =>
+      t.symbol.endsWith("-USDT") &&
+      t.symbol !== "BTC-USDT" &&
+      !isIbSeqBlockedSymbol(t.symbol),
+  );
   const tickers = allTickers;
-  const cached = lcHourCandles?.hourEnd === hourEnd ? lcHourCandles.bySymbol : null;
+  const cached =
+    lcHourCandles?.hourEnd === hourEnd ? lcHourCandles.bySymbol : null;
   const loaded = new Map<string, IbSeqCandle[]>();
   const X = hourEnd - 3_600_000;
   const all: { symbol: string; candles: IbSeqCandle[]; casc: number }[] = [];
-  const ibCands: { symbol: string; candles: IbSeqCandle[]; price: { bodyPct: number; rise24Pct: number } }[] = [];
+  const ibCands: {
+    symbol: string;
+    candles: IbSeqCandle[];
+    price: { bodyPct: number; rise24Pct: number };
+  }[] = [];
   let cursor = 0;
   const worker = async () => {
     while (cursor < tickers.length) {
       const t = tickers[cursor++]!;
-      const candles25 = cached?.get(t.symbol) ?? (await loadClosed1h(t.symbol, hourEnd, IB_PUMP_CANDLES_1H, "1h").catch(() => []));
+      const candles25 =
+        cached?.get(t.symbol) ??
+        (await loadClosed1h(t.symbol, hourEnd, IB_PUMP_CANDLES_1H, "1h").catch(
+          () => [],
+        ));
       if (candles25.length > 0) loaded.set(t.symbol, candles25);
-      if (candles25.length < LC_CAP_CANDLES_1H || candles25[candles25.length - 1]!.time !== X) continue;
+      if (
+        candles25.length < LC_CAP_CANDLES_1H ||
+        candles25[candles25.length - 1]!.time !== X
+      )
+        continue;
       const candles = candles25.slice(-LC_CAP_CANDLES_1H);
       all.push({ symbol: t.symbol, candles, casc: lcCapCascRange(candles)! });
-      if (part === "pump" && candles25.length === IB_PUMP_CANDLES_1H && !ibPumpPending.has(t.symbol)) {
+      if (
+        part === "pump" &&
+        candles25.length === IB_PUMP_CANDLES_1H &&
+        !ibPumpPending.has(t.symbol)
+      ) {
         const ip = ibPumpPriceCheck(candles25);
-        if (ip.pass) ibCands.push({ symbol: t.symbol, candles: candles25, price: ip.price! });
+        if (ip.pass)
+          ibCands.push({
+            symbol: t.symbol,
+            candles: candles25,
+            price: ip.price!,
+          });
       }
     }
   };
   await Promise.all(Array.from({ length: 8 }, worker));
   lcHourCandles = { hourEnd, bySymbol: loaded };
 
-  const lastPrice = new Map(tickers.map((t) => [t.symbol, Number(t.lastPrice) || 0]));
+  const lastPrice = new Map(
+    tickers.map((t) => [t.symbol, Number(t.lastPrice) || 0]),
+  );
   const capAtX = async (symbol: string, closeX: number) => {
     const m = await fetchMarketCap(symbol).catch(() => null);
     const px = lastPrice.get(symbol) || closeX;
@@ -16926,127 +17139,234 @@ async function runLcCapitulationCycle(hourEnd: number, part: "pump" | "crash" = 
   };
 
   if (part === "crash") {
-  const cands = all.filter((a) => lcCapPriceCheck(a.candles).pass && !lcCapPending.has(a.symbol));
-  // Market count (rule 4) — only when there is a price candidate; stops at 10.
-  let mkt = 0;
-  if (cands.length > 0) {
-    const pool = all.filter((a) => a.casc >= LC_CAP_MKT_COIN_MIN_RANGE_PCT).sort((a, b) => b.casc - a.casc);
-    let k = 0;
-    const mw = async () => {
-      while (k < pool.length && mkt < LC_CAP_MKT_MIN_COINS) {
-        const a = pool[k++]!;
-        const closeX = a.candles[a.candles.length - 1]!.close;
-        const [ll, cap] = await Promise.all([loadLcCapLongLiq(a.symbol, X), capAtX(a.symbol, closeX)]);
-        if (ll != null && cap && (ll / cap) * 100 >= LC_CAP_MKT_COIN_MIN_LIQ_PCT_MCAP) mkt++;
-      }
-    };
-    await Promise.all(Array.from({ length: 6 }, mw));
-  }
-
-  let watching = 0;
-  for (const a of cands) {
-    const symbol = a.symbol;
-    const last = a.candles[a.candles.length - 1]!;
-    const pc = lcCapPriceCheck(a.candles).price!;
-    const key = lcCapFinalKey(symbol, X);
-    try {
-      const [ll, cap, sp] = await Promise.all([loadLcCapLongLiq(symbol, X), capAtX(symbol, last.close), loadLcCapSpotShare(symbol, X)]);
-      const longLiqPctMcap = ll != null && cap ? (ll / cap) * 100 : null;
-      const metrics: Record<string, unknown> = {
-        version: LC_CAP_VERSION,
-        detection: "capitulation",
-        detectionTf: "1h",
-        signalCandle: new Date(X).toISOString(),
-        candle: { open: last.open, high: last.high, low: last.low, close: last.close },
-        ...pc,
-        marketCapUsdAtX: cap,
-        longLiqUsd: ll,
-        longLiqPctMcap,
-        marketCoinsFlushed: Math.min(mkt, LC_CAP_MKT_MIN_COINS),
-        ...sp,
+    const cands = all.filter(
+      (a) => lcCapPriceCheck(a.candles).pass && !lcCapPending.has(a.symbol),
+    );
+    // Market count (rule 4) — only when there is a price candidate; stops at 10.
+    let mkt = 0;
+    if (cands.length > 0) {
+      const pool = all
+        .filter((a) => a.casc >= LC_CAP_MKT_COIN_MIN_RANGE_PCT)
+        .sort((a, b) => b.casc - a.casc);
+      let k = 0;
+      const mw = async () => {
+        while (k < pool.length && mkt < LC_CAP_MKT_MIN_COINS) {
+          const a = pool[k++]!;
+          const closeX = a.candles[a.candles.length - 1]!.close;
+          const [ll, cap] = await Promise.all([
+            loadLcCapLongLiq(a.symbol, X),
+            capAtX(a.symbol, closeX),
+          ]);
+          if (
+            ll != null &&
+            cap &&
+            (ll / cap) * 100 >= LC_CAP_MKT_COIN_MIN_LIQ_PCT_MCAP
+          )
+            mkt++;
+        }
       };
-      const reason =
-        !cap ? "mcap_unavailable"
-        : ll == null ? "liq_unavailable"
-        : longLiqPctMcap! < LC_CAP_MIN_LONG_LIQ_PCT_MCAP ? "long_liq_below_min"
-        : mkt < LC_CAP_MKT_MIN_COINS ? "market_not_capitulating"
-        : sp.spotShare == null ? "takers_unavailable"
-        : sp.spotShare > LC_CAP_MAX_SPOT_SHARE ? "spot_share_high"
-        : "ok";
-      if (reason !== "ok") {
-        lcCapDecision(key, symbol, "rejected", `lc_cap_${reason}`, last.close, metrics);
-        continue;
-      }
-      // Owner 2026-12-14: candle X must be bright on Lucy's VSA 1H (white / purple / orange); no colour = no signal.
-      const capVol = await loadIbSeqVolumes(symbol, "1h").catch(() => null);
-      const capColour = capVol ? lcCapLucyColour(capVol, X) : null;
-      metrics.lucy1hColourCode = capColour;
-      if (!capColour || !LC_CAP_BRIGHT_COLOURS.has(capColour)) {
-        lcCapDecision(key, symbol, "rejected", capColour ? "lc_cap_candle_not_bright" : "lc_cap_lucy_colour_unavailable", last.close, metrics);
-        continue;
-      }
-      lcCapPending.set(symbol, lcCapPendingFrom(symbol, X, last.close, metrics));
-      lcCapDecision(lcCapWatchKey(symbol, X), symbol, "watching", "lc_cap_waiting_confirmation", last.close, metrics);
-      watching++;
-    } catch (err) {
-      logger.error({ err, symbol }, "LC capitulation: candidate failed");
+      await Promise.all(Array.from({ length: 6 }, mw));
     }
-  }
-  logger.info(
-    { candle: new Date(X).toISOString(), checked: tickers.length, loaded: all.length, priceCandidates: cands.length, marketCoins: mkt, newWatching: watching, waitingTotal: lcCapPending.size },
-    "LC capitulation hourly cycle done",
-  );
+
+    let watching = 0;
+    for (const a of cands) {
+      const symbol = a.symbol;
+      const last = a.candles[a.candles.length - 1]!;
+      const pc = lcCapPriceCheck(a.candles).price!;
+      const key = lcCapFinalKey(symbol, X);
+      try {
+        const [ll, cap, sp] = await Promise.all([
+          loadLcCapLongLiq(symbol, X),
+          capAtX(symbol, last.close),
+          loadLcCapSpotShare(symbol, X),
+        ]);
+        const longLiqPctMcap = ll != null && cap ? (ll / cap) * 100 : null;
+        const metrics: Record<string, unknown> = {
+          version: LC_CAP_VERSION,
+          detection: "capitulation",
+          detectionTf: "1h",
+          signalCandle: new Date(X).toISOString(),
+          candle: {
+            open: last.open,
+            high: last.high,
+            low: last.low,
+            close: last.close,
+          },
+          ...pc,
+          marketCapUsdAtX: cap,
+          longLiqUsd: ll,
+          longLiqPctMcap,
+          marketCoinsFlushed: Math.min(mkt, LC_CAP_MKT_MIN_COINS),
+          ...sp,
+        };
+        const reason = !cap
+          ? "mcap_unavailable"
+          : ll == null
+            ? "liq_unavailable"
+            : longLiqPctMcap! < LC_CAP_MIN_LONG_LIQ_PCT_MCAP
+              ? "long_liq_below_min"
+              : mkt < LC_CAP_MKT_MIN_COINS
+                ? "market_not_capitulating"
+                : sp.spotShare == null
+                  ? "takers_unavailable"
+                  : sp.spotShare > LC_CAP_MAX_SPOT_SHARE
+                    ? "spot_share_high"
+                    : "ok";
+        if (reason !== "ok") {
+          lcCapDecision(
+            key,
+            symbol,
+            "rejected",
+            `lc_cap_${reason}`,
+            last.close,
+            metrics,
+          );
+          continue;
+        }
+        // Owner 2026-12-14: candle X must be bright on Lucy's VSA 1H (white / purple / orange); no colour = no signal.
+        const capVol = await loadIbSeqVolumes(symbol, "1h").catch(() => null);
+        const capColour = capVol ? lcCapLucyColour(capVol, X) : null;
+        metrics.lucy1hColourCode = capColour;
+        if (!capColour || !LC_CAP_BRIGHT_COLOURS.has(capColour)) {
+          lcCapDecision(
+            key,
+            symbol,
+            "rejected",
+            capColour
+              ? "lc_cap_candle_not_bright"
+              : "lc_cap_lucy_colour_unavailable",
+            last.close,
+            metrics,
+          );
+          continue;
+        }
+        lcCapPending.set(
+          symbol,
+          lcCapPendingFrom(symbol, X, last.close, metrics),
+        );
+        lcCapDecision(
+          lcCapWatchKey(symbol, X),
+          symbol,
+          "watching",
+          "lc_cap_waiting_confirmation",
+          last.close,
+          metrics,
+        );
+        watching++;
+      } catch (err) {
+        logger.error({ err, symbol }, "LC capitulation: candidate failed");
+      }
+    }
+    logger.info(
+      {
+        candle: new Date(X).toISOString(),
+        checked: tickers.length,
+        loaded: all.length,
+        priceCandidates: cands.length,
+        marketCoins: mkt,
+        newWatching: watching,
+        waitingTotal: lcCapPending.size,
+      },
+      "LC capitulation hourly cycle done",
+    );
   }
 
   if (part === "pump") {
-
-  // Owner 2026-12-11: Impulse Buy «импульс в пампе» on the same candles.
-  let ibWatching = 0;
-  for (const c of ibCands) {
-    const symbol = c.symbol;
-    const last = c.candles[c.candles.length - 1]!;
-    const key = ibPumpFinalKey(symbol, X);
-    try {
-      const vol = await loadIbSeqVolumes(symbol, "1h").catch(() => null);
-      const colour = vol ? lcCapLucyColour(vol, X) : null;
-      const baseMetrics: Record<string, unknown> = {
-        version: IB_PUMP_VERSION,
-        detection: "pump_impulse",
-        detectionTf: "1h",
-        signalCandle: new Date(X).toISOString(),
-        candle: { open: last.open, high: last.high, low: last.low, close: last.close },
-        ...c.price,
-        lucy1hColourCode: colour,
-      };
-      if (!colour) {
-        ibPumpDecision(key, symbol, "rejected", "ib_pump_volume_unavailable", last.close, baseMetrics);
-        continue;
+    // Owner 2026-12-11: Impulse Buy «импульс в пампе» on the same candles.
+    let ibWatching = 0;
+    for (const c of ibCands) {
+      const symbol = c.symbol;
+      const last = c.candles[c.candles.length - 1]!;
+      const key = ibPumpFinalKey(symbol, X);
+      try {
+        const vol = await loadIbSeqVolumes(symbol, "1h").catch(() => null);
+        const colour = vol ? lcCapLucyColour(vol, X) : null;
+        const baseMetrics: Record<string, unknown> = {
+          version: IB_PUMP_VERSION,
+          detection: "pump_impulse",
+          detectionTf: "1h",
+          signalCandle: new Date(X).toISOString(),
+          candle: {
+            open: last.open,
+            high: last.high,
+            low: last.low,
+            close: last.close,
+          },
+          ...c.price,
+          lucy1hColourCode: colour,
+        };
+        if (!colour) {
+          ibPumpDecision(
+            key,
+            symbol,
+            "rejected",
+            "ib_pump_volume_unavailable",
+            last.close,
+            baseMetrics,
+          );
+          continue;
+        }
+        if (!IB_PUMP_BRIGHT.has(colour)) {
+          ibPumpDecision(
+            key,
+            symbol,
+            "rejected",
+            "ib_pump_not_bright",
+            last.close,
+            baseMetrics,
+          );
+          continue;
+        }
+        const oi = await loadIbPumpOi4h(symbol, X);
+        const metrics = { ...baseMetrics, ...oi };
+        if (oi.oi4hPct == null) {
+          ibPumpDecision(
+            key,
+            symbol,
+            "rejected",
+            "ib_pump_oi_unavailable",
+            last.close,
+            metrics,
+          );
+          continue;
+        }
+        if (oi.oi4hPct < IB_PUMP_MIN_OI_4H_PCT) {
+          ibPumpDecision(
+            key,
+            symbol,
+            "rejected",
+            "ib_pump_oi_4h_low",
+            last.close,
+            metrics,
+          );
+          continue;
+        }
+        ibPumpPending.set(
+          symbol,
+          ibPumpPendingFrom(symbol, X, last.close, metrics),
+        );
+        ibPumpDecision(
+          ibPumpWatchKey(symbol, X),
+          symbol,
+          "watching",
+          "ib_pump_waiting_confirmation",
+          last.close,
+          metrics,
+        );
+        ibWatching++;
+      } catch (err) {
+        logger.error({ err, symbol }, "IB pump impulse: candidate failed");
       }
-      if (!IB_PUMP_BRIGHT.has(colour)) {
-        ibPumpDecision(key, symbol, "rejected", "ib_pump_not_bright", last.close, baseMetrics);
-        continue;
-      }
-      const oi = await loadIbPumpOi4h(symbol, X);
-      const metrics = { ...baseMetrics, ...oi };
-      if (oi.oi4hPct == null) {
-        ibPumpDecision(key, symbol, "rejected", "ib_pump_oi_unavailable", last.close, metrics);
-        continue;
-      }
-      if (oi.oi4hPct < IB_PUMP_MIN_OI_4H_PCT) {
-        ibPumpDecision(key, symbol, "rejected", "ib_pump_oi_4h_low", last.close, metrics);
-        continue;
-      }
-      ibPumpPending.set(symbol, ibPumpPendingFrom(symbol, X, last.close, metrics));
-      ibPumpDecision(ibPumpWatchKey(symbol, X), symbol, "watching", "ib_pump_waiting_confirmation", last.close, metrics);
-      ibWatching++;
-    } catch (err) {
-      logger.error({ err, symbol }, "IB pump impulse: candidate failed");
     }
-  }
-  logger.info(
-    { candle: new Date(X).toISOString(), priceCandidates: ibCands.length, newWatching: ibWatching, waitingTotal: ibPumpPending.size },
-    "IB pump impulse hourly cycle done",
-  );
+    logger.info(
+      {
+        candle: new Date(X).toISOString(),
+        priceCandidates: ibCands.length,
+        newWatching: ibWatching,
+        waitingTotal: ibPumpPending.size,
+      },
+      "IB pump impulse hourly cycle done",
+    );
   }
   await runLcCapMonitor();
 }
@@ -17054,10 +17374,19 @@ async function runLcCapitulationCycle(hourEnd: number, part: "pump" | "crash" = 
 let lcCapMonitorRunning = false;
 /** Every minute: confirm (+2%), cancel (−10%) or expire (24 h) the waiting events. */
 async function runLcCapMonitor(): Promise<void> {
-  if (lcCapMonitorRunning || (lcCapPending.size === 0 && ibPumpPending.size === 0)) return;
+  if (
+    lcCapMonitorRunning ||
+    (lcCapPending.size === 0 && ibPumpPending.size === 0)
+  )
+    return;
   lcCapMonitorRunning = true;
   try {
-    const tickers = (await getFutureTickers()) as { symbol: string; lastPrice: string; priceChangePercent?: string; quoteVolume?: string }[];
+    const tickers = (await getFutureTickers()) as {
+      symbol: string;
+      lastPrice: string;
+      priceChangePercent?: string;
+      quoteVolume?: string;
+    }[];
     const bySym = new Map(tickers.map((t) => [t.symbol, t]));
     const now = Date.now();
     for (const p of [...lcCapPending.values()]) {
@@ -17066,18 +17395,34 @@ async function runLcCapMonitor(): Promise<void> {
       const px = Number(t?.lastPrice) || 0;
       if (now >= p.expiresAt) {
         lcCapPending.delete(p.symbol);
-        lcCapDecision(key, p.symbol, "expired", "lc_cap_no_confirmation_24h", p.signalPrice, { ...p.metrics, lastPrice: px });
+        lcCapDecision(
+          key,
+          p.symbol,
+          "expired",
+          "lc_cap_no_confirmation_24h",
+          p.signalPrice,
+          { ...p.metrics, lastPrice: px },
+        );
         continue;
       }
       if (!t || !(px > 0)) continue;
       if (px <= p.cancelPrice) {
         lcCapPending.delete(p.symbol);
-        lcCapDecision(key, p.symbol, "rejected", "lc_cap_fell_10pct_before_confirmation", p.signalPrice, { ...p.metrics, lastPrice: px });
+        lcCapDecision(
+          key,
+          p.symbol,
+          "rejected",
+          "lc_cap_fell_10pct_before_confirmation",
+          p.signalPrice,
+          { ...p.metrics, lastPrice: px },
+        );
         continue;
       }
       if (px < p.triggerPrice) continue;
       lcCapPending.delete(p.symbol);
-      await fireLcCapitulation(p, t, px).catch((err) => logger.error({ err, symbol: p.symbol }, "LC capitulation: fire failed"));
+      await fireLcCapitulation(p, t, px).catch((err) =>
+        logger.error({ err, symbol: p.symbol }, "LC capitulation: fire failed"),
+      );
     }
     for (const p of [...ibPumpPending.values()]) {
       const key = ibPumpFinalKey(p.symbol, p.signalCandle);
@@ -17085,18 +17430,34 @@ async function runLcCapMonitor(): Promise<void> {
       const px = Number(t?.lastPrice) || 0;
       if (now >= p.expiresAt) {
         ibPumpPending.delete(p.symbol);
-        ibPumpDecision(key, p.symbol, "expired", "ib_pump_no_confirmation_24h", p.signalPrice, { ...p.metrics, lastPrice: px });
+        ibPumpDecision(
+          key,
+          p.symbol,
+          "expired",
+          "ib_pump_no_confirmation_24h",
+          p.signalPrice,
+          { ...p.metrics, lastPrice: px },
+        );
         continue;
       }
       if (!t || !(px > 0)) continue;
       if (px <= p.cancelPrice) {
         ibPumpPending.delete(p.symbol);
-        ibPumpDecision(key, p.symbol, "rejected", "ib_pump_fell_10pct_before_confirmation", p.signalPrice, { ...p.metrics, lastPrice: px });
+        ibPumpDecision(
+          key,
+          p.symbol,
+          "rejected",
+          "ib_pump_fell_10pct_before_confirmation",
+          p.signalPrice,
+          { ...p.metrics, lastPrice: px },
+        );
         continue;
       }
       if (px < p.triggerPrice) continue;
       ibPumpPending.delete(p.symbol);
-      await fireIbPumpImpulse(p, t, px).catch((err) => logger.error({ err, symbol: p.symbol }, "IB pump impulse: fire failed"));
+      await fireIbPumpImpulse(p, t, px).catch((err) =>
+        logger.error({ err, symbol: p.symbol }, "IB pump impulse: fire failed"),
+      );
     }
   } finally {
     lcCapMonitorRunning = false;
@@ -17105,15 +17466,39 @@ async function runLcCapMonitor(): Promise<void> {
 
 async function fireIbPumpImpulse(
   p: IbPumpPending,
-  t: { symbol: string; lastPrice: string; priceChangePercent?: string; quoteVolume?: string },
+  t: {
+    symbol: string;
+    lastPrice: string;
+    priceChangePercent?: string;
+    quoteVolume?: string;
+  },
   entryPrice: number,
 ): Promise<void> {
   const symbol = p.symbol;
   const key = ibPumpFinalKey(symbol, p.signalCandle);
-  const waitHours = Math.max(0, Math.round((Date.now() - (p.signalCandle + 3_600_000)) / 3_600_000));
-  const m = p.metrics as { rise24Pct?: number; bodyPct?: number; oi4hPct?: number; lucy1hColourCode?: string };
-  const colourRu = m.lucy1hColourCode ? (LUCY_COLOUR_RU[m.lucy1hColourCode] ?? null) : null;
-  const metrics = { ...p.metrics, confirmation: { signalPrice: p.signalPrice, triggerPrice: p.triggerPrice, entryPrice, waitHours }, lucy1hColour: colourRu };
+  const waitHours = Math.max(
+    0,
+    Math.round((Date.now() - (p.signalCandle + 3_600_000)) / 3_600_000),
+  );
+  const m = p.metrics as {
+    rise24Pct?: number;
+    bodyPct?: number;
+    oi4hPct?: number;
+    lucy1hColourCode?: string;
+  };
+  const colourRu = m.lucy1hColourCode
+    ? (LUCY_COLOUR_RU[m.lucy1hColourCode] ?? null)
+    : null;
+  const metrics = {
+    ...p.metrics,
+    confirmation: {
+      signalPrice: p.signalPrice,
+      triggerPrice: p.triggerPrice,
+      entryPrice,
+      waitHours,
+    },
+    lucy1hColour: colourRu,
+  };
   const alphaResult: AlphaResult = {
     symbol,
     grade: "alpha",
@@ -17181,41 +17566,107 @@ async function fireIbPumpImpulse(
     alphaScore: 0,
     entrySource: "scan:ib_pump_impulse_1h",
     entryPrice,
-    decisionMetrics: { ibPumpImpulse: metrics, ibDetection: "pump_impulse", ibDetectionTf: "1h", lucy1hColour: colourRu },
+    decisionMetrics: {
+      ibPumpImpulse: metrics,
+      ibDetection: "pump_impulse",
+      ibDetectionTf: "1h",
+      lucy1hColour: colourRu,
+    },
   } as Parameters<typeof trackSignal>[0]);
   if (trackResult === false || trackResult === "skip") {
     const refusal = trackResult === false ? takeTrackRefusal(symbol) : null;
-    await discardUntrackedSignal(inserted.id, refusal ?? (trackResult === "skip" ? "ib_pump_active_signal_exists" : "ib_pump_tracker_failed"));
-    ibPumpDecision(key, symbol, "rejected", refusal ?? (trackResult === "skip" ? "same_symbol_position_open" : "tracker_failed"), entryPrice, metrics);
+    await discardUntrackedSignal(
+      inserted.id,
+      refusal ??
+        (trackResult === "skip"
+          ? "ib_pump_active_signal_exists"
+          : "ib_pump_tracker_failed"),
+    );
+    ibPumpDecision(
+      key,
+      symbol,
+      "rejected",
+      refusal ??
+        (trackResult === "skip"
+          ? "same_symbol_position_open"
+          : "tracker_failed"),
+      entryPrice,
+      metrics,
+    );
     return;
   }
-  await broadcastBatchAlert([{ ...alphaResult, signalId: inserted.id } as AlphaResult], { eventKey: `signal:${inserted.id}` });
-  scheduleAltBulletIndicatorSnapshot({ signalId: inserted.id, symbol, sentimentKey: "impulse_buy" });
+  await broadcastBatchAlert(
+    [{ ...alphaResult, signalId: inserted.id } as AlphaResult],
+    { eventKey: `signal:${inserted.id}` },
+  );
+  scheduleAltBulletIndicatorSnapshot({
+    signalId: inserted.id,
+    symbol,
+    sentimentKey: "impulse_buy",
+  });
   await dbWriteStrict("signals/alert-queued", () =>
-    db.update(signalsTable).set({ telegramAlertQueued: true }).where(eq(signalsTable.id, inserted.id)),
+    db
+      .update(signalsTable)
+      .set({ telegramAlertQueued: true })
+      .where(eq(signalsTable.id, inserted.id)),
   );
   ibPumpDecision(key, symbol, "fired", "ok", entryPrice, metrics, inserted.id);
-  logger.info({ symbol, signalPrice: p.signalPrice, entryPrice, waitHours }, "⚡ IB pump impulse fired");
+  logger.info(
+    { symbol, signalPrice: p.signalPrice, entryPrice, waitHours },
+    "⚡ IB pump impulse fired",
+  );
 }
 
 async function fireLcCapitulation(
   p: LcCapPending,
-  t: { symbol: string; lastPrice: string; priceChangePercent?: string; quoteVolume?: string },
+  t: {
+    symbol: string;
+    lastPrice: string;
+    priceChangePercent?: string;
+    quoteVolume?: string;
+  },
   entryPrice: number,
 ): Promise<void> {
   const symbol = p.symbol;
   const key = lcCapFinalKey(symbol, p.signalCandle);
-  const waitHours = Math.max(0, Math.round((Date.now() - (p.signalCandle + 3_600_000)) / 3_600_000));
+  const waitHours = Math.max(
+    0,
+    Math.round((Date.now() - (p.signalCandle + 3_600_000)) / 3_600_000),
+  );
   const vol = await loadIbSeqVolumes(symbol, "1h").catch(() => null);
   const colourCode = vol ? lcCapLucyColour(vol, p.signalCandle) : null;
   const colourRu = colourCode ? (LUCY_COLOUR_RU[colourCode] ?? null) : null;
   // Owner 2026-12-14: events waiting from before the bright-candle rule (or restored after a restart) are checked here too.
   if (!colourCode || !LC_CAP_BRIGHT_COLOURS.has(colourCode)) {
-    lcCapDecision(key, symbol, "rejected", colourCode ? "lc_cap_candle_not_bright" : "lc_cap_lucy_colour_unavailable", entryPrice, { ...p.metrics, lucy1hColourCode: colourCode });
+    lcCapDecision(
+      key,
+      symbol,
+      "rejected",
+      colourCode
+        ? "lc_cap_candle_not_bright"
+        : "lc_cap_lucy_colour_unavailable",
+      entryPrice,
+      { ...p.metrics, lucy1hColourCode: colourCode },
+    );
     return;
   }
-  const m = p.metrics as { longLiqPctMcap?: number; drop24Pct?: number; rangePct?: number; marketCapUsdAtX?: number; longLiqUsd?: number };
-  const metrics = { ...p.metrics, confirmation: { signalPrice: p.signalPrice, triggerPrice: p.triggerPrice, entryPrice, waitHours }, lucy1hColour: colourRu };
+  const m = p.metrics as {
+    longLiqPctMcap?: number;
+    drop24Pct?: number;
+    rangePct?: number;
+    marketCapUsdAtX?: number;
+    longLiqUsd?: number;
+  };
+  const metrics = {
+    ...p.metrics,
+    confirmation: {
+      signalPrice: p.signalPrice,
+      triggerPrice: p.triggerPrice,
+      entryPrice,
+      waitHours,
+    },
+    lucy1hColour: colourRu,
+  };
   const alphaResult: AlphaResult = {
     symbol,
     grade: "alpha",
@@ -17285,21 +17736,54 @@ async function fireLcCapitulation(
     entrySource: "scan:lc_capitulation_1h",
     entryPrice,
     entryLiqLong1h: m.longLiqUsd ?? null,
-    decisionMetrics: { lcCapitulation: metrics, lcDetection: "capitulation", lucy1hColour: colourRu },
+    decisionMetrics: {
+      lcCapitulation: metrics,
+      lcDetection: "capitulation",
+      lucy1hColour: colourRu,
+    },
   } as Parameters<typeof trackSignal>[0]);
   if (trackResult === false || trackResult === "skip") {
     const refusal = trackResult === false ? takeTrackRefusal(symbol) : null;
-    await discardUntrackedSignal(inserted.id, refusal ?? (trackResult === "skip" ? "lc_cap_active_signal_exists" : "lc_cap_tracker_failed"));
-    lcCapDecision(key, symbol, "rejected", refusal ?? (trackResult === "skip" ? "same_symbol_position_open" : "tracker_failed"), entryPrice, metrics);
+    await discardUntrackedSignal(
+      inserted.id,
+      refusal ??
+        (trackResult === "skip"
+          ? "lc_cap_active_signal_exists"
+          : "lc_cap_tracker_failed"),
+    );
+    lcCapDecision(
+      key,
+      symbol,
+      "rejected",
+      refusal ??
+        (trackResult === "skip"
+          ? "same_symbol_position_open"
+          : "tracker_failed"),
+      entryPrice,
+      metrics,
+    );
     return;
   }
-  await broadcastBatchAlert([{ ...alphaResult, signalId: inserted.id } as AlphaResult], { eventKey: `signal:${inserted.id}` });
-  scheduleAltBulletIndicatorSnapshot({ signalId: inserted.id, symbol, sentimentKey: "liquidation_cascade" });
+  await broadcastBatchAlert(
+    [{ ...alphaResult, signalId: inserted.id } as AlphaResult],
+    { eventKey: `signal:${inserted.id}` },
+  );
+  scheduleAltBulletIndicatorSnapshot({
+    signalId: inserted.id,
+    symbol,
+    sentimentKey: "liquidation_cascade",
+  });
   await dbWriteStrict("signals/alert-queued", () =>
-    db.update(signalsTable).set({ telegramAlertQueued: true }).where(eq(signalsTable.id, inserted.id)),
+    db
+      .update(signalsTable)
+      .set({ telegramAlertQueued: true })
+      .where(eq(signalsTable.id, inserted.id)),
   );
   lcCapDecision(key, symbol, "fired", "ok", entryPrice, metrics, inserted.id);
-  logger.info({ symbol, signalPrice: p.signalPrice, entryPrice, waitHours }, "💥 LC capitulation fired");
+  logger.info(
+    { symbol, signalPrice: p.signalPrice, entryPrice, waitHours },
+    "💥 LC capitulation fired",
+  );
 }
 
 async function _runLiqCascadeFireCycle(): Promise<void> {
@@ -17846,8 +18330,14 @@ async function _runLiqCascadeFireCycle(): Promise<void> {
       // cascade's largest hour. No data → wait (the candle gate's entry window still bounds the entry).
       let lcLiqDecay: LcLiqDecayDecision | null = null;
       if (lcCandleGate?.pass) {
-        const liq15 = await loadLcLongLiq15m(symbol, lcCandleGate.cascadeCandleTime);
-        lcLiqDecay = evaluateLcLiqDecay(liq15 ?? new Map(), lcCandleGate.cascadeCandleTime);
+        const liq15 = await loadLcLongLiq15m(
+          symbol,
+          lcCandleGate.cascadeCandleTime,
+        );
+        lcLiqDecay = evaluateLcLiqDecay(
+          liq15 ?? new Map(),
+          lcCandleGate.cascadeCandleTime,
+        );
         if (!lcLiqDecay.pass) {
           _pdbReject("liquidation_cascade_bg", lcLiqDecay.reason);
           observeLiqCandidate("rejected", lcLiqDecay.reason, {
@@ -17855,7 +18345,8 @@ async function _runLiqCascadeFireCycle(): Promise<void> {
             cascadeCandleTime: lcCandleGate.cascadeCandleTime,
             ...lcLiqDecay,
             maxReboundToPeakBarPct: LC_DECAY_MAX_REBOUND_TO_PEAK_BAR * 100,
-            maxLastHourToSpikeHourPct: LC_DECAY_MAX_LAST_HOUR_TO_SPIKE_HOUR * 100,
+            maxLastHourToSpikeHourPct:
+              LC_DECAY_MAX_LAST_HOUR_TO_SPIKE_HOUR * 100,
           });
           continue;
         }
@@ -17972,7 +18463,9 @@ async function _runLiqCascadeFireCycle(): Promise<void> {
         // Owner 2026-12-05: for the alt capitulation entry only the data the decision uses are required (CoinGlass
         // liquidations here; the 1H aggregate volume of the white-hour gate and the 15m liquidations of the decay gate
         // block on their own). Takers, CVD, OI and the whale index are recorded when present and never block.
-        const _lcAggBlocking = lcCapitulationEntry ? _lcAggMissing.filter((m) => m === "liq1h") : _lcAggMissing;
+        const _lcAggBlocking = lcCapitulationEntry
+          ? _lcAggMissing.filter((m) => m === "liq1h")
+          : _lcAggMissing;
         if (_lcAggBlocking.length > 0) {
           const _lcAggReason = `liquidation_cascade_${_lcAggBlocking.join("+")}_unavailable`;
           _pdbReject("liquidation_cascade_bg", _lcAggReason);
@@ -18603,9 +19096,17 @@ async function _runLiqCascadeFireCycle(): Promise<void> {
             spotRatio: lcVolume.status === "ok" ? lcVolume.spotRatio : null,
           },
           lcLiqDecay: lcLiqDecay
-            ? { version: "lc_liq_decay:v1", cascadeCandleTime: lcCandleGate?.pass ? lcCandleGate.cascadeCandleTime : null, ...lcLiqDecay }
+            ? {
+                version: "lc_liq_decay:v1",
+                cascadeCandleTime: lcCandleGate?.pass
+                  ? lcCandleGate.cascadeCandleTime
+                  : null,
+                ...lcLiqDecay,
+              }
             : null,
-          lcWhiteHour: lcWhiteHour ? { version: LC_WHITE_GATE_VERSION, ...lcWhiteHour } : null,
+          lcWhiteHour: lcWhiteHour
+            ? { version: LC_WHITE_GATE_VERSION, ...lcWhiteHour }
+            : null,
         },
       });
 
@@ -19271,7 +19772,10 @@ let _fastCycleWatchdog: NodeJS.Timeout | null = null;
 function ensureFastCycleWatchdog(): void {
   if (_fastCycleWatchdog) return;
   _fastCycleWatchdog = setInterval(() => {
-    if (_fastCycleRunning && Date.now() - _fastCycleStartedAt > FAST_CYCLE_HANG_MS) {
+    if (
+      _fastCycleRunning &&
+      Date.now() - _fastCycleStartedAt > FAST_CYCLE_HANG_MS
+    ) {
       logger.fatal(
         { runningForMs: Date.now() - _fastCycleStartedAt },
         "FastCycle watchdog: stop cycle hung for more than 10 minutes — restarting the process",
@@ -19343,7 +19847,6 @@ function handleMilestoneWakeTick(update: BingXLastPriceUpdate): void {
 
 let realtimeTrailingPriceStream: BingXLastPriceStream | null = null;
 
-let realtimeTrailingPriceTimer: NodeJS.Timeout | null = null;
 const realtimeTrailingMonitorFence = new RealtimeTrailingMonitorFence();
 
 function isRealtimeTrailingMonitorCurrent(generation: number): boolean {

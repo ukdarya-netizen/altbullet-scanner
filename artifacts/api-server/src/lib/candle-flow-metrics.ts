@@ -18,7 +18,11 @@ import { logger } from "./logger.js";
  */
 
 export type FlowInterval = "15m" | "1h" | "4h";
-const BAR_MS: Record<FlowInterval, number> = { "15m": 15 * 60_000, "1h": 60 * 60_000, "4h": 4 * 60 * 60_000 };
+const BAR_MS: Record<FlowInterval, number> = {
+  "15m": 15 * 60_000,
+  "1h": 60 * 60_000,
+  "4h": 4 * 60 * 60_000,
+};
 
 function r2(v: number | null | undefined): number | null {
   return v == null || !Number.isFinite(v) ? null : Math.round(v * 100) / 100;
@@ -37,17 +41,40 @@ export async function computeCandleFlow(input: {
   const last = Math.max(...times);
   const limit = Math.round((Date.now() - first) / bar) + LUCY_LONG_BARS + 4;
   const [fut, spot, liq, kl] = await Promise.all([
-    getAggFuturesTakerHistory(input.symbol, limit, { priority: "low", timeoutMs: 20_000, interval: input.interval }).catch(() => null),
-    getAggSpotTakerHistory(input.symbol, limit, input.interval).catch(() => null),
-    getAggLiqHistory(input.symbol, input.interval, Math.min(500, Math.round((Date.now() - first) / bar) + 4)).catch(() => null),
-    getKlinesRange(input.symbol, input.interval, first - LUCY_LONG_BARS * bar, last + bar).catch(() => null),
+    getAggFuturesTakerHistory(input.symbol, limit, {
+      priority: "low",
+      timeoutMs: 20_000,
+      interval: input.interval,
+    }).catch(() => null),
+    getAggSpotTakerHistory(input.symbol, limit, input.interval).catch(
+      () => null,
+    ),
+    getAggLiqHistory(
+      input.symbol,
+      input.interval,
+      Math.min(500, Math.round((Date.now() - first) / bar) + 4),
+    ).catch(() => null),
+    getKlinesRange(
+      input.symbol,
+      input.interval,
+      first - LUCY_LONG_BARS * bar,
+      last + bar,
+    ).catch(() => null),
   ]);
   const ms = (t: number) => (t < 1e12 ? t * 1000 : t);
   const futMap = new Map((fut ?? []).map((r) => [ms(r.time), r]));
   const spotMap = new Map((spot ?? []).map((r) => [ms(r.time), r]));
   const liqMap = new Map((liq ?? []).map((r) => [r.time, r]));
   const kMap = new Map(
-    (kl ?? []).map((k) => [Number(k.time), { open: Number(k.open), high: Number(k.high), low: Number(k.low), close: Number(k.close) }]),
+    (kl ?? []).map((k) => [
+      Number(k.time),
+      {
+        open: Number(k.open),
+        high: Number(k.high),
+        low: Number(k.low),
+        close: Number(k.close),
+      },
+    ]),
   );
   const total = (t: number): number | null => {
     const f = futMap.get(t);
@@ -67,28 +94,42 @@ export async function computeCandleFlow(input: {
             close: c.close,
             rangePct: r2((range / c.open) * 100),
             bodyPct: r2(((c.close - c.open) / c.open) * 100),
-            lowerWickOfRangePct: range > 0 ? r2(((Math.min(c.open, c.close) - c.low) / range) * 100) : null,
-            upperWickOfRangePct: range > 0 ? r2(((c.high - Math.max(c.open, c.close)) / range) * 100) : null,
-            closeLocationPct: range > 0 ? r2(((c.close - c.low) / range) * 100) : null,
+            lowerWickOfRangePct:
+              range > 0
+                ? r2(((Math.min(c.open, c.close) - c.low) / range) * 100)
+                : null,
+            upperWickOfRangePct:
+              range > 0
+                ? r2(((c.high - Math.max(c.open, c.close)) / range) * 100)
+                : null,
+            closeLocationPct:
+              range > 0 ? r2(((c.close - c.low) / range) * 100) : null,
           }
         : null;
     const series: number[] = [];
     for (let k = LUCY_LONG_BARS - 1; k >= 0; k--) {
       const v = total(t - k * bar);
-      if (v == null) { series.length = 0; break; }
+      if (v == null) {
+        series.length = 0;
+        break;
+      }
       series.push(v);
     }
     const tot = total(t);
-    const mean = series.length ? series.reduce((a, b) => a + b, 0) / series.length : null;
+    const mean = series.length
+      ? series.reduce((a, b) => a + b, 0) / series.length
+      : null;
     let absorption: number | null = null;
     if (tot != null && shape?.rangePct && shape.rangePct > 0) {
       const per: number[] = [];
       for (let k = LUCY_LONG_BARS - 1; k >= 0; k--) {
         const cc = kMap.get(t - k * bar);
         const v = total(t - k * bar);
-        if (cc && v != null && cc.open > 0 && cc.high > cc.low) per.push(v / (((cc.high - cc.low) / cc.open) * 100));
+        if (cc && v != null && cc.open > 0 && cc.high > cc.low)
+          per.push(v / (((cc.high - cc.low) / cc.open) * 100));
       }
-      const pm = per.length >= 3 ? per.reduce((a, b) => a + b, 0) / per.length : null;
+      const pm =
+        per.length >= 3 ? per.reduce((a, b) => a + b, 0) / per.length : null;
       if (pm) absorption = tot / shape.rangePct / pm;
     }
     const f = futMap.get(t);
@@ -101,13 +142,20 @@ export async function computeCandleFlow(input: {
       time: new Date(t).toISOString(),
       ...(shape ?? {}),
       volumeUsd: tot != null ? Math.round(tot) : null,
-      lucyColour: series.length === LUCY_LONG_BARS ? lucyColour(series, series.length - 1) : null,
+      lucyColour:
+        series.length === LUCY_LONG_BARS
+          ? lucyColour(series, series.length - 1)
+          : null,
       volVsAvg120: mean && tot != null ? r2(tot / mean) : null,
       absorptionVsAvg120: r2(absorption),
       takerBuySharePct: buy + sell > 0 ? r2((buy / (buy + sell)) * 100) : null,
-      futTakerBuySharePct: f && f.buy + f.sell > 0 ? r2((f.buy / (f.buy + f.sell)) * 100) : null,
-      spotTakerBuySharePct: s && s.buy + s.sell > 0 ? r2((s.buy / (s.buy + s.sell)) * 100) : null,
-      spotSharePct: tot ? r2((((s?.buy ?? 0) + (s?.sell ?? 0)) / tot) * 100) : null,
+      futTakerBuySharePct:
+        f && f.buy + f.sell > 0 ? r2((f.buy / (f.buy + f.sell)) * 100) : null,
+      spotTakerBuySharePct:
+        s && s.buy + s.sell > 0 ? r2((s.buy / (s.buy + s.sell)) * 100) : null,
+      spotSharePct: tot
+        ? r2((((s?.buy ?? 0) + (s?.sell ?? 0)) / tot) * 100)
+        : null,
       liqLongUsd: l ? Math.round(l.longUsd) : null,
       liqShortUsd: l ? Math.round(l.shortUsd) : null,
       liqLongToVolumePct: l && tot ? r2((l.longUsd / tot) * 100) : null,
@@ -141,7 +189,8 @@ export async function computeCandleFlow(input: {
     // A failed / rate-limited request can come back as an empty list, not null: a requested candle that is absent
     // from a source counts as missing too.
     dataMissing: [
-      (!fut || input.candles.some((c) => !futMap.has(c.time))) && "futures_taker",
+      (!fut || input.candles.some((c) => !futMap.has(c.time))) &&
+        "futures_taker",
       !spot && "spot_taker",
       !liq && "liquidations",
       (!kl || input.candles.some((c) => !kMap.has(c.time))) && "candles",
@@ -150,7 +199,8 @@ export async function computeCandleFlow(input: {
       bars: out.length,
       nonGreyBars: nonGrey,
       colourCounts: colours,
-      takerBuySharePct: buyAll + sellAll > 0 ? r2((buyAll / (buyAll + sellAll)) * 100) : null,
+      takerBuySharePct:
+        buyAll + sellAll > 0 ? r2((buyAll / (buyAll + sellAll)) * 100) : null,
       spotSharePct: volAll > 0 ? r2((spotAll / volAll) * 100) : null,
     },
     candles: input.keepLast != null ? out.slice(-input.keepLast) : out,
@@ -169,7 +219,12 @@ export function scheduleCandleFlowLog(input: {
   symbol: string;
   verdict: string;
   readAt: number;
-  windows: { name: string; interval: FlowInterval; candles: { label: string; time: number }[]; keepLast?: number }[];
+  windows: {
+    name: string;
+    interval: FlowInterval;
+    candles: { label: string; time: number }[];
+    keepLast?: number;
+  }[];
   context?: Record<string, unknown>;
 }): void {
   const dedup = `${input.pattern}:${input.key}`;
@@ -181,15 +236,31 @@ export function scheduleCandleFlowLog(input: {
     if (wait > 0) await new Promise((r) => setTimeout(r, wait));
     const windows: Record<string, unknown> = {};
     for (const w of input.windows) {
-      windows[w.name] = await computeCandleFlow({ symbol: input.symbol, interval: w.interval, candles: w.candles, keepLast: w.keepLast });
+      windows[w.name] = await computeCandleFlow({
+        symbol: input.symbol,
+        interval: w.interval,
+        candles: w.candles,
+        keepLast: w.keepLast,
+      });
     }
-    const metrics = { v: 1, computedAt: new Date().toISOString(), verdict: input.verdict, ...(input.context ?? {}), windows };
+    const metrics = {
+      v: 1,
+      computedAt: new Date().toISOString(),
+      verdict: input.verdict,
+      ...(input.context ?? {}),
+      windows,
+    };
     await db.execute(sql`
       INSERT INTO stealth_abneon_shadow_evaluations
         (symbol, detection_method, candidate_key, observed_at, status, reason, metrics)
       VALUES (${input.symbol}, ${`${input.pattern}_flow`}, ${input.key}, now(), 'observed', ${input.verdict.slice(0, 500)},
         ${JSON.stringify(metrics)}::jsonb)`);
-  })().catch((err) => logger.warn({ err, pattern: input.pattern, symbol: input.symbol }, "Candle flow log failed"));
+  })().catch((err) =>
+    logger.warn(
+      { err, pattern: input.pattern, symbol: input.symbol },
+      "Candle flow log failed",
+    ),
+  );
 }
 
 const lastCandleCache = new Map<string, Record<string, unknown>>();
@@ -208,7 +279,11 @@ export async function lastSettledCandleFlow(
   const key = `${symbol}|${interval}|${t}`;
   const hit = lastCandleCache.get(key);
   if (hit) return hit;
-  const flow = await computeCandleFlow({ symbol, interval, candles: [{ label: "last_settled", time: t }] }).catch(() => null);
+  const flow = await computeCandleFlow({
+    symbol,
+    interval,
+    candles: [{ label: "last_settled", time: t }],
+  }).catch(() => null);
   if (!flow) return null;
   const candle = (flow.candles as Record<string, unknown>[])[0] ?? null;
   const value = { ...(candle ?? {}), dataMissing: flow.dataMissing };

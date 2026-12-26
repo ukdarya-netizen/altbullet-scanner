@@ -6,7 +6,6 @@ import {
 } from "@workspace/db";
 import { and, eq, isNull, sql } from "drizzle-orm";
 import { dbWriteBestEffort } from "./dbWriteFast.js";
-import { logger } from "./logger.js";
 import { buildAltBulletTpCandidates } from "./altbullet-take-profit-shadow-policy.js";
 
 export const ALT_BULLET_TP_EXPERIMENT_VERSION = "abneon-tp-shadow-v1";

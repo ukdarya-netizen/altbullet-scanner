@@ -26,7 +26,11 @@
 
 import type { CoinglassPriority } from "./coinglass_governor.js";
 import { applyCgAlias } from "./cg-symbol-alias.js";
-import { usesBingxVolume, markCoinglassNoData, bingxVolumeCandles } from "./bingx-volume-fallback.js";
+import {
+  usesBingxVolume,
+  markCoinglassNoData,
+  bingxVolumeCandles,
+} from "./bingx-volume-fallback.js";
 import { runWithoutMemo } from "./coinglass-memo.js";
 import { logger } from "./logger.js";
 import { reportApiSuccess, reportApiFailure } from "./apiHealth.js";
@@ -96,9 +100,19 @@ async function fetchAggFuturesTakerCandles(
   volumeOnly = false,
 ): Promise<CgTakerCandle[] | null> {
   const bingx = async (): Promise<CgTakerCandle[] | null> => {
-    const rows = await bingxVolumeCandles(bingxSymbol, interval as "15m" | "1h" | "4h", limit);
+    const rows = await bingxVolumeCandles(
+      bingxSymbol,
+      interval as "15m" | "1h" | "4h",
+      limit,
+    );
     // Volume only: buy + sell = the candle volume; the split is not a taker reading and is never used as one.
-    return rows?.map((r) => ({ time: r.time, taker_buy_volume_usd: String(r.volumeUsd / 2), taker_sell_volume_usd: String(r.volumeUsd / 2) })) ?? null;
+    return (
+      rows?.map((r) => ({
+        time: r.time,
+        taker_buy_volume_usd: String(r.volumeUsd / 2),
+        taker_sell_volume_usd: String(r.volumeUsd / 2),
+      })) ?? null
+    );
   };
   if (volumeOnly && usesBingxVolume(bingxSymbol)) return bingx();
   const base = applyCgAlias(bingxSymbol.replace(/-?USDT$/i, "").toUpperCase());
@@ -127,7 +141,10 @@ async function fetchAggFuturesTakerCandles(
       lastAggVolumeError = "CoinGlass 429 (лимит запросов)";
       return null;
     }
-    if (!res.ok) { lastAggVolumeError = `CoinGlass HTTP ${res.status}`; return null; }
+    if (!res.ok) {
+      lastAggVolumeError = `CoinGlass HTTP ${res.status}`;
+      return null;
+    }
     const body = (await res.json()) as {
       msg?: string;
       code?: string;
@@ -138,7 +155,10 @@ async function fetchAggFuturesTakerCandles(
       }[];
     };
     if (body.code !== "0" || !body.data?.length) {
-      lastAggVolumeError = body.code !== "0" ? `CoinGlass код ${body.code}: ${String(body.msg ?? "").slice(0, 80)}` : "CoinGlass: по монете нет данных";
+      lastAggVolumeError =
+        body.code !== "0"
+          ? `CoinGlass код ${body.code}: ${String(body.msg ?? "").slice(0, 80)}`
+          : "CoinGlass: по монете нет данных";
       if (body.code === "0") {
         markCoinglassNoData(bingxSymbol);
         if (volumeOnly) return bingx();
@@ -549,7 +569,8 @@ export async function getAggFuturesTakerHistory(
   } = {},
 ): Promise<{ time: number; buy: number; sell: number }[] | null> {
   const apiKey = getNextCgKey();
-  if (!apiKey && !(options.volumeOnly && usesBingxVolume(bingxSymbol))) return null;
+  if (!apiKey && !(options.volumeOnly && usesBingxVolume(bingxSymbol)))
+    return null;
   const rows = await fetchAggFuturesTakerCandles(
     bingxSymbol,
     apiKey ?? "",
@@ -585,7 +606,9 @@ export async function getAggregatedFuturesVolumeSeries30m(
 ): Promise<Map<number, number> | null> {
   const hit = aggVolSeriesCache.get(bingxSymbol);
   if (hit && Date.now() - hit.ts < AGG_VOL_SERIES_TTL) return hit.series;
-  const rows = await getAggFuturesTakerHistory(bingxSymbol, 120, { volumeOnly: true });
+  const rows = await getAggFuturesTakerHistory(bingxSymbol, 120, {
+    volumeOnly: true,
+  });
   let series: Map<number, number> | null = null;
   if (rows && rows.length > 0) {
     const step = 15 * 60_000;
@@ -742,7 +765,9 @@ export async function getAggFuturesVolumeByInterval(
   // Owner 2026-11-18: CoinGlass keeps adding to a 1H / 4H bar for a while after its close (PIEVERSE 18.11 08:00–12:00:
   // purple on the final data, not bright 90 s after the close). Such a bar is not kept as closed until 10 minutes
   // after its close, so later readings get the settled volume.
-  const settled = interval === "15m" || nowMs - (latestClosed + barMs) >= CG_BAR_SETTLE_MS;
-  if (volumes.has(latestClosed) && settled) storeClosedVolumes(cacheKey, limit, volumes);
+  const settled =
+    interval === "15m" || nowMs - (latestClosed + barMs) >= CG_BAR_SETTLE_MS;
+  if (volumes.has(latestClosed) && settled)
+    storeClosedVolumes(cacheKey, limit, volumes);
   return volumes;
 }

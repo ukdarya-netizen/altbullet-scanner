@@ -23,9 +23,15 @@ const HOLD_MS = 120 * 60_000;
 export const HOT_MAX = 15;
 
 const ring = new Map<string, number[]>(); // coin → [t0, p0, t1, p1, …] of the last 60 min
-const hotUntil = new Map<string, { until: number; since: number; pct: number }>();
+const hotUntil = new Map<
+  string,
+  { until: number; since: number; pct: number }
+>();
 /** Latest start reading per coin: price, the 60-min low and when it was. */
-const startOf = new Map<string, { price: number; low: number; lowAt: number; pct: number; at: number }>();
+const startOf = new Map<
+  string,
+  { price: number; low: number; lowAt: number; pct: number; at: number }
+>();
 let busy = false;
 let started = false;
 
@@ -51,10 +57,17 @@ export function hotCoins(): string[] {
   const now = Date.now();
   for (const [c, h] of hotUntil) if (h.until < now) hotUntil.delete(c);
   const skip = openStealth();
-  return [...hotUntil.entries()].filter(([c]) => !skip.has(c)).sort((a, b) => b[1].pct - a[1].pct).slice(0, HOT_MAX).map(([c]) => c);
+  return [...hotUntil.entries()]
+    .filter(([c]) => !skip.has(c))
+    .sort((a, b) => b[1].pct - a[1].pct)
+    .slice(0, HOT_MAX)
+    .map(([c]) => c);
 }
 
-async function poll(known: () => Set<string>, bigUsd: (coin: string) => number): Promise<void> {
+async function poll(
+  known: () => Set<string>,
+  bigUsd: (coin: string) => number,
+): Promise<void> {
   const now = Date.now();
   try {
     const t = await getFutureTickers();
@@ -75,15 +88,20 @@ async function poll(known: () => Set<string>, bigUsd: (coin: string) => number):
       ring.set(coin, r);
       let lo = Infinity;
       let loAt = now;
-      for (let i = 1; i < r.length; i += 2) if (r[i]! <= lo) {
-        lo = r[i]!;
-        loAt = r[i - 1]!;
-      }
+      for (let i = 1; i < r.length; i += 2)
+        if (r[i]! <= lo) {
+          lo = r[i]!;
+          loAt = r[i - 1]!;
+        }
       const pct = (p / lo - 1) * 100;
       startOf.set(coin, { price: p, low: lo, lowAt: loAt, pct, at: now });
       if (pct >= START_PCT) {
         const h = hotUntil.get(coin);
-        hotUntil.set(coin, { until: now + HOLD_MS, since: h?.since ?? now, pct });
+        hotUntil.set(coin, {
+          until: now + HOLD_MS,
+          since: h?.since ?? now,
+          pct,
+        });
       } else {
         const h = hotUntil.get(coin);
         if (h) h.pct = pct;
@@ -92,12 +110,20 @@ async function poll(known: () => Set<string>, bigUsd: (coin: string) => number):
     for (const c of [...ring.keys()]) if (!coins.has(c)) ring.delete(c);
   } catch (e) {
     hotStatus.errors++;
-    hotStatus.lastError = `tickers: ${e instanceof Error ? e.message : String(e)}`.slice(0, 200);
+    hotStatus.lastError =
+      `tickers: ${e instanceof Error ? e.message : String(e)}`.slice(0, 200);
   }
   const list = hotCoins();
   const skipped = openStealth();
-  hotStatus.qualifiedOverCap = Math.max(0, [...hotUntil.keys()].filter((c) => !skipped.has(c)).length - list.length);
-  hotStatus.hot = list.map((c) => ({ coin: c, pct: Math.round((hotUntil.get(c)?.pct ?? 0) * 10) / 10, since: new Date(hotUntil.get(c)?.since ?? now).toISOString() }));
+  hotStatus.qualifiedOverCap = Math.max(
+    0,
+    [...hotUntil.keys()].filter((c) => !skipped.has(c)).length - list.length,
+  );
+  hotStatus.hot = list.map((c) => ({
+    coin: c,
+    pct: Math.round((hotUntil.get(c)?.pct ?? 0) * 10) / 10,
+    since: new Date(hotUntil.get(c)?.since ?? now).toISOString(),
+  }));
   // The minute round (second 0 of the minute + close delay) already snapshots hot coins; skip the poll next to it.
   if (!list.length || now % 60_000 < 7_000) return;
   if (busy) {
@@ -107,8 +133,15 @@ async function poll(known: () => Set<string>, bigUsd: (coin: string) => number):
   busy = true;
   const t0 = Date.now();
   try {
-    const rows = await hotBookRound(list.map((coin) => ({ coin, bigUsd: bigUsd(coin) })));
-    for (const r of rows) r.extra = { ...((r.extra as Record<string, unknown>) ?? {}), hot: true, watch: ["hot"] };
+    const rows = await hotBookRound(
+      list.map((coin) => ({ coin, bigUsd: bigUsd(coin) })),
+    );
+    for (const r of rows)
+      r.extra = {
+        ...((r.extra as Record<string, unknown>) ?? {}),
+        hot: true,
+        watch: ["hot"],
+      };
     await writeBookRows(t0, rows);
     noteBookFills(rows);
     detectBookStarts(rows);
@@ -116,10 +149,21 @@ async function poll(known: () => Set<string>, bigUsd: (coin: string) => number):
     hotStatus.lastRows = rows.length;
     hotStatus.lastAt = Date.now();
     hotStatus.lastRoundMs = Date.now() - t0;
-    if (hotStatus.rounds % 40 === 1) logger.info({ coins: list.length, rows: rows.length, ms: hotStatus.lastRoundMs, overCap: hotStatus.qualifiedOverCap, hot: hotStatus.hot }, "recorder: hot books");
+    if (hotStatus.rounds % 40 === 1)
+      logger.info(
+        {
+          coins: list.length,
+          rows: rows.length,
+          ms: hotStatus.lastRoundMs,
+          overCap: hotStatus.qualifiedOverCap,
+          hot: hotStatus.hot,
+        },
+        "recorder: hot books",
+      );
   } catch (e) {
     hotStatus.errors++;
-    hotStatus.lastError = `round: ${e instanceof Error ? e.message : String(e)}`.slice(0, 200);
+    hotStatus.lastError =
+      `round: ${e instanceof Error ? e.message : String(e)}`.slice(0, 200);
     logger.warn({ err: e }, "recorder: hot books round failed");
   } finally {
     busy = false;
@@ -167,10 +211,17 @@ const fills = new Map<string, number[]>(); // coin → [t, usd, t, usd, …] lar
 export function noteBookFills(rows: import("./store.js").BookRow[]): void {
   const now = Date.now();
   for (const r of rows) {
-    if (r.market !== "spot" || r.ex === "binance" || r.ex === "cg" || String(r.ex).includes("bybit")) continue;
+    if (
+      r.market !== "spot" ||
+      r.ex === "binance" ||
+      r.ex === "cg" ||
+      String(r.ex).includes("bybit")
+    )
+      continue;
     const o = r.orders as { filled?: unknown[] } | null;
     let usd = 0;
-    for (const e of o?.filled ?? []) if (Array.isArray(e) && e[0] === "ask") usd += Number(e[2]) || 0;
+    for (const e of o?.filled ?? [])
+      if (Array.isArray(e) && e[0] === "ask") usd += Number(e[2]) || 0;
     if (!(usd > 0)) continue;
     const a = fills.get(r.coin) ?? [];
     a.push(now, usd);
@@ -203,7 +254,12 @@ function detectBookStarts(rows: import("./store.js").BookRow[]): void {
   for (const r of rows) byCoin.set(r.coin, [...(byCoin.get(r.coin) ?? []), r]);
   for (const [coin, list] of byCoin) {
     const st = startOf.get(coin);
-    if (!st || st.pct < Math.min(BOOK_START_PCT, BOOK_QUIET_START_PCT) || Date.now() - st.at > 30_000) continue;
+    if (
+      !st ||
+      st.pct < Math.min(BOOK_START_PCT, BOOK_QUIET_START_PCT) ||
+      Date.now() - st.at > 30_000
+    )
+      continue;
     if (sentFor.get(coin) === st.lowAt) continue;
     const sum = (market: "spot" | "fut") => {
       let b = 0;
@@ -211,7 +267,10 @@ function detectBookStarts(rows: import("./store.js").BookRow[]): void {
       const ex: Record<string, number> = {};
       for (const r of list) {
         if (r.market !== market) continue;
-        const bands = r.bands as { bids?: Record<string, number | null>; asks?: Record<string, number | null> } | null;
+        const bands = r.bands as {
+          bids?: Record<string, number | null>;
+          asks?: Record<string, number | null>;
+        } | null;
         const bb = Number(bands?.bids?.["2"]);
         const aa = Number(bands?.asks?.["2"]);
         if (!(bb > 0) || !(aa > 0)) continue;
@@ -219,27 +278,41 @@ function detectBookStarts(rows: import("./store.js").BookRow[]): void {
         a += aa;
         ex[r.ex] = Math.round((bb / aa) * 100) / 100;
       }
-      return { b, a, ratio: a > 0 ? b / a : null, n: Object.keys(ex).length, ex };
+      return {
+        b,
+        a,
+        ratio: a > 0 ? b / a : null,
+        n: Object.keys(ex).length,
+        ex,
+      };
     };
     const spot = sum("spot");
     const fut = sum("fut");
     bookTestStatus.checked++;
     const q = quietOf(coin);
-    const branch: "quiet" | "active" | "unknown" = q === true ? "quiet" : q === false ? "active" : "unknown";
+    const branch: "quiet" | "active" | "unknown" =
+      q === true ? "quiet" : q === false ? "active" : "unknown";
     const mcap = mcapOf(coin);
     const eaten = eatenAskUsd(coin);
     const eatenPct = mcap && mcap > 0 ? (eaten / mcap) * 100 : null;
     const pass =
       branch === "quiet"
-        ? st.pct >= BOOK_QUIET_START_PCT && eatenPct != null && eatenPct >= BOOK_QUIET_EATEN_ASK_MCAP_PCT
+        ? st.pct >= BOOK_QUIET_START_PCT &&
+          eatenPct != null &&
+          eatenPct >= BOOK_QUIET_EATEN_ASK_MCAP_PCT
         : st.pct >= BOOK_START_PCT &&
-          spot.n >= BOOK_MIN_SPOT_EX && spot.ratio != null && spot.ratio >= BOOK_MIN_SPOT_RATIO &&
-          fut.n >= BOOK_MIN_FUT_EX && fut.ratio != null && fut.ratio < BOOK_MAX_FUT_RATIO;
+          spot.n >= BOOK_MIN_SPOT_EX &&
+          spot.ratio != null &&
+          spot.ratio >= BOOK_MIN_SPOT_RATIO &&
+          fut.n >= BOOK_MIN_FUT_EX &&
+          fut.ratio != null &&
+          fut.ratio < BOOK_MAX_FUT_RATIO;
     const ev = {
       coin,
       branch,
       eatenAskUsd: Math.round(eaten),
-      eatenAskMcapPct: eatenPct != null ? Math.round(eatenPct * 1e4) / 1e4 : null,
+      eatenAskMcapPct:
+        eatenPct != null ? Math.round(eatenPct * 1e4) / 1e4 : null,
       symbol: `${coin}-USDT`,
       price: st.price,
       low: st.low,
@@ -262,23 +335,35 @@ function detectBookStarts(rows: import("./store.js").BookRow[]): void {
     let reason: string | null = null;
     if (!pass) {
       if (branch === "quiet") {
-        if (st.pct >= BOOK_QUIET_START_PCT) reason = eatenPct == null ? "stealth_book_quiet_no_mcap" : "stealth_book_quiet_eaten_below_0_05";
+        if (st.pct >= BOOK_QUIET_START_PCT)
+          reason =
+            eatenPct == null
+              ? "stealth_book_quiet_no_mcap"
+              : "stealth_book_quiet_eaten_below_0_05";
       } else if (st.pct >= BOOK_START_PCT) {
         reason =
-          spot.n < BOOK_MIN_SPOT_EX ? "stealth_book_spot_few_exchanges"
-          : spot.ratio == null || spot.ratio < BOOK_MIN_SPOT_RATIO ? "stealth_book_spot_below_1_5"
-          : fut.n < BOOK_MIN_FUT_EX ? "stealth_book_fut_few_exchanges"
-          : "stealth_book_fut_bids_ge_asks";
+          spot.n < BOOK_MIN_SPOT_EX
+            ? "stealth_book_spot_few_exchanges"
+            : spot.ratio == null || spot.ratio < BOOK_MIN_SPOT_RATIO
+              ? "stealth_book_spot_below_1_5"
+              : fut.n < BOOK_MIN_FUT_EX
+                ? "stealth_book_fut_few_exchanges"
+                : "stealth_book_fut_bids_ge_asks";
       }
     }
     bookTestStatus.last = { ...ev, pass, reason };
-    if (pass || reason) logger.info({ ...ev, pass, reason }, "Stealth book (test): start checked");
+    if (pass || reason)
+      logger.info(
+        { ...ev, pass, reason },
+        "Stealth book (test): start checked",
+      );
     if (!pass) {
       const rk = `${coin}|${st.lowAt}|${reason}`;
       if (reason && !rejectSent.has(rk)) {
         rejectSent.add(rk);
         try {
-          if (process.connected) process.send?.({ t: "bookReject", ev: { ...ev, reason } });
+          if (process.connected)
+            process.send?.({ t: "bookReject", ev: { ...ev, reason } });
         } catch {
           /* the PDB entry is best effort */
         }
@@ -290,7 +375,10 @@ function detectBookStarts(rows: import("./store.js").BookRow[]): void {
     try {
       if (process.connected) process.send?.({ t: "bookSignal", ev });
     } catch (e) {
-      logger.warn({ err: e, coin }, "Stealth book (test): send to the bot failed");
+      logger.warn(
+        { err: e, coin },
+        "Stealth book (test): send to the bot failed",
+      );
     }
   }
   if (sentFor.size > 2000) sentFor.clear();

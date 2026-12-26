@@ -80,8 +80,18 @@ export interface BookSnapshot {
     bigAsk: [number, number];
     ladderBid: number;
     ladderAsk: number;
-    wallAsk: { ex: string; distPct: number; usd: number; pctCap: number | null } | null;
-    wallBid: { ex: string; distPct: number; usd: number; pctCap: number | null } | null;
+    wallAsk: {
+      ex: string;
+      distPct: number;
+      usd: number;
+      pctCap: number | null;
+    } | null;
+    wallBid: {
+      ex: string;
+      distPct: number;
+      usd: number;
+      pctCap: number | null;
+    } | null;
     /** Share of each source in the ±2 % depth (bids + asks), %. */
     share2: Record<string, number>;
     /** Sources left out of the total (outside the ±30 s window). */
@@ -103,9 +113,16 @@ export interface BookSnapshot {
 const r2 = (v: number) => Math.round(v * 100) / 100;
 const r6 = (v: number) => Math.round(v * 1e6) / 1e6;
 
-export function bigLevelUsd(mcapUsd: number | null, minuteUsd: number | null): number {
-  const byCap = mcapUsd && mcapUsd > 0 ? (mcapUsd * BIG_LEVEL_PCT_MCAP) / 100 : 0;
-  const byTurnover = minuteUsd && minuteUsd > 0 ? (minuteUsd * 60 * BIG_LEVEL_PCT_HOURLY_TURNOVER) / 100 : 0;
+export function bigLevelUsd(
+  mcapUsd: number | null,
+  minuteUsd: number | null,
+): number {
+  const byCap =
+    mcapUsd && mcapUsd > 0 ? (mcapUsd * BIG_LEVEL_PCT_MCAP) / 100 : 0;
+  const byTurnover =
+    minuteUsd && minuteUsd > 0
+      ? (minuteUsd * 60 * BIG_LEVEL_PCT_HOURLY_TURNOVER) / 100
+      : 0;
   return Math.max(byCap, byTurnover) || 5_000;
 }
 
@@ -137,8 +154,12 @@ export function sourceMetrics(b: SourceBook, bigUsd: number): SourceMetrics {
     }
     return base;
   }
-  const bids = (b.bids ?? []).filter(([p, q]) => p > 0 && q > 0).sort((x, y) => y[0] - x[0]);
-  const asks = (b.asks ?? []).filter(([p, q]) => p > 0 && q > 0).sort((x, y) => x[0] - y[0]);
+  const bids = (b.bids ?? [])
+    .filter(([p, q]) => p > 0 && q > 0)
+    .sort((x, y) => y[0] - x[0]);
+  const asks = (b.asks ?? [])
+    .filter(([p, q]) => p > 0 && q > 0)
+    .sort((x, y) => x[0] - y[0]);
   const bb = bids[0]?.[0];
   const ba = asks[0]?.[0];
   if (!bb || !ba || ba <= bb) return base;
@@ -167,13 +188,22 @@ export function sourceMetrics(b: SourceBook, bigUsd: number): SourceMetrics {
       const dist = (Math.abs(p - mid) / mid) * 100;
       if (dist > 5) break;
       const u = p * q;
-      if (!wall || u > wall.usd) wall = { distPct: r2(side === "ask" ? dist : -dist), usd: Math.round(u) };
+      if (!wall || u > wall.usd)
+        wall = {
+          distPct: r2(side === "ask" ? dist : -dist),
+          usd: Math.round(u),
+        };
       if (u < bigUsd) continue;
       n++;
       usd += u;
       if (dist <= LADDER_WITHIN_PCT) ladder++;
     }
-    return { n, usd: Math.round(usd), ladder: ladder >= LADDER_MIN_LEVELS, wall };
+    return {
+      n,
+      usd: Math.round(usd),
+      ladder: ladder >= LADDER_MIN_LEVELS,
+      wall,
+    };
   };
   const bB = big(bids, "bid");
   const bA = big(asks, "ask");
@@ -189,14 +219,23 @@ export function sourceMetrics(b: SourceBook, bigUsd: number): SourceMetrics {
 export function buildSnapshot(
   coin: string,
   books: SourceBook[],
-  ctx: { mcapUsd: number | null; minuteUsd: number | null; minuteSource: string | null; asked: number; failed: Record<string, string>; complete: boolean },
+  ctx: {
+    mcapUsd: number | null;
+    minuteUsd: number | null;
+    minuteSource: string | null;
+    asked: number;
+    failed: Record<string, string>;
+    complete: boolean;
+  },
 ): BookSnapshot {
   const bigUsd = bigLevelUsd(ctx.mcapUsd, ctx.minuteUsd);
   const sources = books.map((b) => sourceMetrics(b, bigUsd));
   // The total takes sources inside one ±30 s window around the newest snapshot.
   const newest = Math.max(0, ...sources.map((s) => s.at));
   const inWin = sources.filter((s) => newest - s.at <= SAME_WINDOW_MS);
-  const outOfWindow = sources.filter((s) => newest - s.at > SAME_WINDOW_MS).map((s) => `${s.ex}/${s.market}`);
+  const outOfWindow = sources
+    .filter((s) => newest - s.at > SAME_WINDOW_MS)
+    .map((s) => `${s.ex}/${s.market}`);
   const bids: Record<string, number> = {};
   const asks: Record<string, number> = {};
   for (const band of BOOK_BANDS) {
@@ -207,9 +246,12 @@ export function buildSnapshot(
       asks[band] += s.asks[band] ?? 0;
     }
   }
-  const capPct = (u: number) => (ctx.mcapUsd && ctx.mcapUsd > 0 ? r6((u / ctx.mcapUsd) * 100) : null);
-  const minutes = (u: number) => (ctx.minuteUsd && ctx.minuteUsd > 0 ? r2(u / ctx.minuteUsd) : null);
-  const map = (o: Record<string, number>, f: (u: number) => number | null) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, f(v)]));
+  const capPct = (u: number) =>
+    ctx.mcapUsd && ctx.mcapUsd > 0 ? r6((u / ctx.mcapUsd) * 100) : null;
+  const minutes = (u: number) =>
+    ctx.minuteUsd && ctx.minuteUsd > 0 ? r2(u / ctx.minuteUsd) : null;
+  const map = (o: Record<string, number>, f: (u: number) => number | null) =>
+    Object.fromEntries(Object.entries(o).map(([k, v]) => [k, f(v)]));
   let wallAsk: BookSnapshot["total"]["wallAsk"] = null;
   let wallBid: BookSnapshot["total"]["wallBid"] = null;
   const bigBid: [number, number] = [0, 0];
@@ -220,8 +262,10 @@ export function buildSnapshot(
   const tot2 = bids[2]! + asks[2]!;
   for (const s of inWin) {
     const k = `${s.ex}/${s.market}`;
-    if (s.wallAsk && (!wallAsk || s.wallAsk.usd > wallAsk.usd)) wallAsk = { ex: k, ...s.wallAsk, pctCap: capPct(s.wallAsk.usd) };
-    if (s.wallBid && (!wallBid || s.wallBid.usd > wallBid.usd)) wallBid = { ex: k, ...s.wallBid, pctCap: capPct(s.wallBid.usd) };
+    if (s.wallAsk && (!wallAsk || s.wallAsk.usd > wallAsk.usd))
+      wallAsk = { ex: k, ...s.wallAsk, pctCap: capPct(s.wallAsk.usd) };
+    if (s.wallBid && (!wallBid || s.wallBid.usd > wallBid.usd))
+      wallBid = { ex: k, ...s.wallBid, pctCap: capPct(s.wallBid.usd) };
     if (s.bigBid) {
       bigBid[0] += s.bigBid[0];
       bigBid[1] += s.bigBid[1];
@@ -232,7 +276,8 @@ export function buildSnapshot(
     }
     if (s.ladderBid) ladderBid++;
     if (s.ladderAsk) ladderAsk++;
-    if (tot2 > 0) share2[k] = r2((((s.bids[2] ?? 0) + (s.asks[2] ?? 0)) / tot2) * 100);
+    if (tot2 > 0)
+      share2[k] = r2((((s.bids[2] ?? 0) + (s.asks[2] ?? 0)) / tot2) * 100);
   }
   return {
     v: "book-v1",
@@ -266,14 +311,17 @@ export function buildSnapshot(
   };
 }
 
-const fmtPct = (v: number) => (v >= 0.1 ? v.toFixed(2) : v >= 0.001 ? v.toFixed(3) : v.toFixed(4));
+const fmtPct = (v: number) =>
+  v >= 0.1 ? v.toFixed(2) : v >= 0.001 ? v.toFixed(3) : v.toFixed(4);
 
 /**
  * One Telegram line (plain text) instead of the old «OB 1.23x»:
  * «📚 Стакан ±2% (7 бирж): аски 0.012% капы · биды 0.020% · плита продажи +1.4% (0.008%)».
  * Without a market cap: minutes of normal turnover. Null when no source answered.
  */
-export function formatBookLine(b: BookSnapshot | null | undefined): string | null {
+export function formatBookLine(
+  b: BookSnapshot | null | undefined,
+): string | null {
   if (!b || b.answered === 0) return null;
   const t = b.total;
   // Sources inside the total's ±30 s window (the ones the numbers are summed over).
@@ -296,7 +344,13 @@ export function formatBookLine(b: BookSnapshot | null | undefined): string | nul
 }
 
 /** Short dashboard value: asks / bids within ±2 % as % of cap (or minutes of turnover). */
-export function bookShort(b: BookSnapshot | null | undefined): { asks2PctCap: number | null; bids2PctCap: number | null; asks2Min: number | null; bids2Min: number | null; sources: number } | null {
+export function bookShort(b: BookSnapshot | null | undefined): {
+  asks2PctCap: number | null;
+  bids2PctCap: number | null;
+  asks2Min: number | null;
+  bids2Min: number | null;
+  sources: number;
+} | null {
   if (!b) return null;
   return {
     asks2PctCap: b.total.asksPctCap["2"] ?? null,
@@ -308,10 +362,14 @@ export function bookShort(b: BookSnapshot | null | undefined): { asks2PctCap: nu
 }
 
 /** Compact Telegram part (for the length-limited signal format): «Стакан±2% а 0.012% / б 0.020% капы». */
-export function formatBookCompact(b: BookSnapshot | null | undefined): string | null {
+export function formatBookCompact(
+  b: BookSnapshot | null | undefined,
+): string | null {
   if (!b || b.answered === 0) return null;
   const t = b.total;
-  if (t.asksPctCap["2"] != null && t.bidsPctCap["2"] != null) return `Стакан±2% а ${fmtPct(t.asksPctCap["2"]!)}% / б ${fmtPct(t.bidsPctCap["2"]!)}% капы`;
-  if (t.asksMinutes["2"] != null && t.bidsMinutes["2"] != null) return `Стакан±2% а ${Math.round(t.asksMinutes["2"]!)} / б ${Math.round(t.bidsMinutes["2"]!)} мин оборота`;
+  if (t.asksPctCap["2"] != null && t.bidsPctCap["2"] != null)
+    return `Стакан±2% а ${fmtPct(t.asksPctCap["2"]!)}% / б ${fmtPct(t.bidsPctCap["2"]!)}% капы`;
+  if (t.asksMinutes["2"] != null && t.bidsMinutes["2"] != null)
+    return `Стакан±2% а ${Math.round(t.asksMinutes["2"]!)} / б ${Math.round(t.bidsMinutes["2"]!)} мин оборота`;
   return null;
 }

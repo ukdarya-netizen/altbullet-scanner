@@ -51,11 +51,6 @@ export type PersistedStealthNeonLevelEvent = {
   lastVolumeColour: string | null;
 };
 
-const RETURNING_QUEUE_COLUMNS = sql`
-  id, symbol, candidate_key, detection_method, status, terminal_reason,
-  frozen_level, volume_evidence
-`;
-
 export async function finishStealthNeonLevelCandidate(input: {
   id: number;
   status: "fired" | "blocked";

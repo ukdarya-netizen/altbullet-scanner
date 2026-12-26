@@ -418,11 +418,7 @@ export default function MemberScanner({ layers }: { layers: Layer[] }) {
       color: "text-cyan-400",
       border:
         "border-cyan-500/25 bg-cyan-500/5 hover:border-cyan-400/60 hover:bg-cyan-500/10",
-      desc: (
-        <>
-          Монеты с аномальным объёмом на споте.
-        </>
-      ),
+      desc: <>Монеты с аномальным объёмом на споте.</>,
       cta: "Открыть токены →",
     },
     {

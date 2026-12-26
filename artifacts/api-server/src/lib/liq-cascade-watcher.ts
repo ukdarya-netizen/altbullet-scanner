@@ -169,7 +169,8 @@ export function getLcScanDecisionForSymbol(symbol: string): {
   const now = Date.now();
   const watch = _watchMap.get(symbol);
   const last = _lcLastDecision.get(symbol);
-  const lastForWatch = last && watch && last.watchId === watch.watchId ? last : null;
+  const lastForWatch =
+    last && watch && last.watchId === watch.watchId ? last : null;
   if (!watch) {
     // Owner 2026-11-26: _running is "a watcher cycle is in progress right now", not "the job is up";
     // between cycles every coin without a watch was logged as lc_watcher_not_running (23–26.11: 45
@@ -189,7 +190,11 @@ export function getLcScanDecisionForSymbol(symbol: string): {
         watcherInitialized: _initialized,
         watcherRunning: _running,
         lastDecision: last
-          ? { reason: last.reason, at: new Date(last.at).toISOString(), metrics: last.metrics }
+          ? {
+              reason: last.reason,
+              at: new Date(last.at).toISOString(),
+              metrics: last.metrics,
+            }
           : null,
       },
     };
@@ -201,7 +206,8 @@ export function getLcScanDecisionForSymbol(symbol: string): {
     : lastForWatch?.reason.startsWith("rejected:")
       ? "rejected"
       : null;
-  const rawReason = lastForWatch?.reason.replace(/^(?:fired|rejected):/, "") ?? null;
+  const rawReason =
+    lastForWatch?.reason.replace(/^(?:fired|rejected):/, "") ?? null;
   const fired = active && stage === "fired";
   const reason = !active
     ? "lc_watch_expired"
@@ -212,7 +218,11 @@ export function getLcScanDecisionForSymbol(symbol: string): {
         : "lc_watch_active_no_fire_decision_yet";
   return {
     reason,
-    decisionKind: !active ? "rejected" : stage === "rejected" ? "rejected" : "deferred",
+    decisionKind: !active
+      ? "rejected"
+      : stage === "rejected"
+        ? "rejected"
+        : "deferred",
     fired,
     decisionMetrics: {
       activeWatch: active,
@@ -296,7 +306,9 @@ export function getLiqCascadeLayer10Candidates(): LiqCascadeL10Entry[] {
  * the next fire cycles (production log: a candidate got one "detection_candle_pending" check and no other until
  * it expired). The in-memory map is refreshed from the rows; on a database error it is the fallback.
  */
-export async function getLiqCascadeFireCandidates(): Promise<LiqCascadeL10Entry[]> {
+export async function getLiqCascadeFireCandidates(): Promise<
+  LiqCascadeL10Entry[]
+> {
   const cutoff = new Date(Date.now() - WATCH_WINDOW_MS);
   try {
     const rows = await db
@@ -350,7 +362,10 @@ export async function getLiqCascadeFireCandidates(): Promise<LiqCascadeL10Entry[
     }
     return [...bySymbol.values()];
   } catch (err) {
-    logger.warn({ err }, "LiqCascade fire candidates from DB failed — in-memory fallback");
+    logger.warn(
+      { err },
+      "LiqCascade fire candidates from DB failed — in-memory fallback",
+    );
     return getLiqCascadeLayer10Candidates();
   }
 }
@@ -1217,11 +1232,16 @@ export async function runLiqCascadeWatcherJob(
               ? null
               : await getGlobalAccountRatio(row.symbol).catch(() => null);
           if (gRatioFresh !== null)
-            _globalRatioLast.set(row.symbol, { at: now, longPct: gRatioFresh.longPct });
+            _globalRatioLast.set(row.symbol, {
+              at: now,
+              longPct: gRatioFresh.longPct,
+            });
           // Fresh value is written to the row; the hour-old one still goes to the observation.
           const gRatio = gRatioFresh;
           const gRatioForObservation =
-            gRatioFresh?.longPct ?? _globalRatioLast.get(row.symbol)?.longPct ?? null;
+            gRatioFresh?.longPct ??
+            _globalRatioLast.get(row.symbol)?.longPct ??
+            null;
           await db
             .update(liqCascadeWatchTable)
             .set({

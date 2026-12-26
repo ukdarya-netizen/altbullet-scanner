@@ -67,7 +67,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
       retry: false,
     },
   });
-  const botHealthCritical = isOwner && computeBotHealthOverall(botHealth) === "crit";
+  const botHealthCritical =
+    isOwner && computeBotHealthOverall(botHealth) === "crit";
 
   useEffect(() => {
     if (!user) return;
@@ -365,14 +366,15 @@ export function Layout({ children }: { children: React.ReactNode }) {
                         <div className="flex min-w-0 flex-1 flex-col">
                           <span className="flex items-center justify-between gap-2">
                             <span>{item.label}</span>
-                            {item.href === "/bot-health" && botHealthCritical && (
-                              <span
-                                className="rounded-full bg-red-500 px-1.5 py-0.5 text-[10px] font-bold leading-none text-white"
-                                title="На странице Bot Health есть критичный пункт"
-                              >
-                                !
-                              </span>
-                            )}
+                            {item.href === "/bot-health" &&
+                              botHealthCritical && (
+                                <span
+                                  className="rounded-full bg-red-500 px-1.5 py-0.5 text-[10px] font-bold leading-none text-white"
+                                  title="На странице Bot Health есть критичный пункт"
+                                >
+                                  !
+                                </span>
+                              )}
                             {item.href === "/members" &&
                               pendingUsersCount > 0 && (
                                 <span className="rounded-full bg-red-500 px-1.5 py-0.5 text-[10px] font-bold leading-none text-white">

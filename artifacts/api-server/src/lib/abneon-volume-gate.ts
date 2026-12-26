@@ -18,7 +18,11 @@ type Bar = { time: number; low: number; close: number };
 
 export type PreTouchVolume =
   | { ok: true; blue: number; firstTouchTime: number }
-  | { ok: false; reason: "no_trigger" | "no_aggregated_volume" | "short_history"; blue: null };
+  | {
+      ok: false;
+      reason: "no_trigger" | "no_aggregated_volume" | "short_history";
+      blue: null;
+    };
 
 /**
  * Owner 2026-11-12: colours by Lucy's VSA rule (lucyColour) on futures + spot — see below.
@@ -29,16 +33,32 @@ export type PreTouchVolume =
 const H4 = 4 * H1;
 export type TouchVolume =
   | { ok: true; colours: string[]; firstTouchTime: number }
-  | { ok: false; reason: "no_trigger" | "no_aggregated_volume" | "short_history" | "touch_bar_not_closed" | "touch_volume_grey" | "touch_volume_no_buying"; colours: string[] };
+  | {
+      ok: false;
+      reason:
+        | "no_trigger"
+        | "no_aggregated_volume"
+        | "short_history"
+        | "touch_bar_not_closed"
+        | "touch_volume_grey"
+        | "touch_volume_no_buying";
+      colours: string[];
+    };
 
 /** First closed 1H candle after the arm whose low reached the zone top (+0.2%) — as the pre-touch gate. */
-export function firstTouchTime(candles1h: readonly Bar[], armCandleTime: number, triggerCandleTime: number, zoneTop: number): number | null {
+export function firstTouchTime(
+  candles1h: readonly Bar[],
+  armCandleTime: number,
+  triggerCandleTime: number,
+  zoneTop: number,
+): number | null {
   const cs = [...candles1h].sort((a, b) => a.time - b.time);
   const ti = cs.findIndex((c) => c.time === triggerCandleTime);
   if (ti < 0) return null;
   let w0 = ti;
   while (w0 - 1 >= 0 && cs[w0 - 1]!.time + H1 > armCandleTime) w0--;
-  for (let k = w0; k <= ti; k++) if (cs[k]!.low <= zoneTop * 1.002) return cs[k]!.time;
+  for (let k = w0; k <= ti; k++)
+    if (cs[k]!.low <= zoneTop * 1.002) return cs[k]!.time;
   return cs[w0]!.time;
 }
 
@@ -73,7 +93,11 @@ export const LUCY_LONG_BARS = 120;
  * «Фильтр должен показывать интерес покупок»: a bar shows buying when it is not grey AND closes above the middle of its
  * range (as the indicator's BUY: the close above the middle — buyers took the bar).
  */
-export const closesAboveMiddle = (c: { high: number; low: number; close: number }): boolean => c.high > c.low && (c.close - c.low) / (c.high - c.low) > 0.5;
+export const closesAboveMiddle = (c: {
+  high: number;
+  low: number;
+  close: number;
+}): boolean => c.high > c.low && (c.close - c.low) / (c.high - c.low) > 0.5;
 export function lucyColour(vol: readonly number[], j: number): string {
   if (j - (LUCY_LONG_BARS - 1) >= 0) {
     let s = 0;
@@ -83,7 +107,11 @@ export function lucyColour(vol: readonly number[], j: number): string {
   return welkinColour(vol, j);
 }
 /** Futures USD (required) + spot USD (0 when missing) for a candle open time; null when futures are missing. */
-export function totalUsd(fut: ReadonlyMap<number, number>, spot: ReadonlyMap<number, number> | null | undefined, time: number): number | null {
+export function totalUsd(
+  fut: ReadonlyMap<number, number>,
+  spot: ReadonlyMap<number, number> | null | undefined,
+  time: number,
+): number | null {
   const f = fut.get(time);
   if (!(f != null && f > 0)) return null;
   const s = spot?.get(time);
@@ -92,7 +120,13 @@ export function totalUsd(fut: ReadonlyMap<number, number>, spot: ReadonlyMap<num
 
 /** Lucy's VSA check for one exact closed 4H buyer candle; missing aggregate data is a wait, not a rejection. */
 export function lucyBuyerAt4hCandle(input: {
-  candles4h: readonly { time: number; open: number; high: number; low: number; close: number }[];
+  candles4h: readonly {
+    time: number;
+    open: number;
+    high: number;
+    low: number;
+    close: number;
+  }[];
   agg4hUsdByTime: ReadonlyMap<number, number>;
   spot4hUsdByTime?: ReadonlyMap<number, number> | null;
   candleOpenTime: number;
@@ -102,7 +136,8 @@ export function lucyBuyerAt4hCandle(input: {
   const index = candles.findIndex((c) => c.time === input.candleOpenTime);
   if (index < 0) return { ok: false, reason: "no_trigger", colours: [] };
   const candle = candles[index]!;
-  if (candle.time + H4 > input.nowMs) return { ok: false, reason: "touch_bar_not_closed", colours: [] };
+  if (candle.time + H4 > input.nowMs)
+    return { ok: false, reason: "touch_bar_not_closed", colours: [] };
   const first = index - (LUCY_LONG_BARS - 1);
   if (first < 0) return { ok: false, reason: "short_history", colours: [] };
   const volume: number[] = [];
@@ -111,7 +146,11 @@ export function lucyBuyerAt4hCandle(input: {
     if (j > first && current.time - candles[j - 1]!.time !== H4) {
       return { ok: false, reason: "short_history", colours: [] };
     }
-    const usd = totalUsd(input.agg4hUsdByTime, input.spot4hUsdByTime, current.time);
+    const usd = totalUsd(
+      input.agg4hUsdByTime,
+      input.spot4hUsdByTime,
+      current.time,
+    );
     if (!(usd != null && current.close > 0)) {
       return { ok: false, reason: "no_aggregated_volume", colours: [] };
     }
@@ -123,7 +162,8 @@ export function lucyBuyerAt4hCandle(input: {
   // breakout bars) and the «close above the candle middle» condition are removed. The Welkin colour is still recorded.
   const colour = lucyColour(volume, volume.length - 1);
   const avg120 = volume.reduce((a, b) => a + b, 0) / volume.length;
-  if (!(volume[volume.length - 1]! >= avg120)) return { ok: false, reason: "touch_volume_grey", colours: [colour] };
+  if (!(volume[volume.length - 1]! >= avg120))
+    return { ok: false, reason: "touch_volume_grey", colours: [colour] };
   return { ok: true, colours: [colour], firstTouchTime: candle.time };
 }
 
@@ -139,7 +179,12 @@ export function touchVolumeNotGrey(input: {
   zoneTop: number;
   nowMs: number;
 }): TouchVolume {
-  const touch = firstTouchTime(input.candles1h, input.armCandleTime, input.triggerCandleTime, input.zoneTop);
+  const touch = firstTouchTime(
+    input.candles1h,
+    input.armCandleTime,
+    input.triggerCandleTime,
+    input.zoneTop,
+  );
   if (touch === null) return { ok: false, reason: "no_trigger", colours: [] };
   const cs = [...input.candles4h].sort((a, b) => a.time - b.time);
   let j0 = -1;
@@ -154,9 +199,11 @@ export function touchVolumeNotGrey(input: {
   for (let j = from; j < cs.length && j <= j0 + 2; j++) {
     const c = cs[j]!;
     if (c.time + H4 > input.nowMs) break; // only closed 4H candles
-    if (j > from && c.time - cs[j - 1]!.time !== H4) return { ok: false, reason: "short_history", colours };
+    if (j > from && c.time - cs[j - 1]!.time !== H4)
+      return { ok: false, reason: "short_history", colours };
     const usd = totalUsd(input.agg4hUsdByTime, input.spot4hUsdByTime, c.time);
-    if (!(usd != null && c.close > 0)) return { ok: false, reason: "no_aggregated_volume", colours };
+    if (!(usd != null && c.close > 0))
+      return { ok: false, reason: "no_aggregated_volume", colours };
     vol.push(usd);
     if (j >= j0) {
       const colour = lucyColour(vol, vol.length - 1);
@@ -164,9 +211,13 @@ export function touchVolumeNotGrey(input: {
       if (colour !== "N" && closesAboveMiddle(c)) buying = true;
     }
   }
-  if (!colours.length) return { ok: false, reason: "touch_bar_not_closed", colours };
-  if (!colours.some((c) => c !== "N")) return { ok: false, reason: "touch_volume_grey", colours };
-  return buying ? { ok: true, colours, firstTouchTime: touch } : { ok: false, reason: "touch_volume_no_buying", colours };
+  if (!colours.length)
+    return { ok: false, reason: "touch_bar_not_closed", colours };
+  if (!colours.some((c) => c !== "N"))
+    return { ok: false, reason: "touch_volume_grey", colours };
+  return buying
+    ? { ok: true, colours, firstTouchTime: touch }
+    : { ok: false, reason: "touch_volume_no_buying", colours };
 }
 
 /**
@@ -182,15 +233,31 @@ export function touchVolumeNotGrey(input: {
 export const ABNEON_MONTH_VOLUME_MIN = 0.8;
 
 /** Last 24h volume / average day of the previous 30 days, from 1H USD volume by candle open time; null if not enough data. */
-export function volumeVsMonth(usdByHour: ReadonlyMap<number, number>, lastHourOpen: number): number | null {
+export function volumeVsMonth(
+  usdByHour: ReadonlyMap<number, number>,
+  lastHourOpen: number,
+): number | null {
   const sum = (a: number, b: number): number | null => {
-    let s = 0, n = 0;
-    for (let t = a; t <= b; t += H1) { const x = usdByHour.get(t); if (x != null && Number.isFinite(x)) { s += x; n++; } }
+    let s = 0,
+      n = 0;
+    for (let t = a; t <= b; t += H1) {
+      const x = usdByHour.get(t);
+      if (x != null && Number.isFinite(x)) {
+        s += x;
+        n++;
+      }
+    }
     return n ? s : null;
   };
   const last24 = sum(lastHourOpen - 23 * H1, lastHourOpen);
   const days: number[] = [];
-  for (let d = 1; d <= 30; d++) { const v = sum(lastHourOpen - (24 * d + 23) * H1, lastHourOpen - 24 * d * H1); if (v !== null) days.push(v); }
+  for (let d = 1; d <= 30; d++) {
+    const v = sum(
+      lastHourOpen - (24 * d + 23) * H1,
+      lastHourOpen - 24 * d * H1,
+    );
+    if (v !== null) days.push(v);
+  }
   if (last24 === null || days.length < 20) return null;
   const avg = days.reduce((a, b) => a + b, 0) / days.length;
   return avg > 0 ? last24 / avg : null;
@@ -198,4 +265,10 @@ export function volumeVsMonth(usdByHour: ReadonlyMap<number, number>, lastHourOp
 
 export type MonthVolume =
   | { ok: true; fut: number; spot: number; min: number }
-  | { ok: false; reason: "no_aggregated_volume" | "month_volume_low"; fut: number | null; spot: number | null; min: number };
+  | {
+      ok: false;
+      reason: "no_aggregated_volume" | "month_volume_low";
+      fut: number | null;
+      spot: number | null;
+      min: number;
+    };

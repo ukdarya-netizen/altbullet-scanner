@@ -8,7 +8,16 @@
  */
 import { logger } from "../logger.js";
 import { cpu } from "./cpu.js";
-import { ADAPTERS, refreshKrwRate, toUsd, type Adapter, type ExId, type Inst, type Market, type Trade } from "./exchanges.js";
+import {
+  ADAPTERS,
+  refreshKrwRate,
+  toUsd,
+  type Adapter,
+  type ExId,
+  type Inst,
+  type Market,
+  type Trade,
+} from "./exchanges.js";
 
 export interface ExMin {
   n: number;
@@ -58,10 +67,24 @@ const BIG_MIN_TRADES = 300;
 const BIG_DAYS = 3;
 const WATCHDOG_MS = 120_000;
 
-const newEx = (): ExMin => ({ n: 0, buy: 0, sell: 0, max: 0, bbN: 0, bbU: 0, bsN: 0, bsU: 0, o: 0, h: 0, l: Infinity, c: 0 });
+const newEx = (): ExMin => ({
+  n: 0,
+  buy: 0,
+  sell: 0,
+  max: 0,
+  bbN: 0,
+  bbU: 0,
+  bsN: 0,
+  bsU: 0,
+  o: 0,
+  h: 0,
+  l: Infinity,
+  c: 0,
+});
 
 type Key = string; // `${ex}|${market}|${coin}`
-const keyOf = (ex: string, market: Market, coin: string): Key => `${ex}|${market}|${coin}`;
+const keyOf = (ex: string, market: Market, coin: string): Key =>
+  `${ex}|${market}|${coin}`;
 
 /** Open minute buckets per key and minute. */
 const buckets = new Map<Key, Map<number, ExMin>>();
@@ -81,7 +104,11 @@ export function setFallbackBig(coin: string, usd: number | null): void {
 }
 /** High / low traded per key since the last book snapshot of that key (filled vs cancelled between two snapshots). */
 const rangeSince = new Map<Key, { h: number; l: number }>();
-export function takeRange(ex: string, market: Market, coin: string): { h: number; l: number } | null {
+export function takeRange(
+  ex: string,
+  market: Market,
+  coin: string,
+): { h: number; l: number } | null {
   const k = keyOf(ex, market, coin);
   const r = rangeSince.get(k) ?? null;
   rangeSince.delete(k);
@@ -186,7 +213,8 @@ export function importHist(day: number, byKey: Record<string, number[]>): void {
     }
     const cur = days.get(day) ?? new Float64Array(HB);
     // Keep the larger count per bucket: the stored copy and the live one may overlap.
-    for (let i = 0; i < HB; i++) cur[i] = Math.max(cur[i] ?? 0, Number(counts[i]) || 0);
+    for (let i = 0; i < HB; i++)
+      cur[i] = Math.max(cur[i] ?? 0, Number(counts[i]) || 0);
     days.set(day, cur);
   }
 }
@@ -246,9 +274,6 @@ function onTrade(inst: Inst, t: Trade): void {
   }
   histAdd(key, usd, Math.floor(ts / DAY));
 }
-
-/** Feeds one trade (used by the sockets; exported for offline checks). */
-const ingestTrade = onTrade;
 
 /** Minute index fully flushed (trades for it or earlier are dropped as late). */
 let flushedThrough = 0;
@@ -456,7 +481,10 @@ function openConn(a: Adapter, syms: string[]): { close: () => void } {
     sock.onmessage = (ev: MessageEvent) => {
       lastFrame = Date.now();
       frameCount.set(k, (frameCount.get(k) ?? 0) + 1);
-      const d = typeof ev.data === "string" ? ev.data : Buffer.from(ev.data as ArrayBuffer);
+      const d =
+        typeof ev.data === "string"
+          ? ev.data
+          : Buffer.from(ev.data as ArrayBuffer);
       try {
         const reply = cpu(`ws:${k}`, () => parse(d, emit));
         if (reply && sock.readyState === WebSocket.OPEN) sock.send(reply);
@@ -468,7 +496,8 @@ function openConn(a: Adapter, syms: string[]): { close: () => void } {
       fail(a, new Error("websocket error"));
     };
     sock.onclose = (ev: CloseEvent) => {
-      if (!stopped && ev.code !== 1000) fail(a, new Error(`closed ${ev.code} ${ev.reason ?? ""}`.trim()));
+      if (!stopped && ev.code !== 1000)
+        fail(a, new Error(`closed ${ev.code} ${ev.reason ?? ""}`.trim()));
       retry();
     };
   }
@@ -498,14 +527,16 @@ async function discoverAdapter(a: Adapter, coins: Set<string>): Promise<void> {
   const map = new Map(insts.map((i) => [i.sym, i]));
   downAt.set(k, Date.now());
   const old = instByAdapter.get(k);
-  const same = old && old.size === map.size && [...map.keys()].every((s) => old.has(s));
+  const same =
+    old && old.size === map.size && [...map.keys()].every((s) => old.has(s));
   instByAdapter.set(k, map);
   setStatus(a, { instruments: map.size, discoveredAt: Date.now() });
   if (same && sockets.has(k)) return;
   for (const s of sockets.get(k) ?? []) s.close();
   const syms = [...map.keys()];
   const conns: { close: () => void }[] = [];
-  for (let i = 0; i < syms.length; i += a.ws.perConn) conns.push(openConn(a, syms.slice(i, i + a.ws.perConn)));
+  for (let i = 0; i < syms.length; i += a.ws.perConn)
+    conns.push(openConn(a, syms.slice(i, i + a.ws.perConn)));
   sockets.set(k, conns);
   setStatus(a, { connections: conns.length });
 }
@@ -529,6 +560,13 @@ export async function startFeeds(coins: Set<string>): Promise<void> {
       }
     }, MIN);
     setInterval(() => void refreshKrwRate(), 5 * MIN);
-    logger.info({ adapters: getAdapterStatus().map((s) => `${s.ex}/${s.market}:${s.instruments}`) }, "stealth-live feeds started");
+    logger.info(
+      {
+        adapters: getAdapterStatus().map(
+          (s) => `${s.ex}/${s.market}:${s.instruments}`,
+        ),
+      },
+      "stealth-live feeds started",
+    );
   }
 }

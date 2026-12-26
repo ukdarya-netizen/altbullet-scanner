@@ -22,7 +22,10 @@ import {
 } from "./lib/schedulerLease.js";
 import { runWhenMarketCycleIdle } from "./lib/market-job-guard.js";
 import { runOptionalDbJob } from "./lib/optionalDbAdmission.js";
-import { restoreOnlyMode, startEntryReadingsRestoreLoop } from "./lib/entry-readings.js";
+import {
+  restoreOnlyMode,
+  startEntryReadingsRestoreLoop,
+} from "./lib/entry-readings.js";
 import {
   pool,
   db,
@@ -4438,8 +4441,18 @@ app.listen(port, async (err) => {
     await ensurePatternDecisionHistorySchema();
     logger.info("Pattern decision history schema ready");
     void markLcRejectSnapshotsWithoutEntry()
-      .then((rows) => logger.info({ rows }, "LC reject snapshots without entry price marked unavailable"))
-      .catch((err) => logger.warn({ err }, "LC reject snapshot data fix failed (non-critical)"));
+      .then((rows) =>
+        logger.info(
+          { rows },
+          "LC reject snapshots without entry price marked unavailable",
+        ),
+      )
+      .catch((err) =>
+        logger.warn(
+          { err },
+          "LC reject snapshot data fix failed (non-critical)",
+        ),
+      );
   } catch (err) {
     logger.fatal(
       { err },
@@ -4500,7 +4513,10 @@ app.listen(port, async (err) => {
     // Owner 2026-12-08: daily data archive to the private GitHub repo (DATA_ARCHIVE_TOKEN / DATA_ARCHIVE_REPO);
     // every 30 min it exports the oldest missing Dubai day (backfill first), one day per run; no secrets → no-op.
     setTimeout(() => {
-      const tick = () => void runDataArchive().catch((err) => logger.error({ err }, "Data archive run failed"));
+      const tick = () =>
+        void runDataArchive().catch((err) =>
+          logger.error({ err }, "Data archive run failed"),
+        );
       tick();
       setInterval(tick, 30 * 60_000).unref?.();
     }, 10 * 60_000).unref?.();
@@ -4508,9 +4524,13 @@ app.listen(port, async (err) => {
     // lib/live-archive.ts); every 5 min it pushes the ready hours, oldest first, catching up the last 49 h.
     setTimeout(() => {
       const tick = () => {
-        void runLiveArchive().catch((err) => logger.error({ err }, "Live archive run failed"));
+        void runLiveArchive().catch((err) =>
+          logger.error({ err }, "Live archive run failed"),
+        );
         // Owner 2026-12-24: CoinGlass minute data of every impulse, while CoinGlass still serves it (impulse-capture.ts).
-        void runImpulseCapture().catch((err) => logger.error({ err }, "Impulse capture run failed"));
+        void runImpulseCapture().catch((err) =>
+          logger.error({ err }, "Impulse capture run failed"),
+        );
       };
       tick();
       setInterval(tick, 5 * 60_000).unref?.();
@@ -4544,7 +4564,10 @@ app.listen(port, async (err) => {
     try {
       await deleteUselessTrackedSignal();
     } catch (err) {
-      logger.error({ err }, "USELESS tracked-signal deletion correction failed; tracker remains unchanged");
+      logger.error(
+        { err },
+        "USELESS tracked-signal deletion correction failed; tracker remains unchanged",
+      );
     }
   }
   try {
@@ -4778,7 +4801,10 @@ app.listen(port, async (err) => {
       runOptionalDbJob(
         "level-take-tracking",
         getScannerDbAdmissionBlocker() !== null,
-        () => runWhenMarketCycleIdle(isMarketCycleLeaseBusy, async () => { await runLevelTakeTracking(); }),
+        () =>
+          runWhenMarketCycleIdle(isMarketCycleLeaseBusy, async () => {
+            await runLevelTakeTracking();
+          }),
       ).catch((err) => logger.warn({ err }, "level take tracking failed"));
     setTimeout(runLevelTakes, 150_000);
     setInterval(runLevelTakes, 10 * 60 * 1000);
@@ -4794,7 +4820,9 @@ app.listen(port, async (err) => {
           const { runSpotShadowCycle } = await import("./lib/spot-shadow.js");
           await runSpotShadowCycle();
         },
-      ).catch((err) => logger.warn({ err }, "spot shadow failed (non-critical)"));
+      ).catch((err) =>
+        logger.warn({ err }, "spot shadow failed (non-critical)"),
+      );
     setTimeout(runSpotShadow, 200_000);
     setInterval(runSpotShadow, 5 * 60 * 1000);
 
@@ -4817,7 +4845,9 @@ app.listen(port, async (err) => {
             }
           }, 60_000);
         })
-        .catch((err) => logger.warn({ err }, "recorder start failed (non-critical)"));
+        .catch((err) =>
+          logger.warn({ err }, "recorder start failed (non-critical)"),
+        );
     }, 10_000);
 
     // Fills historical OI/CVD/taker at the crossing time of Stealth arms
@@ -5001,7 +5031,9 @@ app.listen(port, async (err) => {
     // FastCycle watcher stopped (the whole CoinGlass budget goes to the restore). Remove it and republish
     // to trade again.
     if (restoreOnlyMode()) {
-      logger.warn("CAB_RESTORE_ONLY=1: scanner and watcher NOT started — restoring entry VSA/Wyckoff only");
+      logger.warn(
+        "CAB_RESTORE_ONLY=1: scanner and watcher NOT started — restoring entry VSA/Wyckoff only",
+      );
       startEntryReadingsRestoreLoop({ fast: true });
     } else {
       void startAfterRequestedStops();

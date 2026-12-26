@@ -1,4 +1,12 @@
-import { boolean, doublePrecision, integer, jsonb, pgTable, text, timestamp } from "drizzle-orm/pg-core";
+import {
+  boolean,
+  doublePrecision,
+  integer,
+  jsonb,
+  pgTable,
+  text,
+  timestamp,
+} from "drizzle-orm/pg-core";
 
 export const levelTakeTrackingTable = pgTable("level_take_tracking", {
   trackedId: integer("tracked_id").primaryKey(),
@@ -13,5 +21,7 @@ export const levelTakeTrackingTable = pgTable("level_take_tracking", {
   pnlAtFinal: doublePrecision("pnl_at_final"),
   peakPct: doublePrecision("peak_pct"),
   error: text("error"),
-  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp("updated_at", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
 });

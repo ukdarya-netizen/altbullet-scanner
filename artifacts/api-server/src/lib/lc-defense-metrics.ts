@@ -37,7 +37,13 @@ export function attachLcDefenseSignal(watchId: number, signalId: number): void {
   signalByWatch.set(watchId, signalId);
 }
 
-type Ohlc = { time: number; open: number; high: number; low: number; close: number };
+type Ohlc = {
+  time: number;
+  open: number;
+  high: number;
+  low: number;
+  close: number;
+};
 
 function r2(v: number | null | undefined): number | null {
   return v == null || !Number.isFinite(v) ? null : Math.round(v * 100) / 100;
@@ -49,8 +55,14 @@ function candleShape(c: Ohlc | undefined) {
   return {
     rangePct: r2((range / c.open) * 100),
     bodyPct: r2(((c.close - c.open) / c.open) * 100),
-    lowerWickOfRangePct: range > 0 ? r2(((Math.min(c.open, c.close) - c.low) / range) * 100) : null,
-    upperWickOfRangePct: range > 0 ? r2(((c.high - Math.max(c.open, c.close)) / range) * 100) : null,
+    lowerWickOfRangePct:
+      range > 0
+        ? r2(((Math.min(c.open, c.close) - c.low) / range) * 100)
+        : null,
+    upperWickOfRangePct:
+      range > 0
+        ? r2(((c.high - Math.max(c.open, c.close)) / range) * 100)
+        : null,
     closeLocationPct: range > 0 ? r2(((c.close - c.low) / range) * 100) : null,
   };
 }
@@ -68,13 +80,29 @@ export async function computeLcDefenseMetrics(input: {
   const bars = 120 + 2 * LUCY_LONG_BARS + 16; // 15m bars for the 120-bar 15m and 30m baselines
   const htfBars = LUCY_LONG_BARS + 8;
   const [fut, spot, liq, kl, fut1h, spot1h, fut4h, spot4h] = await Promise.all([
-    getAggFuturesTakerHistory(input.symbol, bars, { priority: "low", timeoutMs: 20_000 }).catch(() => null),
+    getAggFuturesTakerHistory(input.symbol, bars, {
+      priority: "low",
+      timeoutMs: 20_000,
+    }).catch(() => null),
     getAggSpotTakerHistory(input.symbol, bars).catch(() => null),
     getAggLiqHistory(input.symbol, "15m", 24).catch(() => null),
-    getKlinesRange(input.symbol, "15m", cascadeT - LUCY_LONG_BARS * M15, reboundT + M15).catch(() => null),
-    getAggFuturesTakerHistory(input.symbol, htfBars, { priority: "low", timeoutMs: 20_000, interval: "1h" }).catch(() => null),
+    getKlinesRange(
+      input.symbol,
+      "15m",
+      cascadeT - LUCY_LONG_BARS * M15,
+      reboundT + M15,
+    ).catch(() => null),
+    getAggFuturesTakerHistory(input.symbol, htfBars, {
+      priority: "low",
+      timeoutMs: 20_000,
+      interval: "1h",
+    }).catch(() => null),
     getAggSpotTakerHistory(input.symbol, htfBars, "1h").catch(() => null),
-    getAggFuturesTakerHistory(input.symbol, htfBars, { priority: "low", timeoutMs: 20_000, interval: "4h" }).catch(() => null),
+    getAggFuturesTakerHistory(input.symbol, htfBars, {
+      priority: "low",
+      timeoutMs: 20_000,
+      interval: "4h",
+    }).catch(() => null),
     getAggSpotTakerHistory(input.symbol, htfBars, "4h").catch(() => null),
   ]);
   const ms = (t: number) => (t < 1e12 ? t * 1000 : t);
@@ -82,7 +110,16 @@ export async function computeLcDefenseMetrics(input: {
   const spotMap = new Map((spot ?? []).map((r) => [ms(r.time), r]));
   const liqMap = new Map((liq ?? []).map((r) => [r.time, r]));
   const kMap = new Map<number, Ohlc>(
-    (kl ?? []).map((k) => [Number(k.time), { time: Number(k.time), open: Number(k.open), high: Number(k.high), low: Number(k.low), close: Number(k.close) }]),
+    (kl ?? []).map((k) => [
+      Number(k.time),
+      {
+        time: Number(k.time),
+        open: Number(k.open),
+        high: Number(k.high),
+        low: Number(k.low),
+        close: Number(k.close),
+      },
+    ]),
   );
   const total15 = (t: number): number | null => {
     const f = futMap.get(t);
@@ -100,10 +137,15 @@ export async function computeLcDefenseMetrics(input: {
     const series: number[] = [];
     for (let k = LUCY_LONG_BARS - 1; k >= 0; k--) {
       const v = total15(t - k * M15);
-      if (v == null) { series.length = 0; break; }
+      if (v == null) {
+        series.length = 0;
+        break;
+      }
       series.push(v);
     }
-    const mean = series.length ? series.reduce((a, b) => a + b, 0) / series.length : null;
+    const mean = series.length
+      ? series.reduce((a, b) => a + b, 0) / series.length
+      : null;
     // Volume per 1% of range vs its own 120-bar mean (absorption: big volume, small range).
     let absorption: number | null = null;
     if (series.length && shape?.rangePct && shape.rangePct > 0) {
@@ -111,9 +153,11 @@ export async function computeLcDefenseMetrics(input: {
       for (let k = LUCY_LONG_BARS - 1; k >= 0; k--) {
         const c = kMap.get(t - k * M15);
         const v = total15(t - k * M15);
-        if (c && v != null && c.open > 0 && c.high > c.low) per.push(v / (((c.high - c.low) / c.open) * 100));
+        if (c && v != null && c.open > 0 && c.high > c.low)
+          per.push(v / (((c.high - c.low) / c.open) * 100));
       }
-      const pm = per.length >= 3 ? per.reduce((a, b) => a + b, 0) / per.length : null;
+      const pm =
+        per.length >= 3 ? per.reduce((a, b) => a + b, 0) / per.length : null;
       if (pm && tot != null) absorption = tot / shape.rangePct / pm;
     }
     const buy = (f?.buy ?? 0) + (s?.buy ?? 0);
@@ -124,13 +168,20 @@ export async function computeLcDefenseMetrics(input: {
       time: new Date(t).toISOString(),
       ...(shape ?? {}),
       volumeUsd: tot != null ? Math.round(tot) : null,
-      lucyColour15m: series.length === LUCY_LONG_BARS ? lucyColour(series, series.length - 1) : null,
+      lucyColour15m:
+        series.length === LUCY_LONG_BARS
+          ? lucyColour(series, series.length - 1)
+          : null,
       volVsAvg120: mean && tot != null ? r2(tot / mean) : null,
       absorptionVsAvg120: r2(absorption),
       takerBuySharePct: buy + sell > 0 ? r2((buy / (buy + sell)) * 100) : null,
-      futTakerBuySharePct: f && f.buy + f.sell > 0 ? r2((f.buy / (f.buy + f.sell)) * 100) : null,
-      spotTakerBuySharePct: s && s.buy + s.sell > 0 ? r2((s.buy / (s.buy + s.sell)) * 100) : null,
-      spotSharePct: tot ? r2((((s?.buy ?? 0) + (s?.sell ?? 0)) / tot) * 100) : null,
+      futTakerBuySharePct:
+        f && f.buy + f.sell > 0 ? r2((f.buy / (f.buy + f.sell)) * 100) : null,
+      spotTakerBuySharePct:
+        s && s.buy + s.sell > 0 ? r2((s.buy / (s.buy + s.sell)) * 100) : null,
+      spotSharePct: tot
+        ? r2((((s?.buy ?? 0) + (s?.sell ?? 0)) / tot) * 100)
+        : null,
       liqLongUsd: l ? Math.round(l.longUsd) : null,
       liqShortUsd: l ? Math.round(l.shortUsd) : null,
       liqLongToVolumePct: l && tot ? r2((l.longUsd / tot) * 100) : null,
@@ -143,8 +194,14 @@ export async function computeLcDefenseMetrics(input: {
   for (const [t, s] of spotMap) spot15Total.set(t, s.buy + s.sell);
   const vsa30 = (t: number) => {
     const start = Math.floor(t / M30) * M30;
-    const v = fut15Total.size ? lucyVsa30m(fut15Total, spot15Total.size ? spot15Total : null, start) : null;
-    return { time: new Date(start).toISOString(), lucyColour30m: v?.colour ?? null, volVsAvg120: r2(v?.volAvg120 ?? null) };
+    const v = fut15Total.size
+      ? lucyVsa30m(fut15Total, spot15Total.size ? spot15Total : null, start)
+      : null;
+    return {
+      time: new Date(start).toISOString(),
+      lucyColour30m: v?.colour ?? null,
+      volVsAvg120: r2(v?.volAvg120 ?? null),
+    };
   };
 
   // Owner 2026-12-03: Lucy's VSA on 1h and 4h — the last bar of each that closed by the rebound candle close
@@ -162,7 +219,12 @@ export async function computeLcDefenseMetrics(input: {
     const series: number[] = [];
     for (let k = LUCY_LONG_BARS - 1; k >= 0; k--) {
       const fv = fMap.get(barOpen - k * size);
-      if (!(fv != null && fv > 0)) return { time: new Date(barOpen).toISOString(), lucyColour: null, volVsAvg120: null };
+      if (!(fv != null && fv > 0))
+        return {
+          time: new Date(barOpen).toISOString(),
+          lucyColour: null,
+          volVsAvg120: null,
+        };
       series.push(fv + (sMap.get(barOpen - k * size) ?? 0));
     }
     const mean = series.reduce((a, b) => a + b, 0) / series.length;
@@ -192,32 +254,58 @@ export async function computeLcDefenseMetrics(input: {
   for (let k = 3; k >= 0; k--) {
     const t = cascadeT - k * M15;
     const v = liqLong(t);
-    if (v != null && (peakBarUsd == null || v >= peakBarUsd)) { peakBarUsd = v; peakBarTime = t; }
+    if (v != null && (peakBarUsd == null || v >= peakBarUsd)) {
+      peakBarUsd = v;
+      peakBarTime = t;
+    }
   }
   let spikeHourUsd: number | null = null;
   for (let k = 3; k >= 0; k--) {
     const h = hourSum(cascadeT - k * M15);
-    if (h != null && (spikeHourUsd == null || h > spikeHourUsd)) spikeHourUsd = h;
+    if (h != null && (spikeHourUsd == null || h > spikeHourUsd))
+      spikeHourUsd = h;
   }
   const reboundLiq = liqLong(reboundT);
   const lastHour = hourSum(reboundT);
   const rb = kMap.get(reboundT);
   const btcRule = {
     peakBarLongLiqUsd: peakBarUsd != null ? Math.round(peakBarUsd) : null,
-    peakBarTime: peakBarTime != null ? new Date(peakBarTime).toISOString() : null,
+    peakBarTime:
+      peakBarTime != null ? new Date(peakBarTime).toISOString() : null,
     spikeHourLongLiqUsd: spikeHourUsd != null ? Math.round(spikeHourUsd) : null,
-    reboundLongLiqToPeakBarPct: reboundLiq != null && peakBarUsd ? r2((reboundLiq / peakBarUsd) * 100) : null,
-    lastHourLongLiqToSpikeHourPct: lastHour != null && spikeHourUsd ? r2((lastHour / spikeHourUsd) * 100) : null,
-    barsSincePeakBar: peakBarTime != null ? Math.round((reboundT - peakBarTime) / M15) : null,
-    reboundLowerWickOfPricePct: rb && rb.close > 0 ? r2(((Math.min(rb.open, rb.close) - rb.low) / rb.close) * 100) : null,
-    reboundCloseLocationPct: rb && rb.high > rb.low ? r2(((rb.close - rb.low) / (rb.high - rb.low)) * 100) : null,
+    reboundLongLiqToPeakBarPct:
+      reboundLiq != null && peakBarUsd
+        ? r2((reboundLiq / peakBarUsd) * 100)
+        : null,
+    lastHourLongLiqToSpikeHourPct:
+      lastHour != null && spikeHourUsd
+        ? r2((lastHour / spikeHourUsd) * 100)
+        : null,
+    barsSincePeakBar:
+      peakBarTime != null ? Math.round((reboundT - peakBarTime) / M15) : null,
+    reboundLowerWickOfPricePct:
+      rb && rb.close > 0
+        ? r2(((Math.min(rb.open, rb.close) - rb.low) / rb.close) * 100)
+        : null,
+    reboundCloseLocationPct:
+      rb && rb.high > rb.low
+        ? r2(((rb.close - rb.low) / (rb.high - rb.low)) * 100)
+        : null,
   };
 
   const ob = input.orderBook;
   return {
     v: 2,
     computedAt: new Date().toISOString(),
-    dataMissing: [!fut && "futures_taker", !spot && "spot_taker", !liq && "liquidations", !kl && "candles", !ob && "order_book", !fut1h && "futures_taker_1h", !fut4h && "futures_taker_4h"].filter(Boolean),
+    dataMissing: [
+      !fut && "futures_taker",
+      !spot && "spot_taker",
+      !liq && "liquidations",
+      !kl && "candles",
+      !ob && "order_book",
+      !fut1h && "futures_taker_1h",
+      !fut4h && "futures_taker_4h",
+    ].filter(Boolean),
     candles15m: [
       perCandle("minus2", cascadeT - 2 * M15),
       perCandle("minus1", cascadeT - M15),
@@ -225,7 +313,10 @@ export async function computeLcDefenseMetrics(input: {
       perCandle("rebound", reboundT),
     ],
     candles30m: { cascade: vsa30(cascadeT), rebound: vsa30(reboundT) },
-    lucyAtDecision: { "1h": lucyHtf("1h", fut1h, spot1h), "4h": lucyHtf("4h", fut4h, spot4h) },
+    lucyAtDecision: {
+      "1h": lucyHtf("1h", fut1h, spot1h),
+      "4h": lucyHtf("4h", fut4h, spot4h),
+    },
     btcRule,
     // Owner 2026-12-20: order book of every reachable exchange (book/metrics.ts) instead of the BingX 100-level OB.
     orderBookAtDecision: ob ?? null,
@@ -248,7 +339,9 @@ export function scheduleLcDefenseMetrics(input: {
   done.add(input.watchId);
   if (done.size > 20_000) done.clear();
   void (async () => {
-    const orderBook = await getBookSnapshot(input.symbol, 3_000).full.catch(() => null);
+    const orderBook = await getBookSnapshot(input.symbol, 3_000).full.catch(
+      () => null,
+    );
     const detStart = Math.floor(input.detectedAt / M15) * M15;
     const reboundClose = (input.cascadeCandleTime ?? detStart) + 2 * M15;
     const wait = Math.max(0, reboundClose + SETTLE_MS - Date.now());
@@ -267,5 +360,10 @@ export function scheduleLcDefenseMetrics(input: {
            SET decision_metrics = COALESCE(decision_metrics, '{}'::jsonb) || jsonb_build_object('lcDefense', ${json}::jsonb)
          WHERE signal_id = ${signalId} AND sentiment_key = 'liquidation_cascade'`);
     }
-  })().catch((err) => logger.warn({ err, watchId: input.watchId, symbol: input.symbol }, "LC defense metrics failed"));
+  })().catch((err) =>
+    logger.warn(
+      { err, watchId: input.watchId, symbol: input.symbol },
+      "LC defense metrics failed",
+    ),
+  );
 }

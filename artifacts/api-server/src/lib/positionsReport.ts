@@ -1,8 +1,6 @@
 import { db, trackedSignalsTable } from "@workspace/db";
 import type { TrackedSignal } from "@workspace/db";
 import { inArray, gte, lt, and } from "drizzle-orm";
-import { getFutureTickers } from "./bingx.js";
-import { logger } from "./logger.js";
 import { getPatternTgLabel } from "./pattern-labels.js";
 import {
   getBuStopTakePct,
@@ -12,7 +10,6 @@ import {
   formatDailyPnlLine,
   type RawPnlRow,
 } from "./raw-pnl.js";
-import { formatOpenPositionLines } from "./watcher-formatters.js";
 import { telegramReportPlainText } from "./telegram-html.js";
 import {
   isStatisticsExcludedSymbol,
@@ -33,10 +30,6 @@ export function getDubaiMonthStart(now = new Date()): Date {
 }
 
 // Изображение, прикладываемое к сообщению об открытых позициях (все точки отправки).
-const POSITIONS_IMG = new URL(
-  "../assets/active_trades.png",
-  import.meta.url,
-).pathname;
 
 // ── Format helpers ─────────────────────────────────────────────────────────────
 
@@ -72,7 +65,10 @@ function fmtDateRange(from: Date, to: Date): string {
   return `${from.toLocaleDateString("ru-RU", opts)}–${to.toLocaleDateString("ru-RU", opts)}`;
 }
 
-function patLabel(sentimentKey: string | null | undefined, entrySource?: string | null): string {
+function patLabel(
+  sentimentKey: string | null | undefined,
+  entrySource?: string | null,
+): string {
   if (!sentimentKey) return "";
   return ` [${getPatternTgLabel(sentimentKey, entrySource)}]`;
 }
@@ -83,7 +79,10 @@ function aggregatePnl(rows: readonly TrackedSignal[]): string {
 
 // ── Closed-trade details (owner 2026-11-29: reports list only closed positions, each with all details) ──
 
-const CLOSED_SECTIONS: ReadonlyArray<{ statuses: readonly string[]; title: string }> = [
+const CLOSED_SECTIONS: ReadonlyArray<{
+  statuses: readonly string[];
+  title: string;
+}> = [
   { statuses: ["profit"], title: "✅ Профит" },
   { statuses: ["bu_stop", "breakeven"], title: "🛡 Б/У" },
   { statuses: ["stop_loss"], title: "❌ Стоп-лосс" },
@@ -104,7 +103,9 @@ function fmtHeld(s: TrackedSignal): string {
 
 /** One closed position: coin, pattern, entry → exit, PnL, peak, B.U. milestone, time in trade. */
 export function formatClosedTradeLine(s: TrackedSignal): string {
-  const parts: string[] = [`• <b>${s.symbol.replace("-USDT", "")}</b>${patLabel(s.sentimentKey, (s as { entrySource?: string | null }).entrySource)}`];
+  const parts: string[] = [
+    `• <b>${s.symbol.replace("-USDT", "")}</b>${patLabel(s.sentimentKey, (s as { entrySource?: string | null }).entrySource)}`,
+  ];
   if (s.entryPrice) {
     parts.push(
       s.exitPrice != null
@@ -115,7 +116,9 @@ export function formatClosedTradeLine(s: TrackedSignal): string {
   const pnl = normalizeClosedPnlPercent(s.status, s.pnlPercent, s.sentimentKey);
   if (pnl != null) parts.push(`PnL ${fmtPct(pnl)}`);
   if (s.peakPrice != null && s.entryPrice) {
-    parts.push(`пик ${fmtPct(((s.peakPrice - s.entryPrice) / s.entryPrice) * 100)}`);
+    parts.push(
+      `пик ${fmtPct(((s.peakPrice - s.entryPrice) / s.entryPrice) * 100)}`,
+    );
   }
   const take = getBuStopTakePct(s.status, s.lastMilestone);
   if (take != null) parts.push(`Б/У после +${take}%`);
@@ -125,7 +128,9 @@ export function formatClosedTradeLine(s: TrackedSignal): string {
 }
 
 /** Every closed position, grouped by outcome, each group with its count and PnL. No open positions. */
-export function formatClosedTradeSections(rows: readonly TrackedSignal[]): string[] {
+export function formatClosedTradeSections(
+  rows: readonly TrackedSignal[],
+): string[] {
   const lines: string[] = [];
   for (const sec of CLOSED_SECTIONS) {
     const group = rows
@@ -136,11 +141,15 @@ export function formatClosedTradeSections(rows: readonly TrackedSignal[]): strin
       )
       .sort(
         (a, b) =>
-          (normalizeClosedPnlPercent(b.status, b.pnlPercent, b.sentimentKey) ?? 0) -
-          (normalizeClosedPnlPercent(a.status, a.pnlPercent, a.sentimentKey) ?? 0),
+          (normalizeClosedPnlPercent(b.status, b.pnlPercent, b.sentimentKey) ??
+            0) -
+          (normalizeClosedPnlPercent(a.status, a.pnlPercent, a.sentimentKey) ??
+            0),
       );
     if (group.length === 0) continue;
-    lines.push(`<b>${sec.title} — ${group.length}</b> | PnL: ${aggregatePnl(group)}`);
+    lines.push(
+      `<b>${sec.title} — ${group.length}</b> | PnL: ${aggregatePnl(group)}`,
+    );
     for (const s of group) lines.push(formatClosedTradeLine(s));
     lines.push(``);
   }
@@ -251,12 +260,20 @@ export async function buildDailyReport(): Promise<string> {
 }
 
 /** Watcher daily report body (scheduled 22:00 Samara): closed positions of the Samara day only. */
-export function formatDailyClosedReport(closedRows: readonly TrackedSignal[], dateLabel: string): string[] {
+export function formatDailyClosedReport(
+  closedRows: readonly TrackedSignal[],
+  dateLabel: string,
+): string[] {
   const visibleRows = closedRows.filter(
     (row) => !isStatisticsExcludedSymbol(row.symbol),
   );
-  const lines: string[] = [`📊 <b>DAILY REPORT — AltBullet Watcher</b>`, `<i>${dateLabel}</i>`, ``];
-  if (visibleRows.length === 0) lines.push(`Закрытых сделок за этот период нет.`, ``);
+  const lines: string[] = [
+    `📊 <b>DAILY REPORT — AltBullet Watcher</b>`,
+    `<i>${dateLabel}</i>`,
+    ``,
+  ];
+  if (visibleRows.length === 0)
+    lines.push(`Закрытых сделок за этот период нет.`, ``);
   else lines.push(...formatClosedTradeSections(visibleRows));
   return lines;
 }
@@ -289,9 +306,10 @@ export function formatPeriodReport(
     hashtags: string;
   },
 ): string {
-  const closed = rows.filter((s) =>
-    !isStatisticsExcludedSymbol(s.symbol) &&
-    (PERIOD_CLOSED_STATUSES as readonly string[]).includes(s.status),
+  const closed = rows.filter(
+    (s) =>
+      !isStatisticsExcludedSymbol(s.symbol) &&
+      (PERIOD_CLOSED_STATUSES as readonly string[]).includes(s.status),
   );
   const lines: string[] = [
     `📊 <b>${opts.title}</b> — <i>${opts.period}</i>`,

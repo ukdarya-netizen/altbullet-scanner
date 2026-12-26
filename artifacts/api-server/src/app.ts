@@ -4,7 +4,10 @@ import pinoHttp from "pino-http";
 import router from "./routes";
 import { logger } from "./lib/logger";
 import { requireDashboardAccess } from "./middleware/dashboardAccess.js";
-import { bruteForceGuard, securityAuditMiddleware } from "./lib/security-monitor.js";
+import {
+  bruteForceGuard,
+  securityAuditMiddleware,
+} from "./lib/security-monitor.js";
 import tradingPositionSyncRouter from "./routes/trading-position-sync.js";
 import tradingStrategyReportRouter from "./routes/trading-strategy-report.js";
 import { tradingCommandAcksRouter } from "./routes/trading-commands.js";

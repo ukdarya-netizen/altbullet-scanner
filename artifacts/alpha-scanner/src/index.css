@@ -138,14 +138,28 @@
     /* Numbers keep their width in tables after leaving the all-mono font. */
     font-variant-numeric: tabular-nums;
     background-image:
-      radial-gradient(60rem 36rem at 0% -10%, hsl(272 92% 60% / 0.13), transparent 60%),
-      radial-gradient(50rem 30rem at 100% 110%, hsl(186 95% 50% / 0.10), transparent 60%),
+      radial-gradient(
+        60rem 36rem at 0% -10%,
+        hsl(272 92% 60% / 0.13),
+        transparent 60%
+      ),
+      radial-gradient(
+        50rem 30rem at 100% 110%,
+        hsl(186 95% 50% / 0.1),
+        transparent 60%
+      ),
       linear-gradient(hsl(258 40% 30% / 0.07) 1px, transparent 1px),
       linear-gradient(90deg, hsl(258 40% 30% / 0.07) 1px, transparent 1px);
-    background-size: auto, auto, 32px 32px, 32px 32px;
+    background-size:
+      auto,
+      auto,
+      32px 32px,
+      32px 32px;
     background-attachment: fixed;
   }
-  h1, h2, h3 {
+  h1,
+  h2,
+  h3 {
     letter-spacing: 0.01em;
   }
 }
@@ -175,7 +189,12 @@
   }
   /* Thin violet→cyan neon edge used for the header bar and active items. */
   .neon-edge {
-    border-image: linear-gradient(90deg, hsl(var(--neon-violet)), hsl(var(--neon-cyan))) 1;
+    border-image: linear-gradient(
+        90deg,
+        hsl(var(--neon-violet)),
+        hsl(var(--neon-cyan))
+      )
+      1;
   }
 }
 

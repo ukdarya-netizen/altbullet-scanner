@@ -4,7 +4,10 @@ import { db } from "@workspace/db";
 import { sql } from "drizzle-orm";
 import { logger } from "../lib/logger.js";
 import { requireDashboardOwner } from "../middleware/dashboardAccess.js";
-import { ensureStealthLiveSchema, BY_EX_FIELDS } from "../lib/stealth-live/store.js";
+import {
+  ensureStealthLiveSchema,
+  BY_EX_FIELDS,
+} from "../lib/stealth-live/store.js";
 import { recorderStatus } from "../lib/recorder/parent.js";
 import { TH } from "../lib/stealth-live/detect.js";
 
@@ -18,7 +21,10 @@ type Rows = { rows: Record<string, unknown>[] };
 router.get("/stealth-live", requireDashboardOwner, async (req, res) => {
   try {
     await ensureStealthLiveSchema();
-    const limit = Math.min(Math.max(parseInt(String(req.query.limit ?? "2000")) || 2000, 1), 10000);
+    const limit = Math.min(
+      Math.max(parseInt(String(req.query.limit ?? "2000")) || 2000, 1),
+      10000,
+    );
     const r = (await db.execute(sql`
       SELECT id, coin, layer, branch, minute_at, detected_at, entry_price, status, last_price, last_at, peak_price, peak_at,
         min_price, min_at, firsts, done_at, window_saved,
@@ -28,7 +34,12 @@ router.get("/stealth-live", requireDashboardOwner, async (req, res) => {
         metrics->'secondsIntoMinute' AS sec, metrics->>'direction' AS direction, metrics->'checks' AS checks
       FROM stealth_live_signals ORDER BY minute_at DESC LIMIT ${limit}`)) as unknown as Rows;
     const rec = await recorderStatus();
-    res.json({ status: rec.status ?? { recorderDown: true }, recorder: rec.process, thresholds: TH, rows: r.rows });
+    res.json({
+      status: rec.status ?? { recorderDown: true },
+      recorder: rec.process,
+      thresholds: TH,
+      rows: r.rows,
+    });
   } catch (err) {
     logger.error({ err }, "GET /stealth-live failed");
     res.status(500).json({ error: "stealth_live_failed" });
@@ -44,7 +55,9 @@ router.get("/stealth-live/:id", requireDashboardOwner, async (req, res) => {
       res.status(400).json({ error: "bad_id" });
       return;
     }
-    const s = (await db.execute(sql`SELECT * FROM stealth_live_signals WHERE id = ${id}`)) as unknown as Rows;
+    const s = (await db.execute(
+      sql`SELECT * FROM stealth_live_signals WHERE id = ${id}`,
+    )) as unknown as Rows;
     const row = s.rows[0];
     if (!row) {
       res.status(404).json({ error: "not_found" });
@@ -53,17 +66,28 @@ router.get("/stealth-live/:id", requireDashboardOwner, async (req, res) => {
     const t = new Date(row.minute_at as string).getTime();
     const from = new Date(t - 60 * 60_000).toISOString();
     const to = new Date(t + 60 * 60_000).toISOString();
-    let minutes = ((await db.execute(sql`
+    let minutes = (
+      (await db.execute(sql`
       SELECT * FROM stealth_live_minutes WHERE coin = ${row.coin as string} AND minute_at BETWEEN ${from}::timestamptz AND ${to}::timestamptz
-      ORDER BY minute_at, market`)) as unknown as Rows).rows;
-    let book = ((await db.execute(sql`
+      ORDER BY minute_at, market`)) as unknown as Rows
+    ).rows;
+    let book = (
+      (await db.execute(sql`
       SELECT * FROM stealth_live_book_minutes WHERE coin = ${row.coin as string} AND minute_at BETWEEN ${from}::timestamptz AND ${to}::timestamptz
-      ORDER BY minute_at, market, ex`)) as unknown as Rows).rows;
+      ORDER BY minute_at, market, ex`)) as unknown as Rows
+    ).rows;
     if (minutes.length === 0) {
-      const w = (await db.execute(sql`SELECT data FROM stealth_live_windows WHERE signal_id = ${id}`)) as unknown as Rows;
+      const w = (await db.execute(
+        sql`SELECT data FROM stealth_live_windows WHERE signal_id = ${id}`,
+      )) as unknown as Rows;
       const data = w.rows[0]?.data;
       if (data) {
-        const j = JSON.parse(gunzipSync(Buffer.from(data as Buffer)).toString("utf8")) as { minutes: Record<string, unknown>[]; book: Record<string, unknown>[] };
+        const j = JSON.parse(
+          gunzipSync(Buffer.from(data as Buffer)).toString("utf8"),
+        ) as {
+          minutes: Record<string, unknown>[];
+          book: Record<string, unknown>[];
+        };
         const inRange = (x: Record<string, unknown>) => {
           const ms = new Date(x.minute_at as string).getTime();
           return ms >= t - 3_600_000 && ms <= t + 3_600_000;

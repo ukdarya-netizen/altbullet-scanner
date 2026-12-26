@@ -63,7 +63,8 @@ export function gzipCollector() {
 }
 
 export const line = (r: Record<string, unknown>) =>
-  JSON.stringify(r, (_k, v) => (typeof v === "bigint" ? v.toString() : v)) + "\n";
+  JSON.stringify(r, (_k, v) => (typeof v === "bigint" ? v.toString() : v)) +
+  "\n";
 
 async function exportRange(
   table: string,
@@ -84,42 +85,70 @@ async function exportRange(
     await gz.write(chunk);
   }
   const content = await gz.end();
-  return { content: rows > 0 ? content : null, rows, sql: `${sqlText} — every minute of the window` };
+  return {
+    content: rows > 0 ? content : null,
+    rows,
+    sql: `${sqlText} — every minute of the window`,
+  };
 }
 
 /** One commit on the data branch; the branch is created orphan (data only) the first time. Retries a moved ref. */
-export async function pushFiles(files: { path: string; content: Buffer }[], message: string): Promise<string> {
+export async function pushFiles(
+  files: { path: string; content: Buffer }[],
+  message: string,
+): Promise<string> {
   const repo = archiveRepo();
   const branch = BRANCH();
   const blobs: { path: string; mode: string; type: string; sha: string }[] = [];
   for (const f of files) {
     const blob = await gh(`/repos/${repo}/git/blobs`, {
       method: "POST",
-      body: JSON.stringify({ content: f.content.toString("base64"), encoding: "base64" }),
+      body: JSON.stringify({
+        content: f.content.toString("base64"),
+        encoding: "base64",
+      }),
     });
     blobs.push({ path: f.path, mode: "100644", type: "blob", sha: blob.sha });
   }
   for (let attempt = 0; ; attempt++) {
     let parent: string | null = null;
     try {
-      parent = (await gh(`/repos/${repo}/git/ref/heads/${branch}`)).object.sha as string;
+      parent = (await gh(`/repos/${repo}/git/ref/heads/${branch}`)).object
+        .sha as string;
     } catch (err) {
       if (!String((err as Error)?.message ?? err).includes(": 404 ")) throw err;
     }
-    const baseTree = parent ? ((await gh(`/repos/${repo}/git/commits/${parent}`)).tree.sha as string) : undefined;
+    const baseTree = parent
+      ? ((await gh(`/repos/${repo}/git/commits/${parent}`)).tree.sha as string)
+      : undefined;
     const tree = await gh(`/repos/${repo}/git/trees`, {
       method: "POST",
-      body: JSON.stringify(baseTree ? { base_tree: baseTree, tree: blobs } : { tree: blobs }),
+      body: JSON.stringify(
+        baseTree ? { base_tree: baseTree, tree: blobs } : { tree: blobs },
+      ),
     });
     const commit = await gh(`/repos/${repo}/git/commits`, {
       method: "POST",
-      body: JSON.stringify({ message, tree: tree.sha, parents: parent ? [parent] : [] }),
+      body: JSON.stringify({
+        message,
+        tree: tree.sha,
+        parents: parent ? [parent] : [],
+      }),
     });
     try {
       if (parent) {
-        await gh(`/repos/${repo}/git/refs/heads/${branch}`, { method: "PATCH", body: JSON.stringify({ sha: commit.sha, force: false }) });
+        await gh(`/repos/${repo}/git/refs/heads/${branch}`, {
+          method: "PATCH",
+          body: JSON.stringify({ sha: commit.sha, force: false }),
+        });
       } else {
-        await gh(`/repos/${repo}/git/refs`, { method: "POST", body: JSON.stringify({ ref: `refs/heads/${branch}`, sha: commit.sha }) });
+        await gh(`/repos/${repo}/git/refs`, {
+          method: "POST",
+          body: JSON.stringify({
+            ref: `refs/heads/${branch}`,
+            sha: commit.sha,
+          }),
+        });
       }
       return commit.sha as string;
     } catch (err) {
@@ -134,17 +163,34 @@ export async function pushFiles(files: { path: string; content: Buffer }[], mess
  * died mid-export) is taken over, so a crash never loses an hour.
  */
 export async function claim(marker: string): Promise<boolean> {
-  const done = await pool.query(`SELECT 1 FROM neon_recalc_markers WHERE name = $1`, [`${marker}:done`]);
+  const done = await pool.query(
+    `SELECT 1 FROM neon_recalc_markers WHERE name = $1`,
+    [`${marker}:done`],
+  );
   if ((done.rowCount ?? 0) > 0) return false;
-  await pool.query(`DELETE FROM neon_recalc_markers WHERE name = $1 AND applied_at < now() - interval '30 minutes'`, [marker]);
-  const r = await pool.query(`INSERT INTO neon_recalc_markers (name) VALUES ($1) ON CONFLICT (name) DO NOTHING`, [marker]);
+  await pool.query(
+    `DELETE FROM neon_recalc_markers WHERE name = $1 AND applied_at < now() - interval '30 minutes'`,
+    [marker],
+  );
+  const r = await pool.query(
+    `INSERT INTO neon_recalc_markers (name) VALUES ($1) ON CONFLICT (name) DO NOTHING`,
+    [marker],
+  );
   return (r.rowCount ?? 0) > 0;
 }
 export const finish = (marker: string) =>
-  pool.query(`INSERT INTO neon_recalc_markers (name) VALUES ($1) ON CONFLICT (name) DO NOTHING`, [`${marker}:done`]);
-export const release = (marker: string) => pool.query(`DELETE FROM neon_recalc_markers WHERE name = $1`, [marker]).catch(() => null);
+  pool.query(
+    `INSERT INTO neon_recalc_markers (name) VALUES ($1) ON CONFLICT (name) DO NOTHING`,
+    [`${marker}:done`],
+  );
+export const release = (marker: string) =>
+  pool
+    .query(`DELETE FROM neon_recalc_markers WHERE name = $1`, [marker])
+    .catch(() => null);
 
-async function exportHour(hourStart: number): Promise<{ commit: string; rows: Record<string, number> }> {
+async function exportHour(
+  hourStart: number,
+): Promise<{ commit: string; rows: Record<string, number> }> {
   const { day, hour } = dubaiLabel(hourStart);
   const dir = `${PREFIX}/${day}/${hour}`;
   const files: { path: string; content: Buffer }[] = [];
@@ -154,23 +200,39 @@ async function exportHour(hourStart: number): Promise<{ commit: string; rows: Re
     // Bybit minutes rebuilt next day from Bybit's archive go to cab-live/bybit-archive (they are not there yet).
     // Large orders that ended (written next day for the day before) go to cab-live/large-orders.
     const extra =
-      table === "stealth_live_book_minutes" ? ` AND COALESCE(extra->>'via', '') NOT IN ('bybit-archive', 'coinglass-llo-ended')` : "";
+      table === "stealth_live_book_minutes"
+        ? ` AND COALESCE(extra->>'via', '') NOT IN ('bybit-archive', 'coinglass-llo-ended')`
+        : "";
     const r = await exportRange(table, hourStart, hourStart + HOUR, extra);
     rows[table] = r.rows;
-    tables[table] = { rows: r.rows, sql: r.sql, file: r.content ? `${table}.jsonl.gz` : null };
-    if (r.content) files.push({ path: `${dir}/${table}.jsonl.gz`, content: r.content });
+    tables[table] = {
+      rows: r.rows,
+      sql: r.sql,
+      file: r.content ? `${table}.jsonl.gz` : null,
+    };
+    if (r.content)
+      files.push({ path: `${dir}/${table}.jsonl.gz`, content: r.content });
   }
   const manifest = {
     bot: "cab",
     dubaiDay: day,
     dubaiHour: hour,
-    windowUtc: [new Date(hourStart).toISOString(), new Date(hourStart + HOUR).toISOString()],
+    windowUtc: [
+      new Date(hourStart).toISOString(),
+      new Date(hourStart + HOUR).toISOString(),
+    ],
     exportedAt: new Date().toISOString(),
     note: "by_ex field order: n, buy_usd, sell_usd, max_trade_usd, big_buy_n, big_buy_usd, big_sell_n, big_sell_usd, close",
     tables,
   };
-  files.push({ path: `${dir}/manifest.json`, content: Buffer.from(JSON.stringify(manifest, null, 2)) });
-  const commit = await pushFiles(files, `cab-live ${day} ${hour}:00 Dubai: ${Object.values(rows).reduce((a, b) => a + b, 0)} rows`);
+  files.push({
+    path: `${dir}/manifest.json`,
+    content: Buffer.from(JSON.stringify(manifest, null, 2)),
+  });
+  const commit = await pushFiles(
+    files,
+    `cab-live ${day} ${hour}:00 Dubai: ${Object.values(rows).reduce((a, b) => a + b, 0)} rows`,
+  );
   return { commit, rows };
 }
 
@@ -179,7 +241,11 @@ async function exportHour(hourStart: number): Promise<{ commit: string; rows: Re
  * 06:20 UTC) → cab-live/bybit-archive/<day>.jsonl.gz; large orders that ended (stealth-live/llo.ts, after its
  * `llo_day:<day>:done` marker) → cab-live/large-orders/<day>.jsonl.gz.
  */
-async function exportNextDay(dayStartUtc: number, via: "bybit-archive" | "coinglass-llo-ended", folder: string): Promise<{ commit: string | null; rows: number }> {
+async function exportNextDay(
+  dayStartUtc: number,
+  via: "bybit-archive" | "coinglass-llo-ended",
+  folder: string,
+): Promise<{ commit: string | null; rows: number }> {
   const label = new Date(dayStartUtc).toISOString().slice(0, 10);
   const gz = gzipCollector();
   let rows = 0;
@@ -212,9 +278,15 @@ let running = false;
 
 export async function runLiveArchive(now = Date.now()): Promise<void> {
   if (running) return;
-  if (process.env.REPLIT_DEPLOYMENT !== "1" && process.env.NODE_ENV !== "production") return;
+  if (
+    process.env.REPLIT_DEPLOYMENT !== "1" &&
+    process.env.NODE_ENV !== "production"
+  )
+    return;
   if (!(await archiveToken())) {
-    logger.warn("Live archive: no GitHub access (Replit GitHub connection / token) — skipped");
+    logger.warn(
+      "Live archive: no GitHub access (Replit GitHub connection / token) — skipped",
+    );
     return;
   }
   running = true;
@@ -224,7 +296,11 @@ export async function runLiveArchive(now = Date.now()): Promise<void> {
     );
     const lastReady = Math.floor((now - READY_AFTER_MS) / HOUR) * HOUR;
     let done = 0;
-    for (let h = lastReady - (BACK_HOURS - 1) * HOUR; h <= lastReady && done < CATCHUP_HOURS; h += HOUR) {
+    for (
+      let h = lastReady - (BACK_HOURS - 1) * HOUR;
+      h <= lastReady && done < CATCHUP_HOURS;
+      h += HOUR
+    ) {
       const marker = `live_archive:hour:${new Date(h).toISOString()}`;
       if (!(await claim(marker))) continue;
       done++;
@@ -232,10 +308,16 @@ export async function runLiveArchive(now = Date.now()): Promise<void> {
       try {
         const r = await exportHour(h);
         await finish(marker);
-        logger.info({ hourUtc: new Date(h).toISOString(), ...r, ms: Date.now() - t0 }, "Live archive: hour pushed to GitHub");
+        logger.info(
+          { hourUtc: new Date(h).toISOString(), ...r, ms: Date.now() - t0 },
+          "Live archive: hour pushed to GitHub",
+        );
       } catch (err) {
         await release(marker);
-        logger.error({ err, hourUtc: new Date(h).toISOString() }, "Live archive: hour failed (will retry)");
+        logger.error(
+          { err, hourUtc: new Date(h).toISOString() },
+          "Live archive: hour failed (will retry)",
+        );
         return;
       }
     }
@@ -243,25 +325,50 @@ export async function runLiveArchive(now = Date.now()): Promise<void> {
     // Large orders of D: once llo.ts marked the day done (from 01:00 UTC of D+1, one coin a minute).
     const todayUtc = Math.floor(now / DAY) * DAY;
     // Owner 2026-12-25: up to 5 days back, so a Bybit day rebuilt late (its rows are kept 7 days) is still exported.
-    for (const d of [todayUtc - 5 * DAY, todayUtc - 4 * DAY, todayUtc - 3 * DAY, todayUtc - 2 * DAY, todayUtc - DAY]) {
+    for (const d of [
+      todayUtc - 5 * DAY,
+      todayUtc - 4 * DAY,
+      todayUtc - 3 * DAY,
+      todayUtc - 2 * DAY,
+      todayUtc - DAY,
+    ]) {
       const label = new Date(d).toISOString().slice(0, 10);
-      const jobs: { via: "bybit-archive" | "coinglass-llo-ended"; folder: string; ready: boolean }[] = [
+      const jobs: {
+        via: "bybit-archive" | "coinglass-llo-ended";
+        folder: string;
+        ready: boolean;
+      }[] = [
         {
           via: "bybit-archive",
           folder: "bybit-archive",
-          ready: ((await pool.query(`SELECT 1 FROM neon_recalc_markers WHERE name = $1`, [`bybit_archive_night:${label}:done`])).rowCount ?? 0) > 0,
+          ready:
+            ((
+              await pool.query(
+                `SELECT 1 FROM neon_recalc_markers WHERE name = $1`,
+                [`bybit_archive_night:${label}:done`],
+              )
+            ).rowCount ?? 0) > 0,
         },
         {
           via: "coinglass-llo-ended",
           folder: "large-orders",
-          ready: ((await pool.query(`SELECT 1 FROM neon_recalc_markers WHERE name = $1`, [`llo_day:${label}:done`])).rowCount ?? 0) > 0,
+          ready:
+            ((
+              await pool.query(
+                `SELECT 1 FROM neon_recalc_markers WHERE name = $1`,
+                [`llo_day:${label}:done`],
+              )
+            ).rowCount ?? 0) > 0,
         },
       ];
       for (const job of jobs) {
         if (!job.ready) continue;
         // Owner 2026-12-25: «v2» — the 23.12 Bybit file was marked done with 0 rows (the night archive had failed);
         // an empty Bybit day is now retried on the next run instead of being closed.
-        const marker = job.folder === "bybit-archive" ? `live_archive:bybit-archive-v2:${label}` : `live_archive:${job.folder}:${label}`;
+        const marker =
+          job.folder === "bybit-archive"
+            ? `live_archive:bybit-archive-v2:${label}`
+            : `live_archive:${job.folder}:${label}`;
         if (!(await claim(marker))) continue;
         try {
           const r = await exportNextDay(d, job.via, job.folder);
@@ -270,10 +377,16 @@ export async function runLiveArchive(now = Date.now()): Promise<void> {
             continue;
           }
           await finish(marker);
-          logger.info({ dayUtc: label, folder: job.folder, ...r }, "Live archive: next-day rows pushed");
+          logger.info(
+            { dayUtc: label, folder: job.folder, ...r },
+            "Live archive: next-day rows pushed",
+          );
         } catch (err) {
           await release(marker);
-          logger.error({ err, folder: job.folder }, "Live archive: next-day rows failed (will retry)");
+          logger.error(
+            { err, folder: job.folder },
+            "Live archive: next-day rows failed (will retry)",
+          );
         }
       }
     }

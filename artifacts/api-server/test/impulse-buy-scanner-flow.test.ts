@@ -335,7 +335,11 @@ test("small body and weak close are telemetry, not rejection reasons", () => {
 });
 
 test("2026-10-27 quality gate: OI30m >= 0.26% and long liquidations 24h >= $47k", () => {
-  assert.equal(evaluateImpulseBuy({ ...passingInput, oi30m: 0.26, longLiq24hUsd: 47_000 }).passes, true);
+  assert.equal(
+    evaluateImpulseBuy({ ...passingInput, oi30m: 0.26, longLiq24hUsd: 47_000 })
+      .passes,
+    true,
+  );
   const lowOi = evaluateImpulseBuy({ ...passingInput, oi30m: 0.25 });
   assert.equal(lowOi.passes, false);
   assert.ok(lowOi.rejectReasons.includes("oi30m_below_0_26pct"));
@@ -348,6 +352,9 @@ test("2026-10-27 quality gate: OI30m >= 0.26% and long liquidations 24h >= $47k"
 });
 
 test("scanner passes decision-time long liquidations 24h into Impulse Buy", () => {
-  const source = readFileSync(resolve(process.cwd(), "src/lib/scanner.ts"), "utf8");
+  const source = readFileSync(
+    resolve(process.cwd(), "src/lib/scanner.ts"),
+    "utf8",
+  );
   assert.match(source, /longLiq24hUsd: _impulseLongLiq24h/);
 });

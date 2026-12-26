@@ -10,7 +10,9 @@ export const IMPULSE_RUNNER_POLICY_VERSION = "impulse_runner_v1" as const;
  * whose canonical P&L is the runner alone).
  */
 export const STEALTH_RUNNER_POLICY_VERSION = "stealth_runner_v1" as const;
-export type RunnerPolicyVersion = typeof IMPULSE_RUNNER_POLICY_VERSION | typeof STEALTH_RUNNER_POLICY_VERSION;
+export type RunnerPolicyVersion =
+  | typeof IMPULSE_RUNNER_POLICY_VERSION
+  | typeof STEALTH_RUNNER_POLICY_VERSION;
 export const STEALTH_RUNNER_CORE_WEIGHT = 0.5;
 export const STEALTH_RUNNER_TRAILING_ACTIVATION_PCT = 50;
 export const STEALTH_RUNNER_TRAILING_GAP_PCT = 30;
@@ -41,7 +43,9 @@ export type RunnerPolicyParams = {
   /** true: canonical P&L = coreWeight × core + (1 − coreWeight) × runner (Stealth); false: runner alone (legacy IB). */
   weightedCanonical: boolean;
 };
-export function runnerPolicyParams(policyVersion: string | null | undefined): RunnerPolicyParams {
+export function runnerPolicyParams(
+  policyVersion: string | null | undefined,
+): RunnerPolicyParams {
   if (policyVersion === STEALTH_RUNNER_POLICY_VERSION) {
     return {
       coreWeight: STEALTH_RUNNER_CORE_WEIGHT,
@@ -64,7 +68,9 @@ export function runnerPolicyParams(policyVersion: string | null | undefined): Ru
  * Stealth 50% take price persisted at the fire: Stealth R (since 2026-12-22) — decision_metrics.stealthR.takePrice
  * (entry +10%); Stealth v3 positions — decision_metrics.stealthV3.takePrice (½ impulse). null if absent.
  */
-export function stealthRunnerTakePrice(decisionMetrics: unknown): number | null {
+export function stealthRunnerTakePrice(
+  decisionMetrics: unknown,
+): number | null {
   if (!decisionMetrics || typeof decisionMetrics !== "object") return null;
   for (const key of ["stealthR", "stealthV3"]) {
     const block = (decisionMetrics as Record<string, unknown>)[key];
@@ -185,7 +191,8 @@ export function selectImpulseRunnerPolicy(input: {
   // Owner 2026-12-11: new IB («импульс в пампе») uses the LC exit — no core take / runner. Open runner rows keep their
   // persisted policy_version and their own management.
   // Owner 2026-12-12: new Stealth (v3) opens on the Stealth runner policy (50% take at ½ impulse + runner).
-  if (input.sentimentKey === "stealth_breakout" && input.isShort !== true) return STEALTH_RUNNER_POLICY_VERSION;
+  if (input.sentimentKey === "stealth_breakout" && input.isShort !== true)
+    return STEALTH_RUNNER_POLICY_VERSION;
   return null;
 }
 
@@ -193,10 +200,15 @@ export function selectImpulseRunnerPolicy(input: {
 export function isImpulseRunnerPolicy(
   policyVersion: string | null | undefined,
 ): policyVersion is RunnerPolicyVersion {
-  return policyVersion === IMPULSE_RUNNER_POLICY_VERSION || policyVersion === STEALTH_RUNNER_POLICY_VERSION;
+  return (
+    policyVersion === IMPULSE_RUNNER_POLICY_VERSION ||
+    policyVersion === STEALTH_RUNNER_POLICY_VERSION
+  );
 }
 
-export function isStealthRunnerPolicy(policyVersion: string | null | undefined): boolean {
+export function isStealthRunnerPolicy(
+  policyVersion: string | null | undefined,
+): boolean {
   return policyVersion === STEALTH_RUNNER_POLICY_VERSION;
 }
 

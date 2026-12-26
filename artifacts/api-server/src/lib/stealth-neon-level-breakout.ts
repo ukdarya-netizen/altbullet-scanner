@@ -16,8 +16,10 @@
  * Candles are cached per symbol: the full history is loaded once, then each 4H close fetches only the
  * newest bars, so the scan does not get longer.
  */
-import { computeSupportZones, type SupportZone } from "./stealth-abneon-detectors.js";
-import {   type AutoRangeCandle } from "./auto-range-pine.js";
+import {
+  computeSupportZones,
+  type SupportZone,
+} from "./stealth-abneon-detectors.js";
 import { LUCY_LONG_BARS, lucyColour, totalUsd } from "./abneon-volume-gate.js";
 
 export const NEON_LEVEL_4H_METHOD = "neon_level_4h_breakout" as const;
@@ -29,7 +31,14 @@ export const D1_MS = 24 * 60 * 60_000;
 /** History kept per symbol: the indicator's 600-bar lookback + pivots + ATR warm-up. */
 export const NEON_LEVEL_HISTORY_BARS = 700;
 
-export type NlCandle = { time: number; open: number; high: number; low: number; close: number; volume: number };
+export type NlCandle = {
+  time: number;
+  open: number;
+  high: number;
+  low: number;
+  close: number;
+  volume: number;
+};
 
 export type NeonLevelBreakout = {
   tf: NeonLevelTf;
@@ -47,13 +56,22 @@ export type NeonLevelBreakout = {
   stopPrice: number;
 };
 
-const z = (x: SupportZone) => ({ top: x.top, bottom: x.bottom, count: x.count });
+const z = (x: SupportZone) => ({
+  top: x.top,
+  bottom: x.bottom,
+  count: x.count,
+});
 
 /** Merge newly fetched bars into the cached series (time-unique, sorted, last `max` bars). */
-export function mergeCandles(cached: readonly NlCandle[], incoming: readonly NlCandle[], max = NEON_LEVEL_HISTORY_BARS): NlCandle[] {
+export function mergeCandles(
+  cached: readonly NlCandle[],
+  incoming: readonly NlCandle[],
+  max = NEON_LEVEL_HISTORY_BARS,
+): NlCandle[] {
   const byTime = new Map<number, NlCandle>();
   for (const c of cached) byTime.set(c.time, c);
-  for (const c of incoming) if (Number.isFinite(c.time) && c.close > 0) byTime.set(c.time, c);
+  for (const c of incoming)
+    if (Number.isFinite(c.time) && c.close > 0) byTime.set(c.time, c);
   return [...byTime.values()].sort((a, b) => a.time - b.time).slice(-max);
 }
 
@@ -81,9 +99,13 @@ export function dailyFrom4h(h4: readonly NlCandle[]): NlCandle[] {
 }
 
 function breakoutOf(zones: SupportZone[], prevClose: number, close: number) {
-  const crossed = zones.filter((x) => prevClose <= x.top && close > x.top).sort((a, b) => b.top - a.top);
+  const crossed = zones
+    .filter((x) => prevClose <= x.top && close > x.top)
+    .sort((a, b) => b.top - a.top);
   if (!crossed.length) return null;
-  const next = zones.filter((x) => x.top > close).sort((a, b) => a.bottom - b.bottom)[0] ?? null;
+  const next =
+    zones.filter((x) => x.top > close).sort((a, b) => a.bottom - b.bottom)[0] ??
+    null;
   return { level: crossed[0]!, crossed, next };
 }
 
@@ -92,7 +114,10 @@ function breakoutOf(zones: SupportZone[], prevClose: number, close: number) {
  * that candle ends a UTC day, the day. At most one breakout per symbol and candle: the 1D one wins
  * (the stronger timeframe), the 4H crossing is still recorded in `crossed`.
  */
-export function evaluateNeonLevelBreakout(h4: readonly NlCandle[], h4Start: number): NeonLevelBreakout | null {
+export function evaluateNeonLevelBreakout(
+  h4: readonly NlCandle[],
+  h4Start: number,
+): NeonLevelBreakout | null {
   const last = h4.at(-1);
   if (!last || last.time !== h4Start || h4.length < 60) return null;
   const prev = h4.at(-2);
@@ -100,11 +125,20 @@ export function evaluateNeonLevelBreakout(h4: readonly NlCandle[], h4Start: numb
   const zones = computeSupportZones(h4);
   if (!zones.length) return null;
   const all = [...zones].sort((a, b) => a.bottom - b.bottom).map(z);
-  const make = (tf: NeonLevelTf, candleTime: number, open: number, close: number, prevClose: number,
-    b: NonNullable<ReturnType<typeof breakoutOf>>): NeonLevelBreakout => ({
+  const make = (
+    tf: NeonLevelTf,
+    candleTime: number,
+    open: number,
+    close: number,
+    prevClose: number,
+    b: NonNullable<ReturnType<typeof breakoutOf>>,
+  ): NeonLevelBreakout => ({
     tf,
     method: tf === "4h" ? NEON_LEVEL_4H_METHOD : NEON_LEVEL_1D_METHOD,
-    candleTime, open, close, prevClose,
+    candleTime,
+    open,
+    close,
+    prevClose,
     level: z(b.level),
     crossed: b.crossed.map(z),
     nextResistance: b.next ? z(b.next) : null,
@@ -114,8 +148,14 @@ export function evaluateNeonLevelBreakout(h4: readonly NlCandle[], h4Start: numb
   // Day close: the 4H candle 20:00–24:00 UTC closes the UTC day.
   if ((h4Start + H4_MS) % D1_MS === 0) {
     const days = dailyFrom4h(h4);
-    const day = days.at(-1), prevDay = days.at(-2);
-    if (day && prevDay && day.time === h4Start + H4_MS - D1_MS && prevDay.time === day.time - D1_MS) {
+    const day = days.at(-1),
+      prevDay = days.at(-2);
+    if (
+      day &&
+      prevDay &&
+      day.time === h4Start + H4_MS - D1_MS &&
+      prevDay.time === day.time - D1_MS
+    ) {
       const b = breakoutOf(zones, prevDay.close, day.close);
       if (b) return make("1d", day.time, day.open, day.close, prevDay.close, b);
     }
@@ -130,14 +170,19 @@ export type NeonRangeBreakout = NeonLevelBreakout & {
 };
 
 /** The Neon zone the range top sits on (bottom −1% … top +1%); the strongest when several. */
-export function zoneUnderRangeTop(zones: readonly SupportZone[], upper: number): SupportZone | null {
+export function zoneUnderRangeTop(
+  zones: readonly SupportZone[],
+  upper: number,
+): SupportZone | null {
   return (
     zones
-      .filter((x) => upper >= x.bottom * (1 - ZONE_TOL) && upper <= x.top * (1 + ZONE_TOL))
+      .filter(
+        (x) =>
+          upper >= x.bottom * (1 - ZONE_TOL) && upper <= x.top * (1 + ZONE_TOL),
+      )
       .sort((a, b) => b.count - a.count)[0] ?? null
   );
 }
-const VSA_BRIGHT = new Set(["M", "W"]);
 
 export function neonLevelCrossing4h(
   h4: readonly NlCandle[],
@@ -155,10 +200,18 @@ export function neonLevelCrossing4h(
   // close of the last UTC day that closed before this 4H candle opened. A close back above a support zone
   // after a poke under it is not a breakout. No daily close known = no filter (zones come from those days).
   const resistance =
-    prevDayClose != null && Number.isFinite(prevDayClose) ? zones.filter((x) => x.bottom > prevDayClose) : zones;
+    prevDayClose != null && Number.isFinite(prevDayClose)
+      ? zones.filter((x) => x.bottom > prevDayClose)
+      : zones;
   const crossedB = breakoutOf(resistance, prev.close, last.close);
   if (!crossedB) return null;
-  const b = { ...crossedB, next: zones.filter((x) => x.top > last.close).sort((a, c) => a.bottom - c.bottom)[0] ?? null };
+  const b = {
+    ...crossedB,
+    next:
+      zones
+        .filter((x) => x.top > last.close)
+        .sort((a, c) => a.bottom - c.bottom)[0] ?? null,
+  };
   return {
     tf: "4h",
     method: NEON_LEVEL_4H_METHOD,
@@ -179,12 +232,17 @@ export function neonLevelCrossing4h(
  * futures + spot (spot missing = 0, futures required), Welkin over 20 bars, grey under the 120-bar average.
  * Was: futures only, in coins, 20 bars without the long average. null = not enough aggregated data.
  */
-export function neonBreakoutColour(h4: readonly NlCandle[], agg4hUsdByTime: ReadonlyMap<number, number>, spot4hUsdByTime?: ReadonlyMap<number, number> | null): string | null {
+export function neonBreakoutColour(
+  h4: readonly NlCandle[],
+  agg4hUsdByTime: ReadonlyMap<number, number>,
+  spot4hUsdByTime?: ReadonlyMap<number, number> | null,
+): string | null {
   const n = h4.length;
   if (n < LUCY_LONG_BARS) return null;
   const vol: number[] = [];
   for (let q = n - LUCY_LONG_BARS; q < n; q++) {
-    if (q > n - LUCY_LONG_BARS && h4[q]!.time - h4[q - 1]!.time !== H4_MS) return null;
+    if (q > n - LUCY_LONG_BARS && h4[q]!.time - h4[q - 1]!.time !== H4_MS)
+      return null;
     const usd = totalUsd(agg4hUsdByTime, spot4hUsdByTime, h4[q]!.time);
     if (usd == null) return null;
     vol.push(usd);

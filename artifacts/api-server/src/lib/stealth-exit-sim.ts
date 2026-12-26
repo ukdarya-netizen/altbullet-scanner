@@ -24,12 +24,32 @@ const MAX_HOLD = 4 * 24 * H1;
 const FEE = 0.1;
 const STOP = 8;
 
-export const EXIT_VARIANTS = ["current", "range_in", "range_mid", "range_mid2", "be3", "be5", "part5"] as const;
+export const EXIT_VARIANTS = [
+  "current",
+  "range_in",
+  "range_mid",
+  "range_mid2",
+  "be3",
+  "be5",
+  "part5",
+] as const;
 type Variant = (typeof EXIT_VARIANTS)[number];
-type Bar = { time: number; open: number; high: number; low: number; close: number };
+type Bar = {
+  time: number;
+  open: number;
+  high: number;
+  low: number;
+  close: number;
+};
 
 /** Pure: % result of one variant (fees included) and how it ended. */
-export function simulate(v: Variant, entry: number, bars: Bar[], rangeTop: number, rangeBottom: number) {
+export function simulate(
+  v: Variant,
+  entry: number,
+  bars: Bar[],
+  rangeTop: number,
+  rangeBottom: number,
+) {
   const pct = (p: number) => ((p - entry) / entry) * 100;
   const mid = (rangeTop + rangeBottom) / 2;
   const beAt = v === "be3" ? 3 : v === "be5" ? 5 : 8;
@@ -40,18 +60,32 @@ export function simulate(v: Variant, entry: number, bars: Bar[], rangeTop: numbe
   let below = 0;
   const finish = (exitPct: number, how: string) => {
     const rest = 1 - booked;
-    return { pnl: Math.round((bookedPnl + rest * exitPct - FEE) * 100) / 100, how };
+    return {
+      pnl: Math.round((bookedPnl + rest * exitPct - FEE) * 100) / 100,
+      how,
+    };
   };
   for (const b of bars) {
     // stop first
-    if (pct(b.low) <= stop) return finish(Math.min(stop, pct(b.open)), stop <= -STOP ? "stop" : stop === 0 ? "breakeven" : "trailing");
+    if (pct(b.low) <= stop)
+      return finish(
+        Math.min(stop, pct(b.open)),
+        stop <= -STOP ? "stop" : stop === 0 ? "breakeven" : "trailing",
+      );
     const hi = pct(b.high);
-    if (v === "part5" && booked === 0 && hi >= 5) { booked = 0.5; bookedPnl = 0.5 * 5; stop = Math.max(stop, 0); }
+    if (v === "part5" && booked === 0 && hi >= 5) {
+      booked = 0.5;
+      bookedPnl = 0.5 * 5;
+      stop = Math.max(stop, 0);
+    }
     if (hi > peak) peak = hi;
     if (peak >= beAt) stop = Math.max(stop, 0);
     if (peak >= 15) stop = Math.max(stop, peak - 10);
     // range rules on the close of each hour (the last 15m candle of the hour)
-    if ((b.time + M15) % H1 === 0 && (v === "range_in" || v === "range_mid" || v === "range_mid2")) {
+    if (
+      (b.time + M15) % H1 === 0 &&
+      (v === "range_in" || v === "range_mid" || v === "range_mid2")
+    ) {
       const c = b.close;
       if (v === "range_in" && c < rangeTop) return finish(pct(c), "range_exit");
       if (v === "range_mid" && c < mid) return finish(pct(c), "range_exit");
@@ -65,13 +99,37 @@ export function simulate(v: Variant, entry: number, bars: Bar[], rangeTop: numbe
   return finish(last ? pct(last.close) : 0, "max_hold_or_open");
 }
 
-type Job = { status: "idle" | "running" | "done" | "failed"; done: number; total: number; startedAt: number | null; finishedAt: number | null; error: string | null; rows: Record<string, unknown>[] };
-const job: Job = { status: "idle", done: 0, total: 0, startedAt: null, finishedAt: null, error: null, rows: [] };
+type Job = {
+  status: "idle" | "running" | "done" | "failed";
+  done: number;
+  total: number;
+  startedAt: number | null;
+  finishedAt: number | null;
+  error: string | null;
+  rows: Record<string, unknown>[];
+};
+const job: Job = {
+  status: "idle",
+  done: 0,
+  total: 0,
+  startedAt: null,
+  finishedAt: null,
+  error: null,
+  rows: [],
+};
 export const exitSimJob = () => job;
 
 export async function runStealthExitSim(days = 30): Promise<void> {
   if (job.status === "running") return;
-  Object.assign(job, { status: "running", done: 0, total: 0, startedAt: Date.now(), finishedAt: null, error: null, rows: [] });
+  Object.assign(job, {
+    status: "running",
+    done: 0,
+    total: 0,
+    startedAt: Date.now(),
+    finishedAt: null,
+    error: null,
+    rows: [],
+  });
   try {
     const { rows } = await pool.query(
       `SELECT t.id, t.symbol, t.detected_at, t.status::text AS status, t.entry_price, t.peak_price, t.pnl_percent,
@@ -82,29 +140,58 @@ export async function runStealthExitSim(days = 30): Promise<void> {
          LEFT JOIN signal_volume_colors c ON c.tracked_signal_id = t.id
         WHERE t.sentiment_key = 'stealth_breakout' AND t.stealth_detection_method = 'range_1h_breakout'
           AND t.detected_at > now() - ($1::int * interval '1 day')
-        ORDER BY t.detected_at`, [days]);
+        ORDER BY t.detected_at`,
+      [days],
+    );
     job.total = rows.length;
     for (const r of rows) {
       const entry = Number(r.entry_price);
-      const top = Number(r.rng?.rangeTop), bottom = Number(r.rng?.rangeBottom);
+      const top = Number(r.rng?.rangeTop),
+        bottom = Number(r.rng?.rangeBottom);
       const t0 = Math.ceil(new Date(r.detected_at).getTime() / M15) * M15;
       const out: Record<string, unknown> = {
-        id: r.id, symbol: r.symbol, detected_at: new Date(r.detected_at).toISOString(), status: r.status,
-        status_before_neutral: r.status_before_neutral, entry, range_top: top, range_bottom: bottom,
+        id: r.id,
+        symbol: r.symbol,
+        detected_at: new Date(r.detected_at).toISOString(),
+        status: r.status,
+        status_before_neutral: r.status_before_neutral,
+        entry,
+        range_top: top,
+        range_bottom: bottom,
         // Owner's Welkin filter: 0 = all 3 bars before the breakout grey (the live filter now skips these).
-        welkin3h_not_grey: r.welkin3h_not_grey, welkin_filter_pass: r.welkin3h_not_grey == null ? null : r.welkin3h_not_grey > 0,
+        welkin3h_not_grey: r.welkin3h_not_grey,
+        welkin_filter_pass:
+          r.welkin3h_not_grey == null ? null : r.welkin3h_not_grey > 0,
       };
       if (entry > 0 && top > 0 && bottom > 0) {
         const end = Math.min(Date.now(), t0 + MAX_HOLD);
-        const raw = await getKlinesRange(r.symbol, "15m", t0, end).catch(() => []);
+        const raw = await getKlinesRange(r.symbol, "15m", t0, end).catch(
+          () => [],
+        );
         const bars = raw
-          .map((k) => ({ time: Number(k.time), open: Number(k.open), high: Number(k.high), low: Number(k.low), close: Number(k.close) }))
-          .filter((k) => k.time >= t0 && k.time + M15 <= end && Number.isFinite(k.close))
+          .map((k) => ({
+            time: Number(k.time),
+            open: Number(k.open),
+            high: Number(k.high),
+            low: Number(k.low),
+            close: Number(k.close),
+          }))
+          .filter(
+            (k) =>
+              k.time >= t0 && k.time + M15 <= end && Number.isFinite(k.close),
+          )
           .sort((a, b) => a.time - b.time);
         out.bars_15m = bars.length;
-        out.peak_pct = bars.length ? Math.round(((Math.max(...bars.map((b) => b.high)) - entry) / entry) * 10000) / 100 : null;
+        out.peak_pct = bars.length
+          ? Math.round(
+              ((Math.max(...bars.map((b) => b.high)) - entry) / entry) * 10000,
+            ) / 100
+          : null;
         for (const v of EXIT_VARIANTS) {
-          if (!bars.length) { out[v] = null; continue; }
+          if (!bars.length) {
+            out[v] = null;
+            continue;
+          }
           const s = simulate(v, entry, bars, top, bottom);
           out[v] = s.pnl;
           out[`${v}_how`] = s.how;
@@ -126,11 +213,15 @@ export async function runStealthExitSim(days = 30): Promise<void> {
 
 /** Totals per variant: trades, sum, stops, wins (≥ +5%), and the two halves of the period. */
 export function exitSimSummary(onlyWelkinPass = true) {
-  const rows = job.rows.filter((r) => r.current != null && (!onlyWelkinPass || r.welkin_filter_pass !== false));
+  const rows = job.rows.filter(
+    (r) =>
+      r.current != null && (!onlyWelkinPass || r.welkin_filter_pass !== false),
+  );
   const half = Math.floor(rows.length / 2);
   return EXIT_VARIANTS.map((v) => {
     const vals = rows.map((r) => Number(r[v]));
-    const sum = (a: number[]) => Math.round(a.reduce((x, y) => x + y, 0) * 10) / 10;
+    const sum = (a: number[]) =>
+      Math.round(a.reduce((x, y) => x + y, 0) * 10) / 10;
     return {
       variant: v,
       trades: vals.length,

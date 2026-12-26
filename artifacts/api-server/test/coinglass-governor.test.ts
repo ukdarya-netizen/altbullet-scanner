@@ -519,7 +519,11 @@ test("backfills see a backlog while live work is queued or a cooldown is on", as
     return response();
   }) as typeof fetch;
   const jobs = Array.from({ length: 8 }, (_, i) =>
-    coinglassFetch(`https://cg.test/live-${i}`, {}, { endpoint: "live", priority: "normal" }),
+    coinglassFetch(
+      `https://cg.test/live-${i}`,
+      {},
+      { endpoint: "live", priority: "normal" },
+    ),
   );
   await new Promise((resolve) => setImmediate(resolve));
   assert.equal(coinglassBacklogged(), true); // 6 in flight, 2 queued

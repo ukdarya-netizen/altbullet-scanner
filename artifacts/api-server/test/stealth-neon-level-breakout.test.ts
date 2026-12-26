@@ -15,7 +15,14 @@ function series(n: number, t0: number): NlCandle[] {
   const out: NlCandle[] = [];
   for (let i = 0; i < n; i++) {
     const mid = 100 + 10 * Math.sin((i / 26) * 2 * Math.PI);
-    out.push({ time: t0 + i * H4_MS, open: mid - 0.5, high: mid + 1, low: mid - 1, close: mid + 0.2, volume: 1 });
+    out.push({
+      time: t0 + i * H4_MS,
+      open: mid - 0.5,
+      high: mid + 1,
+      low: mid - 1,
+      close: mid + 0.2,
+      volume: 1,
+    });
   }
   return out;
 }
@@ -27,9 +34,19 @@ test("closed 4H candle above a Neon resistance zone is a 4H breakout; both zone 
   const prevClose = 105;
   h4[h4.length - 2] = { ...h4.at(-2)!, close: prevClose };
   // 4H bar that is not the day close (00:00–04:00 UTC bars close at 04:00).
-  const start = Math.floor(last.time / (24 * 3_600_000)) * 24 * 3_600_000 + 4 * 3_600_000;
-  const shifted = h4.map((c, i) => ({ ...c, time: start - (h4.length - 1 - i) * H4_MS }));
-  shifted[shifted.length - 1] = { ...shifted.at(-1)!, open: 105, high: 125, low: 104, close: 124 };
+  const start =
+    Math.floor(last.time / (24 * 3_600_000)) * 24 * 3_600_000 + 4 * 3_600_000;
+  const shifted = h4.map((c, i) => ({
+    ...c,
+    time: start - (h4.length - 1 - i) * H4_MS,
+  }));
+  shifted[shifted.length - 1] = {
+    ...shifted.at(-1)!,
+    open: 105,
+    high: 125,
+    low: 104,
+    close: 124,
+  };
   const ev = evaluateNeonLevelBreakout(shifted, start);
   assert.ok(ev, "breakout expected");
   assert.equal(ev.tf, "4h");
@@ -52,9 +69,19 @@ test("no breakout when the close stays below every zone top or the previous clos
 
 test("the 20:00 UTC 4H bar closes the day: a daily close above a zone is a 1D breakout", () => {
   const dayEndStart = Date.UTC(2026, 9, 20, 20, 0);
-  const h4 = series(420, 0).map((c, i, a) => ({ ...c, time: dayEndStart - (a.length - 1 - i) * H4_MS }));
+  const h4 = series(420, 0).map((c, i, a) => ({
+    ...c,
+    time: dayEndStart - (a.length - 1 - i) * H4_MS,
+  }));
   // previous day closes low, this day closes high
-  for (let k = 1; k <= 12; k++) h4[h4.length - k] = { ...h4[h4.length - k]!, close: 100, high: 101, low: 99, open: 100 };
+  for (let k = 1; k <= 12; k++)
+    h4[h4.length - k] = {
+      ...h4[h4.length - k]!,
+      close: 100,
+      high: 101,
+      low: 99,
+      open: 100,
+    };
   h4[h4.length - 1] = { ...h4.at(-1)!, open: 100, high: 126, close: 125 };
   const days = dailyFrom4h(h4);
   assert.equal(days.at(-1)!.time, Date.UTC(2026, 9, 20));
@@ -68,7 +95,10 @@ test("the 20:00 UTC 4H bar closes the day: a daily close above a zone is a 1D br
 
 test("candle cache merge keeps one bar per time, sorted, newest wins, capped", () => {
   const a = series(5, T0);
-  const b = [{ ...a[4]!, close: 999 }, { ...a[4]!, time: a[4]!.time + H4_MS }];
+  const b = [
+    { ...a[4]!, close: 999 },
+    { ...a[4]!, time: a[4]!.time + H4_MS },
+  ];
   const m = mergeCandles(a, b, 4);
   assert.equal(m.length, 4);
   assert.equal(m.at(-1)!.time, a[4]!.time + H4_MS);

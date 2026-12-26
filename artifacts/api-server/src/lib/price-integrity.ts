@@ -14,13 +14,20 @@ import { getCoinsMarketsOiRow } from "./coinglass_vol24h.js";
 
 export const BINGX_PRICE_MISMATCH = 0.06;
 
-export function bingxPriceMismatch(bingxSymbol: string, bingxPrice: number): { cgPrice: number; pct: number } | null {
+export function bingxPriceMismatch(
+  bingxSymbol: string,
+  bingxPrice: number,
+): { cgPrice: number; pct: number } | null {
   const cg = getCoinsMarketsOiRow(bingxSymbol, 5 * 60_000)?.price ?? null;
   return cg ? priceGap(bingxSymbol, bingxPrice, cg) : null;
 }
 
 /** The gap between BingX's price and CoinGlass's, null when within the limit (or a contract scale). */
-export function priceGap(bingxSymbol: string, bingxPrice: number, cg: number): { cgPrice: number; pct: number } | null {
+export function priceGap(
+  bingxSymbol: string,
+  bingxPrice: number,
+  cg: number,
+): { cgPrice: number; pct: number } | null {
   if (!(bingxPrice > 0) || !(cg > 0)) return null;
   const base = bingxSymbol.replace(/-?USDT$/i, "").toUpperCase();
   const prefix = base.match(/^(10{2,})(?=[A-Z])/);
@@ -28,7 +35,10 @@ export function priceGap(bingxSymbol: string, bingxPrice: number, cg: number): {
   const ratio = perCoin / cg;
   // A contract scale CoinGlass names without its multiplier: 10^k within the limit.
   const k = Math.round(Math.log10(ratio));
-  if (k !== 0 && Math.abs(ratio / 10 ** k - 1) <= BINGX_PRICE_MISMATCH) return null;
+  if (k !== 0 && Math.abs(ratio / 10 ** k - 1) <= BINGX_PRICE_MISMATCH)
+    return null;
   const pct = (ratio - 1) * 100;
-  return Math.abs(pct) > BINGX_PRICE_MISMATCH * 100 ? { cgPrice: cg, pct } : null;
+  return Math.abs(pct) > BINGX_PRICE_MISMATCH * 100
+    ? { cgPrice: cg, pct }
+    : null;
 }

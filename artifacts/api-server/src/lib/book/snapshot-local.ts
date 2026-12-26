@@ -11,11 +11,17 @@
  */
 import { db } from "@workspace/db";
 import { sql } from "drizzle-orm";
-import { logger } from "../logger.js";
-import { getCoinsMarketsOiRow, aggregatedVolume24hUsd } from "../coinglass_vol24h.js";
+import {
+  getCoinsMarketsOiRow,
+  aggregatedVolume24hUsd,
+} from "../coinglass_vol24h.js";
 import { fetchBooks } from "./lite-books.js";
 import { binanceHeatmap, bybitBands } from "./coinglass-books.js";
-import { buildSnapshot, type BookSnapshot, type SourceBook } from "./metrics.js";
+import {
+  buildSnapshot,
+  type BookSnapshot,
+  type SourceBook,
+} from "./metrics.js";
 
 const FULL_MAX_MS = 25_000;
 type Rows = { rows: Record<string, unknown>[] };
@@ -31,18 +37,29 @@ async function mcapOf(symbol: string, coin: string): Promise<number | null> {
   if (row?.mcapUsd && row.mcapUsd > 0) return row.mcapUsd;
   try {
     const { fetchMarketCap } = await import("../whale_watch_v2.js");
-    const r = await Promise.race([fetchMarketCap(symbol), new Promise<null>((res) => setTimeout(() => res(null), 1500))]);
+    const r = await Promise.race([
+      fetchMarketCap(symbol),
+      new Promise<null>((res) => setTimeout(() => res(null), 1500)),
+    ]);
     return r?.mcap && r.mcap > 0 ? r.mcap : null;
   } catch {
     return null;
   }
 }
 
-function minuteOf(symbol: string, coin: string): { usd: number | null; source: string | null } {
+function minuteOf(
+  symbol: string,
+  coin: string,
+): { usd: number | null; source: string | null } {
   const n = normProvider?.(coin) ?? null;
-  if (n && n > 0) return { usd: n, source: "норма минуты Stealth live (прямые биржи)" };
-  const v = aggregatedVolume24hUsd(symbol.includes("-") ? symbol : `${coin}-USDT`);
-  return v > 0 ? { usd: v / 1440, source: "оборот фьючерсов 24ч CoinGlass / 1440" } : { usd: null, source: null };
+  if (n && n > 0)
+    return { usd: n, source: "норма минуты Stealth live (прямые биржи)" };
+  const v = aggregatedVolume24hUsd(
+    symbol.includes("-") ? symbol : `${coin}-USDT`,
+  );
+  return v > 0
+    ? { usd: v / 1440, source: "оборот фьючерсов 24ч CoinGlass / 1440" }
+    : { usd: null, source: null };
 }
 
 async function dyn15(coin: string): Promise<BookSnapshot["dyn15"]> {
@@ -63,14 +80,27 @@ async function dyn15(coin: string): Promise<BookSnapshot["dyn15"]> {
     const lastB = new Map<string, number>();
     for (const row of r.rows) {
       minutes.add(Math.floor(Number(row.t) / 60_000)); // hot rows (several a minute) count as one minute
-      const o = (row.orders ?? {}) as { placed?: unknown[][]; filled?: unknown[][]; cancelled?: unknown[][] };
-      for (const [arr, acc] of [[o.placed, placed], [o.filled, filled], [o.cancelled, cancelled]] as const) {
+      const o = (row.orders ?? {}) as {
+        placed?: unknown[][];
+        filled?: unknown[][];
+        cancelled?: unknown[][];
+      };
+      for (const [arr, acc] of [
+        [o.placed, placed],
+        [o.filled, filled],
+        [o.cancelled, cancelled],
+      ] as const) {
         for (const e of arr ?? []) {
           acc[0]++;
           acc[1] += Number(e[2]) || 0;
         }
       }
-      const b = (row.bands ?? {}) as { b?: number[]; a?: number[]; bids?: Record<string, number>; asks?: Record<string, number> };
+      const b = (row.bands ?? {}) as {
+        b?: number[];
+        a?: number[];
+        bids?: Record<string, number>;
+        asks?: Record<string, number>;
+      };
       const k = `${row.ex}/${row.market}`;
       const a2 = b.asks?.["2"] ?? b.a?.[3];
       const b2 = b.bids?.["2"] ?? b.b?.[3];
@@ -92,7 +122,14 @@ async function dyn15(coin: string): Promise<BookSnapshot["dyn15"]> {
       }
       return a > 0 ? Math.round((z / a - 1) * 10000) / 100 : null;
     };
-    return { minutes: minutes.size, placed, filled, cancelled, asks2ChangePct: change(firstA, lastA), bids2ChangePct: change(firstB, lastB) };
+    return {
+      minutes: minutes.size,
+      placed,
+      filled,
+      cancelled,
+      asks2ChangePct: change(firstA, lastA),
+      bids2ChangePct: change(firstB, lastB),
+    };
   } catch {
     return null;
   }
@@ -104,7 +141,11 @@ export interface BookRequest {
 }
 
 /** Order book snapshot of a BingX symbol ("SOL-USDT") or a coin ("SOL"). Never throws. */
-export function getBookSnapshotLocal(symbol: string, budgetMs = 3_000, opts: { coinglass?: boolean } = {}): BookRequest {
+export function getBookSnapshotLocal(
+  symbol: string,
+  budgetMs = 3_000,
+  opts: { coinglass?: boolean } = {},
+): BookRequest {
   const useCg = opts.coinglass !== false;
   const coin = symbol.replace(/-?USDT$/i, "").toUpperCase();
   const books: SourceBook[] = [];
@@ -130,7 +171,10 @@ export function getBookSnapshotLocal(symbol: string, budgetMs = 3_000, opts: { c
       binanceHeatmap(coin, market, { limit: 1, timeoutMs: FULL_MAX_MS })
         .then((r) => {
           if (r && r.length) books.push(r[r.length - 1]!);
-          else failed[`binance/${market}`] = r ? "no data" : "not on Binance / CoinGlass";
+          else
+            failed[`binance/${market}`] = r
+              ? "no data"
+              : "not on Binance / CoinGlass";
         })
         .catch(() => {
           failed[`binance/${market}`] = "error";
@@ -138,26 +182,50 @@ export function getBookSnapshotLocal(symbol: string, budgetMs = 3_000, opts: { c
     );
   }
   if (useCg) asked++;
-  if (useCg) tasks.push(
-    bybitBands(coin, "fut", 1)
-      .then((r) => {
-        if (r && r.length) books.push(r[r.length - 1]!);
-        else failed["bybit-bands/fut"] = r ? "no data" : "not on Bybit / CoinGlass";
-      })
-      .catch(() => {
-        failed["bybit-bands/fut"] = "error";
-      }),
-  );
+  if (useCg)
+    tasks.push(
+      bybitBands(coin, "fut", 1)
+        .then((r) => {
+          if (r && r.length) books.push(r[r.length - 1]!);
+          else
+            failed["bybit-bands/fut"] = r
+              ? "no data"
+              : "not on Bybit / CoinGlass";
+        })
+        .catch(() => {
+          failed["bybit-bands/fut"] = "error";
+        }),
+    );
   const all = Promise.allSettled(tasks);
   const make = async (complete: boolean, extra?: Partial<BookSnapshot>) => {
-    const mcapUsd = await Promise.race([mcapP, new Promise<null>((res) => setTimeout(() => res(null), 500))]);
+    const mcapUsd = await Promise.race([
+      mcapP,
+      new Promise<null>((res) => setTimeout(() => res(null), 500)),
+    ]);
     const done = new Set(books.map((b) => `${b.ex}/${b.market}`));
     const f = { ...failed };
-    if (!complete && useCg) for (const k of ["binance/fut", "binance/spot", "bybit-bands/fut"]) if (!done.has(k) && !f[k]) f[k] = "не успел за бюджет — допишется";
-    return { ...buildSnapshot(coin, [...books], { mcapUsd, minuteUsd: minute.usd, minuteSource: minute.source, asked, failed: f, complete }), ...extra };
+    if (!complete && useCg)
+      for (const k of ["binance/fut", "binance/spot", "bybit-bands/fut"])
+        if (!done.has(k) && !f[k]) f[k] = "не успел за бюджет — допишется";
+    return {
+      ...buildSnapshot(coin, [...books], {
+        mcapUsd,
+        minuteUsd: minute.usd,
+        minuteSource: minute.source,
+        asked,
+        failed: f,
+        complete,
+      }),
+      ...extra,
+    };
   };
-  const quick = Promise.race([all, new Promise((res) => setTimeout(res, budgetMs))]).then(() => make(false));
-  const full = Promise.race([all, new Promise((res) => setTimeout(res, FULL_MAX_MS))]).then(async () => make(true, { dyn15: await dyn15(coin) }));
+  const quick = Promise.race([
+    all,
+    new Promise((res) => setTimeout(res, budgetMs)),
+  ]).then(() => make(false));
+  const full = Promise.race([
+    all,
+    new Promise((res) => setTimeout(res, FULL_MAX_MS)),
+  ]).then(async () => make(true, { dyn15: await dyn15(coin) }));
   return { quick, full };
 }
-

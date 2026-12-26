@@ -1,6 +1,3 @@
-import { db } from "@workspace/db";
-import { sql } from "drizzle-orm";
-
 export const LIQ_CASCADE_OPEN_RECLASSIFICATION_REASON =
   "liq_cascade_observation_reclassified";
 
@@ -21,8 +18,3 @@ export const LIQ_CASCADE_OPEN_RECLASSIFICATION_TARGETS = [
   [2149, 17335, "MAGMA-USDT"],
   [2156, 17391, "STRK-USDT"],
 ] as const;
-
-// Only the original five were reviewed against the spike/recovery gates below.
-const SPIKE_GATE_REVIEWED_TRACKED_IDS: ReadonlySet<number> = new Set([
-  1805, 1825, 1826, 1827, 1828,
-]);

@@ -24,7 +24,8 @@ import { getAggFuturesTakerExchanges } from "./coinglass_taker.js";
 import { getAllSpotExchanges } from "./coinglass-exchanges.js";
 import { logger } from "./logger.js";
 
-export const STEALTH_FLOW_VERSION = "stealth_flow_test2:start5_60m_spotfut_net14_oi5" as const;
+export const STEALTH_FLOW_VERSION =
+  "stealth_flow_test2:start5_60m_spotfut_net14_oi5" as const;
 export const FLOW_START_PCT = 5;
 export const FLOW_MIN_NET = 0.14;
 export const FLOW_MIN_OI = 0.05;
@@ -58,16 +59,38 @@ export interface StealthFlowEvent {
 const rings = new Map<string, { m: number[]; c: number[] }>();
 const lastCheck = new Map<string, number>();
 const lastFire = new Map<string, number>();
-export const stealthFlowStatus = { runs: 0, starts: 0, checks: 0, fired: 0, lastError: null as string | null, lastCheck: null as unknown };
+export const stealthFlowStatus = {
+  runs: 0,
+  starts: 0,
+  checks: 0,
+  fired: 0,
+  lastError: null as string | null,
+  lastCheck: null as unknown,
+};
 
-async function cg(path: string, params: Record<string, string>): Promise<Record<string, unknown>[] | null> {
+async function cg(
+  path: string,
+  params: Record<string, string>,
+): Promise<Record<string, unknown>[] | null> {
   const key = getNextCgKey();
   if (!key) return null;
   const url = new URL("https://open-api-v4.coinglass.com" + path);
   for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v);
-  const res = await cgTimedFetch(url.toString(), { headers: { "CG-API-KEY": key, Accept: "application/json" }, signal: AbortSignal.timeout(15_000) }, { priority: "high", endpoint: `stealth-flow${path}` });
-  const j = (await res.json().catch(() => ({}))) as { code?: string; data?: unknown };
-  return j.code === "0" && Array.isArray(j.data) ? (j.data as Record<string, unknown>[]) : null;
+  const res = await cgTimedFetch(
+    url.toString(),
+    {
+      headers: { "CG-API-KEY": key, Accept: "application/json" },
+      signal: AbortSignal.timeout(15_000),
+    },
+    { priority: "high", endpoint: `stealth-flow${path}` },
+  );
+  const j = (await res.json().catch(() => ({}))) as {
+    code?: string;
+    data?: unknown;
+  };
+  return j.code === "0" && Array.isArray(j.data)
+    ? (j.data as Record<string, unknown>[])
+    : null;
 }
 const tms = (v: unknown) => {
   const x = Number(v);
@@ -83,7 +106,8 @@ export async function runStealthFlowStep(
   stealthFlowStatus.runs++;
   const minute = Math.floor(now / MIN);
   const tickers = await getFutureTickers();
-  const starts: { symbol: string; price: number; qv: number; ratio: number }[] = [];
+  const starts: { symbol: string; price: number; qv: number; ratio: number }[] =
+    [];
   for (const t of tickers) {
     const sym = t.symbol;
     if (!sym.endsWith("-USDT") || SKIP.test(sym)) continue;
@@ -107,8 +131,17 @@ export async function runStealthFlowStep(
     let low = Infinity;
     for (let i = 0; i < r.c.length - 1; i++) if (r.c[i]! < low) low = r.c[i]!;
     if (!(low > 0) || price < low * (1 + FLOW_START_PCT / 100)) continue;
-    if (now - (lastCheck.get(sym) ?? 0) < RECHECK_MS || now - (lastFire.get(sym) ?? 0) < REFIRE_MS) continue;
-    starts.push({ symbol: sym, price, qv: Number(t.quoteVolume) || 0, ratio: price / low });
+    if (
+      now - (lastCheck.get(sym) ?? 0) < RECHECK_MS ||
+      now - (lastFire.get(sym) ?? 0) < REFIRE_MS
+    )
+      continue;
+    starts.push({
+      symbol: sym,
+      price,
+      qv: Number(t.quoteVolume) || 0,
+      ratio: price / low,
+    });
   }
   stealthFlowStatus.starts += starts.length;
   // Strongest starts first.
@@ -144,7 +177,13 @@ export async function runStealthFlowStep(
           limit: "100",
           exchange_list: getAggFuturesTakerExchanges(),
         }),
-        cg("/api/futures/open-interest/aggregated-history", { symbol: coin, interval: "1m", start_time: String(lowAt - MIN), end_time: String(lastClosed), limit: "100" }),
+        cg("/api/futures/open-interest/aggregated-history", {
+          symbol: coin,
+          interval: "1m",
+          start_time: String(lowAt - MIN),
+          end_time: String(lastClosed),
+          limit: "100",
+        }),
         cg("/api/spot/aggregated-taker-buy-sell-volume/history", {
           symbol: coin,
           interval: "1m",
@@ -156,7 +195,11 @@ export async function runStealthFlowStep(
       ]);
       stealthFlowStatus.checks++;
       if (!tk || !oi || tk.length === 0 || oi.length < 2) {
-        stealthFlowStatus.lastCheck = { symbol: s.symbol, at: new Date(now).toISOString(), result: "coinglass_unavailable" };
+        stealthFlowStatus.lastCheck = {
+          symbol: s.symbol,
+          at: new Date(now).toISOString(),
+          result: "coinglass_unavailable",
+        };
         continue;
       }
       let buy = 0;
@@ -175,11 +218,18 @@ export async function runStealthFlowStep(
         spotBuy += Number(r.aggregated_buy_volume_usd) || 0;
         spotSell += Number(r.aggregated_sell_volume_usd) || 0;
       }
-      const oiSorted = oi.map((r) => ({ t: tms(r.time), c: Number(r.close) })).filter((r) => r.c > 0).sort((a, b) => a.t - b.t);
-      const oiAtLow = oiSorted.find((r) => r.t >= lowAt)?.c ?? oiSorted[0]?.c ?? 0;
+      const oiSorted = oi
+        .map((r) => ({ t: tms(r.time), c: Number(r.close) }))
+        .filter((r) => r.c > 0)
+        .sort((a, b) => a.t - b.t);
+      const oiAtLow =
+        oiSorted.find((r) => r.t >= lowAt)?.c ?? oiSorted[0]?.c ?? 0;
       const oiNow = oiSorted[oiSorted.length - 1]?.c ?? 0;
       const futNet = buy + sell > 0 ? (buy - sell) / (buy + sell) : 0;
-      const spotNet = spotBuy + spotSell > 0 ? (spotBuy - spotSell) / (spotBuy + spotSell) : 0;
+      const spotNet =
+        spotBuy + spotSell > 0
+          ? (spotBuy - spotSell) / (spotBuy + spotSell)
+          : 0;
       const allTurn = buy + sell + spotBuy + spotSell;
       const net = allTurn > 0 ? (buy + spotBuy - sell - spotSell) / allTurn : 0;
       const oiSince = oiAtLow > 0 ? oiNow / oiAtLow - 1 : 0;
@@ -204,16 +254,33 @@ export async function runStealthFlowStep(
         quoteVolume24h: s.qv,
       };
       const pass = net >= FLOW_MIN_NET && oiSince >= FLOW_MIN_OI;
-      stealthFlowStatus.lastCheck = { symbol: s.symbol, at: new Date(now).toISOString(), net: Math.round(net * 1000) / 1000, futNet: Math.round(futNet * 1000) / 1000, spotNet: Math.round(spotNet * 1000) / 1000, spotOk: sp != null, oiSince: Math.round(oiSince * 1000) / 1000, startPct: Math.round(startPct * 10) / 10, pass };
-      logger.info(stealthFlowStatus.lastCheck as Record<string, unknown>, "Stealth flow (test): start checked");
+      stealthFlowStatus.lastCheck = {
+        symbol: s.symbol,
+        at: new Date(now).toISOString(),
+        net: Math.round(net * 1000) / 1000,
+        futNet: Math.round(futNet * 1000) / 1000,
+        spotNet: Math.round(spotNet * 1000) / 1000,
+        spotOk: sp != null,
+        oiSince: Math.round(oiSince * 1000) / 1000,
+        startPct: Math.round(startPct * 10) / 10,
+        pass,
+      };
+      logger.info(
+        stealthFlowStatus.lastCheck as Record<string, unknown>,
+        "Stealth flow (test): start checked",
+      );
       if (!pass) continue;
       if (await fire(ev)) {
         lastFire.set(s.symbol, now);
         stealthFlowStatus.fired++;
       }
     } catch (err) {
-      stealthFlowStatus.lastError = err instanceof Error ? err.message : String(err);
-      logger.warn({ err, symbol: s.symbol }, "Stealth flow (test): check failed");
+      stealthFlowStatus.lastError =
+        err instanceof Error ? err.message : String(err);
+      logger.warn(
+        { err, symbol: s.symbol },
+        "Stealth flow (test): check failed",
+      );
     }
   }
 }

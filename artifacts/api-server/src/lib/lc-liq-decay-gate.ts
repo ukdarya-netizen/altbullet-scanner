@@ -28,7 +28,10 @@ export type LcLiqDecayDecision = {
 const r2 = (v: number) => Math.round(v * 100) / 100;
 
 /** Pure: longs by 15m bar open time (ms). */
-export function evaluateLcLiqDecay(longByTime: ReadonlyMap<number, number>, cascadeCandleTime: number): LcLiqDecayDecision {
+export function evaluateLcLiqDecay(
+  longByTime: ReadonlyMap<number, number>,
+  cascadeCandleTime: number,
+): LcLiqDecayDecision {
   const get = (t: number) => longByTime.get(t);
   const hour = (end: number): number | null => {
     let s = 0;
@@ -56,21 +59,40 @@ export function evaluateLcLiqDecay(longByTime: ReadonlyMap<number, number>, casc
     spikeHourLongLiqUsd: spike != null ? Math.round(spike) : null,
     reboundLongLiqUsd: rebound != null ? Math.round(rebound) : null,
     lastHourLongLiqUsd: lastHour != null ? Math.round(lastHour) : null,
-    reboundToPeakBarPct: rebound != null && peak ? r2((rebound / peak) * 100) : null,
-    lastHourToSpikeHourPct: lastHour != null && spike ? r2((lastHour / spike) * 100) : null,
+    reboundToPeakBarPct:
+      rebound != null && peak ? r2((rebound / peak) * 100) : null,
+    lastHourToSpikeHourPct:
+      lastHour != null && spike ? r2((lastHour / spike) * 100) : null,
   };
-  if (peak == null || !(peak > 0) || spike == null || !(spike > 0) || rebound == null || lastHour == null) {
+  if (
+    peak == null ||
+    !(peak > 0) ||
+    spike == null ||
+    !(spike > 0) ||
+    rebound == null ||
+    lastHour == null
+  ) {
     return { pass: false, reason: "liq_decay_unavailable", ...base };
   }
   const pass =
-    rebound <= LC_DECAY_MAX_REBOUND_TO_PEAK_BAR * peak && lastHour <= LC_DECAY_MAX_LAST_HOUR_TO_SPIKE_HOUR * spike;
+    rebound <= LC_DECAY_MAX_REBOUND_TO_PEAK_BAR * peak &&
+    lastHour <= LC_DECAY_MAX_LAST_HOUR_TO_SPIKE_HOUR * spike;
   return { pass, reason: pass ? "ok" : "liq_not_decayed", ...base };
 }
 
 /** Loads the aggregated 15m long liquidations back far enough to cover the cascade (cap 4500 bars). */
-export async function loadLcLongLiq15m(symbol: string, cascadeCandleTime: number, now = Date.now()): Promise<Map<number, number> | null> {
-  const bars = Math.min(4500, Math.ceil((now - (cascadeCandleTime - 7 * M15)) / M15) + 2);
-  const rows = await getAggLiqHistory(symbol, "15m", Math.max(12, bars)).catch(() => null);
+export async function loadLcLongLiq15m(
+  symbol: string,
+  cascadeCandleTime: number,
+  now = Date.now(),
+): Promise<Map<number, number> | null> {
+  const bars = Math.min(
+    4500,
+    Math.ceil((now - (cascadeCandleTime - 7 * M15)) / M15) + 2,
+  );
+  const rows = await getAggLiqHistory(symbol, "15m", Math.max(12, bars)).catch(
+    () => null,
+  );
   if (!rows || rows.length === 0) return null;
   return new Map(rows.map((r) => [r.time, r.longUsd]));
 }

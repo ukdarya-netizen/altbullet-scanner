@@ -17,7 +17,12 @@
  */
 import { db } from "@workspace/db";
 import { sql } from "drizzle-orm";
-import { lloEnded, lloOpen, lloStats, type LloExchange } from "../book/coinglass-llo.js";
+import {
+  lloEnded,
+  lloOpen,
+  lloStats,
+  type LloExchange,
+} from "../book/coinglass-llo.js";
 import { writeBookRows, type BookRow } from "./store.js";
 
 const MIN = 60_000;
@@ -42,10 +47,17 @@ let busy = false;
 let dayQueue: { day: number; coins: string[] } | null = null;
 const retries = new Map<string, number>();
 
-async function openStep(watch: { coin: string; why: string[] }[], mcap: (coin: string) => number | null, m: number): Promise<void> {
-  const prio = watch.filter((w) => w.why.includes("position") || w.why.includes("stealth"));
+async function openStep(
+  watch: { coin: string; why: string[] }[],
+  mcap: (coin: string) => number | null,
+  m: number,
+): Promise<void> {
+  const prio = watch.filter(
+    (w) => w.why.includes("position") || w.why.includes("stealth"),
+  );
   for (const w of prio) {
-    if (Date.now() - (openLast.get(w.coin) ?? 0) < OPEN_EVERY_MS - 30_000) continue;
+    if (Date.now() - (openLast.get(w.coin) ?? 0) < OPEN_EVERY_MS - 30_000)
+      continue;
     openLast.set(w.coin, Date.now());
     const rows: BookRow[] = [];
     for (const market of ["fut", "spot"] as const) {
@@ -59,14 +71,20 @@ async function openStep(watch: { coin: string; why: string[] }[], mcap: (coin: s
         spreadBps: null,
         bands: null,
         orders: { open },
-        extra: { via: "coinglass-llo-open", at: Date.now(), watch: w.why, mcap: mcap(w.coin) },
+        extra: {
+          via: "coinglass-llo-open",
+          at: Date.now(),
+          watch: w.why,
+          mcap: mcap(w.coin),
+        },
       });
     }
     await writeBookRows(m * MIN, rows);
     lloStatus.openCoins++;
     return; // one coin a minute
   }
-  for (const k of [...openLast.keys()]) if (!prio.some((w) => w.coin === k)) openLast.delete(k);
+  for (const k of [...openLast.keys()])
+    if (!prio.some((w) => w.coin === k)) openLast.delete(k);
   lloStatus.openAt = Date.now();
 }
 
@@ -78,7 +96,8 @@ function noteWatched(watch: { coin: string }[]): void {
   if (!set) {
     set = new Set();
     watchedByDay.set(d, set);
-    for (const k of [...watchedByDay.keys()]) if (k < d - 2 * DAY) watchedByDay.delete(k);
+    for (const k of [...watchedByDay.keys()])
+      if (k < d - 2 * DAY) watchedByDay.delete(k);
   }
   for (const w of watch) set.add(w.coin);
 }
@@ -101,11 +120,22 @@ async function buildDay(day: number): Promise<string[]> {
     /* the watched set is enough */
   }
   try {
-    const res = await fetch("https://open-api.bingx.com/openApi/swap/v2/quote/ticker", { signal: AbortSignal.timeout(15_000) });
-    const j = (await res.json()) as { data?: { symbol?: string; highPrice?: string; lowPrice?: string }[] };
+    const res = await fetch(
+      "https://open-api.bingx.com/openApi/swap/v2/quote/ticker",
+      { signal: AbortSignal.timeout(15_000) },
+    );
+    const j = (await res.json()) as {
+      data?: { symbol?: string; highPrice?: string; lowPrice?: string }[];
+    };
     const movers = (j.data ?? [])
-      .filter((x) => String(x.symbol ?? "").endsWith("-USDT") && Number(x.lowPrice) > 0)
-      .map((x) => ({ coin: String(x.symbol).replace("-USDT", ""), r: Number(x.highPrice) / Number(x.lowPrice) }))
+      .filter(
+        (x) =>
+          String(x.symbol ?? "").endsWith("-USDT") && Number(x.lowPrice) > 0,
+      )
+      .map((x) => ({
+        coin: String(x.symbol).replace("-USDT", ""),
+        r: Number(x.highPrice) / Number(x.lowPrice),
+      }))
       .sort((x, y) => y.r - x.r)
       .slice(0, TOP_MOVERS);
     for (const m of movers) coins.add(m.coin);
@@ -126,7 +156,9 @@ async function endedStep(mcap: (coin: string) => number | null): Promise<void> {
   const label = new Date(day).toISOString().slice(0, 10);
   const marker = `llo_day:${label}:done`;
   if (!dayQueue || dayQueue.day !== day) {
-    const doneRow = (await db.execute(sql`SELECT 1 FROM neon_recalc_markers WHERE name = ${marker}`)) as unknown as Rows;
+    const doneRow = (await db.execute(
+      sql`SELECT 1 FROM neon_recalc_markers WHERE name = ${marker}`,
+    )) as unknown as Rows;
     if (doneRow.rows.length) {
       dayQueue = { day, coins: [] };
       lloStatus.day = label;
@@ -143,8 +175,12 @@ async function endedStep(mcap: (coin: string) => number | null): Promise<void> {
   lloStatus.dayLeft = dayQueue.coins.length;
   if (!coin) {
     if (!lloStatus.dayDone) {
-      await db.execute(sql`CREATE TABLE IF NOT EXISTS neon_recalc_markers (name text PRIMARY KEY, applied_at timestamptz NOT NULL DEFAULT now())`);
-      await db.execute(sql`INSERT INTO neon_recalc_markers (name) VALUES (${marker}) ON CONFLICT (name) DO NOTHING`);
+      await db.execute(
+        sql`CREATE TABLE IF NOT EXISTS neon_recalc_markers (name text PRIMARY KEY, applied_at timestamptz NOT NULL DEFAULT now())`,
+      );
+      await db.execute(
+        sql`INSERT INTO neon_recalc_markers (name) VALUES (${marker}) ON CONFLICT (name) DO NOTHING`,
+      );
       lloStatus.dayDone = true;
     }
     return;
@@ -164,7 +200,12 @@ async function endedStep(mcap: (coin: string) => number | null): Promise<void> {
         spreadBps: null,
         bands: null,
         orders: { ended: r.orders },
-        extra: { via: "coinglass-llo-ended", day: label, failedPages: r.failed, mcap: mcap(coin) },
+        extra: {
+          via: "coinglass-llo-ended",
+          day: label,
+          failedPages: r.failed,
+          mcap: mcap(coin),
+        },
         minuteMs: day,
       });
     }

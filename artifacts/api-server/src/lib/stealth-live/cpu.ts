@@ -33,28 +33,42 @@ let lastTick = performance.now();
 let blocks = 0;
 let blockMs = 0;
 let blockMax = 0;
-if (ON) setInterval(() => {
-  const now = performance.now();
-  const late = now - lastTick - 100;
-  lastTick = now;
-  if (late > 500) {
-    blocks++;
-    blockMs += late;
-    if (late > blockMax) blockMax = late;
-  }
-}, 100).unref?.();
+if (ON)
+  setInterval(() => {
+    const now = performance.now();
+    const late = now - lastTick - 100;
+    lastTick = now;
+    if (late > 500) {
+      blocks++;
+      blockMs += late;
+      if (late > blockMax) blockMax = late;
+    }
+  }, 100).unref?.();
 
-if (ON) setInterval(() => {
-  const top = [...ms.entries()]
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 12)
-    .map(([k, v]) => `${k}:${Math.round(v)}ms/${calls.get(k) ?? 0}x/max${Math.round(worst.get(k) ?? 0)}`);
-  const total = [...ms.values()].reduce((a, b) => a + b, 0);
-  logger.info({ totalSyncMs: Math.round(total), blocks, blockMs: Math.round(blockMs), blockMaxMs: Math.round(blockMax), top }, "recorder: cpu");
-  ms.clear();
-  calls.clear();
-  worst.clear();
-  blocks = 0;
-  blockMs = 0;
-  blockMax = 0;
-}, 60_000).unref?.();
+if (ON)
+  setInterval(() => {
+    const top = [...ms.entries()]
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 12)
+      .map(
+        ([k, v]) =>
+          `${k}:${Math.round(v)}ms/${calls.get(k) ?? 0}x/max${Math.round(worst.get(k) ?? 0)}`,
+      );
+    const total = [...ms.values()].reduce((a, b) => a + b, 0);
+    logger.info(
+      {
+        totalSyncMs: Math.round(total),
+        blocks,
+        blockMs: Math.round(blockMs),
+        blockMaxMs: Math.round(blockMax),
+        top,
+      },
+      "recorder: cpu",
+    );
+    ms.clear();
+    calls.clear();
+    worst.clear();
+    blocks = 0;
+    blockMs = 0;
+    blockMax = 0;
+  }, 60_000).unref?.();

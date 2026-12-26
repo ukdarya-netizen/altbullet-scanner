@@ -80,7 +80,8 @@ export const PATTERN_LABELS: Record<string, string> = {
   bullish_accumulation:
     "📊 Bullish Accumulation — Бычье накопление #bullish_accumulation",
   balanced_grind: "🟡 Balanced Grind — Умеренный широкий рост #balanced_grind",
-  stealth_breakout: "🔵 Stealth Breakout — Пробой узкого ренджа #stealth_breakout",
+  stealth_breakout:
+    "🔵 Stealth Breakout — Пробой узкого ренджа #stealth_breakout",
   neon_support_bounce:
     "🩷 Neon Support — Отскок от поддержки #neon_support_bounce",
   price_led_momentum:
@@ -102,14 +103,26 @@ export function getPatternLabel(key: string | null | undefined): string {
 }
 
 /** Owner 2026-12-26: a TEST signal (order-book Stealth) carries «ТЕСТ» in the pattern name itself, everywhere. */
-export const STEALTH_BOOK_TEST_LABEL = "🔵 Stealth Breakout — 🧪 ТЕСТ · старт импульса по стаканам";
+export const STEALTH_BOOK_TEST_LABEL =
+  "🔵 Stealth Breakout — 🧪 ТЕСТ · старт импульса по стаканам";
 
 /** Short label for Telegram — strips " #hashtag" suffix. `entrySource` (a tracked row's) marks TEST signals. */
-export function getPatternTgLabel(key: string | null | undefined, entrySource?: string | null): string {
+export function getPatternTgLabel(
+  key: string | null | undefined,
+  entrySource?: string | null,
+): string {
   if (!key) return "—";
-  if (key === "stealth_breakout" && (entrySource ?? "").includes("stealth_book_test")) {
-    if ((entrySource ?? "").endsWith(":quiet")) return "🔵 Stealth Breakout — 🧪 ТЕСТ · тихая монета (стаканы)";
-    if ((entrySource ?? "").endsWith(":active") || (entrySource ?? "").endsWith(":unknown")) return "🔵 Stealth Breakout — 🧪 ТЕСТ · активная монета (стаканы)";
+  if (
+    key === "stealth_breakout" &&
+    (entrySource ?? "").includes("stealth_book_test")
+  ) {
+    if ((entrySource ?? "").endsWith(":quiet"))
+      return "🔵 Stealth Breakout — 🧪 ТЕСТ · тихая монета (стаканы)";
+    if (
+      (entrySource ?? "").endsWith(":active") ||
+      (entrySource ?? "").endsWith(":unknown")
+    )
+      return "🔵 Stealth Breakout — 🧪 ТЕСТ · активная монета (стаканы)";
     return STEALTH_BOOK_TEST_LABEL;
   }
   if (key === "stealth_breakout") return STEALTH_PATTERN_TG_LABEL;

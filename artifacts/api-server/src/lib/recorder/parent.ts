@@ -32,7 +32,15 @@ const READY_GRACE_MS = 30_000;
 type FromChild =
   | { t: "ready" }
   | { t: "reply"; id: number; kind: "quick" | "full" | "status"; data: unknown }
-  | { t: "mem"; rssMb: number; heapMb: number; externalMb?: number; arrayBuffersMb?: number; lagP99Ms?: number; lagMaxMs?: number }
+  | {
+      t: "mem";
+      rssMb: number;
+      heapMb: number;
+      externalMb?: number;
+      arrayBuffersMb?: number;
+      lagP99Ms?: number;
+      lagMaxMs?: number;
+    }
   | { t: "log"; line: string }
   | { t: "bookSignal"; ev: RecorderBookSignal }
   | { t: "bookReject"; ev: RecorderBookSignal & { reason: string } };
@@ -43,8 +51,21 @@ let started = false;
 let seq = 0;
 let restarts = 0;
 let startedAt = 0;
-let lastExit: { code: number | null; signal: string | null; at: number; uptimeS: number } | null = null;
-let mem: { rssMb: number; heapMb: number; externalMb?: number; arrayBuffersMb?: number; lagP99Ms?: number; lagMaxMs?: number; at: number } | null = null;
+let lastExit: {
+  code: number | null;
+  signal: string | null;
+  at: number;
+  uptimeS: number;
+} | null = null;
+let mem: {
+  rssMb: number;
+  heapMb: number;
+  externalMb?: number;
+  arrayBuffersMb?: number;
+  lagP99Ms?: number;
+  lagMaxMs?: number;
+  at: number;
+} | null = null;
 let killedForMemory = 0;
 const waiters = new Map<string, (data: unknown) => void>();
 
@@ -80,17 +101,32 @@ function send(msg: Record<string, unknown>): boolean {
 }
 
 function spawn(): void {
-  const file = path.join(path.dirname(fileURLToPath(import.meta.url)), "recorder.mjs");
+  const file = path.join(
+    path.dirname(fileURLToPath(import.meta.url)),
+    "recorder.mjs",
+  );
   if (!existsSync(file)) {
-    logger.error({ file }, "recorder: bundle not found — order books and Stealth live are not recorded");
+    logger.error(
+      { file },
+      "recorder: bundle not found — order books and Stealth live are not recorded",
+    );
     return;
   }
   startedAt = Date.now();
   ready = false;
   const c = fork(file, [], {
-    execArgv: ["--enable-source-maps", "--expose-gc", `--max-old-space-size=${CHILD_HEAP_MB}`],
+    execArgv: [
+      "--enable-source-maps",
+      "--expose-gc",
+      `--max-old-space-size=${CHILD_HEAP_MB}`,
+    ],
     // MALLOC_ARENA_MAX=2: fewer glibc malloc arenas — less memory held outside the JS heap by sockets and zlib.
-    env: { ...process.env, CAB_RECORDER_CHILD: "1", DB_POOL_MAX: String(CHILD_DB_POOL), MALLOC_ARENA_MAX: "2" },
+    env: {
+      ...process.env,
+      CAB_RECORDER_CHILD: "1",
+      DB_POOL_MAX: String(CHILD_DB_POOL),
+      MALLOC_ARENA_MAX: "2",
+    },
     stdio: ["ignore", "inherit", "inherit", "ipc"],
   });
   child = c;
@@ -102,20 +138,47 @@ function spawn(): void {
     } else if (m.t === "reply") {
       waiters.get(`${m.id}:${m.kind}`)?.(m.data);
     } else if (m.t === "log") {
-      if (typeof m.line === "string") process.stdout.write(m.line.endsWith("\n") ? m.line : `${m.line}\n`);
+      if (typeof m.line === "string")
+        process.stdout.write(m.line.endsWith("\n") ? m.line : `${m.line}\n`);
     } else if (m.t === "bookSignal") {
       // Owner 2026-12-26: Stealth book TEST detection in the recorder (stealth-live/hot.ts) → the bot fires it (scanner.ts).
       const h = bookSignalHandler;
-      if (h) void Promise.resolve(h(m.ev)).catch((err) => logger.warn({ err }, "recorder: book signal handler failed"));
-      else logger.warn({ ev: m.ev }, "recorder: book signal arrived before the scanner registered its handler");
+      if (h)
+        void Promise.resolve(h(m.ev)).catch((err) =>
+          logger.warn({ err }, "recorder: book signal handler failed"),
+        );
+      else
+        logger.warn(
+          { ev: m.ev },
+          "recorder: book signal arrived before the scanner registered its handler",
+        );
     } else if (m.t === "bookReject") {
       const h = bookRejectHandler;
-      if (h) void Promise.resolve(h(m.ev)).catch((err) => logger.warn({ err }, "recorder: book reject handler failed"));
+      if (h)
+        void Promise.resolve(h(m.ev)).catch((err) =>
+          logger.warn({ err }, "recorder: book reject handler failed"),
+        );
     } else if (m.t === "mem") {
-      mem = { rssMb: m.rssMb, heapMb: m.heapMb, externalMb: m.externalMb, arrayBuffersMb: m.arrayBuffersMb, lagP99Ms: m.lagP99Ms, lagMaxMs: m.lagMaxMs, at: Date.now() };
+      mem = {
+        rssMb: m.rssMb,
+        heapMb: m.heapMb,
+        externalMb: m.externalMb,
+        arrayBuffersMb: m.arrayBuffersMb,
+        lagP99Ms: m.lagP99Ms,
+        lagMaxMs: m.lagMaxMs,
+        at: Date.now(),
+      };
       if (m.rssMb > CHILD_RSS_LIMIT_MB) {
         killedForMemory++;
-        logger.error({ pid: c.pid, rssMb: m.rssMb, heapMb: m.heapMb, limitMb: CHILD_RSS_LIMIT_MB }, "recorder: child memory over the limit — killing it (it restarts)");
+        logger.error(
+          {
+            pid: c.pid,
+            rssMb: m.rssMb,
+            heapMb: m.heapMb,
+            limitMb: CHILD_RSS_LIMIT_MB,
+          },
+          "recorder: child memory over the limit — killing it (it restarts)",
+        );
         c.kill("SIGKILL");
       }
     }
@@ -130,12 +193,16 @@ function spawn(): void {
     if (uptimeS > 600) restarts = 0;
     restarts++;
     const delay = Math.min(5_000 * 2 ** Math.min(restarts - 1, 5), 120_000);
-    logger.error({ code, signal, uptimeS, restartInMs: delay }, "recorder: child exited — restarting");
+    logger.error(
+      { code, signal, uptimeS, restartInMs: delay },
+      "recorder: child exited — restarting",
+    );
     setTimeout(spawn, delay).unref?.();
   });
   c.on("error", (err) => logger.error({ err }, "recorder: child error"));
   setTimeout(() => {
-    if (child === c && !ready) logger.warn({ pid: c.pid }, "recorder: child not ready after 30 s");
+    if (child === c && !ready)
+      logger.warn({ pid: c.pid }, "recorder: child not ready after 30 s");
   }, READY_GRACE_MS).unref?.();
 }
 
@@ -162,14 +229,26 @@ export type RecorderBookSignal = {
   futByEx: Record<string, number>;
   at: number;
 };
-let bookSignalHandler: ((ev: RecorderBookSignal) => Promise<unknown> | unknown) | null = null;
-let bookRejectHandler: ((ev: RecorderBookSignal & { reason: string }) => Promise<unknown> | unknown) | null = null;
+let bookSignalHandler:
+  | ((ev: RecorderBookSignal) => Promise<unknown> | unknown)
+  | null = null;
+let bookRejectHandler:
+  | ((
+      ev: RecorderBookSignal & { reason: string },
+    ) => Promise<unknown> | unknown)
+  | null = null;
 /** The scanner registers how a failed Stealth book TEST start is written to the PDB (rejection reasons). */
-export function onRecorderBookReject(h: (ev: RecorderBookSignal & { reason: string }) => Promise<unknown> | unknown): void {
+export function onRecorderBookReject(
+  h: (
+    ev: RecorderBookSignal & { reason: string },
+  ) => Promise<unknown> | unknown,
+): void {
   bookRejectHandler = h;
 }
 /** The scanner registers how a Stealth book TEST detection from the recorder is fired. */
-export function onRecorderBookSignal(h: (ev: RecorderBookSignal) => Promise<unknown> | unknown): void {
+export function onRecorderBookSignal(
+  h: (ev: RecorderBookSignal) => Promise<unknown> | unknown,
+): void {
   bookSignalHandler = h;
 }
 
@@ -208,7 +287,18 @@ export function startRecorder(): void {
       .then((r) => {
         const s = (r.status ?? {}) as Record<string, unknown>;
         logger.info(
-          { health: s.health, watch: s.watch, book: s.book, liveBooks: s.liveBooks, cgBook: s.cgBook, largeOrders: s.largeOrders, impulses: s.impulses, bybitArchive: s.bybitArchive, hotBooks: s.hotBooks, errors: Array.isArray(s.errors) ? s.errors.slice(-5) : s.errors },
+          {
+            health: s.health,
+            watch: s.watch,
+            book: s.book,
+            liveBooks: s.liveBooks,
+            cgBook: s.cgBook,
+            largeOrders: s.largeOrders,
+            impulses: s.impulses,
+            bybitArchive: s.bybitArchive,
+            hotBooks: s.hotBooks,
+            errors: Array.isArray(s.errors) ? s.errors.slice(-5) : s.errors,
+          },
           "recorder: status",
         );
       })
@@ -217,7 +307,11 @@ export function startRecorder(): void {
 }
 
 /** Order book snapshot from the recorder; null when it does not answer in time (the caller marks it). */
-export function recorderBook(symbol: string, budgetMs: number, coinglass: boolean): { quick: Promise<BookSnapshot | null>; full: Promise<BookSnapshot | null> } {
+export function recorderBook(
+  symbol: string,
+  budgetMs: number,
+  coinglass: boolean,
+): { quick: Promise<BookSnapshot | null>; full: Promise<BookSnapshot | null> } {
   const id = ++seq;
   const quick = wait<BookSnapshot>(id, "quick", budgetMs + 1_500);
   const full = wait<BookSnapshot>(id, "full", 40_000);
@@ -235,7 +329,17 @@ export function recorderWatch(symbols: string[]): void {
 
 /** Process state plus the recorder's own status (Stealth live, books, health). */
 export async function recorderStatus(): Promise<Record<string, unknown>> {
-  const proc = { running: Boolean(child), ready, pid: child?.pid ?? null, restarts, lastExit, mem, heapCeilingMb: CHILD_HEAP_MB, rssLimitMb: CHILD_RSS_LIMIT_MB, killedForMemory };
+  const proc = {
+    running: Boolean(child),
+    ready,
+    pid: child?.pid ?? null,
+    restarts,
+    lastExit,
+    mem,
+    heapCeilingMb: CHILD_HEAP_MB,
+    rssLimitMb: CHILD_RSS_LIMIT_MB,
+    killedForMemory,
+  };
   if (!ready) return { process: proc, status: null };
   const id = ++seq;
   const p = wait<Record<string, unknown>>(id, "status", 5_000);

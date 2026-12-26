@@ -18,7 +18,10 @@
 
 import { getAllSpotExchanges } from "./coinglass-exchanges.js";
 import { applyCgAlias } from "./cg-symbol-alias.js";
-import { usesBingxVolume, bingxVolumeCandles } from "./bingx-volume-fallback.js";
+import {
+  usesBingxVolume,
+  bingxVolumeCandles,
+} from "./bingx-volume-fallback.js";
 import { logger } from "./logger.js";
 import { reportApiSuccess, reportApiFailure } from "./apiHealth.js";
 import { getNextCgKey, logCg429 } from "./coinglass_keys.js";
@@ -227,7 +230,13 @@ export async function getAggSpotTakerHistory(
 ): Promise<{ time: number; buy: number; sell: number }[] | null> {
   const apiKey = getNextCgKey();
   if (!apiKey) return null;
-  const rows = await fetchAggSpotTaker(bingxSymbol, apiKey, limit, interval, interval === "15m" ? 6000 : 15_000);
+  const rows = await fetchAggSpotTaker(
+    bingxSymbol,
+    apiKey,
+    limit,
+    interval,
+    interval === "15m" ? 6000 : 15_000,
+  );
   return (
     rows?.map((r) => ({
       time: r.time,
@@ -251,10 +260,19 @@ export async function getAggSpotVolumeByInterval(
   const apiKey = getNextCgKey();
   if (!apiKey) return null;
   const base = applyCgAlias(bingxSymbol.replace(/-?USDT$/i, "").toUpperCase());
-  const rows = await fetchAggSpotTaker(base, apiKey, Math.min(4500, Math.max(1, Math.round(limit))), interval, 15_000);
+  const rows = await fetchAggSpotTaker(
+    base,
+    apiKey,
+    Math.min(4500, Math.max(1, Math.round(limit))),
+    interval,
+    15_000,
+  );
   if (!rows) return null;
-  return new Map(rows.map((r) => [
-    r.time < 1e12 ? r.time * 1000 : r.time,
-    (Number(r.taker_buy_volume_usd) || 0) + (Number(r.taker_sell_volume_usd) || 0),
-  ]));
+  return new Map(
+    rows.map((r) => [
+      r.time < 1e12 ? r.time * 1000 : r.time,
+      (Number(r.taker_buy_volume_usd) || 0) +
+        (Number(r.taker_sell_volume_usd) || 0),
+    ]),
+  );
 }

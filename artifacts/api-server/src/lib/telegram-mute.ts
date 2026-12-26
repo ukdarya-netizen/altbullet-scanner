@@ -193,7 +193,11 @@ export function isScheduledReportEvent(eventKey?: string | null): boolean {
 }
 
 export function isTelegramMuted(eventKey?: string | null): boolean {
-  return TELEGRAM_MUTED && !isSystemRestartEvent(eventKey) && !isScheduledReportEvent(eventKey);
+  return (
+    TELEGRAM_MUTED &&
+    !isSystemRestartEvent(eventKey) &&
+    !isScheduledReportEvent(eventKey)
+  );
 }
 
 export function isMutedTelegramMethod(

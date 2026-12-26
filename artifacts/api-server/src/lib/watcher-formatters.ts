@@ -26,7 +26,6 @@ import {
   isStealthRunnerPolicy,
   runnerPolicyParams,
   stealthRunnerTakePrice,
-  STEALTH_RUNNER_CORE_WEIGHT,
   STEALTH_RUNNER_TRAILING_ACTIVATION_PCT,
   STEALTH_RUNNER_TRAILING_GAP_PCT,
 } from "./impulse-runner-policy.js";
@@ -470,10 +469,16 @@ export function formatOpenPositionLines(
 }
 
 /** "hidden_accumulation" → "#hidden_accumulation" */
-export function patternTag(sentimentKey: string | null | undefined, entrySource?: string | null): string {
+export function patternTag(
+  sentimentKey: string | null | undefined,
+  entrySource?: string | null,
+): string {
   if (!sentimentKey) return "";
   // Owner 2026-12-26: every message of an order-book TEST Stealth carries the «ТЕСТ» mark.
-  return sentimentKey === "stealth_breakout" && (entrySource ?? "").includes("stealth_book_test") ? `#${sentimentKey} 🧪 #ТЕСТ` : `#${sentimentKey}`;
+  return sentimentKey === "stealth_breakout" &&
+    (entrySource ?? "").includes("stealth_book_test")
+    ? `#${sentimentKey} 🧪 #ТЕСТ`
+    : `#${sentimentKey}`;
 }
 
 /**
@@ -643,7 +648,10 @@ function nextStepAfterBu(t: TrackedSignal): string {
   if (isStealthRunnerPolicy(t.policyVersion)) {
     return `⏳ Следующий уровень: +${STEALTH_RUNNER_TRAILING_ACTIVATION_PCT}% (трейлинг)`;
   }
-  if (t.sentimentKey === "impulse_buy" && isImpulseRunnerPolicy(t.policyVersion)) {
+  if (
+    t.sentimentKey === "impulse_buy" &&
+    isImpulseRunnerPolicy(t.policyVersion)
+  ) {
     return `⏳ На +10% фиксация ${Math.round(IMPULSE_RUNNER_CORE_WEIGHT * 100)}% позиции, остаток ${Math.round(IMPULSE_RUNNER_RUNNER_WEIGHT * 100)}% — стоп в Б/У`;
   }
   return hasNoProfitStopPromotion(t.sentimentKey)
@@ -682,7 +690,8 @@ export function msgFirstTarget(
           `ℹ️ Уровень сопровождения, не подтверждение частичного исполнения`,
         ]
       : [
-          ...(t.sentimentKey === "impulse_buy" && isImpulseRunnerPolicy(t.policyVersion)
+          ...(t.sentimentKey === "impulse_buy" &&
+          isImpulseRunnerPolicy(t.policyVersion)
             ? // Owner 2026-11-26 / 2026-11-29: IB core (50%) is taken at +10%; the runner (50%) stays (runner-policy positions only).
               [
                 `✂️ Фиксируй ${Math.round(IMPULSE_RUNNER_CORE_WEIGHT * 100)}% позиции`,
@@ -690,7 +699,8 @@ export function msgFirstTarget(
               ]
             : [
                 // Owner 2026-12-12: IB has no partial take — at +10% the trailing (5 p.p.) starts.
-                ...(t.sentimentKey === "neon_support_bounce" || t.sentimentKey === "impulse_buy"
+                ...(t.sentimentKey === "neon_support_bounce" ||
+                t.sentimentKey === "impulse_buy"
                   ? []
                   : [`✂️ Фиксируй 20-25%`]),
                 fmtPositionProtectionLine(t, {
@@ -855,7 +865,9 @@ export function msgImpulseRunnerFinalClose(
   // result is the whole position.
   if (isStealthRunnerPolicy(t.policyVersion)) {
     const profit = totalPnl > 0.001;
-    const label = Number.isInteger(totalPnl) ? totalPnl.toFixed(0) : totalPnl.toFixed(2).replace(/0+$/, "").replace(/\.$/, "");
+    const label = Number.isInteger(totalPnl)
+      ? totalPnl.toFixed(0)
+      : totalPnl.toFixed(2).replace(/0+$/, "").replace(/\.$/, "");
     return buildPositionClosed(t, {
       event:
         closeNote === "age_expired"
@@ -870,9 +882,20 @@ export function msgImpulseRunnerFinalClose(
                 ? "🔴 STOP LOSS"
                 : "🔵 BE STOP",
       price: `${fmtP(runnerEntryPrice)} → ${fmtP(runnerPrice)} (${fmtPct(totalPnl)}) | ${dur.str}`,
-      context: [...(peakPnl != null && Number.isFinite(peakPnl) ? [`📈 Пик позиции: ${fmtPct(peakPnl)}`] : [])],
+      context: [
+        ...(peakPnl != null && Number.isFinite(peakPnl)
+          ? [`📈 Пик позиции: ${fmtPct(peakPnl)}`]
+          : []),
+      ],
       health,
-      tags: lifecycleTags(t, runnerPnl > 0.05 || profit ? "#profit" : finalStatus === "stop_loss" ? "#stop_loss" : "#be_stop"),
+      tags: lifecycleTags(
+        t,
+        runnerPnl > 0.05 || profit
+          ? "#profit"
+          : finalStatus === "stop_loss"
+            ? "#stop_loss"
+            : "#be_stop",
+      ),
     });
   }
   return buildPositionClosed(t, {
@@ -897,7 +920,11 @@ export function msgImpulseRunnerFinalClose(
         runnerPnlPercent: runnerPnl,
       }),
       `💰 Итог позиции: ${fmtPct(totalPnl)} (core ${Math.round(IMPULSE_RUNNER_CORE_WEIGHT * 100)}% · runner ${Math.round((1 - IMPULSE_RUNNER_CORE_WEIGHT) * 100)}%)`,
-      ...(finalStatus !== "bu_stop" && peakPnl != null && Number.isFinite(peakPnl) ? [`📈 Пик позиции: ${fmtPct(peakPnl)}`] : []),
+      ...(finalStatus !== "bu_stop" &&
+      peakPnl != null &&
+      Number.isFinite(peakPnl)
+        ? [`📈 Пик позиции: ${fmtPct(peakPnl)}`]
+        : []),
       ...(finalStatus === "bu_stop"
         ? fmtBreakevenContext(
             {
@@ -1027,7 +1054,8 @@ export function msgPartialTakeProfit(
           // Owner 2026-10-29: the B.U. level is not a take-profit; fixing is optional.
           fmtPositionProtectionLine(t, { milestone }),
           // Owner 2026-11-26: IB fixes its core (50% since 2026-11-29) at +10%, no optional take at +5%.
-          ...(t.sentimentKey === "impulse_buy" || isStealthRunnerPolicy(t.policyVersion)
+          ...(t.sentimentKey === "impulse_buy" ||
+          isStealthRunnerPolicy(t.policyVersion)
             ? []
             : [`✂️ По желанию: можно зафиксировать 20-25%`]),
           nextStepAfterBu(t),
@@ -1055,14 +1083,18 @@ export function msgPreTargetMilestone(
       ? 8
       : getBuStopMilestone(t.sentimentKey, t.symbol);
   // Owner 2026-12-12: Stealth notices name the 50% take. Owner 2026-12-22 (Stealth R): B.U. at +5% before the take.
-  const stealthTake = isStealthRunnerPolicy(t.policyVersion) ? stealthRunnerTakePrice(t.decisionMetrics) : null;
+  const stealthTake = isStealthRunnerPolicy(t.policyVersion)
+    ? stealthRunnerTakePrice(t.decisionMetrics)
+    : null;
   if (stealthTake != null) {
     const bu = getBuStopMilestone(t.sentimentKey, t.symbol);
     return buildPositionUpdate(t, {
       event: `📈 ПОЗИЦИЯ В ПРОФИТЕ +${milestone}%`,
       price: `${fmtP(t.entryPrice)} → ${fmtP(currentPrice)} (${fmtPct(pnl)}) | ${dur.str}`,
       context: [
-        milestone < bu ? `🛡 Стоп в Б/У при +${bu}%` : fmtPositionProtectionLine(t, { milestone }),
+        milestone < bu
+          ? `🛡 Стоп в Б/У при +${bu}%`
+          : fmtPositionProtectionLine(t, { milestone }),
       ],
       health,
       liqCtx,

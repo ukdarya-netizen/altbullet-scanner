@@ -11,7 +11,11 @@ const ENTRY_SOURCE = "scan:stealth_v3_retest";
 const DETECTION_METHOD = "neon_level_4h_breakout";
 
 type ReferenceKind = "tracker" | "signal" | "relay";
-type ReferenceSpec = readonly [table: string, column: string, kind: ReferenceKind];
+type ReferenceSpec = readonly [
+  table: string,
+  column: string,
+  kind: ReferenceKind,
+];
 
 const REFERENCES: readonly ReferenceSpec[] = [
   ["signal_trajectory_log", "signal_id", "tracker"],
@@ -46,8 +50,16 @@ const REFERENCES: readonly ReferenceSpec[] = [
   ["lc_waiting_shadow_observations", "signal_id", "signal"],
   ["impulse_runner_accounting_ambiguity_audit", "tracked_signal_id", "tracker"],
   ["impulse_runner_accounting_repair_audit", "tracked_signal_id", "tracker"],
-  ["impulse_runner_original_entry_backfill_audit", "tracked_signal_id", "tracker"],
-  ["impulse_runner_trailing_floor_repair_audit", "tracked_signal_id", "tracker"],
+  [
+    "impulse_runner_original_entry_backfill_audit",
+    "tracked_signal_id",
+    "tracker",
+  ],
+  [
+    "impulse_runner_trailing_floor_repair_audit",
+    "tracked_signal_id",
+    "tracker",
+  ],
   ["legacy_whale_reclassify_backup", "tracked_signal_id", "tracker"],
   ["tracked_signals_backup_neon_no_wait_20261025", "signal_id", "signal"],
   ["liq_cascade_watch", "signal_id", "signal"],
@@ -58,7 +70,10 @@ const REFERENCES: readonly ReferenceSpec[] = [
   ["trading_command_outbox", "source_signal_id", "relay"],
 ];
 
-function countRows(result: { rows: unknown[]; rowCount?: number | null }): number {
+function countRows(result: {
+  rows: unknown[];
+  rowCount?: number | null;
+}): number {
   return Number(result.rowCount ?? result.rows.length);
 }
 
@@ -92,9 +107,7 @@ export async function deleteUselessTrackedSignal(): Promise<void> {
     const tracker = trackerResult.rows[0] as
       | Record<string, unknown>
       | undefined;
-    const signal = signalResult.rows[0] as
-      | Record<string, unknown>
-      | undefined;
+    const signal = signalResult.rows[0] as Record<string, unknown> | undefined;
 
     if (!tracker && !signal) {
       logger.info(
@@ -103,8 +116,15 @@ export async function deleteUselessTrackedSignal(): Promise<void> {
       );
       return;
     }
-    if (!tracker || !signal || trackerResult.rows.length !== 1 || signalResult.rows.length !== 1) {
-      throw new Error("USELESS deletion correction found a partial target state");
+    if (
+      !tracker ||
+      !signal ||
+      trackerResult.rows.length !== 1 ||
+      signalResult.rows.length !== 1
+    ) {
+      throw new Error(
+        "USELESS deletion correction found a partial target state",
+      );
     }
 
     const exactTracker =
@@ -141,7 +161,9 @@ export async function deleteUselessTrackedSignal(): Promise<void> {
       Number(sourceRef?.only_tracker_id) !== TRACKER_ID ||
       Number(sourceRef?.last_tracker_id) !== TRACKER_ID
     ) {
-      throw new Error("USELESS deletion correction source-reference check failed");
+      throw new Error(
+        "USELESS deletion correction source-reference check failed",
+      );
     }
 
     const columnsResult = await tx.execute(drizzleSql`
@@ -176,8 +198,9 @@ export async function deleteUselessTrackedSignal(): Promise<void> {
          )
     `);
     const availableColumns = new Set(
-      (columnsResult.rows as Array<{ table_name: string; column_name: string }>)
-        .map((row) => `${row.table_name}.${row.column_name}`),
+      (
+        columnsResult.rows as Array<{ table_name: string; column_name: string }>
+      ).map((row) => `${row.table_name}.${row.column_name}`),
     );
     const counts: Record<string, number> = {};
 

@@ -227,8 +227,8 @@ export function getCachedLiqData(
 }
 
 // Circuit breaker: 3 подряд неудачи → пауза 10 мин
-let _histConsecFails = 0;
-let _histBreakerUntil = 0;
+const _histConsecFails = 0;
+const _histBreakerUntil = 0;
 
 interface LiqHistItem {
   time: number;
@@ -456,7 +456,6 @@ export function getLiqOrderLongLeaders(): {
   return [...agg.values()].sort((a, b) => b.longUsd - a.longUsd);
 }
 
-
 /**
  * Owner 2026-11-30 (LC defense metrics): aggregated long / short liquidations per candle (oldest → newest),
  * all futures exchanges. Observation only — null on any failure, never blocks.
@@ -468,7 +467,9 @@ export async function getAggLiqHistory(
 ): Promise<{ time: number; longUsd: number; shortUsd: number }[] | null> {
   const apiKey = getNextCgKey();
   if (!apiKey) return null;
-  const url = new URL("https://open-api-v4.coinglass.com/api/futures/liquidation/aggregated-history");
+  const url = new URL(
+    "https://open-api-v4.coinglass.com/api/futures/liquidation/aggregated-history",
+  );
   url.searchParams.set("symbol", toBase(bingxSymbol).toUpperCase());
   url.searchParams.set("interval", interval);
   url.searchParams.set("limit", String(limit));
@@ -479,7 +480,10 @@ export async function getAggLiqHistory(
       signal: AbortSignal.timeout(8000),
     });
     if (res.status === 429) {
-      logCg429(apiKey, { symbol: toBase(bingxSymbol), endpoint: "liquidation/aggregated-history" });
+      logCg429(apiKey, {
+        symbol: toBase(bingxSymbol),
+        endpoint: "liquidation/aggregated-history",
+      });
       return null;
     }
     if (!res.ok) return null;

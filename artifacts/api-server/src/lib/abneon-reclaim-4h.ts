@@ -34,12 +34,19 @@ export function reclaimOiVerdict(input: {
   oi30m: readonly { time: number; close: number }[] | null;
   candles4h: readonly Candle[];
   closeAt: number;
-}): { pass: boolean; reason: string | null; oi24Pct: number | null; price24Pct: number | null } {
+}): {
+  pass: boolean;
+  reason: string | null;
+  oi24Pct: number | null;
+  price24Pct: number | null;
+} {
   const n = input.candles4h.length;
   const last = input.candles4h[n - 1];
   const prev = input.candles4h[n - 7];
   const price24Pct =
-    last && prev && prev.time + 24 * 3_600_000 === last.time && prev.close > 0 ? (last.close / prev.close - 1) * 100 : null;
+    last && prev && prev.time + 24 * 3_600_000 === last.time && prev.close > 0
+      ? (last.close / prev.close - 1) * 100
+      : null;
   const at = (t: number) => {
     let v: { time: number; close: number } | null = null;
     for (const r of input.oi30m ?? []) if (r.time <= t) v = r;
@@ -48,20 +55,56 @@ export function reclaimOiVerdict(input: {
   const nowBar = at(input.closeAt - 30 * 60_000);
   const dayBar = at(input.closeAt - 30 * 60_000 - 24 * 3_600_000);
   const oi24Pct =
-    nowBar && dayBar && nowBar.time >= input.closeAt - 90 * 60_000 && dayBar.time >= input.closeAt - 25 * 3_600_000 && dayBar.close > 0
+    nowBar &&
+    dayBar &&
+    nowBar.time >= input.closeAt - 90 * 60_000 &&
+    dayBar.time >= input.closeAt - 25 * 3_600_000 &&
+    dayBar.close > 0
       ? (nowBar.close / dayBar.close - 1) * 100
       : null;
-  const r = (v: number | null) => (v == null ? null : Math.round(v * 100) / 100);
-  if (oi24Pct == null || price24Pct == null) return { pass: false, reason: "abneon_reclaim_oi_unavailable", oi24Pct: r(oi24Pct), price24Pct: r(price24Pct) };
-  if (oi24Pct < ABNEON_RECLAIM_MIN_OI24_PCT) return { pass: false, reason: "abneon_reclaim_oi24_below_20pct", oi24Pct: r(oi24Pct), price24Pct: r(price24Pct) };
-  if (oi24Pct >= ABNEON_RECLAIM_FLAT_OI24_PCT && Math.abs(price24Pct) < ABNEON_RECLAIM_FLAT_PRICE24_PCT)
-    return { pass: false, reason: "abneon_reclaim_oi_up_price_flat", oi24Pct: r(oi24Pct), price24Pct: r(price24Pct) };
-  return { pass: true, reason: null, oi24Pct: r(oi24Pct), price24Pct: r(price24Pct) };
+  const r = (v: number | null) =>
+    v == null ? null : Math.round(v * 100) / 100;
+  if (oi24Pct == null || price24Pct == null)
+    return {
+      pass: false,
+      reason: "abneon_reclaim_oi_unavailable",
+      oi24Pct: r(oi24Pct),
+      price24Pct: r(price24Pct),
+    };
+  if (oi24Pct < ABNEON_RECLAIM_MIN_OI24_PCT)
+    return {
+      pass: false,
+      reason: "abneon_reclaim_oi24_below_20pct",
+      oi24Pct: r(oi24Pct),
+      price24Pct: r(price24Pct),
+    };
+  if (
+    oi24Pct >= ABNEON_RECLAIM_FLAT_OI24_PCT &&
+    Math.abs(price24Pct) < ABNEON_RECLAIM_FLAT_PRICE24_PCT
+  )
+    return {
+      pass: false,
+      reason: "abneon_reclaim_oi_up_price_flat",
+      oi24Pct: r(oi24Pct),
+      price24Pct: r(price24Pct),
+    };
+  return {
+    pass: true,
+    reason: null,
+    oi24Pct: r(oi24Pct),
+    price24Pct: r(price24Pct),
+  };
 }
 const FRESH_MS = 60 * 60_000;
 const BRIGHT = new Set(["W", "M", "O"]);
 
-type Candle = { time: number; open: number; high: number; low: number; close: number };
+type Candle = {
+  time: number;
+  open: number;
+  high: number;
+  low: number;
+  close: number;
+};
 
 export type ReclaimPrice = {
   candle: Candle;
@@ -91,7 +134,11 @@ export function reclaimPriceCandidates(
   if (closeAt > nowMs || nowMs - closeAt > FRESH_MS) return [];
   if (!(c.close > c.open)) return [];
   const out: ReclaimPrice[] = [];
-  for (let k = n - 1; k >= Math.max(1, n - 1 - ABNEON_RECLAIM_WINDOW_BARS); k--) {
+  for (
+    let k = n - 1;
+    k >= Math.max(1, n - 1 - ABNEON_RECLAIM_WINDOW_BARS);
+    k--
+  ) {
     const s = candles4h[k]!;
     const prev = candles4h[k - 1]!;
     for (const z of zonesAt(s.time)) {
@@ -100,7 +147,8 @@ export function reclaimPriceCandidates(
       if (s.close < z.bottom && prev.close >= z.bottom) type = "close_under";
       if (!type) continue;
       let sweepLow = Infinity;
-      for (let q = k; q < n; q++) sweepLow = Math.min(sweepLow, candles4h[q]!.low);
+      for (let q = k; q < n; q++)
+        sweepLow = Math.min(sweepLow, candles4h[q]!.low);
       out.push({
         candle: c,
         closeAt,
@@ -130,7 +178,8 @@ export function reclaimIsFirstWhite(
     const x = byTime.get(t);
     if (!x) continue;
     const cl = colourAt(t);
-    if (cl && BRIGHT.has(cl) && x.close > x.open && x.close >= r.zone.bottom) return { pass: false, colour, earlierBright: t };
+    if (cl && BRIGHT.has(cl) && x.close > x.open && x.close >= r.zone.bottom)
+      return { pass: false, colour, earlierBright: t };
   }
   return { pass: colour === "W", colour, earlierBright: null };
 }
@@ -170,8 +219,14 @@ export function reclaimInsideZoneVerdict(
 }
 
 /** Stop under the sweep low −1%, at most 15% under the entry; null when it would not sit below the entry. */
-export function reclaimStop(entryPrice: number, sweepLow: number): number | null {
+export function reclaimStop(
+  entryPrice: number,
+  sweepLow: number,
+): number | null {
   if (!(entryPrice > 0) || !(sweepLow > 0)) return null;
-  const stop = Math.max(sweepLow * 0.99, entryPrice * (1 - ABNEON_RECLAIM_MAX_STOP_PCT / 100));
+  const stop = Math.max(
+    sweepLow * 0.99,
+    entryPrice * (1 - ABNEON_RECLAIM_MAX_STOP_PCT / 100),
+  );
   return stop < entryPrice * 0.997 ? stop : null;
 }

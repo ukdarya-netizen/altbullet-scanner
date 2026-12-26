@@ -263,7 +263,9 @@ export function MobileBottomNav({
               />
               <span>Ещё</span>
               {botHealthCritical &&
-                pendingUsersCount + (user?.role === "owner" ? btcAlertsUnreadCount : 0) === 0 && (
+                pendingUsersCount +
+                  (user?.role === "owner" ? btcAlertsUnreadCount : 0) ===
+                  0 && (
                   <span className="absolute right-[calc(50%-18px)] top-1.5 rounded-full bg-red-500 px-1.5 py-0.5 text-[9px] font-bold leading-none text-white">
                     !
                   </span>

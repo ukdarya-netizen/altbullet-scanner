@@ -92,7 +92,8 @@ const groups: Group[] = [
   },
   {
     title: "Стакан (старый OB)",
-    description: "Старое соотношение bid / ask BingX — с 20.12.2026 не пишется; стакан всех бирж — в сигналах",
+    description:
+      "Старое соотношение bid / ask BingX — с 20.12.2026 не пишется; стакан всех бирж — в сигналах",
     unit: "×",
     metrics: [{ key: "obRatio", label: "Bid / ask", color: colors.cyan }],
   },

@@ -15,7 +15,8 @@ import {
 
 // The trading bot's address (owner 2026-11-03: its domain changes) — Secret TRADING_SIGNAL_ENDPOINT, else the old one.
 export const TRADING_SIGNAL_ENDPOINT =
-  process.env.TRADING_SIGNAL_ENDPOINT?.trim() || "https://bybit-trading-bot.replit.app/api/trading/signals";
+  process.env.TRADING_SIGNAL_ENDPOINT?.trim() ||
+  "https://bybit-trading-bot.replit.app/api/trading/signals";
 export const TRADING_SIGNAL_TTL_MS = 10 * 60_000;
 const RELAY_INTERVAL_MS = 15_000;
 // Owner decision 2026-10-03: every active pattern is relayed.
@@ -385,7 +386,8 @@ export function hasCompleteTradePlan(
           : "milestone_not_full_close") &&
     (payload.patternId !== "stealth_breakout" ||
       isBitcoin ||
-      (Number.isFinite(Number(rules.coreTakePrice)) && Number(rules.coreTakePrice) > entry)) &&
+      (Number.isFinite(Number(rules.coreTakePrice)) &&
+        Number(rules.coreTakePrice) > entry)) &&
     rules.priceMoveBasis === "unleveraged_percent_from_actual_entry_fill" &&
     rules.trailingGapBasis === "percentage_points_of_entry_pnl" &&
     rules.trailingExitAction === "close_remaining_position" &&
@@ -458,7 +460,9 @@ async function sendClaimedSignal(claim: ClaimedSignal, token: string) {
     return;
   }
   // Age from the release (confirmation message), not from the detection candle.
-  const signalTime = Date.parse(claim.payload.releasedAt ?? claim.payload.signalAt);
+  const signalTime = Date.parse(
+    claim.payload.releasedAt ?? claim.payload.signalAt,
+  );
   if (
     !Number.isFinite(signalTime) ||
     Date.now() - signalTime > TRADING_SIGNAL_TTL_MS ||

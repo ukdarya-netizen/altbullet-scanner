@@ -181,7 +181,9 @@ export function createScannerBotHealthHandler(
           cgTimeoutsLastScan: state.cgTimeoutsLastScan,
         },
         telegramDeliveries: serializeTelegramDeliveryHealth(deliveryHealth),
-        security: dependencies.getSecurityHealth ? dependencies.getSecurityHealth() : null,
+        security: dependencies.getSecurityHealth
+          ? dependencies.getSecurityHealth()
+          : null,
       });
     } catch (err) {
       req.log.error({ err }, "Failed to get bot health");

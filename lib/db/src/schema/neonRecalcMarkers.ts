@@ -5,5 +5,7 @@ import { pgTable, text, timestamp } from "drizzle-orm/pg-core";
 // 29.10 a missing marker let the 25.10 ABNeon recalc run a second time.
 export const neonRecalcMarkersTable = pgTable("neon_recalc_markers", {
   name: text("name").primaryKey(),
-  appliedAt: timestamp("applied_at", { withTimezone: true }).notNull().defaultNow(),
+  appliedAt: timestamp("applied_at", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
 });

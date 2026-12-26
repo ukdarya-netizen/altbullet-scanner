@@ -4,7 +4,8 @@ import * as schema from "./schema";
 
 const { Pool } = pg;
 // The order-book / trade recorder child process runs with its own small pool (DB_POOL_MAX, owner 2026-12-21).
-const APP_POOL_MAX = Number(process.env.DB_POOL_MAX) > 0 ? Number(process.env.DB_POOL_MAX) : 8;
+const APP_POOL_MAX =
+  Number(process.env.DB_POOL_MAX) > 0 ? Number(process.env.DB_POOL_MAX) : 8;
 const SCHEDULER_POOL_MAX = 1;
 const SCHEDULER_QUERY_TIMEOUT_MS = 3_000;
 

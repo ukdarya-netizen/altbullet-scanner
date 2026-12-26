@@ -14,13 +14,6 @@ const INITIAL_SPOT =
 const INITIAL_FUTURES =
   "ApeX Omni,Aster,Binance,BingX,Bitfinex,Bitget,Bitunix,Bybit,CME,Coinbase,Crypto.com,Deribit,Drift,EdgeX,Extended,Gate,HTX,Hyperliquid,Kraken,KuCoin,LBank,Lighter,MEXC,OKX,Paradex,WhiteBIT,dYdX,tradeXYZ";
 
-/**
- * Base assets per kind from the same supported-exchange-pairs response.
- * `null` until a refresh succeeds (then "unknown", never "absent").
- */
-let spotBases: Set<string> | null = null;
-let futuresBasesByExchange: Map<string, Set<string>> | null = null;
-
 export type SpotMarketStatus = "listed" | "absent" | "unknown";
 
 let spotList = INITIAL_SPOT;
@@ -68,11 +61,6 @@ async function loadList(
       }
     }
     byExchange.set(exchange, bases);
-  }
-  if (kind === "spot") {
-    spotBases = new Set([...byExchange.values()].flatMap((b) => [...b]));
-  } else {
-    futuresBasesByExchange = byExchange;
   }
   names.sort((a, b) => a.localeCompare(b));
   const next = names.join(",");

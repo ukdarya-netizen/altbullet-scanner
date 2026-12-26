@@ -27,7 +27,10 @@ export function dbPingLevel(ms: number | null | undefined): StatusLevel {
   return "crit";
 }
 
-export function jobLevel(intervalMs: number, overdueMs: number | null): StatusLevel {
+export function jobLevel(
+  intervalMs: number,
+  overdueMs: number | null,
+): StatusLevel {
   if (overdueMs === null) return "unknown"; // never ran
   if (overdueMs === 0) return "ok";
   if (overdueMs < intervalMs * 0.5) return "warn";
@@ -61,8 +64,13 @@ export function computeBotHealthOverall(data: any): StatusLevel {
     levels.push(deliveryLevel(delivery.status, delivery.queueClass));
   });
   Object.values(jobs).forEach((j: any) => {
-    if (j?.lastRunAt !== null && j?.lastRunAt !== undefined) levels.push(jobLevel(j.intervalMs, j.overdueMs));
+    if (j?.lastRunAt !== null && j?.lastRunAt !== undefined)
+      levels.push(jobLevel(j.intervalMs, j.overdueMs));
   });
   if (data.security?.level) levels.push(data.security.level as StatusLevel);
-  return levels.includes("crit") ? "crit" : levels.includes("warn") ? "warn" : "ok";
+  return levels.includes("crit")
+    ? "crit"
+    : levels.includes("warn")
+      ? "warn"
+      : "ok";
 }

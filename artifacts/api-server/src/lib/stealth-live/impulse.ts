@@ -22,7 +22,12 @@ let lastMinute = -1;
 const lastMark = new Map<string, number>(); // coin → minute index of its last mark
 let dayIdx = -1;
 let dayCount = 0;
-export const impulseStatus = { coins: 0, marked: 0, lastMark: null as string | null, error: null as string | null };
+export const impulseStatus = {
+  coins: 0,
+  marked: 0,
+  lastMark: null as string | null,
+  error: null as string | null,
+};
 
 /**
  * Owner 2026-12-25: a restart emptied the 240-minute window, so impulses whose low came before the restart were missed
@@ -39,7 +44,11 @@ export async function impulseWarm(nowMinute: number): Promise<number> {
           WHERE market = 'fut' AND minute_at >= $1 AND minute_at < $2 AND by_ex ? 'bingx'`,
         [new Date(h * 60_000), new Date(Math.min(nowMinute, h + 60) * 60_000)],
       );
-      for (const row of r.rows as { coin: string; m: number; c: number | null }[]) {
+      for (const row of r.rows as {
+        coin: string;
+        m: number;
+        c: number | null;
+      }[]) {
         if (SKIP.test(row.coin) || !(row.c && row.c > 0)) continue;
         let ring = rings.get(row.coin);
         if (!ring) {
@@ -56,10 +65,16 @@ export async function impulseWarm(nowMinute: number): Promise<number> {
   return n;
 }
 
-export async function impulseStep(m: number, data: Map<string, CoinMin>): Promise<void> {
+export async function impulseStep(
+  m: number,
+  data: Map<string, CoinMin>,
+): Promise<void> {
   if (m <= lastMinute) return;
   // A skipped minute leaves its slot NaN (ignored), so a restart or a gap never yields a stale low.
-  if (lastMinute >= 0 && m - lastMinute > 1) for (const r of rings.values()) for (let k = lastMinute + 1; k < m && k - lastMinute <= WINDOW; k++) r[k % WINDOW] = NaN;
+  if (lastMinute >= 0 && m - lastMinute > 1)
+    for (const r of rings.values())
+      for (let k = lastMinute + 1; k < m && k - lastMinute <= WINDOW; k++)
+        r[k % WINDOW] = NaN;
   lastMinute = m;
   const today = Math.floor(m / 1440);
   if (today !== dayIdx) {
@@ -96,10 +111,16 @@ export async function impulseStep(m: number, data: Map<string, CoinMin>): Promis
     if (dayCount >= MAX_PER_DAY) break;
     lastMark.set(h.coin, m);
     // Across restarts: no second mark for the coin within 24 h.
-    const dup = await pool.query(`SELECT 1 FROM neon_recalc_markers WHERE name LIKE $1 AND applied_at > now() - interval '24 hours' LIMIT 1`, [`impulse:${h.coin}:%`]);
+    const dup = await pool.query(
+      `SELECT 1 FROM neon_recalc_markers WHERE name LIKE $1 AND applied_at > now() - interval '24 hours' LIMIT 1`,
+      [`impulse:${h.coin}:%`],
+    );
     if ((dup.rowCount ?? 0) > 0) continue;
     const name = `impulse:${h.coin}:${new Date(m * 60_000).toISOString()}:${new Date(h.lowAt * 60_000).toISOString()}:${h.pct}`;
-    await pool.query(`INSERT INTO neon_recalc_markers (name) VALUES ($1) ON CONFLICT (name) DO NOTHING`, [name]);
+    await pool.query(
+      `INSERT INTO neon_recalc_markers (name) VALUES ($1) ON CONFLICT (name) DO NOTHING`,
+      [name],
+    );
     dayCount++;
     impulseStatus.marked++;
     impulseStatus.lastMark = name;

@@ -52,7 +52,6 @@ import { getApiConnected } from "../lib/apiHealth.js";
 import { getTelegramDeliveryHealth } from "../lib/telegram-photo-outbox.js";
 import {
   db,
-  
   prescanHistoryTable,
   prescanSnapshotsTable,
   oiWatchTable,
@@ -198,7 +197,8 @@ router.get(
   requireAdminToken,
   createScannerBotHealthHandler({
     getScannerState,
-    getTelegramDeliveryHealth: () => getTelegramDeliveryHealth({ hideHistoricalOlderThanDays: 7 }),
+    getTelegramDeliveryHealth: () =>
+      getTelegramDeliveryHealth({ hideHistoricalOlderThanDays: 7 }),
     getDiscoveryScannerLeaseStatus,
     getWatcherJobTimings,
     getApiConnected,
@@ -1361,7 +1361,8 @@ router.get(
       // Owner 2026-12-05: subscribers do not see the breakout timeframe or the zone's pivot count.
       const isOwner = res.locals.dashboardIsOwner === true;
       const rows = getNeonLevelCandidates().filter(
-        (c) => !(ANALYSIS_BLOCKED_SYMBOLS as readonly string[]).includes(c.symbol),
+        (c) =>
+          !(ANALYSIS_BLOCKED_SYMBOLS as readonly string[]).includes(c.symbol),
       );
       let tickerPrices = getCached<Map<string, number>>("range:ticker-prices");
       if (!tickerPrices && rows.length > 0) {
@@ -1379,7 +1380,8 @@ router.get(
       }
       res.json({
         candidates: rows.map((c) => {
-          const cur = getCachedPrice(c.symbol) ?? tickerPrices?.get(c.symbol) ?? null;
+          const cur =
+            getCachedPrice(c.symbol) ?? tickerPrices?.get(c.symbol) ?? null;
           const currentPrice = cur !== null && cur > 0 ? cur : null;
           return {
             id: c.symbol,
@@ -1392,11 +1394,17 @@ router.get(
             detectionPrice: c.candleClose,
             currentPrice,
             changePct:
-              currentPrice !== null ? ((currentPrice - c.candleClose) / c.candleClose) * 100 : null,
+              currentPrice !== null
+                ? ((currentPrice - c.candleClose) / c.candleClose) * 100
+                : null,
             distancePct:
-              currentPrice !== null ? ((c.levelTop - currentPrice) / currentPrice) * 100 : c.distancePct,
+              currentPrice !== null
+                ? ((c.levelTop - currentPrice) / currentPrice) * 100
+                : c.distancePct,
             armedAt: new Date(c.updatedAt).toISOString(),
-            firstCrossAt: c.breakout ? new Date(c.breakout.at).toISOString() : null,
+            firstCrossAt: c.breakout
+              ? new Date(c.breakout.at).toISOString()
+              : null,
           };
         }),
       });
@@ -1628,30 +1636,66 @@ router.get(
 // for one symbol — the source of Lucy's VSA — for offline studies. Low priority, nothing is stored.
 router.get("/admin/cg-volume-history", requireAdminToken, async (req, res) => {
   try {
-    const symbol = typeof req.query.symbol === "string" ? req.query.symbol.trim().toUpperCase() : "";
+    const symbol =
+      typeof req.query.symbol === "string"
+        ? req.query.symbol.trim().toUpperCase()
+        : "";
     const interval =
-      req.query.interval === "1h" || req.query.interval === "4h" || req.query.interval === "1d" ? req.query.interval : "15m";
+      req.query.interval === "1h" ||
+      req.query.interval === "4h" ||
+      req.query.interval === "1d"
+        ? req.query.interval
+        : "15m";
     const rawLimit = Number(req.query.limit ?? 4500);
-    const limit = Number.isFinite(rawLimit) ? Math.min(Math.max(Math.floor(rawLimit), 1), 4500) : 4500;
+    const limit = Number.isFinite(rawLimit)
+      ? Math.min(Math.max(Math.floor(rawLimit), 1), 4500)
+      : 4500;
     if (!/^[A-Z0-9]+-USDT$/.test(symbol)) {
       res.status(400).json({ error: "symbol must look like ABC-USDT" });
       return;
     }
     const [futures, spot] = await Promise.all([
-      getAggFuturesTakerHistory(symbol, limit, { priority: "low", timeoutMs: 30_000, interval }).catch(() => null),
+      getAggFuturesTakerHistory(symbol, limit, {
+        priority: "low",
+        timeoutMs: 30_000,
+        interval,
+      }).catch(() => null),
       getAggSpotTakerHistory(symbol, limit, interval).catch(() => null),
     ]);
     // Owner 2026-12-05: daily study — BingX perpetual 1d OHLC with the volume (paged back, up to 3000 days).
-    let price: { time: number; open: number; high: number; low: number; close: number }[] | null = null;
+    let price:
+      | {
+          time: number;
+          open: number;
+          high: number;
+          low: number;
+          close: number;
+        }[]
+      | null = null;
     if (interval === "1d") {
       try {
-        const byTime = new Map<number, { time: number; open: number; high: number; low: number; close: number }>();
+        const byTime = new Map<
+          number,
+          {
+            time: number;
+            open: number;
+            high: number;
+            low: number;
+            close: number;
+          }
+        >();
         let endTime: number | undefined;
         for (let page = 0; page < 3; page++) {
           const rows = await getKlines(symbol, "1d", 1000, undefined, endTime);
           if (rows.length === 0) break;
           for (const k of rows) {
-            byTime.set(k.time, { time: k.time, open: Number(k.open), high: Number(k.high), low: Number(k.low), close: Number(k.close) });
+            byTime.set(k.time, {
+              time: k.time,
+              open: Number(k.open),
+              high: Number(k.high),
+              low: Number(k.low),
+              close: Number(k.close),
+            });
           }
           if (rows.length < 1000) break;
           endTime = Math.min(...rows.map((k) => k.time)) - 1;
@@ -1661,7 +1705,14 @@ router.get("/admin/cg-volume-history", requireAdminToken, async (req, res) => {
         price = null;
       }
     }
-    res.json({ symbol, interval, limit, futures: futures ?? null, spot: spot ?? null, price });
+    res.json({
+      symbol,
+      interval,
+      limit,
+      futures: futures ?? null,
+      spot: spot ?? null,
+      price,
+    });
   } catch (err) {
     req.log.error({ err }, "GET /admin/cg-volume-history failed");
     res.status(500).json({ error: "failed" });

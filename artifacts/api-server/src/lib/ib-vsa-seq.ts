@@ -1,11 +1,14 @@
-import { LUCY_LONG_BARS,  } from "./abneon-volume-gate.js";
+import { LUCY_LONG_BARS } from "./abneon-volume-gate.js";
 import { getKlinesRange } from "./bingx.js";
 import { getAggSpotTakerHistory } from "./coinglass_spot_taker.js";
 import { getAggFuturesTakerHistory } from "./coinglass_taker.js";
 export const IB_SEQ30_MAX_LAST_BODY_PCT = 5;
 export type IbSeqTf = "1h" | "30m";
 const M30 = 30 * 60_000;
-export const IB_SEQ_TF_MS: Record<IbSeqTf, number> = { "1h": 60 * 60_000, "30m": M30 };
+export const IB_SEQ_TF_MS: Record<IbSeqTf, number> = {
+  "1h": 60 * 60_000,
+  "30m": M30,
+};
 export const IB_SEQ_BARS = 3;
 export const IB_SEQ_MIN_LAST_BODY_PCT = 2;
 export const IB_SEQ_BRIGHT = new Set(["O", "M", "W"]);
@@ -19,7 +22,13 @@ export const LUCY_COLOUR_RU: Record<string, string> = {
   N: "серая",
 };
 
-export type IbSeqCandle = { time: number; open: number; high: number; low: number; close: number };
+export type IbSeqCandle = {
+  time: number;
+  open: number;
+  high: number;
+  low: number;
+  close: number;
+};
 
 /** Cheap price-only pre-check on the last three closed 1H candles (no CoinGlass request). */
 export function ibSeqPriceQualifies(candles: readonly IbSeqCandle[]): boolean {
@@ -40,7 +49,11 @@ export type IbSeqDecision =
       candleTimes: number[];
       volumesUsd: number[];
     }
-  | { pass: false; reason: "price_not_qualified" | "volume_unavailable"; colours: null }
+  | {
+      pass: false;
+      reason: "price_not_qualified" | "volume_unavailable";
+      colours: null;
+    }
   | {
       pass: false;
       reason: "last_body_gt_5pct";
@@ -52,9 +65,19 @@ export type IbSeqDecision =
     };
 
 /** Closed 1H BingX candles: the last `count` that closed by `hourEnd` (exclusive end = the signal candle's close). */
-export async function loadClosed1h(symbol: string, hourEnd: number, count = IB_SEQ_BARS, tf: IbSeqTf = "1h"): Promise<IbSeqCandle[]> {
+export async function loadClosed1h(
+  symbol: string,
+  hourEnd: number,
+  count = IB_SEQ_BARS,
+  tf: IbSeqTf = "1h",
+): Promise<IbSeqCandle[]> {
   const step = IB_SEQ_TF_MS[tf];
-  const raw = await getKlinesRange(symbol, tf, hourEnd - (count + 1) * step, hourEnd).catch(() => []);
+  const raw = await getKlinesRange(
+    symbol,
+    tf,
+    hourEnd - (count + 1) * step,
+    hourEnd,
+  ).catch(() => []);
   return raw
     .map((k) => ({
       time: Number(k.time),
@@ -68,12 +91,20 @@ export async function loadClosed1h(symbol: string, hourEnd: number, count = IB_S
 }
 
 /** CoinGlass aggregated futures (required) + spot 1H USD by candle open (ms); null when futures are missing. */
-export async function loadIbSeqVolumes(symbol: string, tf: IbSeqTf = "1h"): Promise<Map<number, number> | null> {
+export async function loadIbSeqVolumes(
+  symbol: string,
+  tf: IbSeqTf = "1h",
+): Promise<Map<number, number> | null> {
   // 30m: CoinGlass 15m bars summed in pairs (a 30m total needs both of its 15m bars).
   const bars = (LUCY_LONG_BARS + IB_SEQ_BARS + 8) * (tf === "30m" ? 2 : 1);
   const interval = tf === "30m" ? "15m" : "1h";
   const [fut, spot] = await Promise.all([
-    getAggFuturesTakerHistory(symbol, bars, { priority: "high", timeoutMs: 20_000, interval, volumeOnly: true }).catch(() => null),
+    getAggFuturesTakerHistory(symbol, bars, {
+      priority: "high",
+      timeoutMs: 20_000,
+      interval,
+      volumeOnly: true,
+    }).catch(() => null),
     getAggSpotTakerHistory(symbol, bars, interval).catch(() => null),
   ]);
   if (!fut || fut.length === 0) return null;
@@ -102,7 +133,13 @@ export async function loadIbSeqVolumes(symbol: string, tf: IbSeqTf = "1h"): Prom
  * (3 green, last body ≥2%), signals fired. The price part is checked for every coin each hour and is not stored per
  * coin; these totals (last 4 days, in memory, reset on restart) are what the PDB shows for it.
  */
-export type IbSeqCycleStat = { hourEnd: number; tf?: IbSeqTf; checked: number; priceQualified: number; fired: number };
+export type IbSeqCycleStat = {
+  hourEnd: number;
+  tf?: IbSeqTf;
+  checked: number;
+  priceQualified: number;
+  fired: number;
+};
 export const ibSeqCycleStats: IbSeqCycleStat[] = [];
 
 export type IbFlow = {
@@ -117,5 +154,11 @@ export type IbFlow = {
 };
 export type IbFlowDecision = {
   pass: boolean;
-  reason: "ok" | "takers_unavailable" | "futures_takers_not_positive" | "spot_takers_not_positive" | "cvd_unavailable" | "cvd_not_positive";
+  reason:
+    | "ok"
+    | "takers_unavailable"
+    | "futures_takers_not_positive"
+    | "spot_takers_not_positive"
+    | "cvd_unavailable"
+    | "cvd_not_positive";
 };

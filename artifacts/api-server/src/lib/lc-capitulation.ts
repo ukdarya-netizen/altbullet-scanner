@@ -52,7 +52,11 @@ export const LC_CAP_CONFIRM_HOURS = 24;
 export const LC_CAP_CANDLES_1H = 24;
 export const LC_CAP_SOURCE = "lc_capitulation";
 /** Owner 2026-12-14: Lucy's VSA 1H colours of candle X that pass (white, purple, orange). */
-export const LC_CAP_BRIGHT_COLOURS: ReadonlySet<string> = new Set(["W", "M", "O"]);
+export const LC_CAP_BRIGHT_COLOURS: ReadonlySet<string> = new Set([
+  "W",
+  "M",
+  "O",
+]);
 
 const H1 = 3_600_000;
 const ms = (t: number) => (t < 1e12 ? t * 1000 : t);
@@ -67,11 +71,17 @@ function rangePct(c: IbSeqCandle): number {
 /** max(range X, range X−1) — used for the coin and for the market count. */
 export function lcCapCascRange(candles: readonly IbSeqCandle[]): number | null {
   if (candles.length < 2) return null;
-  return Math.max(rangePct(candles[candles.length - 1]!), rangePct(candles[candles.length - 2]!));
+  return Math.max(
+    rangePct(candles[candles.length - 1]!),
+    rangePct(candles[candles.length - 2]!),
+  );
 }
 
 /** Price rules 2–3 on X = the last closed candle (needs LC_CAP_CANDLES_1H candles ending at X). */
-export function lcCapPriceCheck(candles: readonly IbSeqCandle[]): { pass: boolean; price: LcCapPrice | null } {
+export function lcCapPriceCheck(candles: readonly IbSeqCandle[]): {
+  pass: boolean;
+  price: LcCapPrice | null;
+} {
   if (candles.length < LC_CAP_CANDLES_1H) return { pass: false, price: null };
   const last = candles[candles.length - 1]!;
   const win = candles.slice(-LC_CAP_CANDLES_1H);
@@ -79,11 +89,17 @@ export function lcCapPriceCheck(candles: readonly IbSeqCandle[]): { pass: boolea
   const casc = lcCapCascRange(candles)!;
   const drop24Pct = hi > 0 ? (last.close / hi - 1) * 100 : 0;
   const price = { rangePct: casc, drop24Pct };
-  return { pass: casc >= LC_CAP_MIN_RANGE_PCT && drop24Pct <= LC_CAP_MAX_DROP_24H_PCT, price };
+  return {
+    pass: casc >= LC_CAP_MIN_RANGE_PCT && drop24Pct <= LC_CAP_MAX_DROP_24H_PCT,
+    price,
+  };
 }
 
 /** CoinGlass aggregated long liquidations (USD) of the 1H candle that opened at `candleOpen`; null when unavailable. */
-export async function loadLcCapLongLiq(symbol: string, candleOpen: number): Promise<number | null> {
+export async function loadLcCapLongLiq(
+  symbol: string,
+  candleOpen: number,
+): Promise<number | null> {
   const rows = await getAggLiqHistory(symbol, "1h", 4).catch(() => null);
   if (!rows) return null;
   const r = rows.find((x) => ms(x.time) === candleOpen);
@@ -94,21 +110,39 @@ export async function loadLcCapLongLiq(symbol: string, candleOpen: number): Prom
 export async function loadLcCapSpotShare(
   symbol: string,
   candleOpen: number,
-): Promise<{ spotShare: number | null; futVolUsd: number | null; spotVolUsd: number; spotMissing: boolean }> {
+): Promise<{
+  spotShare: number | null;
+  futVolUsd: number | null;
+  spotVolUsd: number;
+  spotMissing: boolean;
+}> {
   const [fut, spot] = await Promise.all([
-    getAggFuturesTakerHistory(symbol, 4, { priority: "high", timeoutMs: 20_000, interval: "1h" }).catch(() => null),
+    getAggFuturesTakerHistory(symbol, 4, {
+      priority: "high",
+      timeoutMs: 20_000,
+      interval: "1h",
+    }).catch(() => null),
     getAggSpotTakerHistory(symbol, 4, "1h").catch(() => null),
   ]);
   const f = fut?.find((r) => ms(Number(r.time)) === candleOpen);
   const futVolUsd = f ? (Number(f.buy) || 0) + (Number(f.sell) || 0) : null;
   const s = spot?.find((r) => ms(Number(r.time)) === candleOpen);
   const spotVolUsd = s ? (Number(s.buy) || 0) + (Number(s.sell) || 0) : 0;
-  if (futVolUsd == null || futVolUsd + spotVolUsd <= 0) return { spotShare: null, futVolUsd, spotVolUsd, spotMissing: !s };
-  return { spotShare: spotVolUsd / (futVolUsd + spotVolUsd), futVolUsd, spotVolUsd, spotMissing: !s };
+  if (futVolUsd == null || futVolUsd + spotVolUsd <= 0)
+    return { spotShare: null, futVolUsd, spotVolUsd, spotMissing: !s };
+  return {
+    spotShare: spotVolUsd / (futVolUsd + spotVolUsd),
+    futVolUsd,
+    spotVolUsd,
+    spotMissing: !s,
+  };
 }
 
 /** Lucy's VSA colour (W/M/O/A/Y/N code) of the 1H candle `candleOpen` from a futures + spot 1H volume map. */
-export function lcCapLucyColour(volByTime: ReadonlyMap<number, number>, candleOpen: number): string | null {
+export function lcCapLucyColour(
+  volByTime: ReadonlyMap<number, number>,
+  candleOpen: number,
+): string | null {
   const series: number[] = [];
   for (let k = LUCY_LONG_BARS; k >= 0; k--) {
     const v = volByTime.get(candleOpen - k * H1);
@@ -130,10 +164,17 @@ export type LcCapPending = {
   metrics: Record<string, unknown>;
 };
 
-export const lcCapWatchKey = (symbol: string, signalCandle: number) => `lc_cap:watch:${symbol}:${signalCandle}`;
-export const lcCapFinalKey = (symbol: string, signalCandle: number) => `lc_cap:${symbol}:${signalCandle}`;
+export const lcCapWatchKey = (symbol: string, signalCandle: number) =>
+  `lc_cap:watch:${symbol}:${signalCandle}`;
+export const lcCapFinalKey = (symbol: string, signalCandle: number) =>
+  `lc_cap:${symbol}:${signalCandle}`;
 
-export function lcCapPendingFrom(symbol: string, signalCandle: number, signalPrice: number, metrics: Record<string, unknown>): LcCapPending {
+export function lcCapPendingFrom(
+  symbol: string,
+  signalCandle: number,
+  signalPrice: number,
+  metrics: Record<string, unknown>,
+): LcCapPending {
   return {
     symbol,
     signalCandle,
@@ -149,7 +190,9 @@ export function lcCapPendingFrom(symbol: string, signalCandle: number, signalPri
  * Waiting events after a restart: «watching» rows of the last 24 h whose final row (fired / expired / rejected)
  * is not written yet. Production DB only (the app's own connection).
  */
-export async function restoreLcCapPending(now: number): Promise<LcCapPending[]> {
+export async function restoreLcCapPending(
+  now: number,
+): Promise<LcCapPending[]> {
   const rows = await db
     .select({
       eventKey: patternDecisionSnapshotsTable.eventKey,
@@ -162,21 +205,36 @@ export async function restoreLcCapPending(now: number): Promise<LcCapPending[]> 
       and(
         eq(patternDecisionSnapshotsTable.source, LC_CAP_SOURCE),
         eq(patternDecisionSnapshotsTable.decisionKind, "watching"),
-        gte(patternDecisionSnapshotsTable.decisionAt, new Date(now - (LC_CAP_CONFIRM_HOURS + 2) * H1)),
+        gte(
+          patternDecisionSnapshotsTable.decisionAt,
+          new Date(now - (LC_CAP_CONFIRM_HOURS + 2) * H1),
+        ),
       ),
     );
   const out: LcCapPending[] = [];
   const parsed = rows
     .map((r) => {
       const m = r.eventKey.match(/^lc_cap:watch:(.+):(\d+)$/);
-      return m && r.entryPrice ? { symbol: m[1]!, signalCandle: Number(m[2]), price: Number(r.entryPrice), metrics: (r.metrics ?? {}) as Record<string, unknown> } : null;
+      return m && r.entryPrice
+        ? {
+            symbol: m[1]!,
+            signalCandle: Number(m[2]),
+            price: Number(r.entryPrice),
+            metrics: (r.metrics ?? {}) as Record<string, unknown>,
+          }
+        : null;
     })
     .filter((x): x is NonNullable<typeof x> => x != null);
   if (parsed.length === 0) return out;
   const finals = await db
     .select({ eventKey: patternDecisionSnapshotsTable.eventKey })
     .from(patternDecisionSnapshotsTable)
-    .where(inArray(patternDecisionSnapshotsTable.eventKey, parsed.map((p) => lcCapFinalKey(p.symbol, p.signalCandle))));
+    .where(
+      inArray(
+        patternDecisionSnapshotsTable.eventKey,
+        parsed.map((p) => lcCapFinalKey(p.symbol, p.signalCandle)),
+      ),
+    );
   const done = new Set(finals.map((f) => f.eventKey));
   for (const p of parsed) {
     if (done.has(lcCapFinalKey(p.symbol, p.signalCandle))) continue;

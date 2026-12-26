@@ -100,5 +100,3 @@ export async function runRangeDeviationFollowup(): Promise<number> {
   }
   return updated;
 }
-
-let running = false;

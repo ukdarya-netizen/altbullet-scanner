@@ -303,31 +303,59 @@ export function computeSupportZones(
   /** Research only (backtests): more zones than the indicator's 6. Production omits it. */
   researchMaxZones?: number,
 ): SupportZone[] {
-  const zones = computeSupportZonesRaw(candles, wilderAtr(candles), researchMaxZones);
-  const isWide = (z: SupportZone) => !(z.bottom > 0) || (z.top / z.bottom - 1) * 100 > SR_WIDE_ZONE_PCT;
+  const zones = computeSupportZonesRaw(
+    candles,
+    wilderAtr(candles),
+    researchMaxZones,
+  );
+  const isWide = (z: SupportZone) =>
+    !(z.bottom > 0) || (z.top / z.bottom - 1) * 100 > SR_WIDE_ZONE_PCT;
   if (!zones.some(isWide)) return zones;
-  if (candles.some((c) => !(c.low > 0) || !(c.high > 0) || !(c.open > 0) || !(c.close > 0))) return zones;
-  const logC = candles.map((c) => ({ ...c, open: Math.log(c.open), high: Math.log(c.high), low: Math.log(c.low), close: Math.log(c.close) }));
+  if (
+    candles.some(
+      (c) => !(c.low > 0) || !(c.high > 0) || !(c.open > 0) || !(c.close > 0),
+    )
+  )
+    return zones;
+  const logC = candles.map((c) => ({
+    ...c,
+    open: Math.log(c.open),
+    high: Math.log(c.high),
+    low: Math.log(c.low),
+    close: Math.log(c.close),
+  }));
   const tr: number[] = [];
-  for (let i = Math.max(1, logC.length - SR_LOG_ATR_BARS); i < logC.length; i++) {
+  for (
+    let i = Math.max(1, logC.length - SR_LOG_ATR_BARS);
+    i < logC.length;
+    i++
+  ) {
     const c = logC[i]!;
     const pc = logC[i - 1]!.close;
-    tr.push(Math.max(c.high - c.low, Math.abs(c.high - pc), Math.abs(c.low - pc)));
+    tr.push(
+      Math.max(c.high - c.low, Math.abs(c.high - pc), Math.abs(c.low - pc)),
+    );
   }
   if (!tr.length) return zones;
   const sorted = [...tr].sort((a, b) => a - b);
   const medTr = sorted[Math.floor(sorted.length / 2)]!;
   if (!(medTr > 0)) return zones;
-  const narrow = computeSupportZonesRaw(logC, medTr, researchMaxZones).map((z) => ({
-    center: Math.exp(z.center),
-    top: Math.exp(z.top),
-    bottom: Math.exp(z.bottom),
-    count: z.count,
-  }));
+  const narrow = computeSupportZonesRaw(logC, medTr, researchMaxZones).map(
+    (z) => ({
+      center: Math.exp(z.center),
+      top: Math.exp(z.top),
+      bottom: Math.exp(z.bottom),
+      count: z.count,
+    }),
+  );
   const wide = zones.filter(isWide);
   const out = zones.filter((z) => !isWide(z));
   for (const z of narrow) {
-    if (wide.some((w) => z.top >= w.bottom && z.bottom <= w.top) && !out.some((o) => o.top === z.top && o.bottom === z.bottom)) out.push(z);
+    if (
+      wide.some((w) => z.top >= w.bottom && z.bottom <= w.top) &&
+      !out.some((o) => o.top === z.top && o.bottom === z.bottom)
+    )
+      out.push(z);
   }
   return out;
 }
@@ -360,7 +388,10 @@ function computeSupportZonesRaw(
   if (prices.length === 0) return [];
   const gLow = Math.min(...prices);
   const gHigh = Math.max(...prices);
-  const binW = Math.max(atr * SR_BIN_ATR, Math.abs(candles[n - 1]!.close) * 1e-8);
+  const binW = Math.max(
+    atr * SR_BIN_ATR,
+    Math.abs(candles[n - 1]!.close) * 1e-8,
+  );
   const nb = Math.min(400, Math.max(1, Math.ceil((gHigh - gLow) / binW) + 1));
   const counts = Array.from({ length: nb }, () => 0);
   for (const px of prices) {
@@ -531,7 +562,9 @@ export function evaluateAbneonSupportBounce(input: {
   const ZONE_TF = input.zoneTimeframeMs ?? H4;
   const h4 = closed(input.candles4h, ZONE_TF, input.observedAt);
   // The candles the zones are built from (daily in production since 2026-11-14) and their timeframe.
-  const zSrc = input.zoneCandles1d ? closed(input.zoneCandles1d, D1, input.observedAt) : h4;
+  const zSrc = input.zoneCandles1d
+    ? closed(input.zoneCandles1d, D1, input.observedAt)
+    : h4;
   const zTf = input.zoneCandles1d ? D1 : ZONE_TF;
   const h1 = closed(input.candles1h, H1, input.observedAt);
   if (h1.length < VOLUME_LOOKBACK + 1) {
@@ -880,9 +913,10 @@ export function evaluateAbneonSupportBounce(input: {
       evidence: {
         rawSupportZoneCount: rawZones.length,
         liveSupportZoneCount: 0,
-        removedZones: zoneChecks.filter(
-          ({ brokenAfterPivot, undercutAfterPivot }) =>
-            brokenAfterPivot || undercutAfterPivot,
+        removedZones: zoneChecks
+          .filter(
+            ({ brokenAfterPivot, undercutAfterPivot }) =>
+              brokenAfterPivot || undercutAfterPivot,
           )
           .map(({ zone, brokenAfterPivot, undercutAfterPivot }) => ({
             top: zone.top,
@@ -917,11 +951,7 @@ export function evaluateAbneonSupportBounce(input: {
   if (
     armTouchZone &&
     armIndex > 0 &&
-    isAbneonTouchFromBelow(
-      h4[armIndex - 1]!.close,
-      arm.open,
-      armTouchZone,
-    )
+    isAbneonTouchFromBelow(h4[armIndex - 1]!.close, arm.open, armTouchZone)
   ) {
     const previous = h4[armIndex - 1]!;
     return {

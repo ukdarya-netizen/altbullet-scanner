@@ -34,14 +34,21 @@ type Row = {
   ret3d: number | null;
   filter3d: boolean | null;
 };
-type Resp = { trackDays: number; variants: { key: string; label: string }[]; rows: Row[] };
+type Resp = {
+  trackDays: number;
+  variants: { key: string; label: string }[];
+  rows: Row[];
+};
 
 const H4 = 4 * 3_600_000;
 const EXIT_LABELS: [string, string][] = [
   ["hold", "Держать"],
   ["redBright10_noStop", "Красная яркая 4ч в плюсе ≥10%, без стопа"],
   ["redWhite20_noStop", "Красная белая 4ч в плюсе ≥20%, без стопа"],
-  ["redBright10_seqLowStop", "Красная яркая ≥10%, стоп под минимумом связки (недельный уровень — под зоной)"],
+  [
+    "redBright10_seqLowStop",
+    "Красная яркая ≥10%, стоп под минимумом связки (недельный уровень — под зоной)",
+  ],
   ["redBright10_stop15", "Красная яркая ≥10%, стоп −15%"],
   ["tp15_sl10", "Тейк +15 / стоп −10"],
   ["tp20_sl10", "Тейк +20 / стоп −10"],
@@ -69,11 +76,21 @@ const dubai = (v: string | number | null | undefined) =>
         minute: "2-digit",
       });
 const pct = (v: number | null | undefined, d = 1) =>
-  v == null || !Number.isFinite(v) ? "—" : `${v > 0 ? "+" : ""}${v.toFixed(d)}%`;
+  v == null || !Number.isFinite(v)
+    ? "—"
+    : `${v > 0 ? "+" : ""}${v.toFixed(d)}%`;
 const tone = (v: number | null | undefined) =>
-  v == null ? "text-muted-foreground" : v > 0 ? "text-green-400" : v < 0 ? "text-red-400" : "text-foreground";
-const price = (v: number | null | undefined) => (v == null ? "—" : v.toPrecision(5));
-const n = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : null);
+  v == null
+    ? "text-muted-foreground"
+    : v > 0
+      ? "text-green-400"
+      : v < 0
+        ? "text-red-400"
+        : "text-foreground";
+const price = (v: number | null | undefined) =>
+  v == null ? "—" : v.toPrecision(5);
+const n = (v: unknown) =>
+  typeof v === "number" && Number.isFinite(v) ? v : null;
 
 function cur(r: Row): number | null {
   return r.last_price != null ? (r.last_price / r.entry_price - 1) * 100 : null;
@@ -97,7 +114,9 @@ export default function SpotPage() {
     let alive = true;
     setErr(null);
     fetch(`/api/spot-shadow?status=${status}&limit=10000`)
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
+      .then((r) =>
+        r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`)),
+      )
       .then((j: Resp) => alive && setData(j))
       .catch((e) => alive && setErr(String(e)));
     return () => {
@@ -107,13 +126,19 @@ export default function SpotPage() {
 
   const rows = useMemo(
     () =>
-      (data?.rows ?? []).filter((r) =>
-        (variant === "all" ? true : variant === "live" ? r.variants.some((v) => LIVE_KEYS.includes(v)) : r.variants.includes(variant)) &&
-        (!only3d || r.filter3d === true),
+      (data?.rows ?? []).filter(
+        (r) =>
+          (variant === "all"
+            ? true
+            : variant === "live"
+              ? r.variants.some((v) => LIVE_KEYS.includes(v))
+              : r.variants.includes(variant)) &&
+          (!only3d || r.filter3d === true),
       ),
     [data, variant, only3d],
   );
-  const label = (k: string) => data?.variants.find((v) => v.key === k)?.label ?? k;
+  const label = (k: string) =>
+    data?.variants.find((v) => v.key === k)?.label ?? k;
 
   const summary = useMemo(() => {
     const s = {
@@ -158,15 +183,21 @@ export default function SpotPage() {
     }
   };
 
-  const share = (k: number) => (summary.n ? `${Math.round((k / summary.n) * 100)}%` : "—");
+  const share = (k: number) =>
+    summary.n ? `${Math.round((k / summary.n) * 100)}%` : "—";
 
   return (
     <div className="space-y-4 p-4">
       <div>
         <h1 className="text-lg font-semibold">Спот — теневая запись</h1>
         <p className="text-xs text-muted-foreground">
-          Две детекции: «Пробой у максимума» (с 13.12) и «Недельный уровень» (с 14.12); связки Lucy's VSA на 4ч остановлены, их записи — история (с 25.12 не сопровождаются). Тень с 25.12: фильтр «рост за 3 дня до входа &lt;10%» и выход «стоп −30, трейлинг с +20 на 10 п.п., 14 дней». Только запись: без сообщений и без торговли. Вход по закрытию 4ч свечи, сопровождение{" "}
-          {data?.trackDays ?? 90} дней, снимок метрик каждые 4 часа. Время — Дубай.
+          Две детекции: «Пробой у максимума» (с 13.12) и «Недельный уровень» (с
+          14.12); связки Lucy's VSA на 4ч остановлены, их записи — история (с
+          25.12 не сопровождаются). Тень с 25.12: фильтр «рост за 3 дня до входа
+          &lt;10%» и выход «стоп −30, трейлинг с +20 на 10 п.п., 14 дней».
+          Только запись: без сообщений и без торговли. Вход по закрытию 4ч
+          свечи, сопровождение {data?.trackDays ?? 90} дней, снимок метрик
+          каждые 4 часа. Время — Дубай.
         </p>
       </div>
 
@@ -212,11 +243,16 @@ export default function SpotPage() {
         </button>
       </div>
 
-      {err && <div className="text-xs text-red-400">Ошибка загрузки: {err}</div>}
+      {err && (
+        <div className="text-xs text-red-400">Ошибка загрузки: {err}</div>
+      )}
 
       <div className="grid grid-cols-2 gap-2 text-xs md:grid-cols-6">
         <Stat label="Записей" value={String(summary.n)} />
-        <Stat label="Сейчас, в среднем" value={pct(summary.curN ? summary.cur / summary.curN : null)} />
+        <Stat
+          label="Сейчас, в среднем"
+          value={pct(summary.curN ? summary.cur / summary.curN : null)}
+        />
         <Stat label="Дошли до +10%" value={share(summary.up10)} />
         <Stat label="Дошли до +50%" value={share(summary.up50)} />
         <Stat label="Дошли до +100%" value={share(summary.up100)} />
@@ -238,14 +274,22 @@ export default function SpotPage() {
               return (
                 <tr key={k} className="border-t border-border/40">
                   <td className="px-2 py-1">{l}</td>
-                  <td className={`px-2 py-1 text-right font-mono ${tone(e ? e.sum / e.n : null)}`}>{pct(e ? e.sum / e.n : null)}</td>
-                  <td className="px-2 py-1 text-right font-mono">{e ? `${e.closed} из ${e.n}` : "—"}</td>
+                  <td
+                    className={`px-2 py-1 text-right font-mono ${tone(e ? e.sum / e.n : null)}`}
+                  >
+                    {pct(e ? e.sum / e.n : null)}
+                  </td>
+                  <td className="px-2 py-1 text-right font-mono">
+                    {e ? `${e.closed} из ${e.n}` : "—"}
+                  </td>
                 </tr>
               );
             })}
           </tbody>
         </table>
-        <div className="px-2 py-1 text-[10px] text-muted-foreground">Незакрытые по правилу посчитаны по последней цене.</div>
+        <div className="px-2 py-1 text-[10px] text-muted-foreground">
+          Незакрытые по правилу посчитаны по последней цене.
+        </div>
       </div>
 
       <div className="overflow-x-auto rounded border border-border">
@@ -272,7 +316,9 @@ export default function SpotPage() {
               <th className="px-2 py-1 text-right">Рост 3д до входа</th>
               <th className="px-2 py-1 text-right">SNF 4ч</th>
               <th className="px-2 py-1 text-right">OI 4ч</th>
-              <th className="px-2 py-1 text-right">Тейкеры свечи входа фьюч / спот</th>
+              <th className="px-2 py-1 text-right">
+                Тейкеры свечи входа фьюч / спот
+              </th>
               <th className="px-2 py-1 text-right">7д до входа</th>
               <th className="px-2 py-1 text-left">Статус</th>
             </tr>
@@ -281,13 +327,23 @@ export default function SpotPage() {
             {rows.map((r) => {
               const entryAt = new Date(r.candle_at).getTime() + H4;
               const pk = peakPct(r);
-              const daysToPeak = r.peak_at ? (new Date(r.peak_at).getTime() - entryAt) / 86_400_000 : null;
-              const mbp = r.min_before_peak != null ? (r.min_before_peak / r.entry_price - 1) * 100 : null;
+              const daysToPeak = r.peak_at
+                ? (new Date(r.peak_at).getTime() - entryAt) / 86_400_000
+                : null;
+              const mbp =
+                r.min_before_peak != null
+                  ? (r.min_before_peak / r.entry_price - 1) * 100
+                  : null;
               const ex = (k: string) => r.exits?.[k];
               return (
                 <Fragment key={r.id}>
-                  <tr onClick={() => toggle(r.id)} className="cursor-pointer border-t border-border/40 hover:bg-muted/20">
-                    <td className="px-2 py-1 font-medium">{r.symbol.replace("-USDT", "")}</td>
+                  <tr
+                    onClick={() => toggle(r.id)}
+                    className="cursor-pointer border-t border-border/40 hover:bg-muted/20"
+                  >
+                    <td className="px-2 py-1 font-medium">
+                      {r.symbol.replace("-USDT", "")}
+                    </td>
                     <td className="px-2 py-1">{dubai(entryAt)}</td>
                     <td className="px-2 py-1">
                       {r.variants.map((v) => (
@@ -300,28 +356,80 @@ export default function SpotPage() {
                       ))}
                     </td>
                     <td className="px-2 py-1 font-mono">{r.colours ?? "—"}</td>
-                    <td className="px-2 py-1 text-right font-mono">{price(r.entry_price)}</td>
-                    <td className={`px-2 py-1 text-right font-mono ${tone(cur(r))}`}>{pct(cur(r))}</td>
-                    <td className={`px-2 py-1 text-right font-mono ${tone(pk)}`}>{pct(pk)}</td>
-                    <td className="px-2 py-1 text-right font-mono">{daysToPeak == null ? "—" : daysToPeak.toFixed(1)}</td>
-                    <td className={`px-2 py-1 text-right font-mono ${tone(mbp)}`}>{pct(mbp)}</td>
-                    <td className={`px-2 py-1 text-right font-mono ${tone(n(r.under_ath))}`}>{pct(n(r.under_ath))}</td>
-                    <td className="px-2 py-1 text-right font-mono">{pct(n(r.body_pct))}</td>
-                    {["tp100_sl30_14d", "tp150_sl30_14d", "redBright10_noStop", "tp20_sl10", "trail50_30_sl15", "trail20_10_sl30_14d"].map((k) => (
-                      <td key={k} className={`px-2 py-1 text-right font-mono ${tone(ex(k)?.pct)}`}>
-                        {ex(k) ? `${pct(ex(k)!.pct)}${ex(k)!.open ? " ·" : ""}` : "—"}
+                    <td className="px-2 py-1 text-right font-mono">
+                      {price(r.entry_price)}
+                    </td>
+                    <td
+                      className={`px-2 py-1 text-right font-mono ${tone(cur(r))}`}
+                    >
+                      {pct(cur(r))}
+                    </td>
+                    <td
+                      className={`px-2 py-1 text-right font-mono ${tone(pk)}`}
+                    >
+                      {pct(pk)}
+                    </td>
+                    <td className="px-2 py-1 text-right font-mono">
+                      {daysToPeak == null ? "—" : daysToPeak.toFixed(1)}
+                    </td>
+                    <td
+                      className={`px-2 py-1 text-right font-mono ${tone(mbp)}`}
+                    >
+                      {pct(mbp)}
+                    </td>
+                    <td
+                      className={`px-2 py-1 text-right font-mono ${tone(n(r.under_ath))}`}
+                    >
+                      {pct(n(r.under_ath))}
+                    </td>
+                    <td className="px-2 py-1 text-right font-mono">
+                      {pct(n(r.body_pct))}
+                    </td>
+                    {[
+                      "tp100_sl30_14d",
+                      "tp150_sl30_14d",
+                      "redBright10_noStop",
+                      "tp20_sl10",
+                      "trail50_30_sl15",
+                      "trail20_10_sl30_14d",
+                    ].map((k) => (
+                      <td
+                        key={k}
+                        className={`px-2 py-1 text-right font-mono ${tone(ex(k)?.pct)}`}
+                      >
+                        {ex(k)
+                          ? `${pct(ex(k)!.pct)}${ex(k)!.open ? " ·" : ""}`
+                          : "—"}
                       </td>
                     ))}
-                    <td className={`px-2 py-1 text-right font-mono ${r.filter3d === true ? "text-green-400" : r.filter3d === false ? "text-red-400" : "text-muted-foreground"}`}>
+                    <td
+                      className={`px-2 py-1 text-right font-mono ${r.filter3d === true ? "text-green-400" : r.filter3d === false ? "text-red-400" : "text-muted-foreground"}`}
+                    >
                       {pct(n(r.ret3d))}
-                      {r.filter3d === true ? " ✓" : r.filter3d === false ? " ✗" : ""}
+                      {r.filter3d === true
+                        ? " ✓"
+                        : r.filter3d === false
+                          ? " ✗"
+                          : ""}
                     </td>
-                    <td className={`px-2 py-1 text-right font-mono ${tone(n(r.snf4h))}`}>{pct(n(r.snf4h))}</td>
-                    <td className={`px-2 py-1 text-right font-mono ${tone(n(r.oi4h))}`}>{pct(n(r.oi4h))}</td>
+                    <td
+                      className={`px-2 py-1 text-right font-mono ${tone(n(r.snf4h))}`}
+                    >
+                      {pct(n(r.snf4h))}
+                    </td>
+                    <td
+                      className={`px-2 py-1 text-right font-mono ${tone(n(r.oi4h))}`}
+                    >
+                      {pct(n(r.oi4h))}
+                    </td>
                     <td className="px-2 py-1 text-right font-mono">
                       {pct(n(r.fut_taker15m))} / {pct(n(r.spot_taker))}
                     </td>
-                    <td className={`px-2 py-1 text-right font-mono ${tone(n(r.change7d))}`}>{pct(n(r.change7d))}</td>
+                    <td
+                      className={`px-2 py-1 text-right font-mono ${tone(n(r.change7d))}`}
+                    >
+                      {pct(n(r.change7d))}
+                    </td>
                     <td className="px-2 py-1">
                       {r.status === "open" ? "открыта" : "завершена"}
                       {r.backfilled ? " · догон" : ""}
@@ -340,7 +448,10 @@ export default function SpotPage() {
           </tbody>
         </table>
         <div className="px-2 py-1 text-[10px] text-muted-foreground">
-          «·» — по правилу ещё не закрыта, показан результат по последней цене. Тейкеры — за саму 4ч свечу входа (закрытые 15м бары). «догон» — свеча найдена позже, живых метрик на входе нет. Нажми на строку — все выходы, пороги и метрики.
+          «·» — по правилу ещё не закрыта, показан результат по последней цене.
+          Тейкеры — за саму 4ч свечу входа (закрытые 15м бары). «догон» — свеча
+          найдена позже, живых метрик на входе нет. Нажми на строку — все
+          выходы, пороги и метрики.
         </div>
       </div>
     </div>
@@ -359,50 +470,80 @@ function Stat({ label, value }: { label: string; value: string }) {
 function Detail({ row, detail }: { row: Row; detail: unknown }) {
   const firsts = row.firsts ?? {};
   const entryAt = new Date(row.candle_at).getTime() + H4;
-  const d = detail as { row?: Record<string, unknown>; snapshots?: { slot_at: string; price: number }[] } | undefined;
+  const d = detail as
+    | {
+        row?: Record<string, unknown>;
+        snapshots?: { slot_at: string; price: number }[];
+      }
+    | undefined;
   return (
     <div className="grid gap-3 md:grid-cols-3">
       <div>
-        <div className="mb-1 text-[10px] uppercase text-muted-foreground">Выходы</div>
+        <div className="mb-1 text-[10px] uppercase text-muted-foreground">
+          Выходы
+        </div>
         {EXIT_LABELS.map(([k, l]) => {
           const e = row.exits?.[k];
           return (
             <div key={k} className="flex justify-between gap-2">
               <span>{l}</span>
               <span className={`font-mono ${tone(e?.pct)}`}>
-                {e ? `${pct(e.pct)} ${e.open ? "(открыта)" : `· ${dubai(e.at != null ? e.at + H4 : null)}`}` : "—"}
+                {e
+                  ? `${pct(e.pct)} ${e.open ? "(открыта)" : `· ${dubai(e.at != null ? e.at + H4 : null)}`}`
+                  : "—"}
               </span>
             </div>
           );
         })}
       </div>
       <div>
-        <div className="mb-1 text-[10px] uppercase text-muted-foreground">Когда впервые</div>
+        <div className="mb-1 text-[10px] uppercase text-muted-foreground">
+          Когда впервые
+        </div>
         {Object.entries(firsts).map(([k, t]) => (
           <div key={k} className="flex justify-between gap-2">
-            <span>{k.startsWith("up") ? `+${k.slice(2)}%` : `−${k.slice(4)}%`}</span>
+            <span>
+              {k.startsWith("up") ? `+${k.slice(2)}%` : `−${k.slice(4)}%`}
+            </span>
             <span className="font-mono">
-              {t == null ? "—" : `${dubai(t + H4)} · ${((t + H4 - entryAt) / 86_400_000).toFixed(1)} д`}
+              {t == null
+                ? "—"
+                : `${dubai(t + H4)} · ${((t + H4 - entryAt) / 86_400_000).toFixed(1)} д`}
             </span>
           </div>
         ))}
       </div>
       <div>
-        <div className="mb-1 text-[10px] uppercase text-muted-foreground">Снимки метрик (каждые 4ч)</div>
+        <div className="mb-1 text-[10px] uppercase text-muted-foreground">
+          Снимки метрик (каждые 4ч)
+        </div>
         {!d ? (
           <div className="text-muted-foreground">загрузка…</div>
         ) : (
           <div>
             <div>Снимков: {d.snapshots?.length ?? 0}</div>
             <details className="mt-1">
-              <summary className="cursor-pointer text-muted-foreground">Метрики на входе и контекст</summary>
+              <summary className="cursor-pointer text-muted-foreground">
+                Метрики на входе и контекст
+              </summary>
               <pre className="mt-1 max-h-96 overflow-auto text-[10px]">
-                {JSON.stringify({ entry_metrics: d.row?.entry_metrics, context: d.row?.context }, null, 1)}
+                {JSON.stringify(
+                  {
+                    entry_metrics: d.row?.entry_metrics,
+                    context: d.row?.context,
+                  },
+                  null,
+                  1,
+                )}
               </pre>
             </details>
             <details className="mt-1">
-              <summary className="cursor-pointer text-muted-foreground">Все снимки</summary>
-              <pre className="mt-1 max-h-96 overflow-auto text-[10px]">{JSON.stringify(d.snapshots, null, 1)}</pre>
+              <summary className="cursor-pointer text-muted-foreground">
+                Все снимки
+              </summary>
+              <pre className="mt-1 max-h-96 overflow-auto text-[10px]">
+                {JSON.stringify(d.snapshots, null, 1)}
+              </pre>
             </details>
           </div>
         )}

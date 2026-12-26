@@ -20,22 +20,46 @@ export interface BookRequest {
   full: Promise<BookSnapshot>;
 }
 
-function unavailable(coin: string, why: string, complete: boolean): BookSnapshot {
-  return buildSnapshot(coin, [], { mcapUsd: null, minuteUsd: null, minuteSource: null, asked: 0, failed: { recorder: why }, complete });
+function unavailable(
+  coin: string,
+  why: string,
+  complete: boolean,
+): BookSnapshot {
+  return buildSnapshot(coin, [], {
+    mcapUsd: null,
+    minuteUsd: null,
+    minuteSource: null,
+    asked: 0,
+    failed: { recorder: why },
+    complete,
+  });
 }
 
 /** Order book snapshot of a BingX symbol ("SOL-USDT") or a coin ("SOL"). Never throws. */
-export function getBookSnapshot(symbol: string, budgetMs = 3_000, opts: { coinglass?: boolean } = {}): BookRequest {
+export function getBookSnapshot(
+  symbol: string,
+  budgetMs = 3_000,
+  opts: { coinglass?: boolean } = {},
+): BookRequest {
   const coin = symbol.replace(/-?USDT$/i, "").toUpperCase();
   const r = recorderBook(symbol, budgetMs, opts.coinglass !== false);
   return {
-    quick: r.quick.then((b) => b ?? unavailable(coin, "процесс записи стаканов не отвечает", false)),
-    full: r.full.then((b) => b ?? unavailable(coin, "процесс записи стаканов не отвечает", true)),
+    quick: r.quick.then(
+      (b) =>
+        b ?? unavailable(coin, "процесс записи стаканов не отвечает", false),
+    ),
+    full: r.full.then(
+      (b) =>
+        b ?? unavailable(coin, "процесс записи стаканов не отвечает", true),
+    ),
   };
 }
 
 /** Writes the full snapshot into tracked_signals.decision_metrics.orderBook (after the signal was sent). */
-export async function attachBookToTrackedSignal(id: number, full: Promise<BookSnapshot>): Promise<void> {
+export async function attachBookToTrackedSignal(
+  id: number,
+  full: Promise<BookSnapshot>,
+): Promise<void> {
   try {
     const b = await full;
     await db.execute(sql`

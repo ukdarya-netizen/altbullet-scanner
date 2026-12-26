@@ -28,25 +28,46 @@
  *  6. Premium / discount: the entry close inside the last major swing range (0 = low, 1 = high).
  *  7. Structure: last two major swing highs and lows — HH+HL bullish, LH+LL bearish, else mixed.
  */
-export type IctBar = { time: number; open: number; high: number; low: number; close: number; volume: number };
+export type IctBar = {
+  time: number;
+  open: number;
+  high: number;
+  low: number;
+  close: number;
+  volume: number;
+};
 const EQUAL_ATR = 0.2;
 
-const r2 = (v: number | null | undefined) => (v === null || v === undefined || !Number.isFinite(v) ? null : Math.round(v * 100) / 100);
+const r2 = (v: number | null | undefined) =>
+  v === null || v === undefined || !Number.isFinite(v)
+    ? null
+    : Math.round(v * 100) / 100;
 const pct = (a: number, b: number) => ((a - b) / Math.abs(b)) * 100;
 
 function atrAt(b: IctBar[], e: number, n = 14): number | null {
   if (e < n) return null;
   let s = 0;
   for (let k = e - n + 1; k <= e; k++) {
-    const x = b[k]!, p = b[k - 1]!;
-    s += Math.max(x.high - x.low, Math.abs(x.high - p.close), Math.abs(x.low - p.close));
+    const x = b[k]!,
+      p = b[k - 1]!;
+    s += Math.max(
+      x.high - x.low,
+      Math.abs(x.high - p.close),
+      Math.abs(x.low - p.close),
+    );
   }
   return s / n;
 }
 
 type Pivot = { i: number; p: number; confirmedAt: number };
 /** Pivots with `left` bars on the left (strictly beyond) and `right` on the right (not beyond). */
-function pivots(b: IctBar[], left: number, right: number, kind: "high" | "low", upTo: number): Pivot[] {
+function pivots(
+  b: IctBar[],
+  left: number,
+  right: number,
+  kind: "high" | "low",
+  upTo: number,
+): Pivot[] {
   const out: Pivot[] = [];
   for (let i = left; i + right <= upTo; i++) {
     const v = kind === "high" ? b[i]!.high : b[i]!.low;
@@ -54,7 +75,8 @@ function pivots(b: IctBar[], left: number, right: number, kind: "high" | "low", 
     for (let k = i - left; k <= i + right && ok; k++) {
       if (k === i) continue;
       const w = kind === "high" ? b[k]!.high : b[k]!.low;
-      if (kind === "high" ? (k < i ? w >= v : w > v) : (k < i ? w <= v : w < v)) ok = false;
+      if (kind === "high" ? (k < i ? w >= v : w > v) : k < i ? w <= v : w < v)
+        ok = false;
     }
     if (ok) out.push({ i, p: v, confirmedAt: i + right });
   }
@@ -63,7 +85,9 @@ function pivots(b: IctBar[], left: number, right: number, kind: "high" | "low", 
 
 function volRel(b: IctBar[], j: number) {
   const prior = b.slice(Math.max(0, j - 20), j);
-  const av = prior.length ? prior.reduce((s, x) => s + x.volume, 0) / prior.length : 0;
+  const av = prior.length
+    ? prior.reduce((s, x) => s + x.volume, 0) / prior.length
+    : 0;
   return av > 0 ? r2(b[j]!.volume / av) : null;
 }
 
@@ -78,7 +102,8 @@ function pools(piv: Pivot[], atr: number) {
   const out: number[] = [];
   for (let x = 0; x < piv.length; x++)
     for (let y = x + 1; y < piv.length; y++)
-      if (Math.abs(piv[x]!.p - piv[y]!.p) <= EQUAL_ATR * atr) out.push((piv[x]!.p + piv[y]!.p) / 2);
+      if (Math.abs(piv[x]!.p - piv[y]!.p) <= EQUAL_ATR * atr)
+        out.push((piv[x]!.p + piv[y]!.p) / 2);
   return out;
 }
 
@@ -91,7 +116,8 @@ export function ictReading(
   const w0 = Math.max(1, Math.min(opts.w0, e));
   const atr = atrAt(b, e);
   if (!atr) return { reason: "нет ATR" };
-  const top = opts.levelTop ?? null, bottom = opts.levelBottom ?? null;
+  const top = opts.levelTop ?? null,
+    bottom = opts.levelBottom ?? null;
   const close = b[e]!.close;
   const minorHighs = pivots(b, 2, 1, "high", e);
 
@@ -101,23 +127,38 @@ export function ictReading(
     let closedBelow = false;
     for (let j = w0; j <= e; j++) {
       const bar = b[j]!;
-      const live = lows.filter((pv) => pv.confirmedAt < j && !b.slice(pv.confirmedAt + 1, j).some((x) => x.low < pv.p));
+      const live = lows.filter(
+        (pv) =>
+          pv.confirmedAt < j &&
+          !b.slice(pv.confirmedAt + 1, j).some((x) => x.low < pv.p),
+      );
       const taken = live.filter((pv) => bar.low < pv.p);
       if (taken.some((pv) => bar.close < pv.p)) closedBelow = true;
-      const reclaimed = taken.filter((pv) => bar.close > pv.p).sort((x, y) => x.p - y.p)[0];
+      const reclaimed = taken
+        .filter((pv) => bar.close > pv.p)
+        .sort((x, y) => x.p - y.p)[0];
       if (reclaimed) sweep = { j, piv: reclaimed };
     }
     if (!sweep) return { swept: false, closedBelowSwingLow: closedBelow };
     const s = b[sweep.j]!;
     // MSS: first close above the last minor swing high formed (confirmed) up to the sweep bar.
-    const mssLevel = minorHighs.filter((m) => m.confirmedAt <= sweep!.j).sort((x, y) => y.i - x.i)[0];
+    const mssLevel = minorHighs
+      .filter((m) => m.confirmedAt <= sweep!.j)
+      .sort((x, y) => y.i - x.i)[0];
     let mss: number | null = null;
-    if (mssLevel) for (let k = sweep.j; k <= e; k++) if (b[k]!.close > mssLevel.p) { mss = k; break; }
+    if (mssLevel)
+      for (let k = sweep.j; k <= e; k++)
+        if (b[k]!.close > mssLevel.p) {
+          mss = k;
+          break;
+        }
     // Bullish FVGs from the sweep to the entry, unfilled at the entry.
     const fvgs: { lo: number; hi: number }[] = [];
     for (let i = Math.max(sweep.j, 2); i <= e; i++) {
-      const lo = b[i - 2]!.high, hi = b[i]!.low;
-      if (hi > lo && !b.slice(i + 1, e + 1).some((x) => x.low <= lo)) fvgs.push({ lo, hi });
+      const lo = b[i - 2]!.high,
+        hi = b[i]!.low;
+      if (hi > lo && !b.slice(i + 1, e + 1).some((x) => x.low <= lo))
+        fvgs.push({ lo, hi });
     }
     return {
       swept: true,
@@ -126,7 +167,8 @@ export function ictReading(
       depthPct: r2(pct(sweep.piv.p, s.low)),
       depthAtr: r2((sweep.piv.p - s.low) / atr),
       sweepVolRel: volRel(b, sweep.j),
-      sweepClosePos: s.high > s.low ? r2((s.close - s.low) / (s.high - s.low)) : null,
+      sweepClosePos:
+        s.high > s.low ? r2((s.close - s.low) / (s.high - s.low)) : null,
       levelWhere: where(sweep.piv.p, top, bottom),
       closedBelowSwingLow: closedBelow,
       mss: mss !== null,
@@ -135,7 +177,9 @@ export function ictReading(
       mssOnEntryBar: mss === e,
       mssLevelAbovePct: mssLevel ? r2(pct(mssLevel.p, close)) : null,
       fvgUnfilled: fvgs.length,
-      fvgRetestedOnEntry: fvgs.some((f) => b[e]!.low <= f.hi && b[e]!.close >= f.lo),
+      fvgRetestedOnEntry: fvgs.some(
+        (f) => b[e]!.low <= f.hi && b[e]!.close >= f.lo,
+      ),
     };
   };
 
@@ -144,22 +188,46 @@ export function ictReading(
   // Bearish FVGs above the entry, last 100 bars, not filled up to the entry.
   const bearGaps: number[] = [];
   for (let i = Math.max(2, e - 100); i <= e; i++) {
-    const gapBottom = b[i]!.high, gapTop = b[i - 2]!.low;
-    if (gapTop > gapBottom && gapBottom > close && !b.slice(i + 1, e + 1).some((x) => x.high >= gapTop)) bearGaps.push(gapBottom);
+    const gapBottom = b[i]!.high,
+      gapTop = b[i - 2]!.low;
+    if (
+      gapTop > gapBottom &&
+      gapBottom > close &&
+      !b.slice(i + 1, e + 1).some((x) => x.high >= gapTop)
+    )
+      bearGaps.push(gapBottom);
   }
-  const eqLows = pools(lows14, atr).filter((p) => p < close).sort((x, y) => y - x);
-  const eqHighs = pools(highs14, atr).filter((p) => p > close).sort((x, y) => x - y);
-  const swingHighAbove = highs14.filter((p) => p.p > close).sort((x, y) => x.p - y.p)[0];
-  const swingLowBelow = lows14.filter((p) => p.p < close).sort((x, y) => y.p - x.p)[0];
+  const eqLows = pools(lows14, atr)
+    .filter((p) => p < close)
+    .sort((x, y) => y - x);
+  const eqHighs = pools(highs14, atr)
+    .filter((p) => p > close)
+    .sort((x, y) => x - y);
+  const swingHighAbove = highs14
+    .filter((p) => p.p > close)
+    .sort((x, y) => x.p - y.p)[0];
+  const swingLowBelow = lows14
+    .filter((p) => p.p < close)
+    .sort((x, y) => y.p - x.p)[0];
   // Entry bar against untaken major swing highs.
-  const liveHighs = highs14.filter((pv) => pv.confirmedAt < e && !b.slice(pv.confirmedAt + 1, e).some((x) => x.high > pv.p));
+  const liveHighs = highs14.filter(
+    (pv) =>
+      pv.confirmedAt < e &&
+      !b.slice(pv.confirmedAt + 1, e).some((x) => x.high > pv.p),
+  );
   const tookHigh = liveHighs.filter((pv) => b[e]!.high > pv.p);
-  const lastH = highs14.filter((p) => p.confirmedAt <= e).slice(-2), lastL = lows14.filter((p) => p.confirmedAt <= e).slice(-2);
+  const lastH = highs14.filter((p) => p.confirmedAt <= e).slice(-2),
+    lastL = lows14.filter((p) => p.confirmedAt <= e).slice(-2);
   const structure =
     lastH.length === 2 && lastL.length === 2
-      ? lastH[1]!.p > lastH[0]!.p && lastL[1]!.p > lastL[0]!.p ? "bullish" : lastH[1]!.p < lastH[0]!.p && lastL[1]!.p < lastL[0]!.p ? "bearish" : "mixed"
+      ? lastH[1]!.p > lastH[0]!.p && lastL[1]!.p > lastL[0]!.p
+        ? "bullish"
+        : lastH[1]!.p < lastH[0]!.p && lastL[1]!.p < lastL[0]!.p
+          ? "bearish"
+          : "mixed"
       : null;
-  const rangeHi = lastH.at(-1)?.p ?? null, rangeLo = lastL.at(-1)?.p ?? null;
+  const rangeHi = lastH.at(-1)?.p ?? null,
+    rangeLo = lastL.at(-1)?.p ?? null;
 
   return {
     windowBars: e - w0 + 1,
@@ -167,15 +235,24 @@ export function ictReading(
     sweep14: sweepFor(14),
     sweep21: sweepFor(21),
     fvgBearAboveCount: bearGaps.length,
-    fvgBearAboveNearestPct: bearGaps.length ? r2(pct(Math.min(...bearGaps), close)) : null,
+    fvgBearAboveNearestPct: bearGaps.length
+      ? r2(pct(Math.min(...bearGaps), close))
+      : null,
     eqLowsBelowNearestPct: eqLows.length ? r2(pct(close, eqLows[0]!)) : null,
-    eqLowsBelowSweptInWindow: eqLows.length ? b.slice(w0, e + 1).some((x) => x.low < eqLows[0]! && x.close > eqLows[0]!) : null,
+    eqLowsBelowSweptInWindow: eqLows.length
+      ? b
+          .slice(w0, e + 1)
+          .some((x) => x.low < eqLows[0]! && x.close > eqLows[0]!)
+      : null,
     eqHighsAboveNearestPct: eqHighs.length ? r2(pct(eqHighs[0]!, close)) : null,
     swingHighAbovePct: swingHighAbove ? r2(pct(swingHighAbove.p, close)) : null,
     swingLowBelowPct: swingLowBelow ? r2(pct(close, swingLowBelow.p)) : null,
     entryBarSweptHigh: tookHigh.some((pv) => b[e]!.close < pv.p),
     entryBarBrokeHigh: tookHigh.some((pv) => b[e]!.close > pv.p),
-    premiumDiscount: rangeHi !== null && rangeLo !== null && rangeHi > rangeLo ? r2((close - rangeLo) / (rangeHi - rangeLo)) : null,
+    premiumDiscount:
+      rangeHi !== null && rangeLo !== null && rangeHi > rangeLo
+        ? r2((close - rangeLo) / (rangeHi - rangeLo))
+        : null,
     structure,
     levelTop: top,
     levelBottom: bottom,

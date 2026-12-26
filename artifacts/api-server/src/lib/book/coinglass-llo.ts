@@ -17,10 +17,31 @@ import { getNextCgKey } from "../coinglass_keys.js";
 
 const CG = "https://open-api-v4.coinglass.com";
 type Row = Record<string, unknown>;
-export type LloOrder = [number, number, number, number, number, number, number, number, number, number | null];
-export const lloStats = { requests: 0, ok: 0, empty: 0, failed: 0, lastError: null as string | null };
+export type LloOrder = [
+  number,
+  number,
+  number,
+  number,
+  number,
+  number,
+  number,
+  number,
+  number,
+  number | null,
+];
+export const lloStats = {
+  requests: 0,
+  ok: 0,
+  empty: 0,
+  failed: 0,
+  lastError: null as string | null,
+};
 
-async function get(path: string, params: Record<string, string>, endpoint: string): Promise<Row[] | null> {
+async function get(
+  path: string,
+  params: Record<string, string>,
+  endpoint: string,
+): Promise<Row[] | null> {
   const key = getNextCgKey();
   if (!key) return null;
   const url = new URL(CG + path);
@@ -29,7 +50,10 @@ async function get(path: string, params: Record<string, string>, endpoint: strin
   try {
     const res = await cgTimedFetch(
       url.toString(),
-      { headers: { "CG-API-KEY": key, Accept: "application/json" }, signal: AbortSignal.timeout(20_000) },
+      {
+        headers: { "CG-API-KEY": key, Accept: "application/json" },
+        signal: AbortSignal.timeout(20_000),
+      },
       { priority: "low", endpoint },
     );
     const text = await res.text();
@@ -38,10 +62,17 @@ async function get(path: string, params: Record<string, string>, endpoint: strin
       lloStats.lastError = `${endpoint}: HTTP ${res.status}`;
       return null;
     }
-    const j = JSON.parse(text) as { code?: string; msg?: string; data?: unknown };
+    const j = JSON.parse(text) as {
+      code?: string;
+      msg?: string;
+      data?: unknown;
+    };
     if (j.code !== "0") {
       lloStats.failed++;
-      lloStats.lastError = `${endpoint}: ${j.code} ${j.msg ?? ""}`.slice(0, 160);
+      lloStats.lastError = `${endpoint}: ${j.code} ${j.msg ?? ""}`.slice(
+        0,
+        160,
+      );
       return null;
     }
     const data = Array.isArray(j.data) ? (j.data as Row[]) : [];
@@ -50,7 +81,11 @@ async function get(path: string, params: Record<string, string>, endpoint: strin
     return data;
   } catch (err) {
     lloStats.failed++;
-    lloStats.lastError = `${endpoint}: ${err instanceof Error ? err.message : String(err)}`.slice(0, 160);
+    lloStats.lastError =
+      `${endpoint}: ${err instanceof Error ? err.message : String(err)}`.slice(
+        0,
+        160,
+      );
     return null;
   }
 }
@@ -75,11 +110,22 @@ function compact(r: Row): LloOrder {
 export type LloExchange = "Bybit" | "Binance";
 
 /** Orders tracked now. null = no pair or the request failed. */
-export async function lloOpen(coin: string, market: "fut" | "spot", exchange: LloExchange): Promise<LloOrder[] | null> {
+export async function lloOpen(
+  coin: string,
+  market: "fut" | "spot",
+  exchange: LloExchange,
+): Promise<LloOrder[] | null> {
   const symbol = await cgPair(coin, market, exchange);
   if (!symbol) return null;
-  const path = market === "fut" ? "/api/futures/orderbook/large-limit-order" : "/api/spot/orderbook/large-limit-order";
-  const data = await get(path, { exchange, symbol }, `llo/open-${exchange}-${market}`);
+  const path =
+    market === "fut"
+      ? "/api/futures/orderbook/large-limit-order"
+      : "/api/spot/orderbook/large-limit-order";
+  const data = await get(
+    path,
+    { exchange, symbol },
+    `llo/open-${exchange}-${market}`,
+  );
   return data ? data.map(compact) : null;
 }
 
@@ -96,7 +142,10 @@ export async function lloEnded(
 ): Promise<{ orders: LloOrder[]; failed: number } | null> {
   const symbol = await cgPair(coin, market, exchange);
   if (!symbol) return null;
-  const path = market === "fut" ? "/api/futures/orderbook/v2/large-limit-order-history" : "/api/spot/orderbook/large-limit-order-history";
+  const path =
+    market === "fut"
+      ? "/api/futures/orderbook/v2/large-limit-order-history"
+      : "/api/spot/orderbook/large-limit-order-history";
   const out: LloOrder[] = [];
   let failed = 0;
   let ok = 0;
@@ -105,7 +154,14 @@ export async function lloEnded(
     for (let page = 0; page < 10 && end >= from; page++) {
       const data = await get(
         path,
-        { exchange, symbol, state, start_time: String(from), end_time: String(end), limit: "1000" },
+        {
+          exchange,
+          symbol,
+          state,
+          start_time: String(from),
+          end_time: String(end),
+          limit: "1000",
+        },
         `llo/ended-${exchange}-${market}`,
       );
       if (!data) {
@@ -113,7 +169,9 @@ export async function lloEnded(
         break;
       }
       ok++;
-      const orders = data.map(compact).filter((o) => o[9] == null || (o[9] >= from && o[9] < to));
+      const orders = data
+        .map(compact)
+        .filter((o) => o[9] == null || (o[9] >= from && o[9] < to));
       out.push(...orders);
       if (data.length < 1000) break;
       const oldest = Math.min(...orders.map((o) => o[9] ?? Infinity));

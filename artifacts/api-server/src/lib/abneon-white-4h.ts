@@ -50,7 +50,13 @@ export const ABNEON_WHITE4H_MIN_SPOT_TAKER_NET_PCT = 0;
 export const ABNEON_WHITE4H_FRESH_MS = 60 * 60_000;
 const H4 = 4 * 60 * 60_000;
 
-type Candle = { time: number; open: number; high: number; low: number; close: number };
+type Candle = {
+  time: number;
+  open: number;
+  high: number;
+  low: number;
+  close: number;
+};
 
 export type White4hPrice = {
   candle: Candle;
@@ -67,12 +73,16 @@ function low20Of(candles4h: readonly Candle[]): number | null {
   const n = candles4h.length;
   if (n < ABNEON_LOW_BARS + 1) return null;
   let m = Infinity;
-  for (let k = n - 1 - ABNEON_LOW_BARS; k < n - 1; k++) m = Math.min(m, candles4h[k]!.low);
+  for (let k = n - 1 - ABNEON_LOW_BARS; k < n - 1; k++)
+    m = Math.min(m, candles4h[k]!.low);
   return Number.isFinite(m) && m > 0 ? m : null;
 }
 
 /** Price part only (no volume request): the last closed 4H candle green at the 20-day low, or null. */
-export function white4hPriceCandidate(candles4h: readonly Candle[], nowMs: number): White4hPrice | null {
+export function white4hPriceCandidate(
+  candles4h: readonly Candle[],
+  nowMs: number,
+): White4hPrice | null {
   const c = candles4h.at(-1);
   if (!c) return null;
   const closeAt = c.time + H4;
@@ -85,7 +95,8 @@ export function white4hPriceCandidate(candles4h: readonly Candle[], nowMs: numbe
     candle: c,
     closeAt,
     bodyPct: (c.close / c.open - 1) * 100,
-    lowerWickPct: range > 0 ? ((Math.min(c.open, c.close) - c.low) / range) * 100 : 0,
+    lowerWickPct:
+      range > 0 ? ((Math.min(c.open, c.close) - c.low) / range) * 100 : 0,
     low20,
     lowAboveLow20Pct: Math.round((c.low / low20 - 1) * 10000) / 100,
     zone: { bottom: low20, top: low20, count: 0 },
@@ -139,28 +150,57 @@ export function white4hVolRatio(
 export function white4hPriceVerdict(
   candles4h: readonly Candle[],
   nowMs: number,
-): { reason: string; kind: "rejected" | "deferred"; evidence: Record<string, unknown> } | null {
+): {
+  reason: string;
+  kind: "rejected" | "deferred";
+  evidence: Record<string, unknown>;
+} | null {
   const c = candles4h.at(-1);
-  if (!c) return { reason: "abneon_v4_wait_4h_close", kind: "deferred", evidence: { candles: 0 } };
+  if (!c)
+    return {
+      reason: "abneon_v4_wait_4h_close",
+      kind: "deferred",
+      evidence: { candles: 0 },
+    };
   const closeAt = c.time + H4;
   const next = Math.floor(nowMs / H4) * H4 + H4;
   if (closeAt > nowMs || nowMs - closeAt > ABNEON_WHITE4H_FRESH_MS) {
     return {
       reason: "abneon_v4_wait_4h_close",
       kind: "deferred",
-      evidence: { lastClosed4hAt: new Date(c.time).toISOString(), nextCloseAt: new Date(next).toISOString() },
+      evidence: {
+        lastClosed4hAt: new Date(c.time).toISOString(),
+        nextCloseAt: new Date(next).toISOString(),
+      },
     };
   }
   const bodyPct = Math.round((c.close / c.open - 1) * 10000) / 100;
-  const base = { candle4hAt: new Date(c.time).toISOString(), open: c.open, high: c.high, low: c.low, close: c.close, bodyPct };
-  if (!(c.close > c.open)) return { reason: "abneon_v4_red_4h", kind: "rejected", evidence: base };
+  const base = {
+    candle4hAt: new Date(c.time).toISOString(),
+    open: c.open,
+    high: c.high,
+    low: c.low,
+    close: c.close,
+    bodyPct,
+  };
+  if (!(c.close > c.open))
+    return { reason: "abneon_v4_red_4h", kind: "rejected", evidence: base };
   const low20 = low20Of(candles4h);
-  if (low20 == null) return { reason: "abneon_v4_no_history", kind: "rejected", evidence: { ...base, candles: candles4h.length } };
+  if (low20 == null)
+    return {
+      reason: "abneon_v4_no_history",
+      kind: "rejected",
+      evidence: { ...base, candles: candles4h.length },
+    };
   if (!(c.low <= low20 * ABNEON_LOW_TOUCH)) {
     return {
       reason: "abneon_v4_not_at_20d_low",
       kind: "rejected",
-      evidence: { ...base, low20, lowAboveLow20Pct: Math.round((c.low / low20 - 1) * 10000) / 100 },
+      evidence: {
+        ...base,
+        low20,
+        lowAboveLow20Pct: Math.round((c.low / low20 - 1) * 10000) / 100,
+      },
     };
   }
   return null;
@@ -190,7 +230,13 @@ export function oi14dShadow(
   };
   const now = at(closeAt);
   const then = at(closeAt - 14 * 24 * 3_600_000);
-  if (now == null || then == null || then <= 0 || oi30m[0].time > closeAt - 14 * 24 * 3_600_000) return { oi14dPct: null, oi14dPass: null };
+  if (
+    now == null ||
+    then == null ||
+    then <= 0 ||
+    oi30m[0].time > closeAt - 14 * 24 * 3_600_000
+  )
+    return { oi14dPct: null, oi14dPass: null };
   const pct = Math.round((now / then - 1) * 10000) / 100;
   return { oi14dPct: pct, oi14dPass: pct > 0 };
 }

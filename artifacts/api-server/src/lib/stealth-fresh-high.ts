@@ -26,7 +26,8 @@ export const STEALTH_FH_STOP_BELOW_LEVEL = 0.99;
 export const STEALTH_FH_MIN_RISK_PCT = 0.3;
 export const STEALTH_FH_MIN_HISTORY_HOURS = 800;
 /** Candles needed: candle + 48 for the freshness check + 72-hour base. */
-export const STEALTH_FH_REQUIRED_CANDLES = 1 + Math.max(2 * STEALTH_FH_LOOKBACK, STEALTH_FH_BASE_HOURS);
+export const STEALTH_FH_REQUIRED_CANDLES =
+  1 + Math.max(2 * STEALTH_FH_LOOKBACK, STEALTH_FH_BASE_HOURS);
 const HOUR_MS = 60 * 60 * 1000;
 
 export type FreshHighCandle = {
@@ -64,7 +65,9 @@ function minLow(cs: FreshHighCandle[], a: number, b: number): number {
   return m;
 }
 
-export function toFreshHighCandles(rows: readonly BingXKline[]): FreshHighCandle[] {
+export function toFreshHighCandles(
+  rows: readonly BingXKline[],
+): FreshHighCandle[] {
   return rows
     .map((k) => ({
       time: Number(k.time),
@@ -111,10 +114,12 @@ export function evaluateFreshHighBreakout(
   if (c.time - first.time !== (STEALTH_FH_REQUIRED_CANDLES - 1) * HOUR_MS) {
     return { pass: false, reason: "stealth_fh_candle_gap", ...empty };
   }
-  const isNew24 = (j: number) => cs[j]!.close > maxHigh(cs, j - STEALTH_FH_LOOKBACK, j);
+  const isNew24 = (j: number) =>
+    cs[j]!.close > maxHigh(cs, j - STEALTH_FH_LOOKBACK, j);
   const prevHigh24 = maxHigh(cs, i - STEALTH_FH_LOOKBACK, i);
   let newHighsPrev24 = 0;
-  for (let j = i - STEALTH_FH_LOOKBACK; j < i; j++) if (isNew24(j)) newHighsPrev24++;
+  for (let j = i - STEALTH_FH_LOOKBACK; j < i; j++)
+    if (isNew24(j)) newHighsPrev24++;
   const baseHeightPct = pct(
     maxHigh(cs, i - STEALTH_FH_BASE_HOURS, i),
     minLow(cs, i - STEALTH_FH_BASE_HOURS, i),
@@ -142,7 +147,11 @@ export function evaluateFreshHighBreakout(
     return { pass: false, reason: "stealth_fh_base72_below_16pct", ...metrics };
   }
   if (!(ret24hPct >= STEALTH_FH_MIN_RET24H_PCT)) {
-    return { pass: false, reason: "stealth_fh_ret24h_below_4_36pct", ...metrics };
+    return {
+      pass: false,
+      reason: "stealth_fh_ret24h_below_4_36pct",
+      ...metrics,
+    };
   }
   if (!(riskPct > STEALTH_FH_MIN_RISK_PCT)) {
     return { pass: false, reason: "stealth_fh_risk_below_0_3pct", ...metrics };
@@ -197,11 +206,12 @@ export async function scanFreshHighHour(
     while (next < symbols.length) {
       const symbol = symbols[next++]!;
       try {
-        const candles = toFreshHighCandles(await deps.loadCandles(symbol)).filter(
-          (c) => c.time <= hourStart,
-        );
+        const candles = toFreshHighCandles(
+          await deps.loadCandles(symbol),
+        ).filter((c) => c.time <= hourStart);
         if (candles.at(-1)?.time !== hourStart) {
-          stats.stealth_fh_candle_missing = (stats.stealth_fh_candle_missing ?? 0) + 1;
+          stats.stealth_fh_candle_missing =
+            (stats.stealth_fh_candle_missing ?? 0) + 1;
           continue;
         }
         const decision = evaluateFreshHighBreakout(candles);
@@ -215,7 +225,11 @@ export async function scanFreshHighHour(
         }
         stats[reason] = (stats[reason] ?? 0) + 1;
         if (reason === "stealth_fh_pass") {
-          events.push({ ...decision, symbol, detectedAt: (deps.now ?? Date.now)() });
+          events.push({
+            ...decision,
+            symbol,
+            detectedAt: (deps.now ?? Date.now)(),
+          });
         }
       } catch {
         stats.errors++;

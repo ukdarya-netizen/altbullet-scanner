@@ -1,7 +1,18 @@
-import { LUCY_LONG_BARS, lucyBuyerAt4hCandle,  } from "./abneon-volume-gate.js";
+import { LUCY_LONG_BARS, lucyBuyerAt4hCandle } from "./abneon-volume-gate.js";
 import { usesBingxVolume } from "./bingx-volume-fallback.js";
-import { ABNEON_ARM_WINDOW_H, ABNEON_LOW_BOUNCE_LIVE, ABNEON_RULE_VERSION, entryReadings, resistancesAbove, ruleEntryOnArm } from "./abneon-rule-entry.js";
-import { abneonStop, findLowBounce, lowBouncePriceCandidate } from "./abneon-low-bounce.js";
+import {
+  ABNEON_ARM_WINDOW_H,
+  ABNEON_LOW_BOUNCE_LIVE,
+  ABNEON_RULE_VERSION,
+  entryReadings,
+  resistancesAbove,
+  ruleEntryOnArm,
+} from "./abneon-rule-entry.js";
+import {
+  abneonStop,
+  findLowBounce,
+  lowBouncePriceCandidate,
+} from "./abneon-low-bounce.js";
 import { impulseWyckoffCheck } from "./entry-readings.js";
 import { getGlobalAccountRatio } from "./coinglass_global_ratio.js";
 import { ibSignalCandleVsa } from "./ib-signal-candle-vsa.js";
@@ -18,8 +29,6 @@ import {
   getFutureTickers,
   getFutureTicker,
   getKlines,
-  
-  
   getAllFundingRates,
   testConnection as testBingX,
   type BingXTicker,
@@ -40,7 +49,7 @@ import {
   reconcileDeliveredSignalsMissingTracker,
 } from "./watcher.js";
 import { getTrendingRank } from "./trending.js";
-import { bingxKlineCodec, } from "./auto-range-packed.js";
+import { bingxKlineCodec } from "./auto-range-packed.js";
 import { getLiquidations } from "./liquidations.js";
 import {
   batchGetCoinglassOI,
@@ -57,9 +66,34 @@ import {
   type CoinglassOIResult,
 } from "./coinglass_oi.js";
 import { evaluateAbneonOi15mGate } from "./abneon-oi15m-gate.js";
-import { white4hPriceCandidate, white4hPriceVerdict, white4hColour, white4hVolRatio, ABNEON_WHITE4H_VERSION, ABNEON_WHITE4H_MAX_FUT_TAKER_NET_PCT, ABNEON_WHITE4H_MAX_VOL_RATIO, ABNEON_WHITE4H_MIN_SPOT_TAKER_NET_PCT, oi14dShadow, ABNEON_OI14D_SHADOW_BARS } from "./abneon-white-4h.js";
-import { reclaimPriceCandidates, reclaimIsFirstWhite, reclaimStop, reclaimOiVerdict, reclaimResistanceVerdict, reclaimInsideZoneVerdict, ABNEON_RECLAIM4H_VERSION, ABNEON_RECLAIM_LIVE } from "./abneon-reclaim-4h.js";
-import { evaluateAbneonMoneyGate, loadAbneonMoneyReadings, loadAbneonVsaAllTimeframes, type AbneonMoneyGate } from "./abneon-money-gate.js";
+import {
+  white4hPriceCandidate,
+  white4hPriceVerdict,
+  white4hColour,
+  white4hVolRatio,
+  ABNEON_WHITE4H_VERSION,
+  ABNEON_WHITE4H_MAX_FUT_TAKER_NET_PCT,
+  ABNEON_WHITE4H_MAX_VOL_RATIO,
+  ABNEON_WHITE4H_MIN_SPOT_TAKER_NET_PCT,
+  oi14dShadow,
+  ABNEON_OI14D_SHADOW_BARS,
+} from "./abneon-white-4h.js";
+import {
+  reclaimPriceCandidates,
+  reclaimIsFirstWhite,
+  reclaimStop,
+  reclaimOiVerdict,
+  reclaimResistanceVerdict,
+  reclaimInsideZoneVerdict,
+  ABNEON_RECLAIM4H_VERSION,
+  ABNEON_RECLAIM_LIVE,
+} from "./abneon-reclaim-4h.js";
+import {
+  evaluateAbneonMoneyGate,
+  loadAbneonMoneyReadings,
+  loadAbneonVsaAllTimeframes,
+  type AbneonMoneyGate,
+} from "./abneon-money-gate.js";
 import { isBingxExclusive, isBinanceSpotListed } from "./coinglass_listings.js";
 import {
   aggregatedVolume24hUsd,
@@ -105,7 +139,11 @@ import {
   MIN_SPOT_VOL_MCAP_FRACTION,
   triggerRefresh,
 } from "./spotPool.js";
-import { getAggSpotTakerHistory, getAggSpotVolumeByInterval, getSpotTakerFlow } from "./coinglass_spot_taker.js";
+import {
+  getAggSpotTakerHistory,
+  getAggSpotVolumeByInterval,
+  getSpotTakerFlow,
+} from "./coinglass_spot_taker.js";
 import {
   fetchLiqCoinList,
   fetchLiqOrders,
@@ -193,17 +231,12 @@ import {
   claimStealthTechnicalKlineFallback,
   normalizeClosedBreakoutCandles,
 } from "./breakout-analysis.js";
-import {
-  isAnalysisBlockedSymbol,
-  
-} from "./excluded-signal-symbols.js";
+import { isAnalysisBlockedSymbol } from "./excluded-signal-symbols.js";
 import {
   observeSignalCandleVolume,
   type CandleVolumeObservation,
 } from "./stealth-volume-gate.js";
-import {
-  type AutoRangePineResult,
-} from "./auto-range-pine.js";
+import { type AutoRangePineResult } from "./auto-range-pine.js";
 import {
   claimStealthArmForFire,
   listActiveAutoRange4hArms,
@@ -276,59 +309,37 @@ import {
   type PrescanTelemetryItem,
 } from "./telemetryOutbox.js";
 import { gte, gt, lt, sql, eq, ne, and, inArray, desc } from "drizzle-orm";
-import {
-  STEALTH_FRESH_HIGH_METHOD,
-} from "./stealth-fresh-high.js";
+import { STEALTH_FRESH_HIGH_METHOD } from "./stealth-fresh-high.js";
 import {
   STEALTH_RANGE_4H_METHOD,
   STEALTH_RANGE_1H_METHOD,
 } from "./stealth-range-4h.js";
 import {
   mergeCandles,
-  
-  
-  
-  
-  
-  
-  
   NEON_LEVEL_1D_METHOD,
   NEON_LEVEL_4H_METHOD,
-  
   NEON_LEVEL_STOP_PCT,
-  
-  
   type NlCandle,
 } from "./stealth-neon-level-breakout.js";
+import { finishStealthNeonLevelCandidate } from "./stealth-neon-level-queue.js";
 import {
-  finishStealthNeonLevelCandidate,
-  
-  
-  
-  
-  
-  
-  
-  
-} from "./stealth-neon-level-queue.js";
-import {
-  
-  
-  
-  
   STEALTH_R_STOP_PCT,
   STEALTH_R_BE_PCT,
   STEALTH_R_TAKE_PCT,
   STEALTH_R_TAKE_SHARE,
-  
-  
-  
-  
-  
-  
 } from "./stealth-resistance.js";
-import { runStealthFlowStep, STEALTH_FLOW_VERSION, FLOW_MIN_NET, FLOW_MIN_OI, type StealthFlowEvent } from "./stealth-flow.js";
-import { onRecorderBookSignal, onRecorderBookReject, type RecorderBookSignal } from "./recorder/parent.js";
+import {
+  runStealthFlowStep,
+  STEALTH_FLOW_VERSION,
+  FLOW_MIN_NET,
+  FLOW_MIN_OI,
+  type StealthFlowEvent,
+} from "./stealth-flow.js";
+import {
+  onRecorderBookSignal,
+  onRecorderBookReject,
+  type RecorderBookSignal,
+} from "./recorder/parent.js";
 import { binanceHeatmap } from "./book/coinglass-books.js";
 
 // Owner 2026-10-28: Stealth fires from the fresh-24H-high
@@ -360,11 +371,23 @@ export type NeonLevelCandidate = {
   breakout: { tf: "4h" | "1d"; at: number; close: number } | null;
 };
 const neonLevelCandidates = new Map<string, NeonLevelCandidate>();
-const neonLevelRecentBreakouts = new Map<string, { tf: "4h" | "1d"; at: number; close: number; levelTop: number; levelBottom: number; levelPivots: number }>();
+const neonLevelRecentBreakouts = new Map<
+  string,
+  {
+    tf: "4h" | "1d";
+    at: number;
+    close: number;
+    levelTop: number;
+    levelBottom: number;
+    levelPivots: number;
+  }
+>();
 export function getNeonLevelCandidates(now = Date.now()): NeonLevelCandidate[] {
-  for (const [k, b] of neonLevelRecentBreakouts) if (now - b.at > 24 * 60 * 60_000) neonLevelRecentBreakouts.delete(k);
+  for (const [k, b] of neonLevelRecentBreakouts)
+    if (now - b.at > 24 * 60 * 60_000) neonLevelRecentBreakouts.delete(k);
   const out = new Map<string, NeonLevelCandidate>();
-  for (const c of neonLevelCandidates.values()) out.set(c.symbol, { ...c, breakout: null });
+  for (const c of neonLevelCandidates.values())
+    out.set(c.symbol, { ...c, breakout: null });
   for (const [symbol, b] of neonLevelRecentBreakouts) {
     out.set(symbol, {
       symbol,
@@ -398,20 +421,38 @@ const toNl = (k: BingXKline): NlCandle => ({
  */
 const ABNEON_ZONE_DAYS = 700;
 const ABNEON_D1_MS = 24 * 60 * 60_000;
-const abneonZoneDaysCache = new Map<string, { lastDay: number; at: number; candles: NlCandle[] }>();
-async function abneonZoneDays(symbol: string, now = Date.now()): Promise<NlCandle[]> {
-  const lastClosedDay = Math.floor(now / ABNEON_D1_MS) * ABNEON_D1_MS - ABNEON_D1_MS;
+const abneonZoneDaysCache = new Map<
+  string,
+  { lastDay: number; at: number; candles: NlCandle[] }
+>();
+async function abneonZoneDays(
+  symbol: string,
+  now = Date.now(),
+): Promise<NlCandle[]> {
+  const lastClosedDay =
+    Math.floor(now / ABNEON_D1_MS) * ABNEON_D1_MS - ABNEON_D1_MS;
   const hit = abneonZoneDaysCache.get(symbol);
   if (hit && (hit.lastDay >= lastClosedDay || now - hit.at < 10 * 60_000)) {
     return hit.candles.filter((c) => c.time + ABNEON_D1_MS <= now);
   }
   try {
     const rows = await getKlines(symbol, "1d", ABNEON_ZONE_DAYS + 2);
-    const candles = mergeCandles([], rows.map(toNl), ABNEON_ZONE_DAYS + 2).filter((c) => c.time + ABNEON_D1_MS <= now);
-    abneonZoneDaysCache.set(symbol, { lastDay: candles.at(-1)?.time ?? 0, at: now, candles });
+    const candles = mergeCandles(
+      [],
+      rows.map(toNl),
+      ABNEON_ZONE_DAYS + 2,
+    ).filter((c) => c.time + ABNEON_D1_MS <= now);
+    abneonZoneDaysCache.set(symbol, {
+      lastDay: candles.at(-1)?.time ?? 0,
+      at: now,
+      candles,
+    });
     return candles;
   } catch (err) {
-    if (hit) { hit.at = now; return hit.candles.filter((c) => c.time + ABNEON_D1_MS <= now); }
+    if (hit) {
+      hit.at = now;
+      return hit.candles.filter((c) => c.time + ABNEON_D1_MS <= now);
+    }
     throw err;
   }
 }
@@ -432,18 +473,22 @@ function neonLevelQueueCandidateId(decisionMetrics: unknown): number | null {
 /** Owner 2026-12-26: taker-flow test recorded only (stealth_flow_shadow) — no channel, dashboard or trading bot. */
 const STEALTH_FLOW_SILENT = true as boolean;
 
-
-
 /**
  * Owner 2026-12-25: Stealth by all-exchange flow — TEST mode, live (stealth-flow.ts). Same position plan as Stealth R:
  * stop −15 %, B.U. at +5 %, 50 % at +10 %, the rest on the Stealth runner, 7 days. decision_metrics.stealthR carries
  * the plan (take, B.U.) so Telegram, the tracker and Lucy's Trading Bot handle it exactly as Stealth R;
  * decision_metrics.stealthFlow marks the test and holds the measured flow.
  */
-async function fireStealthFlow(ev: StealthFlowEvent, book?: RecorderBookSignal): Promise<boolean> {
+async function fireStealthFlow(
+  ev: StealthFlowEvent,
+  book?: RecorderBookSignal,
+): Promise<boolean> {
   const entryPrice = await getFreshPrice(ev.symbol, ev.price);
   if (!(entryPrice > 0)) {
-    logger.warn({ symbol: ev.symbol, book: Boolean(book) }, "Stealth flow (test) not fired: no live BingX price");
+    logger.warn(
+      { symbol: ev.symbol, book: Boolean(book) },
+      "Stealth flow (test) not fired: no live BingX price",
+    );
     return false;
   }
   const stopPrice = entryPrice * (1 - STEALTH_R_STOP_PCT / 100);
@@ -452,7 +497,10 @@ async function fireStealthFlow(ev: StealthFlowEvent, book?: RecorderBookSignal):
   const [fsVol, mcapData, bnb] = await Promise.all([
     getFsVolume(ev.symbol, { priority: "critical" }).catch(() => null),
     fetchMarketCap(ev.symbol).catch(() => null),
-    binanceHeatmap(ev.symbol.replace(/-USDT$/, ""), "fut", { limit: 1, timeoutMs: 8_000 }).catch(() => null),
+    binanceHeatmap(ev.symbol.replace(/-USDT$/, ""), "fut", {
+      limit: 1,
+      timeoutMs: 8_000,
+    }).catch(() => null),
   ]);
   const spotVol24h = fsVol?.spotVolUsd24h ?? null;
   const marketCapUsd = mcapData?.mcap ?? null;
@@ -465,34 +513,41 @@ async function fireStealthFlow(ev: StealthFlowEvent, book?: RecorderBookSignal):
     for (const l of b0.asks ?? []) if (l[0] < ba) ba = l[0];
     const mid = bb > 0 && ba < Infinity ? (bb + ba) / 2 : 0;
     if (mid > 0) {
-      const bids = (b0.bids ?? []).filter((l) => l[0] >= mid * 0.98).reduce((x, l) => x + l[0] * l[1], 0);
-      const asks = (b0.asks ?? []).filter((l) => l[0] <= mid * 1.02).reduce((x, l) => x + l[0] * l[1], 0);
+      const bids = (b0.bids ?? [])
+        .filter((l) => l[0] >= mid * 0.98)
+        .reduce((x, l) => x + l[0] * l[1], 0);
+      const asks = (b0.asks ?? [])
+        .filter((l) => l[0] <= mid * 1.02)
+        .reduce((x, l) => x + l[0] * l[1], 0);
       bidAsk2 = asks > 0 ? Math.round((bids / asks) * 100) / 100 : null;
     }
   }
-  const pr = (v: number | null | undefined) => (v == null || !Number.isFinite(v) ? "—" : v.toPrecision(6));
+  const pr = (v: number | null | undefined) =>
+    v == null || !Number.isFinite(v) ? "—" : v.toPrecision(6);
   const r2 = (v: number) => Math.round(v * 100) / 100;
   const flowTurnover = ev.buyUsd + ev.sellUsd;
   const flowDm = {
-      test: true,
-      version: STEALTH_FLOW_VERSION,
-      lowAt: new Date(ev.lowAt).toISOString(),
-      low: ev.low,
-      startPct: r2(ev.startPct),
-      minutesFromLow: ev.minutesFromLow,
-      takerNetPct: r2(ev.net * 100),
-      futTakerNetPct: r2(ev.futNet * 100),
-      spotTakerNetPct: r2(ev.spotNet * 100),
-      takerBuyUsd: Math.round(ev.buyUsd),
-      takerSellUsd: Math.round(ev.sellUsd),
-      takerTurnoverMcapPct: marketCapUsd ? Math.round((flowTurnover / marketCapUsd) * 10000) / 100 : null,
-      oiSincePct: r2(ev.oiSince * 100),
-      oiAtLow: ev.oiAtLow,
-      oiNow: ev.oiNow,
-      minNetPct: FLOW_MIN_NET * 100,
-      minOiPct: FLOW_MIN_OI * 100,
-      binanceBidAsk2: bidAsk2,
-      entryVsCheckPct: r2((entryPrice / ev.price - 1) * 100),
+    test: true,
+    version: STEALTH_FLOW_VERSION,
+    lowAt: new Date(ev.lowAt).toISOString(),
+    low: ev.low,
+    startPct: r2(ev.startPct),
+    minutesFromLow: ev.minutesFromLow,
+    takerNetPct: r2(ev.net * 100),
+    futTakerNetPct: r2(ev.futNet * 100),
+    spotTakerNetPct: r2(ev.spotNet * 100),
+    takerBuyUsd: Math.round(ev.buyUsd),
+    takerSellUsd: Math.round(ev.sellUsd),
+    takerTurnoverMcapPct: marketCapUsd
+      ? Math.round((flowTurnover / marketCapUsd) * 10000) / 100
+      : null,
+    oiSincePct: r2(ev.oiSince * 100),
+    oiAtLow: ev.oiAtLow,
+    oiNow: ev.oiNow,
+    minNetPct: FLOW_MIN_NET * 100,
+    minOiPct: FLOW_MIN_OI * 100,
+    binanceBidAsk2: bidAsk2,
+    entryVsCheckPct: r2((entryPrice / ev.price - 1) * 100),
   };
   // Owner 2026-12-26: Stealth by order books (TEST) — detected in the recorder (stealth-live/hot.ts).
   const bookDm = book
@@ -509,13 +564,21 @@ async function fireStealthFlow(ev: StealthFlowEvent, book?: RecorderBookSignal):
         spotRatio2: book.spotRatio2 != null ? r2(book.spotRatio2) : null,
         spotExchanges: book.spotExchanges,
         spotByEx: book.spotByEx,
-        spotBids2McapPct: marketCapUsd ? Math.round((book.spotBidsUsd / marketCapUsd) * 1e6) / 1e4 : null,
-        spotAsks2McapPct: marketCapUsd ? Math.round((book.spotAsksUsd / marketCapUsd) * 1e6) / 1e4 : null,
+        spotBids2McapPct: marketCapUsd
+          ? Math.round((book.spotBidsUsd / marketCapUsd) * 1e6) / 1e4
+          : null,
+        spotAsks2McapPct: marketCapUsd
+          ? Math.round((book.spotAsksUsd / marketCapUsd) * 1e6) / 1e4
+          : null,
         futRatio2: book.futRatio2 != null ? r2(book.futRatio2) : null,
         futExchanges: book.futExchanges,
         futByEx: book.futByEx,
-        futBids2McapPct: marketCapUsd ? Math.round((book.futBidsUsd / marketCapUsd) * 1e6) / 1e4 : null,
-        futAsks2McapPct: marketCapUsd ? Math.round((book.futAsksUsd / marketCapUsd) * 1e6) / 1e4 : null,
+        futBids2McapPct: marketCapUsd
+          ? Math.round((book.futBidsUsd / marketCapUsd) * 1e6) / 1e4
+          : null,
+        futAsks2McapPct: marketCapUsd
+          ? Math.round((book.futAsksUsd / marketCapUsd) * 1e6) / 1e4
+          : null,
         minSpotRatio: 1.5,
         maxFutRatio: 1.0,
         binanceBidAsk2: bidAsk2,
@@ -524,19 +587,26 @@ async function fireStealthFlow(ev: StealthFlowEvent, book?: RecorderBookSignal):
       }
     : null;
   const stealthRDm = {
-      version: STEALTH_FLOW_VERSION,
-      takePrice,
-      takePct: STEALTH_R_TAKE_PCT,
-      takeShare: STEALTH_R_TAKE_SHARE,
-      bePct: STEALTH_R_BE_PCT,
-      stopPct: STEALTH_R_STOP_PCT,
-      lucy4hColour: null,
+    version: STEALTH_FLOW_VERSION,
+    takePrice,
+    takePct: STEALTH_R_TAKE_PCT,
+    takeShare: STEALTH_R_TAKE_SHARE,
+    bePct: STEALTH_R_BE_PCT,
+    stopPct: STEALTH_R_STOP_PCT,
+    lucy4hColour: null,
   };
-  const decisionMetrics = bookDm ? { stealthBook: bookDm, stealthR: { ...stealthRDm, version: STEALTH_BOOK_VERSION } } : { stealthFlow: flowDm, stealthR: stealthRDm };
+  const decisionMetrics = bookDm
+    ? {
+        stealthBook: bookDm,
+        stealthR: { ...stealthRDm, version: STEALTH_BOOK_VERSION },
+      }
+    : { stealthFlow: flowDm, stealthR: stealthRDm };
   const bookAction = book
     ? `🧪 ТЕСТ · LONG (${book.branch === "quiet" ? `тихая монета; съедено крупных продаж на споте ${book.eatenAskMcapPct ?? "?"}% капы за 30 мин; ` : "активная монета; "}старт импульса: +${book.startPct.toFixed(1)}% от минимума ${pr(book.low)} за ${book.minutesFromLow} мин; стакан спот ±2% (${book.spotExchanges} бирж): покупки/продажи ${book.spotRatio2?.toFixed(2) ?? "—"}; фьючи ±2% (${book.futExchanges} бирж): ${book.futRatio2?.toFixed(2) ?? "—"}; вход ${pr(entryPrice)}; стоп −${STEALTH_R_STOP_PCT}% ${pr(stopPrice)}; при +${STEALTH_R_BE_PCT}% стоп в Б/У; трейлинг с +50% на 30 п.п. ниже пика; максимум 7 дней)`
     : null;
-  const traderAction = bookAction ?? `🧪 ТЕСТ · LONG (старт импульса: +${ev.startPct.toFixed(1)}% от минимума ${pr(ev.low)} за ${ev.minutesFromLow} мин; поток спот+фьючи всех бирж +${(ev.net * 100).toFixed(0)}% покупок (фьючи ${(ev.futNet * 100).toFixed(0)}%, спот ${(ev.spotNet * 100).toFixed(0)}%), OI +${(ev.oiSince * 100).toFixed(1)}%; вход ${pr(entryPrice)}; стоп −${STEALTH_R_STOP_PCT}% ${pr(stopPrice)}; при +${STEALTH_R_BE_PCT}% стоп в Б/У; трейлинг с +50% на 30 п.п. ниже пика; максимум 7 дней)`;
+  const traderAction =
+    bookAction ??
+    `🧪 ТЕСТ · LONG (старт импульса: +${ev.startPct.toFixed(1)}% от минимума ${pr(ev.low)} за ${ev.minutesFromLow} мин; поток спот+фьючи всех бирж +${(ev.net * 100).toFixed(0)}% покупок (фьючи ${(ev.futNet * 100).toFixed(0)}%, спот ${(ev.spotNet * 100).toFixed(0)}%), OI +${(ev.oiSince * 100).toFixed(1)}%; вход ${pr(entryPrice)}; стоп −${STEALTH_R_STOP_PCT}% ${pr(stopPrice)}; при +${STEALTH_R_BE_PCT}% стоп в Б/У; трейлинг с +50% на 30 п.п. ниже пика; максимум 7 дней)`;
   // Owner 2026-12-26: the detection is rebuilt on order books — the taker-flow test no longer goes to the channel, the
   // dashboard or the trading bot; each fire is only recorded (stealth_flow_shadow) as the baseline the book rule must beat.
   if (STEALTH_FLOW_SILENT && !book) {
@@ -546,7 +616,10 @@ async function fireStealthFlow(ev: StealthFlowEvent, book?: RecorderBookSignal):
     await db.execute(sql`INSERT INTO stealth_flow_shadow (symbol, price, low_at, metrics)
       VALUES (${ev.symbol}, ${entryPrice}, ${new Date(ev.lowAt).toISOString()}::timestamptz, ${JSON.stringify({ ...flowDm, marketCapUsd, spotVol24h })}::jsonb)
       ON CONFLICT (symbol, low_at) DO NOTHING`);
-    logger.info({ symbol: ev.symbol, entryPrice, ...flowDm }, "Stealth flow (test): recorded silently (no channel, no trade)");
+    logger.info(
+      { symbol: ev.symbol, entryPrice, ...flowDm },
+      "Stealth flow (test): recorded silently (no channel, no trade)",
+    );
     return true;
   }
   const bwKey = `${ev.symbol}:${book ? "stealth-book" : "stealth-flow"}:${ev.lowAt}`;
@@ -579,7 +652,10 @@ async function fireStealthFlow(ev: StealthFlowEvent, book?: RecorderBookSignal):
       .returning(),
   );
   if (rows.length === 0) {
-    logger.warn({ symbol: ev.symbol, bwKey }, "Stealth flow (test) not fired: signal row already exists");
+    logger.warn(
+      { symbol: ev.symbol, bwKey },
+      "Stealth flow (test) not fired: signal row already exists",
+    );
     return false;
   }
   const inserted = rows[0]!;
@@ -592,23 +668,40 @@ async function fireStealthFlow(ev: StealthFlowEvent, book?: RecorderBookSignal):
     sentimentKey: "stealth_breakout",
     allowConcurrentOtherPatternSameSymbol: false,
     alphaScore: 0,
-    entrySource: book ? `scan:stealth_book_test:${book.branch ?? "unknown"}` : "scan:stealth_flow_test",
+    entrySource: book
+      ? `scan:stealth_book_test:${book.branch ?? "unknown"}`
+      : "scan:stealth_flow_test",
     entryPrice,
     decisionMetrics,
     entryOi: oiRow?.oiUsd && oiRow.oiUsd > 0 ? oiRow.oiUsd : null,
     marketCapUsd,
-    entryOi30m: prescanTracker.get(ev.symbol)?.lastOi30m ?? oiRow?.oiChange30m ?? null,
-    entryOi1h: prescanTracker.get(ev.symbol)?.lastOi1h ?? oiRow?.oiChange1h ?? null,
-    entryOi4h: prescanTracker.get(ev.symbol)?.lastOi4h ?? oiRow?.oiChange4h ?? null,
+    entryOi30m:
+      prescanTracker.get(ev.symbol)?.lastOi30m ?? oiRow?.oiChange30m ?? null,
+    entryOi1h:
+      prescanTracker.get(ev.symbol)?.lastOi1h ?? oiRow?.oiChange1h ?? null,
+    entryOi4h:
+      prescanTracker.get(ev.symbol)?.lastOi4h ?? oiRow?.oiChange4h ?? null,
     entrySpotVol24h: spotVol24h,
-    entrySpotMcapPct: spotVol24h !== null && marketCapUsd ? (spotVol24h / marketCapUsd) * 100 : null,
+    entrySpotMcapPct:
+      spotVol24h !== null && marketCapUsd
+        ? (spotVol24h / marketCapUsd) * 100
+        : null,
   } as Parameters<typeof trackSignal>[0]);
   // Owner 2026-12-25 (BIRB 12:43 UTC: signal row written, no position, no log): every step of the fire is logged.
-  logger.info({ symbol: ev.symbol, signalId: inserted.id, tracked }, "Stealth flow (test): tracker answered");
+  logger.info(
+    { symbol: ev.symbol, signalId: inserted.id, tracked },
+    "Stealth flow (test): tracker answered",
+  );
   if (tracked === false || tracked === "skip") {
     // Owner 2026-12-25: BIRB passed the check at 12:43 UTC but no signal came and nothing said why.
-    logger.warn({ symbol: ev.symbol, tracked, refusal: takeTrackRefusal(ev.symbol) }, "Stealth flow (test) not fired: tracker refused the signal");
-    await discardUntrackedSignal(inserted.id, tracked === "skip" ? "duplicate_or_post_pump" : "tracker_persist_failed");
+    logger.warn(
+      { symbol: ev.symbol, tracked, refusal: takeTrackRefusal(ev.symbol) },
+      "Stealth flow (test) not fired: tracker refused the signal",
+    );
+    await discardUntrackedSignal(
+      inserted.id,
+      tracked === "skip" ? "duplicate_or_post_pump" : "tracker_persist_failed",
+    );
     return false;
   }
   const alpha = {
@@ -641,31 +734,59 @@ async function fireStealthFlow(ev: StealthFlowEvent, book?: RecorderBookSignal):
     entryOb: consumeObAtFire(ev.symbol),
     signalId: inserted.id,
   } as unknown as Parameters<typeof broadcastBatchAlert>[0][number];
-  const enqueued = await broadcastBatchAlert([alpha], { eventKey: `signal:${inserted.id}` });
-  logger.info({ symbol: ev.symbol, signalId: inserted.id, enqueued }, "Stealth flow (test): Telegram answered");
-  scheduleAltBulletIndicatorSnapshot({ signalId: inserted.id, symbol: ev.symbol, sentimentKey: "stealth_breakout" });
+  const enqueued = await broadcastBatchAlert([alpha], {
+    eventKey: `signal:${inserted.id}`,
+  });
+  logger.info(
+    { symbol: ev.symbol, signalId: inserted.id, enqueued },
+    "Stealth flow (test): Telegram answered",
+  );
+  scheduleAltBulletIndicatorSnapshot({
+    signalId: inserted.id,
+    symbol: ev.symbol,
+    sentimentKey: "stealth_breakout",
+  });
   if (enqueued <= 0) {
-    logger.error({ symbol: ev.symbol, signalId: inserted.id }, "Stealth flow (test) fire: Telegram enqueue returned zero");
+    logger.error(
+      { symbol: ev.symbol, signalId: inserted.id },
+      "Stealth flow (test) fire: Telegram enqueue returned zero",
+    );
     return true;
   }
   await dbWriteStrict("signals/alert-queued", () =>
-    db.update(signalsTable).set({ telegramAlertQueued: true }).where(eq(signalsTable.id, inserted.id)),
+    db
+      .update(signalsTable)
+      .set({ telegramAlertQueued: true })
+      .where(eq(signalsTable.id, inserted.id)),
   );
-  logger.info({ symbol: ev.symbol, signalId: inserted.id, entryPrice, ...(bookDm ?? flowDm) }, book ? "✅ STEALTH BOOK (test) fire" : "✅ STEALTH FLOW (test) fire");
+  logger.info(
+    {
+      symbol: ev.symbol,
+      signalId: inserted.id,
+      entryPrice,
+      ...(bookDm ?? flowDm),
+    },
+    book ? "✅ STEALTH BOOK (test) fire" : "✅ STEALTH FLOW (test) fire",
+  );
   return true;
 }
 
 /** Owner 2026-12-26: Stealth by order books (TEST) — the recorder detects, the bot fires (no refire gap, one open Stealth). */
-const STEALTH_BOOK_VERSION = "stealth_book_demo3:quiet_start3_eatenSpotAsk0.05mcap_30m|active_start4_spot2ge1.5_fut2lt1.0" as const;
+const STEALTH_BOOK_VERSION =
+  "stealth_book_demo3:quiet_start3_eatenSpotAsk0.05mcap_30m|active_start4_spot2ge1.5_fut2lt1.0" as const;
 const stealthBookLastFire = new Map<string, number>();
 /** Owner 2026-12-26 (PDB «причины отказов»): every failed Stealth book start with its reason and exact values. */
 // The recorder re-checks a hot coin every 15 s, so one start repeats the same reject many times; the snapshot is
 // written once per start and reason (the DB key already dedupes) and the repeats no longer cost a database round trip.
 const stealthBookDecisionWritten = new Set<string>();
-async function recordStealthBookDecision(b: RecorderBookSignal, reason: string): Promise<void> {
+async function recordStealthBookDecision(
+  b: RecorderBookSignal,
+  reason: string,
+): Promise<void> {
   const eventKey = `stealth_book:${b.symbol}:${b.lowAt}:${reason}`;
   if (stealthBookDecisionWritten.has(eventKey)) return;
-  if (stealthBookDecisionWritten.size > 5000) stealthBookDecisionWritten.clear();
+  if (stealthBookDecisionWritten.size > 5000)
+    stealthBookDecisionWritten.clear();
   stealthBookDecisionWritten.add(eventKey);
   await recordPatternDecisionEvent({
     eventKey,
@@ -677,19 +798,30 @@ async function recordStealthBookDecision(b: RecorderBookSignal, reason: string):
     entryPrice: b.price,
     metrics: { stealthBook: { ...b, version: STEALTH_BOOK_VERSION } },
     source: "stealth_book_test",
-  }).catch((err) => logger.warn({ err, symbol: b.symbol, reason }, "Stealth book (test): PDB write failed"));
+  }).catch((err) =>
+    logger.warn(
+      { err, symbol: b.symbol, reason },
+      "Stealth book (test): PDB write failed",
+    ),
+  );
 }
 async function fireStealthBook(b: RecorderBookSignal): Promise<void> {
   const now = Date.now();
   // Owner 2026-12-26: no time gap between repeats — a new start (new 60-min low) may fire again once no Stealth of the
   // coin is open; the same start never twice (60 s guard against a duplicate message from the recorder).
   if (now - (stealthBookLastFire.get(b.symbol) ?? 0) < 60_000) {
-    logger.info({ symbol: b.symbol }, "Stealth book (test) not fired: a fire of the coin less than 60 s ago");
+    logger.info(
+      { symbol: b.symbol },
+      "Stealth book (test) not fired: a fire of the coin less than 60 s ago",
+    );
     void recordStealthBookDecision(b, "stealth_book_repeat_within_60s");
     return;
   }
   if (await hasActiveStealth(b.symbol)) {
-    logger.info({ symbol: b.symbol }, "Stealth book (test) not fired: a Stealth of the coin is open");
+    logger.info(
+      { symbol: b.symbol },
+      "Stealth book (test) not fired: a Stealth of the coin is open",
+    );
     void recordStealthBookDecision(b, "stealth_book_stealth_already_open");
     return;
   }
@@ -724,7 +856,13 @@ async function hasActiveStealth(symbol: string): Promise<boolean> {
   const active = await db
     .select({ id: trackedSignalsTable.id })
     .from(trackedSignalsTable)
-    .where(and(eq(trackedSignalsTable.symbol, symbol), eq(trackedSignalsTable.sentimentKey, "stealth_breakout"), inArray(trackedSignalsTable.status, ["active", "in_run"])))
+    .where(
+      and(
+        eq(trackedSignalsTable.symbol, symbol),
+        eq(trackedSignalsTable.sentimentKey, "stealth_breakout"),
+        inArray(trackedSignalsTable.status, ["active", "in_run"]),
+      ),
+    )
     .limit(1);
   return active.length > 0;
 }
@@ -776,25 +914,54 @@ async function fireAbneonFastLane(input: {
     armCandleTime: input.armCandleTime,
     triggerCandleTime: input.triggerCandleTime,
     volumeEvidence: { triggerVolume: null, baselineVolume: null, ratio: null },
-    evidence: input.kind === "reclaim" ? { reclaim4h: input.ruleEntry } : { white4h: input.ruleEntry },
+    evidence:
+      input.kind === "reclaim"
+        ? { reclaim4h: input.ruleEntry }
+        : { white4h: input.ruleEntry },
   } as unknown as Parameters<typeof persistStealthAbneonShadow>[0]["result"];
-  const persisted = await persistStealthAbneonShadow({ symbol, result: support, observedAt: Date.now() });
-  if (!persisted || persisted.status !== "qualified" || !persisted.liveEligible || persisted.triggerCandleTime !== input.triggerCandleTime) {
-    logger.info({ symbol, status: persisted?.status ?? null, liveEligible: persisted?.liveEligible ?? null }, "ABNeon fast lane: event not fireable (already fired / not live-eligible) — left to the scan");
+  const persisted = await persistStealthAbneonShadow({
+    symbol,
+    result: support,
+    observedAt: Date.now(),
+  });
+  if (
+    !persisted ||
+    persisted.status !== "qualified" ||
+    !persisted.liveEligible ||
+    persisted.triggerCandleTime !== input.triggerCandleTime
+  ) {
+    logger.info(
+      {
+        symbol,
+        status: persisted?.status ?? null,
+        liveEligible: persisted?.liveEligible ?? null,
+      },
+      "ABNeon fast lane: event not fireable (already fired / not live-eligible) — left to the scan",
+    );
     return false;
   }
   const entryPrice = await getFreshPrice(symbol, input.entryClose);
   if (!(entryPrice > 0)) return false;
   if (entryPrice < input.levelBottom * 0.995) {
-    logger.info({ symbol, entryPrice, levelBottom: input.levelBottom }, "ABNeon fast lane: support broken before entry — left to the scan");
+    logger.info(
+      { symbol, entryPrice, levelBottom: input.levelBottom },
+      "ABNeon fast lane: support broken before entry — left to the scan",
+    );
     return false;
   }
   const stopPrice =
     input.kind === "reclaim" && input.sweepLow != null
       ? (reclaimStop(entryPrice, input.sweepLow) ?? abneonStop(entryPrice))
       : abneonStop(entryPrice);
-  if (stopPrice == null || !(stopPrice > 0) || !(entryPrice * 0.997 > stopPrice)) {
-    logger.info({ symbol, entryPrice, stopPrice }, "ABNeon fast lane: stop not below entry — left to the scan");
+  if (
+    stopPrice == null ||
+    !(stopPrice > 0) ||
+    !(entryPrice * 0.997 > stopPrice)
+  ) {
+    logger.info(
+      { symbol, entryPrice, stopPrice },
+      "ABNeon fast lane: stop not below entry — left to the scan",
+    );
     return false;
   }
   const claim = await claimAbneonSupportBounceForFire({
@@ -810,17 +977,28 @@ async function fireAbneonFastLane(input: {
   }
   const claimRef = { ...claim, owner: ABNEON_FAST_LANE_OWNER };
   const release = async (reason: string) => {
-    await releaseAbneonSupportBounceClaim({ ...claimRef, reason }).catch(() => false);
+    await releaseAbneonSupportBounceClaim({ ...claimRef, reason }).catch(
+      () => false,
+    );
   };
   try {
     const [moneyReadings, vsaAll, mcapData, fsVol] = await Promise.all([
-      loadAbneonMoneyReadings({ symbol, price: entryPrice, prescan: prescanTracker.get(symbol) ?? null }).catch(() => null),
+      loadAbneonMoneyReadings({
+        symbol,
+        price: entryPrice,
+        prescan: prescanTracker.get(symbol) ?? null,
+      }).catch(() => null),
       loadAbneonVsaAllTimeframes(symbol).catch(() => null),
       fetchMarketCap(symbol).catch(() => null),
       getFsVolume(symbol, { priority: "critical" }).catch(() => null),
     ]);
-    const moneyGate = moneyReadings ? evaluateAbneonMoneyGate(moneyReadings) : null;
-    const resistances = resistancesAbove(computeSupportZones(abneonZoneDaysCache.get(symbol)?.candles ?? []), input.zoneTop);
+    const moneyGate = moneyReadings
+      ? evaluateAbneonMoneyGate(moneyReadings)
+      : null;
+    const resistances = resistancesAbove(
+      computeSupportZones(abneonZoneDaysCache.get(symbol)?.candles ?? []),
+      input.zoneTop,
+    );
     const decisionMetrics = {
       neonLevel: {
         bottom: input.levelBottom,
@@ -833,13 +1011,15 @@ async function fireAbneonFastLane(input: {
         oi15mGate: null,
         vsaAllTimeframes: vsaAll,
         firedBy: "abneon_fast_lane",
-        minutesAfterClose: Math.round((Date.now() - input.closeAt) / 6_000) / 10,
+        minutesAfterClose:
+          Math.round((Date.now() - input.closeAt) / 6_000) / 10,
       },
     };
     const oiRow = getCoinsMarketsOiRow(symbol, 30 * 60_000);
     const marketCapUsd = mcapData?.mcap ?? null;
     const spotVol24h = fsVol?.spotVolUsd24h ?? null;
-    const pr = (v: number | null | undefined) => (v == null || !Number.isFinite(v) ? "—" : v.toPrecision(6));
+    const pr = (v: number | null | undefined) =>
+      v == null || !Number.isFinite(v) ? "—" : v.toPrecision(6);
     const traderAction =
       input.kind === "reclaim"
         ? `LONG (возврат в зону ABNeon ${pr(input.levelBottom)}–${pr(input.zoneTop)} после закрытия 4H под ней, первая белая 4H обратно; стоп под минимумом пролива −1%)`
@@ -874,8 +1054,14 @@ async function fireAbneonFastLane(input: {
         .returning(),
     );
     if (rows.length === 0) {
-      await terminalizeAbneonSupportBounceClaim({ ...claimRef, reason: "broadcast_window_duplicate_fast_lane" }).catch(() => false);
-      logger.info({ symbol, windowKey: bwKey }, "ABNeon fast lane: broadcast window conflict — duplicate suppressed");
+      await terminalizeAbneonSupportBounceClaim({
+        ...claimRef,
+        reason: "broadcast_window_duplicate_fast_lane",
+      }).catch(() => false);
+      logger.info(
+        { symbol, windowKey: bwKey },
+        "ABNeon fast lane: broadcast window conflict — duplicate suppressed",
+      );
       return false;
     }
     const inserted = rows[0]!;
@@ -894,19 +1080,37 @@ async function fireAbneonFastLane(input: {
       decisionMetrics,
       entryOi: oiRow?.oiUsd && oiRow.oiUsd > 0 ? oiRow.oiUsd : null,
       marketCapUsd,
-      entryOi30m: prescanTracker.get(symbol)?.lastOi30m ?? oiRow?.oiChange30m ?? null,
-      entryOi1h: prescanTracker.get(symbol)?.lastOi1h ?? oiRow?.oiChange1h ?? null,
-      entryOi4h: prescanTracker.get(symbol)?.lastOi4h ?? oiRow?.oiChange4h ?? null,
+      entryOi30m:
+        prescanTracker.get(symbol)?.lastOi30m ?? oiRow?.oiChange30m ?? null,
+      entryOi1h:
+        prescanTracker.get(symbol)?.lastOi1h ?? oiRow?.oiChange1h ?? null,
+      entryOi4h:
+        prescanTracker.get(symbol)?.lastOi4h ?? oiRow?.oiChange4h ?? null,
       entrySpotVol24h: spotVol24h,
-      entrySpotMcapPct: spotVol24h !== null && marketCapUsd ? (spotVol24h / marketCapUsd) * 100 : null,
+      entrySpotMcapPct:
+        spotVol24h !== null && marketCapUsd
+          ? (spotVol24h / marketCapUsd) * 100
+          : null,
     } as Parameters<typeof trackSignal>[0]);
     if (tracked === false || tracked === "skip") {
-      await discardUntrackedSignal(inserted.id, tracked === "skip" ? "duplicate_or_post_pump" : "tracker_persist_failed");
-      if (tracked === "skip") await terminalizeAbneonSupportBounceClaim({ ...claimRef, reason: "fast_lane_tracker_skip" }).catch(() => false);
+      await discardUntrackedSignal(
+        inserted.id,
+        tracked === "skip"
+          ? "duplicate_or_post_pump"
+          : "tracker_persist_failed",
+      );
+      if (tracked === "skip")
+        await terminalizeAbneonSupportBounceClaim({
+          ...claimRef,
+          reason: "fast_lane_tracker_skip",
+        }).catch(() => false);
       else await release("fast_lane_tracker_persist_failed");
       return false;
     }
-    await markAbneonSupportBounceConsumed({ ...claimRef, reason: `signal:${inserted.id}:fast_lane` }).catch(() => false);
+    await markAbneonSupportBounceConsumed({
+      ...claimRef,
+      reason: `signal:${inserted.id}:fast_lane`,
+    }).catch(() => false);
     const alpha = {
       symbol,
       grade: "alpha",
@@ -937,23 +1141,46 @@ async function fireAbneonFastLane(input: {
       entryOb: consumeObAtFire(symbol),
       signalId: inserted.id,
     } as unknown as Parameters<typeof broadcastBatchAlert>[0][number];
-    const enqueued = await broadcastBatchAlert([alpha], { eventKey: `signal:${inserted.id}` });
-    scheduleAltBulletIndicatorSnapshot({ signalId: inserted.id, symbol, sentimentKey: "neon_support_bounce" });
+    const enqueued = await broadcastBatchAlert([alpha], {
+      eventKey: `signal:${inserted.id}`,
+    });
+    scheduleAltBulletIndicatorSnapshot({
+      signalId: inserted.id,
+      symbol,
+      sentimentKey: "neon_support_bounce",
+    });
     if (enqueued <= 0) {
-      logger.error({ symbol, signalId: inserted.id }, "ABNeon fast lane: Telegram enqueue returned zero");
+      logger.error(
+        { symbol, signalId: inserted.id },
+        "ABNeon fast lane: Telegram enqueue returned zero",
+      );
       return true;
     }
     await dbWriteStrict("signals/alert-queued", () =>
-      db.update(signalsTable).set({ telegramAlertQueued: true }).where(eq(signalsTable.id, inserted.id)),
+      db
+        .update(signalsTable)
+        .set({ telegramAlertQueued: true })
+        .where(eq(signalsTable.id, inserted.id)),
     );
     logger.info(
-      { symbol, kind: input.kind, entryPrice, stopPrice, signalId: inserted.id, minutesAfterClose: Math.round((Date.now() - input.closeAt) / 6_000) / 10 },
+      {
+        symbol,
+        kind: input.kind,
+        entryPrice,
+        stopPrice,
+        signalId: inserted.id,
+        minutesAfterClose:
+          Math.round((Date.now() - input.closeAt) / 6_000) / 10,
+      },
       "✅ ABNeon fast lane fire",
     );
     return true;
   } catch (err) {
     await release("fast_lane_error");
-    logger.error({ err, symbol }, "ABNeon fast lane fire failed; the claim is released, the scan will fire it");
+    logger.error(
+      { err, symbol },
+      "ABNeon fast lane fire failed; the claim is released, the scan will fire it",
+    );
     return false;
   }
 }
@@ -978,21 +1205,31 @@ async function fastLaneRead<T>(
   for (let attempt = 1; attempt <= ABNEON_FAST_LANE_READ_ATTEMPTS; attempt++) {
     v = await read().catch(() => null);
     if (usable(v)) {
-      if (attempt > 1) logger.info({ symbol, what, attempt }, "ABNeon fast lane: CoinGlass reading obtained on retry");
+      if (attempt > 1)
+        logger.info(
+          { symbol, what, attempt },
+          "ABNeon fast lane: CoinGlass reading obtained on retry",
+        );
       return v;
     }
-    if (attempt < ABNEON_FAST_LANE_READ_ATTEMPTS) await new Promise((r) => setTimeout(r, ABNEON_FAST_LANE_READ_PAUSE_MS));
+    if (attempt < ABNEON_FAST_LANE_READ_ATTEMPTS)
+      await new Promise((r) => setTimeout(r, ABNEON_FAST_LANE_READ_PAUSE_MS));
   }
-  logger.warn({ symbol, what, attempts: ABNEON_FAST_LANE_READ_ATTEMPTS }, "ABNeon fast lane: CoinGlass reading unavailable after retries");
+  logger.warn(
+    { symbol, what, attempts: ABNEON_FAST_LANE_READ_ATTEMPTS },
+    "ABNeon fast lane: CoinGlass reading unavailable after retries",
+  );
   return v;
 }
 let abneonFastLaneLastClose = 0;
 let abneonFastLaneRunning = false;
 async function runAbneonFastLaneShadow(now = Date.now()): Promise<void> {
   if (!ABNEON_FAST_LANE_SHADOW || abneonFastLaneRunning) return;
-  const closeAt = Math.floor(now / ABNEON_FAST_LANE_H4_MS) * ABNEON_FAST_LANE_H4_MS;
+  const closeAt =
+    Math.floor(now / ABNEON_FAST_LANE_H4_MS) * ABNEON_FAST_LANE_H4_MS;
   if (closeAt <= abneonFastLaneLastClose) return;
-  if (now < closeAt + ABNEON_FAST_LANE_DELAY_MS || now > closeAt + 30 * 60_000) return;
+  if (now < closeAt + ABNEON_FAST_LANE_DELAY_MS || now > closeAt + 30 * 60_000)
+    return;
   const symbols = [...abneonFastLaneUniverse];
   if (symbols.length === 0) return; // no full scan since the restart yet
   abneonFastLaneLastClose = closeAt;
@@ -1001,7 +1238,11 @@ async function runAbneonFastLaneShadow(now = Date.now()): Promise<void> {
   let evaluated = 0;
   let failed = 0;
   let notClosed = 0;
-  const hits: Array<{ symbol: string; kind: string; minutesAfterClose: number }> = [];
+  const hits: Array<{
+    symbol: string;
+    kind: string;
+    minutesAfterClose: number;
+  }> = [];
   try {
     const queue = [...symbols];
     await Promise.all(
@@ -1017,11 +1258,23 @@ async function runAbneonFastLaneShadow(now = Date.now()): Promise<void> {
             }
             evaluated++;
             const zoneDays = await abneonZoneDays(symbol);
-            const fire = (kind: string, triggerCandleTime: number, evidence: Record<string, unknown>) => {
-              const minutesAfterClose = Math.round((Date.now() - closeAt) / 6_000) / 10;
+            const fire = (
+              kind: string,
+              triggerCandleTime: number,
+              evidence: Record<string, unknown>,
+            ) => {
+              const minutesAfterClose =
+                Math.round((Date.now() - closeAt) / 6_000) / 10;
               hits.push({ symbol, kind, minutesAfterClose });
               logger.info(
-                { symbol, kind, candle4hAt: new Date(last.time).toISOString(), triggerCandleTime, minutesAfterClose, ...evidence },
+                {
+                  symbol,
+                  kind,
+                  candle4hAt: new Date(last.time).toISOString(),
+                  triggerCandleTime,
+                  minutesAfterClose,
+                  ...evidence,
+                },
                 "🟣 ABNeon fast lane: qualified",
               );
             };
@@ -1030,35 +1283,82 @@ async function runAbneonFastLaneShadow(now = Date.now()): Promise<void> {
             let fired = false;
             if (w4) {
               const [w4Fut, w4Spot] = await Promise.all([
-                getAggFuturesVolumeByInterval(symbol, "4h", LUCY_LONG_BARS + 6).catch(() => null),
-                getAggSpotVolumeByInterval(symbol, "4h", LUCY_LONG_BARS + 6).catch(() => null),
+                getAggFuturesVolumeByInterval(
+                  symbol,
+                  "4h",
+                  LUCY_LONG_BARS + 6,
+                ).catch(() => null),
+                getAggSpotVolumeByInterval(
+                  symbol,
+                  "4h",
+                  LUCY_LONG_BARS + 6,
+                ).catch(() => null),
               ]);
               const colour = white4hColour(w4.candle.time, w4Fut, w4Spot);
               const volRatio = white4hVolRatio(w4.candle.time, w4Fut, w4Spot);
-              if (colour === "W" && volRatio != null && volRatio <= ABNEON_WHITE4H_MAX_VOL_RATIO) {
-                const tkBar = (rows: { time: number; buy: number; sell: number }[] | null) =>
-                  rows?.find((r) => (r.time < 1e12 ? r.time * 1000 : r.time) === w4.candle.time) ?? null;
+              if (
+                colour === "W" &&
+                volRatio != null &&
+                volRatio <= ABNEON_WHITE4H_MAX_VOL_RATIO
+              ) {
+                const tkBar = (
+                  rows: { time: number; buy: number; sell: number }[] | null,
+                ) =>
+                  rows?.find(
+                    (r) =>
+                      (r.time < 1e12 ? r.time * 1000 : r.time) ===
+                      w4.candle.time,
+                  ) ?? null;
                 // Shadow (owner 2026-12-16): OI over 14 days, read in parallel with the takers — record only.
                 const [tk, spTk, w4Oi] = await Promise.all([
                   fastLaneRead(
                     symbol,
                     "white4h_futures_takers",
-                    () => getAggFuturesTakerHistory(symbol, 6, { interval: "4h", priority: "critical" }),
+                    () =>
+                      getAggFuturesTakerHistory(symbol, 6, {
+                        interval: "4h",
+                        priority: "critical",
+                      }),
                     (rows) => tkBar(rows) != null,
                   ),
                   getAggSpotTakerHistory(symbol, 6, "4h").catch(() => null),
-                  getCoinglassOiHistory30m(symbol, ABNEON_OI14D_SHADOW_BARS, "high").catch(() => null),
+                  getCoinglassOiHistory30m(
+                    symbol,
+                    ABNEON_OI14D_SHADOW_BARS,
+                    "high",
+                  ).catch(() => null),
                 ]);
                 const w4Oi14 = oi14dShadow(w4Oi, w4.closeAt);
                 const bar = tkBar(tk);
                 const tot = bar ? bar.buy + bar.sell : 0;
-                const net = bar && tot > 0 ? Math.round(((bar.buy - bar.sell) / tot) * 10000) / 100 : null;
+                const net =
+                  bar && tot > 0
+                    ? Math.round(((bar.buy - bar.sell) / tot) * 10000) / 100
+                    : null;
                 const spBar = tkBar(spTk);
                 const spTot = spBar ? spBar.buy + spBar.sell : 0;
-                const spotNet = spBar && spTot > 0 ? Math.round(((spBar.buy - spBar.sell) / spTot) * 10000) / 100 : null;
-                if (net != null && net <= ABNEON_WHITE4H_MAX_FUT_TAKER_NET_PCT && !(spotNet != null && spotNet < ABNEON_WHITE4H_MIN_SPOT_TAKER_NET_PCT)) {
+                const spotNet =
+                  spBar && spTot > 0
+                    ? Math.round(((spBar.buy - spBar.sell) / spTot) * 10000) /
+                      100
+                    : null;
+                if (
+                  net != null &&
+                  net <= ABNEON_WHITE4H_MAX_FUT_TAKER_NET_PCT &&
+                  !(
+                    spotNet != null &&
+                    spotNet < ABNEON_WHITE4H_MIN_SPOT_TAKER_NET_PCT
+                  )
+                ) {
                   fired = true;
-                  fire("white_4h_bounce", w4.closeAt - 3_600_000, { entryClose: w4.candle.close, low20: w4.low20, bodyPct: Math.round(w4.bodyPct * 100) / 100, futTakerNetPct: net, spotTakerNetPct: spotNet, volRatio });
+                  fire("white_4h_bounce", w4.closeAt - 3_600_000, {
+                    entryClose: w4.candle.close,
+                    low20: w4.low20,
+                    bodyPct: Math.round(w4.bodyPct * 100) / 100,
+                    futTakerNetPct: net,
+                    spotTakerNetPct: spotNet,
+                    volRatio,
+                  });
                   if (ABNEON_FAST_LANE_FIRE) {
                     await fireAbneonFastLane({
                       symbol,
@@ -1088,19 +1388,29 @@ async function runAbneonFastLaneShadow(now = Date.now()): Promise<void> {
                         ...w4Oi14,
                       },
                       closeAt,
-                    }).catch((err) => logger.error({ err, symbol }, "ABNeon fast lane fire threw"));
+                    }).catch((err) =>
+                      logger.error(
+                        { err, symbol },
+                        "ABNeon fast lane fire threw",
+                      ),
+                    );
                   }
                 }
               }
             }
             // Entry 2 — the scan's reclaim (only when entry 1 did not qualify, as in the scan). Off from 2026-12-17.
             if (!fired && ABNEON_RECLAIM_LIVE) {
-              const zoneCache = new Map<number, ReturnType<typeof computeSupportZones>>();
+              const zoneCache = new Map<
+                number,
+                ReturnType<typeof computeSupportZones>
+              >();
               const zonesAt = (t: number) => {
                 const day = Math.floor(t / 86_400_000) * 86_400_000;
                 let zs = zoneCache.get(day);
                 if (!zs) {
-                  zs = computeSupportZones(zoneDays.filter((d) => d.time < day));
+                  zs = computeSupportZones(
+                    zoneDays.filter((d) => d.time < day),
+                  );
                   zoneCache.set(day, zs);
                 }
                 return zs;
@@ -1108,8 +1418,16 @@ async function runAbneonFastLaneShadow(now = Date.now()): Promise<void> {
               const rc = reclaimPriceCandidates(closed4h, zonesAt, Date.now());
               if (rc.length) {
                 const [rcFut, rcSpot] = await Promise.all([
-                  getAggFuturesVolumeByInterval(symbol, "4h", LUCY_LONG_BARS + 20).catch(() => null),
-                  getAggSpotVolumeByInterval(symbol, "4h", LUCY_LONG_BARS + 20).catch(() => null),
+                  getAggFuturesVolumeByInterval(
+                    symbol,
+                    "4h",
+                    LUCY_LONG_BARS + 20,
+                  ).catch(() => null),
+                  getAggSpotVolumeByInterval(
+                    symbol,
+                    "4h",
+                    LUCY_LONG_BARS + 20,
+                  ).catch(() => null),
                 ]);
                 const colourAt = (t: number) => white4hColour(t, rcFut, rcSpot);
                 for (const r of rc) {
@@ -1118,29 +1436,71 @@ async function runAbneonFastLaneShadow(now = Date.now()): Promise<void> {
                     // Owner 2026-12-15 (ARK #4181): a return into the zone — no close above the zone top (abneon-reclaim-4h.ts).
                     const rcIn = reclaimInsideZoneVerdict(r);
                     if (!rcIn.pass) {
-                      logger.info({ symbol, reason: "abneon_reclaim_close_above_zone", entryClose: r.candle.close, zone: r.zone, abovePct: rcIn.abovePct }, "ABNeon fast lane: reclaim rejected — the candle closed above its zone (a breakout, not a return)");
+                      logger.info(
+                        {
+                          symbol,
+                          reason: "abneon_reclaim_close_above_zone",
+                          entryClose: r.candle.close,
+                          zone: r.zone,
+                          abovePct: rcIn.abovePct,
+                        },
+                        "ABNeon fast lane: reclaim rejected — the candle closed above its zone (a breakout, not a return)",
+                      );
                       break;
                     }
-                    const rcOiAt = (oi30m: { time: number; close: number }[] | null) =>
-                      reclaimOiVerdict({ oi30m, candles4h: closed4h, closeAt: r.closeAt });
+                    const rcOiAt = (
+                      oi30m: { time: number; close: number }[] | null,
+                    ) =>
+                      reclaimOiVerdict({
+                        oi30m,
+                        candles4h: closed4h,
+                        closeAt: r.closeAt,
+                      });
                     const rcOi30m = await fastLaneRead(
                       symbol,
                       "reclaim_oi30m",
                       () => getCoinglassOiHistory30m(symbol, 60, "critical"),
-                      (oi30m) => rcOiAt(oi30m).reason !== "abneon_reclaim_oi_unavailable",
+                      (oi30m) =>
+                        rcOiAt(oi30m).reason !==
+                        "abneon_reclaim_oi_unavailable",
                     );
                     const rcOi = rcOiAt(rcOi30m);
                     if (!rcOi.pass) {
-                      logger.info({ symbol, reason: rcOi.reason, oi24Pct: rcOi.oi24Pct, price24Pct: rcOi.price24Pct }, "ABNeon fast lane: reclaim rejected by the OI rule");
+                      logger.info(
+                        {
+                          symbol,
+                          reason: rcOi.reason,
+                          oi24Pct: rcOi.oi24Pct,
+                          price24Pct: rcOi.price24Pct,
+                        },
+                        "ABNeon fast lane: reclaim rejected by the OI rule",
+                      );
                       break;
                     }
                     // Owner 2026-12-14: a bounce, not a breakout — no close above a resistance zone (abneon-reclaim-4h.ts).
-                    const rcRes = reclaimResistanceVerdict(r, zonesAt(r.candle.time));
+                    const rcRes = reclaimResistanceVerdict(
+                      r,
+                      zonesAt(r.candle.time),
+                    );
                     if (!rcRes.pass) {
-                      logger.info({ symbol, reason: "abneon_reclaim_breakout_through_resistance", entryClose: r.candle.close, zone: r.zone, crossed: rcRes.crossed }, "ABNeon fast lane: reclaim rejected — the candle broke out through a resistance");
+                      logger.info(
+                        {
+                          symbol,
+                          reason: "abneon_reclaim_breakout_through_resistance",
+                          entryClose: r.candle.close,
+                          zone: r.zone,
+                          crossed: rcRes.crossed,
+                        },
+                        "ABNeon fast lane: reclaim rejected — the candle broke out through a resistance",
+                      );
                       break;
                     }
-                    fire("reclaim", r.closeAt - 3_600_000, { entryClose: r.candle.close, zone: r.zone, sweepLow: r.sweepLow, stopPrice: reclaimStop(r.candle.close, r.sweepLow) });
+                    fire("reclaim", r.closeAt - 3_600_000, {
+                      entryClose: r.candle.close,
+                      zone: r.zone,
+                      sweepLow: r.sweepLow,
+                      stopPrice: reclaimStop(r.candle.close, r.sweepLow),
+                    });
                     if (ABNEON_FAST_LANE_FIRE) {
                       await fireAbneonFastLane({
                         symbol,
@@ -1170,7 +1530,12 @@ async function runAbneonFastLaneShadow(now = Date.now()): Promise<void> {
                           price24Pct: rcOi.price24Pct,
                         },
                         closeAt,
-                      }).catch((err) => logger.error({ err, symbol }, "ABNeon fast lane fire threw"));
+                      }).catch((err) =>
+                        logger.error(
+                          { err, symbol },
+                          "ABNeon fast lane fire threw",
+                        ),
+                      );
                     }
                     break;
                   }
@@ -1179,7 +1544,10 @@ async function runAbneonFastLaneShadow(now = Date.now()): Promise<void> {
             }
           } catch (err) {
             failed++;
-            logger.debug({ err, symbol }, "ABNeon fast lane (shadow): symbol failed");
+            logger.debug(
+              { err, symbol },
+              "ABNeon fast lane (shadow): symbol failed",
+            );
           }
         }
       }),
@@ -1959,7 +2327,12 @@ function neonZonesForLevel(
 } {
   const closed = [...zoneDays];
   // Same zone the detector itself holds for this frozen level.
-  const zone = resolveFrozenZone(closed, armCandleTime, level, 24 * 60 * 60_000);
+  const zone = resolveFrozenZone(
+    closed,
+    armCandleTime,
+    level,
+    24 * 60 * 60_000,
+  );
   const below = computeSupportZones(closed)
     .filter((candidate) => candidate.top < zone.bottom * 0.999)
     .sort((a, b) => b.top - a.top)[0];
@@ -2025,10 +2398,18 @@ function _symRej(
   //  • generic "no setup" markers and decommissioned patterns.
   if (pattern === "impulse_buy") return;
   if (reason === "pattern_decommissioned") return;
-  if (GENERIC_REJECT_REASONS.has(reason) && (PDB_LIVE_PATTERN_KEYS as readonly string[]).includes(pattern)) return;
+  if (
+    GENERIC_REJECT_REASONS.has(reason) &&
+    (PDB_LIVE_PATTERN_KEYS as readonly string[]).includes(pattern)
+  )
+    return;
   // Stealth and ABNeon: only the reasons of the live rules (pdb-catalog.ts) — the old range Stealth, the R8 ABNeon
   // detector and the record-only notes (*_observed) keep running for the record but are not decisions.
-  if ((pattern === "stealth_breakout" || pattern === "neon_support_bounce") && pdbCatalogCode(pattern, reason) === null) return;
+  if (
+    (pattern === "stealth_breakout" || pattern === "neon_support_bounce") &&
+    pdbCatalogCode(pattern, reason) === null
+  )
+    return;
   {
     const specificKey = `${pattern}\u0000${symbol}`;
     if (GENERIC_REJECT_REASONS.has(reason)) {
@@ -2272,7 +2653,6 @@ function recordImpulseBuyShadowCandidate(input: {
     if (written === null) _impulseShadowPending.delete(source);
   })();
 }
-
 
 // Decision-event batches whose scan_reject_log rows are already committed but
 // whose pattern_decision_snapshots write failed. Retried without re-inserting
@@ -5668,10 +6048,10 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
         (row) => row.symbol,
       )
     : [];
-  let activeRangeArms: Awaited<
+  const activeRangeArms: Awaited<
     ReturnType<typeof listActiveAutoRange4hArms>
   >["arms"] = [];
-  let activeRangeArmTotal = 0;
+  const activeRangeArmTotal = 0;
   const activeRangeArmSymbols = new Set(
     activeRangeArms.map((arm) => arm.symbol),
   );
@@ -6310,14 +6690,19 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
         support.reason === ABNEON_TOUCH_FROM_BELOW_REASON
           ? null
           : arm != null
-          ? { level: arm.level, armedAt: arm.armedAt }
-          : (support.status === "armed" || support.status === "qualified") &&
-              support.frozenLevel != null &&
-              support.armCandleTime != null
-            ? { level: support.frozenLevel, armedAt: support.armCandleTime }
-            : null;
+            ? { level: arm.level, armedAt: arm.armedAt }
+            : (support.status === "armed" || support.status === "qualified") &&
+                support.frozenLevel != null &&
+                support.armCandleTime != null
+              ? { level: support.frozenLevel, armedAt: support.armCandleTime }
+              : null;
       if (r8Arm) {
-        const r8Zone = resolveFrozenZone(zoneDays, r8Arm.armedAt, r8Arm.level, ABNEON_D1_MS);
+        const r8Zone = resolveFrozenZone(
+          zoneDays,
+          r8Arm.armedAt,
+          r8Arm.level,
+          ABNEON_D1_MS,
+        );
         // Owner 2026-11-30: who was buying at the support touch — every armed zone, record only, never blocks.
         {
           const _h1 = 60 * 60_000;
@@ -6330,13 +6715,22 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
             symbol,
             verdict: "zone_touch_armed",
             readAt: _a4 + 2 * _h4 + 6 * 60_000,
-            context: { armedAt: new Date(r8Arm.armedAt).toISOString(), zoneTop: r8Zone.top, zoneBottom: r8Zone.bottom },
+            context: {
+              armedAt: new Date(r8Arm.armedAt).toISOString(),
+              zoneTop: r8Zone.top,
+              zoneBottom: r8Zone.bottom,
+            },
             windows: [
               {
                 name: "h1",
                 interval: "1h",
                 candles: Array.from({ length: 13 }, (_, i) => ({
-                  label: i < 8 ? `before_${8 - i}h` : i === 8 ? "touch" : `after_${i - 8}h`,
+                  label:
+                    i < 8
+                      ? `before_${8 - i}h`
+                      : i === 8
+                        ? "touch"
+                        : `after_${i - 8}h`,
                   time: _a - 8 * _h1 + i * _h1,
                 })),
               },
@@ -6366,11 +6760,15 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
           ).catch(() => []);
           const extended = normalizeClosedBreakoutCandles(extendedRows);
           if (extended.length) {
-            const byTime = new Map([...r8Candles1h, ...extended].map((c) => [c.time, c]));
+            const byTime = new Map(
+              [...r8Candles1h, ...extended].map((c) => [c.time, c]),
+            );
             r8Candles1h = [...byTime.values()].sort((a, b) => a.time - b.time);
           }
         }
-        let lucyVol: Promise<[Map<number, number> | null, Map<number, number> | null]> | null = null;
+        let lucyVol: Promise<
+          [Map<number, number> | null, Map<number, number> | null]
+        > | null = null;
         const rule = await ruleEntryOnArm({
           candles1h: r8Candles1h,
           candles4h: closed4h,
@@ -6378,10 +6776,15 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
           armTime: r8Arm.armedAt,
           nowMs: Date.now(),
           lucy: async (buyer4hCandleTime, closeAt) => {
-            const historyBars = LUCY_LONG_BARS + Math.ceil(ABNEON_ARM_WINDOW_H / 4) + 4;
+            const historyBars =
+              LUCY_LONG_BARS + Math.ceil(ABNEON_ARM_WINDOW_H / 4) + 4;
             lucyVol ??= Promise.all([
-              getAggFuturesVolumeByInterval(symbol, "4h", historyBars).catch(() => null),
-              getAggSpotVolumeByInterval(symbol, "4h", historyBars).catch(() => null),
+              getAggFuturesVolumeByInterval(symbol, "4h", historyBars).catch(
+                () => null,
+              ),
+              getAggSpotVolumeByInterval(symbol, "4h", historyBars).catch(
+                () => null,
+              ),
             ]);
             const [agg4h, spot4h] = await lucyVol;
             return agg4h
@@ -6407,9 +6810,12 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
         // through the zone from below and a pullback into it is a breakout, not a support bounce.
         const r8PrevDay =
           rule.status === "entry"
-            ? [...zoneDays].reverse().find((d) => d.time + ABNEON_D1_MS <= rule.testTime)
+            ? [...zoneDays]
+                .reverse()
+                .find((d) => d.time + ABNEON_D1_MS <= rule.testTime)
             : undefined;
-        const r8ZoneWasResistance = r8PrevDay != null && !(r8Zone.top < r8PrevDay.close);
+        const r8ZoneWasResistance =
+          r8PrevDay != null && !(r8Zone.top < r8PrevDay.close);
         if (rule.status === "entry" && r8ZoneWasResistance) {
           support = {
             ...support,
@@ -6420,10 +6826,18 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
             triggerCandleTime: null,
             evidence: {
               ...(support.evidence ?? {}),
-              ruleEntry: { ...ruleBase, void: "zone_was_resistance", prevDayClose: r8PrevDay?.close ?? null, testTime: rule.testTime },
+              ruleEntry: {
+                ...ruleBase,
+                void: "zone_was_resistance",
+                prevDayClose: r8PrevDay?.close ?? null,
+                testTime: rule.testTime,
+              },
             },
           };
-        } else if (rule.status === "entry" && rule.candleTime === lastClosed1h) {
+        } else if (
+          rule.status === "entry" &&
+          rule.candleTime === lastClosed1h
+        ) {
           // Readings for sorting later by takers, delta and open interest (owner): recorded only.
           const [futTk, spotTk, oiHist] = await Promise.all([
             getAggFuturesTakerHistory(symbol, 320).catch(() => null),
@@ -6442,7 +6856,8 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
           _neonRuleEntryEvidence.set(`${symbol}:${rule.candleTime}`, {
             ...ruleBase,
             entryClose: rule.entry,
-            entryAboveTopPct: Math.round(((rule.entry / r8Zone.top - 1) * 100) * 100) / 100,
+            entryAboveTopPct:
+              Math.round((rule.entry / r8Zone.top - 1) * 100 * 100) / 100,
             testTime: rule.testTime,
             testLow: rule.testLow,
             buyerCandleTime: rule.buyerCandleTime,
@@ -6465,7 +6880,8 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
               ruleEntry: {
                 ...ruleBase,
                 entryClose: rule.entry,
-                entryAboveTopPct: Math.round(((rule.entry / r8Zone.top - 1) * 100) * 100) / 100,
+                entryAboveTopPct:
+                  Math.round((rule.entry / r8Zone.top - 1) * 100 * 100) / 100,
                 testTime: rule.testTime,
                 testLow: rule.testLow,
                 testLowAt: rule.testLowAt,
@@ -6484,7 +6900,16 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
             frozenLevel: r8Arm.level,
             armCandleTime: r8Arm.armedAt,
             triggerCandleTime: null,
-            evidence: { ...(support.evidence ?? {}), ruleEntry: { ...ruleBase, waiting: "entry_not_fresh", skippedEntryCandle: rule.candleTime, buyerCandleTime: rule.buyerCandleTime, buyerCloseAt: rule.buyerCloseAt } },
+            evidence: {
+              ...(support.evidence ?? {}),
+              ruleEntry: {
+                ...ruleBase,
+                waiting: "entry_not_fresh",
+                skippedEntryCandle: rule.candleTime,
+                buyerCandleTime: rule.buyerCandleTime,
+                buyerCloseAt: rule.buyerCloseAt,
+              },
+            },
           };
         } else if (rule.status === "void") {
           support = {
@@ -6496,7 +6921,14 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
                 : `rule_${rule.reason}`,
             frozenLevel: r8Arm.level,
             armCandleTime: r8Arm.armedAt,
-            evidence: { ...(support.evidence ?? {}), ruleEntry: { ...ruleBase, void: rule.reason, colours: rule.colours ?? null } },
+            evidence: {
+              ...(support.evidence ?? {}),
+              ruleEntry: {
+                ...ruleBase,
+                void: rule.reason,
+                colours: rule.colours ?? null,
+              },
+            },
           };
         } else {
           support = {
@@ -6506,7 +6938,10 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
             frozenLevel: r8Arm.level,
             armCandleTime: r8Arm.armedAt,
             triggerCandleTime: null,
-            evidence: { ...(support.evidence ?? {}), ruleEntry: { ...ruleBase, waiting: rule.reason } },
+            evidence: {
+              ...(support.evidence ?? {}),
+              ruleEntry: { ...ruleBase, waiting: rule.reason },
+            },
           };
         }
       }
@@ -6524,10 +6959,22 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
         lowBouncePriceCandidate(closed4h)
       ) {
         const [agg4hLow, spot4hLow] = await Promise.all([
-          getAggFuturesVolumeByInterval(symbol, "4h", LUCY_LONG_BARS + 40).catch(() => null),
-          getAggSpotVolumeByInterval(symbol, "4h", LUCY_LONG_BARS + 40).catch(() => null),
+          getAggFuturesVolumeByInterval(
+            symbol,
+            "4h",
+            LUCY_LONG_BARS + 40,
+          ).catch(() => null),
+          getAggSpotVolumeByInterval(symbol, "4h", LUCY_LONG_BARS + 40).catch(
+            () => null,
+          ),
         ]);
-        const lb = agg4hLow ? findLowBounce({ candles4h: closed4h, agg4hUsdByTime: agg4hLow, spot4hUsdByTime: spot4hLow }) : null;
+        const lb = agg4hLow
+          ? findLowBounce({
+              candles4h: closed4h,
+              agg4hUsdByTime: agg4hLow,
+              spot4hUsdByTime: spot4hLow,
+            })
+          : null;
         if (lb) {
           lowBounce = true;
           support = {
@@ -6537,7 +6984,11 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
             frozenLevel: lb.low,
             armCandleTime: lb.lowTime,
             triggerCandleTime: lb.triggerTime,
-            volumeEvidence: { triggerVolume: null, baselineVolume: null, ratio: null },
+            volumeEvidence: {
+              triggerVolume: null,
+              baselineVolume: null,
+              ratio: null,
+            },
             evidence: { lowBounce: lb },
           };
         }
@@ -6545,18 +6996,33 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
       // Owner 2026-12-05 (ABNeon v4, abneon-white-4h.ts): the ABNeon entry is a white green 4H candle at a daily
       // support zone; since 2026-12-09 a bounce — low inside the zone, close above its top, body over 3% and ≤10%. The R8 arm / buyer / 1H entry above stays for the record and never fires.
       if (support.status === "qualified") {
-        support = { ...support, status: "armed", reason: "r8_entry_replaced_by_white_4h", triggerCandleTime: null };
+        support = {
+          ...support,
+          status: "armed",
+          reason: "r8_entry_replaced_by_white_4h",
+          triggerCandleTime: null,
+        };
       }
       // Owner 2026-12-06 (PDB): the exact v4 / reclaim reason replaces the old R8 reason in the decision log.
-      let _abneonV4Verdict: { reason: string; kind: "rejected" | "deferred"; evidence: Record<string, unknown> } | null = null;
+      let _abneonV4Verdict: {
+        reason: string;
+        kind: "rejected" | "deferred";
+        evidence: Record<string, unknown>;
+      } | null = null;
       {
         // Owner 2026-12-17 (v3): no zones — the white green 4H candle at the 20-day low.
         const _w4 = white4hPriceCandidate(closed4h, Date.now());
         if (!_w4) _abneonV4Verdict = white4hPriceVerdict(closed4h, Date.now());
         if (_w4) {
           const [w4Fut, w4Spot] = await Promise.all([
-            getAggFuturesVolumeByInterval(symbol, "4h", LUCY_LONG_BARS + 6).catch(() => null),
-            getAggSpotVolumeByInterval(symbol, "4h", LUCY_LONG_BARS + 6).catch(() => null),
+            getAggFuturesVolumeByInterval(
+              symbol,
+              "4h",
+              LUCY_LONG_BARS + 6,
+            ).catch(() => null),
+            getAggSpotVolumeByInterval(symbol, "4h", LUCY_LONG_BARS + 6).catch(
+              () => null,
+            ),
           ]);
           const w4Colour = white4hColour(_w4.candle.time, w4Fut, w4Spot);
           const w4Evidence = {
@@ -6581,31 +7047,79 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
           if (w4Colour === "W") {
             // Shadow (owner 2026-12-16): OI over 14 days, read in parallel with the takers — record only.
             const [w4Takers, w4SpotTakers, w4Oi] = await Promise.all([
-              getAggFuturesTakerHistory(symbol, 6, { interval: "4h", priority: "high" }).catch(() => null),
+              getAggFuturesTakerHistory(symbol, 6, {
+                interval: "4h",
+                priority: "high",
+              }).catch(() => null),
               getAggSpotTakerHistory(symbol, 6, "4h").catch(() => null),
-              getCoinglassOiHistory30m(symbol, ABNEON_OI14D_SHADOW_BARS).catch(() => null),
+              getCoinglassOiHistory30m(symbol, ABNEON_OI14D_SHADOW_BARS).catch(
+                () => null,
+              ),
             ]);
             Object.assign(w4Evidence, oi14dShadow(w4Oi, _w4.closeAt));
-            const w4Bar = w4Takers?.find((r) => (r.time < 1e12 ? r.time * 1000 : r.time) === _w4.candle.time) ?? null;
+            const w4Bar =
+              w4Takers?.find(
+                (r) =>
+                  (r.time < 1e12 ? r.time * 1000 : r.time) === _w4.candle.time,
+              ) ?? null;
             const w4Tot = w4Bar ? w4Bar.buy + w4Bar.sell : 0;
-            if (w4Bar && w4Tot > 0) w4Evidence.futTakerNetPct = Math.round(((w4Bar.buy - w4Bar.sell) / w4Tot) * 10000) / 100;
-            const w4Sp = w4SpotTakers?.find((r) => (r.time < 1e12 ? r.time * 1000 : r.time) === _w4.candle.time) ?? null;
+            if (w4Bar && w4Tot > 0)
+              w4Evidence.futTakerNetPct =
+                Math.round(((w4Bar.buy - w4Bar.sell) / w4Tot) * 10000) / 100;
+            const w4Sp =
+              w4SpotTakers?.find(
+                (r) =>
+                  (r.time < 1e12 ? r.time * 1000 : r.time) === _w4.candle.time,
+              ) ?? null;
             const w4SpTot = w4Sp ? w4Sp.buy + w4Sp.sell : 0;
-            if (w4Sp && w4SpTot > 0) w4Evidence.spotTakerNetPct = Math.round(((w4Sp.buy - w4Sp.sell) / w4SpTot) * 10000) / 100;
+            if (w4Sp && w4SpTot > 0)
+              w4Evidence.spotTakerNetPct =
+                Math.round(((w4Sp.buy - w4Sp.sell) / w4SpTot) * 10000) / 100;
           }
           if (w4Colour === "W" && w4Evidence.volRatio == null) {
-            _abneonV4Verdict = { reason: "abneon_white4h_volume_unavailable", kind: "rejected", evidence: w4Evidence };
-          } else if (w4Colour === "W" && w4Evidence.volRatio! > ABNEON_WHITE4H_MAX_VOL_RATIO) {
-            _abneonV4Verdict = { reason: "abneon_v4_volume_too_big", kind: "rejected", evidence: w4Evidence };
+            _abneonV4Verdict = {
+              reason: "abneon_white4h_volume_unavailable",
+              kind: "rejected",
+              evidence: w4Evidence,
+            };
+          } else if (
+            w4Colour === "W" &&
+            w4Evidence.volRatio! > ABNEON_WHITE4H_MAX_VOL_RATIO
+          ) {
+            _abneonV4Verdict = {
+              reason: "abneon_v4_volume_too_big",
+              kind: "rejected",
+              evidence: w4Evidence,
+            };
           } else if (w4Colour === "W" && w4Evidence.futTakerNetPct == null) {
-            _abneonV4Verdict = { reason: "abneon_v4_futures_takers_unavailable", kind: "rejected", evidence: w4Evidence };
-          } else if (w4Colour === "W" && w4Evidence.futTakerNetPct! > ABNEON_WHITE4H_MAX_FUT_TAKER_NET_PCT) {
-            _abneonV4Verdict = { reason: "abneon_v4_futures_takers_buying", kind: "rejected", evidence: w4Evidence };
-          } else if (w4Colour === "W" && w4Evidence.spotTakerNetPct != null && w4Evidence.spotTakerNetPct < ABNEON_WHITE4H_MIN_SPOT_TAKER_NET_PCT) {
-            _abneonV4Verdict = { reason: "abneon_v4_spot_takers_selling", kind: "rejected", evidence: w4Evidence };
+            _abneonV4Verdict = {
+              reason: "abneon_v4_futures_takers_unavailable",
+              kind: "rejected",
+              evidence: w4Evidence,
+            };
+          } else if (
+            w4Colour === "W" &&
+            w4Evidence.futTakerNetPct! > ABNEON_WHITE4H_MAX_FUT_TAKER_NET_PCT
+          ) {
+            _abneonV4Verdict = {
+              reason: "abneon_v4_futures_takers_buying",
+              kind: "rejected",
+              evidence: w4Evidence,
+            };
+          } else if (
+            w4Colour === "W" &&
+            w4Evidence.spotTakerNetPct != null &&
+            w4Evidence.spotTakerNetPct < ABNEON_WHITE4H_MIN_SPOT_TAKER_NET_PCT
+          ) {
+            _abneonV4Verdict = {
+              reason: "abneon_v4_spot_takers_selling",
+              kind: "rejected",
+              evidence: w4Evidence,
+            };
           } else if (w4Colour === "W") {
             const w4Trigger = _w4.closeAt - 3_600_000;
-            if (_neonRuleEntryEvidence.size > 500) _neonRuleEntryEvidence.clear();
+            if (_neonRuleEntryEvidence.size > 500)
+              _neonRuleEntryEvidence.clear();
             _neonRuleEntryEvidence.set(`${symbol}:${w4Trigger}`, w4Evidence);
             support = {
               method: "abneon_support_bounce",
@@ -6614,12 +7128,19 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
               frozenLevel: _w4.zone.top,
               armCandleTime: _w4.candle.time,
               triggerCandleTime: w4Trigger,
-              volumeEvidence: { triggerVolume: null, baselineVolume: null, ratio: null },
+              volumeEvidence: {
+                triggerVolume: null,
+                baselineVolume: null,
+                ratio: null,
+              },
               evidence: { white4h: w4Evidence },
             };
           } else {
             _abneonV4Verdict = {
-              reason: w4Colour == null ? "abneon_white4h_volume_unavailable" : "abneon_white4h_not_white",
+              reason:
+                w4Colour == null
+                  ? "abneon_white4h_volume_unavailable"
+                  : "abneon_white4h_not_white",
               kind: "rejected",
               evidence: w4Evidence,
             };
@@ -6630,7 +7151,10 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
       // breakdown, on the first bright green 4H close back at or above the bottom, and that candle is white.
       // Off from 2026-12-17 (ABNEON_RECLAIM_LIVE = false).
       if (support.status !== "qualified" && ABNEON_RECLAIM_LIVE) {
-        const _rcZoneCache = new Map<number, ReturnType<typeof computeSupportZones>>();
+        const _rcZoneCache = new Map<
+          number,
+          ReturnType<typeof computeSupportZones>
+        >();
         const _rcZonesAt = (t: number) => {
           const day = Math.floor(t / 86_400_000) * 86_400_000;
           let zs = _rcZoneCache.get(day);
@@ -6643,8 +7167,14 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
         const _rc = reclaimPriceCandidates(closed4h, _rcZonesAt, Date.now());
         if (_rc.length) {
           const [rcFut, rcSpot] = await Promise.all([
-            getAggFuturesVolumeByInterval(symbol, "4h", LUCY_LONG_BARS + 20).catch(() => null),
-            getAggSpotVolumeByInterval(symbol, "4h", LUCY_LONG_BARS + 20).catch(() => null),
+            getAggFuturesVolumeByInterval(
+              symbol,
+              "4h",
+              LUCY_LONG_BARS + 20,
+            ).catch(() => null),
+            getAggSpotVolumeByInterval(symbol, "4h", LUCY_LONG_BARS + 20).catch(
+              () => null,
+            ),
           ]);
           const colourAt = (t: number) => white4hColour(t, rcFut, rcSpot);
           for (const r of _rc) {
@@ -6668,29 +7198,50 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
               const rcIn = reclaimInsideZoneVerdict(r);
               Object.assign(rcEvidence, { abovePct: rcIn.abovePct });
               if (!rcIn.pass) {
-                _abneonV4Verdict = { reason: "abneon_reclaim_close_above_zone", kind: "rejected", evidence: rcEvidence };
+                _abneonV4Verdict = {
+                  reason: "abneon_reclaim_close_above_zone",
+                  kind: "rejected",
+                  evidence: rcEvidence,
+                };
                 break;
               }
               // Owner 2026-12-12: OI 24h ≥ +20%, except OI ≥ +30% with the price within ±10% (abneon-reclaim-4h.ts).
               const rcOi = reclaimOiVerdict({
-                oi30m: await getCoinglassOiHistory30m(symbol, 60).catch(() => null),
+                oi30m: await getCoinglassOiHistory30m(symbol, 60).catch(
+                  () => null,
+                ),
                 candles4h: closed4h,
                 closeAt: r.closeAt,
               });
-              Object.assign(rcEvidence, { oi24Pct: rcOi.oi24Pct, price24Pct: rcOi.price24Pct });
+              Object.assign(rcEvidence, {
+                oi24Pct: rcOi.oi24Pct,
+                price24Pct: rcOi.price24Pct,
+              });
               if (!rcOi.pass) {
-                _abneonV4Verdict = { reason: rcOi.reason!, kind: "rejected", evidence: rcEvidence };
+                _abneonV4Verdict = {
+                  reason: rcOi.reason!,
+                  kind: "rejected",
+                  evidence: rcEvidence,
+                };
                 break;
               }
               // Owner 2026-12-14 (MIRANETWORK #4179): a bounce, not a breakout — no close above a resistance zone.
-              const rcRes = reclaimResistanceVerdict(r, _rcZonesAt(r.candle.time));
+              const rcRes = reclaimResistanceVerdict(
+                r,
+                _rcZonesAt(r.candle.time),
+              );
               Object.assign(rcEvidence, { crossedResistances: rcRes.crossed });
               if (!rcRes.pass) {
-                _abneonV4Verdict = { reason: "abneon_reclaim_breakout_through_resistance", kind: "rejected", evidence: rcEvidence };
+                _abneonV4Verdict = {
+                  reason: "abneon_reclaim_breakout_through_resistance",
+                  kind: "rejected",
+                  evidence: rcEvidence,
+                };
                 break;
               }
               const rcTrigger = r.closeAt - 3_600_000;
-              if (_neonRuleEntryEvidence.size > 500) _neonRuleEntryEvidence.clear();
+              if (_neonRuleEntryEvidence.size > 500)
+                _neonRuleEntryEvidence.clear();
               _neonRuleEntryEvidence.set(`${symbol}:${rcTrigger}`, rcEvidence);
               support = {
                 method: "abneon_support_bounce",
@@ -6699,7 +7250,11 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
                 frozenLevel: r.zone.top,
                 armCandleTime: r.candle.time,
                 triggerCandleTime: rcTrigger,
-                volumeEvidence: { triggerVolume: null, baselineVolume: null, ratio: null },
+                volumeEvidence: {
+                  triggerVolume: null,
+                  baselineVolume: null,
+                  ratio: null,
+                },
                 evidence: { reclaim4h: rcEvidence },
               };
               break;
@@ -6710,7 +7265,11 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
                 : chk.earlierBright != null
                   ? "abneon_reclaim_not_first_bright"
                   : "abneon_reclaim_not_white";
-            _abneonV4Verdict = { reason: rcReason, kind: "rejected", evidence: rcEvidence };
+            _abneonV4Verdict = {
+              reason: rcReason,
+              kind: "rejected",
+              evidence: rcEvidence,
+            };
           }
         }
       }
@@ -6728,7 +7287,11 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
           : support.reason;
       const _v4Diag = support.status !== "qualified" ? _abneonV4Verdict : null;
       neonSupportDecisionDiagnostics.set(symbol, {
-        status: _v4Diag ? (_v4Diag.kind === "deferred" ? "armed" : "rejected") : support.status,
+        status: _v4Diag
+          ? _v4Diag.kind === "deferred"
+            ? "armed"
+            : "rejected"
+          : support.status,
         reason: _v4Diag ? _v4Diag.reason : effectiveReason,
         v4Evidence: _v4Diag ? _v4Diag.evidence : null,
         r8Reason: _v4Diag ? effectiveReason : null,
@@ -6745,11 +7308,16 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
       // for every coin the ABNeon evaluation reaches (the general scan loop and its gates do not decide ABNeon).
       // «Waiting for the next 4H close» is not a decision and is not written.
       {
-        const _abReason = _v4Diag ? _v4Diag.reason : effectiveReason === "qualified_event_not_live_eligible" ? effectiveReason : null;
+        const _abReason = _v4Diag
+          ? _v4Diag.reason
+          : effectiveReason === "qualified_event_not_live_eligible"
+            ? effectiveReason
+            : null;
         if (_abReason && _abReason !== "abneon_v4_wait_4h_close") {
           const _abKey = `${_abReason}|${Math.floor(Date.now() / (4 * 3_600_000))}`;
           if (abneonVerdictRecorded.get(symbol) !== _abKey) {
-            if (abneonVerdictRecorded.size > 5000) abneonVerdictRecorded.clear();
+            if (abneonVerdictRecorded.size > 5000)
+              abneonVerdictRecorded.clear();
             abneonVerdictRecorded.set(symbol, _abKey);
             _symRej(
               symbol,
@@ -6759,8 +7327,15 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
               null,
               null,
               null,
-              _v4Diag ? (_v4Diag.kind === "deferred" ? "deferred" : "rejected") : "blocked",
-              { abneonV4: _v4Diag ? _v4Diag.evidence : null, r8Reason: _v4Diag ? effectiveReason : null },
+              _v4Diag
+                ? _v4Diag.kind === "deferred"
+                  ? "deferred"
+                  : "rejected"
+                : "blocked",
+              {
+                abneonV4: _v4Diag ? _v4Diag.evidence : null,
+                r8Reason: _v4Diag ? effectiveReason : null,
+              },
               parseFloat(ticker.lastPrice) || null,
             );
           }
@@ -6848,7 +7423,9 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
           frozenLevel: persistedSupport.frozenLevel,
           armCandleTime: persistedSupport.armCandleTime,
           triggerCandleTime: persistedSupport.triggerCandleTime,
-          ...(lowBounce || persistedSupport.detectorEvidence?.lowBounce != null ? { lowBounce: true } : {}),
+          ...(lowBounce || persistedSupport.detectorEvidence?.lowBounce != null
+            ? { lowBounce: true }
+            : {}),
         });
       }
       const obArm = await getFrozenStealthAbneonLevel({
@@ -7203,12 +7780,12 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
         base.oiTriggerTf === "steady" ? 2 : base.oiTriggerTf.split("+").length;
 
       // Grade будет обновлён после OB анализа (bulletScore) — здесь предварительное значение
-      let gradeDecision = classifyAlphaGrade(
+      const gradeDecision = classifyAlphaGrade(
         alphaScore,
         oiTfCount,
         base.oiChangePercent,
       );
-      let { grade, reason: gradeReason } = gradeDecision;
+      const { grade, reason: gradeReason } = gradeDecision;
 
       // ── SPOT TAKER FLOW FILTER: спот buy/sell баланс (Binance / BingX spot) ──────
       // Паттерны: любое buy доминирование (> 0%).
@@ -7273,7 +7850,6 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
           }
         }
       }
-
 
       // WI + OB двойной медвежий фильтр удалён по решению пользователя (2026-07-28).
       // OB и WI по-прежнему пишутся в сигнал и видны в UI — но больше не блокируют.
@@ -7455,10 +8031,8 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
               ? true
               : Boolean(
                   _aggPe?.spotVolAvg1h &&
-                    _aggPe.lastSpotVol1h != null &&
-                    Number.isFinite(
-                      _aggPe.lastSpotVol1h / _aggPe.spotVolAvg1h,
-                    ),
+                  _aggPe.lastSpotVol1h != null &&
+                  Number.isFinite(_aggPe.lastSpotVol1h / _aggPe.spotVolAvg1h),
                 ),
             spotVolumeRatio:
               _aggPe?.spotVolAvg1h && _aggPe.lastSpotVol1h != null
@@ -7696,7 +8270,11 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
             });
             if (!updated) {
               logger.warn(
-                { symbol: res.symbol, candidateId: neonLevelCandidateId, reason },
+                {
+                  symbol: res.symbol,
+                  candidateId: neonLevelCandidateId,
+                  reason,
+                },
                 "Stealth ABNeon queue row was not transitioned to blocked",
               );
             }
@@ -8052,21 +8630,39 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
             // zone bounce and low bounce alike. Owner 2026-12-09: −15% (ABNEON_STOP_PCT).
             // Owner 2026-12-06: the reclaim entry — under the sweep low −1%, at most −15% (abneon-reclaim-4h.ts).
             const _neonReclaimSweepLow = Number(
-              (res.decisionMetrics as { neonLevel?: { ruleEntry?: { entryKind?: unknown; sweepLow?: unknown } | null } } | undefined)
-                ?.neonLevel?.ruleEntry?.entryKind === "reclaim"
-                ? (res.decisionMetrics as { neonLevel: { ruleEntry: { sweepLow?: unknown } } }).neonLevel.ruleEntry.sweepLow
+              (
+                res.decisionMetrics as
+                  | {
+                      neonLevel?: {
+                        ruleEntry?: {
+                          entryKind?: unknown;
+                          sweepLow?: unknown;
+                        } | null;
+                      };
+                    }
+                  | undefined
+              )?.neonLevel?.ruleEntry?.entryKind === "reclaim"
+                ? (
+                    res.decisionMetrics as {
+                      neonLevel: { ruleEntry: { sweepLow?: unknown } };
+                    }
+                  ).neonLevel.ruleEntry.sweepLow
                 : NaN,
             );
             const _neonStopRaw =
               res.sentimentKey === "neon_support_bounce"
                 ? ((Number.isFinite(_neonReclaimSweepLow)
-                    ? reclaimStop(canonicalFire.entryPrice, _neonReclaimSweepLow)
+                    ? reclaimStop(
+                        canonicalFire.entryPrice,
+                        _neonReclaimSweepLow,
+                      )
                     : null) ?? abneonStop(canonicalFire.entryPrice))
                 : null;
             // Owner 2026-12-06 (POWER): the ABNeon-level Stealth stop is −8% from the ENTRY price, not from the 4H close —
             // the fire comes minutes after the close at the live price, so a close-based stop gave −3.9% (POWER) or wider.
             const _isNeonLevelStealth =
-              res.stealthDetectionMethod === NEON_LEVEL_4H_METHOD || res.stealthDetectionMethod === NEON_LEVEL_1D_METHOD;
+              res.stealthDetectionMethod === NEON_LEVEL_4H_METHOD ||
+              res.stealthDetectionMethod === NEON_LEVEL_1D_METHOD;
             const _fhStopRaw = _isNeonLevelStealth
               ? canonicalFire.entryPrice * (1 - NEON_LEVEL_STOP_PCT / 100)
               : _isRStealth
@@ -8453,9 +9049,12 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
                         candleVolumeMult: res.impulseDecision.volumeMultiplier,
                         candleCloseStrength: res.impulseDecision.closeStrength,
                         wyckoffPhase: res.impulseDecision.wyckoffPhase ?? null,
-                        wyckoffReason: res.impulseDecision.wyckoffReason ?? null,
-                        lucy30mColour: res.impulseDecision.lucy30mColour ?? null,
-                        lucy30mVolAvg120: res.impulseDecision.lucy30mVolAvg120 ?? null,
+                        wyckoffReason:
+                          res.impulseDecision.wyckoffReason ?? null,
+                        lucy30mColour:
+                          res.impulseDecision.lucy30mColour ?? null,
+                        lucy30mVolAvg120:
+                          res.impulseDecision.lucy30mVolAvg120 ?? null,
                         crowdLongPct: res.impulseDecision.crowdLongPct ?? null,
                         candleClosedAt:
                           res.impulseCandleClosedAt?.toISOString() ?? null,
@@ -8754,8 +9353,7 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
             );
           } catch (err) {
             if (neonLevelCandidateId !== null) {
-              const fireErrorReason =
-                `stealth_neon_level_fire_exception:${compactNeonLevelError(err)}`;
+              const fireErrorReason = `stealth_neon_level_fire_exception:${compactNeonLevelError(err)}`;
               if (neonLevelBroadcastQueued && firedSignalRowId !== null) {
                 await finishStealthNeonLevelCandidate({
                   id: neonLevelCandidateId,
@@ -9430,12 +10028,18 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
             // Owner 2026-11-09: only coins up ≥ 15% over 24 h (IMPULSE_BUY_MIN_PRICE_24H_PCT).
             if (
               _impulseDecision.passes &&
-              !(Number.isFinite(price24hChange) && price24hChange >= IMPULSE_BUY_MIN_PRICE_24H_PCT)
+              !(
+                Number.isFinite(price24hChange) &&
+                price24hChange >= IMPULSE_BUY_MIN_PRICE_24H_PCT
+              )
             ) {
               _impulseDecision = {
                 ..._impulseDecision,
                 passes: false,
-                rejectReasons: [..._impulseDecision.rejectReasons, "price24h_below_15"],
+                rejectReasons: [
+                  ..._impulseDecision.rejectReasons,
+                  "price24h_below_15",
+                ],
               };
             }
             // Owner 2026-11-05: Impulse Buy is not sent when the Wyckoff phase at the entry is
@@ -9449,13 +10053,26 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
               !_impulseDecision.passes &&
               _impulseDecision.missingReasons.length === 0 &&
               _impulseDecision.rejectReasons.length > 0 &&
-              _impulseDecision.rejectReasons.every((r) => r === "price24h_below_15");
+              _impulseDecision.rejectReasons.every(
+                (r) => r === "price24h_below_15",
+              );
             // Owner 2026-12-11: the 30m IB path no longer fires (IB = «импульс в пампе», ib-pump-impulse.ts) — its
             // CoinGlass reads (Wyckoff, signal-candle VSA, 30m volume) are skipped; ~400–500 requests per scan.
-            if (IMPULSE_BUY_LEGACY_30M_FIRE && (_impulseDecision.passes || _ibOnlyP24)) {
+            if (
+              IMPULSE_BUY_LEGACY_30M_FIRE &&
+              (_impulseDecision.passes || _ibOnlyP24)
+            ) {
               const _impulseWy = await impulseWyckoffCheck(symbol);
-              _impulseDecision = { ..._impulseDecision, wyckoffPhase: _impulseWy.phase, wyckoffReason: _impulseWy.reason };
-              if (_impulseDecision.passes && (_impulseWy.phase === null || _impulseWy.phase === "breakout_without_base")) {
+              _impulseDecision = {
+                ..._impulseDecision,
+                wyckoffPhase: _impulseWy.phase,
+                wyckoffReason: _impulseWy.reason,
+              };
+              if (
+                _impulseDecision.passes &&
+                (_impulseWy.phase === null ||
+                  _impulseWy.phase === "breakout_without_base")
+              ) {
                 _impulseDecision = {
                   ..._impulseDecision,
                   passes: false,
@@ -9470,7 +10087,11 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
             }
             // Owner 2026-11-18/19: reject climax candles and, for non-climax readings, K1 volume below 0.95
             // of the same 120-bar mean (including the signal candle). Missing aggregated data → no signal.
-            if (IMPULSE_BUY_LEGACY_30M_FIRE && _impulseDecision.passes && _closed30m) {
+            if (
+              IMPULSE_BUY_LEGACY_30M_FIRE &&
+              _impulseDecision.passes &&
+              _closed30m
+            ) {
               const _ibVsa = await ibSignalCandleVsa(symbol, _closed30m.time);
               _impulseDecision = {
                 ..._impulseDecision,
@@ -9484,14 +10105,19 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
                   passes: false,
                   rejectReasons: [
                     ..._impulseDecision.rejectReasons,
-                    _ibVsa.colour === null ? `ib_vsa30m_unknown_${_ibVsa.reason ?? "unknown"}` : "ib_vsa30m_climax",
+                    _ibVsa.colour === null
+                      ? `ib_vsa30m_unknown_${_ibVsa.reason ?? "unknown"}`
+                      : "ib_vsa30m_climax",
                   ],
                 };
               } else if (_ibVsa.lowVolume) {
                 _impulseDecision = {
                   ..._impulseDecision,
                   passes: false,
-                  rejectReasons: [..._impulseDecision.rejectReasons, "ib_vsa30m_low_volume"],
+                  rejectReasons: [
+                    ..._impulseDecision.rejectReasons,
+                    "ib_vsa30m_low_volume",
+                  ],
                 };
               }
             }
@@ -9502,13 +10128,25 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
                 getGlobalAccountRatio(symbol).catch(() => null),
                 new Promise<null>((res) => setTimeout(() => res(null), 8000)),
               ]);
-              const _crowdLong = _crowd != null && Number.isFinite(_crowd.longPct) ? _crowd.longPct : null;
-              _impulseDecision = { ..._impulseDecision, crowdLongPct: _crowdLong };
-              if (_crowdLong !== null && _crowdLong >= IMPULSE_BUY_MAX_CROWD_LONG_PCT) {
+              const _crowdLong =
+                _crowd != null && Number.isFinite(_crowd.longPct)
+                  ? _crowd.longPct
+                  : null;
+              _impulseDecision = {
+                ..._impulseDecision,
+                crowdLongPct: _crowdLong,
+              };
+              if (
+                _crowdLong !== null &&
+                _crowdLong >= IMPULSE_BUY_MAX_CROWD_LONG_PCT
+              ) {
                 _impulseDecision = {
                   ..._impulseDecision,
                   passes: false,
-                  rejectReasons: [..._impulseDecision.rejectReasons, "ib_crowd_long_ge_70pct"],
+                  rejectReasons: [
+                    ..._impulseDecision.rejectReasons,
+                    "ib_crowd_long_ge_70pct",
+                  ],
                 };
               }
             }
@@ -9521,9 +10159,14 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
               (_impulseDecision.passes ||
                 (_impulseDecision.missingReasons.length === 0 &&
                   _impulseDecision.rejectReasons.length > 0 &&
-                  !_impulseDecision.rejectReasons.includes("price24h_below_15") &&
+                  !_impulseDecision.rejectReasons.includes(
+                    "price24h_below_15",
+                  ) &&
                   _impulseDecision.rejectReasons.every(
-                    (r) => r.startsWith("wyckoff_") || r.startsWith("ib_vsa30m_") || r === "ib_crowd_long_ge_70pct",
+                    (r) =>
+                      r.startsWith("wyckoff_") ||
+                      r.startsWith("ib_vsa30m_") ||
+                      r === "ib_crowd_long_ge_70pct",
                   )))
             ) {
               const _t0 = _closed30m.time;
@@ -9532,9 +10175,14 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
                 pattern: "impulse_buy",
                 key: `${symbol}:${new Date(_t0).toISOString()}`,
                 symbol,
-                verdict: _impulseDecision.passes ? "passed_filters" : _impulseDecision.rejectReasons.join(","),
+                verdict: _impulseDecision.passes
+                  ? "passed_filters"
+                  : _impulseDecision.rejectReasons.join(","),
                 readAt: _t0 + 30 * 60_000 + 6 * 60_000,
-                context: { signalCandle30mAt: new Date(_t0).toISOString(), lucy30mColour: _impulseDecision.lucy30mColour ?? null },
+                context: {
+                  signalCandle30mAt: new Date(_t0).toISOString(),
+                  lucy30mColour: _impulseDecision.lucy30mColour ?? null,
+                },
                 windows: [
                   {
                     name: "m15",
@@ -9558,11 +10206,28 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
               !_impulseDecision.passes &&
               _impulseDecision.missingReasons.length === 0 &&
               _impulseDecision.rejectReasons.length > 0 &&
-              _impulseDecision.rejectReasons.every((r) => r === "price24h_below_15" || r.startsWith("wyckoff_") || r.startsWith("ib_vsa30m_"));
-            if (IMPULSE_BUY_LEGACY_30M_FIRE && (_impulseDecision.passes || _ibOnlyFilters) && _impulseDecision.volumeMultiplier === null && _closed30m) {
-              const _ibVol = await getAggregatedFuturesVolume30m(symbol, _closed30m.time).catch(() => null);
+              _impulseDecision.rejectReasons.every(
+                (r) =>
+                  r === "price24h_below_15" ||
+                  r.startsWith("wyckoff_") ||
+                  r.startsWith("ib_vsa30m_"),
+              );
+            if (
+              IMPULSE_BUY_LEGACY_30M_FIRE &&
+              (_impulseDecision.passes || _ibOnlyFilters) &&
+              _impulseDecision.volumeMultiplier === null &&
+              _closed30m
+            ) {
+              const _ibVol = await getAggregatedFuturesVolume30m(
+                symbol,
+                _closed30m.time,
+              ).catch(() => null);
               if (_ibVol && _ibVol.baselineVolumeUsd > 0) {
-                _impulseDecision = { ..._impulseDecision, volumeMultiplier: _ibVol.candleVolumeUsd / _ibVol.baselineVolumeUsd };
+                _impulseDecision = {
+                  ..._impulseDecision,
+                  volumeMultiplier:
+                    _ibVol.candleVolumeUsd / _ibVol.baselineVolumeUsd,
+                };
               }
             }
             const _impulseLiveDecision: ImpulseBuyDecision =
@@ -10538,16 +11203,19 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
                   numberOrNull(nearestZone.bottom);
                 // Owner 2026-12-06 (PDB): the verdict itself is written by the ABNeon evaluation; here only a coin the
                 // evaluation did not reach (or that failed) is written, so it is visible.
-                if (reason === "neon_evaluation_not_recorded" || status === "error") _pdbReject("neon_support_bounce", reason, {
-                  decisionKind,
-                  decisionMetrics: {
-                    abneonDecision: diagnostic,
-                    zoneTop,
-                    zoneBottom,
-                  },
-                });
+                if (
+                  reason === "neon_evaluation_not_recorded" ||
+                  status === "error"
+                )
+                  _pdbReject("neon_support_bounce", reason, {
+                    decisionKind,
+                    decisionMetrics: {
+                      abneonDecision: diagnostic,
+                      zoneTop,
+                      zoneBottom,
+                    },
+                  });
               }
-
             }
 
             if (
@@ -11153,10 +11821,7 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
             const STALE_LOOKBACK = 2; // свечи назад (2 × 30m = 60 мин)
             const STALE_THRESHOLD = 45; // % порог "уже поздно" (увеличено для ракет типа SUP/OWL)
             const staleRefIdx = klines.length - 1 - STALE_LOOKBACK;
-            if (
-              !_isQueuedNeonSupportBounce &&
-              staleRefIdx >= 0
-            ) {
+            if (!_isQueuedNeonSupportBounce && staleRefIdx >= 0) {
               const staleRefClose = parseFloat(klines[staleRefIdx].close) || 0;
               if (staleRefClose > 0) {
                 const staleMove = Math.abs(
@@ -11258,7 +11923,7 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
                   {
                     firstPrice: _pgFirst,
                     lastPrice: _pgLast,
-                    movePct: ((_pgLast / _pgFirst) - 1) * 100,
+                    movePct: (_pgLast / _pgFirst - 1) * 100,
                     cycles: _pe1?.cycleCount ?? null,
                     requiredMovePct: 0.5,
                   },
@@ -11765,10 +12430,18 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
             const _neonReclaimLow =
               _neonSupportBounceEvent !== null
                 ? Number(
-                    (_neonRuleEntryEvidence.get(`${symbol}:${_neonSupportBounceEvent.triggerCandleTime}`) as
-                      | { entryKind?: unknown; sweepLow?: unknown }
-                      | undefined)?.entryKind === "reclaim"
-                      ? (_neonRuleEntryEvidence.get(`${symbol}:${_neonSupportBounceEvent.triggerCandleTime}`) as { sweepLow?: unknown }).sweepLow
+                    (
+                      _neonRuleEntryEvidence.get(
+                        `${symbol}:${_neonSupportBounceEvent.triggerCandleTime}`,
+                      ) as
+                        | { entryKind?: unknown; sweepLow?: unknown }
+                        | undefined
+                    )?.entryKind === "reclaim"
+                      ? (
+                          _neonRuleEntryEvidence.get(
+                            `${symbol}:${_neonSupportBounceEvent.triggerCandleTime}`,
+                          ) as { sweepLow?: unknown }
+                        ).sweepLow
                       : NaN,
                   )
                 : NaN;
@@ -11776,7 +12449,11 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
             const _neonIsLow20 =
               _neonSupportBounceEvent !== null &&
               String(
-                (_neonRuleEntryEvidence.get(`${symbol}:${_neonSupportBounceEvent.triggerCandleTime}`) as { version?: unknown } | undefined)?.version ?? "",
+                (
+                  _neonRuleEntryEvidence.get(
+                    `${symbol}:${_neonSupportBounceEvent.triggerCandleTime}`,
+                  ) as { version?: unknown } | undefined
+                )?.version ?? "",
               ).startsWith("abneon-white-4h-v3");
             const _neonLevelBottom =
               Number.isFinite(_neonReclaimLow) && _neonReclaimLow > 0
@@ -11794,9 +12471,12 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
             };
             // Owner 2026-11-12 (R8, exit B): the resistances for the take — bottoms of the ABNeon zones above the zone.
             const _neonResistances =
-              _neonSupportBounceEvent !== null && _neonZoneMetrics.zoneTop != null
+              _neonSupportBounceEvent !== null &&
+              _neonZoneMetrics.zoneTop != null
                 ? resistancesAbove(
-                    computeSupportZones(abneonZoneDaysCache.get(symbol)?.candles ?? []), // owner 2026-11-14: daily zones
+                    computeSupportZones(
+                      abneonZoneDaysCache.get(symbol)?.candles ?? [],
+                    ), // owner 2026-11-14: daily zones
                     _neonZoneMetrics.zoneTop,
                   )
                 : [];
@@ -11809,7 +12489,9 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
               _neonSupportBounceEvent !== null &&
               Number.isFinite(_neonPriceNow) &&
               _neonPriceNow > 0 &&
-              _neonPriceNow < (_neonLevelBottom ?? _neonSupportBounceEvent.frozenLevel) * 0.995;
+              _neonPriceNow <
+                (_neonLevelBottom ?? _neonSupportBounceEvent.frozenLevel) *
+                  0.995;
             // Owner 2026-10-27: broken = 3 consecutive 4H closes >1% below
             // the bottom; a shorter dip that is reclaimed is a sweep.
             const _neonZoneClosedBroken =
@@ -11866,7 +12548,7 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
             // buying on the reaction 1H candle and spot CVD 1h > 0 (aggregated;
             // unknown = no signal). A rejected event is not retried later
             // (offered-and-not-fired events expire, owner 2026-10-25).
-            let _neonFlowBlocked = false;
+            const _neonFlowBlocked = false;
             if (!det && _neonSupportBounceEvent !== null && !_neonLevelBroken) {
               const [_neonTakerBars, _neonSpot] = await Promise.all([
                 getAggFuturesTakerHistory(symbol, 16).catch(() => null),
@@ -11907,9 +12589,17 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
             }
             // Owner 2026-11-13: new money at the fire — aggregated OI 15m > +0.18%.
             // Owner 2026-12-05 (ABNeon v4): recorded only, never blocks.
-            let _neonOiGate: ReturnType<typeof evaluateAbneonOi15mGate> | null = null;
-            if (!det && _neonSupportBounceEvent !== null && !_neonLevelBroken && !_neonFlowBlocked) {
-              const _neonOi15m = await getCoinglassOi15mChange(symbol).catch(() => null);
+            let _neonOiGate: ReturnType<typeof evaluateAbneonOi15mGate> | null =
+              null;
+            if (
+              !det &&
+              _neonSupportBounceEvent !== null &&
+              !_neonLevelBroken &&
+              !_neonFlowBlocked
+            ) {
+              const _neonOi15m = await getCoinglassOi15mChange(symbol).catch(
+                () => null,
+              );
               _neonOiGate = evaluateAbneonOi15mGate(_neonOi15m);
               if (!_neonOiGate.pass) {
                 _symRej(
@@ -11923,7 +12613,8 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
                   "deferred",
                   {
                     frozenLevel: _neonSupportBounceEvent.frozenLevel,
-                    triggerCandleTime: _neonSupportBounceEvent.triggerCandleTime,
+                    triggerCandleTime:
+                      _neonSupportBounceEvent.triggerCandleTime,
                     oi15mPct: _neonOiGate.oi15mPct,
                   },
                 );
@@ -11932,11 +12623,22 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
             // Owner 2026-12-05 (variant 2): money coming in — at least 6 of 7 readings positive (abneon-money-gate.ts).
             // Lucy's VSA on 15m / 1h / 4h / 1d is recorded at the fire, never blocks.
             let _neonMoneyGate: AbneonMoneyGate | null = null;
-            let _neonVsaAll: Awaited<ReturnType<typeof loadAbneonVsaAllTimeframes>> | null = null;
-            if (!det && _neonSupportBounceEvent !== null && !_neonLevelBroken && !_neonFlowBlocked) {
+            let _neonVsaAll: Awaited<
+              ReturnType<typeof loadAbneonVsaAllTimeframes>
+            > | null = null;
+            if (
+              !det &&
+              _neonSupportBounceEvent !== null &&
+              !_neonLevelBroken &&
+              !_neonFlowBlocked
+            ) {
               const _pe = prescanTracker.get(symbol);
               _neonMoneyGate = evaluateAbneonMoneyGate(
-                await loadAbneonMoneyReadings({ symbol, price: _neonPriceNow ?? null, prescan: _pe ?? null }),
+                await loadAbneonMoneyReadings({
+                  symbol,
+                  price: _neonPriceNow ?? null,
+                  prescan: _pe ?? null,
+                }),
               );
               // Owner 2026-12-05 (ABNeon v4): the money gate is recorded only, never blocks.
               if (!_neonMoneyGate.pass) {
@@ -11951,13 +12653,16 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
                   "rejected",
                   {
                     frozenLevel: _neonSupportBounceEvent.frozenLevel,
-                    triggerCandleTime: _neonSupportBounceEvent.triggerCandleTime,
+                    triggerCandleTime:
+                      _neonSupportBounceEvent.triggerCandleTime,
                     moneyPositive: _neonMoneyGate.positive,
                     moneyReadings: _neonMoneyGate.readings,
                   },
                 );
               }
-              _neonVsaAll = await loadAbneonVsaAllTimeframes(symbol).catch(() => null);
+              _neonVsaAll = await loadAbneonVsaAllTimeframes(symbol).catch(
+                () => null,
+              );
             }
             if (
               !det &&
@@ -13150,8 +13855,13 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
                   }
                 : {}),
               neonSupportBounceEvent:
-                det!.sentiment.key === "neon_support_bounce" && _neonSupportBounceEvent
-                  ? { ..._neonSupportBounceEvent, levelBottom: _neonLevelBottom, resistances: _neonResistances }
+                det!.sentiment.key === "neon_support_bounce" &&
+                _neonSupportBounceEvent
+                  ? {
+                      ..._neonSupportBounceEvent,
+                      levelBottom: _neonLevelBottom,
+                      resistances: _neonResistances,
+                    }
                   : undefined,
               isScalpOnly,
               futVolMult: volMult, // фьюч BingX klines (Phase 2)
@@ -13167,25 +13877,28 @@ async function performScanBody(lease: MarketCycleLeaseContext): Promise<{
               futTakerNetBuyPct: _impulseFutTakerNetBuyPct,
               decisionMetrics: isPriceLedMomentum
                 ? _plmDecisionMetrics
-                : det!.sentiment.key === "neon_support_bounce" && _neonSupportBounceEvent
-                    ? {
-                        // Owner 2026-11-11: the level for the ABNeon stop and the 4H-close cancel.
-                        neonLevel: {
-                          bottom: _neonLevelBottom,
-                          top: _neonZoneMetrics.zoneTop,
-                          lowBounce: _neonSupportBounceEvent.lowBounce === true,
-                          // Owner 2026-11-12 (R8, exit B): take at the nearest of these above the entry.
-                          resistances: _neonResistances,
-                          rule: ABNEON_RULE_VERSION,
-                          ruleEntry:
-                            _neonRuleEntryEvidence.get(`${symbol}:${_neonSupportBounceEvent.triggerCandleTime}`) ?? null,
-                          // Owner 2026-12-05: the money gate at the fire and Lucy's VSA on all timeframes (record).
-                          moneyGate: _neonMoneyGate,
-                          oi15mGate: _neonOiGate,
-                          vsaAllTimeframes: _neonVsaAll,
-                        },
-                      }
-                    : undefined,
+                : det!.sentiment.key === "neon_support_bounce" &&
+                    _neonSupportBounceEvent
+                  ? {
+                      // Owner 2026-11-11: the level for the ABNeon stop and the 4H-close cancel.
+                      neonLevel: {
+                        bottom: _neonLevelBottom,
+                        top: _neonZoneMetrics.zoneTop,
+                        lowBounce: _neonSupportBounceEvent.lowBounce === true,
+                        // Owner 2026-11-12 (R8, exit B): take at the nearest of these above the entry.
+                        resistances: _neonResistances,
+                        rule: ABNEON_RULE_VERSION,
+                        ruleEntry:
+                          _neonRuleEntryEvidence.get(
+                            `${symbol}:${_neonSupportBounceEvent.triggerCandleTime}`,
+                          ) ?? null,
+                        // Owner 2026-12-05: the money gate at the fire and Lucy's VSA on all timeframes (record).
+                        moneyGate: _neonMoneyGate,
+                        oi15mGate: _neonOiGate,
+                        vsaAllTimeframes: _neonVsaAll,
+                      },
+                    }
+                  : undefined,
               plmSpotVolMult: isPriceLedMomentum ? _plmSpotVolMult : undefined,
               baOiPath: _baOiPath,
             });
@@ -14021,8 +14734,16 @@ export async function startScanner(): Promise<void> {
     stealthBookRegistered = true;
     onRecorderBookReject((ev) => recordStealthBookDecision(ev, ev.reason));
     onRecorderBookSignal((ev) =>
-      withSchedulerLease("stealth-book-test", "stealth-book-test", async () => fireStealthBook(ev), { ttlMs: 2 * 60_000, heartbeatMs: 20_000, releaseTimeoutMs: 3_000 }).catch((error) =>
-        logger.warn({ err: error, symbol: ev.symbol }, "Stealth book (test) lease failed"),
+      withSchedulerLease(
+        "stealth-book-test",
+        "stealth-book-test",
+        async () => fireStealthBook(ev),
+        { ttlMs: 2 * 60_000, heartbeatMs: 20_000, releaseTimeoutMs: 3_000 },
+      ).catch((error) =>
+        logger.warn(
+          { err: error, symbol: ev.symbol },
+          "Stealth book (test) lease failed",
+        ),
       ),
     );
   }
@@ -14031,12 +14752,22 @@ export async function startScanner(): Promise<void> {
     stealthFlowTimer = setInterval(() => {
       if (stealthFlowRunning) return;
       stealthFlowRunning = true;
-      void withSchedulerLease("stealth-flow-test", "stealth-flow-test", async () => runStealthFlowStep(fireStealthFlow, hasActiveStealth), {
-        ttlMs: 2 * 60_000,
-        heartbeatMs: 20_000,
-        releaseTimeoutMs: 3_000,
-      })
-        .catch((error) => logger.warn({ err: error }, "Stealth flow (test) lease failed; retrying"))
+      void withSchedulerLease(
+        "stealth-flow-test",
+        "stealth-flow-test",
+        async () => runStealthFlowStep(fireStealthFlow, hasActiveStealth),
+        {
+          ttlMs: 2 * 60_000,
+          heartbeatMs: 20_000,
+          releaseTimeoutMs: 3_000,
+        },
+      )
+        .catch((error) =>
+          logger.warn(
+            { err: error },
+            "Stealth flow (test) lease failed; retrying",
+          ),
+        )
         .finally(() => {
           stealthFlowRunning = false;
         });
@@ -14514,7 +15245,8 @@ export async function getScannerRecoveryState(): Promise<ScannerRecoveryState> {
     const localStartedAt = state.scanStartedAt;
     const scanStartedAt =
       persistedStartedAt &&
-      (!localStartedAt || persistedStartedAt.getTime() > localStartedAt.getTime())
+      (!localStartedAt ||
+        persistedStartedAt.getTime() > localStartedAt.getTime())
         ? persistedStartedAt
         : localStartedAt;
     return {

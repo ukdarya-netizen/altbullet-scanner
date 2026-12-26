@@ -2,7 +2,6 @@
 // Pure functions: sentiment detection, alpha scoring, pattern evaluation.
 // No side effects, no DB calls, no in-memory state.
 
-
 /** Missing spot volume blocks a confirmed fire unless Stealth confirmed it. */
 export function shouldBlockConfirmedFireForMissingSpotVolume(params: {
   spotVolumeUsd24h: number | null;

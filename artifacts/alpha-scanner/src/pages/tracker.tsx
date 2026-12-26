@@ -238,7 +238,9 @@ function displayedExitPrice(signal: {
     signal.policyVersion === "impulse_runner_v1"
       ? (signal.runnerExitPrice ?? signal.exitPrice)
       : signal.exitPrice;
-  return actualExitPrice ?? (signal.status === "bu_stop" ? signal.entryPrice : null);
+  return (
+    actualExitPrice ?? (signal.status === "bu_stop" ? signal.entryPrice : null)
+  );
 }
 
 function BuStopOutcome({
@@ -253,7 +255,9 @@ function BuStopOutcome({
       className="mt-1 text-[9px] leading-snug text-emerald-300/80"
       title="BE STOP исключён из денежных PnL и средних; он учитывается только в счётчике и win rate."
     >
-      {level != null && level > 0 ? `Закрыт по Б/У ${fmtStopPx(level)} (вход) · ` : ""}
+      {level != null && level > 0
+        ? `Закрыт по Б/У ${fmtStopPx(level)} (вход) · `
+        : ""}
       {takePct != null
         ? `Тейк +${takePct}% · BE STOP исключён из PnL`
         : "BE STOP исключён из PnL"}
@@ -304,22 +308,38 @@ function ProtectionNote({ signal: s }: { signal: any }) {
   const cur = s.currentPrice != null ? Number(s.currentPrice) : null;
   const vsEntry = (p: number) => {
     const d = entry > 0 ? ((p - entry) / entry) * 100 : null;
-    return d == null ? "" : Math.abs(d) < 0.05 ? "вход" : `${d > 0 ? "+" : ""}${d.toFixed(1)}%`;
+    return d == null
+      ? ""
+      : Math.abs(d) < 0.05
+        ? "вход"
+        : `${d > 0 ? "+" : ""}${d.toFixed(1)}%`;
   };
   const toStop = (p: number) =>
-    cur != null && cur > 0 ? ` · до стопа ${(((cur - p) / cur) * 100).toFixed(1)}%` : "";
-  const isRunner = s.status === "in_run" && s.runnerState === "open" && s.coreClosedAt != null;
+    cur != null && cur > 0
+      ? ` · до стопа ${(((cur - p) / cur) * 100).toFixed(1)}%`
+      : "";
+  const isRunner =
+    s.status === "in_run" && s.runnerState === "open" && s.coreClosedAt != null;
   let text: string | null = null;
   let tone = "text-zinc-400";
   if (isRunner) {
     tone = "text-cyan-300/80";
-    const trail = s.runnerTrailingStopLevel != null ? Number(s.runnerTrailingStopLevel) : null;
-    const emerg = s.runnerEmergencyStopPrice != null ? Number(s.runnerEmergencyStopPrice) : entry;
+    const trail =
+      s.runnerTrailingStopLevel != null
+        ? Number(s.runnerTrailingStopLevel)
+        : null;
+    const emerg =
+      s.runnerEmergencyStopPrice != null
+        ? Number(s.runnerEmergencyStopPrice)
+        : entry;
     text =
       trail != null && trail > 0
         ? `🧊 Runner: трейлинг, стоп ${fmtStopPx(trail)} (${vsEntry(trail)})${toStop(trail)}`
         : `🧊 Runner: стоп в Б/У ${fmtStopPx(emerg)} (${vsEntry(emerg)})${toStop(emerg)} · трейлинг с +30%`;
-  } else if (s.protectedStopMode === "trailing" && s.trailingStopLevel != null) {
+  } else if (
+    s.protectedStopMode === "trailing" &&
+    s.trailingStopLevel != null
+  ) {
     tone = "text-emerald-300/80";
     const p = Number(s.trailingStopLevel);
     text = `🛡 Трейлинг: стоп ${fmtStopPx(p)} (${vsEntry(p)})${toStop(p)}`;
@@ -333,7 +353,10 @@ function ProtectionNote({ signal: s }: { signal: any }) {
   }
   if (!text) return null;
   return (
-    <div className={`mt-1 text-[9px] leading-snug ${tone} max-w-[190px] mx-auto`} title="Какой стоп сейчас защищает позицию">
+    <div
+      className={`mt-1 text-[9px] leading-snug ${tone} max-w-[190px] mx-auto`}
+      title="Какой стоп сейчас защищает позицию"
+    >
       {text}
     </div>
   );
@@ -351,7 +374,13 @@ function IbDetectionTfBadge({
   // Owner 2026-12-11: Liquidation Cascade has two detections — on a crash and «встряска в пампе»; each row is tagged.
   if (sentimentKey === "liquidation_cascade") {
     const src = entrySource ?? "";
-    const label = src.includes("lc_capitulation") ? "Капитуляция · 1ч" : src.includes("lc_pump_shakeout") ? "Встряска в пампе · 1ч" : src.includes("lc_crash") ? "Каскад на обвале · 1ч" : "Каскад · старая детекция";
+    const label = src.includes("lc_capitulation")
+      ? "Капитуляция · 1ч"
+      : src.includes("lc_pump_shakeout")
+        ? "Встряска в пампе · 1ч"
+        : src.includes("lc_crash")
+          ? "Каскад на обвале · 1ч"
+          : "Каскад · старая детекция";
     return (
       <span
         className="mt-1 inline-flex rounded border border-orange-400/30 bg-orange-400/10 px-1 py-0.5 text-[9px] font-medium leading-none text-orange-300"
@@ -362,7 +391,10 @@ function IbDetectionTfBadge({
     );
   }
   // Owner 2026-12-26: Stealth by order books runs in TEST mode — every such row is marked.
-  if (sentimentKey === "stealth_breakout" && (entrySource ?? "").includes("stealth_book_test")) {
+  if (
+    sentimentKey === "stealth_breakout" &&
+    (entrySource ?? "").includes("stealth_book_test")
+  ) {
     return (
       <span
         className="mt-1 inline-flex rounded border border-fuchsia-400/30 bg-fuchsia-400/10 px-1 py-0.5 text-[9px] font-medium leading-none text-fuchsia-300"
@@ -373,7 +405,10 @@ function IbDetectionTfBadge({
     );
   }
   // Owner 2026-12-25: Stealth by all-exchange flow runs in TEST mode — every such row is marked.
-  if (sentimentKey === "stealth_breakout" && (entrySource ?? "").includes("stealth_flow_test")) {
+  if (
+    sentimentKey === "stealth_breakout" &&
+    (entrySource ?? "").includes("stealth_flow_test")
+  ) {
     return (
       <span
         className="mt-1 inline-flex rounded border border-fuchsia-400/30 bg-fuchsia-400/10 px-1 py-0.5 text-[9px] font-medium leading-none text-fuchsia-300"
@@ -385,7 +420,13 @@ function IbDetectionTfBadge({
   }
   if (sentimentKey !== "impulse_buy" || !entrySource) return null;
   // Owner 2026-12-11: the new IB detection «импульс в пампе»; older rows keep their timeframe tag.
-  const tf = entrySource.includes("ib_pump_impulse") ? "pump" : entrySource.endsWith("_30m") ? "30м" : entrySource.endsWith("_1h") ? "1ч" : null;
+  const tf = entrySource.includes("ib_pump_impulse")
+    ? "pump"
+    : entrySource.endsWith("_30m")
+      ? "30м"
+      : entrySource.endsWith("_1h")
+        ? "1ч"
+        : null;
   if (!tf) return null;
   return (
     <span
@@ -749,7 +790,6 @@ function LiqShortCell({ value }: { value: number | null | undefined }) {
   );
 }
 
-
 // Owner 2026-12-20: order book ±2% of every reachable exchange (asks / bids as % of market cap, or minutes of normal
 // turnover when the cap is unknown) instead of the old single OB ratio; old signals show their old ratio, greyed.
 type BookFields = {
@@ -764,8 +804,17 @@ type BookFields = {
   entryBookBids2Min?: number | null;
   entryBookSources?: number | null;
 };
-const fmtCapPct = (v: number) => (v >= 0.1 ? v.toFixed(2) : v >= 0.001 ? v.toFixed(3) : v.toFixed(4));
-function BookCell({ row, entry, legacy }: { row: unknown; entry: boolean; legacy: number | null | undefined }) {
+const fmtCapPct = (v: number) =>
+  v >= 0.1 ? v.toFixed(2) : v >= 0.001 ? v.toFixed(3) : v.toFixed(4);
+function BookCell({
+  row,
+  entry,
+  legacy,
+}: {
+  row: unknown;
+  entry: boolean;
+  legacy: number | null | undefined;
+}) {
   const r = (row ?? {}) as BookFields;
   const a = entry ? r.entryBookAsks2PctCap : r.bookAsks2PctCap;
   const b = entry ? r.entryBookBids2PctCap : r.bookBids2PctCap;
@@ -775,38 +824,32 @@ function BookCell({ row, entry, legacy }: { row: unknown; entry: boolean; legacy
   const title = `Стакан ±2% по всем доступным биржам${n ? ` (${n})` : ""}: а — аски до +2%, б — биды до −2%`;
   if (a != null && b != null)
     return (
-      <span className={`font-mono text-[10px] ${b > a ? "text-green-400" : b < a ? "text-red-400" : "text-muted-foreground"}`} title={`${title}, % капы`}>
+      <span
+        className={`font-mono text-[10px] ${b > a ? "text-green-400" : b < a ? "text-red-400" : "text-muted-foreground"}`}
+        title={`${title}, % капы`}
+      >
         а {fmtCapPct(a)} / б {fmtCapPct(b)}%
       </span>
     );
   if (am != null && bm != null)
     return (
-      <span className="font-mono text-[10px] text-muted-foreground" title={`${title}, минут обычного оборота (капы нет)`}>
+      <span
+        className="font-mono text-[10px] text-muted-foreground"
+        title={`${title}, минут обычного оборота (капы нет)`}
+      >
         а {Math.round(am)}м / б {Math.round(bm)}м
       </span>
     );
   if (legacy != null)
     return (
-      <span className="font-mono text-[10px] text-muted-foreground/40" title="Старый OB (одно число бид/аск, до 20.12.2026)">
+      <span
+        className="font-mono text-[10px] text-muted-foreground/40"
+        title="Старый OB (одно число бид/аск, до 20.12.2026)"
+      >
         {legacy.toFixed(1)}x
       </span>
     );
   return <span className="text-muted-foreground/30">—</span>;
-}
-
-function ObCell({ value }: { value: number | null | undefined }) {
-  if (value == null) return <span className="text-muted-foreground/30">—</span>;
-  const cls =
-    value >= 2.0
-      ? "text-green-400"
-      : value >= 1.3
-        ? "text-green-400/70"
-        : value < 0.8
-          ? "text-red-400"
-          : "text-muted-foreground";
-  return (
-    <span className={`font-mono text-[10px] ${cls}`}>{value.toFixed(1)}x</span>
-  );
 }
 
 // ── SNF helpers ────────────────────────────────────────────────────────────────
@@ -1355,7 +1398,9 @@ function OpenPositions({
                   <div className="mt-1">
                     <SentimentBadge
                       sentimentKey={s.sentimentKey ?? "unknown"}
-                      entrySource={(s as { entrySource?: string | null }).entrySource}
+                      entrySource={
+                        (s as { entrySource?: string | null }).entrySource
+                      }
                     />
                     <StealthLevelSourceBadge
                       sentimentKey={s.sentimentKey}
@@ -1369,7 +1414,9 @@ function OpenPositions({
                     />
                     <IbDetectionTfBadge
                       sentimentKey={s.sentimentKey}
-                      entrySource={(s as { entrySource?: string | null }).entrySource}
+                      entrySource={
+                        (s as { entrySource?: string | null }).entrySource
+                      }
                     />
                   </div>
                 </div>
@@ -1654,7 +1701,12 @@ function OpenPositions({
                   />
                 </td>
                 <td className="px-3 py-3">
-                  <SentimentBadge sentimentKey={s.sentimentKey ?? "unknown"} entrySource={(s as { entrySource?: string | null }).entrySource} />
+                  <SentimentBadge
+                    sentimentKey={s.sentimentKey ?? "unknown"}
+                    entrySource={
+                      (s as { entrySource?: string | null }).entrySource
+                    }
+                  />
                   <StealthLevelSourceBadge
                     sentimentKey={s.sentimentKey}
                     source={s.stealthLevelSource}
@@ -1667,7 +1719,9 @@ function OpenPositions({
                   />
                   <IbDetectionTfBadge
                     sentimentKey={s.sentimentKey}
-                    entrySource={(s as { entrySource?: string | null }).entrySource}
+                    entrySource={
+                      (s as { entrySource?: string | null }).entrySource
+                    }
                   />
                 </td>
                 <td className="px-2 py-3 text-right font-mono text-[11px] text-muted-foreground">
@@ -1876,8 +1930,8 @@ function SignalLog({
               data-testid="text-tracker-signal-history-metrics-note"
               className="mt-1 max-w-[720px] text-[10px] leading-relaxed text-muted-foreground/70"
             >
-              Метрики входа (BTC 24h, P24h, OI, CVD, объёмы, Fund, WI,
-              стакан ±2%, ликвидации и SNF) зафиксированы на момент открытия сигнала.
+              Метрики входа (BTC 24h, P24h, OI, CVD, объёмы, Fund, WI, стакан
+              ±2%, ликвидации и SNF) зафиксированы на момент открытия сигнала.
               P&amp;L, ПИК% и статус — текущее состояние для активных и итоговое
               состояние на момент закрытия для завершённых сигналов.
             </p>
@@ -2254,7 +2308,10 @@ function SignalLog({
                           <div className="flex flex-col items-start gap-1">
                             <SentimentBadge
                               sentimentKey={s.sentimentKey ?? "unknown"}
-                              entrySource={(s as { entrySource?: string | null }).entrySource}
+                              entrySource={
+                                (s as { entrySource?: string | null })
+                                  .entrySource
+                              }
                             />
                             <StealthLevelSourceBadge
                               sentimentKey={s.sentimentKey}
@@ -2268,7 +2325,10 @@ function SignalLog({
                             />
                             <IbDetectionTfBadge
                               sentimentKey={s.sentimentKey}
-                              entrySource={(s as { entrySource?: string | null }).entrySource}
+                              entrySource={
+                                (s as { entrySource?: string | null })
+                                  .entrySource
+                              }
                             />
                           </div>
                         </td>
@@ -2281,7 +2341,10 @@ function SignalLog({
                           />
                           <ProtectionNote signal={s} />
                           {s.status === "bu_stop" && (
-                            <BuStopOutcome takePct={s.buStopTakePct} level={s.entryPrice} />
+                            <BuStopOutcome
+                              takePct={s.buStopTakePct}
+                              level={s.entryPrice}
+                            />
                           )}
                           {s.status === "cancelled" && s.cancelReason && (
                             <div
@@ -3067,7 +3130,10 @@ export default function Tracker() {
                           />
                         </td>
                         <td className="px-3 py-2 text-xs text-muted-foreground">
-                          {getPatternTgLabel(s.sentimentKey, (s as { entrySource?: string | null }).entrySource)}
+                          {getPatternTgLabel(
+                            s.sentimentKey,
+                            (s as { entrySource?: string | null }).entrySource,
+                          )}
                         </td>
                         <td className="px-2 py-2 text-right font-mono text-[11px] text-muted-foreground">
                           {s.prescanCycles ?? "—"}
@@ -3121,7 +3187,10 @@ export default function Tracker() {
                             <ImpulseRunnerOutcome signal={s} />
                           )}
                           {s.status === "bu_stop" && (
-                            <BuStopOutcome takePct={s.buStopTakePct} level={s.entryPrice} />
+                            <BuStopOutcome
+                              takePct={s.buStopTakePct}
+                              level={s.entryPrice}
+                            />
                           )}
                         </td>
                         <td className="px-2 py-3 text-right">
@@ -3408,7 +3477,10 @@ export default function Tracker() {
                           <td className="px-3 py-2">
                             <SentimentBadge
                               sentimentKey={s.sentimentKey ?? "unknown"}
-                              entrySource={(s as { entrySource?: string | null }).entrySource}
+                              entrySource={
+                                (s as { entrySource?: string | null })
+                                  .entrySource
+                              }
                             />
                             <StealthLevelSourceBadge
                               sentimentKey={s.sentimentKey}
@@ -3422,7 +3494,10 @@ export default function Tracker() {
                             />
                             <IbDetectionTfBadge
                               sentimentKey={s.sentimentKey}
-                              entrySource={(s as { entrySource?: string | null }).entrySource}
+                              entrySource={
+                                (s as { entrySource?: string | null })
+                                  .entrySource
+                              }
                             />
                           </td>
                           <td className="px-2 py-2 text-right font-mono text-[11px] text-muted-foreground">

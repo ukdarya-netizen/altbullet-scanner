@@ -7,10 +7,17 @@
  */
 export const ABNEON_OI15M_MIN_PCT = 0.18;
 
-export type AbneonOi15mGate = { pass: boolean; oi15mPct: number | null; reason: "ok" | "oi15m_unknown" | "oi15m_no_new_money" };
+export type AbneonOi15mGate = {
+  pass: boolean;
+  oi15mPct: number | null;
+  reason: "ok" | "oi15m_unknown" | "oi15m_no_new_money";
+};
 
-export function evaluateAbneonOi15mGate(oi15mPct: number | null): AbneonOi15mGate {
-  if (oi15mPct === null || !Number.isFinite(oi15mPct)) return { pass: false, oi15mPct: null, reason: "oi15m_unknown" };
+export function evaluateAbneonOi15mGate(
+  oi15mPct: number | null,
+): AbneonOi15mGate {
+  if (oi15mPct === null || !Number.isFinite(oi15mPct))
+    return { pass: false, oi15mPct: null, reason: "oi15m_unknown" };
   return oi15mPct > ABNEON_OI15M_MIN_PCT
     ? { pass: true, oi15mPct, reason: "ok" }
     : { pass: false, oi15mPct, reason: "oi15m_no_new_money" };

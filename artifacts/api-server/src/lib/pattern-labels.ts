@@ -10,7 +10,8 @@ export const PATTERN_LABELS: Record<string, string> = {
     "📊 Бычье накопление · Bullish Accum #bullish_accumulation",
   balanced_grind: "🟡 Умеренный широкий рост · Balanced Grind #balanced_grind",
   whale_watch: "🐋 Киты на фьючерсах · Whale Futures #whale_watch",
-  stealth_breakout: "🔵 Stealth Breakout — Пробой узкого ренджа #stealth_breakout",
+  stealth_breakout:
+    "🔵 Stealth Breakout — Пробой узкого ренджа #stealth_breakout",
   neon_support_bounce:
     "🩷 Neon Support — Отскок от поддержки #neon_support_bounce",
   price_led_momentum: "💫 Цена лидирует · Spot Momentum #price_led_momentum",
@@ -28,12 +29,24 @@ export function getPatternLabel(key: string | null | undefined): string {
 
 /** Short label for Telegram — strips " #hashtag" suffix, keeps "emoji RU · EN" */
 /** Owner 2026-12-26: a TEST signal (order-book Stealth) carries «ТЕСТ» in the pattern name in every message. */
-export const STEALTH_BOOK_TEST_LABEL = "🔵 Stealth Breakout — 🧪 ТЕСТ · старт импульса по стаканам";
-export function getPatternTgLabel(key: string | null | undefined, entrySource?: string | null): string {
+export const STEALTH_BOOK_TEST_LABEL =
+  "🔵 Stealth Breakout — 🧪 ТЕСТ · старт импульса по стаканам";
+export function getPatternTgLabel(
+  key: string | null | undefined,
+  entrySource?: string | null,
+): string {
   if (!key) return "—";
-  if (key === "stealth_breakout" && (entrySource ?? "").includes("stealth_book_test")) {
-    if ((entrySource ?? "").endsWith(":quiet")) return "🔵 Stealth Breakout — 🧪 ТЕСТ · тихая монета (стаканы)";
-    if ((entrySource ?? "").endsWith(":active") || (entrySource ?? "").endsWith(":unknown")) return "🔵 Stealth Breakout — 🧪 ТЕСТ · активная монета (стаканы)";
+  if (
+    key === "stealth_breakout" &&
+    (entrySource ?? "").includes("stealth_book_test")
+  ) {
+    if ((entrySource ?? "").endsWith(":quiet"))
+      return "🔵 Stealth Breakout — 🧪 ТЕСТ · тихая монета (стаканы)";
+    if (
+      (entrySource ?? "").endsWith(":active") ||
+      (entrySource ?? "").endsWith(":unknown")
+    )
+      return "🔵 Stealth Breakout — 🧪 ТЕСТ · активная монета (стаканы)";
     return STEALTH_BOOK_TEST_LABEL;
   }
   const full = PATTERN_LABELS[key] ?? key;

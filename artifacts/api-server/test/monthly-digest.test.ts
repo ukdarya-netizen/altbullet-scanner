@@ -80,5 +80,8 @@ test("Neon Support label says it is in testing mode", () => {
     [row("NEON-USDT", "profit", 8, null, "neon_support_bounce")],
     new Date("2026-08-31T20:00:00Z"),
   );
-  assert.match(report, /\[🩷 Neon Support 🧪 тестовый режим — Отскок от поддержки\]/);
+  assert.match(
+    report,
+    /\[🩷 Neon Support 🧪 тестовый режим — Отскок от поддержки\]/,
+  );
 });

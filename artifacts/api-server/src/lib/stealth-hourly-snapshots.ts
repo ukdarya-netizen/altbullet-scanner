@@ -33,7 +33,10 @@ const HOUR_MS = 3_600_000;
 // 10-minute hour_index values (unique per signal); metrics.slotMinutes records the slot length.
 const TEN_MIN_MS = 600_000;
 const TEN_MIN_CUTOVER_MS = Date.parse("2026-11-30T04:30:00Z");
-const TEN_MIN_FROM_CUTOVER = new Set(["stealth_breakout", "liquidation_cascade"]);
+const TEN_MIN_FROM_CUTOVER = new Set([
+  "stealth_breakout",
+  "liquidation_cascade",
+]);
 const SLOT_MS_BY_KEY: Record<string, number> = {
   neon_support_bounce: TEN_MIN_MS,
   // Owner 2026-11-26: IB trades are short (1.5–8.5 h). Rows go to stealth_hourly_snapshots
@@ -43,7 +46,9 @@ const SLOT_MS_BY_KEY: Record<string, number> = {
 function slotMsFor(tracked: typeof trackedSignalsTable.$inferSelect): number {
   const key = tracked.sentimentKey ?? "";
   if (TEN_MIN_FROM_CUTOVER.has(key)) {
-    return tracked.detectedAt.getTime() >= TEN_MIN_CUTOVER_MS ? TEN_MIN_MS : HOUR_MS;
+    return tracked.detectedAt.getTime() >= TEN_MIN_CUTOVER_MS
+      ? TEN_MIN_MS
+      : HOUR_MS;
   }
   return SLOT_MS_BY_KEY[key] ?? DEFAULT_SLOT_MS;
 }
@@ -68,7 +73,8 @@ async function recordVsaEntry(
 ): Promise<void> {
   if (entryReadingsDone.has(tracked.id)) return;
   const r = await recordEntryReadings(tracked, { priority: "low" });
-  if (r.vsa !== "failed" && r.wyckoff !== "failed") entryReadingsDone.add(tracked.id);
+  if (r.vsa !== "failed" && r.wyckoff !== "failed")
+    entryReadingsDone.add(tracked.id);
 }
 const inflight = new Set<string>();
 
@@ -93,7 +99,8 @@ export async function maybeRecordStealthHourlySnapshot(
 ): Promise<void> {
   void recordVsaEntry(tracked).catch(() => null);
   const slotMs = slotMsFor(tracked);
-  const maxHours = MAX_HOURS_BY_KEY[tracked.sentimentKey ?? ""] ?? DEFAULT_MAX_HOURS;
+  const maxHours =
+    MAX_HOURS_BY_KEY[tracked.sentimentKey ?? ""] ?? DEFAULT_MAX_HOURS;
   const elapsedMs = Date.now() - tracked.detectedAt.getTime();
   const hourIndex = Math.floor(elapsedMs / slotMs);
   // Slot 0 = first snapshot right after the signal; then every full slot.
@@ -126,21 +133,25 @@ export async function maybeRecordStealthHourlySnapshot(
       ]);
     // Owner 2026-11-29: snapshots carry every metric the signal shows at entry (WI, OB, crowd, funding,
     // liquidations, SNF 1h/4h/24h) so in-trade changes can be compared with the entry readings.
-    const [wi, ob, crowd, fundingBingx, fundingCg, spotFlow] = await Promise.all([
-      withTimeout(getTokenWhaleIndex(tracked.symbol, { priority: "low" })),
-      // Owner 2026-12-20: order book of every reachable exchange instead of the BingX 20-level OB.
-      withTimeout(getBookSnapshot(tracked.symbol, 3_000, { coinglass: false }).quick),
-      withTimeout(getGlobalAccountRatio(tracked.symbol)),
-      withTimeout(getFundingRate(tracked.symbol)),
-      withTimeout(getCoinglassCurrentFunding(tracked.symbol)),
-      withTimeout(getSpotTakerFlow(tracked.symbol, 96)),
-    ]);
+    const [wi, ob, crowd, fundingBingx, fundingCg, spotFlow] =
+      await Promise.all([
+        withTimeout(getTokenWhaleIndex(tracked.symbol, { priority: "low" })),
+        // Owner 2026-12-20: order book of every reachable exchange instead of the BingX 20-level OB.
+        withTimeout(
+          getBookSnapshot(tracked.symbol, 3_000, { coinglass: false }).quick,
+        ),
+        withTimeout(getGlobalAccountRatio(tracked.symbol)),
+        withTimeout(getFundingRate(tracked.symbol)),
+        withTimeout(getCoinglassCurrentFunding(tracked.symbol)),
+        withTimeout(getSpotTakerFlow(tracked.symbol, 96)),
+      ]);
     const liq = getCachedLiqDataEx(tracked.symbol);
     const snfCache = getSpotNetflowEntry(tracked.symbol);
     const num = (v: unknown): number | null =>
       typeof v === "number" && Number.isFinite(v) ? v : null;
     const fundingBingxRate = (() => {
-      const raw = (fundingBingx as { lastFundingRate?: string | number } | null)?.lastFundingRate;
+      const raw = (fundingBingx as { lastFundingRate?: string | number } | null)
+        ?.lastFundingRate;
       const v = raw == null ? NaN : Number(raw);
       return Number.isFinite(v) ? v : null;
     })();
@@ -149,7 +160,9 @@ export async function maybeRecordStealthHourlySnapshot(
     const _lvlTop = (() => {
       const dm = tracked.decisionMetrics as Record<string, unknown> | null;
       const lvl = dm?.stealthNeonLevel as Record<string, unknown> | undefined;
-      return typeof lvl?.levelTop === "number" && lvl.levelTop > 0 ? lvl.levelTop : null;
+      return typeof lvl?.levelTop === "number" && lvl.levelTop > 0
+        ? lvl.levelTop
+        : null;
     })();
     // Owner 2026-11-30: who traded in the last settled 15m and 1h candle (Lucy's VSA volume and colour, taker
     // buy share fut/spot, spot share, absorption, liquidations) — cached per candle.
@@ -161,7 +174,9 @@ export async function maybeRecordStealthHourlySnapshot(
       lastCandleFlow15m: flow15m ?? null,
       lastCandleFlow1h: flow1h ?? null,
       distanceToBrokenZoneTopPct:
-        _lvlTop != null && currentPrice > 0 ? Math.round(((currentPrice - _lvlTop) / _lvlTop) * 10000) / 100 : null,
+        _lvlTop != null && currentPrice > 0
+          ? Math.round(((currentPrice - _lvlTop) / _lvlTop) * 10000) / 100
+          : null,
       whaleIndex: num(wi),
       orderBook: ob ?? null,
       crowdLongPct: num(crowd?.longPct),
@@ -173,10 +188,20 @@ export async function maybeRecordStealthHourlySnapshot(
       liqShort1hUsd: liq ? num(liq.shortLiq1h) : null,
       liqShort24hUsd: liq ? num(liq.shortLiq24h) : null,
       spotTakerNetBuyPct: spotFlowOk ? num(spotFlow.netBuyPct) : null,
-      snf1hPct: spotFlowOk ? num(spotFlow.takerNetBuy1h) : num(snfCache?.netPct1h),
-      snf4hPct: spotFlowOk ? num(spotFlow.takerNetBuy4h) : num(snfCache?.netPct4h),
-      snf24hPct: spotFlowOk ? num(spotFlow.takerNetBuy24h) : num(snfCache?.netPct24h),
-      snfSource: spotFlowOk ? "spot_taker_96x15m" : snfCache ? "spot_netflow_cache" : null,
+      snf1hPct: spotFlowOk
+        ? num(spotFlow.takerNetBuy1h)
+        : num(snfCache?.netPct1h),
+      snf4hPct: spotFlowOk
+        ? num(spotFlow.takerNetBuy4h)
+        : num(snfCache?.netPct4h),
+      snf24hPct: spotFlowOk
+        ? num(spotFlow.takerNetBuy24h)
+        : num(snfCache?.netPct24h),
+      snfSource: spotFlowOk
+        ? "spot_taker_96x15m"
+        : snfCache
+          ? "spot_netflow_cache"
+          : null,
     };
     const nowCandle = Math.floor(Date.now() / HOUR_MS) * HOUR_MS;
     const vsaInputs = await loadVsaInputs(tracked.symbol, nowCandle).catch(

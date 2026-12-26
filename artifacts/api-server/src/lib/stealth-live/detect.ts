@@ -28,7 +28,6 @@
  * Spot and futures are recorded separately in every signal; there is no «futures only» filter.
  */
 import type { CoinMin } from "./feeds.js";
-import type { OiMcap } from "./store.js";
 
 /**
  * Owner 2026-12-22 (memory of the recorder): the per-minute ring keeps only the last RING minutes — the detections
@@ -61,7 +60,16 @@ function bucketFor(coin: string, h: number): NormBucket {
   }
   let b = list.find((x) => x.h === h);
   if (!b) {
-    b = { h, cnt: 0, sum: 0, spot: 0, fut: 0, liveN: 0, liveTrades: 0, top: [] };
+    b = {
+      h,
+      cnt: 0,
+      sum: 0,
+      spot: 0,
+      fut: 0,
+      liveN: 0,
+      liveTrades: 0,
+      top: [],
+    };
     list.push(b);
     list.sort((a, c) => a.h - c.h);
     while (list.length > 26) list.shift();
@@ -76,7 +84,15 @@ function addTop(top: number[], v: number): void {
   if (top.length > TOPK) top.pop();
 }
 /** One usable (no feed gap) minute into its hour bucket. */
-function accumulate(coin: string, m: number, tot: number, spot: number, fut: number, live: boolean, trades: number): void {
+function accumulate(
+  coin: string,
+  m: number,
+  tot: number,
+  spot: number,
+  fut: number,
+  live: boolean,
+  trades: number,
+): void {
   const b = bucketFor(coin, Math.floor(m / HOUR_MIN));
   b.cnt++;
   b.sum += tot;
@@ -92,7 +108,14 @@ function accumulate(coin: string, m: number, tot: number, spot: number, fut: num
 export function loadBucket(
   coin: string,
   hourMs: number,
-  v: { cnt: number; sum: number; spot: number; fut: number; trades: number; top: number[] },
+  v: {
+    cnt: number;
+    sum: number;
+    spot: number;
+    fut: number;
+    trades: number;
+    top: number[];
+  },
 ): void {
   const b = bucketFor(coin, Math.floor(hourMs / (HOUR_MIN * 60_000)));
   b.cnt = v.cnt;
@@ -103,7 +126,23 @@ export function loadBucket(
   b.liveTrades = v.trades;
   b.top = [...v.top].sort((a, c) => c - a).slice(0, TOPK);
 }
-const F = { tot: 0, spot: 1, fut: 2, buy: 3, sell: 4, n: 5, bbN: 6, bbU: 7, c: 8, h: 9, l: 10, oi: 11, spotBuy: 12, futBuy: 13, flags: 14 } as const;
+const F = {
+  tot: 0,
+  spot: 1,
+  fut: 2,
+  buy: 3,
+  sell: 4,
+  n: 5,
+  bbN: 6,
+  bbU: 7,
+  c: 8,
+  h: 9,
+  l: 10,
+  oi: 11,
+  spotBuy: 12,
+  futBuy: 13,
+  flags: 14,
+} as const;
 const NF = 15;
 const FL_SEED = 1;
 const FL_GAP = 2;
@@ -142,7 +181,12 @@ const coins = new Map<string, CoinState>();
 function state(coin: string): CoinState {
   let s = coins.get(coin);
   if (!s) {
-    s = { data: new Float32Array(RING * NF), minute: new Int32Array(RING), lastBingxClose: 0, lastAnyClose: 0 };
+    s = {
+      data: new Float32Array(RING * NF),
+      minute: new Int32Array(RING),
+      lastBingxClose: 0,
+      lastAnyClose: 0,
+    };
     coins.set(coin, s);
   }
   return s;
@@ -177,7 +221,12 @@ export interface LiveMinute {
 }
 
 /** A live minute into the ring (replaces a seeded one). */
-export function pushMinute(coin: string, m: number, v: LiveMinute, toNorms = true): void {
+export function pushMinute(
+  coin: string,
+  m: number,
+  v: LiveMinute,
+  toNorms = true,
+): void {
   if (toNorms) {
     if (!firstLive.has(coin)) firstLive.set(coin, m);
     if (!v.gap) accumulate(coin, m, v.spot + v.fut, v.spot, v.fut, true, v.n);
@@ -237,10 +286,19 @@ export function setOi(coin: string, m: number, oi: number | null): void {
 const SEED_MIN = 1440;
 const seeds = new Map<string, { base: number; a: Float32Array }>();
 /** Seeds turnover from 1-minute candles (adds per source; never over a live minute). */
-export function seedMinute(coin: string, m: number, market: "spot" | "fut", usd: number, bingxClose: number | null): void {
+export function seedMinute(
+  coin: string,
+  m: number,
+  market: "spot" | "fut",
+  usd: number,
+  bingxClose: number | null,
+): void {
   let e = seeds.get(coin);
   if (!e) {
-    e = { base: Math.floor(Date.now() / 60_000) - SEED_MIN, a: new Float32Array(SEED_MIN * 4) };
+    e = {
+      base: Math.floor(Date.now() / 60_000) - SEED_MIN,
+      a: new Float32Array(SEED_MIN * 4),
+    };
     seeds.set(coin, e);
   }
   const k = m - e.base;
@@ -291,10 +349,16 @@ export function finishSeed(coin: string, nowMinute: number): void {
 /** Usable minutes of the coin in the last 24 h (hour buckets). */
 export function ringMinutes(coin: string, nowMinute: number): number {
   const h = Math.floor(nowMinute / HOUR_MIN);
-  return (buckets.get(coin) ?? []).filter((b) => b.h > h - 24 && b.h <= h).reduce((a, b) => a + b.cnt, 0);
+  return (buckets.get(coin) ?? [])
+    .filter((b) => b.h > h - 24 && b.h <= h)
+    .reduce((a, b) => a + b.cnt, 0);
 }
 
-export function toLive(c: CoinMin | undefined, oi: number | null, gap: boolean): LiveMinute {
+export function toLive(
+  c: CoinMin | undefined,
+  oi: number | null,
+  gap: boolean,
+): LiveMinute {
   const sp = c?.spot;
   const fu = c?.fut;
   const bx = fu?.byEx.bingx;
@@ -316,12 +380,31 @@ export function toLive(c: CoinMin | undefined, oi: number | null, gap: boolean):
   };
 }
 
-type NormOut = { minuteUsd: number; trades: number | null; minutes: number; liveMinutes: number; sum: number; spotSum: number; futSum: number; tradesSum: number };
+type NormOut = {
+  minuteUsd: number;
+  trades: number | null;
+  minutes: number;
+  liveMinutes: number;
+  sum: number;
+  spotSum: number;
+  futSum: number;
+  tradesSum: number;
+};
 function normsOf(list: NormBucket[]): NormOut | null {
-  let cnt = 0, sum = 0, spot = 0, fut = 0, liveN = 0, liveTrades = 0;
+  let cnt = 0,
+    sum = 0,
+    spot = 0,
+    fut = 0,
+    liveN = 0,
+    liveTrades = 0;
   const top: number[] = [];
   for (const b of list) {
-    cnt += b.cnt; sum += b.sum; spot += b.spot; fut += b.fut; liveN += b.liveN; liveTrades += b.liveTrades;
+    cnt += b.cnt;
+    sum += b.sum;
+    spot += b.spot;
+    fut += b.fut;
+    liveN += b.liveN;
+    liveTrades += b.liveTrades;
     for (const v of b.top) addTop(top, v);
   }
   if (cnt < TH.normMinMinutes) return null;
@@ -348,13 +431,17 @@ function normsOf(list: NormBucket[]): NormOut | null {
  */
 export function ringNorms(coin: string, m: number): NormOut | null {
   const h = Math.floor(m / HOUR_MIN);
-  return normsOf((buckets.get(coin) ?? []).filter((b) => b.h > h - 24 && b.h <= h));
+  return normsOf(
+    (buckets.get(coin) ?? []).filter((b) => b.h > h - 24 && b.h <= h),
+  );
 }
 
 /** The same norm over one UTC day exactly (day roll: the stored daily value). */
 export function dayNorms(coin: string, dayIdx: number): NormOut | null {
   const h0 = dayIdx * 24;
-  return normsOf((buckets.get(coin) ?? []).filter((b) => b.h >= h0 && b.h < h0 + 24));
+  return normsOf(
+    (buckets.get(coin) ?? []).filter((b) => b.h >= h0 && b.h < h0 + 24),
+  );
 }
 
 export interface Norms {
@@ -380,14 +467,27 @@ export interface SignalDraft {
 }
 
 const lastSignal = new Map<string, number>();
-const candidates = new Map<string, { since: number; until: number; score: number; reason: string }>();
+const candidates = new Map<
+  string,
+  { since: number; until: number; score: number; reason: string }
+>();
 export function markSignalSeen(coin: string, layer: string, ms: number): void {
   const k = `${coin}|${layer}`;
   if ((lastSignal.get(k) ?? 0) < ms) lastSignal.set(k, ms);
 }
-function addCandidate(coin: string, ms: number, score: number, reason: string): void {
+function addCandidate(
+  coin: string,
+  ms: number,
+  score: number,
+  reason: string,
+): void {
   const c = candidates.get(coin);
-  candidates.set(coin, { since: c && c.until > ms ? c.since : ms, until: ms + TH.candidateMs, score: Math.max(score, c && c.until > ms ? c.score : 0), reason });
+  candidates.set(coin, {
+    since: c && c.until > ms ? c.since : ms,
+    until: ms + TH.candidateMs,
+    score: Math.max(score, c && c.until > ms ? c.score : 0),
+    reason,
+  });
 }
 
 function sumRange(s: CoinState, from: number, to: number, f: number): number {
@@ -395,7 +495,13 @@ function sumRange(s: CoinState, from: number, to: number, f: number): number {
   for (let k = from; k <= to; k++) t += get(s, k, f) ?? 0;
   return t;
 }
-function extreme(s: CoinState, from: number, to: number, f: number, max: boolean): number | null {
+function extreme(
+  s: CoinState,
+  from: number,
+  to: number,
+  f: number,
+  max: boolean,
+): number | null {
   let r: number | null = null;
   for (let k = from; k <= to; k++) {
     const v = get(s, k, f);
@@ -403,19 +509,30 @@ function extreme(s: CoinState, from: number, to: number, f: number, max: boolean
   }
   return r;
 }
-const pct = (a: number | null | undefined, b: number | null | undefined) => (a != null && b != null && b > 0 && a > 0 ? (a / b - 1) * 100 : null);
-const r2 = (v: number | null) => (v == null || !Number.isFinite(v) ? null : Math.round(v * 100) / 100);
-const r4 = (v: number | null) => (v == null || !Number.isFinite(v) ? null : Math.round(v * 10000) / 10000);
-const capPct = (usd: number | null, mcap: number | null) => (usd != null && mcap && mcap > 0 ? r4((usd / mcap) * 100) : null);
+const pct = (a: number | null | undefined, b: number | null | undefined) =>
+  a != null && b != null && b > 0 && a > 0 ? (a / b - 1) * 100 : null;
+const r2 = (v: number | null) =>
+  v == null || !Number.isFinite(v) ? null : Math.round(v * 100) / 100;
+const r4 = (v: number | null) =>
+  v == null || !Number.isFinite(v) ? null : Math.round(v * 10000) / 10000;
+const capPct = (usd: number | null, mcap: number | null) =>
+  usd != null && mcap && mcap > 0 ? r4((usd / mcap) * 100) : null;
 const oiAt = (s: CoinState, m: number) => {
   const v = get(s, m, F.oi);
   return v != null && Number.isFinite(v) && v > 0 ? v : null;
 };
 function branchOf(q: QuietInfo | undefined): Branch {
-  return q?.quiet === true ? "quiet" : q?.quiet === false ? "active" : "unknown";
+  return q?.quiet === true
+    ? "quiet"
+    : q?.quiet === false
+      ? "active"
+      : "unknown";
 }
 
-function byExchange(c: CoinMin | undefined, mcap: number | null): Record<string, unknown> {
+function byExchange(
+  c: CoinMin | undefined,
+  mcap: number | null,
+): Record<string, unknown> {
   const out: Record<string, unknown> = {};
   for (const market of ["spot", "fut"] as const) {
     const a = c?.[market];
@@ -424,7 +541,8 @@ function byExchange(c: CoinMin | undefined, mcap: number | null): Record<string,
       out[`${e}/${market}`] = {
         usd: Math.round(b.buy + b.sell),
         pctCap: capPct(b.buy + b.sell, mcap),
-        buyShare: b.buy + b.sell > 0 ? r2((b.buy / (b.buy + b.sell)) * 100) : null,
+        buyShare:
+          b.buy + b.sell > 0 ? r2((b.buy / (b.buy + b.sell)) * 100) : null,
         bigBuys: b.bbN,
         bigBuyPctCap: capPct(b.bbU, mcap),
       };
@@ -475,11 +593,25 @@ function window15(s: CoinState, m: number, nm: Norms, mcap: number | null) {
   };
 }
 
-function common(coin: string, branch: Branch, q: QuietInfo | undefined, nm: Norms, mcap: number | null, oiNow: number | null, oi15Pct: number | null) {
+function common(
+  coin: string,
+  branch: Branch,
+  q: QuietInfo | undefined,
+  nm: Norms,
+  mcap: number | null,
+  oiNow: number | null,
+  oi15Pct: number | null,
+) {
   return {
     branch,
     quiet: q ?? null,
-    norms: { minuteUsd: Math.round(nm.minuteUsd), minutePctCap: capPct(nm.minuteUsd, mcap), trades: r2(nm.trades), source: nm.source, days: nm.days },
+    norms: {
+      minuteUsd: Math.round(nm.minuteUsd),
+      minutePctCap: capPct(nm.minuteUsd, mcap),
+      trades: r2(nm.trades),
+      source: nm.source,
+      days: nm.days,
+    },
     mcapUsd: mcap,
     oiUsd: oiNow,
     oi15Pct: r2(oi15Pct),
@@ -493,7 +625,12 @@ function fire(out: SignalDraft[], d: SignalDraft): void {
   const k = `${d.coin}|${d.layer}`;
   if (d.minuteMs - (lastSignal.get(k) ?? -Infinity) < TH.dedupeMs) return;
   lastSignal.set(k, d.minuteMs);
-  addCandidate(d.coin, d.minuteMs, 100, d.layer === "pre" ? "сигнал «до импульса»" : "сигнал «подтверждение»");
+  addCandidate(
+    d.coin,
+    d.minuteMs,
+    100,
+    d.layer === "pre" ? "сигнал «до импульса»" : "сигнал «подтверждение»",
+  );
   out.push(d);
 }
 
@@ -515,7 +652,8 @@ function confirmCheck(
   const tot1 = lv.spot + lv.fut;
   if (!(tot1 > 0) || !lv.bingx) return;
   const prevFl = flags(s, m - 1);
-  const prevC = prevFl != null && prevFl & FL_BINGX_PX ? get(s, m - 1, F.c) : null;
+  const prevC =
+    prevFl != null && prevFl & FL_BINGX_PX ? get(s, m - 1, F.c) : null;
   const jump = pct(lv.bingx.c, prevC);
   const x1 = tot1 / nm.minuteUsd;
   const hi30 = extreme(s, m - 30, m - 1, F.h, true);
@@ -532,7 +670,9 @@ function confirmCheck(
     bigBuys: lv.bbN >= TH.confBigBuys,
     jump: jump != null && jump >= TH.confJumpPct,
     flat30: flat30 != null && flat30 <= TH.confFlat30Pct,
-    oi: branch === "quiet" || (oi15Pct != null && oi15Pct >= TH.confActiveOi15MinPct),
+    oi:
+      branch === "quiet" ||
+      (oi15Pct != null && oi15Pct >= TH.confActiveOi15MinPct),
   };
   if (!Object.values(checks).every(Boolean)) return;
   fire(out, {
@@ -558,7 +698,10 @@ function confirmCheck(
         spotShare: r2((lv.spot / tot1) * 100),
         spotBuyShare: lv.spot > 0 ? r2((lv.spotBuy / lv.spot) * 100) : null,
         futBuyShare: lv.fut > 0 ? r2((lv.futBuy / lv.fut) * 100) : null,
-        netBuyPct: lv.buy + lv.sell > 0 ? r2(((lv.buy - lv.sell) / (lv.buy + lv.sell)) * 100) : null,
+        netBuyPct:
+          lv.buy + lv.sell > 0
+            ? r2(((lv.buy - lv.sell) / (lv.buy + lv.sell)) * 100)
+            : null,
       },
       window15: window15(s, m - 1, nm, mcap).metrics,
       byEx: byExchange(cur, mcap),
@@ -567,19 +710,42 @@ function confirmCheck(
 }
 
 /** Every 5 s: «confirm» on the still-open minute `m`. */
-export function detectIntra(m: number, peek: Map<string, CoinMin>, norms: Map<string, Norms>, quiet: Map<string, QuietInfo>, mcaps: Map<string, number | null>, secondsIntoMinute: number): SignalDraft[] {
+export function detectIntra(
+  m: number,
+  peek: Map<string, CoinMin>,
+  norms: Map<string, Norms>,
+  quiet: Map<string, QuietInfo>,
+  mcaps: Map<string, number | null>,
+  secondsIntoMinute: number,
+): SignalDraft[] {
   const out: SignalDraft[] = [];
   for (const [coin, cur] of peek) {
     const s = coins.get(coin);
     const nm = norms.get(coin);
     if (!s || !nm || !(nm.minuteUsd > 0)) continue;
-    confirmCheck(out, coin, s, m, cur, nm, quiet.get(coin), mcaps.get(coin) ?? null, secondsIntoMinute);
+    confirmCheck(
+      out,
+      coin,
+      s,
+      m,
+      cur,
+      nm,
+      quiet.get(coin),
+      mcaps.get(coin) ?? null,
+      secondsIntoMinute,
+    );
   }
   return out;
 }
 
 /** At the close of minute `m` (already pushed into the ring): «pre», candidates, and «confirm» as a fallback. */
-export function detectClose(m: number, data: Map<string, CoinMin>, norms: Map<string, Norms>, quiet: Map<string, QuietInfo>, mcaps: Map<string, number | null>): SignalDraft[] {
+export function detectClose(
+  m: number,
+  data: Map<string, CoinMin>,
+  norms: Map<string, Norms>,
+  quiet: Map<string, QuietInfo>,
+  mcaps: Map<string, number | null>,
+): SignalDraft[] {
   const out: SignalDraft[] = [];
   const ms = m * 60_000;
   for (const [coin, s] of coins) {
@@ -598,15 +764,30 @@ export function detectClose(m: number, data: Map<string, CoinMin>, norms: Map<st
           : w.oi15Pct != null && Math.abs(w.oi15Pct) >= TH.candOi15Pct
             ? `OI за 15м ${w.oi15Pct.toFixed(1)}%`
             : null;
-    if (candReason) addCandidate(coin, ms, w.x15 + w.bb15 + Math.abs(w.oi15Pct ?? 0), candReason);
+    if (candReason)
+      addCandidate(
+        coin,
+        ms,
+        w.x15 + w.bb15 + Math.abs(w.oi15Pct ?? 0),
+        candReason,
+      );
 
     const branch = branchOf(q);
-    const absorption = w.x15 >= TH.preTurnoverX && w.net <= -TH.absorptionNetSell && w.move != null && Math.abs(w.move) <= TH.preMaxMovePct;
+    const absorption =
+      w.x15 >= TH.preTurnoverX &&
+      w.net <= -TH.absorptionNetSell &&
+      w.move != null &&
+      Math.abs(w.move) <= TH.preMaxMovePct;
     const preChecks = {
       turnover: w.x15 >= TH.preTurnoverX,
       trades: w.tradesX == null || w.tradesX >= TH.preTradesX,
-      priceFlat: w.move != null && Math.abs(w.move) <= TH.preMaxMovePct && (w.high == null || w.high <= TH.preMaxHighPct),
-      oi: branch === "quiet" || (w.oi15Pct != null && w.oi15Pct >= TH.preActiveOi15Pct),
+      priceFlat:
+        w.move != null &&
+        Math.abs(w.move) <= TH.preMaxMovePct &&
+        (w.high == null || w.high <= TH.preMaxHighPct),
+      oi:
+        branch === "quiet" ||
+        (w.oi15Pct != null && w.oi15Pct >= TH.preActiveOi15Pct),
     };
     if (Object.values(preChecks).every(Boolean)) {
       const entry = get(s, m, F.c);
@@ -622,7 +803,12 @@ export function detectClose(m: number, data: Map<string, CoinMin>, norms: Map<st
             layer: "pre",
             checks: preChecks,
             tradesNormKnown: w.tradesX != null,
-            direction: w.net >= TH.absorptionNetSell ? "покупки" : absorption ? "поглощение (продажи при стоящей цене)" : "без перекоса",
+            direction:
+              w.net >= TH.absorptionNetSell
+                ? "покупки"
+                : absorption
+                  ? "поглощение (продажи при стоящей цене)"
+                  : "без перекоса",
             window15: w.metrics,
             byEx: byExchange(data.get(coin), mcap),
           },
@@ -634,12 +820,23 @@ export function detectClose(m: number, data: Map<string, CoinMin>, norms: Map<st
   return out;
 }
 
-export function getCandidates(): { coin: string; since: number; until: number; score: number; reason: string }[] {
-  return [...candidates.entries()].map(([coin, v]) => ({ coin, ...v })).sort((a, b) => b.score - a.score);
+export function getCandidates(): {
+  coin: string;
+  since: number;
+  until: number;
+  score: number;
+  reason: string;
+}[] {
+  return [...candidates.entries()]
+    .map(([coin, v]) => ({ coin, ...v }))
+    .sort((a, b) => b.score - a.score);
 }
 
 /** BingX futures high / low / close of a closed minute (outcomes); null when the coin has no BingX price. */
-export function minuteHLC(coin: string, m: number): { h: number; l: number; c: number } | null {
+export function minuteHLC(
+  coin: string,
+  m: number,
+): { h: number; l: number; c: number } | null {
   const s = coins.get(coin);
   if (!s) return null;
   const fl = flags(s, m);

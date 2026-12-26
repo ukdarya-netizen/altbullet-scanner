@@ -174,7 +174,13 @@ function IbDetectionTfBadge({
   // Owner 2026-12-11: Liquidation Cascade has two detections — on a crash and «встряска в пампе»; each row is tagged.
   if (sentimentKey === "liquidation_cascade") {
     const src = entrySource ?? "";
-    const label = src.includes("lc_capitulation") ? "Капитуляция · 1ч" : src.includes("lc_pump_shakeout") ? "Встряска в пампе · 1ч" : src.includes("lc_crash") ? "Каскад на обвале · 1ч" : "Каскад · старая детекция";
+    const label = src.includes("lc_capitulation")
+      ? "Капитуляция · 1ч"
+      : src.includes("lc_pump_shakeout")
+        ? "Встряска в пампе · 1ч"
+        : src.includes("lc_crash")
+          ? "Каскад на обвале · 1ч"
+          : "Каскад · старая детекция";
     return (
       <span
         className="mt-1 inline-flex rounded border border-orange-400/30 bg-orange-400/10 px-1 py-0.5 text-[9px] font-medium leading-none text-orange-300"
@@ -185,7 +191,10 @@ function IbDetectionTfBadge({
     );
   }
   // Owner 2026-12-26: Stealth by order books runs in TEST mode — every such row is marked.
-  if (sentimentKey === "stealth_breakout" && (entrySource ?? "").includes("stealth_book_test")) {
+  if (
+    sentimentKey === "stealth_breakout" &&
+    (entrySource ?? "").includes("stealth_book_test")
+  ) {
     return (
       <span
         className="mt-1 inline-flex rounded border border-fuchsia-400/30 bg-fuchsia-400/10 px-1 py-0.5 text-[9px] font-medium leading-none text-fuchsia-300"
@@ -196,7 +205,10 @@ function IbDetectionTfBadge({
     );
   }
   // Owner 2026-12-25: Stealth by all-exchange flow runs in TEST mode — every such row is marked.
-  if (sentimentKey === "stealth_breakout" && (entrySource ?? "").includes("stealth_flow_test")) {
+  if (
+    sentimentKey === "stealth_breakout" &&
+    (entrySource ?? "").includes("stealth_flow_test")
+  ) {
     return (
       <span
         className="mt-1 inline-flex rounded border border-fuchsia-400/30 bg-fuchsia-400/10 px-1 py-0.5 text-[9px] font-medium leading-none text-fuchsia-300"
@@ -208,7 +220,13 @@ function IbDetectionTfBadge({
   }
   if (sentimentKey !== "impulse_buy" || !entrySource) return null;
   // Owner 2026-12-11: the new IB detection «импульс в пампе»; older rows keep their timeframe tag.
-  const tf = entrySource.includes("ib_pump_impulse") ? "pump" : entrySource.endsWith("_30m") ? "30м" : entrySource.endsWith("_1h") ? "1ч" : null;
+  const tf = entrySource.includes("ib_pump_impulse")
+    ? "pump"
+    : entrySource.endsWith("_30m")
+      ? "30м"
+      : entrySource.endsWith("_1h")
+        ? "1ч"
+        : null;
   if (!tf) return null;
   return (
     <span
@@ -498,208 +516,6 @@ interface ProfitLockAnalysisResponse {
   };
 }
 
-interface PlmCalibrationResponse {
-  observationOnly: boolean;
-  livePolicy: {
-    active: boolean;
-    thresholds: {
-      p24hMin: number;
-      p24hMax: number;
-      p3hMin: number;
-      p3hMax: number;
-      spotVolMin: number;
-      missingSpotVol: "reject";
-    };
-  };
-  liveEvaluation: {
-    evaluatedTotal: number;
-    evaluatedTerminal: number;
-    retained: {
-      total: number;
-      terminal: number;
-      outcomes: Record<string, number>;
-      averagePnl: number | null;
-    };
-    excluded: {
-      total: number;
-      terminal: number;
-      outcomes: Record<string, number>;
-      averagePnl: number | null;
-    };
-    chronologicalHalves: Array<{
-      retained: number;
-      terminal: number;
-      stops: number;
-      averagePnl: number | null;
-    }>;
-    analysisCutoff: string | null;
-    methodology: string;
-    comparableBaseline: {
-      measuredSignals: number;
-      openAtCutoff: number;
-      maxConcurrent: number;
-      averageConcurrent: number;
-    };
-    retainedLoad: {
-      measuredSignals: number;
-      openAtCutoff: number;
-      maxConcurrent: number;
-      averageConcurrent: number;
-    };
-  };
-  shadow: Omit<
-    PlmCalibrationResponse,
-    "shadow" | "livePolicy" | "liveEvaluation"
-  >;
-  threshold: {
-    p24hCap: number;
-    liveGateChanged: boolean;
-    p3hMax: number;
-    p3hLiveGateChanged: boolean;
-  };
-  sample: {
-    totalSignals: number;
-    allHistoryCompletedOutcomes: number;
-    completedOutcomes: number;
-    minimumCompletedOutcomes: number;
-    sufficient: boolean;
-    p3hCaptured: number;
-    p3hCoverageRate: number | null;
-    capEvaluated: number;
-  };
-  capCost: {
-    excludedCompleted: number;
-    stopsRemoved: number;
-    profitsLost: number;
-    protectedExitsLost: number;
-  };
-  candidateFilters: Array<{
-    key:
-      | "p24h_above_18"
-      | "fut_taker_at_or_above_20"
-      | "oi30m_below_0"
-      | "oi1h_below_0"
-      | "oi4h_below_0"
-      | "price1h_below_0";
-    label: string;
-    evaluatedCompleted: number;
-    unavailableCompleted: number;
-    excludedCompleted: number;
-    retainedCompleted: number;
-    stopsRemoved: number;
-    profitsLost: number;
-    hit10Lost: number;
-    hit20Lost: number;
-    peakCoverage: { measured: number; excluded: number };
-    rawPnl: {
-      baseline: { count: number; net: number; average: number | null };
-      excluded: { count: number; net: number; average: number | null };
-      retained: { count: number; net: number; average: number | null };
-    };
-    criteria: {
-      minimumCompletedOutcomes: number;
-      sufficient: boolean;
-      completeRawPnlCoverage: boolean;
-      completePeakCoverage: boolean;
-      removesStopLoss: boolean;
-      noStrongDealsLost: boolean;
-      improvesAverageRawPnl: boolean;
-      qualifiesForLiveChange: boolean;
-    };
-    liveGateChanged: boolean;
-  }>;
-  decision: {
-    action:
-      | "observation_only"
-      | "keep_current_live_thresholds"
-      | "candidate_requires_separate_live_change";
-    liveGateChanged: boolean;
-    qualifyingCandidateKeys: string[];
-    criteria: string;
-    detail: string;
-  };
-  negativeOi30mRisk: {
-    observedCompleted: number;
-    stops: number;
-    profits: number;
-    isGate: boolean;
-  };
-  futTakerShadow: {
-    liveGateChanged: boolean;
-    thresholdPct: number;
-    captured: number;
-    coverageRate: number | null;
-    cohorts: Array<{
-      key: "below_20" | "at_or_above_20" | "unavailable";
-      total: number;
-      open: number;
-      completed: number;
-      other: number;
-      outcomes: {
-        profit: number;
-        stopLoss: number;
-        buStop: number;
-        breakeven: number;
-        expired: number;
-        cancelled: number;
-      };
-      rawPnlCount: number;
-      netRawPnl: number;
-      averageRawPnl: number | null;
-      minimumCompletedOutcomes: number;
-      sufficient: boolean;
-    }>;
-    ranges: {
-      numericCaptured: number;
-      minimumCompletedPerRange: number;
-      sufficientForComparison: boolean;
-      cohorts: Array<{
-        key: "from_20_to_30" | "above_30";
-        total: number;
-        open: number;
-        completed: number;
-        other: number;
-        outcomes: {
-          profit: number;
-          stopLoss: number;
-          buStop: number;
-          breakeven: number;
-          expired: number;
-          cancelled: number;
-        };
-        rawPnlCount: number;
-        netRawPnl: number;
-        averageRawPnl: number | null;
-        minimumCompletedOutcomes: number;
-        sufficient: boolean;
-      }>;
-      comparison: {
-        action:
-          | "insufficient_sample"
-          | "above_30_worse"
-          | "from_20_to_30_worse"
-          | "no_clear_difference";
-        sufficient: boolean;
-        averageRawPnlDelta: number | null;
-        stopRateDelta: number | null;
-        detail: string;
-        liveGateChanged: boolean;
-      };
-      note: string;
-    };
-    recommendation: {
-      action: "observation_only" | "limited_experiment" | "live_veto";
-      title: string;
-      detail: string;
-      measurableCompleted: number;
-      minimumCompletedOutcomes: number;
-      sufficient: boolean;
-      liveGateChanged: boolean;
-    };
-  };
-  definition: string;
-}
-
 // ── Fetch ──────────────────────────────────────────────────────────────────────
 
 async function fetchSignalHistory(
@@ -785,14 +601,6 @@ async function fetchProfitLockAnalysis(
     `${API_BASE}/api/tracker/profit-lock-analysis${suffix}`,
     { cache: "no-store" },
   );
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  return res.json();
-}
-
-async function fetchPlmCalibration(): Promise<PlmCalibrationResponse> {
-  const res = await fetch(`${API_BASE}/api/tracker/plm-calibration`, {
-    cache: "no-store",
-  });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   return res.json();
 }
@@ -1533,7 +1341,12 @@ function SignalHistoryRow({
         </td>
         <td className="px-3 py-2 align-top text-[10px] text-muted-foreground max-w-[220px] truncate">
           <div className="flex flex-col items-start gap-1">
-            <span>{getPatternTgLabel(s.sentimentKey, (s as { entrySource?: string | null }).entrySource)}</span>
+            <span>
+              {getPatternTgLabel(
+                s.sentimentKey,
+                (s as { entrySource?: string | null }).entrySource,
+              )}
+            </span>
             <StealthLevelSourceBadge
               sentimentKey={s.sentimentKey}
               source={s.stealthLevelSource}
@@ -1828,15 +1641,6 @@ export default function SignalHistory({
     queryKey: ["profit-lock-analysis", pattern],
     queryFn: () => fetchProfitLockAnalysis(pattern),
     refetchInterval: 60_000,
-  });
-  const {
-    data: plmCalibration,
-    isLoading: isPlmCalibrationLoading,
-    isError: isPlmCalibrationError,
-  } = useQuery({
-    queryKey: ["plm-calibration"],
-    queryFn: fetchPlmCalibration,
-    enabled: false,
   });
 
   return (

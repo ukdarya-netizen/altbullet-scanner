@@ -44,7 +44,9 @@ export async function ensureStealthLiveSchema(): Promise<void> {
       by_ex         jsonb,
       PRIMARY KEY (coin, market, minute_at)
     )`);
-  await db.execute(sql`CREATE INDEX IF NOT EXISTS stealth_live_minutes_at ON stealth_live_minutes (minute_at)`);
+  await db.execute(
+    sql`CREATE INDEX IF NOT EXISTS stealth_live_minutes_at ON stealth_live_minutes (minute_at)`,
+  );
   await db.execute(sql`
     CREATE TABLE IF NOT EXISTS stealth_live_book_minutes (
       minute_at   timestamptz NOT NULL,
@@ -58,7 +60,9 @@ export async function ensureStealthLiveSchema(): Promise<void> {
       extra       jsonb,
       PRIMARY KEY (coin, market, ex, minute_at)
     )`);
-  await db.execute(sql`CREATE INDEX IF NOT EXISTS stealth_live_book_minutes_at ON stealth_live_book_minutes (minute_at)`);
+  await db.execute(
+    sql`CREATE INDEX IF NOT EXISTS stealth_live_book_minutes_at ON stealth_live_book_minutes (minute_at)`,
+  );
   await db.execute(sql`
     CREATE TABLE IF NOT EXISTS stealth_live_daily (
       coin                 text NOT NULL,
@@ -107,9 +111,29 @@ export async function ensureStealthLiveSchema(): Promise<void> {
 }
 
 const r2 = (v: number) => Math.round(v * 100) / 100;
-const exJson = (b: ExMin) => [b.n, r2(b.buy), r2(b.sell), r2(b.max), b.bbN, r2(b.bbU), b.bsN, r2(b.bsU), b.c];
+const exJson = (b: ExMin) => [
+  b.n,
+  r2(b.buy),
+  r2(b.sell),
+  r2(b.max),
+  b.bbN,
+  r2(b.bbU),
+  b.bsN,
+  r2(b.bsU),
+  b.c,
+];
 /** Order of the per-exchange arrays in by_ex (documented for the dashboard and later analysis). */
-export const BY_EX_FIELDS = ["n", "buy_usd", "sell_usd", "max_trade_usd", "big_buy_n", "big_buy_usd", "big_sell_n", "big_sell_usd", "close"];
+export const BY_EX_FIELDS = [
+  "n",
+  "buy_usd",
+  "sell_usd",
+  "max_trade_usd",
+  "big_buy_n",
+  "big_buy_usd",
+  "big_sell_n",
+  "big_sell_usd",
+  "close",
+];
 
 export interface OiMcap {
   oiUsd: number | null;
@@ -165,10 +189,15 @@ export interface BookRow {
   /** Minute of this row when it is not the current one (Binance / Bybit history from CoinGlass). */
   minuteMs?: number;
 }
-export async function writeBookRows(minuteMs: number, rows: BookRow[]): Promise<void> {
+export async function writeBookRows(
+  minuteMs: number,
+  rows: BookRow[],
+): Promise<void> {
   if (rows.length === 0) return;
   const vals = rows.map(
-    (r) => sql`(${new Date(r.minuteMs ?? minuteMs).toISOString()}::timestamptz, ${r.coin}, ${r.market}, ${r.ex}, ${r.mid}, ${r.spreadBps},
+    (
+      r,
+    ) => sql`(${new Date(r.minuteMs ?? minuteMs).toISOString()}::timestamptz, ${r.coin}, ${r.market}, ${r.ex}, ${r.mid}, ${r.spreadBps},
       ${JSON.stringify(r.bands ?? null)}::jsonb, ${JSON.stringify(r.orders ?? null)}::jsonb, ${JSON.stringify(r.extra ?? null)}::jsonb)`,
   );
   for (let i = 0; i < vals.length; i += 300) {
@@ -180,7 +209,9 @@ export async function writeBookRows(minuteMs: number, rows: BookRow[]): Promise<
 }
 
 export async function pruneOld(): Promise<void> {
-  await db.execute(sql`DELETE FROM stealth_live_minutes WHERE minute_at < now() - make_interval(hours => ${KEEP_HOURS})`);
+  await db.execute(
+    sql`DELETE FROM stealth_live_minutes WHERE minute_at < now() - make_interval(hours => ${KEEP_HOURS})`,
+  );
   // Owner 2026-12-21: books of open trades (extra.watch has "position") are kept for the life of a trade (≤ 7 days).
   await db.execute(sql`DELETE FROM stealth_live_book_minutes
     WHERE minute_at < now() - make_interval(hours => ${KEEP_BOOK_HOURS})
@@ -219,14 +250,20 @@ export async function upsertDaily(
       updated_at = now()`);
 }
 
-export async function loadDaily(sinceDay: string): Promise<Record<string, unknown>[]> {
-  const r = (await db.execute(sql`SELECT * FROM stealth_live_daily WHERE day >= ${sinceDay}::date ORDER BY coin, day`)) as unknown as Rows;
+export async function loadDaily(
+  sinceDay: string,
+): Promise<Record<string, unknown>[]> {
+  const r = (await db.execute(
+    sql`SELECT * FROM stealth_live_daily WHERE day >= ${sinceDay}::date ORDER BY coin, day`,
+  )) as unknown as Rows;
   return r.rows;
 }
 
 /** Last 24 h of minute turnover per coin from the table (spot + futures), to warm the in-memory norms after a restart. */
 /** Rows of the last `minutes` minutes (warm start of the detection ring). price_ex and the feed-gap mark included. */
-export async function loadRecentMinutes(minutes: number): Promise<Record<string, unknown>[]> {
+export async function loadRecentMinutes(
+  minutes: number,
+): Promise<Record<string, unknown>[]> {
   const r = (await db.execute(sql`
     SELECT coin, market, extract(epoch from minute_at) * 1000 AS t, n, buy_usd, sell_usd, big_buy_n, big_buy_usd, o, h, l, c, oi_usd, mcap_usd,
       price_ex, (by_ex ? '_gap') AS gap
@@ -239,7 +276,10 @@ export async function loadRecentMinutes(minutes: number): Promise<Record<string,
  * Owner 2026-12-22: the 24 h norms at a warm start, computed in the DB per coin and UTC hour (minutes with a feed gap
  * out): minutes, turnover sums, trades and the 15 largest minute totals — not 1.7 M rows into the recorder's memory.
  */
-export async function loadHourBuckets(hours: number, sinceMs = 0): Promise<Record<string, unknown>[]> {
+export async function loadHourBuckets(
+  hours: number,
+  sinceMs = 0,
+): Promise<Record<string, unknown>[]> {
   // Owner 2026-12-24: one query over 25 h of minutes (~2 M rows) hit the 20 s DB timeout at the warm start (08:47 UTC),
   // and the 24 h norms then started empty. Now one hour per query; a failed hour is skipped, the others still load.
   const HOUR = 3_600_000;
@@ -304,7 +344,16 @@ export async function openSignals(): Promise<Record<string, unknown>[]> {
 
 export async function updateSignal(
   id: number,
-  p: { last: number; lastAt: number; peak: number; peakAt: number | null; min: number; minAt: number | null; firsts: Record<string, number>; done: boolean },
+  p: {
+    last: number;
+    lastAt: number;
+    peak: number;
+    peakAt: number | null;
+    min: number;
+    minAt: number | null;
+    firsts: Record<string, number>;
+    done: boolean;
+  },
 ): Promise<void> {
   await db.execute(sql`
     UPDATE stealth_live_signals SET
@@ -318,30 +367,52 @@ export async function updateSignal(
 }
 
 /** Saves the ±24 h window of a signal (minutes + book) as gzip JSON; marks the signal. */
-export async function saveWindow(id: number, coin: string, minuteMs: number): Promise<void> {
+export async function saveWindow(
+  id: number,
+  coin: string,
+  minuteMs: number,
+): Promise<void> {
   const from = new Date(minuteMs - 24 * 3_600_000).toISOString();
   const to = new Date(minuteMs + 24 * 3_600_000).toISOString();
   const m = (await db.execute(sql`
     SELECT * FROM stealth_live_minutes WHERE coin = ${coin} AND minute_at BETWEEN ${from}::timestamptz AND ${to}::timestamptz ORDER BY minute_at, market`)) as unknown as Rows;
   const b = (await db.execute(sql`
     SELECT * FROM stealth_live_book_minutes WHERE coin = ${coin} AND minute_at BETWEEN ${from}::timestamptz AND ${to}::timestamptz ORDER BY minute_at, market, ex`)) as unknown as Rows;
-  const data = gzipSync(Buffer.from(JSON.stringify({ byExFields: BY_EX_FIELDS, minutes: m.rows, book: b.rows })));
+  const data = gzipSync(
+    Buffer.from(
+      JSON.stringify({
+        byExFields: BY_EX_FIELDS,
+        minutes: m.rows,
+        book: b.rows,
+      }),
+    ),
+  );
   await db.execute(sql`
     INSERT INTO stealth_live_windows (signal_id, rows_minutes, rows_book, data)
     VALUES (${id}, ${m.rows.length}, ${b.rows.length}, ${data})
     ON CONFLICT (signal_id) DO NOTHING`);
-  await db.execute(sql`UPDATE stealth_live_signals SET window_saved = true WHERE id = ${id}`);
+  await db.execute(
+    sql`UPDATE stealth_live_signals SET window_saved = true WHERE id = ${id}`,
+  );
 }
 
 /**
  * Replaces the book part of a saved window with the book record now in the table (±24 h) — run 56 h after the
  * signal, once the nightly Bybit archive of its last day is in.
  */
-export async function refreshWindowBook(id: number, coin: string, minuteMs: number): Promise<void> {
-  const w = (await db.execute(sql`SELECT data FROM stealth_live_windows WHERE signal_id = ${id}`)) as unknown as Rows;
+export async function refreshWindowBook(
+  id: number,
+  coin: string,
+  minuteMs: number,
+): Promise<void> {
+  const w = (await db.execute(
+    sql`SELECT data FROM stealth_live_windows WHERE signal_id = ${id}`,
+  )) as unknown as Rows;
   const data = w.rows[0]?.data;
   if (!data) return;
-  const j = JSON.parse(gunzipSync(Buffer.from(data as Buffer)).toString("utf8")) as Record<string, unknown>;
+  const j = JSON.parse(
+    gunzipSync(Buffer.from(data as Buffer)).toString("utf8"),
+  ) as Record<string, unknown>;
   if (j.bookRefreshedAt) return;
   const from = new Date(minuteMs - 24 * 3_600_000).toISOString();
   const to = new Date(minuteMs + 24 * 3_600_000).toISOString();

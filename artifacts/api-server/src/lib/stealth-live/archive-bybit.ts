@@ -20,7 +20,11 @@ import path from "node:path";
 import { db } from "@workspace/db";
 import { sql } from "drizzle-orm";
 import { logger } from "../logger.js";
-import { sourceMetrics, bigLevelUsd, type SourceBook } from "../book/metrics.js";
+import {
+  sourceMetrics,
+  bigLevelUsd,
+  type SourceBook,
+} from "../book/metrics.js";
 import { writeBookRows, type BookRow } from "./store.js";
 
 const MIN = 60_000;
@@ -41,11 +45,19 @@ export const archiveStatus = {
   error: null as string | null,
 };
 
-export async function download(url: string, to: string): Promise<number | null> {
+export async function download(
+  url: string,
+  to: string,
+): Promise<number | null> {
   const res = await fetch(url, { signal: AbortSignal.timeout(10 * 60_000) });
   if (res.status === 404 || res.status === 403) return null;
   if (!res.ok || !res.body) throw new Error(`HTTP ${res.status} ${url}`);
-  await pipeline(Readable.fromWeb(res.body as unknown as import("node:stream/web").ReadableStream), createWriteStream(to));
+  await pipeline(
+    Readable.fromWeb(
+      res.body as unknown as import("node:stream/web").ReadableStream,
+    ),
+    createWriteStream(to),
+  );
   return (await fs.stat(to)).size;
 }
 
@@ -76,7 +88,9 @@ async function* lines(stream: NodeJS.ReadableStream): AsyncGenerator<string> {
 }
 
 /** Per-minute high / low of Bybit trades (prices) from a trades csv(.gz); columns found from the header. */
-export async function tradeRanges(file: string | null): Promise<Map<number, { h: number; l: number }>> {
+export async function tradeRanges(
+  file: string | null,
+): Promise<Map<number, { h: number; l: number }>> {
   const out = new Map<number, { h: number; l: number }>();
   if (!file) return out;
   let ti = -1;
@@ -87,7 +101,8 @@ export async function tradeRanges(file: string | null): Promise<Map<number, { h:
     if (ti < 0) {
       ti = c.indexOf("timestamp");
       pi = c.indexOf("price");
-      if (ti < 0 || pi < 0) throw new Error(`trades header not recognised: ${line.slice(0, 80)}`);
+      if (ti < 0 || pi < 0)
+        throw new Error(`trades header not recognised: ${line.slice(0, 80)}`);
       continue;
     }
     let t = Number(c[ti]);
@@ -124,11 +139,25 @@ export async function replayBybitDay(
   let curMin = -1;
   let mid = 0;
   let bigUsd = Infinity;
-  let ev = { placed: [] as Ev[], filled: [] as Ev[], cancelled: [] as Ev[], flash: 0, updates: 0 };
+  let ev = {
+    placed: [] as Ev[],
+    filled: [] as Ev[],
+    cancelled: [] as Ev[],
+    flash: 0,
+    updates: 0,
+  };
   const born = new Map<string, number>();
   let lastTs = 0;
   const closeMinute = (m: number) => {
-    const book: SourceBook = { ex: "bybit", market, kind: "levels", via: "live", at: m * MIN + MIN - 1, bids: [...bids], asks: [...asks] };
+    const book: SourceBook = {
+      ex: "bybit",
+      market,
+      kind: "levels",
+      via: "live",
+      at: m * MIN + MIN - 1,
+      bids: [...bids],
+      asks: [...asks],
+    };
     // Mid and large-order size for the next minute come from this minute's end.
     const bb = Math.max(0, ...bids.keys());
     let ba = Infinity;
@@ -142,7 +171,13 @@ export async function replayBybitDay(
       ex: "bybit",
       mid: sm.mid,
       spreadBps: sm.spreadBps,
-      bands: { bids: sm.bids, asks: sm.asks, reach: [sm.reachBidPct, sm.reachAskPct], lv: sm.levels, kind: sm.kind },
+      bands: {
+        bids: sm.bids,
+        asks: sm.asks,
+        reach: [sm.reachBidPct, sm.reachAskPct],
+        lv: sm.levels,
+        kind: sm.kind,
+      },
       orders: {
         bigUsd: Math.round(big === Infinity ? 0 : big),
         bigBid: sm.bigBid,
@@ -163,7 +198,13 @@ export async function replayBybitDay(
     bigUsd = big;
     ev = { placed: [], filled: [], cancelled: [], flash: 0, updates: 0 };
   };
-  const apply = (side: "bid" | "ask", map: Map<number, number>, levels: unknown, ts: number, isSnapshot: boolean) => {
+  const apply = (
+    side: "bid" | "ask",
+    map: Map<number, number>,
+    levels: unknown,
+    ts: number,
+    isSnapshot: boolean,
+  ) => {
     if (!Array.isArray(levels)) return;
     const m = Math.floor(ts / MIN);
     const rg = trades.get(m) ?? null;
@@ -226,14 +267,29 @@ export async function replayBybitDay(
 const dayStr = (ms: number) => new Date(ms).toISOString().slice(0, 10);
 
 /** Previous UTC day for coins with a signal window touching it. */
-export async function runBybitArchiveNight(now = Date.now(), dayOverride?: number): Promise<void> {
+export async function runBybitArchiveNight(
+  now = Date.now(),
+  dayOverride?: number,
+): Promise<void> {
   const dayStart = dayOverride ?? Math.floor(now / DAY) * DAY - DAY;
   const day = dayStr(dayStart);
   if (dayOverride != null) {
-    const done = (await db.execute(sql`SELECT 1 FROM neon_recalc_markers WHERE name = ${`bybit_archive_night:${day}:done`}`)) as unknown as Rows;
+    const done = (await db.execute(
+      sql`SELECT 1 FROM neon_recalc_markers WHERE name = ${`bybit_archive_night:${day}:done`}`,
+    )) as unknown as Rows;
     if (done.rows.length) return;
   }
-  Object.assign(archiveStatus, { lastRun: now, day, coins: 0, files: 0, missing: [], bytes: 0, rows: 0, stoppedByCap: false, error: null });
+  Object.assign(archiveStatus, {
+    lastRun: now,
+    day,
+    coins: 0,
+    files: 0,
+    missing: [],
+    bytes: 0,
+    rows: 0,
+    stoppedByCap: false,
+    error: null,
+  });
   // Owner 2026-12-25: the one query with per-coin subqueries over the minutes table timed out (24.12 06:22 UTC, the
   // 23.12 archive was lost). Coins, caps and minute turnover now come from three small queries; impulse coins first,
   // so the size cap never drops them.
@@ -255,11 +311,29 @@ export async function runBybitArchiveNight(now = Date.now(), dayOverride?: numbe
     SELECT DISTINCT ON (coin) coin, direct_minute_median FROM stealth_live_daily
      WHERE direct_minute_median IS NOT NULL AND day >= ${new Date(dayStart - 7 * DAY).toISOString().slice(0, 10)}
      ORDER BY coin, day DESC`)) as unknown as Rows;
-  const capOf = new Map(caps.rows.map((r) => [String(r.coin), Number(r.mcap_usd)]));
-  const medOf = new Map(med.rows.map((r) => [String(r.coin), Number(r.direct_minute_median)]));
-  const order = [...new Set([...imp.rows.map((r) => String(r.coin)), ...sigCoins.rows.map((r) => String(r.coin))])].filter(Boolean);
-  const sig = { rows: order.map((coin) => ({ coin, mcap: capOf.get(coin) ?? null, minute_usd: medOf.get(coin) ?? null })) };
-  logger.info({ day, coins: order.length, impulseCoins: imp.rows.length }, "bybit archive: night run started");
+  const capOf = new Map(
+    caps.rows.map((r) => [String(r.coin), Number(r.mcap_usd)]),
+  );
+  const medOf = new Map(
+    med.rows.map((r) => [String(r.coin), Number(r.direct_minute_median)]),
+  );
+  const order = [
+    ...new Set([
+      ...imp.rows.map((r) => String(r.coin)),
+      ...sigCoins.rows.map((r) => String(r.coin)),
+    ]),
+  ].filter(Boolean);
+  const sig = {
+    rows: order.map((coin) => ({
+      coin,
+      mcap: capOf.get(coin) ?? null,
+      minute_usd: medOf.get(coin) ?? null,
+    })),
+  };
+  logger.info(
+    { day, coins: order.length, impulseCoins: imp.rows.length },
+    "bybit archive: night run started",
+  );
   const tmp = await fs.mkdtemp(path.join(os.tmpdir(), "bybit-archive-"));
   try {
     for (const r of sig.rows) {
@@ -271,14 +345,24 @@ export async function runBybitArchiveNight(now = Date.now(), dayOverride?: numbe
       for (const market of ["fut", "spot"] as const) {
         if (archiveStatus.bytes > NIGHT_BYTES_MAX) {
           archiveStatus.stoppedByCap = true;
-          await db.execute(sql`INSERT INTO neon_recalc_markers (name) VALUES (${`bybit_archive_night:${day}:done`}) ON CONFLICT (name) DO NOTHING`);
+          await db.execute(
+            sql`INSERT INTO neon_recalc_markers (name) VALUES (${`bybit_archive_night:${day}:done`}) ON CONFLICT (name) DO NOTHING`,
+          );
           return;
         }
         const bookUrls =
           market === "fut"
-            ? [`https://quote-saver.bycsi.com/orderbook/linear/${sym}/${day}_${sym}_ob200.data.zip`, `https://quote-saver.bycsi.com/orderbook/linear/${sym}/${day}_${sym}_ob500.data.zip`]
-            : [`https://quote-saver.bycsi.com/orderbook/spot/${sym}/${day}_${sym}_ob200.data.zip`];
-        const tradeUrl = market === "fut" ? `https://public.bybit.com/trading/${sym}/${sym}${day}.csv.gz` : `https://public.bybit.com/spot/${sym}/${sym}_${day}.csv.gz`;
+            ? [
+                `https://quote-saver.bycsi.com/orderbook/linear/${sym}/${day}_${sym}_ob200.data.zip`,
+                `https://quote-saver.bycsi.com/orderbook/linear/${sym}/${day}_${sym}_ob500.data.zip`,
+              ]
+            : [
+                `https://quote-saver.bycsi.com/orderbook/spot/${sym}/${day}_${sym}_ob200.data.zip`,
+              ];
+        const tradeUrl =
+          market === "fut"
+            ? `https://public.bybit.com/trading/${sym}/${sym}${day}.csv.gz`
+            : `https://public.bybit.com/spot/${sym}/${sym}_${day}.csv.gz`;
         const bookFile = path.join(tmp, `${sym}-${market}-book.zip`);
         const tradeFile = path.join(tmp, `${sym}-${market}-trades.csv.gz`);
         try {
@@ -294,13 +378,20 @@ export async function runBybitArchiveNight(now = Date.now(), dayOverride?: numbe
           archiveStatus.bytes += size;
           archiveStatus.files++;
           const tSize = await download(tradeUrl, tradeFile).catch(() => null);
-          if (tSize == null) archiveStatus.missing.push(`${coin} ${market} trades`);
+          if (tSize == null)
+            archiveStatus.missing.push(`${coin} ${market} trades`);
           else {
             archiveStatus.bytes += tSize;
             archiveStatus.files++;
           }
           const ranges = await tradeRanges(tSize == null ? null : tradeFile);
-          const rows = await replayBybitDay(coin, market, bookFile, ranges, () => bigLevelUsd(mcap, minuteUsd));
+          const rows = await replayBybitDay(
+            coin,
+            market,
+            bookFile,
+            ranges,
+            () => bigLevelUsd(mcap, minuteUsd),
+          );
           // Owner 2026-12-26: 26.12 the archive wrote ~1 100 rows/min next to the live books (~1 600/min) and the shared
           // database fell into read timeouts (pattern_decision_snapshots, scheduler lease) — the bot grew to 877 MB and the
           // machine restarted it. The archive is a backfill with no hurry: after each 300-row batch it waits 45 s (≈ 400 rows/min,
@@ -311,11 +402,22 @@ export async function runBybitArchiveNight(now = Date.now(), dayOverride?: numbe
             await writeBookRows(part[0]!.minuteMs ?? dayStart, part);
             const ms = Date.now() - t0;
             archiveStatus.lastWriteMs = ms;
-            await new Promise((r) => setTimeout(r, ms >= 5_000 ? Math.max(60_000, ms * 3) : Math.max(45_000, ms * 3)));
+            await new Promise((r) =>
+              setTimeout(
+                r,
+                ms >= 5_000
+                  ? Math.max(60_000, ms * 3)
+                  : Math.max(45_000, ms * 3),
+              ),
+            );
           }
           archiveStatus.rows += rows.length;
         } catch (err) {
-          archiveStatus.error = `${coin} ${market}: ${err instanceof Error ? err.message : String(err)}`.slice(0, 300);
+          archiveStatus.error =
+            `${coin} ${market}: ${err instanceof Error ? err.message : String(err)}`.slice(
+              0,
+              300,
+            );
           logger.warn({ err, coin, market, day }, "bybit archive failed");
         } finally {
           await fs.rm(bookFile, { force: true });
@@ -323,9 +425,21 @@ export async function runBybitArchiveNight(now = Date.now(), dayOverride?: numbe
         }
       }
     }
-    logger.info({ day, coins: archiveStatus.coins, files: archiveStatus.files, rows: archiveStatus.rows, bytes: archiveStatus.bytes, missing: archiveStatus.missing.length }, "bybit archive: night run done");
+    logger.info(
+      {
+        day,
+        coins: archiveStatus.coins,
+        files: archiveStatus.files,
+        rows: archiveStatus.rows,
+        bytes: archiveStatus.bytes,
+        missing: archiveStatus.missing.length,
+      },
+      "bybit archive: night run done",
+    );
     // Owner 2026-12-25: the day is exported to GitHub only after this marker (no half-built day).
-    await db.execute(sql`INSERT INTO neon_recalc_markers (name) VALUES (${`bybit_archive_night:${day}:done`}) ON CONFLICT (name) DO NOTHING`);
+    await db.execute(
+      sql`INSERT INTO neon_recalc_markers (name) VALUES (${`bybit_archive_night:${day}:done`}) ON CONFLICT (name) DO NOTHING`,
+    );
   } finally {
     await fs.rm(tmp, { recursive: true, force: true });
   }

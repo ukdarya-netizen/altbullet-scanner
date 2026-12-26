@@ -39,7 +39,13 @@ export const ABNEON_TOUCH_ABOVE_TOP = 1.02;
 /** Owner 2026-11-12: the bounce from a fresh low is off with R8. */
 export const ABNEON_LOW_BOUNCE_LIVE = false;
 
-type Bar = { time: number; open: number; high: number; low: number; close: number };
+type Bar = {
+  time: number;
+  open: number;
+  high: number;
+  low: number;
+  close: number;
+};
 type RuleWaitingReason =
   | "no_test_yet"
   | "waiting_for_buyer"
@@ -50,7 +56,18 @@ type RuleWaitingReason =
   | "reaction_window_over";
 
 export type RuleEntryResult =
-  | { status: "entry"; candleTime: number; closeAt: number; entry: number; testTime: number; testLow: number; testLowAt: number; buyerCandleTime: number; buyerCloseAt: number; touch: TouchVolume & { ok: true } }
+  | {
+      status: "entry";
+      candleTime: number;
+      closeAt: number;
+      entry: number;
+      testTime: number;
+      testLow: number;
+      testLowAt: number;
+      buyerCandleTime: number;
+      buyerCloseAt: number;
+      touch: TouchVolume & { ok: true };
+    }
   | { status: "void"; reason: string; colours?: string[] }
   | { status: "waiting"; reason: RuleWaitingReason };
 
@@ -70,37 +87,61 @@ export async function ruleEntryOnArm(input: {
   const candles1h = [...input.candles1h].sort((a, b) => a.time - b.time);
   const candles4h = [...input.candles4h].sort((a, b) => a.time - b.time);
   const h4close = new Map(candles4h.map((c) => [c.time + H4, c.close]));
-  const latestClosed1hTime = [...candles1h].reverse().find((c) => c.time + H1 <= input.nowMs)?.time ?? null;
+  const latestClosed1hTime =
+    [...candles1h].reverse().find((c) => c.time + H1 <= input.nowMs)?.time ??
+    null;
   const deadline = input.armTime + ABNEON_ARM_WINDOW_H * H1;
-  let touched = false, testTime = 0, touchCloseAt = 0, low = Infinity, lowAt = 0;
+  let touched = false,
+    testTime = 0,
+    touchCloseAt = 0,
+    low = Infinity,
+    lowAt = 0;
   let nextBuyerIndex = 0;
   let touch4hIndex = -1;
-  let buyer: { candleTime: number; closeAt: number; touch: TouchVolume & { ok: true } } | null = null;
+  let buyer: {
+    candleTime: number;
+    closeAt: number;
+    touch: TouchVolume & { ok: true };
+  } | null = null;
   let waiting: RuleWaitingReason = "no_test_yet";
   for (const c of candles1h) {
     if (c.time < input.armTime) continue;
     const closeAt = c.time + H1;
     if (closeAt > input.nowMs) break;
-    if (closeAt > deadline) return { status: "void", reason: "arm_window_over" };
+    if (closeAt > deadline)
+      return { status: "void", reason: "arm_window_over" };
     if (closeAt % H4 === 0) {
       const c4 = h4close.get(closeAt);
-      if (c4 !== undefined && c4 < bottom) return { status: "void", reason: "closed_4h_under_zone" };
+      if (c4 !== undefined && c4 < bottom)
+        return { status: "void", reason: "closed_4h_under_zone" };
     }
     if (!touched && c.low <= top * ABNEON_TOUCH_ABOVE_TOP) {
       touched = true;
       testTime = c.time;
       touchCloseAt = closeAt;
-      nextBuyerIndex = candles4h.findIndex((c4) => c4.time + H4 >= touchCloseAt);
+      nextBuyerIndex = candles4h.findIndex(
+        (c4) => c4.time + H4 >= touchCloseAt,
+      );
       if (nextBuyerIndex < 0) nextBuyerIndex = candles4h.length;
       touch4hIndex = nextBuyerIndex;
       waiting = "awaiting_touch_4h_close";
     }
     if (!touched) continue;
-    if (c.low < low) { low = c.low; lowAt = closeAt; }
-    while (buyer === null && nextBuyerIndex < candles4h.length && nextBuyerIndex < touch4hIndex + ABNEON_BUYER_4H_CANDLES) {
+    if (c.low < low) {
+      low = c.low;
+      lowAt = closeAt;
+    }
+    while (
+      buyer === null &&
+      nextBuyerIndex < candles4h.length &&
+      nextBuyerIndex < touch4hIndex + ABNEON_BUYER_4H_CANDLES
+    ) {
       const candidate = candles4h[nextBuyerIndex]!;
       const candidateCloseAt = candidate.time + H4;
-      if (candidateCloseAt < touchCloseAt) { nextBuyerIndex++; continue; }
+      if (candidateCloseAt < touchCloseAt) {
+        nextBuyerIndex++;
+        continue;
+      }
       if (candidateCloseAt > closeAt || candidateCloseAt > input.nowMs) break;
       nextBuyerIndex++;
       const tv = await input.lucy(candidate.time, candidateCloseAt);
@@ -114,11 +155,12 @@ export async function ruleEntryOnArm(input: {
         break;
       }
       // Missing volume/history means this 4H candle cannot be classified; skip it and keep waiting.
-      waiting = tv.reason === "no_aggregated_volume" || tv.reason === "short_history"
-        ? "awaiting_buyer_data"
-        : tv.reason === "touch_bar_not_closed"
-          ? "awaiting_touch_4h_close"
-          : "waiting_for_buyer";
+      waiting =
+        tv.reason === "no_aggregated_volume" || tv.reason === "short_history"
+          ? "awaiting_buyer_data"
+          : tv.reason === "touch_bar_not_closed"
+            ? "awaiting_touch_4h_close"
+            : "waiting_for_buyer";
     }
     if (
       buyer === null &&
@@ -129,10 +171,16 @@ export async function ruleEntryOnArm(input: {
       return { status: "void", reason: "no_buyer_on_touch" };
     }
     if (!buyer || closeAt < buyer.closeAt) continue;
-    if (closeAt - lowAt > ABNEON_REACTION_WINDOW_H * H1) { waiting = "reaction_window_over"; continue; }
+    if (closeAt - lowAt > ABNEON_REACTION_WINDOW_H * H1) {
+      waiting = "reaction_window_over";
+      continue;
+    }
     if (!(c.close > c.open && c.close >= bottom)) continue;
     // Never fire on an old H1 candle after a scan gap; wait for a new eligible close instead.
-    if (c.time !== latestClosed1hTime) { waiting = "entry_not_fresh"; continue; }
+    if (c.time !== latestClosed1hTime) {
+      waiting = "entry_not_fresh";
+      continue;
+    }
     return {
       status: "entry",
       candleTime: c.time,
@@ -146,20 +194,34 @@ export async function ruleEntryOnArm(input: {
       touch: buyer.touch,
     };
   }
-  if (input.nowMs > deadline) return { status: "void", reason: "arm_window_over" };
+  if (input.nowMs > deadline)
+    return { status: "void", reason: "arm_window_over" };
   return { status: "waiting", reason: waiting };
 }
 
 /** Bottoms of the ABNeon zones above a price, nearest first (the resistances for the take). */
-export function resistancesAbove(zones: readonly { bottom: number; top: number }[], price: number): number[] {
-  return zones.map((z) => z.bottom).filter((b) => b > price).sort((a, b) => a - b);
+export function resistancesAbove(
+  zones: readonly { bottom: number; top: number }[],
+  price: number,
+): number[] {
+  return zones
+    .map((z) => z.bottom)
+    .filter((b) => b > price)
+    .sort((a, b) => a - b);
 }
 
 /** The take: the nearest resistance above the entry, or null (no zone above → the usual exit). */
-export function abneonTake(entryPrice: number, resistances: readonly number[] | null | undefined): { price: number; pct: number } | null {
+export function abneonTake(
+  entryPrice: number,
+  resistances: readonly number[] | null | undefined,
+): { price: number; pct: number } | null {
   if (!(entryPrice > 0) || !resistances?.length) return null;
-  const price = resistances.filter((r) => Number.isFinite(r) && r > entryPrice).sort((a, b) => a - b)[0];
-  return price === undefined ? null : { price, pct: Math.round(((price / entryPrice - 1) * 100) * 100) / 100 };
+  const price = resistances
+    .filter((r) => Number.isFinite(r) && r > entryPrice)
+    .sort((a, b) => a - b)[0];
+  return price === undefined
+    ? null
+    : { price, pct: Math.round((price / entryPrice - 1) * 100 * 100) / 100 };
 }
 
 // ── Readings at the entry, for sorting later by takers, delta and open interest (owner) ──
@@ -167,19 +229,41 @@ type TakerBar = { time: number; buy: number; sell: number };
 type OiBar = { time: number; close: number };
 
 /** (buy − sell) / (buy + sell) over 15m taker bars whose open is in [from, to). */
-export function takerDelta(bars: readonly TakerBar[] | null, from: number, to: number): number | null {
+export function takerDelta(
+  bars: readonly TakerBar[] | null,
+  from: number,
+  to: number,
+): number | null {
   if (!bars) return null;
-  let b = 0, s = 0, n = 0;
-  for (const x of bars) if (x.time >= from && x.time < to) { b += x.buy; s += x.sell; n++; }
-  return n && b + s > 0 ? Math.round(((b - s) / (b + s)) * 10_000) / 10_000 : null;
+  let b = 0,
+    s = 0,
+    n = 0;
+  for (const x of bars)
+    if (x.time >= from && x.time < to) {
+      b += x.buy;
+      s += x.sell;
+      n++;
+    }
+  return n && b + s > 0
+    ? Math.round(((b - s) / (b + s)) * 10_000) / 10_000
+    : null;
 }
 
 /** OI change, %, from the last OI close at or before `from` to the last at or before `to`. */
-export function oiChange(bars: readonly OiBar[] | null, from: number, to: number): number | null {
+export function oiChange(
+  bars: readonly OiBar[] | null,
+  from: number,
+  to: number,
+): number | null {
   if (!bars?.length) return null;
-  const at = (t: number) => { let v: number | null = null; for (const x of bars) if (x.time <= t) v = x.close; return v; };
-  const a = at(from), b = at(to);
-  return a && b ? Math.round(((b / a - 1) * 100) * 100) / 100 : null;
+  const at = (t: number) => {
+    let v: number | null = null;
+    for (const x of bars) if (x.time <= t) v = x.close;
+    return v;
+  };
+  const a = at(from),
+    b = at(to);
+  return a && b ? Math.round((b / a - 1) * 100 * 100) / 100 : null;
 }
 
 /**
@@ -194,9 +278,13 @@ export function entryReadings(input: {
   spotTakers: readonly TakerBar[] | null;
   oi: readonly OiBar[] | null;
 }): Record<string, number | null> {
-  const t1 = Math.floor(input.firstTouchTime / H1) * H1, tt = input.triggerCandleTime;
+  const t1 = Math.floor(input.firstTouchTime / H1) * H1,
+    tt = input.triggerCandleTime;
   const out: Record<string, number | null> = {};
-  for (const [p, bars] of [["fut", input.futTakers], ["spot", input.spotTakers]] as const) {
+  for (const [p, bars] of [
+    ["fut", input.futTakers],
+    ["spot", input.spotTakers],
+  ] as const) {
     out[`${p}_tk_pre12_delta`] = takerDelta(bars, t1 - 12 * H1, t1);
     out[`${p}_tk_win_delta`] = takerDelta(bars, t1, tt + H1);
     out[`${p}_tk_trig_delta`] = takerDelta(bars, tt, tt + H1);

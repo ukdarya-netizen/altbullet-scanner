@@ -258,18 +258,31 @@ function fmtColours(v: unknown): string | null {
       .split("")
       .map((c) => COLOUR[c] ?? c)
       .join(", ");
-  if (Array.isArray(v) && v.every((c) => typeof c === "string" && c.length === 1))
+  if (
+    Array.isArray(v) &&
+    v.every((c) => typeof c === "string" && c.length === 1)
+  )
     return (v as string[]).map((c) => COLOUR[c] ?? c).join(", ");
   return null;
 }
 
 function fmtValue(key: string, v: unknown): string | null {
   if (v === null || v === undefined || v === "") return null;
-  if ((key === "reason" || key === "r8Reason" || key === "legacyRangeReason") && typeof v === "string")
+  if (
+    (key === "reason" || key === "r8Reason" || key === "legacyRangeReason") &&
+    typeof v === "string"
+  )
     return rejectReason(v).text;
   if (key === "rejectReasons" && Array.isArray(v))
-    return v.map((x) => (typeof x === "string" ? rejectReason(x).text : String(x))).join(" · ");
-  if (key === "colour" || key === "colours" || key === "hourPair" || key === "lucy30mColour") {
+    return v
+      .map((x) => (typeof x === "string" ? rejectReason(x).text : String(x)))
+      .join(" · ");
+  if (
+    key === "colour" ||
+    key === "colours" ||
+    key === "hourPair" ||
+    key === "lucy30mColour"
+  ) {
     const c = fmtColours(v);
     if (c) return c;
   }
@@ -282,7 +295,9 @@ function fmtValue(key: string, v: unknown): string | null {
   if (typeof v === "string") return v;
   if (Array.isArray(v)) {
     const parts = v
-      .map((x) => (typeof x === "number" ? fmtNum(x) : typeof x === "string" ? x : null))
+      .map((x) =>
+        typeof x === "number" ? fmtNum(x) : typeof x === "string" ? x : null,
+      )
       .filter((x): x is string => x != null);
     return parts.length ? parts.join(" · ") : null;
   }
@@ -294,7 +309,12 @@ export interface DetailItem {
   value: string;
 }
 
-function walk(obj: Record<string, unknown>, prefix: string, out: DetailItem[], depth: number) {
+function walk(
+  obj: Record<string, unknown>,
+  prefix: string,
+  out: DetailItem[],
+  depth: number,
+) {
   for (const [k, v] of Object.entries(obj)) {
     if (SKIP.has(k) || k.includes("_")) continue;
     const label = prefix ? `${prefix} → ${LABEL[k] ?? k}` : (LABEL[k] ?? k);

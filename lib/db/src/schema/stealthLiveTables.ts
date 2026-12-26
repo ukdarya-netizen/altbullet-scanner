@@ -45,7 +45,10 @@ export const stealthLiveMinutesTable = pgTable(
     byEx: jsonb("by_ex"),
   },
   (t) => [
-    primaryKey({ name: "stealth_live_minutes_pkey", columns: [t.minuteAt, t.coin, t.market] }),
+    primaryKey({
+      name: "stealth_live_minutes_pkey",
+      columns: [t.minuteAt, t.coin, t.market],
+    }),
     index("stealth_live_minutes_at").on(t.minuteAt),
   ],
 );
@@ -64,7 +67,10 @@ export const stealthLiveBookMinutesTable = pgTable(
     extra: jsonb("extra"),
   },
   (t) => [
-    primaryKey({ name: "stealth_live_book_minutes_pkey", columns: [t.minuteAt, t.coin, t.market, t.ex] }),
+    primaryKey({
+      name: "stealth_live_book_minutes_pkey",
+      columns: [t.minuteAt, t.coin, t.market, t.ex],
+    }),
     index("stealth_live_book_minutes_at").on(t.minuteAt),
   ],
 );
@@ -81,9 +87,13 @@ export const stealthLiveDailyTable = pgTable(
     directMinuteMedian: doublePrecision("direct_minute_median"),
     directTrades: integer("direct_trades"),
     hist: jsonb("hist"),
-    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
   },
-  (t) => [primaryKey({ name: "stealth_live_daily_pkey", columns: [t.coin, t.day] })],
+  (t) => [
+    primaryKey({ name: "stealth_live_daily_pkey", columns: [t.coin, t.day] }),
+  ],
 );
 
 export const stealthLiveSignalsTable = pgTable(
@@ -94,7 +104,9 @@ export const stealthLiveSignalsTable = pgTable(
     layer: text("layer").notNull(),
     branch: text("branch").notNull(),
     minuteAt: timestamp("minute_at", { withTimezone: true }).notNull(),
-    detectedAt: timestamp("detected_at", { withTimezone: true }).notNull().defaultNow(),
+    detectedAt: timestamp("detected_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
     entryPrice: doublePrecision("entry_price").notNull(),
     metrics: jsonb("metrics").notNull(),
     status: text("status").notNull().default("open"),
@@ -104,16 +116,26 @@ export const stealthLiveSignalsTable = pgTable(
     peakAt: timestamp("peak_at", { withTimezone: true }),
     minPrice: doublePrecision("min_price"),
     minAt: timestamp("min_at", { withTimezone: true }),
-    firsts: jsonb("firsts").notNull().default(sql`'{}'::jsonb`),
+    firsts: jsonb("firsts")
+      .notNull()
+      .default(sql`'{}'::jsonb`),
     doneAt: timestamp("done_at", { withTimezone: true }),
     windowSaved: boolean("window_saved").notNull().default(false),
   },
-  (t) => [unique("stealth_live_signals_coin_layer_minute_at_key").on(t.coin, t.layer, t.minuteAt)],
+  (t) => [
+    unique("stealth_live_signals_coin_layer_minute_at_key").on(
+      t.coin,
+      t.layer,
+      t.minuteAt,
+    ),
+  ],
 );
 
 export const stealthLiveWindowsTable = pgTable("stealth_live_windows", {
   signalId: integer("signal_id").primaryKey(),
-  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  createdAt: timestamp("created_at", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
   rowsMinutes: integer("rows_minutes").notNull(),
   rowsBook: integer("rows_book").notNull(),
   data: bytea("data").notNull(),
@@ -126,10 +148,14 @@ export const stealthFlowShadowTable = pgTable(
   {
     id: serial("id").primaryKey(),
     symbol: text("symbol").notNull(),
-    firedAt: timestamp("fired_at", { withTimezone: true }).notNull().defaultNow(),
+    firedAt: timestamp("fired_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
     price: doublePrecision("price").notNull(),
     lowAt: timestamp("low_at", { withTimezone: true }),
     metrics: jsonb("metrics").notNull(),
   },
-  (t) => [unique("stealth_flow_shadow_symbol_low_at_key").on(t.symbol, t.lowAt)],
+  (t) => [
+    unique("stealth_flow_shadow_symbol_low_at_key").on(t.symbol, t.lowAt),
+  ],
 );

@@ -721,7 +721,6 @@ export const oiDailySnapshotsTable = pgTable("oi_daily_snapshots", {
 export type OiDailySnapshot = typeof oiDailySnapshotsTable.$inferSelect;
 export type InsertOiDailySnapshot = typeof oiDailySnapshotsTable.$inferInsert;
 
-
 // ── Prescan Tracker: persist cycle counts across restarts ─────────────────────
 // Key fields saved after every scan cycle so cycleCount / firstSeenAt survive
 // server rebuilds. Volatile per-cycle fields (lastOi*, lastScore, etc.) are
@@ -1395,7 +1394,6 @@ export const overheatLogTable = pgTable(
 );
 
 export type OverheatLogRow = typeof overheatLogTable.$inferSelect;
-
 
 // ── Prescan Snapshots — per-cycle metric snapshot for all prescan tokens ───────
 // One row per token per scan cycle. 14-day rolling TTL.

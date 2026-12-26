@@ -1,5 +1,8 @@
 import type { BingXKline } from "./bingx.js";
-import { IMPULSE_RUNNER_CORE_WEIGHT, IMPULSE_RUNNER_RUNNER_WEIGHT } from "./impulse-runner-policy.js";
+import {
+  IMPULSE_RUNNER_CORE_WEIGHT,
+  IMPULSE_RUNNER_RUNNER_WEIGHT,
+} from "./impulse-runner-policy.js";
 
 export const TRAILING_ANALYSIS_SINCE = "2026-08-23T00:00:00.000Z";
 export const TRAILING_ANALYSIS_GAPS = [5, 8, 10, 12, 15] as const;

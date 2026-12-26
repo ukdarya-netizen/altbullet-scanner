@@ -310,9 +310,19 @@ async function loadStealthLevelSources(
      )})
        AND stealth_detection_method IN ('range_4h_breakout', 'range_1h_breakout')
   `);
-  const r4hIds = new Map((r4h.rows as Array<Record<string, unknown>>).map((r) => [r.id, r.m]));
+  const r4hIds = new Map(
+    (r4h.rows as Array<Record<string, unknown>>).map((r) => [r.id, r.m]),
+  );
   for (const row of fresh.rows as Array<Record<string, unknown>>) {
-    if (typeof row.id === "number") sources.set(row.id, r4hIds.get(row.id) === "range_1h_breakout" ? "range_1h" : r4hIds.has(row.id) ? "range_4h" : "fresh_24h_high");
+    if (typeof row.id === "number")
+      sources.set(
+        row.id,
+        r4hIds.get(row.id) === "range_1h_breakout"
+          ? "range_1h"
+          : r4hIds.has(row.id)
+            ? "range_4h"
+            : "fresh_24h_high",
+      );
   }
   // Owner 2026-11-06: Stealth = ABNeon resistance breakout on a closed 4H / 1D candle.
   const neonLevel = await db.execute(sql`
@@ -324,7 +334,11 @@ async function loadStealthLevelSources(
        AND stealth_detection_method IN ('neon_level_4h_breakout', 'neon_level_1d_breakout')
   `);
   for (const row of neonLevel.rows as Array<Record<string, unknown>>) {
-    if (typeof row.id === "number") sources.set(row.id, row.m === "neon_level_1d_breakout" ? "neon_level_1d" : "neon_level_4h");
+    if (typeof row.id === "number")
+      sources.set(
+        row.id,
+        row.m === "neon_level_1d_breakout" ? "neon_level_1d" : "neon_level_4h",
+      );
   }
   return sources;
 }
@@ -3191,7 +3205,10 @@ router.get("/tracker/calculator", async (req, res) => {
       .from(trackedSignalsTable)
       .where(
         and(
-          inArray(trackedSignalsTable.status, CALCULATOR_CLOSED_STATUSES as any),
+          inArray(
+            trackedSignalsTable.status,
+            CALCULATOR_CLOSED_STATUSES as any,
+          ),
           statisticsSymbolIncludedSql(trackedSignalsTable.symbol),
         ),
       )) as Array<{
@@ -4830,11 +4847,21 @@ router.get("/tracker/signal-history", async (req, res) => {
           entryLiqReason: trackedSignalsTable.entryLiqReason,
           // Orderbook (old single ratio; empty from 2026-12-20) and the new book of every reachable exchange
           entryObRatio: trackedSignalsTable.entryObRatio,
-          entryBookAsks2PctCap: sql<number | null>`(${trackedSignalsTable.decisionMetrics}->'orderBook'->'total'->'asksPctCap'->>'2')::float8`,
-          entryBookBids2PctCap: sql<number | null>`(${trackedSignalsTable.decisionMetrics}->'orderBook'->'total'->'bidsPctCap'->>'2')::float8`,
-          entryBookAsks2Min: sql<number | null>`(${trackedSignalsTable.decisionMetrics}->'orderBook'->'total'->'asksMinutes'->>'2')::float8`,
-          entryBookBids2Min: sql<number | null>`(${trackedSignalsTable.decisionMetrics}->'orderBook'->'total'->'bidsMinutes'->>'2')::float8`,
-          entryBookSources: sql<number | null>`jsonb_array_length(COALESCE(${trackedSignalsTable.decisionMetrics}->'orderBook'->'sources', '[]'::jsonb))`,
+          entryBookAsks2PctCap: sql<
+            number | null
+          >`(${trackedSignalsTable.decisionMetrics}->'orderBook'->'total'->'asksPctCap'->>'2')::float8`,
+          entryBookBids2PctCap: sql<
+            number | null
+          >`(${trackedSignalsTable.decisionMetrics}->'orderBook'->'total'->'bidsPctCap'->>'2')::float8`,
+          entryBookAsks2Min: sql<
+            number | null
+          >`(${trackedSignalsTable.decisionMetrics}->'orderBook'->'total'->'asksMinutes'->>'2')::float8`,
+          entryBookBids2Min: sql<
+            number | null
+          >`(${trackedSignalsTable.decisionMetrics}->'orderBook'->'total'->'bidsMinutes'->>'2')::float8`,
+          entryBookSources: sql<
+            number | null
+          >`jsonb_array_length(COALESCE(${trackedSignalsTable.decisionMetrics}->'orderBook'->'sources', '[]'::jsonb))`,
           // Volume context for bid wall % calculation (joined from signals table)
           entryFutVol24h: signalsTable.volume24h,
           // ── Exit metrics: снапшот в момент закрытия (2026-07-30) ──────────
@@ -5476,8 +5503,12 @@ router.get("/tracker/altbullet-indicator-relations", async (req, res) => {
         orderBookBidUsd: trackedSignalsTable.entryObBids,
         orderBookAskUsd: trackedSignalsTable.entryObAsks,
         orderBookRatio: trackedSignalsTable.entryObRatio,
-        bookAsks2PctCap: sql<number | null>`(${trackedSignalsTable.decisionMetrics}->'orderBook'->'total'->'asksPctCap'->>'2')::float8`,
-        bookBids2PctCap: sql<number | null>`(${trackedSignalsTable.decisionMetrics}->'orderBook'->'total'->'bidsPctCap'->>'2')::float8`,
+        bookAsks2PctCap: sql<
+          number | null
+        >`(${trackedSignalsTable.decisionMetrics}->'orderBook'->'total'->'asksPctCap'->>'2')::float8`,
+        bookBids2PctCap: sql<
+          number | null
+        >`(${trackedSignalsTable.decisionMetrics}->'orderBook'->'total'->'bidsPctCap'->>'2')::float8`,
         spotVolume24h: trackedSignalsTable.entrySpotVol24h,
         spotVolumeMarketCapPct: trackedSignalsTable.entrySpotMcapPct,
         marketCapUsd: trackedSignalsTable.marketCapUsd,
@@ -5683,8 +5714,18 @@ router.get("/tracker/altbullet-indicator-relations", async (req, res) => {
           "ratio",
           "entryObRatio",
         ],
-        ["bookAsks2PctCap", numeric(row.bookAsks2PctCap), "% of market cap", "decision_metrics.orderBook.total.asksPctCap.2"],
-        ["bookBids2PctCap", numeric(row.bookBids2PctCap), "% of market cap", "decision_metrics.orderBook.total.bidsPctCap.2"],
+        [
+          "bookAsks2PctCap",
+          numeric(row.bookAsks2PctCap),
+          "% of market cap",
+          "decision_metrics.orderBook.total.asksPctCap.2",
+        ],
+        [
+          "bookBids2PctCap",
+          numeric(row.bookBids2PctCap),
+          "% of market cap",
+          "decision_metrics.orderBook.total.bidsPctCap.2",
+        ],
         ["spotVolume24h", numeric(row.spotVolume24h), "USD", "entrySpotVol24h"],
         [
           "spotVolumeMarketCapPct",
@@ -6551,11 +6592,22 @@ router.get("/admin/backtest-spot-mcap", requireAdminToken, async (req, res) => {
 // notes (*_observed) are never rejections.
 const likeEscape = (v: string) => v.replace(/[\\%_]/g, (m) => `\\${m}`);
 function pdbLiveReasonSql(onlyPattern?: string) {
-  const parts = PDB_CATALOG.filter((d) => !onlyPattern || d.key === onlyPattern).map((d) => {
+  const parts = PDB_CATALOG.filter(
+    (d) => !onlyPattern || d.key === onlyPattern,
+  ).map((d) => {
     const { exact, prefixes } = pdbCatalogCodes(d.key);
     const conds = [
-      ...(exact.length ? [sql`decision_reason IN (${sql.join(exact.map((e) => sql`${e}`), sql`, `)})`] : []),
-      ...prefixes.map((pr) => sql`decision_reason LIKE ${likeEscape(pr) + "%"}`),
+      ...(exact.length
+        ? [
+            sql`decision_reason IN (${sql.join(
+              exact.map((e) => sql`${e}`),
+              sql`, `,
+            )})`,
+          ]
+        : []),
+      ...prefixes.map(
+        (pr) => sql`decision_reason LIKE ${likeEscape(pr) + "%"}`,
+      ),
       sql`decision_at >= ${new Date(PDB_SERVER_STARTED_AT)}`,
     ];
     return sql`(pattern_key = ${d.key} AND (${sql.join(conds, sql` OR `)}))`;
@@ -6585,7 +6637,8 @@ router.get(
             .replace(/[^A-Z0-9_-]/g, "")
         : "";
     // Owner 2026-12-06: one catalog reason (exact, or every reason under a prefix code).
-    const reasonCode = typeof req.query.reason === "string" ? req.query.reason.trim() : "";
+    const reasonCode =
+      typeof req.query.reason === "string" ? req.query.reason.trim() : "";
     const reasonIsPrefix = req.query.prefix === "1";
     try {
       // Source: pattern_decision_snapshots (covers every active pattern incl.
@@ -6680,7 +6733,9 @@ router.get(
   requireAdminToken,
   async (req, res) => {
     const rawHours = Number(req.query.hours ?? 24);
-    const hours = Number.isFinite(rawHours) ? Math.min(Math.max(rawHours, 1), 168) : 24;
+    const hours = Number.isFinite(rawHours)
+      ? Math.min(Math.max(rawHours, 1), 168)
+      : 24;
     try {
       const counts = await db.execute(sql`
         SELECT pattern_key, decision_kind, decision_reason,
@@ -6697,35 +6752,81 @@ router.get(
         SELECT sentiment_key, count(*)::int AS n, count(DISTINCT symbol)::int AS symbols
           FROM tracked_signals
          WHERE detected_at > now() - (${hours} * interval '1 hour')
-           AND sentiment_key IN (${sql.join(PDB_LIVE_PATTERN_KEYS.map((k) => sql`${k}`), sql`, `)})
+           AND sentiment_key IN (${sql.join(
+             PDB_LIVE_PATTERN_KEYS.map((k) => sql`${k}`),
+             sql`, `,
+           )})
            AND status::text <> 'reclassified'
            AND ${statisticsSymbolIncludedSql(sql`symbol`)}
          GROUP BY 1
       `);
       const firedBy = new Map(
         fired.rows.map((r) => {
-          const row = r as { sentiment_key: string; n: number; symbols: number };
-          return [row.sentiment_key, { n: Number(row.n), symbols: Number(row.symbols) }] as const;
+          const row = r as {
+            sentiment_key: string;
+            n: number;
+            symbols: number;
+          };
+          return [
+            row.sentiment_key,
+            { n: Number(row.n), symbols: Number(row.symbols) },
+          ] as const;
         }),
       );
-      type Cell = { n: number; symbols: number; lastAt: string | null; variants: Record<string, number> };
+      type Cell = {
+        n: number;
+        symbols: number;
+        lastAt: string | null;
+        variants: Record<string, number>;
+      };
       const byCode = new Map<string, Cell>();
-      const unknown: { pattern: string; reason: string; kind: string; n: number; symbols: number; lastAt: string | null }[] = [];
+      const unknown: {
+        pattern: string;
+        reason: string;
+        kind: string;
+        n: number;
+        symbols: number;
+        lastAt: string | null;
+      }[] = [];
       for (const r of counts.rows) {
-        const row = r as { pattern_key: string; decision_kind: string; decision_reason: string; n: number; symbols: number; last_at: unknown };
-        const lastAt = row.last_at ? new Date(String(row.last_at)).toISOString() : null;
+        const row = r as {
+          pattern_key: string;
+          decision_kind: string;
+          decision_reason: string;
+          n: number;
+          symbols: number;
+          last_at: unknown;
+        };
+        const lastAt = row.last_at
+          ? new Date(String(row.last_at)).toISOString()
+          : null;
         const code = pdbCatalogCode(row.pattern_key, row.decision_reason);
         if (!code) {
-          unknown.push({ pattern: row.pattern_key, reason: row.decision_reason, kind: row.decision_kind, n: Number(row.n), symbols: Number(row.symbols), lastAt });
+          unknown.push({
+            pattern: row.pattern_key,
+            reason: row.decision_reason,
+            kind: row.decision_kind,
+            n: Number(row.n),
+            symbols: Number(row.symbols),
+            lastAt,
+          });
           continue;
         }
         const key = `${row.pattern_key}|${code}`;
-        const cell = byCode.get(key) ?? { n: 0, symbols: 0, lastAt: null, variants: {} };
+        const cell = byCode.get(key) ?? {
+          n: 0,
+          symbols: 0,
+          lastAt: null,
+          variants: {},
+        };
         cell.n += Number(row.n);
         // distinct coins per exact reason; for prefix codes this sums variants (a coin may be counted twice)
         cell.symbols += Number(row.symbols);
-        if (row.decision_reason !== code) cell.variants[row.decision_reason] = (cell.variants[row.decision_reason] ?? 0) + Number(row.n);
-        if (lastAt && (!cell.lastAt || lastAt > cell.lastAt)) cell.lastAt = lastAt;
+        if (row.decision_reason !== code)
+          cell.variants[row.decision_reason] =
+            (cell.variants[row.decision_reason] ?? 0) + Number(row.n);
+        if (lastAt && (!cell.lastAt || lastAt > cell.lastAt))
+          cell.lastAt = lastAt;
         byCode.set(key, cell);
       }
       const since = Date.now() - hours * 3_600_000;
@@ -6746,7 +6847,9 @@ router.get(
                 kind: x.kind ?? "rejected",
                 n: ibChecked - ibPriced,
                 symbols: null,
-                lastAt: ibStats.length ? new Date(ibStats[ibStats.length - 1]!.hourEnd).toISOString() : null,
+                lastAt: ibStats.length
+                  ? new Date(ibStats[ibStats.length - 1]!.hourEnd).toISOString()
+                  : null,
                 variants: {},
                 note: ibStats.length
                   ? `${ibStats.length} проверок (1ч и 30м): проверено ${ibChecked} монето-свечей, ценовую часть прошли ${ibPriced}`
@@ -6768,7 +6871,11 @@ router.get(
         })),
         unknown: unknown.filter((u) => u.pattern === d.key),
       }));
-      res.json({ hours, serverStartedAt: new Date(PDB_SERVER_STARTED_AT).toISOString(), patterns });
+      res.json({
+        hours,
+        serverStartedAt: new Date(PDB_SERVER_STARTED_AT).toISOString(),
+        patterns,
+      });
     } catch (err) {
       req.log.error({ err }, "pattern-debug/live error");
       res.status(500).json({ error: String(err) });

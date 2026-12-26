@@ -32,8 +32,6 @@ export const LC_FILTER_EXCLUDED_SIGNAL_IDS: readonly number[] = [
   2271, 2272, 2273, 2274, 2275, 2276, 2277, 2278, 2279, 2280,
 ];
 
-const SET = new Set<number>(LC_FILTER_EXCLUDED_SIGNAL_IDS);
-
 import { sql, type SQL } from "drizzle-orm";
 
 /** SQL predicate that is true for rows kept in statistics. */

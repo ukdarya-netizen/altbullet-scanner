@@ -53,7 +53,8 @@ export function useRangeBreakoutCandidates() {
   });
 }
 
-const fmtPx = (v: number | null) => (v === null || !Number.isFinite(v) ? "—" : Number(v.toPrecision(6)).toString());
+const fmtPx = (v: number | null) =>
+  v === null || !Number.isFinite(v) ? "—" : Number(v.toPrecision(6)).toString();
 
 export default function RangeBreakoutTab({ filterQ }: { filterQ: string }) {
   const { data, isLoading, error } = useRangeBreakoutCandidates();
@@ -62,7 +63,8 @@ export default function RangeBreakoutTab({ filterQ }: { filterQ: string }) {
     .filter((c) => !q || c.symbol.toLowerCase().includes(q))
     .sort(
       (a, b) =>
-        (a.status === "broken_out" ? 0 : 1) - (b.status === "broken_out" ? 0 : 1) ||
+        (a.status === "broken_out" ? 0 : 1) -
+          (b.status === "broken_out" ? 0 : 1) ||
         (a.status === "broken_out"
           ? Date.parse(b.firstCrossAt ?? "") - Date.parse(a.firstCrossAt ?? "")
           : (a.distancePct ?? 99) - (b.distancePct ?? 99)),
@@ -86,14 +88,17 @@ export default function RangeBreakoutTab({ filterQ }: { filterQ: string }) {
   return (
     <div className="overflow-x-auto">
       <div className="px-3 py-2 text-[11px] text-muted-foreground">
-        Кандидаты на пробой: монеты, которые подошли к сильному уровню сопротивления.
+        Кандидаты на пробой: монеты, которые подошли к сильному уровню
+        сопротивления.
       </div>
       <table className="w-full text-xs">
         <thead>
           <tr className="text-left text-muted-foreground border-b border-border">
             <th className="px-3 py-2">Тикер</th>
             <th className="px-3 py-2">Статус</th>
-            <th className="px-3 py-2 text-right">Зона сопротивления (низ – верх)</th>
+            <th className="px-3 py-2 text-right">
+              Зона сопротивления (низ – верх)
+            </th>
             <th className="px-3 py-2 text-right">До верха зоны</th>
             <th className="px-3 py-2 text-right">Цена при обнаружении</th>
             <th className="px-3 py-2 text-right">Текущая цена</th>
@@ -125,7 +130,9 @@ export default function RangeBreakoutTab({ filterQ }: { filterQ: string }) {
               <td className="px-3 py-2.5 text-right font-mono">
                 {fmtPx(c.levelBottom)} – {fmtPx(c.level)}
                 {c.levelPivots != null && (
-                  <span className="ml-1 text-muted-foreground">({c.levelPivots} пив.)</span>
+                  <span className="ml-1 text-muted-foreground">
+                    ({c.levelPivots} пив.)
+                  </span>
                 )}
               </td>
               <td className="px-3 py-2.5 text-right font-mono">
@@ -135,7 +142,9 @@ export default function RangeBreakoutTab({ filterQ }: { filterQ: string }) {
                     ? "выше"
                     : `${c.distancePct.toFixed(2)}%`}
               </td>
-              <td className="px-3 py-2.5 text-right font-mono">{fmtPx(c.detectionPrice)}</td>
+              <td className="px-3 py-2.5 text-right font-mono">
+                {fmtPx(c.detectionPrice)}
+              </td>
               <td className="px-3 py-2.5 text-right font-mono">
                 {fmtPx(c.currentPrice)}
                 {c.changePct !== null && (

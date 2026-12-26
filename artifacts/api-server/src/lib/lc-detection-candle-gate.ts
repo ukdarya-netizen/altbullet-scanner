@@ -106,7 +106,10 @@ export function evaluateLcDetectionCandleGate(
   for (const k of candles ?? []) byTime.set(k.time, k);
   // The detection candle itself and the one after it are required; earlier ones may be missing on a
   // freshly listed coin.
-  if (!validCandle(byTime.get(start)) || !validCandle(byTime.get(start + M15))) {
+  if (
+    !validCandle(byTime.get(start)) ||
+    !validCandle(byTime.get(start + M15))
+  ) {
     return unavailable;
   }
   let cascade: LcDetectionCandle | null = null;
@@ -123,22 +126,41 @@ export function evaluateLcDetectionCandleGate(
   if (!cascade) return unavailable;
   const rangePct = cascadeRange;
   const lowerWickPct =
-    ((Math.min(cascade.open, cascade.close) - cascade.low) / cascade.open) * 100;
+    ((Math.min(cascade.open, cascade.close) - cascade.low) / cascade.open) *
+    100;
   const bodyPct = ((cascade.close - cascade.open) / cascade.open) * 100;
-  const base = { rangePct, lowerWickPct, bodyPct, cascadeCandleTime: cascade.time };
+  const base = {
+    rangePct,
+    lowerWickPct,
+    bodyPct,
+    cascadeCandleTime: cascade.time,
+  };
   if (rangePct < LC_MIN_DETECTION_CANDLE_RANGE_PCT) {
-    return { pass: false, reason: "detection_candle_too_small", ...base, reboundBodyPct: null };
+    return {
+      pass: false,
+      reason: "detection_candle_too_small",
+      ...base,
+      reboundBodyPct: null,
+    };
   }
   // Owner 2026-12-05: the «next candle must not keep falling» rule is removed — with the white hour the candles
   // falling −1…−3% after the cascade were the best trades (20 signals, +10.6%, 0 stops). The next candle's body is
   // only recorded when it has closed.
   const reboundTime = cascade.time + M15;
-  const rebound = reboundTime + M15 <= now ? byTime.get(reboundTime) : undefined;
-  const reboundBodyPct = validCandle(rebound) ? ((rebound.close - rebound.open) / rebound.open) * 100 : null;
+  const rebound =
+    reboundTime + M15 <= now ? byTime.get(reboundTime) : undefined;
+  const reboundBodyPct = validCandle(rebound)
+    ? ((rebound.close - rebound.open) / rebound.open) * 100
+    : null;
   // Entry after the cascade window and the white-hour close; a late fire is a different trade (terminal).
   const readyAt = Math.max(windowClose, notBefore);
   if (now > readyAt + LC_DETECTION_ENTRY_WINDOW_MS) {
-    return { pass: false, reason: "detection_candle_entry_window_passed", ...base, reboundBodyPct };
+    return {
+      pass: false,
+      reason: "detection_candle_entry_window_passed",
+      ...base,
+      reboundBodyPct,
+    };
   }
   return { pass: true, ...base, reboundBodyPct };
 }

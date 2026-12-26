@@ -17,7 +17,6 @@ import {
 
 // ─── helpers ──────────────────────────────────────────────────────────────────
 
-
 function fmtMs(ms: number | null | undefined): string {
   if (ms == null) return "—";
   if (ms < 1000) return `${ms}ms`;
@@ -73,12 +72,6 @@ function statusLabel(level: StatusLevel): string {
   if (level === "crit") return "CRIT";
   return "—";
 }
-
-
-
-
-
-
 
 function deliveryStatusLabel(status: string): string {
   const labels: Record<string, string> = {
@@ -662,7 +655,9 @@ function SecurityBlock({ security, now }: { security: any; now: number }) {
     return (
       <div className="bg-card border border-border p-4">
         <SectionTitle>Безопасность</SectionTitle>
-        <div className="text-xs text-zinc-500 font-mono py-4 text-center">нет данных</div>
+        <div className="text-xs text-zinc-500 font-mono py-4 text-center">
+          нет данных
+        </div>
       </div>
     );
   }
@@ -677,10 +672,15 @@ function SecurityBlock({ security, now }: { security: any; now: number }) {
       <Row
         label="Статус"
         level={level}
-        value={level === "ok" ? "OK" : level === "warn" ? "ВНИМАНИЕ" : "ТРЕВОГА"}
+        value={
+          level === "ok" ? "OK" : level === "warn" ? "ВНИМАНИЕ" : "ТРЕВОГА"
+        }
       />
       {(security.reasons ?? []).map((r: string, i: number) => (
-        <div key={i} className={`text-[10px] font-mono py-0.5 ${statusColor(level)}`}>
+        <div
+          key={i}
+          className={`text-[10px] font-mono py-0.5 ${statusColor(level)}`}
+        >
           • {r}
         </div>
       ))}
@@ -690,9 +690,13 @@ function SecurityBlock({ security, now }: { security: any; now: number }) {
         value={security.sessionSecretSet ? "задан" : "НЕ ЗАДАН"}
       />
       <Row label="Отклонено за 1 ч" value={security.counts1h ?? 0} />
-      <div className="text-[10px] text-zinc-600 font-mono mt-2 mb-1">за 24 ч</div>
+      <div className="text-[10px] text-zinc-600 font-mono mt-2 mb-1">
+        за 24 ч
+      </div>
       {(security.counts24h ?? []).length === 0 ? (
-        <div className="text-xs text-green-400 font-mono py-1">отклонённых запросов нет</div>
+        <div className="text-xs text-green-400 font-mono py-1">
+          отклонённых запросов нет
+        </div>
       ) : (
         (security.counts24h ?? []).map((c: any) => (
           <Row key={c.kind} label={c.label} value={c.count} />
@@ -700,9 +704,14 @@ function SecurityBlock({ security, now }: { security: any; now: number }) {
       )}
       {(security.topIps24h ?? []).length > 0 && (
         <>
-          <div className="text-[10px] text-zinc-600 font-mono mt-2 mb-1">IP за 24 ч (больше всего отказов)</div>
+          <div className="text-[10px] text-zinc-600 font-mono mt-2 mb-1">
+            IP за 24 ч (больше всего отказов)
+          </div>
           {(security.topIps24h ?? []).map((ip: any) => (
-            <div key={ip.ip} className="flex items-center justify-between py-1 border-b border-border/40 last:border-0 text-[10px] font-mono">
+            <div
+              key={ip.ip}
+              className="flex items-center justify-between py-1 border-b border-border/40 last:border-0 text-[10px] font-mono"
+            >
               <span className="text-foreground">{ip.ip}</span>
               <span className="text-zinc-500">
                 {ip.count} · {ago(ip.lastAt)}
@@ -713,7 +722,9 @@ function SecurityBlock({ security, now }: { security: any; now: number }) {
       )}
       {(security.lastEvents ?? []).length > 0 && (
         <>
-          <div className="text-[10px] text-zinc-600 font-mono mt-2 mb-1">последние события</div>
+          <div className="text-[10px] text-zinc-600 font-mono mt-2 mb-1">
+            последние события
+          </div>
           {(security.lastEvents ?? []).slice(0, 5).map((e: any, i: number) => (
             <div key={i} className="text-[10px] font-mono text-zinc-500 py-0.5">
               {new Date(e.at).toLocaleTimeString("ru-RU")} · {e.label} · {e.ip}
@@ -723,7 +734,9 @@ function SecurityBlock({ security, now }: { security: any; now: number }) {
         </>
       )}
       <div className="text-[10px] text-zinc-600 font-mono mt-2">
-        с запуска сервера {new Date(security.sinceStart).toLocaleString("ru-RU")} · счётчики обнуляются при деплое
+        с запуска сервера{" "}
+        {new Date(security.sinceStart).toLocaleString("ru-RU")} · счётчики
+        обнуляются при деплое
       </div>
     </div>
   );

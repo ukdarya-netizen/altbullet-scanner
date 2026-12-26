@@ -479,11 +479,24 @@ export async function getCoinglassOiHistory30m(
   for (const cgSym of cgSymbolCandidates(toBaseSymbol(symbol))) {
     const attempt = await runWithoutMemo(() =>
       fetchOiOhlcHistory(cgSym, apiKey, undefined, priority, "30m", limit),
-    ).catch((): FetchOiHistoryResult => ({ candles: null, timedOut: false, retryable: false, reason: "transport" }));
+    ).catch(
+      (): FetchOiHistoryResult => ({
+        candles: null,
+        timedOut: false,
+        retryable: false,
+        reason: "transport",
+      }),
+    );
     if (!attempt.candles) continue;
     return [...attempt.candles]
-      .map((c) => ({ time: Number(c.time) < 1e12 ? Number(c.time) * 1000 : Number(c.time), close: typeof c.close === "string" ? parseFloat(c.close) : c.close }))
-      .filter((c) => Number.isFinite(c.time) && Number.isFinite(c.close) && c.close > 0)
+      .map((c) => ({
+        time: Number(c.time) < 1e12 ? Number(c.time) * 1000 : Number(c.time),
+        close: typeof c.close === "string" ? parseFloat(c.close) : c.close,
+      }))
+      .filter(
+        (c) =>
+          Number.isFinite(c.time) && Number.isFinite(c.close) && c.close > 0,
+      )
       .sort((a, b) => a.time - b.time);
   }
   return null;

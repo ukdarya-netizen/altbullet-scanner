@@ -12,7 +12,13 @@ const PATTERN_COLORS: Record<string, string> = {
   impulse_buy: "bg-cyan-500/15 text-cyan-200 border-cyan-500/30",
 };
 
-export function SentimentBadge({ sentimentKey, entrySource }: { sentimentKey: string; entrySource?: string | null }) {
+export function SentimentBadge({
+  sentimentKey,
+  entrySource,
+}: {
+  sentimentKey: string;
+  entrySource?: string | null;
+}) {
   const className =
     PATTERN_COLORS[sentimentKey] ??
     "bg-muted/30 text-muted-foreground border-border";

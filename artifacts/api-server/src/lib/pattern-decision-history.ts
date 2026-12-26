@@ -1494,7 +1494,10 @@ export async function backfillPatternDecisionTrajectories(): Promise<number> {
     claimed = await claimPatternDecisionTrajectories();
   } catch (err) {
     claimRestUntil = Date.now() + 30 * 60_000;
-    logger.warn({ err }, "pattern decisions: trajectory claim timed out — backfill paused 30 min");
+    logger.warn(
+      { err },
+      "pattern decisions: trajectory claim timed out — backfill paused 30 min",
+    );
     return 0;
   }
   const { claimToken, candidates } = claimed;
@@ -1662,10 +1665,14 @@ export async function classifyUnfillablePatternDecisionTrajectories(): Promise<{
         OR d.trajectory_claim_expires_at <= now()
       )
   `);
-      if ((missing.rowCount ?? 0) === 0) classifyRestUntil.missing = Date.now() + 24 * 3_600_000;
+      if ((missing.rowCount ?? 0) === 0)
+        classifyRestUntil.missing = Date.now() + 24 * 3_600_000;
     } catch (err) {
       classifyRestUntil.missing = Date.now() + 24 * 3_600_000;
-      logger.warn({ err }, "pattern decisions: missing-entry classification timed out — resting 24 h");
+      logger.warn(
+        { err },
+        "pattern decisions: missing-entry classification timed out — resting 24 h",
+      );
     }
   }
 
@@ -1698,10 +1705,14 @@ export async function classifyUnfillablePatternDecisionTrajectories(): Promise<{
     FROM candidates c
     WHERE d.id = c.id
   `);
-      if ((lowValue.rowCount ?? 0) === 0) lowValueRequeueRestUntil = Date.now() + 24 * 3_600_000;
+      if ((lowValue.rowCount ?? 0) === 0)
+        lowValueRequeueRestUntil = Date.now() + 24 * 3_600_000;
     } catch (err) {
       lowValueRequeueRestUntil = Date.now() + 24 * 3_600_000;
-      logger.warn({ err }, "pattern decisions: low-value re-queue timed out — resting 24 h (other steps continue)");
+      logger.warn(
+        { err },
+        "pattern decisions: low-value re-queue timed out — resting 24 h (other steps continue)",
+      );
     }
   }
 
@@ -1736,10 +1747,14 @@ export async function classifyUnfillablePatternDecisionTrajectories(): Promise<{
         OR d.trajectory_claim_expires_at <= now()
       )
   `);
-      if ((retired.rowCount ?? 0) === 0) classifyRestUntil.retired = Date.now() + 24 * 3_600_000;
+      if ((retired.rowCount ?? 0) === 0)
+        classifyRestUntil.retired = Date.now() + 24 * 3_600_000;
     } catch (err) {
       classifyRestUntil.retired = Date.now() + 24 * 3_600_000;
-      logger.warn({ err }, "pattern decisions: retired-pattern classification timed out — resting 24 h");
+      logger.warn(
+        { err },
+        "pattern decisions: retired-pattern classification timed out — resting 24 h",
+      );
     }
   }
 

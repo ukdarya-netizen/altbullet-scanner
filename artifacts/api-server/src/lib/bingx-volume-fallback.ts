@@ -11,7 +11,15 @@
  */
 import { getKlines } from "./bingx.js";
 
-export const BINGX_VOLUME_BASES = new Set(["NIULAI", "GATO", "JACKET", "CITREA", "NIUBI", "DACITYCOIN", "AEONBSC"]);
+export const BINGX_VOLUME_BASES = new Set([
+  "NIULAI",
+  "GATO",
+  "JACKET",
+  "CITREA",
+  "NIUBI",
+  "DACITYCOIN",
+  "AEONBSC",
+]);
 const NO_DATA_MS = 24 * 3_600_000;
 const BINGX_MAX_LIMIT = 1440;
 const noDataUntil = new Map<string, number>();
@@ -38,10 +46,22 @@ export async function bingxVolumeCandles(
   interval: "15m" | "30m" | "1h" | "4h" | "1d",
   limit: number,
 ): Promise<{ time: number; volumeUsd: number }[] | null> {
-  const rows = await getKlines(pairOf(symbol), interval, Math.min(BINGX_MAX_LIMIT, Math.max(1, Math.round(limit)))).catch(() => null);
+  const rows = await getKlines(
+    pairOf(symbol),
+    interval,
+    Math.min(BINGX_MAX_LIMIT, Math.max(1, Math.round(limit))),
+  ).catch(() => null);
   if (!rows?.length) return null;
   const out = rows
-    .map((k) => ({ time: Number(k.time), volumeUsd: Number(k.volume) * Number(k.close) }))
-    .filter((r) => Number.isFinite(r.time) && Number.isFinite(r.volumeUsd) && r.volumeUsd >= 0);
+    .map((k) => ({
+      time: Number(k.time),
+      volumeUsd: Number(k.volume) * Number(k.close),
+    }))
+    .filter(
+      (r) =>
+        Number.isFinite(r.time) &&
+        Number.isFinite(r.volumeUsd) &&
+        r.volumeUsd >= 0,
+    );
   return out.length ? out : null;
 }

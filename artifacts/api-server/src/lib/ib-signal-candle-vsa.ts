@@ -28,10 +28,16 @@ export const IB_CLIMAX_COLOURS: ReadonlySet<string> = new Set(["O", "M", "W"]);
 export const IB_MIN_VOL_AVG120 = 0.95;
 
 /** 30m volume of the candle opening at `start`: both 15m halves required (spot halves → 0 when missing). */
-function bar30(fut15: ReadonlyMap<number, number>, spot15: ReadonlyMap<number, number> | null, start: number): number | null {
-  const a = fut15.get(start), b = fut15.get(start + M15);
+function bar30(
+  fut15: ReadonlyMap<number, number>,
+  spot15: ReadonlyMap<number, number> | null,
+  start: number,
+): number | null {
+  const a = fut15.get(start),
+    b = fut15.get(start + M15);
   if (a == null || b == null) return null;
-  const sa = spot15?.get(start), sb = spot15?.get(start + M15);
+  const sa = spot15?.get(start),
+    sb = spot15?.get(start + M15);
   const spot = sa != null && sb != null ? sa + sb : 0;
   return a + b + spot;
 }
@@ -45,12 +51,21 @@ export function lucyVsa30m(
   const vol: number[] = [];
   for (let k = LUCY_LONG_BARS - 1; k >= 0; k--) {
     const v = bar30(fut15, spot15, candleStart - k * M30);
-    if (v === null) return { colour: null, volAvg120: null, reason: "short_aggregated_history" };
+    if (v === null)
+      return {
+        colour: null,
+        volAvg120: null,
+        reason: "short_aggregated_history",
+      };
     vol.push(v);
   }
   const mean = vol.reduce((sum, value) => sum + value, 0) / vol.length;
   if (!Number.isFinite(mean) || mean <= 0) {
-    return { colour: null, volAvg120: null, reason: "zero_aggregated_volume_baseline" };
+    return {
+      colour: null,
+      volAvg120: null,
+      reason: "zero_aggregated_volume_baseline",
+    };
   }
   return {
     colour: lucyColour(vol, vol.length - 1),
@@ -87,23 +102,48 @@ export function ibSignalCandleVsaFromAggregatedVolume(
     colour: reading.colour,
     climax: IB_CLIMAX_COLOURS.has(reading.colour),
     volAvg120: reading.volAvg120,
-    lowVolume: reading.volAvg120 !== null && reading.volAvg120 < IB_MIN_VOL_AVG120,
+    lowVolume:
+      reading.volAvg120 !== null && reading.volAvg120 < IB_MIN_VOL_AVG120,
     reason: null,
   };
 }
 
 /** Reads the colour for the IB gate; fetches 15m aggregated futures and spot (cached closed bars for futures). */
-export async function ibSignalCandleVsa(symbol: string, candleStart: number, nowMs = Date.now()): Promise<IbCandleVsa> {
+export async function ibSignalCandleVsa(
+  symbol: string,
+  candleStart: number,
+  nowMs = Date.now(),
+): Promise<IbCandleVsa> {
   if (nowMs < candleStart + M30 + IB_VSA_SETTLE_MS) {
-    return { colour: null, climax: false, volAvg120: null, lowVolume: false, reason: "volume_not_settled" };
+    return {
+      colour: null,
+      climax: false,
+      volAvg120: null,
+      lowVolume: false,
+      reason: "volume_not_settled",
+    };
   }
   const bars = LUCY_LONG_BARS * 2 + 8;
   const [fut, spot] = await Promise.all([
-    getAggFuturesVolumeByInterval(symbol, "15m", bars, nowMs, "high", 15_000, true).catch(() => null),
+    getAggFuturesVolumeByInterval(
+      symbol,
+      "15m",
+      bars,
+      nowMs,
+      "high",
+      15_000,
+      true,
+    ).catch(() => null),
     getAggSpotVolumeByInterval(symbol, "15m", bars).catch(() => null),
   ]);
   if (!fut) {
-    return { colour: null, climax: false, volAvg120: null, lowVolume: false, reason: "no_aggregated_futures_volume" };
+    return {
+      colour: null,
+      climax: false,
+      volAvg120: null,
+      lowVolume: false,
+      reason: "no_aggregated_futures_volume",
+    };
   }
   return ibSignalCandleVsaFromAggregatedVolume(fut, spot, candleStart);
 }

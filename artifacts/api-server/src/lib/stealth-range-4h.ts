@@ -22,7 +22,6 @@
  * 1R below the peak; 72h.
  */
 import {
-  
   detectAutoRangePine1h,
   type AutoRangeCandle,
 } from "./auto-range-pine.js";

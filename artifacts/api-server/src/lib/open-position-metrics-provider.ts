@@ -120,7 +120,11 @@ export class ProductionPositionMetricProvider implements PositionMetricProvider 
         runBounded(uniqueSymbols, (symbol) => getTakerFlowCached(symbol)),
         runBounded(uniqueSymbols, (symbol) => getSpotTakerFlow(symbol, 4)),
         runBounded(uniqueSymbols, (symbol) => getTokenWhaleIndex(symbol)),
-        runBounded(uniqueSymbols, (symbol) => getBookSnapshot(symbol, 3_000, { coinglass: false }).quick),
+        runBounded(
+          uniqueSymbols,
+          (symbol) =>
+            getBookSnapshot(symbol, 3_000, { coinglass: false }).quick,
+        ),
       ]);
 
     for (const symbol of uniqueSymbols) {

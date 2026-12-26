@@ -27,7 +27,13 @@ export const LOW_BOUNCE_MAX_ABOVE_LOW = 0.25;
 const NOT_GREY = new Set(["A", "Y", "O", "M", "W"]);
 const BRIGHT = new Set(["O", "M", "W"]);
 
-type Bar = { time: number; open: number; high: number; low: number; close: number };
+type Bar = {
+  time: number;
+  open: number;
+  high: number;
+  low: number;
+  close: number;
+};
 
 export type LowBounce = {
   lowTime: number;
@@ -66,7 +72,9 @@ export function lowBouncePriceCandidate(candles4h: readonly Bar[]): boolean {
   if (t < 0) return false;
   const li = lowCandleFor(candles4h, t);
   if (li < 0 || !isTrigger(candles4h, li, t)) return false;
-  return candles4h[t]!.close <= candles4h[li]!.low * (1 + LOW_BOUNCE_MAX_ABOVE_LOW);
+  return (
+    candles4h[t]!.close <= candles4h[li]!.low * (1 + LOW_BOUNCE_MAX_ABOVE_LOW)
+  );
 }
 
 /**
@@ -88,8 +96,13 @@ export function findLowBounce(input: {
     if (k - (LUCY_LONG_BARS - 1) < 0) return null;
     const vol: number[] = [];
     for (let q = k - (LUCY_LONG_BARS - 1); q <= k; q++) {
-      if (q > k - (LUCY_LONG_BARS - 1) && cs[q]!.time - cs[q - 1]!.time !== H4) return null;
-      const usd = totalUsd(input.agg4hUsdByTime, input.spot4hUsdByTime, cs[q]!.time);
+      if (q > k - (LUCY_LONG_BARS - 1) && cs[q]!.time - cs[q - 1]!.time !== H4)
+        return null;
+      const usd = totalUsd(
+        input.agg4hUsdByTime,
+        input.spot4hUsdByTime,
+        cs[q]!.time,
+      );
       if (!(usd != null && cs[q]!.close > 0)) return null;
       vol.push(usd); // owner 2026-11-15: USD volume as the indicator (not coins)
     }

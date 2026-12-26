@@ -13,7 +13,10 @@
 import { getCoinglassOI } from "./coinglass_oi.js";
 import { getCoinglassTakerFlow } from "./coinglass_taker.js";
 import { getAggFuturesVolumeByInterval } from "./coinglass_taker.js";
-import { getAggSpotVolumeByInterval, getSpotTakerFlow } from "./coinglass_spot_taker.js";
+import {
+  getAggSpotVolumeByInterval,
+  getSpotTakerFlow,
+} from "./coinglass_spot_taker.js";
 import { getSpotNetflowEntry } from "./spot-netflow-cache.js";
 import { getBookSnapshot } from "./book/snapshot.js";
 import { lucyColour, LUCY_LONG_BARS } from "./abneon-volume-gate.js";
@@ -40,7 +43,9 @@ export type AbneonMoneyGate = {
   positiveKeys: string[];
 };
 
-export function evaluateAbneonMoneyGate(r: AbneonMoneyReadings): AbneonMoneyGate {
+export function evaluateAbneonMoneyGate(
+  r: AbneonMoneyReadings,
+): AbneonMoneyGate {
   const checks: [string, boolean][] = [
     ["oi4h", r.oi4h != null && r.oi4h > 0],
     ["oi24h", r.oi24h != null && r.oi24h > 0],
@@ -60,21 +65,31 @@ export function evaluateAbneonMoneyGate(r: AbneonMoneyReadings): AbneonMoneyGate
   };
 }
 
-const num = (v: unknown): number | null => (typeof v === "number" && Number.isFinite(v) ? v : null);
+const num = (v: unknown): number | null =>
+  typeof v === "number" && Number.isFinite(v) ? v : null;
 
 /** Reads the 7 values like trackSignal does: prescan first, then live CoinGlass / BingX. */
 export async function loadAbneonMoneyReadings(input: {
   symbol: string;
   price: number | null;
-  prescan?: { lastOi4h?: number | null; lastOi24h?: number | null; lastSpotTakerNetBuy?: number | null } | null;
+  prescan?: {
+    lastOi4h?: number | null;
+    lastOi24h?: number | null;
+    lastSpotTakerNetBuy?: number | null;
+  } | null;
 }): Promise<AbneonMoneyReadings> {
   const t = <T>(p: Promise<T>, ms = 8000): Promise<T | null> =>
-    Promise.race([p.catch(() => null), new Promise<null>((res) => setTimeout(() => res(null), ms))]);
+    Promise.race([
+      p.catch(() => null),
+      new Promise<null>((res) => setTimeout(() => res(null), ms)),
+    ]);
   let oi4h = num(input.prescan?.lastOi4h);
   let oi24h = num(input.prescan?.lastOi24h);
   let spotTakers = num(input.prescan?.lastSpotTakerNetBuy);
   const [oi, spot, fut, ob] = await Promise.all([
-    oi4h === null || oi24h === null ? t(getCoinglassOI(input.symbol, input.price)) : Promise.resolve(null),
+    oi4h === null || oi24h === null
+      ? t(getCoinglassOI(input.symbol, input.price))
+      : Promise.resolve(null),
     t(getSpotTakerFlow(input.symbol, 96)),
     t(getCoinglassTakerFlow(input.symbol)),
     t(getBookSnapshot(input.symbol, 3_000, { coinglass: false }).quick),
@@ -83,7 +98,8 @@ export async function loadAbneonMoneyReadings(input: {
     if (oi4h === null) oi4h = num(oi.oiChange4h);
     if (oi24h === null) oi24h = num(oi.oiChange24h);
   }
-  let snf4h: number | null = null, snf24h: number | null = null;
+  let snf4h: number | null = null,
+    snf24h: number | null = null;
   if (spot?.available) {
     if (spotTakers === null) spotTakers = num(spot.netBuyPct);
     snf4h = num(spot.takerNetBuy4h);
@@ -99,7 +115,10 @@ export async function loadAbneonMoneyReadings(input: {
   const futTakers = fut?.available ? num(fut.netBuyPct) : null;
   const b2 = ob?.total.bids["2"] ?? null;
   const a2 = ob?.total.asks["2"] ?? null;
-  const obRatio = ob && ob.answered > 0 && b2 != null && a2 != null && a2 > 0 ? Math.round((b2 / a2) * 1000) / 1000 : null;
+  const obRatio =
+    ob && ob.answered > 0 && b2 != null && a2 != null && a2 > 0
+      ? Math.round((b2 / a2) * 1000) / 1000
+      : null;
   return { oi4h, oi24h, snf4h, snf24h, spotTakers, futTakers, obRatio };
 }
 
@@ -108,7 +127,11 @@ const D1 = 24 * H1;
 export type VsaBar = { time: number; colour: string | null };
 
 /** Lucy's colours of the last two closed bars of a series of USD volume by bar open time (step ms). */
-function lastColours(vol: Map<number, number>, step: number, nowMs: number): VsaBar[] {
+function lastColours(
+  vol: Map<number, number>,
+  step: number,
+  nowMs: number,
+): VsaBar[] {
   const lastClosed = Math.floor(nowMs / step) * step - step;
   const out: VsaBar[] = [];
   for (const end of [lastClosed - step, lastClosed]) {
@@ -116,10 +139,16 @@ function lastColours(vol: Map<number, number>, step: number, nowMs: number): Vsa
     let ok = true;
     for (let q = end - (LUCY_LONG_BARS - 1) * step; q <= end; q += step) {
       const v = vol.get(q);
-      if (!(v != null && v > 0)) { ok = false; break; }
+      if (!(v != null && v > 0)) {
+        ok = false;
+        break;
+      }
       arr.push(v);
     }
-    out.push({ time: end, colour: ok ? lucyColour(arr, arr.length - 1) : null });
+    out.push({
+      time: end,
+      colour: ok ? lucyColour(arr, arr.length - 1) : null,
+    });
   }
   return out;
 }
@@ -141,20 +170,48 @@ function sumInto(src: Map<number, number>, step: number): Map<number, number> {
  * Record only: Lucy's VSA (futures + spot aggregated, USD) of the last two closed bars on 15m, 1h, 4h and 1d at the
  * fire. 4h and 1d are summed from the 1h CoinGlass bars (UTC alignment). Missing futures data → colour null.
  */
-export async function loadAbneonVsaAllTimeframes(symbol: string, nowMs = Date.now()): Promise<Record<string, VsaBar[] | null>> {
+export async function loadAbneonVsaAllTimeframes(
+  symbol: string,
+  nowMs = Date.now(),
+): Promise<Record<string, VsaBar[] | null>> {
   const [f1, s1, f15, s15] = await Promise.all([
-    getAggFuturesVolumeByInterval(symbol, "1h", (LUCY_LONG_BARS + 2) * 24 + 24, nowMs, "low", 20_000).catch(() => null),
-    getAggSpotVolumeByInterval(symbol, "1h", (LUCY_LONG_BARS + 2) * 24 + 24).catch(() => null),
-    getAggFuturesVolumeByInterval(symbol, "15m", LUCY_LONG_BARS + 8, nowMs, "low", 20_000).catch(() => null),
-    getAggSpotVolumeByInterval(symbol, "15m", LUCY_LONG_BARS + 8).catch(() => null),
+    getAggFuturesVolumeByInterval(
+      symbol,
+      "1h",
+      (LUCY_LONG_BARS + 2) * 24 + 24,
+      nowMs,
+      "low",
+      20_000,
+    ).catch(() => null),
+    getAggSpotVolumeByInterval(
+      symbol,
+      "1h",
+      (LUCY_LONG_BARS + 2) * 24 + 24,
+    ).catch(() => null),
+    getAggFuturesVolumeByInterval(
+      symbol,
+      "15m",
+      LUCY_LONG_BARS + 8,
+      nowMs,
+      "low",
+      20_000,
+    ).catch(() => null),
+    getAggSpotVolumeByInterval(symbol, "15m", LUCY_LONG_BARS + 8).catch(
+      () => null,
+    ),
   ]);
-  const total = (f: Map<number, number> | null, s: Map<number, number> | null) => {
+  const total = (
+    f: Map<number, number> | null,
+    s: Map<number, number> | null,
+  ) => {
     if (!f) return null;
     const m = new Map<number, number>();
-    for (const [t, v] of f) if (v > 0) m.set(t, v + Math.max(0, s?.get(t) ?? 0));
+    for (const [t, v] of f)
+      if (v > 0) m.set(t, v + Math.max(0, s?.get(t) ?? 0));
     return m;
   };
-  const t1 = total(f1, s1), t15 = total(f15, s15);
+  const t1 = total(f1, s1),
+    t15 = total(f15, s15);
   return {
     "15m": t15 ? lastColours(t15, 15 * 60_000, nowMs) : null,
     "1h": t1 ? lastColours(t1, H1, nowMs) : null,

@@ -200,7 +200,10 @@ router.get("/liq-cascade", requireDashboardOwner, async (req, res) => {
  */
 router.get("/liq-cascade-1h", requireDashboardOwner, async (req, res) => {
   try {
-    const hours = Math.min(parseInt((req.query.hours as string) ?? "48") || 48, 168);
+    const hours = Math.min(
+      parseInt((req.query.hours as string) ?? "48") || 48,
+      168,
+    );
     const rows = await db
       .select({
         eventKey: patternDecisionSnapshotsTable.eventKey,
@@ -216,7 +219,10 @@ router.get("/liq-cascade-1h", requireDashboardOwner, async (req, res) => {
       .where(
         and(
           eq(patternDecisionSnapshotsTable.source, LC_CAP_SOURCE),
-          gte(patternDecisionSnapshotsTable.decisionAt, new Date(Date.now() - hours * 3_600_000)),
+          gte(
+            patternDecisionSnapshotsTable.decisionAt,
+            new Date(Date.now() - hours * 3_600_000),
+          ),
         ),
       )
       .orderBy(desc(patternDecisionSnapshotsTable.decisionAt))
@@ -256,10 +262,13 @@ router.get("/liq-cascade-1h", requireDashboardOwner, async (req, res) => {
         continue;
       }
       const status: Ev["status"] =
-        r.kind === "fired" ? "fired"
-        : r.kind === "expired" ? "expired"
-        : r.reason === "lc_cap_fell_10pct_before_confirmation" ? "fell_10pct"
-        : "rejected";
+        r.kind === "fired"
+          ? "fired"
+          : r.kind === "expired"
+            ? "expired"
+            : r.reason === "lc_cap_fell_10pct_before_confirmation"
+              ? "fell_10pct"
+              : "rejected";
       const conf = (metrics.confirmation ?? {}) as { entryPrice?: number };
       byEvent.set(k, {
         symbol: r.symbol,
@@ -267,20 +276,31 @@ router.get("/liq-cascade-1h", requireDashboardOwner, async (req, res) => {
         detectedAt: cur?.detectedAt ?? r.at.toISOString(),
         status,
         reason: r.reason ?? null,
-        signalPrice: cur?.signalPrice ?? (status === "rejected" ? (r.price ?? null) : null),
+        signalPrice:
+          cur?.signalPrice ??
+          (status === "rejected" ? (r.price ?? null) : null),
         metrics: cur?.metrics ?? metrics,
-        entryPrice: status === "fired" ? (conf.entryPrice ?? r.price ?? null) : null,
+        entryPrice:
+          status === "fired" ? (conf.entryPrice ?? r.price ?? null) : null,
         signalId: r.signalId ?? null,
         closedAt: status === "rejected" && !cur ? null : r.at.toISOString(),
       });
     }
-    const events = [...byEvent.values()].sort((a, b) => b.signalCandle - a.signalCandle || a.symbol.localeCompare(b.symbol));
-    const tickers = events.some((e) => e.status === "waiting") ? await getFutureTickers().catch(() => []) : [];
-    const last = new Map(tickers.map((t) => [t.symbol, Number(t.lastPrice) || null]));
+    const events = [...byEvent.values()].sort(
+      (a, b) =>
+        b.signalCandle - a.signalCandle || a.symbol.localeCompare(b.symbol),
+    );
+    const tickers = events.some((e) => e.status === "waiting")
+      ? await getFutureTickers().catch(() => [])
+      : [];
+    const last = new Map(
+      tickers.map((t) => [t.symbol, Number(t.lastPrice) || null]),
+    );
     res.json({
       events: events.map((e) => ({
         ...e,
-        currentPrice: e.status === "waiting" ? (last.get(e.symbol) ?? null) : null,
+        currentPrice:
+          e.status === "waiting" ? (last.get(e.symbol) ?? null) : null,
         triggerPrice: e.signalPrice ? e.signalPrice * 1.02 : null,
         cancelPrice: e.signalPrice ? e.signalPrice * 0.9 : null,
         expiresAt: new Date(e.signalCandle + 25 * 3_600_000).toISOString(),
