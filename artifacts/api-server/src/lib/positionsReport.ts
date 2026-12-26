@@ -72,9 +72,9 @@ function fmtDateRange(from: Date, to: Date): string {
   return `${from.toLocaleDateString("ru-RU", opts)}–${to.toLocaleDateString("ru-RU", opts)}`;
 }
 
-function patLabel(sentimentKey: string | null | undefined): string {
+function patLabel(sentimentKey: string | null | undefined, entrySource?: string | null): string {
   if (!sentimentKey) return "";
-  return ` [${getPatternTgLabel(sentimentKey)}]`;
+  return ` [${getPatternTgLabel(sentimentKey, entrySource)}]`;
 }
 
 function pnlStr(
@@ -128,7 +128,7 @@ function fmtHeld(s: TrackedSignal): string {
 
 /** One closed position: coin, pattern, entry → exit, PnL, peak, B.U. milestone, time in trade. */
 export function formatClosedTradeLine(s: TrackedSignal): string {
-  const parts: string[] = [`• <b>${s.symbol.replace("-USDT", "")}</b>${patLabel(s.sentimentKey)}`];
+  const parts: string[] = [`• <b>${s.symbol.replace("-USDT", "")}</b>${patLabel(s.sentimentKey, (s as { entrySource?: string | null }).entrySource)}`];
   if (s.entryPrice) {
     parts.push(
       s.exitPrice != null

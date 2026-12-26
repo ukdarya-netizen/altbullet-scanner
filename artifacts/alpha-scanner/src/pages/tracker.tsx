@@ -1355,6 +1355,7 @@ function OpenPositions({
                   <div className="mt-1">
                     <SentimentBadge
                       sentimentKey={s.sentimentKey ?? "unknown"}
+                      entrySource={(s as { entrySource?: string | null }).entrySource}
                     />
                     <StealthLevelSourceBadge
                       sentimentKey={s.sentimentKey}
@@ -1653,7 +1654,7 @@ function OpenPositions({
                   />
                 </td>
                 <td className="px-3 py-3">
-                  <SentimentBadge sentimentKey={s.sentimentKey ?? "unknown"} />
+                  <SentimentBadge sentimentKey={s.sentimentKey ?? "unknown"} entrySource={(s as { entrySource?: string | null }).entrySource} />
                   <StealthLevelSourceBadge
                     sentimentKey={s.sentimentKey}
                     source={s.stealthLevelSource}
@@ -2253,6 +2254,7 @@ function SignalLog({
                           <div className="flex flex-col items-start gap-1">
                             <SentimentBadge
                               sentimentKey={s.sentimentKey ?? "unknown"}
+                              entrySource={(s as { entrySource?: string | null }).entrySource}
                             />
                             <StealthLevelSourceBadge
                               sentimentKey={s.sentimentKey}
@@ -3065,7 +3067,7 @@ export default function Tracker() {
                           />
                         </td>
                         <td className="px-3 py-2 text-xs text-muted-foreground">
-                          {getPatternTgLabel(s.sentimentKey)}
+                          {getPatternTgLabel(s.sentimentKey, (s as { entrySource?: string | null }).entrySource)}
                         </td>
                         <td className="px-2 py-2 text-right font-mono text-[11px] text-muted-foreground">
                           {s.prescanCycles ?? "—"}
@@ -3406,6 +3408,7 @@ export default function Tracker() {
                           <td className="px-3 py-2">
                             <SentimentBadge
                               sentimentKey={s.sentimentKey ?? "unknown"}
+                              entrySource={(s as { entrySource?: string | null }).entrySource}
                             />
                             <StealthLevelSourceBadge
                               sentimentKey={s.sentimentKey}

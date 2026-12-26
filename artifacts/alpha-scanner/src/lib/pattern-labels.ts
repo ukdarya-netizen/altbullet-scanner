@@ -101,9 +101,13 @@ export function getPatternLabel(key: string | null | undefined): string {
   return PATTERN_LABELS[key] ?? key;
 }
 
-/** Short label for Telegram — strips " #hashtag" suffix. */
-export function getPatternTgLabel(key: string | null | undefined): string {
+/** Owner 2026-12-26: a TEST signal (order-book Stealth) carries «ТЕСТ» in the pattern name itself, everywhere. */
+export const STEALTH_BOOK_TEST_LABEL = "🔵 Stealth Breakout — 🧪 ТЕСТ · старт импульса по стаканам";
+
+/** Short label for Telegram — strips " #hashtag" suffix. `entrySource` (a tracked row's) marks TEST signals. */
+export function getPatternTgLabel(key: string | null | undefined, entrySource?: string | null): string {
   if (!key) return "—";
+  if (key === "stealth_breakout" && (entrySource ?? "").includes("stealth_book_test")) return STEALTH_BOOK_TEST_LABEL;
   if (key === "stealth_breakout") return STEALTH_PATTERN_TG_LABEL;
   const full = PATTERN_LABELS[key] ?? key;
   return full.split(" #")[0];

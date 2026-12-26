@@ -442,7 +442,7 @@ export function formatOpenPositionLines(
         ? ` | Trailing: ${fmtP(signal.trailingStopLevel)}`
         : "";
     const pattern = signal.sentimentKey
-      ? ` [${getPatternTgLabel(signal.sentimentKey)}]`
+      ? ` [${getPatternTgLabel(signal.sentimentKey, signal.entrySource)}]`
       : "";
     const ticker = includeTickerTag ? ` ${tickerTag(signal.symbol)}` : "";
     const age = hoursAndDays(signal.detectedAt).str;
@@ -473,9 +473,10 @@ export function formatOpenPositionLines(
 }
 
 /** "hidden_accumulation" → "#hidden_accumulation" */
-export function patternTag(sentimentKey: string | null | undefined): string {
+export function patternTag(sentimentKey: string | null | undefined, entrySource?: string | null): string {
   if (!sentimentKey) return "";
-  return `#${sentimentKey}`;
+  // Owner 2026-12-26: every message of an order-book TEST Stealth carries the «ТЕСТ» mark.
+  return sentimentKey === "stealth_breakout" && (entrySource ?? "").includes("stealth_book_test") ? `#${sentimentKey} 🧪 #ТЕСТ` : `#${sentimentKey}`;
 }
 
 /**
@@ -493,7 +494,7 @@ export function fmtCoverageBadge(symbol: string): string {
 /** Returns "🏷 {patternLabel} · {coverageBadge}" line for follow-up messages, or empty string if unknown. */
 export function fmtPattern(t: TrackedSignal): string {
   const label = t.sentimentKey
-    ? getPatternTgLabel(t.sentimentKey)
+    ? getPatternTgLabel(t.sentimentKey, t.entrySource)
     : (t.sentiment ?? null);
   if (!label) return "";
   return `🏷 <b>${label}</b> · ${fmtCoverageBadge(t.symbol)}`;
@@ -520,7 +521,7 @@ function lifecycleEvidence(
 }
 
 function lifecycleTags(t: TrackedSignal, suffix: string): string {
-  return `${tickerTag(t.symbol)} ${patternTag(t.sentimentKey)} ${suffix}`;
+  return `${tickerTag(t.symbol)} ${patternTag(t.sentimentKey, t.entrySource)} ${suffix}`;
 }
 
 function buildPositionUpdate(

@@ -4105,7 +4105,7 @@ async function sendNearStopWarning(): Promise<void> {
       ...nearStop.map((p) => {
         const base = p.symbol.replace("-USDT", "");
         const pattern = p.sentimentKey
-          ? getPatternTgLabel(p.sentimentKey)
+          ? getPatternTgLabel(p.sentimentKey, (p as { entrySource?: string | null }).entrySource)
           : "неизвестен";
         return `• <b>${base}</b> ${tickerTag(p.symbol)} | <b>${pattern}</b> | PnL${p.isOpenRunner ? " runner" : ""}: <b>${p.pnl.toFixed(1)}%</b>\n${formatMarketLinks(p.symbol)}`;
       }),
@@ -5151,7 +5151,7 @@ export async function runStartupReset(): Promise<void> {
           `💰 Вход: $${_fmtP(_origEntry)} → средняя $${_fmtP(_avgEntry)} (−2.5%)\n` +
           `🛑 Стоп смещён: $${_fmtP(_newStopPrice)} (−${effStopPct(tracked).toFixed(1)}% от средней)\n` +
           `${formatMarketLinks(tracked.symbol)}\n` +
-          `${tickerTag(tracked.symbol)} ${patternTag(tracked.sentimentKey)}`;
+          `${tickerTag(tracked.symbol)} ${patternTag(tracked.sentimentKey, tracked.entrySource)}`;
         const filledAt = new Date();
         const delivery = await broadcastPhotoAfterClaim(
           POSITION_UPDATE_IMG,
@@ -5432,7 +5432,7 @@ export async function runStartupReset(): Promise<void> {
         `Убыток: <b>${_fill.pnl.toFixed(1)}%</b>\n\n` +
         `Позиция закрыта по стоп-лоссу.\n` +
         `${formatMarketLinks(tracked.symbol)}\n\n` +
-        `${tickerTag(tracked.symbol)} ${patternTag(tracked.sentimentKey)} #stop_loss`;
+        `${tickerTag(tracked.symbol)} ${patternTag(tracked.sentimentKey, tracked.entrySource)} #stop_loss`;
       const closedAt = new Date();
       const delivery = await broadcastPhotoAfterClaim(
         STOPLOSS_IMG,
@@ -5636,7 +5636,7 @@ export async function runStartupReset(): Promise<void> {
             `Вход: <b>$${tracked.entryPrice.toPrecision(4)}</b> → Выход по трейлингу: <b>$${trailingStop.toPrecision(4)}</b>\n` +
             `Пик: <b>$${peak.toPrecision(4)}</b> | Трейлинг уровень: <b>$${trailingStop.toPrecision(4)}</b>\n` +
             `P&L: <b>${recordedPnl >= 0 ? "+" : ""}${recordedPnl.toFixed(1)}%</b>\n\n` +
-            `${formatMarketLinks(tracked.symbol)}\n\n${tickerTag(tracked.symbol)} ${patternTag(tracked.sentimentKey)} #trailing_stop`
+            `${formatMarketLinks(tracked.symbol)}\n\n${tickerTag(tracked.symbol)} ${patternTag(tracked.sentimentKey, tracked.entrySource)} #trailing_stop`
           : msgBUStop(tracked, exitPrice, recordedPnl, null);
         const closedAt = new Date();
         const delivery = await broadcastPhotoAfterClaim(
@@ -5784,7 +5784,7 @@ export async function runStartupReset(): Promise<void> {
             : `Сигнал переведён в <b>IN RUN</b>. BTC-стоп в Б/У на цене входа; трейлинг включится только при пике +2%. Это не подтверждение биржевого исполнения.\n`
           : `Сигнал переведён в <b>IN RUN</b>. Стоп перенесён в безубыток.\n`) +
         `${formatMarketLinks(tracked.symbol)}\n\n` +
-        `${tickerTag(tracked.symbol)} ${patternTag(tracked.sentimentKey)} #in_run`;
+        `${tickerTag(tracked.symbol)} ${patternTag(tracked.sentimentKey, tracked.entrySource)} #in_run`;
       const transitionedAt = new Date();
       const delivery = await broadcastPhotoAfterClaim(
         milestoneImageFor(tracked, firstTargetTransition.imageMilestone) ??
@@ -8713,7 +8713,7 @@ async function runInRunFastCycle(
             ``,
             formatMarketLinks(tracked.symbol),
             ``,
-            `${tickerTag(tracked.symbol)} ${patternTag(tracked.sentimentKey)} #cancelled`,
+            `${tickerTag(tracked.symbol)} ${patternTag(tracked.sentimentKey, tracked.entrySource)} #cancelled`,
           ]
             .filter(Boolean)
             .join("\n");
@@ -8816,7 +8816,7 @@ async function runInRunFastCycle(
             `🛑 Стоп смещён: $${_fmtP(_newStopPrice)} (−${effStopPct(tracked).toFixed(1)}% от средней)\n` +
             fillMarketBlock +
             `${formatMarketLinks(tracked.symbol)}\n` +
-            `${tickerTag(tracked.symbol)} ${patternTag(tracked.sentimentKey)}`;
+            `${tickerTag(tracked.symbol)} ${patternTag(tracked.sentimentKey, tracked.entrySource)}`;
           const filledAt = new Date();
           const delivery = await broadcastPhotoAfterClaim(
             POSITION_UPDATE_IMG,
@@ -9538,7 +9538,7 @@ async function runInRunFastCycle(
             `Вход: <b>${tracked.entryPrice.toPrecision(4)}</b> | Сейчас: <b>${currentPrice.toPrecision(4)}</b> (${pnl >= 0 ? "+" : ""}${pnl.toFixed(1)}%)`,
             activeForLine(tracked.detectedAt, closedAt),
             ``,
-            `${tickerTag(tracked.symbol)} ${patternTag(tracked.sentimentKey)} ${_nlIsStopLoss ? "#stop_loss" : "#level_lost"}`,
+            `${tickerTag(tracked.symbol)} ${patternTag(tracked.sentimentKey, tracked.entrySource)} ${_nlIsStopLoss ? "#stop_loss" : "#level_lost"}`,
           ]
             .filter(Boolean)
             .join("\n");
@@ -9864,7 +9864,7 @@ async function runInRunFastCycle(
               `Вход: <b>${tracked.entryPrice!.toPrecision(4)}</b> | Сейчас: <b>${currentPrice.toPrecision(4)}</b> (${pnl >= 0 ? "+" : ""}${pnl.toFixed(1)}%)`,
               activeForLine(tracked.detectedAt, closedAt),
               ``,
-              `${tickerTag(tracked.symbol)} ${patternTag(tracked.sentimentKey)} ${_oldIsStopLoss ? "#stop_loss" : "#max_age"}`,
+              `${tickerTag(tracked.symbol)} ${patternTag(tracked.sentimentKey, tracked.entrySource)} ${_oldIsStopLoss ? "#stop_loss" : "#max_age"}`,
             ]
               .filter(Boolean)
               .join("\n");
@@ -10292,7 +10292,7 @@ async function runInRunFastCycle(
             activeForLine(tracked.detectedAt, closedAt),
             ``,
             staleHint,
-            `${tickerTag(tracked.symbol)} ${patternTag(tracked.sentimentKey)} ${_staleIsStopLoss ? "#stop_loss" : "#stale_cancel"}`,
+            `${tickerTag(tracked.symbol)} ${patternTag(tracked.sentimentKey, tracked.entrySource)} ${_staleIsStopLoss ? "#stop_loss" : "#stale_cancel"}`,
           ]
             .filter(Boolean)
             .join("\n");
@@ -11248,7 +11248,7 @@ async function runInRunFastCycle(
                     ? `⚠️ Засчитан как стоп лосс (цена ниже входа ≥5%)`
                     : null,
                   ``,
-                  `${tickerTag(tracked.symbol)} ${patternTag(tracked.sentimentKey)} ${_scIsStopLoss ? "#stop_loss" : "#smart_cancel"}`,
+                  `${tickerTag(tracked.symbol)} ${patternTag(tracked.sentimentKey, tracked.entrySource)} ${_scIsStopLoss ? "#stop_loss" : "#smart_cancel"}`,
                 ]
                   .filter(Boolean)
                   .join("\n");
@@ -15056,7 +15056,7 @@ async function repairMisclassifiedBuStopsFromPeak(): Promise<void> {
       ``,
       `🛡 Итог исправлен на <b>${protectedLabel}</b>: ${fmtP(tracked.entryPrice)} → ${fmtP(protectedExit.exitPrice ?? tracked.entryPrice)} (${fmtPct(protectedExit.pnlPercent)}).`,
       ``,
-      `${tickerTag(tracked.symbol)} ${patternTag(tracked.sentimentKey)} #be_stop #correction`,
+      `${tickerTag(tracked.symbol)} ${patternTag(tracked.sentimentKey, tracked.entrySource)} #be_stop #correction`,
     ]
       .filter(Boolean)
       .join("\n");

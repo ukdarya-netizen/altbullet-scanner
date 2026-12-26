@@ -1629,7 +1629,7 @@ export function formatAlphaSignal(
       : s._oiWatchPath === "B"
         ? "#path_b"
         : null;
-  const tagsLine = [tickerTag(s.symbol), patternTag(s.sentimentKey), pathTag]
+  const tagsLine = [tickerTag(s.symbol), patternTag(s.sentimentKey, (s as unknown as { decisionMetrics?: Record<string, any> }).decisionMetrics?.stealthBook?.test ? "scan:stealth_book_test" : null), pathTag]
     .filter(Boolean)
     .join(" ");
 
@@ -1842,7 +1842,7 @@ export function formatCompactAlphaSignal(
   });
 
   const linksLine = formatMarketLinks(s.symbol);
-  const tagsLine = `${tickerTag(s.symbol)} ${patternTag(s.sentimentKey)}`;
+  const tagsLine = `${tickerTag(s.symbol)} ${patternTag(s.sentimentKey, (s as unknown as { decisionMetrics?: Record<string, any> }).decisionMetrics?.stealthBook?.test ? "scan:stealth_book_test" : null)}`;
   const mandatory = [
     patternLine,
     scoreLine,

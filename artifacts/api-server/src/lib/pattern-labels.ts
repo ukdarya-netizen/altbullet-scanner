@@ -27,8 +27,11 @@ export function getPatternLabel(key: string | null | undefined): string {
 }
 
 /** Short label for Telegram — strips " #hashtag" suffix, keeps "emoji RU · EN" */
-export function getPatternTgLabel(key: string | null | undefined): string {
+/** Owner 2026-12-26: a TEST signal (order-book Stealth) carries «ТЕСТ» in the pattern name in every message. */
+export const STEALTH_BOOK_TEST_LABEL = "🔵 Stealth Breakout — 🧪 ТЕСТ · старт импульса по стаканам";
+export function getPatternTgLabel(key: string | null | undefined, entrySource?: string | null): string {
   if (!key) return "—";
+  if (key === "stealth_breakout" && (entrySource ?? "").includes("stealth_book_test")) return STEALTH_BOOK_TEST_LABEL;
   const full = PATTERN_LABELS[key] ?? key;
   return full.split(" #")[0];
 }

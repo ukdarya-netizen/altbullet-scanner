@@ -1533,7 +1533,7 @@ function SignalHistoryRow({
         </td>
         <td className="px-3 py-2 align-top text-[10px] text-muted-foreground max-w-[220px] truncate">
           <div className="flex flex-col items-start gap-1">
-            <span>{getPatternTgLabel(s.sentimentKey)}</span>
+            <span>{getPatternTgLabel(s.sentimentKey, (s as { entrySource?: string | null }).entrySource)}</span>
             <StealthLevelSourceBadge
               sentimentKey={s.sentimentKey}
               source={s.stealthLevelSource}
