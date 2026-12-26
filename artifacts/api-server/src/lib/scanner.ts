@@ -659,9 +659,16 @@ async function fireStealthFlow(ev: StealthFlowEvent, book?: RecorderBookSignal):
 const STEALTH_BOOK_VERSION = "stealth_book_demo3:quiet_start3_eatenSpotAsk0.05mcap_30m|active_start4_spot2ge1.5_fut2lt1.0" as const;
 const stealthBookLastFire = new Map<string, number>();
 /** Owner 2026-12-26 (PDB «причины отказов»): every failed Stealth book start with its reason and exact values. */
+// The recorder re-checks a hot coin every 15 s, so one start repeats the same reject many times; the snapshot is
+// written once per start and reason (the DB key already dedupes) and the repeats no longer cost a database round trip.
+const stealthBookDecisionWritten = new Set<string>();
 async function recordStealthBookDecision(b: RecorderBookSignal, reason: string): Promise<void> {
+  const eventKey = `stealth_book:${b.symbol}:${b.lowAt}:${reason}`;
+  if (stealthBookDecisionWritten.has(eventKey)) return;
+  if (stealthBookDecisionWritten.size > 5000) stealthBookDecisionWritten.clear();
+  stealthBookDecisionWritten.add(eventKey);
   await recordPatternDecisionEvent({
-    eventKey: `stealth_book:${b.symbol}:${b.lowAt}:${reason}`,
+    eventKey,
     symbol: b.symbol,
     patternKey: "stealth_breakout",
     decisionKind: "rejected",
