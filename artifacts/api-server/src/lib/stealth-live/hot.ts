@@ -42,11 +42,14 @@ export const hotStatus = {
   lastError: null as string | null,
 };
 
-/** Hot coins now, furthest above their low first (≤ HOT_MAX). */
+let openStealth: () => Set<string> = () => new Set();
+/** Hot coins now, furthest above their low first (≤ HOT_MAX). Owner 2026-12-26: a coin with an open Stealth gives its
+ * place to the next one (no new Stealth while one is open; its book stays in the minute record as an open trade). */
 export function hotCoins(): string[] {
   const now = Date.now();
   for (const [c, h] of hotUntil) if (h.until < now) hotUntil.delete(c);
-  return [...hotUntil.entries()].sort((a, b) => b[1].pct - a[1].pct).slice(0, HOT_MAX).map(([c]) => c);
+  const skip = openStealth();
+  return [...hotUntil.entries()].filter(([c]) => !skip.has(c)).sort((a, b) => b[1].pct - a[1].pct).slice(0, HOT_MAX).map(([c]) => c);
 }
 
 async function poll(known: () => Set<string>, bigUsd: (coin: string) => number): Promise<void> {
@@ -90,7 +93,8 @@ async function poll(known: () => Set<string>, bigUsd: (coin: string) => number):
     hotStatus.lastError = `tickers: ${e instanceof Error ? e.message : String(e)}`.slice(0, 200);
   }
   const list = hotCoins();
-  hotStatus.qualifiedOverCap = Math.max(0, hotUntil.size - list.length);
+  const skipped = openStealth();
+  hotStatus.qualifiedOverCap = Math.max(0, [...hotUntil.keys()].filter((c) => !skipped.has(c)).length - list.length);
   hotStatus.hot = list.map((c) => ({ coin: c, pct: Math.round((hotUntil.get(c)?.pct ?? 0) * 10) / 10, since: new Date(hotUntil.get(c)?.since ?? now).toISOString() }));
   // The minute round (second 0 of the minute + close delay) already snapshots hot coins; skip the poll next to it.
   if (!list.length || now % 60_000 < 7_000) return;
@@ -109,7 +113,7 @@ async function poll(known: () => Set<string>, bigUsd: (coin: string) => number):
     hotStatus.lastRows = rows.length;
     hotStatus.lastAt = Date.now();
     hotStatus.lastRoundMs = Date.now() - t0;
-    if (hotStatus.rounds % 40 === 1) logger.info({ coins: list.length, rows: rows.length, ms: hotStatus.lastRoundMs, hot: hotStatus.hot }, "recorder: hot books");
+    if (hotStatus.rounds % 40 === 1) logger.info({ coins: list.length, rows: rows.length, ms: hotStatus.lastRoundMs, overCap: hotStatus.qualifiedOverCap, hot: hotStatus.hot }, "recorder: hot books");
   } catch (e) {
     hotStatus.errors++;
     hotStatus.lastError = `round: ${e instanceof Error ? e.message : String(e)}`.slice(0, 200);
@@ -119,9 +123,10 @@ async function poll(known: () => Set<string>, bigUsd: (coin: string) => number):
   }
 }
 
-export function startHotBooks(known: () => Set<string>, bigUsd: (coin: string) => number): void {
+export function startHotBooks(known: () => Set<string>, bigUsd: (coin: string) => number, openStealthCoins?: () => Set<string>): void {
   if (started) return;
   started = true;
+  if (openStealthCoins) openStealth = openStealthCoins;
   setInterval(() => void poll(known, bigUsd), POLL_MS);
 }
 

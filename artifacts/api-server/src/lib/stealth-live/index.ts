@@ -182,12 +182,16 @@ export function setExternalWatch(symbols: string[]): void {
 }
 /** Open trades of every pattern (tracked_signals active / in_run), read every minute. */
 let positionCoins: string[] = [];
+/** Coins with an open Stealth (owner 2026-12-26: they leave the hot mode — no new Stealth while one is open; their book is still recorded every minute as an open trade). */
+let stealthOpenCoins = new Set<string>();
 async function refreshPositions(): Promise<void> {
   try {
-    const r = (await db.execute(sql`SELECT DISTINCT symbol FROM tracked_signals WHERE status IN ('active', 'in_run')`)) as unknown as {
-      rows: { symbol: string }[];
+    const r = (await db.execute(sql`SELECT DISTINCT symbol, sentiment_key FROM tracked_signals WHERE status IN ('active', 'in_run')`)) as unknown as {
+      rows: { symbol: string; sentiment_key: string | null }[];
     };
-    positionCoins = r.rows.map((x) => String(x.symbol).replace(/-?USDT$/i, "").toUpperCase());
+    const coinOf = (x: { symbol: string }) => String(x.symbol).replace(/-?USDT$/i, "").toUpperCase();
+    positionCoins = [...new Set(r.rows.map(coinOf))];
+    stealthOpenCoins = new Set(r.rows.filter((x) => x.sentiment_key === "stealth_breakout").map(coinOf));
   } catch (e) {
     err("positions", e);
   }
@@ -927,6 +931,6 @@ export async function startStealthLive(): Promise<void> {
   }, MIN - (Date.now() % MIN) + CLOSE_DELAY_MS);
   if (RECORD_TRADES) setInterval(intra, INTRA_MS);
   setInterval(() => void rediscover(), 6 * 3_600_000);
-  startHotBooks(() => coinSet, bigLevelUsd);
+  startHotBooks(() => coinSet, bigLevelUsd, () => stealthOpenCoins);
   logger.info({ coins: coinSet.size }, "stealth-live started");
 }
