@@ -682,25 +682,43 @@ async function trackOutcomes(from: number, m: number): Promise<void> {
 const pending: { m: number; data: Map<string, CoinMin>; gaps: Set<string> }[] = [];
 const bookRefreshed = new Set<number>();
 
+/**
+ * Owner 2026-12-26: the night archive used to start only when minute 06:20 UTC itself was processed — a dropped minute,
+ * an error earlier in that minute or a restart around 06:20 lost the whole day (26.12: no run at all, lastRun null).
+ * Now every minute (from tick, outside the minute pipeline): after 06:20 UTC, every day from 23.12 up to yesterday
+ * without its done marker is built, oldest first, one run at a time; a failed run waits 60 min before the next try.
+ * A restart in the middle of a run starts that day again (rows of the same minute are written once).
+ */
+let archiveBusy = false;
+let archiveRetryAt = 0;
+async function maybeBybitArchive(): Promise<void> {
+  const now = Date.now();
+  if (archiveBusy || now < archiveRetryAt) return;
+  const todayStart = Math.floor(now / DAY) * DAY;
+  if (now < todayStart + 380 * MIN) return;
+  // Not in the first 10 min after a start (norms, books and the first minutes load then — memory peak).
+  if (!st.startedAt || now - st.startedAt < 10 * MIN) return;
+  archiveBusy = true;
+  try {
+    for (let d = Math.max(Date.UTC(2026, 11, 23), todayStart - 5 * DAY); d < todayStart; d += DAY) {
+      await runBybitArchiveNight(Date.now(), d);
+    }
+  } catch (e) {
+    archiveRetryAt = Date.now() + 60 * MIN;
+    err("bybit archive", e);
+  } finally {
+    archiveBusy = false;
+  }
+}
+
 function tick(): void {
   const m = Math.floor(Date.now() / MIN) - 1;
   void refreshPositions();
+  void maybeBybitArchive();
   if (!RECORD_TRADES) {
     void bookAndCg(m, true);
     void cgBooks(m).catch((e) => err("cg book", e)); // every minute: each coin keeps its own interval (hot 2 / prio 5 / rest 60 min)
     if (m % 60 === 7) void pruneOld().catch((e) => err("prune", e));
-    if (m % 1440 === 380)
-      void runBybitArchiveNight()
-        // Owner 2026-12-25: a day whose night run did not finish (timeout 24.12, machine out of memory 25.12) is rebuilt
-        // from Bybit's files on the next nights — the 4 days before yesterday, from 23.12 on, each once (done marker).
-        .then(async () => {
-          const y = Math.floor(Date.now() / 86_400_000) * 86_400_000 - 86_400_000;
-          for (let back = 1; back <= 4; back++) {
-            const d = y - back * 86_400_000;
-            if (d >= Date.UTC(2026, 11, 23)) await runBybitArchiveNight(Date.now(), d);
-          }
-        })
-        .catch((e) => err("bybit archive", e));
     return;
   }
   const gaps = unhealthyAdapters(m);
@@ -806,19 +824,6 @@ async function processMinute(m: number, data: Map<string, CoinMin>, gaps: Set<st
     void lloStep(m, watchList(), (c) => mcaps.get(c) ?? null).catch((e) => err("llo", e));
     // Owner 2026-12-24: impulses of every coin are marked for lib/impulse-capture.ts (impulse.ts).
     void impulseStep(m, data).catch((e) => err("impulse", e));
-    // 06:20 UTC: the free Bybit archive of the previous day (full book + trades) for the coins with signals.
-    if (m % 1440 === 380)
-      void runBybitArchiveNight()
-        // Owner 2026-12-25: a day whose night run did not finish (timeout 24.12, machine out of memory 25.12) is rebuilt
-        // from Bybit's files on the next nights — the 4 days before yesterday, from 23.12 on, each once (done marker).
-        .then(async () => {
-          const y = Math.floor(Date.now() / 86_400_000) * 86_400_000 - 86_400_000;
-          for (let back = 1; back <= 4; back++) {
-            const d = y - back * 86_400_000;
-            if (d >= Date.UTC(2026, 11, 23)) await runBybitArchiveNight(Date.now(), d);
-          }
-        })
-        .catch((e) => err("bybit archive", e));
     // Owner 2026-12-24: the day roll (one upsert per coin) held the minute pipeline 389 s at 00:00 UTC; now beside it.
     if ((m * MIN) % DAY === 0 && !dayRollBusy) {
       dayRollBusy = true;
