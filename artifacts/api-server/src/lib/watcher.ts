@@ -4060,6 +4060,7 @@ async function sendNearStopWarning(): Promise<void> {
     const nearStop: Array<{
       symbol: string;
       sentimentKey: string | null;
+      entrySource: string | null;
       pnl: number;
       stopPct: number;
       remaining: number;
@@ -4088,6 +4089,7 @@ async function sendNearStopWarning(): Promise<void> {
         nearStop.push({
           symbol: pos.symbol,
           sentimentKey: pos.sentimentKey,
+          entrySource: pos.entrySource ?? null,
           pnl,
           stopPct,
           remaining: stopPct - Math.abs(pnl),
@@ -4105,7 +4107,7 @@ async function sendNearStopWarning(): Promise<void> {
       ...nearStop.map((p) => {
         const base = p.symbol.replace("-USDT", "");
         const pattern = p.sentimentKey
-          ? getPatternTgLabel(p.sentimentKey, (p as { entrySource?: string | null }).entrySource)
+          ? getPatternTgLabel(p.sentimentKey, p.entrySource)
           : "неизвестен";
         return `• <b>${base}</b> ${tickerTag(p.symbol)} | <b>${pattern}</b> | PnL${p.isOpenRunner ? " runner" : ""}: <b>${p.pnl.toFixed(1)}%</b>\n${formatMarketLinks(p.symbol)}`;
       }),
