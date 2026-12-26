@@ -195,6 +195,7 @@ const BOOK_MIN_SPOT_EX = 3;
 export const BOOK_MAX_FUT_RATIO = 1.0;
 const BOOK_MIN_FUT_EX = 2;
 const sentFor = new Map<string, number>(); // coin → lowAt already sent
+const rejectSent = new Set<string>(); // coin|lowAt|reason already sent to the PDB
 export const bookTestStatus = { checked: 0, sent: 0, last: null as unknown };
 
 function detectBookStarts(rows: import("./store.js").BookRow[]): void {
@@ -257,9 +258,33 @@ function detectBookStarts(rows: import("./store.js").BookRow[]): void {
       futByEx: fut.ex,
       at: Date.now(),
     };
-    bookTestStatus.last = { ...ev, pass };
-    logger.info({ ...ev, pass }, "Stealth book (test): start checked");
-    if (!pass) continue;
+    // Owner 2026-12-26 (PDB): a start of the branch that fails gets its reason (once per coin, low and reason).
+    let reason: string | null = null;
+    if (!pass) {
+      if (branch === "quiet") {
+        if (st.pct >= BOOK_QUIET_START_PCT) reason = eatenPct == null ? "stealth_book_quiet_no_mcap" : "stealth_book_quiet_eaten_below_0_05";
+      } else if (st.pct >= BOOK_START_PCT) {
+        reason =
+          spot.n < BOOK_MIN_SPOT_EX ? "stealth_book_spot_few_exchanges"
+          : spot.ratio == null || spot.ratio < BOOK_MIN_SPOT_RATIO ? "stealth_book_spot_below_1_5"
+          : fut.n < BOOK_MIN_FUT_EX ? "stealth_book_fut_few_exchanges"
+          : "stealth_book_fut_bids_ge_asks";
+      }
+    }
+    bookTestStatus.last = { ...ev, pass, reason };
+    if (pass || reason) logger.info({ ...ev, pass, reason }, "Stealth book (test): start checked");
+    if (!pass) {
+      const rk = `${coin}|${st.lowAt}|${reason}`;
+      if (reason && !rejectSent.has(rk)) {
+        rejectSent.add(rk);
+        try {
+          if (process.connected) process.send?.({ t: "bookReject", ev: { ...ev, reason } });
+        } catch {
+          /* the PDB entry is best effort */
+        }
+      }
+      continue;
+    }
     sentFor.set(coin, st.lowAt);
     bookTestStatus.sent++;
     try {
@@ -269,4 +294,5 @@ function detectBookStarts(rows: import("./store.js").BookRow[]): void {
     }
   }
   if (sentFor.size > 2000) sentFor.clear();
+  if (rejectSent.size > 5000) rejectSent.clear();
 }

@@ -34,7 +34,8 @@ type FromChild =
   | { t: "reply"; id: number; kind: "quick" | "full" | "status"; data: unknown }
   | { t: "mem"; rssMb: number; heapMb: number; externalMb?: number; arrayBuffersMb?: number; lagP99Ms?: number; lagMaxMs?: number }
   | { t: "log"; line: string }
-  | { t: "bookSignal"; ev: RecorderBookSignal };
+  | { t: "bookSignal"; ev: RecorderBookSignal }
+  | { t: "bookReject"; ev: RecorderBookSignal & { reason: string } };
 
 let child: ChildProcess | null = null;
 let ready = false;
@@ -107,6 +108,9 @@ function spawn(): void {
       const h = bookSignalHandler;
       if (h) void Promise.resolve(h(m.ev)).catch((err) => logger.warn({ err }, "recorder: book signal handler failed"));
       else logger.warn({ ev: m.ev }, "recorder: book signal arrived before the scanner registered its handler");
+    } else if (m.t === "bookReject") {
+      const h = bookRejectHandler;
+      if (h) void Promise.resolve(h(m.ev)).catch((err) => logger.warn({ err }, "recorder: book reject handler failed"));
     } else if (m.t === "mem") {
       mem = { rssMb: m.rssMb, heapMb: m.heapMb, externalMb: m.externalMb, arrayBuffersMb: m.arrayBuffersMb, lagP99Ms: m.lagP99Ms, lagMaxMs: m.lagMaxMs, at: Date.now() };
       if (m.rssMb > CHILD_RSS_LIMIT_MB) {
@@ -159,6 +163,11 @@ export type RecorderBookSignal = {
   at: number;
 };
 let bookSignalHandler: ((ev: RecorderBookSignal) => Promise<unknown> | unknown) | null = null;
+let bookRejectHandler: ((ev: RecorderBookSignal & { reason: string }) => Promise<unknown> | unknown) | null = null;
+/** The scanner registers how a failed Stealth book TEST start is written to the PDB (rejection reasons). */
+export function onRecorderBookReject(h: (ev: RecorderBookSignal & { reason: string }) => Promise<unknown> | unknown): void {
+  bookRejectHandler = h;
+}
 /** The scanner registers how a Stealth book TEST detection from the recorder is fired. */
 export function onRecorderBookSignal(h: (ev: RecorderBookSignal) => Promise<unknown> | unknown): void {
   bookSignalHandler = h;

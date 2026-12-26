@@ -65,44 +65,24 @@ export const PDB_CATALOG: PdbPatternDef[] = [
   },
   {
     key: "stealth_breakout",
-    rule: "С 22.12 (Stealth R): настоящее сопротивление — зона дневных пивотов (кластер 3%) за 240 дней выше вчерашнего дневного закрытия, ≥2 отдельных отбоя (хай дня дошёл до зоны, закрытие ниже), ни одного закрытия 1д и 4ч выше верха зоны за 240 дней. Пробой: 4ч свеча закрылась выше верха зоны на 2% (предыдущая — нет). Деньги: CMF(20) 4ч по агрегированному объёму CoinGlass (фьючерсы + спот, устоявшиеся данные через ~4 мин) > 0,15. Вход сразу, по текущей цене. Выход: стоп −15%, при +5% стоп в Б/У, 50% позиции в тейк на +10%, остаток — Б/У, трейлинг с +50% на 30 п.п., 7 дней. Позиции v3 доживают со своим тейком, Б/У с +5% и у них.",
+    rule: "ТЕСТ с 26.12 — демо двух детекций по стаканам (сигналы в канал с пометкой ТЕСТ и в торговый бот). Горячий режим: монета на +2% от минимума за 60 мин (цена BingX каждые 15 с) — стаканы всех доступных бирж, спот и фьючерсы, каждые 15 с (не больше 15 монет; монеты с открытым Stealth выходят). Тихая монета (вчерашний оборот CoinGlass ниже медианы 20 дней): старт +3% и за 30 мин на споте съедено крупных продаж ≥ 0,05% капы. Активная монета и монета без суточных данных: старт +4%, стакан спота ±2% (≥ 3 бирж) покупки/продажи ≥ 1,5 и стакан фьючерсов ±2% (≥ 2 бирж) < 1,0. Повтор по монете — на новом старте, не при открытом Stealth. Выход: стоп −15%, Б/У с +5%, 50% на +10%, остаток трейлингом с +50% на 30 п.п., 7 дней.",
     stages: [
       {
-        title: "Пробой настоящего сопротивления на закрытии 4ч (+2%)",
-        reasons: [
-          r("stealth_v2_no_4h_close_above_zone"),
-          r("stealth_neon_level_zone_was_support"),
-          r("stealth_r_no_real_resistance_broken"),
-          r("stealth_r_not_real_resistance"),
-          r("stealth_r_found_too_late"),
-        ],
+        title: "Тихая монета: съеденные крупные продажи на споте",
+        reasons: [r("stealth_book_quiet_eaten_below_0_05"), r("stealth_book_quiet_no_mcap")],
       },
       {
-        title: "Деньги: CMF 4ч",
+        title: "Активная монета: стаканы спота и фьючерсов",
         reasons: [
-          r("stealth_r_waiting_cmf", "deferred"),
-          r("stealth_r_cmf_below_0_15"),
-          r("stealth_r_cmf_volume_unavailable", "deferred"),
-          r("stealth_r_cmf_volume_unavailable_60m"),
+          r("stealth_book_spot_few_exchanges"),
+          r("stealth_book_spot_below_1_5"),
+          r("stealth_book_fut_few_exchanges"),
+          r("stealth_book_fut_bids_ge_asks"),
         ],
       },
       {
         title: "Перед входом",
-        reasons: [
-          r("stealth_neon_level_active_stealth_duplicate"),
-          r("confirmed_fire_duplicate_or_post_pump"),
-        ],
-      },
-      {
-        title: "Технические",
-        reasons: [
-          p("stealth_neon_level_symbol_scan_error", "deferred"),
-          p("stealth_neon_level_scan_retry_expired_after_24h"),
-          r("stealth_neon_level_queue_payload_invalid"),
-          r("stealth_v3_old_detection_retired"),
-          r("stealth_r_replaces_v3"),
-          r("confirmed_fire_signal_persist_failed"),
-        ],
+        reasons: [r("stealth_book_stealth_already_open"), r("stealth_book_repeat_within_60s"), r("stealth_book_fire_failed")],
       },
     ],
   },

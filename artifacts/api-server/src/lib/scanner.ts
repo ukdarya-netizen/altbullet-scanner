@@ -145,6 +145,7 @@ import {
 } from "@workspace/db";
 import { dbWriteBestEffort, dbWriteStrict } from "./dbWriteFast.js";
 import {
+  recordPatternDecisionEvent,
   recordPatternDecisionEventsBatch,
   scannerRejectedDecisionEventKey,
 } from "./pattern-decision-history.js";
@@ -334,7 +335,7 @@ import {
   type RCandle,
 } from "./stealth-resistance.js";
 import { runStealthFlowStep, STEALTH_FLOW_VERSION, FLOW_MIN_NET, FLOW_MIN_OI, type StealthFlowEvent } from "./stealth-flow.js";
-import { onRecorderBookSignal, type RecorderBookSignal } from "./recorder/parent.js";
+import { onRecorderBookSignal, onRecorderBookReject, type RecorderBookSignal } from "./recorder/parent.js";
 import { binanceHeatmap } from "./book/coinglass-books.js";
 
 // Owner 2026-10-28: Stealth fires from the fresh-24H-high
@@ -1364,16 +1365,32 @@ async function fireStealthFlow(ev: StealthFlowEvent, book?: RecorderBookSignal):
 /** Owner 2026-12-26: Stealth by order books (TEST) — the recorder detects, the bot fires (no refire gap, one open Stealth). */
 const STEALTH_BOOK_VERSION = "stealth_book_demo3:quiet_start3_eatenSpotAsk0.05mcap_30m|active_start4_spot2ge1.5_fut2lt1.0" as const;
 const stealthBookLastFire = new Map<string, number>();
+/** Owner 2026-12-26 (PDB «причины отказов»): every failed Stealth book start with its reason and exact values. */
+async function recordStealthBookDecision(b: RecorderBookSignal, reason: string): Promise<void> {
+  await recordPatternDecisionEvent({
+    eventKey: `stealth_book:${b.symbol}:${b.lowAt}:${reason}`,
+    symbol: b.symbol,
+    patternKey: "stealth_breakout",
+    decisionKind: "rejected",
+    reason,
+    decisionAt: new Date(b.at),
+    entryPrice: b.price,
+    metrics: { stealthBook: { ...b, version: STEALTH_BOOK_VERSION } },
+    source: "stealth_book_test",
+  }).catch((err) => logger.warn({ err, symbol: b.symbol, reason }, "Stealth book (test): PDB write failed"));
+}
 async function fireStealthBook(b: RecorderBookSignal): Promise<void> {
   const now = Date.now();
   // Owner 2026-12-26: no time gap between repeats — a new start (new 60-min low) may fire again once no Stealth of the
   // coin is open; the same start never twice (60 s guard against a duplicate message from the recorder).
   if (now - (stealthBookLastFire.get(b.symbol) ?? 0) < 60_000) {
     logger.info({ symbol: b.symbol }, "Stealth book (test) not fired: a fire of the coin less than 60 s ago");
+    void recordStealthBookDecision(b, "stealth_book_repeat_within_60s");
     return;
   }
   if (await hasActiveStealth(b.symbol)) {
     logger.info({ symbol: b.symbol }, "Stealth book (test) not fired: a Stealth of the coin is open");
+    void recordStealthBookDecision(b, "stealth_book_stealth_already_open");
     return;
   }
   stealthBookLastFire.set(b.symbol, now);
@@ -1400,6 +1417,7 @@ async function fireStealthBook(b: RecorderBookSignal): Promise<void> {
   } as StealthFlowEvent;
   const ok = await fireStealthFlow(ev, b);
   logger.info({ symbol: b.symbol, ok }, "Stealth book (test): fire answered");
+  if (!ok) void recordStealthBookDecision(b, "stealth_book_fire_failed");
 }
 
 async function hasActiveStealth(symbol: string): Promise<boolean> {
@@ -14765,6 +14783,7 @@ export async function startScanner(): Promise<void> {
   }
   if (!stealthBookRegistered) {
     stealthBookRegistered = true;
+    onRecorderBookReject((ev) => recordStealthBookDecision(ev, ev.reason));
     onRecorderBookSignal((ev) =>
       withSchedulerLease("stealth-book-test", "stealth-book-test", async () => fireStealthBook(ev), { ttlMs: 2 * 60_000, heartbeatMs: 20_000, releaseTimeoutMs: 3_000 }).catch((error) =>
         logger.warn({ err: error, symbol: ev.symbol }, "Stealth book (test) lease failed"),
