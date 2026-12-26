@@ -37,6 +37,7 @@ export const archiveStatus = {
   bytes: 0,
   rows: 0,
   stoppedByCap: false,
+  lastWriteMs: null as number | null,
   error: null as string | null,
 };
 
@@ -300,9 +301,17 @@ export async function runBybitArchiveNight(now = Date.now(), dayOverride?: numbe
           }
           const ranges = await tradeRanges(tSize == null ? null : tradeFile);
           const rows = await replayBybitDay(coin, market, bookFile, ranges, () => bigLevelUsd(mcap, minuteUsd));
+          // Owner 2026-12-26: 26.12 the archive wrote ~1 100 rows/min next to the live books (~1 600/min) and the shared
+          // database fell into read timeouts (pattern_decision_snapshots, scheduler lease) — the bot grew to 877 MB and the
+          // machine restarted it. The archive is a backfill with no hurry: after each 300-row batch it waits 45 s (≈ 400 rows/min,
+          // a day in ~6–8 h) or 3× the write time if longer, and 60 s after a write ≥ 5 s — slower still when the database is slow.
           for (let i = 0; i < rows.length; i += 300) {
             const part = rows.slice(i, i + 300);
+            const t0 = Date.now();
             await writeBookRows(part[0]!.minuteMs ?? dayStart, part);
+            const ms = Date.now() - t0;
+            archiveStatus.lastWriteMs = ms;
+            await new Promise((r) => setTimeout(r, ms >= 5_000 ? Math.max(60_000, ms * 3) : Math.max(45_000, ms * 3)));
           }
           archiveStatus.rows += rows.length;
         } catch (err) {
