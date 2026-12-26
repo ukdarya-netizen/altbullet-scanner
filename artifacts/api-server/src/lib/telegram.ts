@@ -1501,7 +1501,7 @@ export function formatAlphaSignal(
   const patternName =
     patternRuName[s.sentimentKey] ?? getPatternTgLabel(s.sentimentKey);
   // Owner 2026-12-25: Stealth by all-exchange flow runs in TEST mode — marked in the channel.
-  const _flowTest = Boolean(((s as unknown as { decisionMetrics?: Record<string, any> }).decisionMetrics ?? {}).stealthFlow?.test);
+  const _flowTest = Boolean(((s as unknown as { decisionMetrics?: Record<string, any> }).decisionMetrics ?? {}).stealthFlow?.test) || Boolean(((s as unknown as { decisionMetrics?: Record<string, any> }).decisionMetrics ?? {}).stealthBook?.test);
   const patternLine = telegramHtml`🏷 <b>Паттерн:</b> ${patternName}${_flowTest ? " · 🧪 ТЕСТ" : ""} · ${_coverageBadge}${telegramNeonConfluence(s)}`;
   const stealthSourceLabel = telegramStealthSourceLabel(
     s.sentimentKey,
@@ -1765,9 +1765,17 @@ export function formatCompactAlphaSignal(
   const flowTestLabel = _flowDm?.test
     ? `🧪 ТЕСТ · старт импульса +${(_flowDm.startPct ?? 0).toFixed(1)}% за ${_flowDm.minutesFromLow ?? "?"} мин · поток спот+фьючи +${(_flowDm.takerNetPct ?? 0).toFixed(0)}% покупок (фьючи ${(_flowDm.futTakerNetPct ?? _flowDm.takerNetPct ?? 0).toFixed(0)}%, спот ${_flowDm.spotTakerNetPct != null ? _flowDm.spotTakerNetPct.toFixed(0) + "%" : "—"}) · OI +${(_flowDm.oiSincePct ?? 0).toFixed(1)}%`
     : "";
+  // Owner 2026-12-26: Stealth by order books (TEST) — spot and futures books of every exchange at the start.
+  const _bookDm = (((s as unknown as { decisionMetrics?: Record<string, any> }).decisionMetrics ?? {}).stealthBook ?? null) as
+    | { test?: boolean; startPct?: number; minutesFromLow?: number; spotRatio2?: number | null; spotExchanges?: number; futRatio2?: number | null; futExchanges?: number }
+    | null;
+  const bookTestLabel = _bookDm?.test
+    ? `🧪 ТЕСТ · старт импульса +${(_bookDm.startPct ?? 0).toFixed(1)}% за ${_bookDm.minutesFromLow ?? "?"} мин · стакан ±2% покупки/продажи: спот ${_bookDm.spotRatio2 != null ? _bookDm.spotRatio2.toFixed(2) : "—"} (${_bookDm.spotExchanges ?? 0} бирж), фьючи ${_bookDm.futRatio2 != null ? _bookDm.futRatio2.toFixed(2) : "—"} (${_bookDm.futExchanges ?? 0} бирж)`
+    : "";
   const patternDetails = [
     flowTestLabel,
-    _flowDm?.test ? "" : stealthSourceLabel,
+    bookTestLabel,
+    _flowDm?.test || _bookDm?.test ? "" : stealthSourceLabel,
     stealthVenueLabel,
     telegramEntryPathLabel(s.sentimentKey, s.stealthEntryPath),
     telegramReentryLabel(s).replace(/^ · /, ""),

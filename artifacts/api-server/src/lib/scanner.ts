@@ -334,6 +334,7 @@ import {
   type RCandle,
 } from "./stealth-resistance.js";
 import { runStealthFlowStep, STEALTH_FLOW_VERSION, FLOW_MIN_NET, FLOW_MIN_OI, type StealthFlowEvent } from "./stealth-flow.js";
+import { onRecorderBookSignal, type RecorderBookSignal } from "./recorder/parent.js";
 import { binanceHeatmap } from "./book/coinglass-books.js";
 
 // Owner 2026-10-28: Stealth fires from the fresh-24H-high
@@ -1145,10 +1146,10 @@ async function fireStealthR(input: {
  * the plan (take, B.U.) so Telegram, the tracker and Lucy's Trading Bot handle it exactly as Stealth R;
  * decision_metrics.stealthFlow marks the test and holds the measured flow.
  */
-async function fireStealthFlow(ev: StealthFlowEvent): Promise<boolean> {
+async function fireStealthFlow(ev: StealthFlowEvent, book?: RecorderBookSignal): Promise<boolean> {
   const entryPrice = await getFreshPrice(ev.symbol, ev.price);
   if (!(entryPrice > 0)) {
-    logger.warn({ symbol: ev.symbol }, "Stealth flow (test) not fired: no live BingX price");
+    logger.warn({ symbol: ev.symbol, book: Boolean(book) }, "Stealth flow (test) not fired: no live BingX price");
     return false;
   }
   const stopPrice = entryPrice * (1 - STEALTH_R_STOP_PCT / 100);
@@ -1178,8 +1179,7 @@ async function fireStealthFlow(ev: StealthFlowEvent): Promise<boolean> {
   const pr = (v: number | null | undefined) => (v == null || !Number.isFinite(v) ? "—" : v.toPrecision(6));
   const r2 = (v: number) => Math.round(v * 100) / 100;
   const flowTurnover = ev.buyUsd + ev.sellUsd;
-  const decisionMetrics = {
-    stealthFlow: {
+  const flowDm = {
       test: true,
       version: STEALTH_FLOW_VERSION,
       lowAt: new Date(ev.lowAt).toISOString(),
@@ -1199,8 +1199,33 @@ async function fireStealthFlow(ev: StealthFlowEvent): Promise<boolean> {
       minOiPct: FLOW_MIN_OI * 100,
       binanceBidAsk2: bidAsk2,
       entryVsCheckPct: r2((entryPrice / ev.price - 1) * 100),
-    },
-    stealthR: {
+  };
+  // Owner 2026-12-26: Stealth by order books (TEST) — detected in the recorder (stealth-live/hot.ts).
+  const bookDm = book
+    ? {
+        test: true,
+        version: STEALTH_BOOK_VERSION,
+        lowAt: new Date(book.lowAt).toISOString(),
+        low: book.low,
+        startPct: r2(book.startPct),
+        minutesFromLow: book.minutesFromLow,
+        spotRatio2: book.spotRatio2 != null ? r2(book.spotRatio2) : null,
+        spotExchanges: book.spotExchanges,
+        spotByEx: book.spotByEx,
+        spotBids2McapPct: marketCapUsd ? Math.round((book.spotBidsUsd / marketCapUsd) * 1e6) / 1e4 : null,
+        spotAsks2McapPct: marketCapUsd ? Math.round((book.spotAsksUsd / marketCapUsd) * 1e6) / 1e4 : null,
+        futRatio2: book.futRatio2 != null ? r2(book.futRatio2) : null,
+        futExchanges: book.futExchanges,
+        futByEx: book.futByEx,
+        futBids2McapPct: marketCapUsd ? Math.round((book.futBidsUsd / marketCapUsd) * 1e6) / 1e4 : null,
+        futAsks2McapPct: marketCapUsd ? Math.round((book.futAsksUsd / marketCapUsd) * 1e6) / 1e4 : null,
+        minSpotRatio: 1.5,
+        binanceBidAsk2: bidAsk2,
+        detectedAt: new Date(book.at).toISOString(),
+        entryVsCheckPct: r2((entryPrice / book.price - 1) * 100),
+      }
+    : null;
+  const stealthRDm = {
       version: STEALTH_FLOW_VERSION,
       takePrice,
       takePct: STEALTH_R_TAKE_PCT,
@@ -1208,22 +1233,25 @@ async function fireStealthFlow(ev: StealthFlowEvent): Promise<boolean> {
       bePct: STEALTH_R_BE_PCT,
       stopPct: STEALTH_R_STOP_PCT,
       lucy4hColour: null,
-    },
   };
-  const traderAction = `🧪 ТЕСТ · LONG (старт импульса: +${ev.startPct.toFixed(1)}% от минимума ${pr(ev.low)} за ${ev.minutesFromLow} мин; поток спот+фьючи всех бирж +${(ev.net * 100).toFixed(0)}% покупок (фьючи ${(ev.futNet * 100).toFixed(0)}%, спот ${(ev.spotNet * 100).toFixed(0)}%), OI +${(ev.oiSince * 100).toFixed(1)}%; вход ${pr(entryPrice)}; стоп −${STEALTH_R_STOP_PCT}% ${pr(stopPrice)}; при +${STEALTH_R_BE_PCT}% стоп в Б/У; тейк ${Math.round(STEALTH_R_TAKE_SHARE * 100)}% позиции ${pr(takePrice)} (+${STEALTH_R_TAKE_PCT}%), остаток — трейлинг с +50% на 30 п.п. ниже пика; максимум 7 дней)`;
+  const decisionMetrics = bookDm ? { stealthBook: bookDm, stealthR: { ...stealthRDm, version: STEALTH_BOOK_VERSION } } : { stealthFlow: flowDm, stealthR: stealthRDm };
+  const bookAction = book
+    ? `🧪 ТЕСТ · LONG (старт импульса: +${book.startPct.toFixed(1)}% от минимума ${pr(book.low)} за ${book.minutesFromLow} мин; стакан спот ±2% (${book.spotExchanges} бирж): покупки/продажи ${book.spotRatio2?.toFixed(2) ?? "—"}; фьючи ±2% (${book.futExchanges} бирж): ${book.futRatio2?.toFixed(2) ?? "—"}; вход ${pr(entryPrice)}; стоп −${STEALTH_R_STOP_PCT}% ${pr(stopPrice)}; при +${STEALTH_R_BE_PCT}% стоп в Б/У; тейк ${Math.round(STEALTH_R_TAKE_SHARE * 100)}% позиции ${pr(takePrice)} (+${STEALTH_R_TAKE_PCT}%), остаток — трейлинг с +50% на 30 п.п. ниже пика; максимум 7 дней)`
+    : null;
+  const traderAction = bookAction ?? `🧪 ТЕСТ · LONG (старт импульса: +${ev.startPct.toFixed(1)}% от минимума ${pr(ev.low)} за ${ev.minutesFromLow} мин; поток спот+фьючи всех бирж +${(ev.net * 100).toFixed(0)}% покупок (фьючи ${(ev.futNet * 100).toFixed(0)}%, спот ${(ev.spotNet * 100).toFixed(0)}%), OI +${(ev.oiSince * 100).toFixed(1)}%; вход ${pr(entryPrice)}; стоп −${STEALTH_R_STOP_PCT}% ${pr(stopPrice)}; при +${STEALTH_R_BE_PCT}% стоп в Б/У; тейк ${Math.round(STEALTH_R_TAKE_SHARE * 100)}% позиции ${pr(takePrice)} (+${STEALTH_R_TAKE_PCT}%), остаток — трейлинг с +50% на 30 п.п. ниже пика; максимум 7 дней)`;
   // Owner 2026-12-26: the detection is rebuilt on order books — the taker-flow test no longer goes to the channel, the
   // dashboard or the trading bot; each fire is only recorded (stealth_flow_shadow) as the baseline the book rule must beat.
-  if (STEALTH_FLOW_SILENT) {
+  if (STEALTH_FLOW_SILENT && !book) {
     await db.execute(sql`CREATE TABLE IF NOT EXISTS stealth_flow_shadow (
       id serial PRIMARY KEY, symbol text NOT NULL, fired_at timestamptz NOT NULL DEFAULT now(), price double precision NOT NULL,
       low_at timestamptz, metrics jsonb NOT NULL, UNIQUE (symbol, low_at))`);
     await db.execute(sql`INSERT INTO stealth_flow_shadow (symbol, price, low_at, metrics)
-      VALUES (${ev.symbol}, ${entryPrice}, ${new Date(ev.lowAt).toISOString()}::timestamptz, ${JSON.stringify({ ...decisionMetrics.stealthFlow, marketCapUsd, spotVol24h })}::jsonb)
+      VALUES (${ev.symbol}, ${entryPrice}, ${new Date(ev.lowAt).toISOString()}::timestamptz, ${JSON.stringify({ ...flowDm, marketCapUsd, spotVol24h })}::jsonb)
       ON CONFLICT (symbol, low_at) DO NOTHING`);
-    logger.info({ symbol: ev.symbol, entryPrice, ...decisionMetrics.stealthFlow }, "Stealth flow (test): recorded silently (no channel, no trade)");
+    logger.info({ symbol: ev.symbol, entryPrice, ...flowDm }, "Stealth flow (test): recorded silently (no channel, no trade)");
     return true;
   }
-  const bwKey = `${ev.symbol}:stealth-flow:${ev.lowAt}`;
+  const bwKey = `${ev.symbol}:${book ? "stealth-book" : "stealth-flow"}:${ev.lowAt}`;
   const rows = await dbWriteStrict("signals/stealth-flow-insert", () =>
     db
       .insert(signalsTable)
@@ -1266,7 +1294,7 @@ async function fireStealthFlow(ev: StealthFlowEvent): Promise<boolean> {
     sentimentKey: "stealth_breakout",
     allowConcurrentOtherPatternSameSymbol: false,
     alphaScore: 0,
-    entrySource: "scan:stealth_flow_test",
+    entrySource: book ? "scan:stealth_book_test" : "scan:stealth_flow_test",
     entryPrice,
     decisionMetrics,
     entryOi: oiRow?.oiUsd && oiRow.oiUsd > 0 ? oiRow.oiUsd : null,
@@ -1325,8 +1353,47 @@ async function fireStealthFlow(ev: StealthFlowEvent): Promise<boolean> {
   await dbWriteStrict("signals/alert-queued", () =>
     db.update(signalsTable).set({ telegramAlertQueued: true }).where(eq(signalsTable.id, inserted.id)),
   );
-  logger.info({ symbol: ev.symbol, signalId: inserted.id, entryPrice, ...decisionMetrics.stealthFlow }, "✅ STEALTH FLOW (test) fire");
+  logger.info({ symbol: ev.symbol, signalId: inserted.id, entryPrice, ...(bookDm ?? flowDm) }, book ? "✅ STEALTH BOOK (test) fire" : "✅ STEALTH FLOW (test) fire");
   return true;
+}
+
+/** Owner 2026-12-26: Stealth by order books (TEST) — the recorder detects, the bot fires (4 h refire, one open Stealth). */
+const STEALTH_BOOK_VERSION = "stealth_book_test1:start5_60m_spot2_ratio1.5" as const;
+const stealthBookLastFire = new Map<string, number>();
+async function fireStealthBook(b: RecorderBookSignal): Promise<void> {
+  const now = Date.now();
+  if (now - (stealthBookLastFire.get(b.symbol) ?? 0) < 4 * 3_600_000) {
+    logger.info({ symbol: b.symbol }, "Stealth book (test) not fired: within 4 h of the last one");
+    return;
+  }
+  if (await hasActiveStealth(b.symbol)) {
+    logger.info({ symbol: b.symbol }, "Stealth book (test) not fired: a Stealth of the coin is open");
+    return;
+  }
+  stealthBookLastFire.set(b.symbol, now);
+  const t = await getFutureTicker(b.symbol).catch(() => null);
+  const ev = {
+    symbol: b.symbol,
+    coin: b.coin,
+    lowAt: b.lowAt,
+    low: b.low,
+    price: b.price,
+    startPct: b.startPct,
+    minutesFromLow: b.minutesFromLow,
+    net: 0,
+    buyUsd: 0,
+    sellUsd: 0,
+    futNet: 0,
+    spotNet: 0,
+    spotBuyUsd: 0,
+    spotSellUsd: 0,
+    oiSince: 0,
+    oiAtLow: 0,
+    oiNow: 0,
+    quoteVolume24h: Number(t?.quoteVolume) || 0,
+  } as StealthFlowEvent;
+  const ok = await fireStealthFlow(ev, b);
+  logger.info({ symbol: b.symbol, ok }, "Stealth book (test): fire answered");
 }
 
 async function hasActiveStealth(symbol: string): Promise<boolean> {
@@ -1338,6 +1405,7 @@ async function hasActiveStealth(symbol: string): Promise<boolean> {
   return active.length > 0;
 }
 let stealthFlowTimer: NodeJS.Timeout | null = null;
+let stealthBookRegistered = false;
 let stealthFlowRunning = false;
 
 /**
@@ -14688,6 +14756,14 @@ export async function startScanner(): Promise<void> {
       });
     }, 30_000);
     stealthNeonLevelTimer.unref();
+  }
+  if (!stealthBookRegistered) {
+    stealthBookRegistered = true;
+    onRecorderBookSignal((ev) =>
+      withSchedulerLease("stealth-book-test", "stealth-book-test", async () => fireStealthBook(ev), { ttlMs: 2 * 60_000, heartbeatMs: 20_000, releaseTimeoutMs: 3_000 }).catch((error) =>
+        logger.warn({ err: error, symbol: ev.symbol }, "Stealth book (test) lease failed"),
+      ),
+    );
   }
   if (!stealthFlowTimer) {
     // Owner 2026-12-25: Stealth by all-exchange flow (test) — every 30 s, under its own lease (one instance).

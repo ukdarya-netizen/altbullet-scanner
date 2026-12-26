@@ -41,7 +41,7 @@ import { runBybitArchiveNight, archiveStatus } from "./archive-bybit.js";
 import { ADAPTERS } from "./exchanges.js";
 import { lloStep, lloStatus } from "./llo.js";
 import { impulseStep, impulseStatus, impulseWarm } from "./impulse.js";
-import { startHotBooks, hotCoins, hotStatus } from "./hot.js";
+import { startHotBooks, hotCoins, hotStatus, bookTestStatus } from "./hot.js";
 import {
   pushMinute,
   setOi,
@@ -239,7 +239,7 @@ export function getLiveStatus() {
     largeOrders: lloStatus,
     impulses: impulseStatus,
     bybitArchive: archiveStatus,
-    hotBooks: { ...hotStatus, coinglassAgeSec: Object.fromEntries(cgHotAge) },
+    hotBooks: { ...hotStatus, coinglassAgeSec: Object.fromEntries(cgHotAge), bookTest: bookTestStatus },
   };
 }
 

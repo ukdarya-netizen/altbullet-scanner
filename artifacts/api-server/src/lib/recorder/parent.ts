@@ -33,7 +33,8 @@ type FromChild =
   | { t: "ready" }
   | { t: "reply"; id: number; kind: "quick" | "full" | "status"; data: unknown }
   | { t: "mem"; rssMb: number; heapMb: number; externalMb?: number; arrayBuffersMb?: number; lagP99Ms?: number; lagMaxMs?: number }
-  | { t: "log"; line: string };
+  | { t: "log"; line: string }
+  | { t: "bookSignal"; ev: RecorderBookSignal };
 
 let child: ChildProcess | null = null;
 let ready = false;
@@ -101,6 +102,11 @@ function spawn(): void {
       waiters.get(`${m.id}:${m.kind}`)?.(m.data);
     } else if (m.t === "log") {
       if (typeof m.line === "string") process.stdout.write(m.line.endsWith("\n") ? m.line : `${m.line}\n`);
+    } else if (m.t === "bookSignal") {
+      // Owner 2026-12-26: Stealth book TEST detection in the recorder (stealth-live/hot.ts) → the bot fires it (scanner.ts).
+      const h = bookSignalHandler;
+      if (h) void Promise.resolve(h(m.ev)).catch((err) => logger.warn({ err }, "recorder: book signal handler failed"));
+      else logger.warn({ ev: m.ev }, "recorder: book signal arrived before the scanner registered its handler");
     } else if (m.t === "mem") {
       mem = { rssMb: m.rssMb, heapMb: m.heapMb, externalMb: m.externalMb, arrayBuffersMb: m.arrayBuffersMb, lagP99Ms: m.lagP99Ms, lagMaxMs: m.lagMaxMs, at: Date.now() };
       if (m.rssMb > CHILD_RSS_LIMIT_MB) {
@@ -127,6 +133,32 @@ function spawn(): void {
   setTimeout(() => {
     if (child === c && !ready) logger.warn({ pid: c.pid }, "recorder: child not ready after 30 s");
   }, READY_GRACE_MS).unref?.();
+}
+
+export type RecorderBookSignal = {
+  coin: string;
+  symbol: string;
+  price: number;
+  low: number;
+  lowAt: number;
+  startPct: number;
+  minutesFromLow: number;
+  spotRatio2: number | null;
+  spotBidsUsd: number;
+  spotAsksUsd: number;
+  spotExchanges: number;
+  spotByEx: Record<string, number>;
+  futRatio2: number | null;
+  futBidsUsd: number;
+  futAsksUsd: number;
+  futExchanges: number;
+  futByEx: Record<string, number>;
+  at: number;
+};
+let bookSignalHandler: ((ev: RecorderBookSignal) => Promise<unknown> | unknown) | null = null;
+/** The scanner registers how a Stealth book TEST detection from the recorder is fired. */
+export function onRecorderBookSignal(h: (ev: RecorderBookSignal) => Promise<unknown> | unknown): void {
+  bookSignalHandler = h;
 }
 
 export function startRecorder(): void {

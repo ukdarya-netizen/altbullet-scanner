@@ -361,6 +361,17 @@ function IbDetectionTfBadge({
       </span>
     );
   }
+  // Owner 2026-12-26: Stealth by order books runs in TEST mode — every such row is marked.
+  if (sentimentKey === "stealth_breakout" && (entrySource ?? "").includes("stealth_book_test")) {
+    return (
+      <span
+        className="mt-1 inline-flex rounded border border-fuchsia-400/30 bg-fuchsia-400/10 px-1 py-0.5 text-[9px] font-medium leading-none text-fuchsia-300"
+        title="Тестовая детекция Stealth: старт импульса + стаканы спота и фьючерсов всех бирж"
+      >
+        🧪 ТЕСТ · стаканы
+      </span>
+    );
+  }
   // Owner 2026-12-25: Stealth by all-exchange flow runs in TEST mode — every such row is marked.
   if (sentimentKey === "stealth_breakout" && (entrySource ?? "").includes("stealth_flow_test")) {
     return (
