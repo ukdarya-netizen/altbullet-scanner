@@ -66,3 +66,5 @@ reports/.cache-lc/
 reports/mfi-cmf-study/stealth_mfi.csv
 /reports/lc-final-1126/metrics-compare.csv
 /reports/lc-vsa-1204/coinglass_1h.csv.gz
+
+lib/*/dist/
