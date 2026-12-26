@@ -107,7 +107,11 @@ export const STEALTH_BOOK_TEST_LABEL = "🔵 Stealth Breakout — 🧪 ТЕСТ 
 /** Short label for Telegram — strips " #hashtag" suffix. `entrySource` (a tracked row's) marks TEST signals. */
 export function getPatternTgLabel(key: string | null | undefined, entrySource?: string | null): string {
   if (!key) return "—";
-  if (key === "stealth_breakout" && (entrySource ?? "").includes("stealth_book_test")) return STEALTH_BOOK_TEST_LABEL;
+  if (key === "stealth_breakout" && (entrySource ?? "").includes("stealth_book_test")) {
+    if ((entrySource ?? "").endsWith(":quiet")) return "🔵 Stealth Breakout — 🧪 ТЕСТ · тихая монета (стаканы)";
+    if ((entrySource ?? "").endsWith(":active") || (entrySource ?? "").endsWith(":unknown")) return "🔵 Stealth Breakout — 🧪 ТЕСТ · активная монета (стаканы)";
+    return STEALTH_BOOK_TEST_LABEL;
+  }
   if (key === "stealth_breakout") return STEALTH_PATTERN_TG_LABEL;
   const full = PATTERN_LABELS[key] ?? key;
   return full.split(" #")[0];

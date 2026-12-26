@@ -1498,11 +1498,15 @@ export function formatAlphaSignal(
     : isBinanceSpotListed(s.symbol)
       ? "[Spot]"
       : "[Multi]";
-  const patternName =
-    patternRuName[s.sentimentKey] ?? getPatternTgLabel(s.sentimentKey);
+  const _bookBranch = ((s as unknown as { decisionMetrics?: Record<string, any> }).decisionMetrics ?? {}).stealthBook?.test
+    ? String(((s as unknown as { decisionMetrics?: Record<string, any> }).decisionMetrics ?? {}).stealthBook?.branch ?? "unknown")
+    : null;
+  const patternName = _bookBranch
+    ? getPatternTgLabel(s.sentimentKey, `scan:stealth_book_test:${_bookBranch}`).replace(/^\S+\s/, "")
+    : patternRuName[s.sentimentKey] ?? getPatternTgLabel(s.sentimentKey);
   // Owner 2026-12-25: Stealth by all-exchange flow runs in TEST mode — marked in the channel.
   const _flowTest = Boolean(((s as unknown as { decisionMetrics?: Record<string, any> }).decisionMetrics ?? {}).stealthFlow?.test) || Boolean(((s as unknown as { decisionMetrics?: Record<string, any> }).decisionMetrics ?? {}).stealthBook?.test);
-  const patternLine = telegramHtml`🏷 <b>Паттерн:</b> ${patternName}${_flowTest ? " · 🧪 ТЕСТ" : ""} · ${_coverageBadge}${telegramNeonConfluence(s)}`;
+  const patternLine = telegramHtml`🏷 <b>Паттерн:</b> ${patternName}${_flowTest && !_bookBranch ? " · 🧪 ТЕСТ" : ""} · ${_coverageBadge}${telegramNeonConfluence(s)}`;
   const stealthSourceLabel = telegramStealthSourceLabel(
     s.sentimentKey,
     s.stealthLevelSource,
@@ -1767,10 +1771,10 @@ export function formatCompactAlphaSignal(
     : "";
   // Owner 2026-12-26: Stealth by order books (TEST) — spot and futures books of every exchange at the start.
   const _bookDm = (((s as unknown as { decisionMetrics?: Record<string, any> }).decisionMetrics ?? {}).stealthBook ?? null) as
-    | { test?: boolean; startPct?: number; minutesFromLow?: number; spotRatio2?: number | null; spotExchanges?: number; futRatio2?: number | null; futExchanges?: number }
+    | { test?: boolean; branch?: string; eatenSpotAskMcapPct?: number | null; startPct?: number; minutesFromLow?: number; spotRatio2?: number | null; spotExchanges?: number; futRatio2?: number | null; futExchanges?: number }
     | null;
   const bookTestLabel = _bookDm?.test
-    ? `🧪 ТЕСТ · старт импульса +${(_bookDm.startPct ?? 0).toFixed(1)}% за ${_bookDm.minutesFromLow ?? "?"} мин · стакан ±2% покупки/продажи: спот ${_bookDm.spotRatio2 != null ? _bookDm.spotRatio2.toFixed(2) : "—"} (${_bookDm.spotExchanges ?? 0} бирж), фьючи ${_bookDm.futRatio2 != null ? _bookDm.futRatio2.toFixed(2) : "—"} (${_bookDm.futExchanges ?? 0} бирж)`
+    ? `🧪 ТЕСТ · ${_bookDm.branch === "quiet" ? `тихая монета · съедено крупных продаж на споте ${_bookDm.eatenSpotAskMcapPct ?? "?"}% капы за 30 мин` : "активная монета"} · старт импульса +${(_bookDm.startPct ?? 0).toFixed(1)}% за ${_bookDm.minutesFromLow ?? "?"} мин · стакан ±2% покупки/продажи: спот ${_bookDm.spotRatio2 != null ? _bookDm.spotRatio2.toFixed(2) : "—"} (${_bookDm.spotExchanges ?? 0} бирж), фьючи ${_bookDm.futRatio2 != null ? _bookDm.futRatio2.toFixed(2) : "—"} (${_bookDm.futExchanges ?? 0} бирж)`
     : "";
   const patternDetails = [
     flowTestLabel,

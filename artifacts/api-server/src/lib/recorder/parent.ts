@@ -137,6 +137,9 @@ function spawn(): void {
 
 export type RecorderBookSignal = {
   coin: string;
+  branch?: "quiet" | "active" | "unknown";
+  eatenAskUsd?: number;
+  eatenAskMcapPct?: number | null;
   symbol: string;
   price: number;
   low: number;

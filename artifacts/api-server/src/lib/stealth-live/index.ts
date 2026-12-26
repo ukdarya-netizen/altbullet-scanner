@@ -41,7 +41,7 @@ import { runBybitArchiveNight, archiveStatus } from "./archive-bybit.js";
 import { ADAPTERS } from "./exchanges.js";
 import { lloStep, lloStatus } from "./llo.js";
 import { impulseStep, impulseStatus, impulseWarm } from "./impulse.js";
-import { startHotBooks, hotCoins, hotStatus, bookTestStatus } from "./hot.js";
+import { startHotBooks, hotCoins, hotStatus, bookTestStatus, noteBookFills } from "./hot.js";
 import {
   pushMinute,
   setOi,
@@ -587,6 +587,7 @@ async function bookAndCg(m: number, atClose: boolean): Promise<void> {
       memStage(`book round done: ${all.length} rows`);
     }
     await writeBookRows(m * MIN, all);
+    noteBookFills(all);
     st.book = { ...stats, coins: bookCoins.length, rows: rows.length, at: Date.now(), ms: Date.now() - t0 };
     st.cg = { coins: cgCoins.length, ok: cgRows.filter((r) => !(r.extra as { unavailable?: boolean }).unavailable).length, at: Date.now() };
   } catch (e) {
@@ -931,6 +932,6 @@ export async function startStealthLive(): Promise<void> {
   }, MIN - (Date.now() % MIN) + CLOSE_DELAY_MS);
   if (RECORD_TRADES) setInterval(intra, INTRA_MS);
   setInterval(() => void rediscover(), 6 * 3_600_000);
-  startHotBooks(() => coinSet, bigLevelUsd, () => stealthOpenCoins);
+  startHotBooks(() => coinSet, bigLevelUsd, () => stealthOpenCoins, (c) => quiet.get(c)?.quiet ?? null, (c) => mcaps.get(c) ?? null);
   logger.info({ coins: coinSet.size }, "stealth-live started");
 }

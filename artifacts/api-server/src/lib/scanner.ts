@@ -1205,6 +1205,9 @@ async function fireStealthFlow(ev: StealthFlowEvent, book?: RecorderBookSignal):
     ? {
         test: true,
         version: STEALTH_BOOK_VERSION,
+        branch: book.branch ?? "unknown",
+        eatenSpotAskUsd: book.eatenAskUsd ?? null,
+        eatenSpotAskMcapPct: book.eatenAskMcapPct ?? null,
         lowAt: new Date(book.lowAt).toISOString(),
         low: book.low,
         startPct: r2(book.startPct),
@@ -1237,7 +1240,7 @@ async function fireStealthFlow(ev: StealthFlowEvent, book?: RecorderBookSignal):
   };
   const decisionMetrics = bookDm ? { stealthBook: bookDm, stealthR: { ...stealthRDm, version: STEALTH_BOOK_VERSION } } : { stealthFlow: flowDm, stealthR: stealthRDm };
   const bookAction = book
-    ? `🧪 ТЕСТ · LONG (старт импульса: +${book.startPct.toFixed(1)}% от минимума ${pr(book.low)} за ${book.minutesFromLow} мин; стакан спот ±2% (${book.spotExchanges} бирж): покупки/продажи ${book.spotRatio2?.toFixed(2) ?? "—"}; фьючи ±2% (${book.futExchanges} бирж): ${book.futRatio2?.toFixed(2) ?? "—"}; вход ${pr(entryPrice)}; стоп −${STEALTH_R_STOP_PCT}% ${pr(stopPrice)}; при +${STEALTH_R_BE_PCT}% стоп в Б/У; тейк ${Math.round(STEALTH_R_TAKE_SHARE * 100)}% позиции ${pr(takePrice)} (+${STEALTH_R_TAKE_PCT}%), остаток — трейлинг с +50% на 30 п.п. ниже пика; максимум 7 дней)`
+    ? `🧪 ТЕСТ · LONG (${book.branch === "quiet" ? `тихая монета; съедено крупных продаж на споте ${book.eatenAskMcapPct ?? "?"}% капы за 30 мин; ` : "активная монета; "}старт импульса: +${book.startPct.toFixed(1)}% от минимума ${pr(book.low)} за ${book.minutesFromLow} мин; стакан спот ±2% (${book.spotExchanges} бирж): покупки/продажи ${book.spotRatio2?.toFixed(2) ?? "—"}; фьючи ±2% (${book.futExchanges} бирж): ${book.futRatio2?.toFixed(2) ?? "—"}; вход ${pr(entryPrice)}; стоп −${STEALTH_R_STOP_PCT}% ${pr(stopPrice)}; при +${STEALTH_R_BE_PCT}% стоп в Б/У; тейк ${Math.round(STEALTH_R_TAKE_SHARE * 100)}% позиции ${pr(takePrice)} (+${STEALTH_R_TAKE_PCT}%), остаток — трейлинг с +50% на 30 п.п. ниже пика; максимум 7 дней)`
     : null;
   const traderAction = bookAction ?? `🧪 ТЕСТ · LONG (старт импульса: +${ev.startPct.toFixed(1)}% от минимума ${pr(ev.low)} за ${ev.minutesFromLow} мин; поток спот+фьючи всех бирж +${(ev.net * 100).toFixed(0)}% покупок (фьючи ${(ev.futNet * 100).toFixed(0)}%, спот ${(ev.spotNet * 100).toFixed(0)}%), OI +${(ev.oiSince * 100).toFixed(1)}%; вход ${pr(entryPrice)}; стоп −${STEALTH_R_STOP_PCT}% ${pr(stopPrice)}; при +${STEALTH_R_BE_PCT}% стоп в Б/У; тейк ${Math.round(STEALTH_R_TAKE_SHARE * 100)}% позиции ${pr(takePrice)} (+${STEALTH_R_TAKE_PCT}%), остаток — трейлинг с +50% на 30 п.п. ниже пика; максимум 7 дней)`;
   // Owner 2026-12-26: the detection is rebuilt on order books — the taker-flow test no longer goes to the channel, the
@@ -1295,7 +1298,7 @@ async function fireStealthFlow(ev: StealthFlowEvent, book?: RecorderBookSignal):
     sentimentKey: "stealth_breakout",
     allowConcurrentOtherPatternSameSymbol: false,
     alphaScore: 0,
-    entrySource: book ? "scan:stealth_book_test" : "scan:stealth_flow_test",
+    entrySource: book ? `scan:stealth_book_test:${book.branch ?? "unknown"}` : "scan:stealth_flow_test",
     entryPrice,
     decisionMetrics,
     entryOi: oiRow?.oiUsd && oiRow.oiUsd > 0 ? oiRow.oiUsd : null,
@@ -1359,7 +1362,7 @@ async function fireStealthFlow(ev: StealthFlowEvent, book?: RecorderBookSignal):
 }
 
 /** Owner 2026-12-26: Stealth by order books (TEST) — the recorder detects, the bot fires (no refire gap, one open Stealth). */
-const STEALTH_BOOK_VERSION = "stealth_book_test2:start4_60m_spot2_ge1.5_fut2_lt1.0" as const;
+const STEALTH_BOOK_VERSION = "stealth_book_demo3:quiet_start3_eatenSpotAsk0.05mcap_30m|active_start4_spot2ge1.5_fut2lt1.0" as const;
 const stealthBookLastFire = new Map<string, number>();
 async function fireStealthBook(b: RecorderBookSignal): Promise<void> {
   const now = Date.now();

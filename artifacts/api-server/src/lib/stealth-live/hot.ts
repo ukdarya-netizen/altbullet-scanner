@@ -43,6 +43,8 @@ export const hotStatus = {
 };
 
 let openStealth: () => Set<string> = () => new Set();
+let quietOf: (coin: string) => boolean | null = () => null;
+let mcapOf: (coin: string) => number | null = () => null;
 /** Hot coins now, furthest above their low first (≤ HOT_MAX). Owner 2026-12-26: a coin with an open Stealth gives its
  * place to the next one (no new Stealth while one is open; its book stays in the minute record as an open trade). */
 export function hotCoins(): string[] {
@@ -108,6 +110,7 @@ async function poll(known: () => Set<string>, bigUsd: (coin: string) => number):
     const rows = await hotBookRound(list.map((coin) => ({ coin, bigUsd: bigUsd(coin) })));
     for (const r of rows) r.extra = { ...((r.extra as Record<string, unknown>) ?? {}), hot: true, watch: ["hot"] };
     await writeBookRows(t0, rows);
+    noteBookFills(rows);
     detectBookStarts(rows);
     hotStatus.rounds++;
     hotStatus.lastRows = rows.length;
@@ -123,10 +126,18 @@ async function poll(known: () => Set<string>, bigUsd: (coin: string) => number):
   }
 }
 
-export function startHotBooks(known: () => Set<string>, bigUsd: (coin: string) => number, openStealthCoins?: () => Set<string>): void {
+export function startHotBooks(
+  known: () => Set<string>,
+  bigUsd: (coin: string) => number,
+  openStealthCoins?: () => Set<string>,
+  quiet?: (coin: string) => boolean | null,
+  mcap?: (coin: string) => number | null,
+): void {
   if (started) return;
   started = true;
   if (openStealthCoins) openStealth = openStealthCoins;
+  if (quiet) quietOf = quiet;
+  if (mcap) mcapOf = mcap;
   setInterval(() => void poll(known, bigUsd), POLL_MS);
 }
 
@@ -145,6 +156,39 @@ export function startHotBooks(known: () => Set<string>, bigUsd: (coin: string) =
  * One send per coin and low; the bot (scanner.ts) adds the 4 h refire and the open-Stealth checks.
  */
 export const BOOK_START_PCT = 4;
+/** Owner 2026-12-26 (demo of the two detections): quiet coin — start +3 % and large spot asks eaten ≥ 0.05 % of the
+ * cap within the last 30 min (23–25.12, quiet coins at +3 %: 14 takes / 0 stops of 50 starts); active coin (and a coin
+ * without daily data) — start +4 %, spot ±2 % bids/asks ≥ 1.5 and futures < 1.0 (active at +4 %: 11 / 2 of 21). */
+export const BOOK_QUIET_START_PCT = 3;
+export const BOOK_QUIET_EATEN_ASK_MCAP_PCT = 0.05;
+const EATEN_WINDOW_MS = 30 * 60_000;
+const fills = new Map<string, number[]>(); // coin → [t, usd, t, usd, …] large spot asks filled (eaten)
+/** Large spot asks eaten between snapshots (minute round and hot rounds; own exchanges only, like the 23–25.12 data). */
+export function noteBookFills(rows: import("./store.js").BookRow[]): void {
+  const now = Date.now();
+  for (const r of rows) {
+    if (r.market !== "spot" || r.ex === "binance" || r.ex === "cg" || String(r.ex).includes("bybit")) continue;
+    const o = r.orders as { filled?: unknown[] } | null;
+    let usd = 0;
+    for (const e of o?.filled ?? []) if (Array.isArray(e) && e[0] === "ask") usd += Number(e[2]) || 0;
+    if (!(usd > 0)) continue;
+    const a = fills.get(r.coin) ?? [];
+    a.push(now, usd);
+    fills.set(r.coin, a);
+  }
+  for (const [c, a] of fills) {
+    let cut = 0;
+    while (cut < a.length && a[cut]! < now - EATEN_WINDOW_MS) cut += 2;
+    if (cut) a.splice(0, cut);
+    if (!a.length) fills.delete(c);
+  }
+}
+function eatenAskUsd(coin: string): number {
+  const a = fills.get(coin);
+  let s = 0;
+  if (a) for (let i = 1; i < a.length; i += 2) s += a[i]!;
+  return s;
+}
 export const BOOK_MIN_SPOT_RATIO = 1.5;
 const BOOK_MIN_SPOT_EX = 3;
 /** Owner 2026-12-26 (test2): the futures books (≥ 2 exchanges) must NOT hold more bids than asks within ±2 %. */
@@ -158,7 +202,7 @@ function detectBookStarts(rows: import("./store.js").BookRow[]): void {
   for (const r of rows) byCoin.set(r.coin, [...(byCoin.get(r.coin) ?? []), r]);
   for (const [coin, list] of byCoin) {
     const st = startOf.get(coin);
-    if (!st || st.pct < BOOK_START_PCT || Date.now() - st.at > 30_000) continue;
+    if (!st || st.pct < Math.min(BOOK_START_PCT, BOOK_QUIET_START_PCT) || Date.now() - st.at > 30_000) continue;
     if (sentFor.get(coin) === st.lowAt) continue;
     const sum = (market: "spot" | "fut") => {
       let b = 0;
@@ -179,11 +223,22 @@ function detectBookStarts(rows: import("./store.js").BookRow[]): void {
     const spot = sum("spot");
     const fut = sum("fut");
     bookTestStatus.checked++;
+    const q = quietOf(coin);
+    const branch: "quiet" | "active" | "unknown" = q === true ? "quiet" : q === false ? "active" : "unknown";
+    const mcap = mcapOf(coin);
+    const eaten = eatenAskUsd(coin);
+    const eatenPct = mcap && mcap > 0 ? (eaten / mcap) * 100 : null;
     const pass =
-      spot.n >= BOOK_MIN_SPOT_EX && spot.ratio != null && spot.ratio >= BOOK_MIN_SPOT_RATIO &&
-      fut.n >= BOOK_MIN_FUT_EX && fut.ratio != null && fut.ratio < BOOK_MAX_FUT_RATIO;
+      branch === "quiet"
+        ? st.pct >= BOOK_QUIET_START_PCT && eatenPct != null && eatenPct >= BOOK_QUIET_EATEN_ASK_MCAP_PCT
+        : st.pct >= BOOK_START_PCT &&
+          spot.n >= BOOK_MIN_SPOT_EX && spot.ratio != null && spot.ratio >= BOOK_MIN_SPOT_RATIO &&
+          fut.n >= BOOK_MIN_FUT_EX && fut.ratio != null && fut.ratio < BOOK_MAX_FUT_RATIO;
     const ev = {
       coin,
+      branch,
+      eatenAskUsd: Math.round(eaten),
+      eatenAskMcapPct: eatenPct != null ? Math.round(eatenPct * 1e4) / 1e4 : null,
       symbol: `${coin}-USDT`,
       price: st.price,
       low: st.low,
