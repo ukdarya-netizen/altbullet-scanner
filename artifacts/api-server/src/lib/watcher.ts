@@ -2587,6 +2587,13 @@ async function trackSignalUnserialized(params: {
   /** Legacy caller hint; duplicate checks still apply to every open pattern on this symbol. */
   allowConcurrentOtherPatternSameSymbol?: boolean;
 }): Promise<"new" | "reentry" | "skip" | false> {
+  // Owner 2026-12-26 (ZKC #4205 came as a plain Stealth from an old detection path): the only live Stealth is the
+  // order-book TEST — any other Stealth entry is refused here, whatever path it comes from.
+  if (params.sentimentKey === "stealth_breakout" && !String(params.entrySource ?? "").includes("stealth_book_test")) {
+    trackRefusals.set(params.symbol, "stealth_only_book_test");
+    logger.warn({ symbol: params.symbol, entrySource: params.entrySource ?? null, method: params.stealthDetectionMethod ?? null }, "Signal refused: Stealth comes only from the order-book test");
+    return false;
+  }
   // Owner 2026-12-22: BingX's price must be the analysed coin's price (CoinGlass aggregate) within 3 %.
   const mismatch = bingxPriceMismatch(params.symbol, params.entryPrice);
   if (mismatch) {

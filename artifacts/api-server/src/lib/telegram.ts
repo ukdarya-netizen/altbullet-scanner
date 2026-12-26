@@ -2246,6 +2246,18 @@ export async function broadcastBatchAlert(
   } = {},
 ): Promise<number> {
   if (signals.length === 0) return 0;
+  // Owner 2026-12-26: a Stealth message goes out only from the order-book TEST (decisionMetrics.stealthBook.test) — the
+  // second guard after trackSignal, so no path can send a Stealth without the «ТЕСТ» mark.
+  {
+    const bad = signals.filter(
+      (s) => s.sentimentKey === "stealth_breakout" && !((s as unknown as { decisionMetrics?: Record<string, any> }).decisionMetrics?.stealthBook?.test),
+    );
+    if (bad.length) {
+      logger.error({ symbols: bad.map((s) => s.symbol), signalIds: bad.map((s) => s.signalId ?? null) }, "Telegram: Stealth without the order-book TEST mark dropped");
+      signals = signals.filter((s) => !bad.includes(s));
+      if (signals.length === 0) return 0;
+    }
+  }
 
   const signalIds = signals
     .map((signal) => signal.signalId)
