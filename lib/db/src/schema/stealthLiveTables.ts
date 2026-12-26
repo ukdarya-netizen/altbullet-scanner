@@ -118,3 +118,18 @@ export const stealthLiveWindowsTable = pgTable("stealth_live_windows", {
   rowsBook: integer("rows_book").notNull(),
   data: bytea("data").notNull(),
 });
+
+// Owner 2026-12-26: created at runtime by api-server (scanner.ts fireStealthFlow, STEALTH_FLOW_SILENT) — the publish
+// proposed DROP TABLE for it. Declared exactly as created there so a publish never drops or alters it.
+export const stealthFlowShadowTable = pgTable(
+  "stealth_flow_shadow",
+  {
+    id: serial("id").primaryKey(),
+    symbol: text("symbol").notNull(),
+    firedAt: timestamp("fired_at", { withTimezone: true }).notNull().defaultNow(),
+    price: doublePrecision("price").notNull(),
+    lowAt: timestamp("low_at", { withTimezone: true }),
+    metrics: jsonb("metrics").notNull(),
+  },
+  (t) => [unique("stealth_flow_shadow_symbol_low_at_key").on(t.symbol, t.lowAt)],
+);
