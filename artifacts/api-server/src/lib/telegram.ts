@@ -2252,9 +2252,19 @@ export async function broadcastBatchAlert(
     const bad = signals.filter(
       (s) => s.sentimentKey === "stealth_breakout" && !((s as unknown as { decisionMetrics?: Record<string, any> }).decisionMetrics?.stealthBook?.test),
     );
-    if (bad.length) {
-      logger.error({ symbols: bad.map((s) => s.symbol), signalIds: bad.map((s) => s.signalId ?? null) }, "Telegram: Stealth without the order-book TEST mark dropped");
-      signals = signals.filter((s) => !bad.includes(s));
+    // A resend / recovery of a TEST signal carries no decisionMetrics: its tracker row decides (entry_source).
+    const okIds = new Set<number>();
+    const ids = bad.map((s) => s.signalId).filter((id): id is number => Number.isInteger(id));
+    if (ids.length) {
+      const r = await pool
+        .query(`SELECT signal_id FROM tracked_signals WHERE signal_id = ANY($1::int[]) AND entry_source LIKE '%stealth_book_test%'`, [ids])
+        .catch(() => ({ rows: [] as { signal_id: number }[] }));
+      for (const row of r.rows as { signal_id: number }[]) okIds.add(Number(row.signal_id));
+    }
+    const drop = bad.filter((s) => !(Number.isInteger(s.signalId) && okIds.has(s.signalId as number)));
+    if (drop.length) {
+      logger.error({ symbols: drop.map((s) => s.symbol), signalIds: drop.map((s) => s.signalId ?? null) }, "Telegram: Stealth without the order-book TEST mark dropped");
+      signals = signals.filter((s) => !drop.includes(s));
       if (signals.length === 0) return 0;
     }
   }
