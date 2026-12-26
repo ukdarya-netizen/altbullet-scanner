@@ -6477,19 +6477,9 @@ async function closeImpulseRunnerCorePosition(input: {
   ) {
     return false;
   }
-  const delivery = await broadcastPhotoAfterClaim(
-    TRAILING_STOP_IMG,
-    () =>
-      msgImpulseRunnerCoreClose(
-        tracked,
-        persistedCorePrice,
-        persistedCorePnl,
-        persistedPeakPnl,
-        health,
-        input.coreTake === true,
-      ),
-    eventKey,
-    async (tx) => {
+  // Owner 2026-12-26: Stealth's internal 50% take sends nothing to the channel (no other pattern has such a message);
+  // the state is claimed in the same transaction without a Telegram event.
+  const claimCoreClose = async (tx: TelegramPhotoOutboxTransaction): Promise<boolean> => {
       if (
         input.realtimeMonitorGeneration != null &&
         !isRealtimeTrailingMonitorCurrent(input.realtimeMonitorGeneration)
@@ -6517,7 +6507,22 @@ async function closeImpulseRunnerCorePosition(input: {
             : peakPnl;
       }
       return claimed != null;
-    },
+    };
+  const delivery = isStealthRunnerPolicy(tracked.policyVersion)
+    ? { claimed: await db.transaction(async (tx) => claimCoreClose(tx as unknown as TelegramPhotoOutboxTransaction)), queued: 0 }
+    : await broadcastPhotoAfterClaim(
+    TRAILING_STOP_IMG,
+    () =>
+      msgImpulseRunnerCoreClose(
+        tracked,
+        persistedCorePrice,
+        persistedCorePnl,
+        persistedPeakPnl,
+        health,
+        input.coreTake === true,
+      ),
+    eventKey,
+    claimCoreClose,
   );
   if (!delivery.claimed) return false;
   void recordActualTrailingEvent({
@@ -6550,7 +6555,7 @@ async function reconcileImpulseRunnerCoreCloseDeliveries(): Promise<void> {
     .select()
     .from(trackedSignalsTable)
     .where(
-      sql`${trackedSignalsTable.policyVersion} IN (${IMPULSE_RUNNER_POLICY_VERSION}, ${STEALTH_RUNNER_POLICY_VERSION})
+      sql`${trackedSignalsTable.policyVersion} = ${IMPULSE_RUNNER_POLICY_VERSION}
         AND ${trackedSignalsTable.coreClosedAt} IS NOT NULL
         AND ${trackedSignalsTable.coreExitPrice} IS NOT NULL
         AND ${trackedSignalsTable.corePnlPercent} IS NOT NULL
