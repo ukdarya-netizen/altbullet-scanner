@@ -71,7 +71,8 @@ async function exportRange(
   to: number,
   extraWhere: string,
 ): Promise<{ content: Buffer | null; rows: number; sql: string }> {
-  const sqlText = `SELECT * FROM "${table}" WHERE minute_at = $1${extraWhere}`;
+  // Owner 2026-12-26: hot book rows (stealth-live/hot.ts) are stamped at the second — the whole minute is taken.
+  const sqlText = `SELECT * FROM "${table}" WHERE minute_at >= $1 AND minute_at < $1::timestamptz + interval '1 minute'${extraWhere}`;
   const gz = gzipCollector();
   let rows = 0;
   for (let m = from; m < to; m += MIN) {

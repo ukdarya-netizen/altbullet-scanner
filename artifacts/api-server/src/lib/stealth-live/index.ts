@@ -41,6 +41,7 @@ import { runBybitArchiveNight, archiveStatus } from "./archive-bybit.js";
 import { ADAPTERS } from "./exchanges.js";
 import { lloStep, lloStatus } from "./llo.js";
 import { impulseStep, impulseStatus, impulseWarm } from "./impulse.js";
+import { startHotBooks, hotCoins, hotStatus } from "./hot.js";
 import {
   pushMinute,
   setOi,
@@ -191,7 +192,7 @@ async function refreshPositions(): Promise<void> {
     err("positions", e);
   }
 }
-type WatchWhy = "position" | "stealth" | "candidate";
+type WatchWhy = "position" | "stealth" | "hot" | "candidate";
 /** Every coin to record, open trades first, then Stealth live candidates, then the scanner candidates. */
 function watchList(): { coin: string; why: WatchWhy[] }[] {
   const out = new Map<string, WatchWhy[]>();
@@ -204,6 +205,8 @@ function watchList(): { coin: string; why: WatchWhy[] }[] {
   };
   for (const c of positionCoins) add(c, "position");
   for (const c of getCandidates().slice(0, BOOK_COINS)) add(c.coin, "stealth");
+  // Owner 2026-12-26: coins ≥ +2 % above their 60-min low (hot.ts) — every exchange every minute and every 15 s.
+  for (const c of hotCoins()) add(c, "hot");
   for (const c of externalWatch) add(c, "candidate");
   const list = [...out.entries()].map(([coin, why]) => ({ coin, why }));
   st.watch = {
@@ -236,6 +239,7 @@ export function getLiveStatus() {
     largeOrders: lloStatus,
     impulses: impulseStatus,
     bybitArchive: archiveStatus,
+    hotBooks: { ...hotStatus, coinglassAgeSec: Object.fromEntries(cgHotAge) },
   };
 }
 
@@ -246,9 +250,13 @@ export function getLiveStatus() {
  */
 const CG_PRIO_EVERY_MS = 5 * MIN;
 const CG_REST_EVERY_MS = 60 * MIN;
+/** Hot coins (hot.ts): Binance heatmap + Bybit bands every 2 min — 5 CoinGlass requests a coin (recorder share 75/min). */
+const CG_HOT_EVERY_MS = 2 * MIN;
 const cgBackfilled = new Map<string, number>();
 const cgLastAt = new Map<string, number>();
 let cgBookBusy = false;
+/** Seconds between now and the newest CoinGlass snapshot of each hot coin (Binance heatmap / Bybit bands delay). */
+const cgHotAge = new Map<string, Record<string, number | null>>();
 async function cgBooks(m: number): Promise<void> {
   if (cgBookBusy) return;
   cgBookBusy = true;
@@ -256,9 +264,10 @@ async function cgBooks(m: number): Promise<void> {
     let rows = 0;
     let coins = 0;
     for (const w of watchList()) {
-      const prio = w.why.includes("position") || w.why.includes("stealth");
+      const hot = w.why.includes("hot");
+      const prio = hot || w.why.includes("position") || w.why.includes("stealth");
       const last = cgLastAt.get(w.coin) ?? 0;
-      if (Date.now() - last < (prio ? CG_PRIO_EVERY_MS : CG_REST_EVERY_MS) - 30_000) continue;
+      if (Date.now() - last < (hot ? CG_HOT_EVERY_MS : prio ? CG_PRIO_EVERY_MS : CG_REST_EVERY_MS) - 30_000) continue;
       const big = bigLevelUsd(w.coin);
       // No 24 h backfill for now: 1440 full-book heatmap snapshots per market in memory at once is a spike the recorder
       // cannot afford next to the bot (owner 2026-12-21); new coins start with the last 100 minutes.
@@ -269,6 +278,16 @@ async function cgBooks(m: number): Promise<void> {
         return [];
       });
       cgLastAt.set(w.coin, Date.now());
+      if (hot) {
+        const newest: Record<string, number> = {};
+        for (const r of part) {
+          const k = `${r.ex}/${r.market}`;
+          newest[k] = Math.max(newest[k] ?? 0, r.minuteMs ?? 0);
+        }
+        const ageSec = Object.fromEntries(Object.entries(newest).map(([k, t]) => [k, t ? Math.round((Date.now() - t) / 1000) : null]));
+        cgHotAge.set(w.coin, ageSec);
+        logger.info({ coin: w.coin, ageSec, rows: part.length }, "recorder: hot coinglass books");
+      }
       if (fresh && part.length) {
         cgBackfilled.set(w.coin, Date.now());
         st.cgBook.backfilled++;
@@ -533,7 +552,7 @@ async function bookAndCg(m: number, atClose: boolean): Promise<void> {
     // memory allows (grows by 10 coins a minute under 300 MB RSS, shrinks by 20 above 420 MB). The rest of the scanner
     // candidates get one REST snapshot of every exchange every 5 minutes, in rotation (owner 2026-12-21).
     const rssMb = process.memoryUsage().rss / 2 ** 20;
-    const must = list.filter((w) => w.why.includes("position") || w.why.includes("stealth")).length;
+    const must = list.filter((w) => w.why.includes("position") || w.why.includes("stealth") || w.why.includes("hot")).length;
     // Also by time (owner 2026-12-22): a minute of books must end inside the minute — shrink when the last round took
     // more than 45 s, grow only when it took less than 35 s.
     const lastMs = st.book.ms || 0;
@@ -668,7 +687,7 @@ function tick(): void {
   void refreshPositions();
   if (!RECORD_TRADES) {
     void bookAndCg(m, true);
-    if (m % 5 === 0) void cgBooks(m).catch((e) => err("cg book", e));
+    void cgBooks(m).catch((e) => err("cg book", e)); // every minute: each coin keeps its own interval (hot 2 / prio 5 / rest 60 min)
     if (m % 60 === 7) void pruneOld().catch((e) => err("prune", e));
     if (m % 1440 === 380)
       void runBybitArchiveNight()
@@ -782,7 +801,7 @@ async function processMinute(m: number, data: Map<string, CoinMin>, gaps: Set<st
         });
     }
     step("hist");
-    if (m % 5 === 0) void cgBooks(m).catch((e) => err("cg book", e));
+    void cgBooks(m).catch((e) => err("cg book", e)); // every minute: each coin keeps its own interval (hot 2 / prio 5 / rest 60 min)
     // Owner 2026-12-22: large orders of Bybit / Binance through CoinGlass (llo.ts) — one coin a minute, beside the minute.
     void lloStep(m, watchList(), (c) => mcaps.get(c) ?? null).catch((e) => err("llo", e));
     // Owner 2026-12-24: impulses of every coin are marked for lib/impulse-capture.ts (impulse.ts).
@@ -903,5 +922,6 @@ export async function startStealthLive(): Promise<void> {
   }, MIN - (Date.now() % MIN) + CLOSE_DELAY_MS);
   if (RECORD_TRADES) setInterval(intra, INTRA_MS);
   setInterval(() => void rediscover(), 6 * 3_600_000);
+  startHotBooks(() => coinSet, bigLevelUsd);
   logger.info({ coins: coinSet.size }, "stealth-live started");
 }

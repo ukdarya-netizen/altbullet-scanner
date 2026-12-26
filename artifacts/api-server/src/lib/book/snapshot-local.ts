@@ -62,7 +62,7 @@ async function dyn15(coin: string): Promise<BookSnapshot["dyn15"]> {
     const firstB = new Map<string, number>();
     const lastB = new Map<string, number>();
     for (const row of r.rows) {
-      minutes.add(Number(row.t));
+      minutes.add(Math.floor(Number(row.t) / 60_000)); // hot rows (several a minute) count as one minute
       const o = (row.orders ?? {}) as { placed?: unknown[][]; filled?: unknown[][]; cancelled?: unknown[][] };
       for (const [arr, acc] of [[o.placed, placed], [o.filled, filled], [o.cancelled, cancelled]] as const) {
         for (const e of arr ?? []) {

@@ -192,3 +192,24 @@ export async function cgBookRows(coin: string, bigUsd: number, minutes: number):
 export function forgetBooks(keep: Set<string>): void {
   for (const k of [...prev.keys()]) if (!keep.has(k.split("|")[0]!)) prev.delete(k);
 }
+
+/**
+ * Hot mode (stealth-live/hot.ts, owner 2026-12-26): one REST snapshot of every reachable exchange, spot and futures,
+ * for each hot coin; rows stamped at the snapshot's second (several rows per minute), diffs against the previous
+ * snapshot of the same source (minute round or hot round alike).
+ */
+export async function hotBookRound(coins: { coin: string; bigUsd: number }[]): Promise<BookRow[]> {
+  const rows: BookRow[] = [];
+  await inPool(coins, REST_PARALLEL, async ({ coin, bigUsd }) => {
+    const r = await fetchBooks(coin, 8_000);
+    for (const b of r.books) {
+      const k = `${b.ex}/${b.market}`;
+      const d = diffPrev(`${coin}|${k}`, b, bigUsd, takeRange(b.ex, b.market, coin), true);
+      rows.push({
+        ...row(coin, b, bigUsd, { placed: d.placed.slice(0, 50), filled: d.filled.slice(0, 50), cancelled: d.cancelled.slice(0, 50), firstSnapshot: d.firstSnapshot, split: "between-snapshots" }),
+        minuteMs: Math.floor(b.at / 1000) * 1000,
+      });
+    }
+  });
+  return rows;
+}

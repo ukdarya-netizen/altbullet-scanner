@@ -880,6 +880,8 @@ const STEALTH_FH_SCAN_DELAY_MS = 45_000;
 let stealthRRunning = false;
 /** Owner 2026-12-25: Stealth R stops firing — the flow detection (test) replaces it. */
 const STEALTH_R_FIRES = false as boolean;
+/** Owner 2026-12-26: taker-flow test recorded only (stealth_flow_shadow) — no channel, dashboard or trading bot. */
+const STEALTH_FLOW_SILENT = true as boolean;
 const STEALTH_R_CMF_SETTLE_MS = 4 * 60_000;
 async function processStealthRQueue(): Promise<void> {
   if (!STEALTH_NEON_LEVEL_LIVE || stealthRRunning) return;
@@ -1209,6 +1211,18 @@ async function fireStealthFlow(ev: StealthFlowEvent): Promise<boolean> {
     },
   };
   const traderAction = `🧪 ТЕСТ · LONG (старт импульса: +${ev.startPct.toFixed(1)}% от минимума ${pr(ev.low)} за ${ev.minutesFromLow} мин; поток спот+фьючи всех бирж +${(ev.net * 100).toFixed(0)}% покупок (фьючи ${(ev.futNet * 100).toFixed(0)}%, спот ${(ev.spotNet * 100).toFixed(0)}%), OI +${(ev.oiSince * 100).toFixed(1)}%; вход ${pr(entryPrice)}; стоп −${STEALTH_R_STOP_PCT}% ${pr(stopPrice)}; при +${STEALTH_R_BE_PCT}% стоп в Б/У; тейк ${Math.round(STEALTH_R_TAKE_SHARE * 100)}% позиции ${pr(takePrice)} (+${STEALTH_R_TAKE_PCT}%), остаток — трейлинг с +50% на 30 п.п. ниже пика; максимум 7 дней)`;
+  // Owner 2026-12-26: the detection is rebuilt on order books — the taker-flow test no longer goes to the channel, the
+  // dashboard or the trading bot; each fire is only recorded (stealth_flow_shadow) as the baseline the book rule must beat.
+  if (STEALTH_FLOW_SILENT) {
+    await db.execute(sql`CREATE TABLE IF NOT EXISTS stealth_flow_shadow (
+      id serial PRIMARY KEY, symbol text NOT NULL, fired_at timestamptz NOT NULL DEFAULT now(), price double precision NOT NULL,
+      low_at timestamptz, metrics jsonb NOT NULL, UNIQUE (symbol, low_at))`);
+    await db.execute(sql`INSERT INTO stealth_flow_shadow (symbol, price, low_at, metrics)
+      VALUES (${ev.symbol}, ${entryPrice}, ${new Date(ev.lowAt).toISOString()}::timestamptz, ${JSON.stringify({ ...decisionMetrics.stealthFlow, marketCapUsd, spotVol24h })}::jsonb)
+      ON CONFLICT (symbol, low_at) DO NOTHING`);
+    logger.info({ symbol: ev.symbol, entryPrice, ...decisionMetrics.stealthFlow }, "Stealth flow (test): recorded silently (no channel, no trade)");
+    return true;
+  }
   const bwKey = `${ev.symbol}:stealth-flow:${ev.lowAt}`;
   const rows = await dbWriteStrict("signals/stealth-flow-insert", () =>
     db
