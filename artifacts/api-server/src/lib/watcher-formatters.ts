@@ -39,7 +39,8 @@ export function fmtImpulseRunnerPolicyLine(signal: {
   if (!isImpulseRunnerPolicy(signal.policyVersion)) return "";
   // Owner 2026-12-12: Stealth v3 — the position plan in plain text (no HTML).
   if (isStealthRunnerPolicy(signal.policyVersion)) {
-    return `🛡 При +${getBuStopMilestone("stealth_breakout")}% стоп в Б/У · ✂️ тейк ${Math.round(STEALTH_RUNNER_CORE_WEIGHT * 100)}% позиции по цене тейка · остаток: стоп в Б/У, трейлинг с +${STEALTH_RUNNER_TRAILING_ACTIVATION_PCT}% на ${STEALTH_RUNNER_TRAILING_GAP_PCT} п.п. ниже пика · максимум 7 дней`;
+    // Owner 2026-12-26: the channel shows no partial take for Stealth — the same plan wording as the other patterns.
+    return `🛡 При +${getBuStopMilestone("stealth_breakout")}% стоп в Б/У · трейлинг с +${STEALTH_RUNNER_TRAILING_ACTIVATION_PCT}% на ${STEALTH_RUNNER_TRAILING_GAP_PCT} п.п. ниже пика · максимум 7 дней`;
   }
   return [
     `🧊 <b>Exit policy ${IMPULSE_RUNNER_POLICY_VERSION}</b>`,
@@ -640,10 +641,7 @@ function nextStepAfterBu(t: TrackedSignal): string {
   // (since 2026-12-11 new IB have no core/runner; 2026-12-12 exit: B.U. +5%, trailing from +10% at 5 p.p.).
   // Owner 2026-12-22 (Stealth R): after the +5% B.U. the next step is the 50% take.
   if (isStealthRunnerPolicy(t.policyVersion)) {
-    const take = stealthRunnerTakePrice(t.decisionMetrics);
-    return take != null
-      ? `⏳ Дальше: тейк ${Math.round(STEALTH_RUNNER_CORE_WEIGHT * 100)}% позиции ${fmtP(take)} (${fmtPct(((take - t.entryPrice) / t.entryPrice) * 100)}), остаток — Б/У, трейлинг с +${STEALTH_RUNNER_TRAILING_ACTIVATION_PCT}% на ${STEALTH_RUNNER_TRAILING_GAP_PCT} п.п.`
-      : `⏳ Дальше: тейк ${Math.round(STEALTH_RUNNER_CORE_WEIGHT * 100)}% позиции по цене тейка`;
+    return `⏳ Следующий уровень: +${STEALTH_RUNNER_TRAILING_ACTIVATION_PCT}% (трейлинг)`;
   }
   if (t.sentimentKey === "impulse_buy" && isImpulseRunnerPolicy(t.policyVersion)) {
     return `⏳ На +10% фиксация ${Math.round(IMPULSE_RUNNER_CORE_WEIGHT * 100)}% позиции, остаток ${Math.round(IMPULSE_RUNNER_RUNNER_WEIGHT * 100)}% — стоп в Б/У`;
@@ -802,18 +800,19 @@ export function msgImpulseRunnerCoreClose(
   coreTake = false,
 ): string {
   const dur = hoursAndDays(t.detectedAt);
-  // Owner 2026-12-12: Stealth v3 — 50% taken at the take price (½ impulse); the rest at B.U. with its own trailing.
+  // Owner 2026-12-26: in the channel Stealth looks like every other pattern — the internal 50% take is shown as the
+  // usual first target (stop to B.U., next level), without the partial-take wording.
   if (isStealthRunnerPolicy(t.policyVersion)) {
     return buildPositionUpdate(t, {
-      event: `🎯 ТЕЙК ${Math.round(STEALTH_RUNNER_CORE_WEIGHT * 100)}% ВЗЯТ`,
+      event: `🎯 TARGET HIT ${fmtPct(corePnl)}`,
       price: `${fmtP(t.entryPrice)} → ${fmtP(corePrice)} (${fmtPct(corePnl)}) | ${dur.str}`,
       context: [
-        `✂️ Зафиксировано ${Math.round(STEALTH_RUNNER_CORE_WEIGHT * 100)}% позиции: ${fmtPct(corePnl)}`,
-        `🛡 Остаток ${Math.round((1 - STEALTH_RUNNER_CORE_WEIGHT) * 100)}%: стоп в Б/У ${fmtP(t.originalEntryPrice ?? t.entryPrice)}, трейлинг с +${STEALTH_RUNNER_TRAILING_ACTIVATION_PCT}% на ${STEALTH_RUNNER_TRAILING_GAP_PCT} п.п. ниже пика, максимум 7 дней с входа`,
+        `🛡 Стоп в Б/У: ${fmtP(t.originalEntryPrice ?? t.entryPrice)}`,
+        `⏳ Следующий уровень: +${STEALTH_RUNNER_TRAILING_ACTIVATION_PCT}% (трейлинг)`,
         `📈 Пик позиции: ${fmtPct(peakPnl)}`,
       ],
       health,
-      tags: lifecycleTags(t, "#stealth #take50"),
+      tags: lifecycleTags(t, "#in_run"),
     });
   }
   return buildPositionUpdate(t, {
@@ -852,23 +851,28 @@ export function msgImpulseRunnerFinalClose(
   // Owner 2026-12-09 (CAP #4166): the whole position result — core and runner by their weights.
   const coreWeight = runnerPolicyParams(t.policyVersion).coreWeight;
   const totalPnl = coreWeight * corePnl + (1 - coreWeight) * runnerPnl;
-  // Owner 2026-12-12: Stealth v3 runner close — its own wording (7 days, weighted result).
+  // Owner 2026-12-26: in the channel Stealth closes look like every other pattern (no take / remainder split); the
+  // result is the whole position.
   if (isStealthRunnerPolicy(t.policyVersion)) {
+    const profit = totalPnl > 0.001;
+    const label = Number.isInteger(totalPnl) ? totalPnl.toFixed(0) : totalPnl.toFixed(2).replace(/0+$/, "").replace(/\.$/, "");
     return buildPositionClosed(t, {
       event:
         closeNote === "age_expired"
-          ? "⏳ STEALTH: 7 ДНЕЙ — ОСТАТОК ЗАКРЫТ"
+          ? profit
+            ? `🟢 TAKE PROFIT (срок ${getMaxWatchDays(t.sentimentKey)}д)`
+            : "⏳ EXPIRED"
           : runnerPnl > 0.05
-            ? "🟢 STEALTH: ОСТАТОК ЗАКРЫТ ПО ТРЕЙЛИНГУ"
-            : "🔵 STEALTH: ОСТАТОК ЗАКРЫТ В Б/У",
-      price: `${fmtP(runnerEntryPrice)} → ${fmtP(runnerPrice)} (${fmtPct(runnerPnl)}) | ${dur.str}`,
-      context: [
-        `✂️ Тейк ${Math.round(coreWeight * 100)}%: ${fmtP(corePrice)} (${fmtPct(corePnl)}) · остаток ${Math.round((1 - coreWeight) * 100)}%: ${fmtP(runnerPrice)} (${fmtPct(runnerPnl)})`,
-        `💰 Итог позиции: ${fmtPct(totalPnl)}`,
-        ...(peakPnl != null && Number.isFinite(peakPnl) ? [`📈 Пик позиции: ${fmtPct(peakPnl)}`] : []),
-      ],
+            ? "🟢 PROFIT (трейлинг)"
+            : profit
+              ? `🔵 PROFIT STOP +${label}%`
+              : finalStatus === "stop_loss"
+                ? "🔴 STOP LOSS"
+                : "🔵 BE STOP",
+      price: `${fmtP(runnerEntryPrice)} → ${fmtP(runnerPrice)} (${fmtPct(totalPnl)}) | ${dur.str}`,
+      context: [...(peakPnl != null && Number.isFinite(peakPnl) ? [`📈 Пик позиции: ${fmtPct(peakPnl)}`] : [])],
       health,
-      tags: lifecycleTags(t, `#stealth #${finalStatus}`),
+      tags: lifecycleTags(t, runnerPnl > 0.05 || profit ? "#profit" : finalStatus === "stop_loss" ? "#stop_loss" : "#be_stop"),
     });
   }
   return buildPositionClosed(t, {
@@ -1058,7 +1062,6 @@ export function msgPreTargetMilestone(
       event: `📈 ПОЗИЦИЯ В ПРОФИТЕ +${milestone}%`,
       price: `${fmtP(t.entryPrice)} → ${fmtP(currentPrice)} (${fmtPct(pnl)}) | ${dur.str}`,
       context: [
-        `🎯 Тейк ${Math.round(STEALTH_RUNNER_CORE_WEIGHT * 100)}% позиции: ${fmtP(stealthTake)} (${fmtPct(((stealthTake - t.entryPrice) / t.entryPrice) * 100)})`,
         milestone < bu ? `🛡 Стоп в Б/У при +${bu}%` : fmtPositionProtectionLine(t, { milestone }),
       ],
       health,

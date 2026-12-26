@@ -131,12 +131,9 @@ export function buildSignalManagementLine(
   // Owner 2026-12-12 (Stealth v3): stop −15% until the take; 50% at the take price; the rest at B.U., trailing from
   // +50% at 30 p.p. under the peak; 7 days.
   if (sentimentKey === "stealth_breakout" && !isBitcoin) {
-    const take =
-      stealthV3 && Number.isFinite(stealthV3.takePrice) && stealthV3.takePrice > 0
-        ? `тейк 50% позиции $${stealthV3.takePrice.toPrecision(6)} (+${stealthV3.takePct.toFixed(1)}%)`
-        : "тейк 50% позиции по цене тейка";
-    // Owner 2026-12-22 (Stealth R): B.U. of the whole position at +5%, 50% at +10%.
-    return `🛡 Сопровождение: при +5% стоп в Б/У · ${take} · остаток: стоп в Б/У, трейлинг с +50% на 30 п.п. ниже пика · максимум 7 дней`;
+    // Owner 2026-12-26: the channel shows no partial take for Stealth — the same wording as the other patterns.
+    void stealthV3;
+    return `🛡 Сопровождение: при +5% стоп в Б/У · трейлинг с +50% на 30 п.п. ниже пика · максимум 7 дней`;
   }
   if (
     sentimentKey === "stealth_breakout" &&
