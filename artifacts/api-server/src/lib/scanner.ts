@@ -1185,6 +1185,8 @@ async function fireStealthFlow(ev: StealthFlowEvent): Promise<boolean> {
       startPct: r2(ev.startPct),
       minutesFromLow: ev.minutesFromLow,
       takerNetPct: r2(ev.net * 100),
+      futTakerNetPct: r2(ev.futNet * 100),
+      spotTakerNetPct: r2(ev.spotNet * 100),
       takerBuyUsd: Math.round(ev.buyUsd),
       takerSellUsd: Math.round(ev.sellUsd),
       takerTurnoverMcapPct: marketCapUsd ? Math.round((flowTurnover / marketCapUsd) * 10000) / 100 : null,
@@ -1206,7 +1208,7 @@ async function fireStealthFlow(ev: StealthFlowEvent): Promise<boolean> {
       lucy4hColour: null,
     },
   };
-  const traderAction = `🧪 ТЕСТ · LONG (старт импульса: +${ev.startPct.toFixed(1)}% от минимума ${pr(ev.low)} за ${ev.minutesFromLow} мин; поток всех бирж +${(ev.net * 100).toFixed(0)}% покупок, OI +${(ev.oiSince * 100).toFixed(1)}%; вход ${pr(entryPrice)}; стоп −${STEALTH_R_STOP_PCT}% ${pr(stopPrice)}; при +${STEALTH_R_BE_PCT}% стоп в Б/У; тейк ${Math.round(STEALTH_R_TAKE_SHARE * 100)}% позиции ${pr(takePrice)} (+${STEALTH_R_TAKE_PCT}%), остаток — трейлинг с +50% на 30 п.п. ниже пика; максимум 7 дней)`;
+  const traderAction = `🧪 ТЕСТ · LONG (старт импульса: +${ev.startPct.toFixed(1)}% от минимума ${pr(ev.low)} за ${ev.minutesFromLow} мин; поток спот+фьючи всех бирж +${(ev.net * 100).toFixed(0)}% покупок (фьючи ${(ev.futNet * 100).toFixed(0)}%, спот ${(ev.spotNet * 100).toFixed(0)}%), OI +${(ev.oiSince * 100).toFixed(1)}%; вход ${pr(entryPrice)}; стоп −${STEALTH_R_STOP_PCT}% ${pr(stopPrice)}; при +${STEALTH_R_BE_PCT}% стоп в Б/У; тейк ${Math.round(STEALTH_R_TAKE_SHARE * 100)}% позиции ${pr(takePrice)} (+${STEALTH_R_TAKE_PCT}%), остаток — трейлинг с +50% на 30 п.п. ниже пика; максимум 7 дней)`;
   const bwKey = `${ev.symbol}:stealth-flow:${ev.lowAt}`;
   const rows = await dbWriteStrict("signals/stealth-flow-insert", () =>
     db

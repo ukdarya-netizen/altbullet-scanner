@@ -7,6 +7,9 @@
  * ≥ +14 % net buying AND whose aggregated OI grew ≥ +5 % since the low became +20 % in 9 of 10 cases. In-sample, small
  * — a test, not a proven rule.
  *
+ * Owner 2026-12-26: the flow is spot + futures takers of every exchange together (test2; on the recorded impulses
+ * the same 7 of 8 as futures alone, and CORE 25.12 bought on spot).
+ *
  * Every 30 s: BingX futures tickers → a 60-minute ring of closes per coin. Start = price ≥ 1.05 × the lowest close of
  * the last 60 min (checked against BingX 1m candles). For a start: CoinGlass 1m futures takers (all exchanges) and
  * aggregated OI from the low's minute to the last closed minute → fire when net ≥ FLOW_MIN_NET and OI ≥ FLOW_MIN_OI.
@@ -18,9 +21,10 @@ import { cgTimedFetch } from "./cg_latency.js";
 import { getNextCgKey } from "./coinglass_keys.js";
 import { applyCgAlias } from "./cg-symbol-alias.js";
 import { getAggFuturesTakerExchanges } from "./coinglass_taker.js";
+import { getAllSpotExchanges } from "./coinglass-exchanges.js";
 import { logger } from "./logger.js";
 
-export const STEALTH_FLOW_VERSION = "stealth_flow_test1:start5_60m_cgnet14_oi5" as const;
+export const STEALTH_FLOW_VERSION = "stealth_flow_test2:start5_60m_spotfut_net14_oi5" as const;
 export const FLOW_START_PCT = 5;
 export const FLOW_MIN_NET = 0.14;
 export const FLOW_MIN_OI = 0.05;
@@ -41,6 +45,10 @@ export interface StealthFlowEvent {
   net: number;
   buyUsd: number;
   sellUsd: number;
+  futNet: number;
+  spotNet: number;
+  spotBuyUsd: number;
+  spotSellUsd: number;
   oiSince: number;
   oiAtLow: number;
   oiNow: number;
@@ -126,7 +134,8 @@ export async function runStealthFlowStep(
       if (!(low > 0) || startPct < FLOW_START_PCT) continue;
       const coin = applyCgAlias(s.symbol.replace(/-USDT$/, "")).toUpperCase();
       const lastClosed = Math.floor(now / MIN) * MIN;
-      const [tk, oi] = await Promise.all([
+      // Owner 2026-12-26: the flow is spot AND futures of every exchange together (CORE 25.12: buying was on spot).
+      const [tk, oi, sp] = await Promise.all([
         cg("/api/futures/aggregated-taker-buy-sell-volume/history", {
           symbol: coin,
           interval: "1m",
@@ -136,6 +145,14 @@ export async function runStealthFlowStep(
           exchange_list: getAggFuturesTakerExchanges(),
         }),
         cg("/api/futures/open-interest/aggregated-history", { symbol: coin, interval: "1m", start_time: String(lowAt - MIN), end_time: String(lastClosed), limit: "100" }),
+        cg("/api/spot/aggregated-taker-buy-sell-volume/history", {
+          symbol: coin,
+          interval: "1m",
+          start_time: String(lowAt),
+          end_time: String(lastClosed),
+          limit: "100",
+          exchange_list: getAllSpotExchanges(),
+        }),
       ]);
       stealthFlowStatus.checks++;
       if (!tk || !oi || tk.length === 0 || oi.length < 2) {
@@ -150,10 +167,21 @@ export async function runStealthFlowStep(
         buy += Number(r.aggregated_buy_volume_usd) || 0;
         sell += Number(r.aggregated_sell_volume_usd) || 0;
       }
+      let spotBuy = 0;
+      let spotSell = 0;
+      for (const r of sp ?? []) {
+        const t = tms(r.time);
+        if (t < lowAt || t >= lastClosed) continue;
+        spotBuy += Number(r.aggregated_buy_volume_usd) || 0;
+        spotSell += Number(r.aggregated_sell_volume_usd) || 0;
+      }
       const oiSorted = oi.map((r) => ({ t: tms(r.time), c: Number(r.close) })).filter((r) => r.c > 0).sort((a, b) => a.t - b.t);
       const oiAtLow = oiSorted.find((r) => r.t >= lowAt)?.c ?? oiSorted[0]?.c ?? 0;
       const oiNow = oiSorted[oiSorted.length - 1]?.c ?? 0;
-      const net = buy + sell > 0 ? (buy - sell) / (buy + sell) : 0;
+      const futNet = buy + sell > 0 ? (buy - sell) / (buy + sell) : 0;
+      const spotNet = spotBuy + spotSell > 0 ? (spotBuy - spotSell) / (spotBuy + spotSell) : 0;
+      const allTurn = buy + sell + spotBuy + spotSell;
+      const net = allTurn > 0 ? (buy + spotBuy - sell - spotSell) / allTurn : 0;
       const oiSince = oiAtLow > 0 ? oiNow / oiAtLow - 1 : 0;
       const ev: StealthFlowEvent = {
         symbol: s.symbol,
@@ -164,15 +192,19 @@ export async function runStealthFlowStep(
         startPct,
         minutesFromLow: Math.round((now - lowAt) / MIN),
         net,
-        buyUsd: buy,
-        sellUsd: sell,
+        buyUsd: buy + spotBuy,
+        sellUsd: sell + spotSell,
+        futNet,
+        spotNet,
+        spotBuyUsd: spotBuy,
+        spotSellUsd: spotSell,
         oiSince,
         oiAtLow,
         oiNow,
         quoteVolume24h: s.qv,
       };
       const pass = net >= FLOW_MIN_NET && oiSince >= FLOW_MIN_OI;
-      stealthFlowStatus.lastCheck = { symbol: s.symbol, at: new Date(now).toISOString(), net: Math.round(net * 1000) / 1000, oiSince: Math.round(oiSince * 1000) / 1000, startPct: Math.round(startPct * 10) / 10, pass };
+      stealthFlowStatus.lastCheck = { symbol: s.symbol, at: new Date(now).toISOString(), net: Math.round(net * 1000) / 1000, futNet: Math.round(futNet * 1000) / 1000, spotNet: Math.round(spotNet * 1000) / 1000, spotOk: sp != null, oiSince: Math.round(oiSince * 1000) / 1000, startPct: Math.round(startPct * 10) / 10, pass };
       logger.info(stealthFlowStatus.lastCheck as Record<string, unknown>, "Stealth flow (test): start checked");
       if (!pass) continue;
       if (await fire(ev)) {

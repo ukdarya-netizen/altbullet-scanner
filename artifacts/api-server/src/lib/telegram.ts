@@ -1760,10 +1760,10 @@ export function formatCompactAlphaSignal(
   // Owner 2026-12-25: Stealth by all-exchange flow runs in TEST mode — the mark leads the line (the first fix put it
   // only into the long caption, which this compact signal message does not use).
   const _flowDm = (((s as unknown as { decisionMetrics?: Record<string, any> }).decisionMetrics ?? {}).stealthFlow ?? null) as
-    | { test?: boolean; takerNetPct?: number; oiSincePct?: number; startPct?: number; minutesFromLow?: number }
+    | { test?: boolean; takerNetPct?: number; futTakerNetPct?: number; spotTakerNetPct?: number; oiSincePct?: number; startPct?: number; minutesFromLow?: number }
     | null;
   const flowTestLabel = _flowDm?.test
-    ? `🧪 ТЕСТ · старт импульса +${(_flowDm.startPct ?? 0).toFixed(1)}% за ${_flowDm.minutesFromLow ?? "?"} мин · поток всех бирж +${(_flowDm.takerNetPct ?? 0).toFixed(0)}% покупок · OI +${(_flowDm.oiSincePct ?? 0).toFixed(1)}%`
+    ? `🧪 ТЕСТ · старт импульса +${(_flowDm.startPct ?? 0).toFixed(1)}% за ${_flowDm.minutesFromLow ?? "?"} мин · поток спот+фьючи +${(_flowDm.takerNetPct ?? 0).toFixed(0)}% покупок (фьючи ${(_flowDm.futTakerNetPct ?? _flowDm.takerNetPct ?? 0).toFixed(0)}%, спот ${_flowDm.spotTakerNetPct != null ? _flowDm.spotTakerNetPct.toFixed(0) + "%" : "—"}) · OI +${(_flowDm.oiSincePct ?? 0).toFixed(1)}%`
     : "";
   const patternDetails = [
     flowTestLabel,
