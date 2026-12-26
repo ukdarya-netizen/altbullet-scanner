@@ -1357,13 +1357,15 @@ async function fireStealthFlow(ev: StealthFlowEvent, book?: RecorderBookSignal):
   return true;
 }
 
-/** Owner 2026-12-26: Stealth by order books (TEST) — the recorder detects, the bot fires (4 h refire, one open Stealth). */
+/** Owner 2026-12-26: Stealth by order books (TEST) — the recorder detects, the bot fires (no refire gap, one open Stealth). */
 const STEALTH_BOOK_VERSION = "stealth_book_test1:start5_60m_spot2_ratio1.5" as const;
 const stealthBookLastFire = new Map<string, number>();
 async function fireStealthBook(b: RecorderBookSignal): Promise<void> {
   const now = Date.now();
-  if (now - (stealthBookLastFire.get(b.symbol) ?? 0) < 4 * 3_600_000) {
-    logger.info({ symbol: b.symbol }, "Stealth book (test) not fired: within 4 h of the last one");
+  // Owner 2026-12-26: no time gap between repeats — a new start (new 60-min low) may fire again once no Stealth of the
+  // coin is open; the same start never twice (60 s guard against a duplicate message from the recorder).
+  if (now - (stealthBookLastFire.get(b.symbol) ?? 0) < 60_000) {
+    logger.info({ symbol: b.symbol }, "Stealth book (test) not fired: a fire of the coin less than 60 s ago");
     return;
   }
   if (await hasActiveStealth(b.symbol)) {
