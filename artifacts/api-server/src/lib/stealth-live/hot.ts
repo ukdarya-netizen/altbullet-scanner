@@ -132,6 +132,10 @@ export function startHotBooks(known: () => Set<string>, bigUsd: (coin: string) =
 
 // ───────────────────────────────────────── Stealth book TEST detection (owner 2026-12-26)
 /**
+ * Owner 2026-12-26 (test2, after the spot × futures check of 23–25.12 — entry +4 %, take +10 % before stop −15 %:
+ * no condition 68 %, spot ≥ 1.5 82 %, futures ≥ 1.2 48 %, spot ≥ 1.5 AND futures < 1.0 88 % (15 / 2, halves 8/10 and
+ * 7/7)): start ≥ +4 %, spot ±2 % bids/asks ≥ 1.5 (≥ 3 spot exchanges) AND futures ±2 % bids/asks < 1.0 (≥ 2 futures
+ * exchanges) — the rise is led by spot buying, not by the crowd on futures.
  * Owner 2026-12-26: «тестовый паттерн на стаканах — посмотреть, что ловится». Start = BingX price ≥ +5 % above its
  * 60-min low (the ticker ring above, every 15 s). Book = this hot round's REST snapshots of every reachable exchange.
  * Fire when the SPOT books (≥ 3 spot exchanges) hold ≥ 1.5× more bids within −2 % than asks within +2 %.
@@ -140,9 +144,12 @@ export function startHotBooks(known: () => Set<string>, bigUsd: (coin: string) =
  * worse. In-sample, 5-minute snapshots — a test to see what it catches, not a proven rule.
  * One send per coin and low; the bot (scanner.ts) adds the 4 h refire and the open-Stealth checks.
  */
-export const BOOK_START_PCT = 5;
+export const BOOK_START_PCT = 4;
 export const BOOK_MIN_SPOT_RATIO = 1.5;
 const BOOK_MIN_SPOT_EX = 3;
+/** Owner 2026-12-26 (test2): the futures books (≥ 2 exchanges) must NOT hold more bids than asks within ±2 %. */
+export const BOOK_MAX_FUT_RATIO = 1.0;
+const BOOK_MIN_FUT_EX = 2;
 const sentFor = new Map<string, number>(); // coin → lowAt already sent
 export const bookTestStatus = { checked: 0, sent: 0, last: null as unknown };
 
@@ -172,7 +179,9 @@ function detectBookStarts(rows: import("./store.js").BookRow[]): void {
     const spot = sum("spot");
     const fut = sum("fut");
     bookTestStatus.checked++;
-    const pass = spot.n >= BOOK_MIN_SPOT_EX && spot.ratio != null && spot.ratio >= BOOK_MIN_SPOT_RATIO;
+    const pass =
+      spot.n >= BOOK_MIN_SPOT_EX && spot.ratio != null && spot.ratio >= BOOK_MIN_SPOT_RATIO &&
+      fut.n >= BOOK_MIN_FUT_EX && fut.ratio != null && fut.ratio < BOOK_MAX_FUT_RATIO;
     const ev = {
       coin,
       symbol: `${coin}-USDT`,

@@ -1220,6 +1220,7 @@ async function fireStealthFlow(ev: StealthFlowEvent, book?: RecorderBookSignal):
         futBids2McapPct: marketCapUsd ? Math.round((book.futBidsUsd / marketCapUsd) * 1e6) / 1e4 : null,
         futAsks2McapPct: marketCapUsd ? Math.round((book.futAsksUsd / marketCapUsd) * 1e6) / 1e4 : null,
         minSpotRatio: 1.5,
+        maxFutRatio: 1.0,
         binanceBidAsk2: bidAsk2,
         detectedAt: new Date(book.at).toISOString(),
         entryVsCheckPct: r2((entryPrice / book.price - 1) * 100),
@@ -1358,7 +1359,7 @@ async function fireStealthFlow(ev: StealthFlowEvent, book?: RecorderBookSignal):
 }
 
 /** Owner 2026-12-26: Stealth by order books (TEST) — the recorder detects, the bot fires (no refire gap, one open Stealth). */
-const STEALTH_BOOK_VERSION = "stealth_book_test1:start5_60m_spot2_ratio1.5" as const;
+const STEALTH_BOOK_VERSION = "stealth_book_test2:start4_60m_spot2_ge1.5_fut2_lt1.0" as const;
 const stealthBookLastFire = new Map<string, number>();
 async function fireStealthBook(b: RecorderBookSignal): Promise<void> {
   const now = Date.now();
