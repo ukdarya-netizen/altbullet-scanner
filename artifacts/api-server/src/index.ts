@@ -54,6 +54,7 @@ import {
   startWatchdog,
 } from "./lib/watcher.js";
 import { repairImpulseRunnerCanonicalAccounting } from "./lib/impulse-runner-accounting-repair.js";
+import { deleteUselessTrackedSignal } from "./lib/useless-signal-deletion.js";
 import { runDataArchive } from "./lib/data-archive.js";
 import { runLiveArchive } from "./lib/live-archive.js";
 import { runImpulseCapture } from "./lib/impulse-capture.js";
@@ -4538,6 +4539,14 @@ app.listen(port, async (err) => {
   }
   tradingCorrectionsReady = true;
   startTradingRelayWhenSafe();
+  if (process.env.NODE_ENV === "production") {
+    // Kept: USELESS #4194 is still in production (26.12) — this correction has not completed yet.
+    try {
+      await deleteUselessTrackedSignal();
+    } catch (err) {
+      logger.error({ err }, "USELESS tracked-signal deletion correction failed; tracker remains unchanged");
+    }
+  }
   try {
     await ensureBreakoutAnalysisSchema();
     logger.info("Breakout analysis schema ready");
