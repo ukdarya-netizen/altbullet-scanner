@@ -1,0 +1,42 @@
+{
+  "kind": "impulse",
+  "forImpulse": null,
+  "coin": "CLAWDE",
+  "pct": 20,
+  "detectedUtc": "2026-12-26T00:20:00.000Z",
+  "lowUtc": "2026-12-25T20:38:00.000Z",
+  "windowUtc": [
+    "2026-12-23T20:38:00.000Z",
+    "2026-12-26T02:20:00.000Z"
+  ],
+  "capturedUtc": "2026-12-26T02:21:33.134Z",
+  "files": {
+    "cg_fut_taker_1m": 3222,
+    "cg_spot_taker_1m": 0,
+    "cg_liq_1m": 0,
+    "cg_oi_1m": 3222,
+    "binance_book_fut": 0,
+    "binance_book_spot": 0,
+    "bybit_bands_fut": 0,
+    "llo": 4,
+    "bingx_klines_15m": 1000,
+    "cg_fut_taker_15m": 1000,
+    "cg_spot_taker_15m": 0,
+    "cg_oi_15m": 1000,
+    "cg_liq_15m": 0,
+    "bingx_klines_1h": 402,
+    "cg_fut_taker_1h": 1000,
+    "cg_spot_taker_1h": 0,
+    "cg_oi_1h": 402,
+    "cg_liq_1h": 0,
+    "bingx_klines_4h": 101,
+    "cg_fut_taker_4h": 1000,
+    "cg_spot_taker_4h": 0,
+    "cg_oi_4h": 101,
+    "cg_liq_4h": 0
+  },
+  "failed": [
+    "bybit_bands_fut: CoinGlass gives the last 1000 minutes only — earlier part of the window not covered"
+  ],
+  "note": "Our own minute trades / books of this window: cab-live/<Dubai day>/<hour>/; full Bybit book and trades: cab-live/bybit-archive/<UTC day>."
+}
