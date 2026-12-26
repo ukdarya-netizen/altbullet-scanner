@@ -11,8 +11,6 @@
  * The first touch = the first closed 1H candle after the arm whose low reached the zone top (+0.2%).
  */
 const H1 = 3_600_000;
-// Owner 2026-11-07: loosened from 11 to 10 of 12.
-export const ABNEON_PRE_TOUCH_BLUE_MIN = 10;
 export const ABNEON_PRE_TOUCH_BARS = 12;
 const AVG_BARS = 20;
 
@@ -21,46 +19,6 @@ type Bar = { time: number; low: number; close: number };
 export type PreTouchVolume =
   | { ok: true; blue: number; firstTouchTime: number }
   | { ok: false; reason: "no_trigger" | "no_aggregated_volume" | "short_history"; blue: null };
-
-export function preTouchBlueCount(input: {
-  candles1h: readonly Bar[];
-  /** CoinGlass aggregated futures volume, USD, by 1H candle open time. */
-  aggUsdByTime: ReadonlyMap<number, number>;
-  armCandleTime: number;
-  triggerCandleTime: number;
-  zoneTop: number;
-}): PreTouchVolume {
-  const cs = [...input.candles1h].sort((a, b) => a.time - b.time);
-  const ti = cs.findIndex((c) => c.time === input.triggerCandleTime);
-  if (ti < 0) return { ok: false, reason: "no_trigger", blue: null };
-  let w0 = ti;
-  while (w0 - 1 >= 0 && cs[w0 - 1]!.time + H1 > input.armCandleTime) w0--;
-  let first = w0;
-  for (let k = w0; k <= ti; k++) {
-    if (cs[k]!.low <= input.zoneTop * 1.002) {
-      first = k;
-      break;
-    }
-  }
-  const from = first - ABNEON_PRE_TOUCH_BARS - (AVG_BARS - 1);
-  if (from < 0) return { ok: false, reason: "short_history", blue: null };
-  const vol: number[] = [];
-  for (let k = from; k < first; k++) {
-    const c = cs[k]!;
-    // Consecutive hours only: a gap in BingX candles is missing data.
-    if (k > from && c.time - cs[k - 1]!.time !== H1) return { ok: false, reason: "short_history", blue: null };
-    const usd = input.aggUsdByTime.get(c.time);
-    if (!(usd != null && usd > 0 && c.close > 0)) return { ok: false, reason: "no_aggregated_volume", blue: null };
-    vol.push(usd / c.close);
-  }
-  let blue = 0;
-  for (let j = AVG_BARS - 1; j < vol.length; j++) {
-    let sum = 0;
-    for (let q = j - AVG_BARS + 1; q <= j; q++) sum += vol[q]!;
-    if (vol[j]! > sum / AVG_BARS) blue++;
-  }
-  return { ok: true, blue, firstTouchTime: cs[first]!.time };
-}
 
 /**
  * Owner 2026-11-12: colours by Lucy's VSA rule (lucyColour) on futures + spot — see below.
@@ -222,7 +180,6 @@ export function touchVolumeNotGrey(input: {
  * Same computation as the study: a day counts when any of its hours has data.
  */
 export const ABNEON_MONTH_VOLUME_MIN = 0.8;
-export const ABNEON_MONTH_VOLUME_BARS = 760;
 
 /** Last 24h volume / average day of the previous 30 days, from 1H USD volume by candle open time; null if not enough data. */
 export function volumeVsMonth(usdByHour: ReadonlyMap<number, number>, lastHourOpen: number): number | null {
@@ -242,31 +199,3 @@ export function volumeVsMonth(usdByHour: ReadonlyMap<number, number>, lastHourOp
 export type MonthVolume =
   | { ok: true; fut: number; spot: number; min: number }
   | { ok: false; reason: "no_aggregated_volume" | "month_volume_low"; fut: number | null; spot: number | null; min: number };
-
-export function monthVolumeGate(input: {
-  futUsdByHour: ReadonlyMap<number, number> | null;
-  spotUsdByHour: ReadonlyMap<number, number> | null;
-  /** Open time of the last closed 1H candle at the decision. */
-  lastHourOpen: number;
-}): MonthVolume {
-  const min = ABNEON_MONTH_VOLUME_MIN;
-  const fut = input.futUsdByHour ? volumeVsMonth(input.futUsdByHour, input.lastHourOpen) : null;
-  const spot = input.spotUsdByHour ? volumeVsMonth(input.spotUsdByHour, input.lastHourOpen) : null;
-  const r = (x: number | null) => (x === null ? null : Math.round(x * 100) / 100);
-  if (fut === null || spot === null) return { ok: false, reason: "no_aggregated_volume", fut: r(fut), spot: r(spot), min };
-  if (fut < min || spot < min) return { ok: false, reason: "month_volume_low", fut: r(fut), spot: r(spot), min };
-  return { ok: true, fut: r(fut)!, spot: r(spot)!, min };
-}
-
-/**
- * ABNeon entry at the level (owner 2026-11-12: "входы происходят не на уровне, а хуй знает где" — USELESS, SPX,
- * ICP, ASTER, CAP came a day after the touch, 4–15% above the zone). A zone bounce is taken only when the close of
- * the 1H bounce candle (the entry) is not above the zone top — the entry is inside the zone.
- * History (abneon-full, 11 001 zone bounces, 09.09–12.11): entry inside the zone −0.34% a trade (5 486), 0–1% above
- * the top −0.86%, 1–2% −0.87%, 2–3% −0.88%, 3–4% −1.36%, above 4% −0.98%.
- * Not for the bounce from a fresh low (no zone; its distance from the low did not separate results).
- */
-export const ABNEON_MAX_ENTRY_ABOVE_TOP_PCT = 0;
-export function entryAboveZoneTopPct(entry: number, zoneTop: number): number | null {
-  return entry > 0 && zoneTop > 0 ? ((entry - zoneTop) / zoneTop) * 100 : null;
-}

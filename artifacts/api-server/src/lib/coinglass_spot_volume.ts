@@ -45,19 +45,6 @@ const perExchangeCache = new Map<
   { data: Record<string, number>; ts: number }
 >();
 
-/**
- * Synchronous getter for per-exchange 1h spot volume.
- * Returns a map of lowercased exchange name → totalVolumeUsd1h, or null if not yet cached.
- * Call getSpotVolume() first (or pre-warm it) so the cache is populated.
- */
-export function getSpotVolumeExchangeData(
-  bingxSymbol: string,
-): Record<string, number> | null {
-  const entry = perExchangeCache.get(bingxSymbol);
-  if (entry && Date.now() - entry.ts < CACHE_TTL) return entry.data;
-  return null;
-}
-
 /** Символы, для которых CoinGlass вернул "не найдено" (code=500).
  *  Кэшируются на 24ч — повторные запросы бессмысленны, токен не появится за цикл. */
 const NEGATIVE_CACHE_TTL = 24 * 60 * 60 * 1000; // 24h

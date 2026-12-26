@@ -33,8 +33,7 @@ export function meetsTurnover(
 // Liquidation Cascade (reference: former absolute values at a $500M market cap).
 export const LC_MIN_QUOTE_VOL_PCT_OF_MCAP = 0.06; // was $300k
 export const LC_LIQ_SPIKE_MIN_PCT_OF_MCAP = 0.01; // was $50k
-export const LC_ORDER_STREAM_MIN_PCT_OF_MCAP = 0.02; // was $100k
-export const LC_MAX_LONG_LIQ_4H_PCT_OF_MCAP = 0.066; // was $330k
+export const LC_ORDER_STREAM_MIN_PCT_OF_MCAP = 0.02; // was $330k
 // BTC liquidation-spike floor (owner 2026-10-24 kept BTC at $50k; owner 2026-11-11: percent only, never
 // absolute): $50k at the ~$1.5T BTC market cap of November 2026.
 export const LC_BTC_LIQ_SPIKE_MIN_PCT_OF_MCAP = 0.0000033;
@@ -47,19 +46,5 @@ export function belowPctOfMcap(
   pctOfMcap: number,
 ): boolean {
   return !meetsTurnover(amountUsd, marketCapUsd, pctOfMcap);
-}
-
-/** True when `amountUsd` exceeds the share-of-market-cap maximum. */
-export function abovePctOfMcap(
-  amountUsd: number,
-  marketCapUsd: number | null | undefined,
-  pctOfMcap: number,
-): boolean {
-  const max = minTurnoverUsd(marketCapUsd, pctOfMcap);
-  return max != null && amountUsd > max;
-}
-
-// Other former absolute filters (reference: $500M market cap).
-export const ORDERBOOK_MIN_LIQUIDITY_PCT_OF_MCAP = 0.01; // was $50k
-export const INFLOW_OUTFLOW_MIN_PCT_OF_MCAP = 0.4; // was $2M
+} // was $2M
 export const LC_SMALL_LIQ_1H_PCT_OF_MCAP = 0.012; // was $60k

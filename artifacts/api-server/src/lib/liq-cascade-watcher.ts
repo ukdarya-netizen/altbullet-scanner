@@ -238,11 +238,6 @@ export function getLcScanDecisionForSymbol(symbol: string): {
   };
 }
 
-/** Exact LC state for a symbol, for scan_reject_log (never empty). */
-export function describeLcStateForScan(symbol: string): string {
-  return getLcScanDecisionForSymbol(symbol).reason;
-}
-
 // ── Флаги ─────────────────────────────────────────────────────────────────────
 let _initialized = false;
 let _running = false;

@@ -454,10 +454,6 @@ export function liqCascadeRejectedDecisionEventKey(
   return `liq-rejected:${symbol}:${bucket}:${reason}`;
 }
 
-export function patternDecisionOpportunityBucket(decisionAt: Date): number {
-  return Math.floor(decisionAt.getTime() / BUSINESS_OPPORTUNITY_WINDOW_MS);
-}
-
 export function trackedDecisionEventKey(
   trackedSignalId: number,
   reentryDecisionAt?: Date,

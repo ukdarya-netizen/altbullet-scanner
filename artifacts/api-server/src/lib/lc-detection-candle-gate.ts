@@ -13,23 +13,6 @@ import { getKlinesRange } from "./bingx.js";
  */
 // Owner 2026-12-05 (reports/lc-vsa-1204, 15m windows): 4% (was 5.6%) — with the white hour the 4–5.6% cascades were fine.
 export const LC_MIN_DETECTION_CANDLE_RANGE_PCT = 4;
-// Owner 2026-10-27: capitulation entry. The closed detection candle must have
-// range >= 5.6% AND a red body of at least 3.5% (close <= open * (1 - 3.5%));
-// entry at once after its close (within LC_DETECTION_ENTRY_WINDOW_MS), stop -10%.
-// Replay of 3778 watches since 2026-09-01 (candles, entry at the detection
-// candle close, +10% before -10% within 72h): 260 trades, 46.5% (all watches
-// 24%), take +10% sum +818%, positive in all three thirds (+221/+258/+339),
-// without the 2026-10-15 crash day: 140 trades, 48.6%, +390%.
-export const LC_MAX_DETECTION_CANDLE_BODY_PCT = -3.5;
-// Owner 2026-10-27: a red body deeper than 5.5% is a continuation, not an
-// exhausted cascade. Our LC watches Jul 14 - Oct 24 (reports/full), take +5%,
-// stop -10%: bodies -3.5..-5.5% positive in every month (Jul +9, Aug +4,
-// Sep +64, Oct w/o 15.10 +145, 15.10 +381; 174 trades); deeper bodies negative
-// in Jul, Aug and Sep. Stable for cut-offs -5.0..-6.0 with take +10%.
-// Owner 2026-11-12: the −5.5% floor is removed (reports/lc-entry-variants: on the detection candle, no floor
-// = 224 trades +246% / +1.10% avg, every month ≥ 0, vs 94 trades +182% with it). Kept for the shadow
-// readings only; the gate no longer reads it.
-export const LC_MIN_DETECTION_CANDLE_BODY_PCT = -5.5;
 // Owner 2026-11-27: 30 min (was 15). The fire cycle is deferred while the main scanner runs, and the
 // 15-minute window lost real passes (AKE 22.11: candle −11.3%, «entry window passed»).
 export const LC_DETECTION_ENTRY_WINDOW_MS = 30 * 60 * 1000;

@@ -6,10 +6,8 @@ export const TRAILING_ACTIVATION_PCT = 15; // % от входа: активир�
 export const TRAILING_FIXED_PCT = 10; // % отступ трейлинга от пика (фиксированный)
 export const STOP_LOSS = 10; // % стоп лосс от входа (только для active до первой цели)
 export const SINGLE_ENTRY_POLICY_VERSION = "single_entry_v1" as const;
-export const CANCEL_STOP_LOSS_PCT = 5; // % порог: отмена с pnl ≤ -5% засчитывается как стоп лосс
-export const ACCUMULATION_H = 24; // часов до статуса ACCUMULATION
-export const ACCUMULATION_REENTRY_H = 12; // часов в статусе accumulation до проверки re-entry
-export const ACCUM_REMINDER_H = 6; // ч: промежуточное напоминание в статусе accumulation
+export const CANCEL_STOP_LOSS_PCT = 5; // часов до статуса ACCUMULATION
+export const ACCUMULATION_REENTRY_H = 12; // ч: промежуточное напоминание в статусе accumulation
 export const ACCUM_SCOUT_COOLDOWN_MS = 4 * 60 * 60 * 1000; // 4ч кулдаун между pre-breakout алертами
 export const ACCUM_OI_COOLDOWN_MS = 2 * 60 * 60 * 1000; // 2ч кулдаун между OI-алертами
 // Production cohort since 2026-08-21 showed no actionable forward value:
@@ -176,10 +174,7 @@ export function getMaxWatchDays(
 // Бэктест 90д: smart_cancel_oi_taker даёт 37.8% ошибочных отмен.
 // Не проверяем smart cancel пока сигнал моложе 4ч — CVD может временно уходить
 // в минус на обычной волатильности после входа.
-export const SMART_CANCEL_MIN_AGE_MS = 4 * 60 * 60 * 1000; // 4 часа
-
-// ── No-touch period for stop-loss — удалён; стоп активен с первой секунды ────
-export const NO_TOUCH_STOP_MS = 0;
+export const SMART_CANCEL_MIN_AGE_MS = 4 * 60 * 60 * 1000;
 
 /** Минимальный возраст сигнала (мс) перед срабатыванием стопа. Всегда 0 —
  *  no-touch удалён (см. коммент выше); функция сохранена для call sites. */
@@ -187,12 +182,7 @@ export function getNoTouchStopMs(
   _sentimentKey: string | null | undefined,
 ): number {
   return 0;
-}
-
-// ── Legacy split-entry compatibility ────────────────────────────────────────
-// Kept only to reconcile pre-single-entry open rows. New rows must leave all
-// split fields NULL and use SINGLE_ENTRY_POLICY_VERSION.
-export const SPLIT_LIMIT_PCT = 5; // % ниже первого входа
+} // % ниже первого входа
 
 // ── Per-pattern max stop depth ────────────────────────────────────────────────
 // Документированные стопы паттернов (справочник replit.md / scanner-patterns.ts).

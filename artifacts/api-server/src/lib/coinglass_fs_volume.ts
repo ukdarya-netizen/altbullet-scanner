@@ -63,8 +63,3 @@ export async function getFsVolume(
   if (available) cache.set(bingxSymbol, { result, ts: Date.now() });
   return result;
 }
-
-/** Invalidate per-symbol cache (e.g. after forced refresh). */
-export function clearFsVolumeCache(bingxSymbol: string): void {
-  cache.delete(bingxSymbol);
-}

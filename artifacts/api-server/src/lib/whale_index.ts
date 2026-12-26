@@ -107,20 +107,6 @@ export function getCachedWhaleIndex(): number | null {
   return _cache.value;
 }
 
-/** Numeric market context plus provenance for observational persistence only. */
-export function getCachedWhaleIndexSnapshot(): {
-  value: number;
-  candleAt: Date;
-  fetchedAt: Date;
-} | null {
-  if (!_cache || Date.now() - _cache.fetchedAt > STALE_MS) return null;
-  return {
-    value: _cache.value,
-    candleAt: new Date(_cache.time),
-    fetchedAt: new Date(_cache.fetchedAt),
-  };
-}
-
 /**
  * Готовая info-строка для Telegram-алертов (sync).
  * null = данных нет — строка просто не добавляется.
@@ -230,21 +216,4 @@ export function getCachedTokenWi(
   const entry = _tokenCache.get(base);
   if (!entry) return undefined; // никогда не запрашивали
   return entry.value; // null или число, независимо от TTL
-}
-
-/** Info-строка пер-токенного Whale Index для алерта. null = данных нет — строка пропускается. */
-export function formatTokenWhaleIndexLine(
-  bingxSymbol: string,
-  v: number | null | undefined,
-): string | null {
-  if (v == null) return null;
-  const base = bingxSymbol.replace("-USDT", "");
-  const sign = v >= 0 ? "+" : "";
-  const mood =
-    v >= 10
-      ? "киты накапливают 🟢"
-      : v <= -10
-        ? "киты распродают 🔴"
-        : "нейтрально ⚪";
-  return `🐳 <b>Whale Index</b> (${base}, 4ч): ${sign}${v.toFixed(1)} — ${mood}`;
 }

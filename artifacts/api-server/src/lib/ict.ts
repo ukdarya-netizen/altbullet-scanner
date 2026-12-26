@@ -182,7 +182,3 @@ export function ictReading(
     reason: null,
   };
 }
-
-/** Mirrors candles for a short (prices negated, high ↔ low). */
-export const mirrorIct = (b: IctBar[]): IctBar[] =>
-  b.map((x) => ({ time: x.time, open: -x.open, high: -x.low, low: -x.high, close: -x.close, volume: x.volume }));

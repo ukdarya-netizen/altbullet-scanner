@@ -226,11 +226,6 @@ export function getCachedLiqData(
   return getCachedLiqDataEx(bingxSymbol, bingxVol24hUsd);
 }
 
-// ── 2. PER-SYMBOL liquidation history (exhaustion check) ───────────────────────
-
-const HIST_CACHE_TTL = 5 * 60 * 1000;
-const _histCache = new Map<string, { result: LiqExhaustion; ts: number }>();
-
 // Circuit breaker: 3 подряд неудачи → пауза 10 мин
 let _histConsecFails = 0;
 let _histBreakerUntil = 0;
@@ -239,107 +234,6 @@ interface LiqHistItem {
   time: number;
   aggregated_long_liquidation_usd: number | string;
   aggregated_short_liquidation_usd: number | string;
-}
-
-/**
- * Проверка "каскад выдохся": последняя свеча long-ликвидаций < 50% пика окна.
- * interval "30m" (дефолт): 8 × 30m = 4ч окно, кэш 5 мин.
- * interval "1m" (Professional, real-time): 30 × 1m = 30-мин окно, кэш 1 мин —
- * для fire-сайтов где нужна свежая картина "каскад ещё идёт прямо сейчас".
- * Ленивый вызов только на fire-evaluation. Fail-open: null.
- */
-export async function getLiqExhaustion(
-  bingxSymbol: string,
-  interval: "30m" | "1m" = "30m",
-  /** Порог: latest < peak * threshold → exhausted. По умолчанию 0.5 (50%). */
-  exhaustionThreshold: number = 0.5,
-  /** Кол-во свечей (переопределяет дефолт: 8×30m=4ч / 30×1m=30мин). */
-  limitOverride?: number,
-): Promise<LiqExhaustion | null> {
-  const base = toBase(bingxSymbol).toUpperCase();
-  const defaultLimit = interval === "1m" ? 30 : 8; // 30×1m=30мин | 8×30m=4ч
-  const limit = limitOverride ?? defaultLimit;
-  const cacheKey = `${base}:${interval}:${limit}:${exhaustionThreshold}`;
-  const ttl = interval === "1m" ? 60 * 1000 : HIST_CACHE_TTL;
-  const cached = _histCache.get(cacheKey);
-  if (cached && Date.now() - cached.ts < ttl) return cached.result;
-
-  if (Date.now() < _histBreakerUntil) return null; // circuit breaker открыт
-
-  const apiKey = getNextCgKey();
-  if (!apiKey) return null;
-
-  const url = new URL(
-    "https://open-api-v4.coinglass.com/api/futures/liquidation/aggregated-history",
-  );
-  url.searchParams.set("symbol", base);
-  url.searchParams.set("interval", interval);
-  url.searchParams.set("limit", String(limit));
-  url.searchParams.set("exchange_list", getAllFuturesExchanges());
-
-  try {
-    const res = await cgTimedFetch(url.toString(), {
-      headers: { "CG-API-KEY": apiKey, Accept: "application/json" },
-      signal: AbortSignal.timeout(4000),
-    });
-
-    if (res.status === 429) {
-      logCg429(apiKey, {
-        symbol: base,
-        endpoint: "liquidation/aggregated-history",
-      });
-      _histFail(); // 429 тоже считаем в circuit breaker (консистентно с fetchLiqOrders)
-      return null;
-    }
-    if (!res.ok) {
-      _histFail();
-      return null;
-    }
-
-    const json = (await res.json()) as { code: string; data?: LiqHistItem[] };
-    if (
-      json.code !== "0" ||
-      !Array.isArray(json.data) ||
-      json.data.length === 0
-    ) {
-      _histFail();
-      return null;
-    }
-
-    _histConsecFails = 0;
-    const candles = json.data;
-    const longs = candles.map(
-      (c) => Number(c.aggregated_long_liquidation_usd) || 0,
-    );
-    const latestLongLiq = longs[longs.length - 1] ?? 0;
-    const peakLongLiq = Math.max(...longs, 0);
-    const exhausted =
-      peakLongLiq <= 0
-        ? true
-        : latestLongLiq < peakLongLiq * exhaustionThreshold;
-
-    const result: LiqExhaustion = { latestLongLiq, peakLongLiq, exhausted };
-    _histCache.set(cacheKey, { result, ts: Date.now() });
-    return result;
-  } catch (err) {
-    _histFail();
-    logger.debug(
-      { err: String(err), symbol: base },
-      "getLiqExhaustion: error — fail-open",
-    );
-    return null;
-  }
-}
-
-function _histFail(): void {
-  _histConsecFails++;
-  if (_histConsecFails >= 3) {
-    _histBreakerUntil = Date.now() + 10 * 60 * 1000;
-    _histConsecFails = 0;
-    logger.warn(
-      "getLiqExhaustion: 3 подряд неудачи — circuit breaker на 10 мин",
-    );
-  }
 }
 
 // ── 3. GLOBAL liquidation order stream (Professional, real-time) ───────────────

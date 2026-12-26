@@ -715,9 +715,6 @@ export async function observeLiquidationCandleVolume(
   }
 }
 
-/** Liquidation Cascade entry filter: aggregated futures volume x on detection candle. */
-export const LC_MIN_DETECTION_FUTURES_VOLUME_RATIO = 5;
-
 export type LcDetectionVolume =
   | {
       status: "ok";

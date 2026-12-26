@@ -59,15 +59,6 @@ export function lucyVsa30m(
   };
 }
 
-/** Backward-compatible colour-only helper. */
-export function lucyColour30m(
-  fut15: ReadonlyMap<number, number>,
-  spot15: ReadonlyMap<number, number> | null,
-  candleStart: number,
-): string | null {
-  return lucyVsa30m(fut15, spot15, candleStart).colour;
-}
-
 export type IbCandleVsa = {
   colour: string | null;
   climax: boolean;

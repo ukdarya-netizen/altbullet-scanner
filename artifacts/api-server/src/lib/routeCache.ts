@@ -18,9 +18,3 @@ export function getCached<T>(key: string): T | undefined {
 export function setCached(key: string, data: unknown, ttlMs: number): void {
   _cache.set(key, { data, expiresAt: Date.now() + ttlMs });
 }
-
-export function invalidateByPrefix(prefix: string): void {
-  for (const key of _cache.keys()) {
-    if (key.startsWith(prefix)) _cache.delete(key);
-  }
-}

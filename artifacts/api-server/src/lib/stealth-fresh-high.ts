@@ -171,11 +171,6 @@ export type FreshHighEvent = FreshHighDecision & {
   detectedAt: number;
 };
 
-/** Start of the last fully closed 1H candle at `now`. */
-export function lastClosedHourStart(now: number): number {
-  return Math.floor(now / HOUR_MS) * HOUR_MS - HOUR_MS;
-}
-
 export type FreshHighScanDeps = {
   listSymbols: () => Promise<string[]>;
   loadCandles: (symbol: string) => Promise<BingXKline[]>;

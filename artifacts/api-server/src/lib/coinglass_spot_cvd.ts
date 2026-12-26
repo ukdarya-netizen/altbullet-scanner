@@ -468,21 +468,3 @@ export async function getSpotCvdMtf(
 
   return cvd;
 }
-
-/**
- * Backward-compatible: возвращает только 24h spot volume (USD).
- * Внутри использует единый 3-мин кэш — тот же HTTP-запрос обслуживает и getSpotCvdMtf.
- * Прежний TTL 30 мин заменён на 3 мин (управляется свежестью CVD-данных).
- */
-export async function getCoinglassSpotVolume24h(
-  bingxSymbol: string,
-): Promise<number | null> {
-  const { spotVol24h } = await getSpotCvdAndVolume(bingxSymbol);
-  if (spotVol24h != null) {
-    logger.debug(
-      { symbol: bingxSymbol, spotVol24h: spotVol24h.toFixed(0) },
-      "CoinGlass Spot Vol 24h",
-    );
-  }
-  return spotVol24h;
-}

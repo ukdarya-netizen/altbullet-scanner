@@ -22,7 +22,7 @@
  * 1R below the peak; 72h.
  */
 import {
-  detectAutoRangePine,
+  
   detectAutoRangePine1h,
   type AutoRangeCandle,
 } from "./auto-range-pine.js";
@@ -48,74 +48,6 @@ export type Range4hDecision = {
   volRatio: number | null;
 };
 
-/**
- * Evaluates the last closed 4H candle of `candles` (closed, ascending).
- * `aggVolume` = aggregated futures volume (USD) by 4H candle open time.
- */
-export function evaluateRange4hBreakout(
-  candles: readonly AutoRangeCandle[],
-  aggVolume: ReadonlyMap<number, number> | null,
-): Range4hDecision {
-  const last = candles.at(-1);
-  const base: Range4hDecision = {
-    pass: false,
-    reason: "",
-    candleTime: last?.time ?? 0,
-    close: last?.close ?? 0,
-    rangeTop: null,
-    rangeBottom: null,
-    rangeHours: null,
-    stopPrice: null,
-    riskPct: null,
-    volRatio: null,
-  };
-  if (!last || candles.length < STEALTH_R4H_MIN_CANDLES)
-    return { ...base, reason: "stealth_r4h_short_history" };
-  const res = detectAutoRangePine(
-    candles.map((c) => ({ ...c, closed: true })),
-    { mergeDeviations: false },
-  );
-  const brk = (res.upsideBreakouts ?? []).find(
-    (b) => b.breakoutCloseTime === last.time + H4_MS,
-  );
-  if (!brk) return { ...base, reason: "stealth_r4h_no_breakout" };
-  const stopPrice = brk.upper * STEALTH_R4H_STOP_BELOW_LEVEL;
-  const riskPct = ((last.close - stopPrice) / last.close) * 100;
-  const withRange = {
-    ...base,
-    rangeTop: brk.upper,
-    rangeBottom: brk.lower,
-    rangeHours: (last.time - brk.anchorAt) / 3_600_000,
-    stopPrice,
-    riskPct,
-  };
-  if (!aggVolume) return { ...withRange, reason: "stealth_r4h_volume_unknown" };
-  const cur = aggVolume.get(last.time);
-  const prev: number[] = [];
-  for (let k = 1; k <= STEALTH_R4H_VOL_LOOKBACK; k++) {
-    const v = aggVolume.get(last.time - k * H4_MS);
-    if (v === undefined) break;
-    prev.push(v);
-  }
-  if (cur === undefined || prev.length < STEALTH_R4H_VOL_LOOKBACK) {
-    return { ...withRange, reason: "stealth_r4h_volume_unknown" };
-  }
-  const avg = prev.reduce((a, b) => a + b, 0) / prev.length;
-  const volRatio = avg > 0 ? cur / avg : null;
-  const withVol = { ...withRange, volRatio };
-  if (volRatio === null || !(volRatio >= STEALTH_R4H_MIN_VOL_RATIO)) {
-    return { ...withVol, reason: "stealth_r4h_volume_below_2x" };
-  }
-  if (!(riskPct > STEALTH_R4H_MIN_RISK_PCT))
-    return { ...withVol, reason: "stealth_r4h_risk_below_0_3pct" };
-  return { ...withVol, pass: true, reason: "stealth_r4h_pass" };
-}
-
-/** Start of the last fully closed 4H candle at `now`. */
-export function lastClosed4hStart(now: number): number {
-  return Math.floor(now / H4_MS) * H4_MS - H4_MS;
-}
-
 // ── 1H variant (owner 2026-10-29, chosen over 4H) ──────────────────────────
 /**
  * Stealth — closed 1H Auto Range breakout from a NARROW range with a DECISIVE
@@ -135,7 +67,6 @@ export function lastClosed4hStart(now: number): number {
 export const STEALTH_RANGE_1H_METHOD = "range_1h_breakout" as const;
 /** Owner 2026-10-29: no range-height limit; stop is 8% below the breakout close. */
 export const STEALTH_R1H_STOP_PCT = 8;
-export const STEALTH_R1H_MIN_CLOSE_ABOVE_TOP_PCT = 2;
 export const H1_MS = 60 * 60 * 1000;
 
 export function evaluateRange1hBreakout(
@@ -177,9 +108,4 @@ export function evaluateRange1hBreakout(
   // breaks the Pine range top is a signal (the former >=2% close-above-top
   // and risk checks were removed; the fixed stop keeps risk positive).
   return { ...d, pass: true, reason: "stealth_r1h_pass" };
-}
-
-/** Start of the last fully closed 1H candle at `now`. */
-export function lastClosed1hStart(now: number): number {
-  return Math.floor(now / H1_MS) * H1_MS - H1_MS;
 }

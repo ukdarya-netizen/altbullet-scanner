@@ -77,7 +77,6 @@ export function stealthRunnerTakePrice(decisionMetrics: unknown): number | null 
 
 export const IMPULSE_RUNNER_ACCOUNTING_CORRECTION_VERSION =
   "canonical_accounting_v1" as const;
-export const BR_RUNNER_CORRECTION_KEY = "br-1688-runner-close-v2";
 
 export function impulseRunnerAccountingCorrectionEventKey(
   trackedSignalId: number,
@@ -107,31 +106,6 @@ const BR_MILESTONE_RECOVERY_IDENTITY = {
   symbol: "BR-USDT",
   detectedAtMs: Date.parse("2026-09-16T09:35:49.907Z"),
 } as const;
-
-export type ImpulseRunnerState = "open" | "closed";
-
-export function isBrMilestoneRecoveryIdentity(input: {
-  id: number;
-  signalId: number | null;
-  symbol: string;
-  detectedAt: Date;
-  status: string;
-  policyVersion: string | null;
-  coreClosedAt: Date | null;
-  runnerState: string | null;
-}): boolean {
-  return (
-    input.id === BR_MILESTONE_RECOVERY_IDENTITY.trackedSignalId &&
-    input.signalId === BR_MILESTONE_RECOVERY_IDENTITY.signalId &&
-    input.symbol === BR_MILESTONE_RECOVERY_IDENTITY.symbol &&
-    input.detectedAt.getTime() ===
-      BR_MILESTONE_RECOVERY_IDENTITY.detectedAtMs &&
-    input.status === "in_run" &&
-    input.policyVersion === IMPULSE_RUNNER_POLICY_VERSION &&
-    input.coreClosedAt !== null &&
-    input.runnerState === "open"
-  );
-}
 
 export function isBrMilestoneRecoveryTarget(input: {
   id: number;

@@ -38,19 +38,3 @@ export function evaluateNeonFlowGate(input: {
   if (!spot) return { pass: false, reason: "spot_cvd_negative", takerNetUsd: input.takerNetUsd, spotCvd1h: false };
   return { pass: true, takerNetUsd: input.takerNetUsd, spotCvd1h: true };
 }
-
-/**
- * Owner 2026-10-29 (Stealth 1H breakout): taker net over the second half of the
- * reaction candle (its last two closed 15m bars) must also be > 0.
- */
-export function reactionLateTakerNetUsd(
-  bars: readonly { time: number; buy: number; sell: number }[] | null,
-  reactionCandleTime: number,
-  now: number,
-): number | null {
-  if (!bars) return null;
-  const from = reactionCandleTime + 2 * M15;
-  const inside = bars.filter((b) => b.time >= from && b.time < reactionCandleTime + H1 && b.time + M15 <= now);
-  if (inside.length !== 2) return null;
-  return inside.reduce((sum, b) => sum + b.buy - b.sell, 0);
-}

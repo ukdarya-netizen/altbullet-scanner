@@ -79,16 +79,6 @@ async function loadInputs(symbol: string, entryCandle: number, priority: "high" 
 }
 
 /**
- * Impulse Buy live gate (owner 2026-11-05): Wyckoff phase at the entry — the same reading as the one
- * written after the signal (last closed 1H candle, BingX price, aggregated CoinGlass volume, 48 bars).
- * 30 days, 111 signals: «breakout_without_base» 34 → 5 reached +10%, 9 stopped, closed sum −87.6%;
- * the rest 77 → 19 / 7, +14.8%. Returns null when the phase cannot be measured (caller lets it pass).
- */
-export async function impulseWyckoffPhaseNow(symbol: string, nowMs = Date.now()): Promise<string | null> {
-  return (await impulseWyckoffCheck(symbol, nowMs)).phase;
-}
-
-/**
  * The same reading with the reason when the phase is not measured (owner 2026-11-09: the live gate is
  * fail-closed — no phase, no signal — and the phase / reason the gate saw is written into the snapshot).
  */

@@ -189,8 +189,6 @@ export const TELEGRAM_CALLBACKS = [
   "unsubscribe_no",
 ] as const;
 
-export type TelegramCallback = (typeof TELEGRAM_CALLBACKS)[number];
-
 export function isTelegramCallback(data: string): boolean {
   return (
     (TELEGRAM_CALLBACKS as readonly string[]).includes(data) ||

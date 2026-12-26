@@ -12,10 +12,6 @@ export function markTrackerChecked(
   for (const id of signalIds) checkedAt.set(id, at);
 }
 
-export function getTrackerCheckedAt(signalId: number): number | null {
-  return checkedAt.get(signalId) ?? null;
-}
-
 /** Latest of the persisted event time and the tracker heartbeat (open only). */
 export function effectiveSourceUpdatedAt(
   updatedAt: Date | null,

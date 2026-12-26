@@ -318,17 +318,6 @@ export function detectLuxAlgoSwingDemandZones(
 }
 
 /**
- * Every active bullish LuxAlgo internal order block (no 5-zone chart cap and
- * no entry-distance filter), for callers that need the full demand-zone set.
- */
-export function detectLuxAlgoInternalDemandZones(
-  candles: LcWaitingObCandle[],
-): LcWaitingOrderBlock[] {
-  if (candles.length === 0) return [];
-  return replayBias(candles, parsedBars(candles), "bullish", "internal");
-}
-
-/**
  * Replay active default internal order blocks using only the supplied closed
  * candles. Confirmations are timestamped at the close of the confirming bar;
  * no candle after the last input candle is consulted.

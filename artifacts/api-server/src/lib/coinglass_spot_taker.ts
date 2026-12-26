@@ -237,17 +237,6 @@ export async function getAggSpotTakerHistory(
   );
 }
 
-/**
- * Aggregated spot taker volume (buy + sell, USD) of every spot exchange by 1H candle open time (ms), the last
- * `limit` bars. Owner 2026-11-12: ABNeon month-volume gate. null when CoinGlass has no data.
- */
-export async function getAggSpotVolume1h(
-  bingxSymbol: string,
-  limit: number,
-): Promise<Map<number, number> | null> {
-  return getAggSpotVolumeByInterval(bingxSymbol, "1h", limit);
-}
-
 /** Aggregated spot taker volume (buy + sell, USD) of every spot exchange by candle open time (ms); null = no data. */
 export async function getAggSpotVolumeByInterval(
   bingxSymbol: string,

@@ -23,27 +23,6 @@ let futuresBasesByExchange: Map<string, Set<string>> | null = null;
 
 export type SpotMarketStatus = "listed" | "absent" | "unknown";
 
-/** Is `base` (CoinGlass ticker) listed on any CoinGlass spot exchange? */
-export function getSpotMarketStatus(base: string): SpotMarketStatus {
-  if (!spotBases) return "unknown";
-  return spotBases.has(base.toUpperCase()) ? "listed" : "absent";
-}
-
-/**
- * Confirmed BingX-only: listed on BingX futures, on no other CoinGlass futures
- * exchange and on no CoinGlass spot exchange. Unknown lists never confirm.
- */
-export function isConfirmedBingxOnly(base: string): boolean {
-  if (!spotBases || !futuresBasesByExchange) return false;
-  const b = base.toUpperCase();
-  if (spotBases.has(b)) return false;
-  if (!futuresBasesByExchange.get("BingX")?.has(b)) return false;
-  for (const [exchange, bases] of futuresBasesByExchange) {
-    if (exchange !== "BingX" && bases.has(b)) return false;
-  }
-  return true;
-}
-
 let spotList = INITIAL_SPOT;
 let futuresList = INITIAL_FUTURES;
 

@@ -116,42 +116,6 @@ export async function ensureStealthVerdictJournalSchema(): Promise<void> {
   });
 }
 
-export async function recordStealthVerdict(input: {
-  armId: number;
-  symbol: string;
-  levelSource: string | null;
-  verdict: string;
-  reason: string;
-  details?: Record<string, unknown>;
-}): Promise<void> {
-  await db.execute(sql`
-    INSERT INTO stealth_arm_verdict_log
-      (arm_id, symbol, level_source, verdict, reason, details)
-    VALUES (${input.armId}, ${input.symbol}, ${input.levelSource},
-            ${input.verdict}, ${input.reason},
-            ${JSON.stringify(input.details ?? {})}::jsonb)
-  `);
-}
-
-export async function recordStealthCutoff(input: {
-  armId: number;
-  symbol: string;
-  levelSource: string | null;
-  reason: "stale_fire_window" | "filter_dist_body";
-  triggerTime: number | null;
-  level: number | null;
-  details?: Record<string, unknown>;
-}): Promise<void> {
-  await db.execute(sql`
-    INSERT INTO stealth_cutoff_shadow
-      (arm_id, symbol, level_source, reason, trigger_time, level, details)
-    VALUES (${input.armId}, ${input.symbol}, ${input.levelSource},
-            ${input.reason}, ${input.triggerTime}, ${input.level},
-            ${JSON.stringify(input.details ?? {})}::jsonb)
-    ON CONFLICT (arm_id, reason) DO NOTHING
-  `);
-}
-
 type Candle = {
   time: number;
   open: number;

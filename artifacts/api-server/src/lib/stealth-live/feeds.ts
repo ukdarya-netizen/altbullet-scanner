@@ -89,12 +89,6 @@ export function takeRange(ex: string, market: Market, coin: string): { h: number
 }
 /** Same, per live book update (book/lite-books.ts): traded range since the previous update of that book. */
 const rangeLive = new Map<Key, { h: number; l: number }>();
-export function takeLiveRange(ex: string, market: Market, coin: string): { h: number; l: number } | null {
-  const k = keyOf(ex, market, coin);
-  const r = rangeLive.get(k) ?? null;
-  rangeLive.delete(k);
-  return r;
-}
 /** Last time each adapter had a connection not open (reconnecting / failed). */
 const downAt = new Map<string, number>();
 
@@ -164,10 +158,6 @@ export function recomputeBigThresholds(now = Date.now()): void {
       }
     }
   }
-}
-
-export function getBigThreshold(ex: string, market: Market, coin: string): number | null {
-  return bigThreshold.get(keyOf(ex, market, coin)) ?? null;
 }
 
 /** Histograms of one UTC day, per key, for persistence. */
@@ -258,7 +248,7 @@ function onTrade(inst: Inst, t: Trade): void {
 }
 
 /** Feeds one trade (used by the sockets; exported for offline checks). */
-export const ingestTrade = onTrade;
+const ingestTrade = onTrade;
 
 /** Minute index fully flushed (trades for it or earlier are dropped as late). */
 let flushedThrough = 0;

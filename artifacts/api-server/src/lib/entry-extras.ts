@@ -361,47 +361,6 @@ export function neonLevelAtBreakout(
   };
 }
 
-const neonFailures = new Map<number, number>();
-export async function runNeonLevelBackfillCycle(limit = 25, gapMs = 1_000) {
-  await ensureExtrasTable();
-  const cooling = [...neonFailures.entries()].filter(([, at]) => Date.now() - at < RETRY_AFTER_MS).map(([id]) => id);
-  const { rows } = await pool.query(
-    `SELECT x.tracked_signal_id AS id, x.symbol, x.metrics->>'candleTime' AS candle_time,
-            (x.metrics->'candle'->>'open')::float8 AS open, (x.metrics->'candle'->>'close')::float8 AS close
-       FROM signal_entry_extras x
-      WHERE x.sentiment_key = 'stealth_breakout' AND NOT (x.metrics ? 'neonLevel')
-        AND x.metrics->'candle'->>'close' IS NOT NULL
-        AND NOT (x.tracked_signal_id = ANY($1::int[]))
-      ORDER BY x.tracked_signal_id DESC LIMIT $2`, [cooling, limit]);
-  let tried = 0, written = 0;
-  for (const r of rows) {
-    tried++;
-    try {
-      const at = Date.parse(r.candle_time);
-      const closeAt = at + H1;
-      const D1 = 24 * H1;
-      const raw = await getKlinesRange(r.symbol, "1d", closeAt - 701 * D1, closeAt).catch(() => []);
-      const d1 = raw
-        .map((k) => ({ time: Number(k.time), open: Number(k.open), high: Number(k.high), low: Number(k.low), close: Number(k.close) }))
-        .filter((k) => k.time + D1 <= closeAt && Number.isFinite(k.close))
-        .sort((a, b) => a.time - b.time)
-        .slice(-700);
-      if (d1.length < 20) { neonFailures.set(r.id, Date.now()); continue; }
-      const lvl = neonLevelAtBreakout(d1, { open: Number(r.open), close: Number(r.close) });
-      await pool.query(
-        `UPDATE signal_entry_extras SET metrics = metrics || jsonb_build_object('neonLevel', $2::jsonb) WHERE tracked_signal_id = $1`,
-        [r.id, JSON.stringify({ ...lvl, source: "bingx_1d_neon_zones" })]);
-      written++;
-    } catch (err) {
-      neonFailures.set(r.id, Date.now());
-      logger.warn({ err, symbol: r.symbol }, "neon level at breakout failed (non-critical)");
-    }
-    await new Promise((resolve) => setTimeout(resolve, gapMs));
-  }
-  if (tried) logger.info({ tried, written }, "neon level at Stealth breakout pass");
-  return { tried, written };
-}
-
 // ── Inside the range before the breakout (owner 2026-11-05) ────────────────────────────────────
 type HBar = { time: number; open: number; high: number; low: number; close: number; volume: number };
 /**
@@ -453,42 +412,4 @@ export function rangeInsideReading(bars: HBar[], top: number, bottom: number, ra
     maxDeviationUpPct: up.length ? r2(Math.max(...up.map((d) => d.extremePct))) : null,
     hoursSinceDeviationDown: lastDown === null ? null : r2((breakoutAt - lastDown) / H1),
   };
-}
-
-const insideFailures = new Map<number, number>();
-export async function runRangeInsideBackfillCycle(limit = 25, gapMs = 1_000) {
-  await ensureExtrasTable();
-  const cooling = [...insideFailures.entries()].filter(([, at]) => Date.now() - at < RETRY_AFTER_MS).map(([id]) => id);
-  const { rows } = await pool.query(
-    `SELECT x.tracked_signal_id AS id, x.symbol, t.decision_metrics->'stealthRange4h' AS rng
-       FROM signal_entry_extras x JOIN tracked_signals t ON t.id = x.tracked_signal_id
-      WHERE x.sentiment_key = 'stealth_breakout' AND t.stealth_detection_method = 'range_1h_breakout'
-        AND COALESCE((x.metrics->'rangeInside'->>'version')::int, 1) < 2
-        AND NOT (x.tracked_signal_id = ANY($1::int[]))
-      ORDER BY x.tracked_signal_id DESC LIMIT $2`, [cooling, limit]);
-  let tried = 0, written = 0;
-  for (const r of rows) {
-    tried++;
-    try {
-      const top = Number(r.rng?.rangeTop), bottom = Number(r.rng?.rangeBottom), hours = Number(r.rng?.rangeHours);
-      const at = Date.parse(r.rng?.candleOpenAt ?? "");
-      if (!(top > 0 && bottom > 0 && hours > 0 && Number.isFinite(at))) { insideFailures.set(r.id, Date.now()); continue; }
-      const raw = await getKlinesRange(r.symbol, "1h", at - (hours + 320) * H1, at + H1).catch(() => []);
-      const bars = raw
-        .map((k) => ({ time: Number(k.time), open: Number(k.open), high: Number(k.high), low: Number(k.low), close: Number(k.close), volume: Number(k.volume) }))
-        .filter((k) => k.time <= at && Number.isFinite(k.close))
-        .sort((a, b) => a.time - b.time);
-      const reading = rangeInsideReading(bars, top, bottom, hours, at);
-      await pool.query(
-        `UPDATE signal_entry_extras SET metrics = metrics || jsonb_build_object('rangeInside', $2::jsonb) WHERE tracked_signal_id = $1`,
-        [r.id, JSON.stringify({ ...reading, version: 2, rangeTop: top, rangeBottom: bottom, rangeHours: hours, source: "bingx_1h_live_range" })]);
-      written++;
-    } catch (err) {
-      insideFailures.set(r.id, Date.now());
-      logger.warn({ err, symbol: r.symbol }, "range inside reading failed (non-critical)");
-    }
-    await new Promise((resolve) => setTimeout(resolve, gapMs));
-  }
-  if (tried) logger.info({ tried, written }, "range inside before Stealth breakout pass");
-  return { tried, written };
 }

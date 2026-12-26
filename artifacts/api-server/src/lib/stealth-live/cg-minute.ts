@@ -138,7 +138,3 @@ export async function dailyTurnover(coin: string, days = 21): Promise<{ day: str
   add(spot, "spot");
   return [...byDay.entries()].map(([day, v]) => ({ day, ...v }));
 }
-
-export function logCgGap(what: string, coin: string): void {
-  logger.debug({ coin }, `stealth-live: CoinGlass ${what} unavailable`);
-}

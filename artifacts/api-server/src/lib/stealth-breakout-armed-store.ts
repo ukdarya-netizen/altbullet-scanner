@@ -58,34 +58,6 @@ export type ActiveAutoRange4hArmPage = {
   nextCursor: number;
 };
 
-/** Freeze the independently confirmed venue set once on each matching arm. */
-export async function persistStealthAutoRangeConfirmingVenues(input: {
-  armIds: readonly number[];
-  venues: readonly NonNullable<StealthAutoRangeIdentity["venue"]>[];
-}): Promise<void> {
-  const armIds = [...new Set(input.armIds)].filter(
-    (id) => Number.isSafeInteger(id) && id > 0,
-  );
-  const venues = [...new Set(input.venues)];
-  if (armIds.length === 0 || venues.length === 0) return;
-  const ids = sql.join(
-    armIds.map((id) => sql`${id}`),
-    sql`, `,
-  );
-  await db.execute(sql`
-    UPDATE stealth_breakout_armed_setups
-    SET decision_json = jsonb_set(
-      decision_json,
-      '{autoRangeIdentity,confirmingVenues}',
-      ${JSON.stringify(venues)}::jsonb,
-      true
-    )
-    WHERE id IN (${ids})
-      AND level_source = 'auto_range_4h'
-      AND decision_json #> '{autoRangeIdentity,confirmingVenues}' IS NULL
-  `);
-}
-
 /**
  * Persisted live 4H Range arms must be discoverable independently of Prescan
  * and OI Watch. A bounded offset page lets scanner cycles fairly visit every
@@ -510,29 +482,6 @@ export async function sweepExpiredStealthArmClaims(
       firing: firing.rows.length + recoveredFiring.rows.length,
     };
   });
-}
-
-export async function terminalizeDisabledAutoRangeArms(
-  levelSource: "auto_range_1h" | "auto_range_4h" = "auto_range_4h",
-  evaluatedAt = Date.now(),
-): Promise<number> {
-  const result = await db.execute(sql`
-    UPDATE stealth_breakout_armed_setups
-    SET status = 'invalidated',
-        terminal_reason = 'auto_range_live_disabled',
-        decision_at = to_timestamp(${evaluatedAt / 1000.0}),
-        decision_json = COALESCE(decision_json, '{}'::jsonb) ||
-          jsonb_build_object(
-            'status', 'invalidated',
-            'reason', 'auto_range_live_disabled',
-            'evaluatedAt', ${evaluatedAt}::bigint
-          ),
-        updated_at = now()
-    WHERE level_source = ${levelSource}
-      AND status IN ('armed', 'qualified')
-    RETURNING id
-  `);
-  return result.rows.length;
 }
 
 function rowToSnapshot(row: ArmedRow): StealthArmedSnapshot {
@@ -1971,26 +1920,6 @@ export async function claimStealthArmForFire(armId: number): Promise<boolean> {
 }
 
 /**
- * Remember the latest real reason a qualified arm was held, so the catch-all
- * terminal label ("qualified_unfired_retry_window_elapsed") no longer hides it.
- * Best effort and merge-only: never changes status or terminal_reason.
- */
-export async function recordStealthQualifiedBlocker(
-  armId: number,
-  blocker: string,
-): Promise<void> {
-  await db.execute(sql`
-    UPDATE stealth_breakout_armed_setups
-    SET decision_json = COALESCE(decision_json, '{}'::jsonb) ||
-      jsonb_build_object(
-        'lastBlocker', ${blocker}::text,
-        'lastBlockerAt', (EXTRACT(EPOCH FROM now()) * 1000)::bigint
-      )
-    WHERE id = ${armId} AND status IN ('qualified', 'firing')
-  `);
-}
-
-/**
  * Owner 2026-10-18: a qualified arm older than the fire window (2h after its
  * trigger candle closed) is closed with its own terminal reason and the cut
  * breakout is copied to the shadow log for +24h outcome tracking.
@@ -2093,44 +2022,4 @@ export async function markStealthArmConsumed(
       `);
     }
   });
-}
-
-/**
- * Immutable decision-time flow snapshot for every qualified Stealth breakout
- * evaluation (fired or not), keyed once per arm and trigger candle. Lets later
- * calibration compare winners with rejected breakouts on identical metrics.
- */
-export async function recordStealthDecisionMetrics(input: {
-  armId: number;
-  symbol: string;
-  levelSource: string;
-  triggerCandleAt: number | null;
-  outcome: string;
-  metrics: Record<string, unknown>;
-}): Promise<void> {
-  const eventKey = `${input.armId}:${input.triggerCandleAt ?? "none"}`;
-  await db.execute(sql`
-    INSERT INTO stealth_breakout_decision_metrics (
-      event_key, arm_id, symbol, level_source, trigger_candle_at, outcome, metrics
-    ) VALUES (
-      ${eventKey}, ${input.armId}, ${input.symbol}, ${input.levelSource},
-      ${input.triggerCandleAt === null ? null : sql`to_timestamp(${input.triggerCandleAt / 1000.0})`},
-      ${input.outcome}, ${JSON.stringify(input.metrics)}::jsonb
-    )
-    ON CONFLICT (event_key) DO NOTHING
-  `);
-}
-
-/** Symbols that currently hold a live secondary 1H Range arm. */
-export async function listSecondaryOneHourArmSymbols(): Promise<Set<string>> {
-  const result = await db.execute(sql`
-    SELECT DISTINCT symbol
-    FROM stealth_breakout_armed_setups
-    WHERE level_source = 'auto_range_1h'
-      AND decision_json ->> 'armSlot' = 'secondary'
-      AND status IN ('armed', 'qualified', 'firing')
-  `);
-  return new Set(
-    (result.rows as Array<{ symbol: string }>).map((r) => r.symbol),
-  );
 }

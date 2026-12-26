@@ -114,19 +114,6 @@ export function assertMarketCycleLeaseOwnership(action?: string): void {
   marketCycleLeaseContext.getStore()?.throwIfLost(action);
 }
 
-/** Current scheduler job, if the call is running under a market-cycle lease. */
-export function getMarketCycleJob(): string | undefined {
-  return marketCycleLeaseContext.getStore()?.job;
-}
-
-/**
- * Lets HTTP clients compose their normal timeout with the owning cycle's abort
- * signal.  This is intentionally read-only: only the lease owner may abort.
- */
-export function getMarketCycleAbortSignal(): AbortSignal | undefined {
-  return marketCycleLeaseContext.getStore()?.signal;
-}
-
 /**
  * Cross-process guard for low-priority timers.  It is deliberately cached for
  * only a few seconds: avoiding a burst of identical reads matters, but scanner

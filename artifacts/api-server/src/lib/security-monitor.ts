@@ -36,9 +36,6 @@ const ALERT_COOLDOWN_MS = 60 * 60_000;
 const lastAlertAt = new Map<string, number>();
 
 let alertSender: ((text: string) => Promise<boolean>) | null = null;
-export function setSecurityAlertSender(fn: (text: string) => Promise<boolean>): void {
-  alertSender = fn;
-}
 
 /** Client IP: the last hop added by the hosting proxy (a client cannot forge it), else the socket. */
 export function clientIp(req: Request): string {

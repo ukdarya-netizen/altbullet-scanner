@@ -34,12 +34,6 @@ export const LC_FILTER_EXCLUDED_SIGNAL_IDS: readonly number[] = [
 
 const SET = new Set<number>(LC_FILTER_EXCLUDED_SIGNAL_IDS);
 
-export function isLcFilterExcludedSignal(
-  id: number | null | undefined,
-): boolean {
-  return id != null && SET.has(Number(id));
-}
-
 import { sql, type SQL } from "drizzle-orm";
 
 /** SQL predicate that is true for rows kept in statistics. */

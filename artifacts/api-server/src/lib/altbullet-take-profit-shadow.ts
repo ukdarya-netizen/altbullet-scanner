@@ -254,13 +254,3 @@ export async function recordAltBulletTpShadowPrices(
     { attempts: 1, perAttemptTimeoutMs: 2_500 },
   );
 }
-
-export function logAltBulletTpShadowEnrollmentFailure(
-  error: unknown,
-  signalId: number,
-): void {
-  logger.warn(
-    { error, signalId },
-    "ABNeon TP shadow enrollment deferred to reconciliation",
-  );
-}

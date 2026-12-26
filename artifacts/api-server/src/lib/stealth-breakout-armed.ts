@@ -130,33 +130,6 @@ export function updateStealthAutoRangeBounds(
   };
 }
 
-export function autoRangeIdentityFromResult(
-  result: AutoRangePineResult,
-  candleCutoff: number,
-  timeframe: "4h" | "1h" = "4h",
-  venue: AutoRangeVenue = "bingx",
-): StealthAutoRangeIdentity | null {
-  const range = result.activeConfirmedRange;
-  if (
-    result.status !== "ready" ||
-    !range ||
-    !Number.isFinite(candleCutoff) ||
-    !(range.upper > range.lower)
-  ) {
-    return null;
-  }
-  return {
-    version:
-      timeframe === "1h" ? "auto_range_pine_v1_1h" : "auto_range_pine_v1",
-    venue,
-    openedAt: range.openedAt,
-    anchorAt: range.anchorAt,
-    upper: range.upper,
-    lower: range.lower,
-    candleCutoff,
-  };
-}
-
 export function autoRangeEventMatchesIdentity(
   identity:
     | (Pick<
@@ -178,28 +151,6 @@ export function autoRangeEventMatchesIdentity(
 ): boolean {
   return Boolean(
     identity && event && sameStealthAutoRangeIdentity(identity, event),
-  );
-}
-
-export function calculateStealthAtr(
-  candles: readonly BreakoutCandle[],
-  period = 14,
-): number | null {
-  const ranges: number[] = [];
-  for (let index = 1; index < candles.length; index += 1) {
-    const current = candles[index]!;
-    const previous = candles[index - 1]!;
-    const range = Math.max(
-      current.high - current.low,
-      Math.abs(current.high - previous.close),
-      Math.abs(current.low - previous.close),
-    );
-    if (Number.isFinite(range) && range > 0) ranges.push(range);
-  }
-  if (ranges.length === 0) return null;
-  return (
-    ranges.slice(-period).reduce((sum, value) => sum + value, 0) /
-    Math.min(period, ranges.length)
   );
 }
 

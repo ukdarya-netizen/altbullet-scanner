@@ -517,61 +517,6 @@ export async function getKlinesRange(
   return [...rows.values()].sort((left, right) => left.time - right.time);
 }
 
-export async function getOpenInterest(
-  symbol: string,
-): Promise<BingXOpenInterest | null> {
-  try {
-    const data = (await bingxGet("/openApi/swap/v2/quote/openInterest", {
-      symbol,
-    })) as {
-      data: BingXOpenInterest;
-    };
-    return data.data ?? null;
-  } catch {
-    return null;
-  }
-}
-
-/**
- * Батч BingX direct OI для списка символов (per-symbol, с семафором).
- * Используется для BingX-exclusive токенов где тикер возвращает openInterest: null.
- * Лимит: BINGX_OI_SEMAPHORE параллельных запросов.
- */
-const BINGX_OI_SEMAPHORE = 5;
-
-export async function batchGetBingxDirectOI(
-  symbols: string[],
-): Promise<Map<string, number | null>> {
-  const result = new Map<string, number | null>();
-  if (symbols.length === 0) return result;
-
-  const chunks: string[][] = [];
-  for (let i = 0; i < symbols.length; i += BINGX_OI_SEMAPHORE) {
-    chunks.push(symbols.slice(i, i + BINGX_OI_SEMAPHORE));
-  }
-
-  for (const chunk of chunks) {
-    await Promise.all(
-      chunk.map(async (symbol) => {
-        try {
-          const data = (await bingxGet("/openApi/swap/v2/quote/openInterest", {
-            symbol,
-          })) as {
-            data?: { openInterest: string; symbol: string };
-          };
-          const raw = data?.data?.openInterest;
-          const oi = raw != null ? parseFloat(raw) : NaN;
-          result.set(symbol, isFinite(oi) && oi > 0 ? oi : null);
-        } catch {
-          result.set(symbol, null);
-        }
-      }),
-    );
-  }
-
-  return result;
-}
-
 export async function getFundingRate(
   symbol: string,
 ): Promise<BingXFundingRate | null> {

@@ -102,19 +102,3 @@ export async function runRangeDeviationFollowup(): Promise<number> {
 }
 
 let running = false;
-export function startRangeDeviationFollowup(): void {
-  const tick = () => {
-    if (running) return;
-    running = true;
-    runRangeDeviationFollowup()
-      .then((count) =>
-        logger.info({ count }, "Range deviation follow-up updated"),
-      )
-      .catch((err) => logger.warn({ err }, "Range deviation follow-up failed"))
-      .finally(() => {
-        running = false;
-      });
-  };
-  setTimeout(tick, 5 * 60 * 1000).unref();
-  setInterval(tick, RANGE_DEVIATION_FOLLOWUP_INTERVAL_MS).unref();
-}

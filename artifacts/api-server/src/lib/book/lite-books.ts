@@ -89,17 +89,6 @@ export async function loadBookMarkets(force = false, coins?: Set<string>): Promi
   return loading;
 }
 
-/** Kraken instruments of these coins (for the live Kraken books). */
-export function krakenInstsFor(coins: Iterable<string>): Inst[] {
-  const out: Inst[] = [];
-  for (const c of coins) for (const s of byCoin.get(c) ?? []) if (s.a.ex === "kraken") out.push(s.inst);
-  return out;
-}
-
-export function bookSourcesFor(coin: string): { ex: string; market: Market; sym: string }[] {
-  return (byCoin.get(coin) ?? []).map((s) => ({ ex: s.a.ex, market: s.a.market, sym: s.inst.sym }));
-}
-
 const NEAR_PCT = 10;
 /** Levels within ±10% of the best price, in USD and coins. */
 function near(bids: Level[], asks: Level[], inst: Inst): { bids: Lv[]; asks: Lv[] } {

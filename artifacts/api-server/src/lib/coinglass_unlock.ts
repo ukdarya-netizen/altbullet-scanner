@@ -289,9 +289,3 @@ async function fetchUpcomingUnlocksOnce(): Promise<Map<
     return emptyOnError;
   }
 }
-
-/** Force-clears the cache (for admin refresh). */
-export function clearUnlockCache(): void {
-  _cache = null;
-  _cacheAt = 0;
-}

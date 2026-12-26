@@ -596,9 +596,6 @@ export function resolveImpulseBuyScannerFlow(
     decision,
   };
 }
-
-/** 2026-10-27 (owner): Impulse Buy entry quality gate thresholds. */
-export const IMPULSE_BUY_MIN_OI30M_PCT = 0.26;
 export const IMPULSE_BUY_MIN_LONG_LIQ24H_USD = 47_000;
 
 /**
@@ -985,6 +982,3 @@ export function evaluatePattern(
 
   return null;
 }
-
-export const BALANCED_GRIND_P24H_REVIEW_NOTIFICATION_EVENT =
-  "balanced-grind:p24h-review-ready:v1";

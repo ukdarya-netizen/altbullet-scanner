@@ -33,7 +33,7 @@ export function getDubaiMonthStart(now = new Date()): Date {
 }
 
 // Изображение, прикладываемое к сообщению об открытых позициях (все точки отправки).
-export const POSITIONS_IMG = new URL(
+const POSITIONS_IMG = new URL(
   "../assets/active_trades.png",
   import.meta.url,
 ).pathname;
@@ -397,88 +397,4 @@ export async function buildWeeklyReport(): Promise<string> {
 export async function buildMonthlyDigest(): Promise<string> {
   const { start, end } = getPreviousDubaiMonthRange();
   return formatMonthlyDigest(await loadClosedInPeriod(start, end), start);
-}
-
-// ── Полный статус-текст — рестарт-уведомление, 4ч авто-апдейт, кнопка /status ─
-export async function buildPositionsStatusText(): Promise<string> {
-  const dbHost =
-    process.env.DATABASE_URL?.match(/@([^/]+)\//)?.[1] ?? "unknown";
-  let allOpen = await db
-    .select()
-    .from(trackedSignalsTable)
-    .where(
-      and(
-        inArray(trackedSignalsTable.status, ["active", "in_run"]),
-        statisticsSymbolIncludedSql(trackedSignalsTable.symbol),
-      ),
-    );
-
-  logger.info(
-    {
-      count: allOpen.length,
-      statuses: allOpen.map((s) => ({ symbol: s.symbol, status: s.status })),
-      dbHost,
-    },
-    "buildPositionsStatusText: DEBUG query result",
-  );
-
-  // Если получили 0 позиций — перепроверяем через 30с.
-  // Причина: под нагрузкой (первый скан 551 токена) pg-pool может вернуть пустой
-  // result SET без exception вместо connection timeout. Retry отсеивает ложные нули.
-  if (allOpen.length === 0) {
-    await new Promise((r) => setTimeout(r, 30_000));
-    allOpen = await db
-      .select()
-      .from(trackedSignalsTable)
-      .where(
-        and(
-          inArray(trackedSignalsTable.status, ["active", "in_run"]),
-          statisticsSymbolIncludedSql(trackedSignalsTable.symbol),
-        ),
-      );
-    logger.info(
-      {
-        count: allOpen.length,
-        statuses: allOpen.map((s) => ({ symbol: s.symbol, status: s.status })),
-        dbHost,
-      },
-      "buildPositionsStatusText: DEBUG retry query result",
-    );
-  }
-
-  if (allOpen.length === 0) {
-    return [
-      `📊 <b>Открытых позиций нет</b>`,
-      ``,
-      `Сканер ищет сигналы в режиме реального времени.`,
-      `Сигнал придёт когда условия выполнятся.`,
-    ].join("\n");
-  }
-
-  const priceMap = new Map<string, number>();
-  try {
-    const tickers = (await getFutureTickers()) as {
-      symbol: string;
-      lastPrice: string;
-    }[];
-    for (const t of tickers)
-      priceMap.set(t.symbol, parseFloat(t.lastPrice) || 0);
-  } catch {
-    /* non-critical — покажем без цен */
-  }
-
-  const moscowTime = new Date().toLocaleString("ru-RU", {
-    timeZone: "Europe/Moscow",
-    day: "2-digit",
-    month: "long",
-    hour: "2-digit",
-    minute: "2-digit",
-  });
-
-  return [
-    `📊 <b>Открытые позиции</b> — <i>${moscowTime} МСК</i>`,
-    ``,
-    ...formatOpenPositionLines(allOpen, priceMap),
-    `📋 Всего открытых: <b>${allOpen.length}</b> | Авто-апдейт каждые 6ч`,
-  ].join("\n");
 }

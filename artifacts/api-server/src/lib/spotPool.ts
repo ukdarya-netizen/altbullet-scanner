@@ -37,24 +37,6 @@ let lastRefreshAt = 0;
 let refreshRunning = false;
 
 /**
- * Проверяет: является ли символ достаточно ликвидным по споту.
- * minPct — минимальный % MCap (0.0005 = 0.05%, 0.003 = 0.3%).
- *
- * Если символ НЕ в кэше → возвращает true (оптимистично — individual gate поймает).
- * Если spotVol24h null → возвращает false (нет данных о споте вообще).
- * Если mcapUsd null (CoinGecko недоступен) → возвращает true (оптимистично, как не в кэше).
- *   Малоликвидные токены стреляют сильнее — не режем их по абс. порогу без MCap.
- *   Остальные гейты (OI, CVD, Taker) поймают мусор.
- */
-export function isSpotLiquid(symbol: string, minPct: number): boolean {
-  const entry = pool.get(symbol);
-  if (!entry) return true;
-  if (entry.spotVol24h === null) return false;
-  if (entry.mcapUsd === null) return true;
-  return entry.spotVol24h >= entry.mcapUsd * minPct;
-}
-
-/**
  * Возвращает закэшированные данные по символу (или null).
  */
 export function getSpotPoolEntry(symbol: string): SpotEntry | null {

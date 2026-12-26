@@ -147,9 +147,6 @@ let krwPerUsd = 0;
 export function setKrwPerUsd(v: number): void {
   if (v > 100) krwPerUsd = v;
 }
-export function getKrwPerUsd(): number {
-  return krwPerUsd;
-}
 export async function refreshKrwRate(): Promise<void> {
   try {
     const j = arr(await getJson("https://api.upbit.com/v1/ticker?markets=KRW-USDT"));

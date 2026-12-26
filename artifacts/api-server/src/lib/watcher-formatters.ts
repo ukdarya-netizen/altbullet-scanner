@@ -327,10 +327,6 @@ export function fmtSplitFillMarketContext(
     book.length > 0 ? book.join(" · ") : "",
   ].filter(Boolean);
 }
-export function scoreBar(s: number) {
-  const f = Math.round(s);
-  return "█".repeat(f) + "░".repeat(10 - f);
-}
 
 /** SNF-строка для сообщений сопровождения.
  *  Использует значения на момент входа (entrySpotNetBuy*).
@@ -489,15 +485,6 @@ export function fmtCoverageBadge(symbol: string): string {
   if (isBingxExclusive(symbol)) return "[BingX]";
   if (isBinanceSpotListed(symbol)) return "[Spot]";
   return "[Multi]";
-}
-
-/** Returns "🏷 {patternLabel} · {coverageBadge}" line for follow-up messages, or empty string if unknown. */
-export function fmtPattern(t: TrackedSignal): string {
-  const label = t.sentimentKey
-    ? getPatternTgLabel(t.sentimentKey, t.entrySource)
-    : (t.sentiment ?? null);
-  if (!label) return "";
-  return `🏷 <b>${label}</b> · ${fmtCoverageBadge(t.symbol)}`;
 }
 
 // Lifecycle messages deliberately share these two layouts.  Keep optional
@@ -1171,62 +1158,6 @@ export function msgAccumOiBuilding(
   });
 }
 
-export function msgAccumulationReminder(
-  t: TrackedSignal,
-  currentPrice: number,
-  pnl: number,
-  health?: SpotHealth | null,
-): string {
-  const dur = hoursAndDays(t.detectedAt);
-  return buildPositionUpdate(t, {
-    event: `🔄 НАКОПЛЕНИЕ`,
-    price: `${fmtP(t.entryPrice)} → ${fmtP(currentPrice)} (${fmtPct(pnl)}) | ${dur.str}`,
-    context: [
-      `👁 Без изменений, наблюдаю до ${getMaxWatchDays(t.sentimentKey)} ${getMaxWatchDays(t.sentimentKey) === 1 ? "дня" : "дней"}`,
-      fmtPositionProtectionLine(t),
-    ],
-    health,
-    tags: lifecycleTags(t, "#accumulation"),
-  });
-}
-
-export function msgAccumulation(
-  t: TrackedSignal,
-  currentPrice: number,
-  pnl: number,
-  health?: SpotHealth | null,
-): string {
-  const dur = hoursAndDays(t.detectedAt);
-  return buildPositionUpdate(t, {
-    event: `🔄 НАКОПЛЕНИЕ`,
-    price: `${fmtP(t.entryPrice)} → ${fmtP(currentPrice)} (${fmtPct(pnl)}) | ${dur.str}`,
-    context: [fmtPositionProtectionLine(t)],
-    health,
-    tags: lifecycleTags(t, "#accumulation"),
-  });
-}
-
-export function msgReEntry(
-  t: TrackedSignal,
-  currentPrice: number,
-  volMult: number,
-  _spotVol24h: number | null,
-  health?: SpotHealth | null,
-): string {
-  const { str } = hoursAndDays(t.detectedAt);
-  const pnl = computePnl(t, currentPrice);
-  return buildPositionUpdate(t, {
-    event: `🔁 RE-ENTRY`,
-    price: `${fmtP(t.entryPrice)} → ${fmtP(currentPrice)} (${fmtPct(pnl)}) | ${str}`,
-    context: [
-      `Спот-активность ${volMult.toFixed(1)}x нормы вернулась спустя ${str} — накопление завершено, ожидается импульс`,
-      fmtPositionProtectionLine(t),
-    ],
-    health,
-    tags: lifecycleTags(t, "#re_entry"),
-  });
-}
-
 export function msgLateSignal(
   t: TrackedSignal,
   currentPrice: number,
@@ -1318,33 +1249,6 @@ export function msgBreakevenAsStopLoss(
     ],
     health,
     tags: lifecycleTags(t, "#stop_loss"),
-  });
-}
-
-export function msgInvalidated(
-  t: TrackedSignal,
-  currentPrice: number,
-  pnl: number,
-  reason: "oi_drop" | "vol_drop",
-  oiDrop?: number,
-  _volMult?: number,
-  health?: SpotHealth | null,
-): string {
-  const dur = hoursAndDays(t.detectedAt);
-
-  const reasonText =
-    reason === "oi_drop"
-      ? `📉 OI ${oiDrop?.toFixed(1)}% за 30м, крупный игрок закрыл позиции`
-      : `📭 Спот-объём упал, катализатор не подтвердился`;
-
-  const hint = `Импульс выдохся, закрываем`;
-
-  return buildPositionClosed(t, {
-    event: "🚫 SIGNAL CANCELLED",
-    price: `${fmtP(t.entryPrice)} → ${fmtP(currentPrice)} (${fmtPct(pnl)}) | ${dur.str}`,
-    context: [reasonText, hint, activeForLine(t.detectedAt) ?? ""],
-    health,
-    tags: lifecycleTags(t, "#cancelled"),
   });
 }
 
